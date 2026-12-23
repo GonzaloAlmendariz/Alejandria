@@ -1,0 +1,78 @@
+---
+en: when the bootstrap fails
+simbolos: [B]
+alias: [bootstrap, remuestreo, resampling, bootstrap percentil, intervalo de percentiles, block bootstrap, cluster bootstrap]
+preguntas: ["¿El bootstrap arregla una muestra chica?", "¿Cómo hago bootstrap con una encuesta por manzanas?", "¿Cuántas repeticiones de bootstrap?"]
+respuesta: "No inventa información. Con pocos datos sale angosto, y si remuestreas distinto de como sorteaste, mide otro error."
+formula: '\operatorname{SE}_{\text{boot}}=\sqrt{\frac{n-1}n}\cdot\frac s{\sqrt n}'
+figura: boot-no
+confunde:
+  - [replicas, "Allí el bootstrap está adaptado al diseño de la encuesta, con pesos."]
+---
+## La idea
+El bootstrap trata a tu muestra como si fuera la población: saca de ella muestras nuevas, con reposición, y mira cuánto cambia el resultado. Funciona muy bien cuando la muestra es grande y se parece a la población. Falla en cuatro casos.
+
+**Con pocos datos sale angosto.** Al sortear de tus $n$ datos, la varianza que manda es la de esa población chica, que divide entre $n$ y no entre $n-1$. Por eso el error queda multiplicado por $\sqrt{(n-1)/n}$. Con 8 casos falta un 6 %.
+
+**Se centra en tu resultado, no en el valor real.** Repetirlo 100 000 veces quita el ruido del propio bootstrap, pero no te acerca a la verdad.
+
+**Si no copia tu diseño, mide otra cosa.** Si sorteaste manzanas, hay que remuestrear manzanas enteras.
+
+**No sirve para el máximo** ni para otras cifras que dependen de un solo dato. Ningún remuestreo puede tener un valor mayor que el más grande de tu muestra.
+
+## Un ejemplo resuelto
+Una encuesta de 30 manzanas con 10 hogares cada una, y correlación de 0.10 entre vecinos. En unidades de $S$:
+- **Remuestrear hogares** da cerca de $1/\sqrt{300}=0.058$.
+- **El error real** es $\sqrt{(1+9\cdot0.10)/300}=0.080$.
+- **Remuestrear manzanas** da cerca de 0.078.
+
+El primero se queda corto en 27 %. La fórmula del error real se demuestra en [[deff|efecto de diseño]].
+
+## Problemas
+### Cuánto falta
+Con 5 casos, ¿qué parte del error estándar usual obtiene el bootstrap? Responde en porcentaje.
+:::respuesta 89.4 0.5
+Correcto: falta más del 10 %.
+:::
+:::si 80
+Esa es la razón entre varianzas. Falta la raíz.
+:::
+:::pista
+$\sqrt{(n-1)/n}$.
+:::
+:::solución
+$\sqrt{4/5}\approx0.894$.
+:::
+### ¿Qué remuestreas?
+Encuestaste a todos los alumnos de 40 aulas elegidas al azar. ¿Cómo haces el bootstrap?
+:::opciones
+- Sorteas 40 aulas con reposición y te quedas con todos sus alumnos :: Correcto. Así copias lo que hiciste en campo.
+- Sorteas alumnos de toda la lista :: Rompes las aulas, y con ellas el parecido entre compañeros.
+- Sorteas alumnos dentro de cada aula :: Dejas fijas las aulas. Falta lo que cambiaría si te hubieran tocado otras, que suele ser lo más importante.
+:::
+:::pista
+¿Qué fue lo que se eligió al azar?
+:::
+:::solución
+La primera. La regla es repetir el sorteo que hiciste.
+:::
+
+## Cuándo no vale
+- **No reemplaza a la t en muestras chicas.** Con 8 datos muy desiguales, el intervalo de percentiles cubre 84 de cada 100 veces, y el de la t, 90.
+- **No corrige el sesgo de selección.** Remuestrear una muestra mal elegida reproduce el mismo defecto.
+- **Con pocas manzanas sorteadas tampoco alcanza,** aunque haya miles de hogares.
+
+## En R
+```r
+# d tiene una fila por hogar y una columna manzana
+m <- split(d$gasto, d$manzana)
+b <- replicate(2000, mean(unlist(sample(m, replace = TRUE))))
+sd(b); quantile(b, c(0.025, 0.975))
+```
+
+## Para el informe
+"Error estándar por bootstrap de manzanas (2000 repeticiones)."
+
+## Dónde leerlo
+- Hesterberg (2015), <i lang="en">What Teachers Should Know About the Bootstrap</i>: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4784504" target="_blank" rel="noreferrer">el artículo es libre</a>.
+- @lohr(9.3) trata las versiones para encuestas.

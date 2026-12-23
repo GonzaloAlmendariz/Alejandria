@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { cuantil, fijo, lee } from "../comun/numeros";
+import { cuantil, fijo, lee, Phi } from "../comun/numeros";
 
 type Campo = [clave: string, rotulo: string, inicial: string];
 type Cuenta = { campos: Campo[]; hace: (x: Record<string, number>) => { valor: string; dice: string } | string };
 const num = (x: number) => (Math.abs(x) >= 100 ? fijo(x, 1) : Math.abs(x) < 0.1 && x !== 0 ? fijo(x, 4) : fijo(x, 2));
 const fpc = (n: number, N: number) => (Number.isFinite(N) && N > 0 ? 1 - n / N : 1);
+
+const Z = cuantil(0.975), Z80 = cuantil(0.8);
 
 /** Calculadoras para usar con tus números. Un campo vacío de N quiere decir población enorme. */
 export const CUENTAS: Record<string, Cuenta> = {
@@ -27,6 +29,27 @@ export const CUENTAS: Record<string, Cuenta> = {
   fpc: { campos: [["n", "Muestra, n", "150"], ["N", "Población, N", "1200"]], hace: ({ n, N }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(1 - n / N), dice: `La varianza se multiplica por ese número y el error estándar por su raíz, ${num(Math.sqrt(1 - n / N))}.` }) },
   peso: { campos: [["n", "Muestra, n", "8"], ["N", "Población, N", "40"], ["t", "Suma de tu muestra", "55"]], hace: ({ n, N, t }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(N / n), dice: `Cada entrevistado habla por ${num(N / n)} personas.${Number.isFinite(t) ? ` El total estimado es ${num((N / n) * t)}.` : ""}` }) },
   covarianza: { campos: [["a", "Covarianza", "3.5"], ["b", "Desviación de x", "2.1"], ["c", "Desviación de y", "2.5"]], hace: ({ a, b, c }) => { const r = a / b / c; return !(b > 0 && c > 0) ? "Las desviaciones deben ser mayores que cero." : Math.abs(r) > 1.0005 ? "Con esas desviaciones la covarianza no puede ser tan grande. Revisa los números." : { valor: num(r), dice: "Es la correlación, que va de −1 a 1 y no depende de las unidades." }; } },
+  poder: { campos: [["d", "Efecto que importa", "3"], ["s", "Desviación, S", "9"], ["n", "Casos por grupo", "40"], ["f", "Efecto de diseño", "1"]], hace: ({ d, s, n, f }) => {
+    if (!(n > 1 && s > 0 && f > 0)) return "Los casos, la desviación y el efecto de diseño deben ser mayores que cero.";
+    const e = s * Math.sqrt((2 * f) / n), k = Math.abs(d) / e;
+    return { valor: `${fijo(100 * (Phi(k - Z) + Phi(-k - Z)), 0)} %`, dice: `Es el poder, con corte de 5 %. El error estándar de la diferencia es ${num(e)}, así que solo se anuncian diferencias mayores que ${num(Z * e)}. Para llegar a 80 % harían falta ${d ? Math.ceil((2 * f * (Z + Z80) ** 2 * s * s) / (d * d)) : "infinitos"} casos por grupo.` };
+  } },
+  tamano: { campos: [["a", "Un grupo, en %", "40"], ["b", "El otro, en %", "45"], ["w", "Poder, en %", "80"], ["f", "Efecto de diseño", "1.5"], ["r", "Responden, en %", "70"]], hace: ({ a, b, w, f, r }) => {
+    if (!(a > 0 && a < 100 && b > 0 && b < 100 && w > 0 && w < 100 && r > 0 && r <= 100 && f > 0)) return "Los porcentajes van entre 0 y 100, y el efecto de diseño es mayor que cero.";
+    if (a === b) return "Si los dos porcentajes son iguales no hay diferencia que detectar.";
+    const n = Math.ceil((f * (Z + cuantil(w / 100)) ** 2 * (a * (100 - a) + b * (100 - b))) / (a - b) ** 2 - 1e-9);
+    return { valor: String(n), dice: `entrevistas por grupo, ${2 * n} en total. Con esa respuesta hay que sortear ${Math.ceil((200 * n) / r - 1e-9)} casas.` };
+  } },
+  emd: { campos: [["s", "Desviación, S", "9.02"], ["n", "Personas en total", "900"], ["p", "Con programa, en %", "50"], ["f", "Efecto de diseño", "1"], ["c", "Participan, en %", "100"]], hace: ({ s, n, p, f, c }) => {
+    if (!(s > 0 && n > 1 && f > 0 && p > 0 && p < 100 && c > 0 && c <= 100)) return "Revisa los valores: los porcentajes van entre 0 y 100 y lo demás debe ser mayor que cero.";
+    const e = (Z + Z80) * s * Math.sqrt(f / ((p / 100) * (1 - p / 100) * n));
+    return { valor: num(e), dice: `Es el efecto más chico de ofrecer que detectas con 80 % de poder.${c < 100 ? ` Entre quienes participan equivale a ${num((100 * e) / c)}.` : ""}` };
+  } },
+  ji: { campos: [["a", "Grupo 1, sí", "120"], ["b", "Grupo 1, no", "80"], ["c", "Grupo 2, sí", "100"], ["d", "Grupo 2, no", "100"]], hace: ({ a, b, c, d }) => {
+    if (Math.min(a, b, c, d) < 0 || !((a + b) * (c + d) * (a + c) * (b + d) > 0)) return "Cada fila y cada columna necesita al menos un caso.";
+    const n = a + b + c + d, x = (n * (a * d - b * c) ** 2) / ((a + b) * (c + d) * (a + c) * (b + d)), p = 2 * Phi(-Math.sqrt(x)), m = (Math.min(a + b, c + d) * Math.min(a + c, b + d)) / n;
+    return { valor: fijo(x, 2), dice: `Con un grado de libertad, p ${p < 0.001 ? "es menor que 0.001" : `= ${fijo(p, 3)}`}. Dicen que sí ${fijo((100 * a) / (a + b), 1)} % y ${fijo((100 * c) / (c + d), 1)} %.${m < 5 ? " Esperas menos de 5 casos en alguna casilla: no te fíes de este valor p." : ""}` };
+  } },
 };
 
 export function Calculadora({ cual }: { cual: string }) {

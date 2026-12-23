@@ -32,7 +32,7 @@ limite-central|4|B|Grandes números y límite central|error-estandar|
 poder|4|C|Dos errores, poder y exageración|valor-p|
 tamano|4|C|Tamaño de muestra|poder,cuanta-gente|deff
 emd|4|B|Efecto mínimo detectable|sorteo,tamano|
-no-es-no|4|B|No significativo no es «no hay»|poder|
+no-es-no|4|B|No significativo no es "no hay"|poder|
 muchas|4|B|Muchas comparaciones|valor-p|
 t-no-z|4|B|Por qué t y no z|intervalo|
 boot-no|4|B|Bootstrap: cuándo no|error-estandar|

@@ -1,0 +1,79 @@
+---
+en: Student's t distribution
+simbolos: [t, gl, df]
+alias: [t de student, prueba t, t-test, student, grados de libertad, muestra pequeña, muestras chicas, "2.26", "1.96", distribución t]
+preguntas: ["¿Por qué uso t y no z?", "Tengo pocos casos, ¿qué uso?"]
+respuesta: "Porque la desviación también la estimas con tu muestra. Con pocos casos a veces sale chica, y la t agranda el multiplicador para compensar."
+formula: '\bar y\pm t_{n-1}\cdot\frac s{\sqrt n}'
+figura: t-no-z
+confunde:
+  - [n-1, "Ese $n-1$ corrige el tamaño de la varianza. Aquí el mismo $n-1$ dice qué tan insegura es."]
+---
+## La idea
+El 1.96 sale de una campana que supone conocida la desviación $S$. En una encuesta no la conoces: usas $s$, que también cambia de muestra a muestra.
+
+Cuando $s$ sale chica por casualidad, tu intervalo queda demasiado angosto, y justo ahí es más fácil fallar. Cuando sale grande, se ensancha de más. Los dos errores no se compensan. Con 5 casos, un intervalo hecho con 1.96 atrapa el valor real 87.8 de cada 100 veces y no 95.
+
+William Gosset encontró en 1908 la curva exacta de
+$$t=\frac{\bar y-\mu}{s/\sqrt n}$$
+cuando la población es normal. Depende de los **grados de libertad**, $n-1$, y tiene más gente lejos del centro que la campana. Trabajaba en la cervecería Guinness y firmó como Student.
+
+Con más casos, $s$ se acerca a $S$ y la t se junta con la campana.
+
+## Un ejemplo resuelto
+| Casos | Con 1.96 cubre | Multiplicador que hace falta |
+|---|---|---|
+| 5 | 87.8 % | 2.78 |
+| 10 | 91.8 % | 2.26 |
+| 30 | 94.0 % | 2.05 |
+| 100 | 94.7 % | 1.98 |
+
+Con 10 hogares, promedio 24 y $s=6$: el error estándar es $6/\sqrt{10}=1.90$ y el margen, $2.26\cdot1.90=4.29$. Con 1.96 habrías dicho 3.72.
+
+## Problemas
+### Cinco talleres
+Cinco talleres tienen en promedio 30 asistentes, con $s=5$. ¿Cuál es el margen del 95 %? Con 4 grados de libertad, t vale 2.776.
+:::respuesta 6.21 0.05
+Correcto.
+:::
+:::si 4.38
+Usaste 1.96.
+:::
+:::si 13.88
+Falta dividir $s$ entre la raíz de 5.
+:::
+:::pista
+Multiplicador por $s/\sqrt n$.
+:::
+:::solución
+$2.776\cdot5/\sqrt5\approx6.21$.
+:::
+### Mil encuestas
+Con 1000 casos, ¿importa usar t o z?
+:::opciones
+- Casi nada, los multiplicadores son 1.962 y 1.960 :: Correcto. Usa siempre la t y no tendrás que decidir.
+- Sí, con muchos casos hay que usar z :: No hace falta cambiar. La t se convierte sola en la z.
+- Sí, la t solo vale para menos de 30 :: Vale siempre que la z. El 30 es una costumbre de cuando se usaban tablas impresas.
+:::
+:::pista
+¿Qué tan insegura es $s$ con 1000 casos?
+:::
+:::solución
+La primera. La diferencia aparece con pocos casos.
+:::
+
+## Cuándo no vale
+- **La t no arregla datos muy desiguales.** Es exacta con poblaciones normales. Con 8 ingresos muy desiguales, el intervalo del 95 % cubre cerca de 90.
+- **En una muestra por manzanas,** los grados de libertad se cuentan con manzanas, no con hogares: [[ultimo|último conglomerado]].
+
+## En R
+```r
+qt(0.975, c(4, 9, 29, 99))            # 2.776 2.262 2.045 1.984
+1 - 2 * pt(-1.96, c(4, 9, 29, 99))    # 0.878 0.918 0.940 0.947
+```
+
+## Para el informe
+"Promedio de 24 soles (IC 95 %: 19.7 a 28.3; n = 10, t con 9 grados de libertad)."
+
+## Dónde leerlo
+@lohr(2.5) usa la t en sus intervalos.

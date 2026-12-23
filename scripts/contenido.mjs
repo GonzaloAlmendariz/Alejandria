@@ -33,7 +33,7 @@ export function texto(fuente, enLinea = false) {
     .replace(/`([^`]+)`/g, (_, c) => guarda(`<code>${escapa(c)}</code>`))
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, x) => `\n\n${guarda(`<div class="ec" tabindex="0" role="group" aria-label="Fórmula">${formula(x, true)}</div>`)}\n\n`)
     .replace(/\$([^$]+?)\$/g, (_, x) => guarda(formula(x, false)))
-    .replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_, id, n) => guarda(`<button type="button" class="termino" data-termino="${id}">${escapa(n ?? id)}</button>`));
+    .replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_, id, n) => guarda(`<span role="button" tabindex="0" class="termino" data-termino="${id}">${escapa(n ?? id)}</span>`));
   t = enLinea ? md.renderInline(t.trim()) : md.render(t);
   t = t.replace(/<p>@@(\d+)@@<\/p>/g, (_, i) => (/^<(div|pre)/.test(guardado[i]) ? guardado[i] : `<p>${guardado[i]}</p>`));
   // El porcentaje y el "− 1" no se separan de su número al partir la línea.
@@ -145,9 +145,9 @@ export function compilaFicha(archivo, temario) {
         const lineas = dentro.split("\n");
         s.html = texto(lineas.filter((l) => !l.startsWith("- ")).join("\n"));
         s.filas = lineas.filter((l) => l.startsWith("- ")).map((l) => {
-          const x = l.slice(2).split(" | ");
+          const x = l.slice(2).replace(/ \|$/, " | ").split(" | ");
           if (x.length !== 3) throw new Error(`notación: esperaba tres columnas en "${l}"`);
-          return x.map((y) => texto(y, false).replace(/^<p>([\s\S]*)<\/p>\n?$/, (t, u) => (u.includes("<p>") ? t : u)));
+          return x.map((y) => (y.trim() ? texto(y, false) : "").replace(/^<p>([\s\S]*)<\/p>\n?$/, (t, u) => (u.includes("<p>") ? t : u)));
         });
       } else if (tipo === "problemas") {
         const [intro, ps] = corta(dentro, "###");

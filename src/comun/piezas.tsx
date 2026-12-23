@@ -15,8 +15,9 @@ export function VistaBreve() {
   const [id, pon] = useState<string | null>(null), ref = useRef<HTMLDialogElement>(null), f = id ? porId.get(id) : undefined;
   useEffect(() => {
     const oye = (e: MouseEvent) => { const t = (e.target as Element).closest<HTMLElement>("[data-termino]"); if (t) pon(t.dataset.termino!); };
-    document.addEventListener("click", oye);
-    return () => document.removeEventListener("click", oye);
+    const tecla = (e: KeyboardEvent) => { const t = e.target as HTMLElement; if ((e.key === "Enter" || e.key === " ") && t.dataset?.termino) { e.preventDefault(); pon(t.dataset.termino); } };
+    document.addEventListener("click", oye); document.addEventListener("keydown", tecla);
+    return () => { document.removeEventListener("click", oye); document.removeEventListener("keydown", tecla); };
   }, []);
   useEffect(() => { if (f && !ref.current?.open) ref.current?.showModal(); }, [f]);
   return <dialog ref={ref} onClose={() => pon(null)} onClick={(e) => { if (e.target === ref.current) ref.current.close(); }} aria-label={f?.titulo}>

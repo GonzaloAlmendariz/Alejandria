@@ -45,3 +45,11 @@ export function Phi(z: number): number {
   return 1 - Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) / f;
 }
 export const cuantil = (p: number) => { let a = -9, b = 9; for (let i = 0; i < 70; i++) { const m = (a + b) / 2; if (Phi(m) < p) a = m; else b = m; } return (a + b) / 2; };
+
+/** Probabilidad de que una t con v grados de libertad caiga más lejos que q, a los dos lados. Integra con el cambio t = √v · tan(θ). */
+export const tFuera = (q: number, v: number) => {
+  const f = (a: number) => Math.cos(a) ** (v - 1), area = (a: number, b: number) => { const n = 400, h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return (s * h) / 3; };
+  const a = Math.atan(q / Math.sqrt(v));
+  return 1 - area(0, a) / area(0, Math.PI / 2);
+};
+export const tCuantil = (p: number, v: number) => { let a = 0, b = 700; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (tFuera(m, v) > 2 * (1 - p)) a = m; else b = m; } return (a + b) / 2; };

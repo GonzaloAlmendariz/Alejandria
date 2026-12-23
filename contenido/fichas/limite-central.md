@@ -1,0 +1,79 @@
+---
+en: law of large numbers and central limit theorem
+simbolos: [LGN, TLC, CLT, LLN]
+alias: [ley de los grandes números, teorema del límite central, teorema central del límite, normal, campana, distribución normal, gauss, chebyshev, tchebycheff, central limit theorem]
+preguntas: ["¿Por qué aparece siempre la campana?", "¿Mis datos tienen que ser normales?", "¿Con 30 casos ya alcanza?"]
+respuesta: "Con más casos, el promedio se acerca al valor real, y sus errores toman forma de campana aunque los datos no la tengan."
+formula: 'P\bigl(|\bar y-\mu|\ge\varepsilon\bigr)\le\frac{\sigma^2}{n\,\varepsilon^2}'
+figura: grandes
+confunde:
+  - [error-estandar, "El error estándar dice qué tan ancha es la montaña. El límite central dice qué forma tiene."]
+---
+## La idea
+Son dos resultados distintos y conviene no mezclarlos.
+
+**Grandes números: a dónde va el promedio.** Con más casos se acerca al valor real. La prueba es corta. Llama $\varepsilon$ a un error que te preocupa. En cada muestra que falla por $\varepsilon$ o más, el error al cuadrado vale al menos $\varepsilon^2$. Si esas muestras son una parte $P$ del total, el promedio de los errores al cuadrado es al menos $\varepsilon^2P$. Y ese promedio es la varianza de $\bar y$, que en casos independientes vale $\sigma^2/n$:
+$$\frac{\sigma^2}n\ge\varepsilon^2\,P(|\bar y-\mu|\ge\varepsilon)$$
+Divide entre $\varepsilon^2$ y sale la fórmula de arriba, la **desigualdad de Chebyshev**. El lado derecho baja a cero cuando $n$ crece.
+
+**Límite central: qué forma tiene el error.** La montaña de promedios se parece a una campana, tenga la forma que tenga la población. Ese parecido permite usar el 1.96.
+$$\frac{\bar y-\mu}{\sigma/\sqrt n}\;\text{se reparte casi como una normal}$$
+Aquí se enuncia sin demostrar. La prueba está en [[tcl-demo|el capítulo 20]].
+
+**No pide que tus datos sean normales.** Pide que ningún caso pese demasiado en el promedio.
+
+## Un ejemplo resuelto
+En la Ciudad, $\sigma\approx9$ soles. Con 100 hogares, ¿qué tan seguido falla el promedio por 3 soles o más?
+- **Chebyshev** solo asegura que no pasa del $81/(100\cdot9)=9$ %. Vale para cualquier población, y por eso es tan prudente.
+- **La campana** dice que 3 soles son $3/0.9=3.33$ errores estándar: cerca de 0.1 %.
+
+## Problemas
+### Sin suponer ninguna forma
+La desviación estándar es 12 y tienes 400 casos independientes. Según Chebyshev, ¿cuál es el máximo de muestras que fallan por 2 o más? Responde en porcentaje.
+:::respuesta 9
+Correcto: 144/(400 × 4) = 0.09.
+:::
+:::si 36
+Falta dividir entre el error que preocupa, al cuadrado.
+:::
+:::si 18
+El 2 va al cuadrado.
+:::
+:::si 0.09
+Ese es el resultado como proporción. En porcentaje son 9.
+:::
+:::pista
+Varianza entre $n\,\varepsilon^2$.
+:::
+:::solución
+$144/(400\cdot4)=0.09$, o sea 9 %. Con la campana sería menos de 0.1 %.
+:::
+### ¿Qué se vuelve campana?
+Tienes 5000 ingresos muy desiguales: la mayoría bajos y unos pocos altísimos. ¿Qué forma tiene el histograma de esos 5000?
+:::opciones
+- La misma forma desigual de la población :: Correcto. Juntar más casos muestra mejor la población, no la cambia.
+- Una campana, porque son más de 30 :: La campana aparece en los promedios de muchas muestras, no en los datos.
+- Una campana si la muestra fue sorteada :: El sorteo hace que la muestra se parezca a la población, y la población es desigual.
+:::
+:::pista
+¿De qué habla el límite central: de los hogares o de sus promedios?
+:::
+:::solución
+La primera. Muchas veces se escucha que con 30 casos los datos se vuelven normales, y es falso.
+:::
+
+## Cuándo no vale
+- **30 no es un número mágico.** Con datos parejos alcanza con menos. Con ingresos o con sucesos raros pueden hacer falta cientos.
+- **Si los casos no son independientes,** como vecinos de una manzana, la varianza no es $\sigma^2/n$ y el promedio tarda más en acercarse.
+- **Más casos no corrigen un sesgo.** El promedio se acerca al valor de la gente que alcanzas, aunque no sea la que te interesa.
+
+## En R
+```r
+set.seed(1)
+prom <- replicate(5000, mean(rexp(40, 1/20)))
+sd(prom); 20 / sqrt(40)   # el segundo es 3.16
+hist(prom)
+```
+
+## Dónde leerlo
+@lohr(A.2) repasa esperanza y varianza. En @lohr(2.5) está el límite central para muestras de una población con final.

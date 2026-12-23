@@ -1,0 +1,170 @@
+---
+en: confidence interval as inverted test
+simbolos: ["θ₀", "z"]
+alias: [inversión de la prueba, dualidad, valores compatibles, confidence interval inversion, test duality, wilson, intervalo de wilson, intervalos que se cruzan, intervalos superpuestos, "prop.test"]
+preguntas: ["¿Qué relación hay entre el intervalo y el valor p?", "Los intervalos se cruzan, ¿no hay diferencia?", "¿Por qué R me da otro intervalo?"]
+respuesta: "Prueba todos los valores posibles y quédate con los que tus datos no descartan. Esa lista es el intervalo de confianza."
+formula: '\{\theta_0:\;|\hat\theta-\theta_0|\le1.96\operatorname{SE}\}=\hat\theta\pm1.96\operatorname{SE}'
+figura: lista-valores
+apuesta:
+  p: "En tu encuesta, 52 % dice que sí, y el intervalo va de 48 a 56. ¿Qué dicen los datos sobre 50 % y sobre 54 %?"
+  o: [Son igual de compatibles con los dos, "Son más compatibles con 50 %, porque no hay mayoría", "Descartan 54 %"]
+  x: "Los dos están a 2 puntos de lo que viste, así que tienen el mismo valor p. Decir solo que no se descarta el 50 % cuenta la mitad."
+confunde:
+  - [intervalo, "Es el mismo rango. Allí lo ves como una red que atrapa; aquí, como la lista de lo que no se descarta."]
+  - [conjugados, "Un intervalo bayesiano dice qué valores son probables. Este dice cuáles no se contradicen con los datos."]
+---
+## Notación
+Sorteas dos de las cuatro casas y salen A y C, que gastan 2 y 6.
+- $\theta$ | **El valor real** que buscas. Se lee "zeta" o "teta". | la media, $5$
+- $\hat\theta$ | **Tu estimación.** | $4$
+- $\operatorname{SE}$ | **Su error estándar.** | $1.29$
+- $\theta_0$ | **Un valor que supones** para ponerlo a prueba. | por ejemplo, $7$
+- $z(\theta_0)$ | **A cuántos errores estándar** queda tu estimación de lo que supones. | $\tfrac{4-7}{1.29}=-2.32$
+- $z_{\alpha/2}$ | **El corte.** Es 1.96 si $\alpha=0.05$. | $1.96$
+
+## Definición y supuestos
+**Prueba de $\theta_0$.** Calcula
+$$z(\theta_0)=\frac{\hat\theta-\theta_0}{\operatorname{SE}}$$
+y descarta $\theta_0$ si $|z(\theta_0)|>z_{\alpha/2}$. El valor p es $2\,\Phi(-|z(\theta_0)|)$, donde $\Phi$ es el área de la campana a la izquierda.
+
+**Intervalo.** Es el conjunto de los $\theta_0$ que no descartas.
+
+Se supone que:
+1. $\hat\theta$ es insesgado, y su reparto entre muestras tiene forma de campana.
+1. $\operatorname{SE}$ se conoce, o se estima bien, y no cambia según el $\theta_0$ que pruebes.
+
+## Teorema
+### a. La lista es el intervalo
+$$|z(\theta_0)|\le z_{\alpha/2}\iff\theta_0\in\hat\theta\pm z_{\alpha/2}\operatorname{SE}$$
+### b. Atrapa lo que promete
+$$P(\theta\in\text{intervalo})=1-\alpha$$
+### c. Dos intervalos que apenas se tocan
+Con dos estimaciones independientes y el mismo error, si los intervalos del 95 % se tocan en un punto, la diferencia tiene $p\approx0.006$.
+
+## Demostración
+### 1. Despejar
+$|\hat\theta-\theta_0|\le z_{\alpha/2}\operatorname{SE}$ quiere decir que la distancia entre los dos números no pasa de $z_{\alpha/2}\operatorname{SE}$. La distancia es la misma vista desde cualquiera de los dos. Visto desde $\hat\theta$, $\theta_0$ está entre $\hat\theta-z_{\alpha/2}\operatorname{SE}$ y $\hat\theta+z_{\alpha/2}\operatorname{SE}$. **Queda probado (a).**
+:::cuenta En las cuatro casas
+$4\pm1.96\cdot1.29$ va de $1.47$ a $6.53$. El 7 queda fuera y su $z$, $-2.32$, pasa de 1.96. El 5 queda dentro. Con dos casas no hay campana: la cuenta solo muestra la mecánica.
+:::
+### 2. El valor real es uno de los que pruebas
+El intervalo deja fuera a $\theta$ solo cuando la prueba de $\theta_0=\theta$ descarta. En ese caso descartas algo cierto, y eso pasa con probabilidad $\alpha$, porque $z(\theta)$ sigue la campana y el corte se eligió así:
+$$P(\theta\notin\text{intervalo})=P(|z(\theta)|>z_{\alpha/2})=\alpha$$
+**Queda probado (b).**
+:::usa valor-p
+Es la falsa alarma: rechazar cuando lo que supones es verdad.
+:::
+### 3. El error de una diferencia
+Si dos estimaciones son independientes y tienen el mismo $\operatorname{SE}$, la varianza de su diferencia es la suma de las dos:
+$$\operatorname{SE}(\hat\theta_1-\hat\theta_2)=\sqrt{\operatorname{SE}^2+\operatorname{SE}^2}=\sqrt2\operatorname{SE}$$
+:::usa covarianza
+Al restar independientes, las varianzas se suman.
+:::
+### 4. Cuando se tocan
+Los intervalos se tocan cuando la distancia entre las estimaciones es $2\cdot1.96\operatorname{SE}$. Medida en errores de la diferencia,
+$$z=\frac{2\cdot1.96\operatorname{SE}}{\sqrt2\operatorname{SE}}=1.96\sqrt2\approx2.77$$
+y $2\,\Phi(-2.77)\approx0.0056$. **Queda probado (c).** Que dos intervalos se crucen un poco no quiere decir que no haya diferencia.
+
+## Un ejemplo resuelto
+En una encuesta de 600 personas, 312 dicen que sí: 52 %. El error estándar es $\sqrt{0.52\cdot0.48/600}\approx0.0204$.
+
+**¿Hay mayoría?** Prueba $\theta_0=50$ %: $z=0.02/0.0204\approx0.98$ y $p\approx0.33$. No lo descartas.
+
+**Toda la lista:** de 48.0 a 56.0 %. El 54 % tiene también $p\approx0.33$, porque está igual de lejos de 52 que el 50. Los datos no descartan un empate y tampoco una ventaja de 8 puntos.
+:::nota Por qué R da otra cosa
+En una proporción, el error estándar depende del valor que supones: $\sqrt{p_0(1-p_0)/n}$. Si pruebas cada $p_0$ con su propio error, la lista ya no es simétrica. Se llama **intervalo de Wilson** y es el que da `prop.test`. Con 600 casos no se nota. Con 2 de 50, la cuenta a mano llega a $-1.4$ %, que no existe, y Wilson da de 1.1 a 13.5 %.
+:::
+
+## Problemas
+### Prueba un valor
+Estimas un gasto de 52 soles, con error estándar de 1.5. ¿Cuánto vale $|z|$ para la hipótesis de que el gasto real es 48?
+:::respuesta 2.667 0.01
+Correcto: se descarta al 5 %.
+:::
+:::si 4
+Falta dividir entre el error estándar.
+:::
+:::pista
+¿Cuántos errores de 1.5 caben en la distancia?
+:::
+:::solución
+$(52-48)/1.5\approx2.67$, mayor que 1.96. El 48 no está en el intervalo, que va de 49.1 a 54.9.
+:::
+### Del intervalo al error
+Un informe da solo el intervalo del 95 % de una diferencia: de 1.2 a 8.0. ¿Cuánto vale el error estándar?
+:::respuesta 1.735 0.01
+Correcto.
+:::
+:::si 3.469
+Usaste el ancho completo. El intervalo va 1.96 errores a cada lado.
+:::
+:::si 3.4
+Ese es el margen. Falta dividir entre 1.96.
+:::
+:::pista
+La mitad del ancho son 1.96 errores estándar.
+:::
+:::solución
+$(8.0-1.2)/2=3.4$ y $3.4/1.96\approx1.735$.
+:::
+### Se cruzan
+Dos regiones, con encuestas independientes: 40 ± 5 y 47 ± 5 puntos, con 95 %. Los intervalos se cruzan entre 42 y 45. ¿Hay una diferencia al 5 %?
+:::opciones
+- Casi: el margen de la diferencia es 7.07 y la diferencia es 7 :: Correcto. Está justo al borde, y a simple vista parecía que no había nada.
+- No, porque los intervalos se cruzan :: Cruzarse no alcanza para decirlo. El margen de la resta es menor que la suma de los dos.
+- Sí, porque 47 no está en el primer intervalo :: Eso trata al 47 como si fuera exacto, y también tiene error.
+:::
+:::pista
+¿Cuánto es $\sqrt{5^2+5^2}$?
+:::
+:::solución
+El margen de la diferencia es $\sqrt{25+25}\approx7.07$. El intervalo de la diferencia va de $-0.07$ a $14.07$: toca el cero por muy poco.
+:::
+### Más estricto
+Sin cambiar los datos, pasas de $\alpha=0.05$ a $\alpha=0.01$. ¿Qué le pasa a la lista de valores no descartados?
+:::opciones
+- Crece :: Correcto. Descartar pide más evidencia, así que quedan más valores. Por eso el del 99 % es más ancho.
+- Se achica :: Se achica lo que descartas. Lo que queda dentro aumenta.
+- No cambia, porque los datos son los mismos :: Cambió el corte. Mueve la raya en la figura.
+:::
+:::pista
+Con un corte más exigente, ¿descartas más valores o menos?
+:::
+:::solución
+Crece. El corte pasa de 1.96 a 2.576 errores estándar.
+:::
+### El cero de un lado
+Demuestra que un intervalo del 95 % para una diferencia no incluye el cero exactamente cuando $p<0.05$, con el mismo error estándar en las dos cuentas.
+:::pista
+Usa el teorema (a) con $\theta_0=0$.
+:::
+:::solución
+Por (a), el cero está fuera del intervalo exactamente cuando $|z(0)|>1.96$. El valor p es $2\,\Phi(-|z(0)|)$, que baja cuando $|z(0)|$ sube y vale 0.05 en 1.96. Entonces $|z(0)|>1.96$ equivale a $p<0.05$.
+:::
+
+## Cuándo no vale
+- **Con pocos casos,** la campana no sirve: usa [[t-no-z|la t]] o [[valor-p|baraja]].
+- **Con proporciones cerca de 0 o 100 %,** usa Wilson.
+- **Si la muestra está mal elegida,** la lista habla de la población que sí pudiste alcanzar, no de la que te interesa.
+
+## En R
+```r
+x <- 312; n <- 600; m <- x / n; ee <- sqrt(m * (1 - m) / n)
+m + c(-1, 1) * 1.96 * ee                       # 0.480 0.560
+2 * pnorm(-abs(m - c(0.50, 0.54)) / ee)        # 0.327 0.327
+prop.test(2, 50, correct = FALSE)$conf.int     # 0.011 0.135
+```
+
+## Para el informe
+"El apoyo es de 52 % (IC 95 %: 48 a 56). Los datos son compatibles con un empate y también con una mayoría clara."
+
+## Dónde leerlo
+- @lohr(2.5) para los intervalos de una muestra sorteada.
+- Rafi y Greenland (2020) proponen hablar de valores compatibles con los datos: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7528258" target="_blank" rel="noreferrer">el artículo es libre</a>.
+
+## Explícalo sin mirar
+1. Cómo se arma un intervalo probando valores uno por uno.
+1. Por qué 50 y 54 % tienen el mismo valor p si viste 52.
+1. Por qué dos intervalos que se cruzan pueden tener una diferencia clara.
+1. Por qué el del 99 % es más ancho.

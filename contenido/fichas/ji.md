@@ -1,0 +1,86 @@
+---
+en: chi-squared test
+simbolos: ["χ²", "X²"]
+alias: [ji cuadrado, chi cuadrada, chi2, chi cuadrado, prueba de independencia, tabla cruzada, tabla de contingencia, chi-square, "chisq.test", asociación entre categorías]
+preguntas: ["¿Dos preguntas de mi encuesta están relacionadas?", "¿Cómo pruebo un cruce de categorías?"]
+respuesta: "Compara lo que contaste con lo que esperarías si las dos preguntas no tuvieran relación, y junta todas las distancias en un número."
+formula: '\chi^2=\sum\frac{(O-E)^2}E'
+figura: ji
+calculadora: ji
+confunde:
+  - [independencia, "La independencia es la hipótesis. Chi cuadrado mide qué tan lejos quedaron tus datos."]
+  - [rao-scott, "En una encuesta por manzanas o con pesos, el chi cuadrado común exagera."]
+---
+## La idea
+Preguntaste a 200 mujeres y 200 hombres si apoyan una obra: 120 y 100 dicen que sí. ¿Hay relación con el sexo?
+
+**Lo esperado.** En total dijo que sí el 55 %. Si el sexo no importara, cada grupo tendría 110 síes. Es la regla de [[independencia|independencia]]: total de la fila por total de la columna, entre el total.
+
+**La distancia.** Para cada casilla, resta, eleva al cuadrado y divide entre lo esperado. Se divide porque 10 personas de más pesan mucho donde esperabas 20 y casi nada donde esperabas 2000.
+
+**El corte.** Si no hay relación, la suma sigue de cerca una curva conocida, la $\chi^2$, con (filas − 1) × (columnas − 1) grados de libertad. En una tabla de 2 por 2 hay uno solo: con los totales fijos, una casilla decide las demás. El corte al 5 % es $1.96^2=3.84$, y no es casualidad: en ese caso, $\chi^2$ es exactamente el cuadrado del $z$ que compara los dos porcentajes, si usas la proporción conjunta en el error estándar.
+
+## Un ejemplo resuelto
+Con esos datos, las cuatro casillas se alejan 10 de lo esperado:
+$$\chi^2=\frac{10^2}{110}+\frac{10^2}{90}+\frac{10^2}{110}+\frac{10^2}{90}=4.04$$
+El valor p es 0.044. Por el otro camino, $z=0.10/\sqrt{0.55\cdot0.45\,(2/200)}=2.01$, y $2.01^2=4.04$.
+
+## Problemas
+### Lo esperado
+De 300 encuestados, 120 son jóvenes y 90 usan el servicio. Si no hubiera relación, ¿cuántos jóvenes lo usarían?
+:::respuesta 36
+Correcto: 120 × 90/300.
+:::
+:::si 45
+Repartiste los 90 por mitades. Los jóvenes son el 40 %, no el 50.
+:::
+:::pista
+¿Qué parte del total usa el servicio?
+:::
+:::solución
+Lo usa el 30 % del total, y $0.30\cdot120=36$.
+:::
+### El doble de encuestas
+Repites la encuesta con el doble de gente y obtienes exactamente los mismos porcentajes. ¿Qué pasa con $\chi^2$?
+:::opciones
+- Se duplica :: Correcto. Cada distancia se duplica y al cuadrado da 4; lo esperado también se duplica, y $4/2=2$.
+- Queda igual, porque la relación es la misma :: La relación es la misma, pero hay más evidencia. $\chi^2$ mide evidencia, no fuerza.
+- Se multiplica por 4 :: Falta dividir entre lo esperado, que también creció.
+:::
+:::pista
+Mira qué le pasa a $(O-E)^2$ y qué le pasa a $E$.
+:::
+:::solución
+Se duplica. Por eso, junto al $\chi^2$, reporta siempre los porcentajes.
+:::
+### Grados de libertad
+Cruzas una pregunta de 4 respuestas con 3 regiones. ¿Cuántos grados de libertad tiene la prueba?
+:::respuesta 6
+Correcto: 3 × 2.
+:::
+:::si 12
+Ese es el número de casillas. Los totales ya fijan varias.
+:::
+:::pista
+(filas − 1) × (columnas − 1).
+:::
+:::solución
+$(4-1)(3-1)=6$.
+:::
+
+## Cuándo no vale
+- **Con casillas donde esperas menos de 5,** la curva no encaja bien. Junta categorías o baraja las etiquetas.
+- **En una encuesta por manzanas o con pesos,** el resultado sale inflado. Se corrige con [[rao-scott|Rao-Scott]].
+- **No dice cuál casilla es distinta** ni qué tan fuerte es la relación.
+
+## En R
+```r
+t <- matrix(c(120, 100, 80, 100), 2)
+chisq.test(t, correct = FALSE)     # X-squared = 4.04, p = 0.044
+```
+
+## Para el informe
+"Apoya la obra el 60 % de las mujeres y el 50 % de los hombres (χ² = 4.04, 1 gl, p = 0.044)."
+
+## Dónde leerlo
+@lohr(10.1) repasa la prueba con muestras sorteadas y @lohr(10.2) muestra qué cambia en una encuesta compleja.

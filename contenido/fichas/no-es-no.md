@@ -1,0 +1,74 @@
+---
+en: absence of evidence and equivalence testing
+simbolos: [TOST]
+alias: [no significativo, no hay diferencia, no salió significativo, equivalencia, prueba de equivalencia, ausencia de evidencia, TOST, equivalence test, efecto nulo]
+preguntas: ["No salió significativo, ¿puedo decir que no hay efecto?", "¿Cómo demuestro que dos grupos son iguales?"]
+respuesta: "Que no puedas descartar el cero no prueba que sea cero. Mira qué otros valores tampoco puedes descartar."
+formula: '-\Delta<\hat\delta\pm1.645\operatorname{SE}<\Delta'
+figura: no-es-no
+confunde:
+  - [poder, "El poder avisa antes si el estudio puede ver algo. Aquí ya tienes el resultado y decides qué escribir."]
+---
+## La idea
+Un intervalo de la diferencia va de $-1$ a 9 puntos. Incluye el cero, así que el resultado no es significativo. Pero también incluye 5 y 8, que serían enormes. Decir "no hay diferencia" elige uno de esos valores y calla los demás.
+
+**Hay tres respuestas posibles, no dos:** hay diferencia; si la hay, es tan chica que no importa; y no se sabe.
+
+Para dar la segunda, decide antes de mirar cuál es la diferencia más chica que cambiaría algo. Llámala $\Delta$. Si el intervalo del 90 % cabe entero entre $-\Delta$ y $\Delta$, puedes decir que una diferencia de ese tamaño queda descartada.
+
+**Por qué 90 y no 95.** Son dos pruebas, cada una al 5 %: que la diferencia no llega a $\Delta$ y que no baja de $-\Delta$. Cada una mira un solo lado y usa 1.645. Solo una de las dos puede ser una falsa alarma, porque la diferencia real no puede estar en los dos extremos a la vez. Por eso el 5 % se mantiene.
+
+## Un ejemplo resuelto
+Decidiste que menos de 3 puntos no importa. Encuentras una diferencia de 1, con error estándar de 1.2.
+$$1\pm1.645\cdot1.2\;\Rightarrow\;(-0.97,\;2.97)$$
+Cabe entre $-3$ y 3. Puedes escribir que, si hay diferencia, es menor de lo que importa.
+
+## Problemas
+### ¿Cabe?
+Lo más chico que importa son 4 puntos. Encuentras 1.5, con error estándar de 1.8. ¿Hasta dónde llega por arriba el intervalo del 90 %?
+:::respuesta 4.461 0.02
+Correcto. Pasa de 4, así que no puedes descartar una diferencia que importa.
+:::
+:::si 5.028
+Usaste el 1.96 del 95 %.
+:::
+:::si 3.3
+Sumaste un solo error estándar.
+:::
+:::pista
+$1.5+1.645\cdot1.8$.
+:::
+:::solución
+$1.5+2.961=4.461$. Tampoco es significativo: la respuesta honesta es que no se sabe.
+:::
+### Dos estudios que "no encontraron nada"
+El estudio A da un intervalo de $-0.4$ a 0.6. El B, de $-9$ a 12. Lo más chico que importa es 2. ¿Qué concluyes?
+:::opciones
+- A descarta efectos que importan y B no dice casi nada :: Correcto. Los dos incluyen el cero, y solo uno informa.
+- Los dos muestran que no hay efecto :: B es compatible con efectos de 10. Eso no es una ausencia.
+- Se contradicen :: Todo el intervalo de A está dentro del de B.
+:::
+:::pista
+¿Qué valores que importan quedan dentro de cada uno?
+:::
+:::solución
+A es un resultado preciso cercano a cero. B es un estudio demasiado chico.
+:::
+
+## Cuándo no vale
+- **Si eliges $\Delta$ después de ver el resultado,** siempre encontrarás uno que calce.
+- **No dice que la diferencia sea cero.** Dice que es menor que $\Delta$.
+- **Con muy poca gente no se llega nunca** a la segunda respuesta, aunque sea cierta.
+
+## En R
+```r
+d <- 1; ee <- 1.2
+d + c(-1, 1) * qnorm(0.95) * ee   # -0.97  2.97
+```
+
+## Para el informe
+"La diferencia fue de 1 punto (IC 90 %: −1.0 a 3.0). Los datos descartan diferencias de 3 puntos o más, el mínimo que consideramos relevante antes del estudio."
+
+## Dónde leerlo
+- Lakens (2017) explica la prueba de equivalencia paso a paso: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/" target="_blank" rel="noreferrer">el artículo es libre</a>.
+- Amrhein, Greenland y McShane (2019) hallaron esta mala lectura en 51 % de 791 artículos.

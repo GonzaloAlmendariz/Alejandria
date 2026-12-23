@@ -40,7 +40,8 @@ code{font:15px/1.5 var(--codigo)}
 .escena .b.dos{background:rgba(21,23,27,.12);color:var(--escena-tinta);border-color:transparent}
 .escena .b.dos[aria-pressed=true]{background:var(--escena-boton);border-color:var(--escena-tinta);box-shadow:inset 0 -4px 0 var(--escena-tinta)}
 .fila{display:flex;flex-wrap:wrap;gap:8px}
-.termino{font:inherit;background:var(--papel-2);border-radius:var(--radio);padding:0 4px;display:inline}
+.termino{font:inherit;background:var(--papel-2);border-radius:var(--radio);padding:0 4px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}.termino:hover{text-decoration:underline}
+.leer a{color:inherit;text-underline-offset:3px}
 .escena .termino{background:rgba(255,255,255,.5)}
 
 .cab{position:sticky;top:0;z-index:20;background:var(--papel);border-bottom:1px solid var(--linea)}
@@ -154,7 +155,7 @@ input[type=range]::-moz-range-track{height:4px;background:currentColor}input[typ
 .teorema.muestreo{background:var(--parte-muestreo)}.teorema.impacto{background:var(--parte-impacto)}.teorema.matematica{background:var(--parte-matematica)}
 .teorema .leer{margin-top:12px;max-width:760px}.teorema .termino{background:rgba(255,255,255,.2)}.teorema .leer ul li::before{background:#fff}
 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 48px;margin-top:32px}
-.tres>div{border-top:var(--filete) solid #fff;padding-top:12px}.tres .leer{margin-top:12px}.tres .ec{font-size:1.1em}
+.tres>div{border-top:var(--filete) solid #fff;padding-top:12px}.tres .leer{margin-top:12px}.tres .ec{font-size:1em}
 .leer table{border-collapse:collapse;width:100%;font-variant-numeric:lining-nums tabular-nums;font-size:18px;display:block;overflow-x:auto}
 .leer :is(th,td){padding:10px 20px 10px 0;border-bottom:1px solid var(--linea);font-weight:400;white-space:nowrap}
 .leer thead th{border-bottom:var(--filete) solid var(--tinta)}
