@@ -4,7 +4,12 @@ simbolos: [RM, logit, OR]
 alias: [regresión logística, logística, logit, probit, momios, razón de momios, odds ratio, odds, chances, razón de probabilidades, modelo de probabilidad lineal, variable dicotómica, variable binaria, efecto marginal, average marginal effect, ame]
 preguntas: ["¿Cómo hago una regresión si la respuesta es sí o no?", "¿Cómo interpreto una razón de momios?"]
 respuesta: "La logística dobla la recta para que la probabilidad no salga de 0 y 1. Ajústala así, y cuenta el resultado en puntos."
-formula: '\ln\frac p{1-p}=\alpha+\beta x'
+formula: |
+  $$\n{1}{\ln}\n{2}{\frac p{1-p}}=\n{3}{\alpha+\beta x}$$
+  1 arriba | estira la escala: ya no hay piso ni techo
+  2 abajo | los momios: cuántos sí por cada no
+  3 arriba | la recta de siempre
+  lee | la recta no predice la probabilidad, sino el logaritmo de sus momios.
 figura: si-no
 calculadora: si-no
 apuesta:
@@ -16,6 +21,13 @@ confunde:
   - [recta, "Con x de 0 y 1, la recta común ya da la diferencia de proporciones exacta."]
 ---
 ## Notación
+:::anota
+$$\frac{\n{1}{0.75}}{\n{2}{0.25}}=\n{3}{3}$$
+1 arriba | de cada cuatro, tres dicen que sí
+2 abajo | y una dice que no
+3 arriba | los momios: 3 sí por cada no
+:::
+
 - $p$ | **La probabilidad de un sí,** dado $x$. | $0.50$
 - $\dfrac p{1-p}$ | **Los momios.** Cuántos sí hay por cada no. | $1$
 - $\operatorname{logit}p=\ln\dfrac p{1-p}$ | **El logaritmo de los momios.** Va de menos infinito a infinito. | $0$
@@ -25,37 +37,69 @@ confunde:
 
 ## Definición y supuestos
 La **regresión logística** supone que
-$$\ln\frac p{1-p}=\alpha+\beta x\quad\Longleftrightarrow\quad p=\frac1{1+e^{-(\alpha+\beta x)}}$$
+$$\ln\frac p{1-p}=\alpha+\beta x$$
+que es lo mismo que
+:::anota
+$$p=\frac1{1+\n{1}{e^{-(\alpha+\beta x)}}}$$
+1 abajo | siempre positivo: $p$ nunca se sale de 0 y 1
+:::
+
 y que cada respuesta es un sí o un no con esa probabilidad, independiente de las demás.
 
 Los coeficientes se eligen por **máxima verosimilitud**: los que hacen más probable lo que se observó. No hay fórmula cerrada, y el programa los busca por aproximaciones. Cómo lo hace se ve en el [[maximo-curva|capítulo 20]].
 
 ## Teorema
 ### a. Lo que multiplica
-Subir $x$ en 1 multiplica los momios por $e^\beta$, sea cual sea $x$.
+:::anota
+$$\frac{p_1}{1-p_1}=\n{1}{e^\beta}\cdot\n{2}{\frac{p_0}{1-p_0}}$$
+1 arriba | el mismo número, partas de donde partas
+2 abajo | los momios antes de subir $x$ en 1
+:::
 ### b. Lo que cambia en puntos
 Con $r=e^\beta$,
-$$p_1-p_0=\frac{p_0(1-p_0)(r-1)}{1+p_0(r-1)}$$
-Depende de $p_0$: es casi nada cerca de 0 y de 1.
+
+:::anota
+$$p_1-p_0=\frac{\n{1}{p_0(1-p_0)}(r-1)}{1+p_0(r-1)}$$
+1 arriba | grande en el medio, casi nada en las puntas
+:::
+
+Depende de $p_0$.
 ### c. Qué se puede promediar
 Si dos grupos pesan $W_1$ y $W_2$ y $x$ se reparte igual en los dos, la diferencia en puntos del total es el promedio, con esos pesos, de las diferencias de cada grupo. La razón de momios no cumple eso.
 
 ## Demostración
 ### 1. Restar logaritmos
-$$\ln\frac{p_1}{1-p_1}-\ln\frac{p_0}{1-p_0}=\bigl[\alpha+\beta(x+1)\bigr]-[\alpha+\beta x]=\beta$$
-Una resta de logaritmos es el logaritmo de un cociente. Eleva $e$ a los dos lados. **Queda probado (a).**
+:::anota
+$$\begin{aligned}&\n{1}{\ln\frac{p_1}{1-p_1}-\ln\frac{p_0}{1-p_0}}\\[6pt]&\quad=\n{2}{\bigl[\alpha+\beta(x+1)\bigr]-[\alpha+\beta x]}=\beta\end{aligned}$$
+1 arriba | restar logaritmos es dividir los momios
+2 abajo | se cancela todo, menos un $\beta$
+:::
+
+Eleva $e$ a los dos lados. **Queda probado (a).**
 :::usa log
 $\ln a-\ln b=\ln(a/b)$, y $e^{\ln c}=c$.
 :::
 ### 2. Volver a probabilidades
-Los nuevos momios son $r\,\dfrac{p_0}{1-p_0}$. Unos momios $m$ corresponden a $p=\tfrac m{1+m}$:
-$$p_1=\frac{r\,p_0}{1-p_0+r\,p_0}=\frac{r\,p_0}{1+p_0(r-1)}$$
+Los nuevos momios son $r\,\dfrac{p_0}{1-p_0}$. La probabilidad es la parte de los sí entre todos:
+:::anota
+$$p_1=\frac{\n{1}{r\,p_0}}{\n{2}{1-p_0}+r\,p_0}=\frac{r\,p_0}{1+p_0(r-1)}$$
+1 arriba | los sí, multiplicados por $r$
+2 abajo | los no, que siguen igual
+:::
+
 Resta $p_0$ y junta sobre el mismo denominador. Arriba queda $rp_0-p_0-p_0^2(r-1)=p_0(1-p_0)(r-1)$. **Queda probado (b).**
 :::cuenta Con $r=9$
 Desde 0.10: $\dfrac{0.09\cdot8}{1.8}=0.40$. Desde 0.50: $\dfrac{0.25\cdot8}5=0.40$. Desde 0.98: $\dfrac{0.0196\cdot8}{8.84}=0.018$.
 :::
 ### 3. Promediar
-En el total, la proporción con $x=1$ es $W_1p_{11}+W_2p_{12}$, y con $x=0$, $W_1p_{01}+W_2p_{02}$. La resta es $W_1(p_{11}-p_{01})+W_2(p_{12}-p_{02})$. Para los momios basta un contraejemplo.
+En el total, la proporción con $x=1$ es $W_1p_{11}+W_2p_{12}$, y con $x=0$, $W_1p_{01}+W_2p_{02}$. La resta es
+:::anota
+$$\n{1}{W_1(p_{11}-p_{01})}+\n{2}{W_2(p_{12}-p_{02})}$$
+1 arriba | los puntos del grupo 1, con su peso
+2 abajo | los del grupo 2, con el suyo
+:::
+
+Para los momios basta un contraejemplo.
 :::cuenta El contraejemplo
 Grupo 1: de 10 a 50 %. Grupo 2: de 50 a 90 %. En los dos, momios por 9. En el total, de 30 a 70 %: $\bigl(\tfrac73\bigr)^2=5.4$.
 :::
@@ -70,8 +114,11 @@ Agregar una variable que no tiene relación con $x$ cambia la razón de momios, 
 ## Un ejemplo resuelto
 Una logística para "votó en la última elección" da $\alpha=-1.2$ y un coeficiente de 0.7 para recibir una visita.
 
-**Sin visita.** $p_0=\dfrac1{1+e^{1.2}}=0.231$.
-**Con visita.** $p_1=\dfrac1{1+e^{0.5}}=0.378$.
+:::anota
+$$p_0=\frac1{1+\n{1}{e^{1.2}}}=0.231\qquad p_1=\frac1{1+\n{2}{e^{0.5}}}=0.378$$
+1 abajo | sin visita: solo $\alpha$
+2 abajo | con visita: $-1.2+0.7=-0.5$
+:::
 
 - **Razón de momios:** $e^{0.7}=2.01$. "Los momios se duplican."
 - **En puntos:** 14.6 más. "De cada 100 personas visitadas, votan 15 más."
@@ -97,7 +144,12 @@ Eso son los nuevos momios. Falta pasarlos a probabilidad.
 Momios de 0.25. Por 3 son 0.75. Y $m/(1+m)$.
 :::
 :::solución
-$0.75/1.75=0.429$.
+:::anota
+$$\n{1}{0.25}\cdot\n{2}{3}=0.75\qquad\frac{0.75}{\n{3}{1.75}}=0.429$$
+1 arriba | 20 sí por cada 80 no
+2 abajo | la razón de momios
+3 abajo | 0.75 sí, más un no
+:::
 :::
 ### La razón de momios de una tabla
 De 200 mujeres, 120 dicen que sí. De 200 hombres, 80. ¿Cuánto vale la razón de momios de mujeres contra hombres?
@@ -111,7 +163,11 @@ Esa es la de proporciones, 60 entre 40.
 $\dfrac{120/80}{80/120}$.
 :::
 :::solución
-$1.5/0.667=2.25$.
+:::anota
+$$\frac{\n{1}{120/80}}{\n{2}{80/120}}=\frac{1.5}{0.667}=2.25$$
+1 arriba | mujeres: 120 sí, 80 no
+2 abajo | hombres: 80 sí, 120 no
+:::
 :::
 ### ¿Qué se escribe?
 En una encuesta el 85 % aprueba. Entre los que recibieron información, la razón de momios es 2. ¿Qué frase es correcta?
@@ -167,7 +223,11 @@ svyglm(voto ~ visita + edad, design = d, family = quasibinomial())
 ```
 
 ## Para el informe
-"La visita elevó la participación en 14.6 puntos porcentuales, de 23.1 a 37.8 % (razón de momios de 2.0)."
+:::anota
+"La visita elevó la participación {1:en 14.6 puntos porcentuales}, de 23.1 a 37.8 % ({2:razón de momios de 2.0})."
+1 arriba | lo que entiende cualquiera
+2 abajo | para quien quiera rehacer la cuenta
+:::
 
 ## De vuelta a Lohr
 @lohr(11.5) hace la logística con encuestas complejas y muestra por qué el error común no sirve.

@@ -4,7 +4,13 @@ simbolos: ["γδ", "γ", "δ"]
 alias: [sesgo por variable omitida, omitted variable bias, ovb, confusión, confusor, confounder, variable de confusión, endogeneidad, correlación espuria, causalidad, tercera variable, correlación no es causalidad]
 preguntas: ["¿Qué pasa si falta una variable en la regresión?", "¿Hacia dónde se equivoca mi coeficiente?"]
 respuesta: "Si falta algo que se mueve con x y también mueve a y, el coeficiente de x se queda con una parte que no le toca."
-formula: 'b_{\text{corta}}=\hat\beta+\hat\gamma\,\hat\delta'
+formula: |
+  $$\n{1}{b_{\text{corta}}}=\n{2}{\hat\beta}+\n{3}{\hat\gamma}\,\n{4}{\hat\delta}$$
+  1 arriba | lo que sale si falta $z$
+  2 abajo | lo que saldría con $z$
+  3 arriba | cuánto mueve $z$ a $y$
+  4 abajo | cuánto va $z$ con $x$
+  lee | el coeficiente sale con lo suyo más lo que se cuela por la variable que falta.
 figura: sombra
 calculadora: omitida
 ejercicios: [c08-omitida-19]
@@ -25,25 +31,46 @@ Con las cuatro casas de [[residuos|la ficha anterior]].
 - $\hat\gamma\hat\delta$ | **Lo que se cuela.** | $1$
 
 ## Definición y supuestos
+:::boceto caminos 1
+
 Hay dos regresiones con las mismas personas:
-$$\text{larga: }y=\hat\alpha+\hat\beta x+\hat\gamma z+e$$
-$$\text{corta: }y=a+b_{\text{corta}}\,x+e'$$
+:::anota
+$$\begin{aligned}\text{larga: }y&=\hat\alpha+\hat\beta x+\n{1}{\hat\gamma z}+e\\[10pt]\text{corta: }y&=a+\n{2}{b_{\text{corta}}\,x}+e'\end{aligned}$$
+1 arriba | la corta deja esto fuera
+2 abajo | y aquí se mete una parte
+:::
 
 La igualdad (a) es aritmética y no supone nada. Para (b), que habla de sesgo, se supone además un modelo: $Y=\alpha+\beta x+\gamma z+\varepsilon$, donde $\beta$ es lo que quieres y el promedio de $\varepsilon$ es cero para cualquier $x$ y $z$.
 
 ## Teorema
 ### a. Corta es larga más lo que se cuela
-$$b_{\text{corta}}=\hat\beta+\hat\gamma\,\hat\delta$$
+:::anota
+$$b_{\text{corta}}=\n{1}{\hat\beta}+\n{2}{\hat\gamma\,\hat\delta}$$
+1 arriba | entre casas de la misma zona
+2 abajo | lo que se cuela por no mirar la zona
+:::
+
 ### b. El sesgo
 Bajo el modelo, con $x$ y $z$ dados,
-$$E(b_{\text{corta}})=\beta+\gamma\,\hat\delta$$
+
+:::anota
+$$E(b_{\text{corta}})=\n{1}{\beta}+\n{2}{\gamma\,\hat\delta}$$
+1 arriba | lo que quieres saber
+2 abajo | el sesgo: no hay ninguna $n$ que lo achique
+:::
+
 ### c. El signo
 El signo del sesgo es el de $\gamma$ por el de $\hat\delta$.
 
 ## Demostración
 ### 1. La pendiente respeta sumas
 La pendiente de cualquier columna $w$ sobre $x$ es
-$$P(w)=\frac{\sum u_iw_i}{\sum u_i^2},\qquad u_i=x_i-\bar x$$
+
+:::anota
+$$P(w)=\frac{\sum \n{1}{u_i}w_i}{\sum u_i^2},\qquad u_i=x_i-\bar x$$
+1 arriba | pesos fijos: dependen solo de $x$
+:::
+
 Es una suma con pesos fijos. Entonces $P(cw+dw')=cP(w)+dP(w')$.
 :::usa recta
 $b=\sum u_iy_i/\sum u_i^2$.
@@ -57,13 +84,27 @@ $b=\sum u_iy_i/\sum u_i^2$.
 Paso 1: $\sum e_iw_i=0$ para cada variable incluida.
 :::
 ### 3. Aplicarla a la larga
-$$\begin{aligned}b_{\text{corta}}&=P(y)\\&=\hat\alpha P(1)+\hat\beta P(x)+\hat\gamma P(z)+P(e)\\&=\hat\beta+\hat\gamma\hat\delta\end{aligned}$$
-**Queda probado (a).**
+La corta es $P(y)$, y $y$ es la suma de la larga:
+:::anota
+$$b_{\text{corta}}=\hat\alpha\n{1}{P(1)}+\hat\beta\n{2}{P(x)}+\hat\gamma\n{3}{P(z)}+\n{4}{P(e)}$$
+1 arriba | cero
+2 abajo | uno
+3 arriba | $\hat\delta$
+4 abajo | cero
+:::
+
+Queda $\hat\beta+\hat\gamma\hat\delta$. **Queda probado (a).**
 :::cuenta Las cuatro casas
 $1+8\cdot0.125=2$.
 :::
 ### 4. El sesgo
-Aplica $P$ al modelo en vez de a la larga: $b_{\text{corta}}=\beta+\gamma\hat\delta+P(\varepsilon)$. Con $x$ y $z$ dados, $P(\varepsilon)$ es una suma con pesos fijos de cosas con promedio cero. **Queda probado (b).** (c) es el signo de un producto.
+Aplica $P$ al modelo en vez de a la larga:
+:::anota
+$$b_{\text{corta}}=\beta+\gamma\hat\delta+\n{1}{P(\varepsilon)}$$
+1 abajo | cambia con la muestra; en promedio, cero
+:::
+
+Con $x$ y $z$ dados, $P(\varepsilon)$ es una suma con pesos fijos de cosas con promedio cero. **Queda probado (b).** (c) es el signo de un producto.
 :::usa esperanza
 Las constantes salen y la esperanza de una suma es la suma.
 :::
@@ -79,6 +120,15 @@ Quienes ven noticias confían 6 puntos más en la municipalidad. Sospechas del i
 **2. ¿Mueve la confianza?** Aquí hay que pensar.
 - Si los interesados confían 10 puntos más, se cuelan $0.30\cdot10=3$. Quedan 3 de los 6.
 - Si confían 10 menos, se cuelan −3. La diferencia limpia sería 9.
+
+La primera, por partes:
+:::anota
+$$\n{1}{6}-\n{2}{0.30}\cdot\n{3}{10}=\n{4}{3}$$
+1 arriba | lo que viste
+2 abajo | $\delta$: los interesados de más entre quienes ven noticias
+3 arriba | $\gamma$: lo que un interesado confía de más
+4 abajo | lo que queda para las noticias
+:::
 
 **3. ¿Qué haría falta para borrarlo todo?** Que $\gamma\delta=6$. Con $\delta=0.30$, los interesados tendrían que confiar 20 puntos más. ¿Lo crees posible?
 
@@ -107,7 +157,11 @@ Hay que dividir entre 0.3, no multiplicar.
 $0.10=0.25+\hat\gamma\cdot0.3$.
 :::
 :::solución
-$-0.15/0.3=-0.5$.
+:::anota
+$$\hat\gamma=\frac{\n{1}{0.10-0.25}}{\n{2}{0.3}}=-0.5$$
+1 arriba | corta menos larga: lo que se coló
+2 abajo | $\hat\delta$
+:::
 :::
 ### Reforzamiento
 Los alumnos que van a reforzamiento sacan peores notas. Van, sobre todo, quienes ya tenían notas bajas. ¿Qué le pasa al coeficiente de reforzamiento si falta la nota previa?
@@ -169,7 +223,11 @@ c(corta, larga["x"] + larga["z"] * delta)     # 2 2
 ```
 
 ## Para el informe
-"No se midió el interés en la política. Si los interesados ven más noticias y confían más, la asociación reportada está sobrestimada."
+:::anota
+"No se midió {1:el interés en la política}. Si {2:los interesados ven más noticias y confían más}, la asociación reportada está sobrestimada."
+1 arriba | lo que falta
+2 abajo | más por más: sale de más
+:::
 
 ## Dónde leerlo
 - @lohr(11.4) discute qué se puede concluir de una regresión con datos de encuesta.

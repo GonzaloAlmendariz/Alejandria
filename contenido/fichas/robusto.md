@@ -4,7 +4,11 @@ simbolos: [HC, "σᵢ²"]
 alias: [error robusto, errores robustos, robust, heterocedasticidad, heteroskedasticity, homocedasticidad, huber white, eicker white, sándwich, hc1, hc2, hc3, vce robust, estimatr, lm_robust]
 preguntas: ["¿Cuándo uso errores robustos?", "¿Qué pasa si un grupo es más disperso que otro?"]
 respuesta: "La fórmula común supone que todos se dispersan igual alrededor de la recta. La robusta usa la dispersión que ve en cada caso."
-formula: '\widehat{\operatorname{EE}}(b)=\frac{\sqrt{\sum u_i^2e_i^2}}{\sum u_i^2}'
+formula: |
+  $$\widehat{\operatorname{EE}}(b)=\frac{\sqrt{\sum u_i^2\n{1}{e_i^2}}}{\n{2}{\sum u_i^2}}$$
+  1 arriba | cuánto se apartó de la recta este caso, no el promedio
+  2 abajo | cuánto varía $x$ en total
+  lee | cada caso aporta lo que él se apartó, y más si su $x$ está en una punta.
 figura: abanico
 calculadora: robusto
 apuesta:
@@ -16,6 +20,12 @@ confunde:
   - [error-estandar, "Es la misma idea, aplicada a una pendiente."]
 ---
 ## Notación
+:::anota
+$$\n{1}{\sigma}_{\n{2}{i}}^2$$
+1 arriba | sigma: cuánto se dispersa
+2 abajo | la $i$: cada caso puede tener la suya
+:::
+
 - $Y_i=\alpha+\beta x_i+\varepsilon_i$ | **El modelo.** |
 - $u_i=x_i-\bar x$ | **La distancia de $x$ a su promedio.** |
 - $\sigma_i^2=V(\varepsilon_i)$ | **Cuánto se dispersa el caso $i$.** Puede ser distinta para cada uno. | $1$ y $9$
@@ -32,20 +42,41 @@ El **error común** agrega un tercero: todas las $\sigma_i^2$ son iguales. El **
 
 ## Teorema
 ### a. La varianza de la pendiente
-$$V(b)=\frac{\sum u_i^2\sigma_i^2}{\bigl(\sum u_i^2\bigr)^2}$$
+:::anota
+$$V(b)=\frac{\sum u_i^2\n{1}{\sigma_i^2}}{\n{2}{\bigl(\sum u_i^2\bigr)^2}}$$
+1 arriba | la dispersión de cada caso
+2 abajo | si $x$ varía más, la pendiente tiembla menos
+:::
+
 Si todas las $\sigma_i^2$ son iguales, queda $\sigma^2/\sum u_i^2$.
 ### b. Dos grupos
 Si $x$ vale 0 o 1,
-$$V(b)=\frac{\sigma_1^2}{n_1}+\frac{\sigma_0^2}{n_0}$$
+
+:::anota
+$$V(b)=\frac{\sigma_1^2}{\n{1}{n_1}}+\frac{\sigma_0^2}{\n{2}{n_0}}$$
+1 abajo | el grupo 1, entre los suyos
+2 abajo | el grupo 0, entre los suyos
+:::
+
 La fórmula común apunta a
-$$\bar\sigma^2\Bigl(\frac1{n_1}+\frac1{n_0}\Bigr)=\frac{\sigma_1^2}{n_0}+\frac{\sigma_0^2}{n_1}$$
+
+:::anota
+$$\bar\sigma^2\Bigl(\frac1{n_1}+\frac1{n_0}\Bigr)=\frac{\sigma_1^2}{\n{1}{n_0}}+\frac{\sigma_0^2}{\n{2}{n_1}}$$
+1 abajo | el grupo 1, entre los del otro
+2 abajo | y el otro, entre los del 1
+:::
+
 ### c. El robusto
 Reemplaza $\sigma_i^2$ por $e_i^2$. Con dos grupos da
 $$\frac{n_1-1}{n_1}\cdot\frac{s_1^2}{n_1}+\frac{n_0-1}{n_0}\cdot\frac{s_0^2}{n_0}$$
 
 ## Demostración
 ### 1. La pendiente es una suma con pesos
-$$b=\frac{\sum u_iY_i}{\sum u_i^2}=\beta+\frac{\sum u_i\varepsilon_i}{\sum u_i^2}$$
+:::anota
+$$b=\frac{\sum u_iY_i}{\sum u_i^2}=\beta+\n{1}{\frac{\sum u_i\varepsilon_i}{\sum u_i^2}}$$
+1 abajo | lo que falla: azares con pesos fijos
+:::
+
 porque $\sum u_i=0$ y $\sum u_ix_i=\sum u_i^2$.
 :::usa recta
 La fórmula de $b$.
@@ -60,12 +91,25 @@ $u_i^2$ es grande en los extremos de $x$. Si los más dispersos están ahí, el 
 :::
 ### 3. Dos grupos
 Llama $p=n_1/n$. $u$ vale $1-p=n_0/n$ en el grupo 1 y $-p=-n_1/n$ en el otro. Entonces
-$$\sum u_i^2=n_1\frac{n_0^2}{n^2}+n_0\frac{n_1^2}{n^2}=\frac{n_1n_0}n$$
+
+:::anota
+$$\sum u_i^2=\n{1}{n_1\frac{n_0^2}{n^2}}+\n{2}{n_0\frac{n_1^2}{n^2}}=\n{3}{\frac{n_1n_0}n}$$
+1 arriba | grupo 1: son $n_1$, a distancia $n_0/n$
+2 abajo | grupo 0: son $n_0$, a distancia $n_1/n$
+3 arriba | porque $n_0+n_1=n$
+:::
+
 $$\sum u_i^2\sigma_i^2=\frac{n_1n_0^2\sigma_1^2+n_0n_1^2\sigma_0^2}{n^2}$$
 Divide lo segundo entre el cuadrado de lo primero: $\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_0^2}{n_0}$.
 ### 4. Los papeles cambiados
 La fórmula común usa la varianza promedio, $\bar\sigma^2=\tfrac{n_1\sigma_1^2+n_0\sigma_0^2}n$, por $\tfrac n{n_1n_0}$:
-$$\frac{n_1\sigma_1^2+n_0\sigma_0^2}{n_1n_0}=\frac{\sigma_1^2}{n_0}+\frac{\sigma_0^2}{n_1}$$
+
+:::anota
+$$\frac{\n{1}{n_1\sigma_1^2}+n_0\sigma_0^2}{n_1n_0}=\frac{\sigma_1^2}{\n{2}{n_0}}+\frac{\sigma_0^2}{n_1}$$
+1 arriba | esta $n_1$ se cancela con la de abajo
+2 abajo | y queda la del otro grupo
+:::
+
 **Queda probado (b).** La fórmula común divide la varianza de cada grupo entre el tamaño **del otro**. Si los grupos son del mismo tamaño, da igual.
 :::cuenta 40 y 360
 Verdadera: $\tfrac9{40}+\tfrac1{360}=0.228$, error 0.48. Común: $\tfrac9{360}+\tfrac1{40}=0.05$, error 0.22.
@@ -79,9 +123,21 @@ Por el factor $\tfrac{n_g-1}{n_g}$. Las versiones HC1, HC2 y HC3 lo corrigen. Co
 ## Un ejemplo resuelto
 Un piloto con 50 beneficiarios y 450 no beneficiarios. El ahorro mensual tiene desviación de 200 entre los primeros y de 80 entre los demás. La diferencia es de 60 soles.
 
-**Con el error común:** $\sqrt{\dfrac{200^2}{450}+\dfrac{80^2}{50}}=\sqrt{88.9+128}=14.7$. El cociente $60/14.7$ es 4.1. Parece indiscutible.
+:::anota
+$$\text{Común: }\sqrt{\frac{200^2}{\n{1}{450}}+\frac{80^2}{\n{2}{50}}}=\sqrt{88.9+128}=14.7$$
+1 abajo | los muy dispersos, entre los que son muchos
+2 abajo | y los parejos, entre los que son pocos
+:::
 
-**Con el robusto:** $\sqrt{\dfrac{200^2}{50}+\dfrac{80^2}{450}}=\sqrt{800+14.2}=28.5$. El cociente es 2.1. Hay efecto, con un intervalo del doble de ancho: de 4 a 116 soles.
+El cociente $60/14.7$ es 4.1. Parece indiscutible.
+
+:::anota
+$$\text{Robusto: }\sqrt{\frac{200^2}{\n{1}{50}}+\frac{80^2}{450}}=\sqrt{\n{2}{800}+14.2}=28.5$$
+1 abajo | cada grupo, con su propio tamaño
+2 arriba | casi toda la duda viene del grupo chico
+:::
+
+El cociente es 2.1. Hay efecto, con un intervalo del doble de ancho: de 4 a 116 soles.
 
 La diferencia de 60 no cambió. **El coeficiente es el mismo. Cambia cuánto le crees.**
 
@@ -98,7 +154,11 @@ Ese es el común. Divide cada varianza entre el tamaño de su propio grupo.
 $\tfrac1{40}+\tfrac9{360}$.
 :::
 :::solución
-$\sqrt{0.025+0.025}=0.224$.
+:::anota
+$$\sqrt{\n{1}{\tfrac1{40}}+\n{2}{\tfrac9{360}}}=\sqrt{0.025+0.025}=0.224$$
+1 arriba | pocos, y parejos
+2 abajo | muchos, y dispersos
+:::
 :::
 ### Grupos iguales
 Dos grupos de 200, con desviaciones de 1 y 3. ¿Por cuánto se equivoca la fórmula común?
@@ -163,7 +223,11 @@ sqrt(sum(u^2 * e^2)) / sum(u^2)
 ```
 
 ## Para el informe
-"Se reportan errores estándar robustos a dispersión desigual (HC2)."
+:::anota
+"Se reportan errores estándar {1:robustos a dispersión desigual} ({2:HC2})."
+1 arriba | no supone que todos se dispersan igual
+2 abajo | cuál de las versiones
+:::
 
 ## De vuelta a Lohr
 @lohr(11.2) no supone dispersión pareja: calcula el error de la regresión a partir de cómo se sorteó la muestra. Con sorteo simple y pocos casos respecto de la población, el resultado se parece mucho a este.

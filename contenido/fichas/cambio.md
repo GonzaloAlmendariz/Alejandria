@@ -4,7 +4,11 @@ simbolos: ["|dx/dy|"]
 alias: [cambio de variable, transformación de una variable, densidad del logaritmo, lognormal, distribución lognormal, jacobiano, transformar una densidad]
 preguntas: ["¿Cómo cambia una densidad cuando transformo la variable?"]
 respuesta: "La probabilidad de cada tramo no cambia, pero el tramo se estira o se encoge. La altura se corrige con cuánto se estiró."
-formula: 'f_Y(y)=f_X(x)\,\Bigl|\frac{dx}{dy}\Bigr|'
+formula: |
+  $$\n{1}{f_Y(y)}=\n{2}{f_X(x)}\,\n{3}{\Bigl|\frac{dx}{dy}\Bigr|}$$
+  1 arriba | la altura en la escala nueva
+  2 abajo | la altura en la escala vieja, en el mismo punto
+  3 arriba | cuánto de la vieja cabe en un paso de la nueva
 figura: cambio
 confunde:
   - [delta, "El método delta transforma el error de un estimador con una recta. Aquí se transforma toda la densidad, exacta."]
@@ -13,13 +17,28 @@ confunde:
 Pasas el ingreso a logaritmo. Las mismas personas quedan en otra escala: el tramo de 1000 a 2000 soles y el de 10 000 a 20 000 ahora miden igual.
 
 En cada tramo hay la misma gente que antes:
-$$f_Y(y)\,|dy|=f_X(x)\,|dx|$$
+:::anota
+$$\n{1}{f_Y(y)}\,\n{2}{|dy|}=\n{3}{f_X(x)\,|dx|}$$
+1 arriba | altura nueva
+2 abajo | ancho nuevo; las barras quitan el signo
+3 arriba | la misma gente, en la escala vieja
+lee | altura por ancho da lo mismo antes y después.
+:::
 Divide entre $|dy|$ y sale la fórmula. Si la transformación estira el tramo, la densidad baja. Si lo encoge, sube.
 
 ## Demostración
 Sea $Y=g(X)$ con $g$ creciente, y $x=g^{-1}(y)$. Entonces
-$$F_Y(y)=P(g(X)\le y)=P(X\le x)=F_X(x)$$
-Deriva respecto de $y$ con la cadena: $f_Y(y)=f_X(x)\cdot\dfrac{dx}{dy}$.
+:::anota
+$$\begin{aligned}F_Y(y)&=\n{1}{P(g(X)\le y)}\\[16pt]&=\n{2}{P(X\le x)}\\[16pt]&=F_X(x)\end{aligned}$$
+1 derecha | quedar debajo en la escala nueva
+2 derecha | son las mismas personas en la vieja
+:::
+Deriva respecto de $y$ con la cadena:
+:::anota
+$$f_Y(y)=\n{1}{f_X(x)}\cdot\n{2}{\frac{dx}{dy}}$$
+1 arriba | la derivada de $F_X$, lo de afuera
+2 abajo | la derivada de $x$, lo de adentro
+:::
 
 Si $g$ es decreciente, $F_Y(y)=1-F_X(x)$, sale un signo menos y $\tfrac{dx}{dy}$ es negativa. Con el valor absoluto, la fórmula es la misma. **Queda probado.**
 :::usa densidad
@@ -28,8 +47,13 @@ La derivada de la acumulada es la densidad.
 
 ## Un ejemplo resuelto
 **De una densidad que crece a una plana.** $f_X(x)=2x$ entre 0 y 1, y $Y=X^2$.
-1. Al revés: $x=\sqrt y$, con derivada $\dfrac1{2\sqrt y}$.
-1. $f_Y(y)=2\sqrt y\cdot\dfrac1{2\sqrt y}=1$.
+Al revés, $x=\sqrt y$, con derivada $\dfrac1{2\sqrt y}$.
+:::anota
+$$f_Y(y)=\n{1}{2\sqrt y}\cdot\n{2}{\frac1{2\sqrt y}}=\n{3}{1}$$
+1 arriba | $2x$, escrito con $y$
+2 abajo | cuánto se estiró el tramo
+3 arriba | pareja: la misma altura en todas partes
+:::
 
 $Y$ es uniforme. Siempre pasa cuando transformas con la propia acumulada, porque $F_X(x)=x^2$.
 
@@ -40,6 +64,12 @@ $Y$ es uniforme. Siempre pasa cuando transformas con la propia acumulada, porque
 | Lo más frecuente, $e^{7-0.64}$ | 578 |
 | Mediana, $e^7$ | 1097 |
 | Promedio, $e^{7+0.32}$ | 1510 |
+
+:::anota
+$$\n{1}{e^{7}}=1097\qquad e^{7\n{2}{+0.32}}=1510$$
+1 arriba | deshace el logaritmo: la mediana
+2 abajo | la mitad de $0.8^2$: lo que suben los ingresos muy altos
+:::
 
 La mediana pasa por la transformación sin cambiar de lugar: quien está al medio sigue al medio. El promedio, no. Por eso $e$ elevado al promedio de los logaritmos **no** es el ingreso promedio.
 
@@ -56,7 +86,11 @@ Falta el 2 del denominador: $1/(2\sqrt y)$.
 $1/(2\sqrt{0.25})$.
 :::
 :::solución
-$1/(2\cdot0.5)=1$.
+:::anota
+$$\n{1}{1}\cdot\frac1{2\,\n{2}{\sqrt{0.25}}}=\frac1{2\cdot0.5}=1$$
+1 arriba | la altura de $X$, que es pareja
+2 abajo | el punto en la escala vieja: 0.5
+:::
 :::
 ### ¿Qué se conserva?
 El promedio del logaritmo del gasto es 6.2, y su distribución es simétrica. ¿Qué es $e^{6.2}=493$?

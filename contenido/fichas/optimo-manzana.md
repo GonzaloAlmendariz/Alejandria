@@ -4,7 +4,11 @@ simbolos: ["b*", "g(b)"]
 alias: [óptimo por manzana, encuestas por manzana con derivadas, costo por encuesta efectiva, función de costo, diseño óptimo, presupuesto de campo]
 preguntas: ["¿De dónde sale la fórmula de encuestas por manzana?", "¿Cuánto cuesta equivocarse en el óptimo?"]
 respuesta: "Pocas por manzana gastan en viajes y muchas repiten vecinos parecidos. Lo mejor está donde un exceso compensa al otro."
-formula: 'b^*=\sqrt{\frac{c_1}{c_2}\cdot\frac{1-\rho}\rho}'
+formula: |
+  $$\n{1}{b^*}=\sqrt{\n{2}{\frac{c_1}{c_2}}\cdot\n{3}{\frac{1-\rho}\rho}}$$
+  1 arriba | cuántas encuestas hacer en cada manzana
+  2 abajo | viaje caro: aprovecha y haz más
+  3 arriba | vecinos parecidos: haz menos, repiten lo mismo
 figura: optimo-manzana
 calculadora: optimo-manzana
 apuesta:
@@ -22,9 +26,23 @@ confunde:
 - $\text{deff}$ | **Efecto de diseño,** $1+(b-1)\rho$. | 1.8
 - $g(b)$ | **Soles por encuesta efectiva.** | 36
 
+:::anota
+$$\text{deff}=\n{1}{1}+\n{2}{(b-1)}\,\n{3}{\rho}$$
+1 arriba | una encuesta sola no repite a nadie
+2 abajo | los vecinos que ya visitaste ahí
+3 arriba | cuánto repite cada uno
+:::
+
 ## Definición y supuestos
 Una **encuesta efectiva** vale lo que una de muestra simple. Con $c$ manzanas y $b$ encuestas en cada una hay $cb/\text{deff}$ efectivas, y se gastan $c(c_1+c_2b)$ soles. Dividiendo, la $c$ se cancela:
-$$g(b)=\frac{(c_1+c_2b)\,\bigl[1+(b-1)\rho\bigr]}b$$
+:::anota
+$$g(b)=\frac{(\n{1}{c_1}+\n{2}{c_2b})\,\n{3}{\bigl[1+(b-1)\rho\bigr]}}{\n{4}{b}}$$
+1 arriba | llegar, una vez
+2 arriba | las encuestas, una por una
+3 arriba | el castigo por preguntar a vecinos parecidos
+4 abajo | repartido entre las que hiciste
+lee | lo que cuesta una manzana, agrandado por lo que se repite, entre las encuestas que trajiste.
+:::
 Lo que se minimiza es $g$. Con un presupuesto fijo, el $b$ que la hace más chica da la mayor precisión.
 
 Supuestos: manzanas parecidas en tamaño, el mismo $b$ en todas, $0<\rho<1$ y una población mucho más grande que la muestra.
@@ -36,18 +54,31 @@ $$b^*=\sqrt{\frac{c_1}{c_2}\cdot\frac{1-\rho}\rho}$$
 $g$ baja antes de $b^*$ y sube después.
 ### c. Equivocarse un poco cuesta poco
 Si usas $k$ veces el óptimo, la parte del costo que depende de $b$ se multiplica por
-$$\frac12\Bigl(k+\frac1k\Bigr)$$
+:::anota
+$$\frac12\Bigl(\n{1}{k}+\n{2}{\frac1k}\Bigr)$$
+1 arriba | la parte del parecido crece $k$ veces
+2 abajo | la de los viajes se achica $k$ veces
+:::
 
 ## Demostración
 ### 1. Separar en sumandos
 Abre el producto y divide entre $b$:
-$$g(b)=\underbrace{c_1\rho+c_2(1-\rho)}_{K}+\frac{\overbrace{c_1(1-\rho)}^{A}}b+\overbrace{c_2\rho}^{B}\,b$$
-$A/b$ son los viajes, que bajan. $Bb$ es el parecido, que sube.
+:::anota
+$$g(b)=\n{1}{c_1\rho+c_2(1-\rho)}+\frac{\n{2}{c_1(1-\rho)}}b+\n{3}{c_2\rho}\,b$$
+1 abajo | no tiene $b$: se paga siempre. Llámalo $K$
+2 arriba | los viajes, que bajan con $b$. Llámalo $A$
+3 abajo | el parecido, que sube con $b$. Llámalo $B$
+:::
 :::cuenta En el ejemplo
 $K=9+9=18$, $A=81$ y $B=1$. Queda $g(b)=18+81/b+b$.
 :::
 ### 2. Igualar la pendiente a cero
-$$g'(b)=-\frac A{b^2}+B=0\ \Rightarrow\ b^*=\sqrt{\frac AB}$$
+:::anota
+$$g'(b)=\n{1}{-\frac A{b^2}}+\n{2}{B}=0\qquad b^*=\n{3}{\sqrt{\frac AB}}$$
+1 arriba | lo que ahorras en viajes con una encuesta más
+2 abajo | lo que pierdes por repetir vecinos
+3 arriba | donde las dos cosas empatan
+:::
 Reemplaza $A$ y $B$. **Queda probado (a).**
 :::usa reglas
 La derivada de $1/b$ es $-1/b^2$.
@@ -58,7 +89,14 @@ $g''(b)=2A/b^3>0$. La pendiente crece siempre y cruza el cero una sola vez. **Qu
 Con segunda derivada positiva, basta la pendiente cero.
 :::
 ### 4. Apartarse del óptimo
-En $b^*$ los dos sumandos son iguales: $A/b^*=Bb^*=\sqrt{AB}$. En $kb^*$ son $\sqrt{AB}/k$ y $k\sqrt{AB}$. La suma pasa de $2\sqrt{AB}$ a $\sqrt{AB}\,(k+1/k)$. **Queda probado (c).**
+En $b^*$ los dos sumandos son iguales: $A/b^*=Bb^*=\sqrt{AB}$. Con $k$ veces más encuestas:
+:::anota
+$$\n{1}{2\sqrt{AB}}\ \to\ \n{2}{\frac{\sqrt{AB}}k}+\n{3}{k\sqrt{AB}}$$
+1 arriba | en el óptimo, los dos pesan igual
+2 abajo | los viajes se reparten entre más
+3 arriba | el parecido pesa más
+:::
+La suma pasa de $2\sqrt{AB}$ a $\sqrt{AB}\,(k+1/k)$. **Queda probado (c).**
 :::cuenta Con 15 en vez de 9
 $k=1.67$. El factor es $(1.67+0.6)/2=1.13$. La parte que varía pasa de 18 a 20.4. Con los 18 fijos, 38.4.
 :::
@@ -68,6 +106,14 @@ $k=1.67$. El factor es $(1.67+0.6)/2=1.13$. La parte que varía pasa de 18 a 20.
 |---|---|---|---|---|---|---|
 | Soles por encuesta efectiva | 100.0 | 39.2 | **36.0** | 38.4 | 42.1 | 50.7 |
 | Pendiente | −80 | −2.24 | 0 | 0.64 | 0.80 | 0.91 |
+
+La columna del 9, paso a paso:
+:::anota
+$$g(9)=\frac{\n{1}{(90+90)}\cdot\n{2}{1.8}}{\n{3}{9}}=36$$
+1 arriba | 90 por llegar y 9 encuestas de 10
+2 arriba | lo que se repite entre 9 vecinos
+3 abajo | las encuestas que trajiste
+:::
 
 **Con 9000 soles:**
 - 50 manzanas de 9: 450 encuestas, deff de 1.8, **250 efectivas**.
@@ -91,7 +137,11 @@ Usaste solo los costos. Falta el parecido.
 $4\cdot(0.8/0.2)$.
 :::
 :::solución
-$\sqrt{16}=4$.
+:::anota
+$$\sqrt{\n{1}{\frac{40}{10}}\cdot\n{2}{\frac{0.8}{0.2}}}=\sqrt{16}=4$$
+1 arriba | llegar cuesta como 4 encuestas
+2 abajo | cuatro partes propias por una compartida
+:::
 :::
 ### Leer la pendiente
 En el ejemplo, ¿cuánto vale $g'(3)$?
@@ -161,7 +211,12 @@ g(c(5, 9, 15, 20))                     # 39.2, 36.0, 38.4, 42.1
 ```
 
 ## Para el informe
-"Con un costo de llegada nueve veces mayor que el de una entrevista y una correlación intraclase de 0.10, el óptimo es de 9 entrevistas por manzana. Se eligieron 10 por razones de supervisión, lo que casi no cambia el costo por entrevista efectiva."
+:::anota
+"El óptimo es de {1:9 entrevistas por manzana}, con un costo de llegada nueve veces mayor que el de una entrevista y una {2:correlación intraclase de 0.10}.
+1 arriba | lo que da la fórmula
+2 abajo | cuánto se parecen los vecinos: poco
+:::
+Se eligieron 10 por razones de supervisión, lo que casi no cambia el costo por entrevista efectiva."
 
 ## De vuelta a Lohr
 @lohr(5.4) trata cómo diseñar una muestra por conglomerados, con sus costos.
