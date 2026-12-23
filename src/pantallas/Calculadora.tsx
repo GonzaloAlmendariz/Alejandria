@@ -29,6 +29,16 @@ export const CUENTAS: Record<string, Cuenta> = {
   fpc: { campos: [["n", "Muestra, n", "150"], ["N", "Población, N", "1200"]], hace: ({ n, N }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(1 - n / N), dice: `La varianza se multiplica por ese número y el error estándar por su raíz, ${num(Math.sqrt(1 - n / N))}.` }) },
   peso: { campos: [["n", "Muestra, n", "8"], ["N", "Población, N", "40"], ["t", "Suma de tu muestra", "55"]], hace: ({ n, N, t }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(N / n), dice: `Cada entrevistado habla por ${num(N / n)} personas.${Number.isFinite(t) ? ` El total estimado es ${num((N / n) * t)}.` : ""}` }) },
   covarianza: { campos: [["a", "Covarianza", "3.5"], ["b", "Desviación de x", "2.1"], ["c", "Desviación de y", "2.5"]], hace: ({ a, b, c }) => { const r = a / b / c; return !(b > 0 && c > 0) ? "Las desviaciones deben ser mayores que cero." : Math.abs(r) > 1.0005 ? "Con esas desviaciones la covarianza no puede ser tan grande. Revisa los números." : { valor: num(r), dice: "Es la correlación, que va de −1 a 1 y no depende de las unidades." }; } },
+  estratos: { campos: [["w", "Estrato 1, % de la población", "50"], ["a", "Su desviación", "10"], ["n", "Sus entrevistas", "50"], ["b", "Desviación del 2", "17.3"], ["m", "Entrevistas del 2", "50"]], hace: ({ w, a, n, b, m }) => {
+    if (!(w > 0 && w < 100 && a >= 0 && b >= 0 && n > 0 && m > 0)) return "El porcentaje va entre 0 y 100 y las entrevistas deben ser más de cero.";
+    const p = w / 100, e = Math.sqrt((p * p * a * a) / n + ((1 - p) ** 2 * b * b) / m), k = p * a + (1 - p) * b, t = n + m;
+    return { valor: num(e), dice: `Es el error estándar del promedio de los dos estratos, en una población grande.${k > 0 ? ` Con las mismas ${t} entrevistas, el menor error posible es ${num(k / Math.sqrt(t))}, poniendo ${Math.round((t * p * a) / k)} en el primero.` : ""}` };
+  } },
+  desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
+    if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
+    const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);
+    return { valor: fijo(ne, 0), dice: `Es la muestra efectiva: tus ${n} entrevistas valen por esas. La varianza se multiplica por ${num(n / ne)}, si los pesos no van con lo que mides.` };
+  } },
   poder: { campos: [["d", "Efecto que importa", "3"], ["s", "Desviación, S", "9"], ["n", "Casos por grupo", "40"], ["f", "Efecto de diseño", "1"]], hace: ({ d, s, n, f }) => {
     if (!(n > 1 && s > 0 && f > 0)) return "Los casos, la desviación y el efecto de diseño deben ser mayores que cero.";
     const e = s * Math.sqrt((2 * f) / n), k = Math.abs(d) / e;

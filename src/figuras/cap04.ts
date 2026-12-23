@@ -93,7 +93,7 @@ export const cerro: Figura = (c) => {
     const celdas: { q: P2[]; h: number; p: number }[] = [];
     for (let i = 0; i < K; i++) for (let j = 0; j < K; j++) { const p = pd(i + 0.5, j + 0.5); celdas.push({ q: [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([m, n]) => P(m, n, pd(m, n))), h: hondo(i + 0.5, j + 0.5), p }); }
     const suelo = pol([P(0, 0, 0), P(K, 0, 0), P(K, K, 0), P(0, K, 0)], "none", `${filete}`), pared = (i: number, j: number, m: number, n: number) => pol([P(i, j, 0), ...[...Array(K + 1).keys()].map((t) => { const x = i + ((m - i) * t) / K, y = j + ((n - j) * t) / K; return P(x, y, pd(x, y)); }), P(m, n, 0)], "#b8a67c", `stroke="${C.tinta}" stroke-width="1"`);
-    const letra = (p: P2, t: string) => { const x = Math.min(W - 4, Math.max(4, p[0])); return txt(x, p[1] + 44, t, { a: x < W * 0.35 ? "start" : x > W * 0.65 ? "end" : "middle", w: 600 }); };
+    const letra = (p: P2, t: string) => { const x = Math.min(W - 4, Math.max(4, p[0] + (p[0] > W * 0.5 ? 26 : -16))); return txt(x, p[1] + 44, t, { a: x < W * 0.35 ? "start" : x > W * 0.65 ? "end" : "middle", w: 600 }); };
     s.pon(W, H, suelo + celdas.sort((x, y) => x.h - y.h).map((k) => pol(k.q, corte && k.p >= 0.8 ? C.estimacion : `hsl(42 ${20 + 25 * (1 - k.p)}% ${62 + 36 * k.p}%)`, `stroke="${corte && k.p >= 0.8 ? "#8fa9d6" : C.tinta}" stroke-width=".6"`)).join("") + pared(0, 0, K, 0) + pared(0, 0, 0, K) + letra(P(K * 0.6, 0, 0), "más encuestas") + letra(P(0, K * 0.6, 0), "más efecto"));
     nota.textContent = "La altura es el poder. En azul, lo que llega a 80 %. El borde de lo azul baja en curva: con la mitad del efecto hacen falta cuatro veces más encuestas.";
   };
