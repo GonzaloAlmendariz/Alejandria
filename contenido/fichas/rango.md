@@ -4,7 +4,11 @@ simbolos: [rango, d]
 alias: [independencia lineal, rango, rank, colinealidad perfecta, colinealidad, multicolinealidad, por qué sale na en r, variable de referencia, categoría de referencia, trampa de las dummies, dummy variable trap]
 preguntas: ["¿Por qué R me devolvió NA en un coeficiente?", "¿Qué es el rango de una matriz?"]
 respuesta: "El rango cuenta cuántas columnas de tu base aportan algo nuevo. Las demás se arman con las que ya tenías."
-formula: 'X\mathbf d=\mathbf 0\ \Rightarrow\ \mathbf d=\mathbf 0'
+formula: |
+  $$\n{1}{X\mathbf d=\mathbf 0}\ \Rightarrow\ \n{2}{\mathbf d=\mathbf 0}$$
+  1 arriba | si una mezcla de columnas da cero
+  2 abajo | es porque no usaste ninguna
+  lee | ninguna columna se puede armar con las otras.
 figura: rango
 calculadora: rango
 apuesta:
@@ -15,6 +19,13 @@ confunde:
   - [independencia, "Allá, dos variables al azar no se dan información. Aquí, ninguna columna se arma con las otras."]
 ---
 ## Notación
+:::anota
+$$\n{1}{1}\cdot\mathbf 1\;\n{2}{-1}\cdot\text{norte}\;\n{2}{-1}\cdot\text{sur}=\n{3}{\mathbf 0}$$
+1 arriba | la constante, una vez
+2 abajo | menos norte, menos sur
+3 arriba | no queda nada: una sobraba
+:::
+
 - $X$ | **La matriz** con tus columnas. | $\mathbf 1$, norte y sur
 - $p$ | **Cuántas columnas** tiene. | 3
 - $\mathbf d$ | **Una receta que da cero.** | $(1,-1,-1)$
@@ -23,34 +34,57 @@ confunde:
 
 ## Definición y supuestos
 Las columnas de $X$ son **independientes** si la única combinación que da cero es la que no usa ninguna:
-$$X\mathbf d=\mathbf 0\ \Rightarrow\ \mathbf d=\mathbf 0$$
+:::anota
+$$X\n{1}{\mathbf d}=\mathbf 0\ \n{2}{\Rightarrow}\ \mathbf d=\mathbf 0$$
+1 arriba | cuánto pones de cada columna
+2 abajo | se lee "entonces"
+:::
 El **rango** es cuántas columnas independientes se pueden escoger, a lo más.
 
 ## Teorema
 ### a. Alguna sobra
 Las columnas no son independientes si y solo si alguna se arma con las otras.
 ### b. La receta es única solo si son independientes
-Si $X\mathbf d=\mathbf 0$ con $\mathbf d\ne\mathbf 0$, entonces $\mathbf b$ y $\mathbf b+t\,\mathbf d$ dan **las mismas predicciones** para cualquier $t$.
+Si $X\mathbf d=\mathbf 0$ con $\mathbf d\ne\mathbf 0$, dan **las mismas predicciones** $\mathbf b$ y
+:::anota
+$$\n{1}{\mathbf b}+\n{2}{t}\,\n{3}{\mathbf d}$$
+1 arriba | tu receta
+2 abajo | la cantidad que quieras
+3 arriba | la mezcla que da cero
+:::
 ### c. Lo mismo se ve en la tabla chica
 $X'X\mathbf d=\mathbf 0$ si y solo si $X\mathbf d=\mathbf 0$. Por eso las ecuaciones normales tienen una sola solución justo cuando las columnas son independientes.
 
 ## Demostración
 ### 1. De una receta que da cero a la columna que sobra
 Supón $d_1\mathbf x_1+\dots+d_p\mathbf x_p=\mathbf 0$ con, por ejemplo, $d_p\ne0$. Despeja:
-$$\mathbf x_p=-\frac{d_1}{d_p}\mathbf x_1-\dots-\frac{d_{p-1}}{d_p}\mathbf x_{p-1}$$
+:::anota
+$$\n{1}{\mathbf x_p}=\n{2}{-\frac{d_1}{d_p}\mathbf x_1-\dots-\frac{d_{p-1}}{d_p}\mathbf x_{p-1}}$$
+1 arriba | la columna que sobra
+2 abajo | se arma con las otras
+:::
 Al revés, si $\mathbf x_p=c_1\mathbf x_1+\cdots$, pasa todo a un lado: es una receta que da cero, y usa $-1$ de $\mathbf x_p$. **Queda probado (a).**
 :::cuenta Norte y sur
 $1\cdot\mathbf 1-1\cdot\text{norte}-1\cdot\text{sur}=\mathbf 0$. Entonces sur es $\mathbf 1$ menos norte.
 :::
 ### 2. Moverse sin que cambie nada
-$$X(\mathbf b+t\mathbf d)=X\mathbf b+t\,X\mathbf d=X\mathbf b$$
+:::anota
+$$X(\mathbf b+t\mathbf d)=\n{1}{X\mathbf b}+t\,\n{2}{X\mathbf d}=X\mathbf b$$
+1 arriba | la predicción de antes
+2 abajo | esto es cero
+:::
 Al revés, si dos recetas $\mathbf b$ y $\mathbf c$ dan lo mismo, $X(\mathbf b-\mathbf c)=\mathbf 0$. Si las columnas son independientes, $\mathbf b=\mathbf c$. **Queda probado (b).**
 :::usa matriz
 Una matriz respeta sumas y múltiplos.
 :::
 ### 3. Pasar a la tabla chica
 Si $X\mathbf d=\mathbf 0$, multiplica por $X'$ y sale $X'X\mathbf d=\mathbf 0$. Al revés, si $X'X\mathbf d=\mathbf 0$, multiplica por $\mathbf d'$:
-$$\mathbf d'X'X\mathbf d=\lVert X\mathbf d\rVert^2=0$$
+:::anota
+$$\n{1}{\mathbf d'X'}\,\n{2}{X\mathbf d}=\lVert X\mathbf d\rVert^2=\n{3}{0}$$
+1 arriba | la misma flecha, acostada
+2 abajo | la flecha $X\mathbf d$
+3 arriba | no mide nada: es cero
+:::
 Una flecha de largo cero es cero en todo: $X\mathbf d=\mathbf 0$. **Queda probado (c),** con (b) aplicado a $X'X$.
 :::usa punto
 El producto de una flecha por sí misma es su largo al cuadrado.
@@ -65,7 +99,13 @@ Dos personas del norte gastan 10 y 14, y una del sur gasta 20. Las columnas son 
 | 0 | 12 | 20 | 12, 12, 20 | 8 |
 | 20 | −8 | 0 | 12, 12, 20 | 8 |
 
-Tres recetas distintas y la misma predicción. R se queda con la última: deja en NA la columna que sobra. Con ella fuera, la constante es el promedio del sur, y el $-8$ es norte menos sur. El sur pasa a ser la **categoría de referencia**.
+Tres recetas distintas y la misma predicción. Para la persona del sur:
+:::anota
+$$\n{1}{12}+\n{2}{8}=\n{1}{0}+\n{2}{20}=\n{1}{20}+\n{2}{0}$$
+1 arriba | la constante
+2 abajo | lo que pone sur
+:::
+ R se queda con la última: deja en NA la columna que sobra. Con ella fuera, la constante es el promedio del sur, y el $-8$ es norte menos sur. El sur pasa a ser la **categoría de referencia**.
 
 **Cuando casi se repiten,** R no avisa. Si dos variables tienen correlación $r$, el error estándar de cada coeficiente crece así, con lo demás igual:
 
@@ -107,7 +147,12 @@ Eso era con la constante en 12.
 La persona del sur debe seguir con 20.
 :::
 :::solución
-$5+15=20$ y $5+7=12$.
+:::anota
+$$\n{1}{5}+\n{2}{15}=20\qquad5+\n{3}{7}=12$$
+1 arriba | la constante
+2 abajo | sur
+3 arriba | norte
+:::
 :::
 ### ¿Son independientes?
 $(1,2,3)$, $(1,1,1)$ y $(3,5,7)$.
@@ -120,7 +165,11 @@ $(1,2,3)$, $(1,1,1)$ y $(3,5,7)$.
 Prueba $2\,(1,2,3)+(1,1,1)$.
 :::
 :::solución
-$(2,4,6)+(1,1,1)=(3,5,7)$.
+:::anota
+$$\n{1}{(2,4,6)}+\n{2}{(1,1,1)}=(3,5,7)$$
+1 arriba | dos veces la primera
+2 abajo | la segunda, tal cual
+:::
 :::
 ### Dos resultados
 Dos colegas corren la misma regresión. Uno da un coeficiente de 8 para sur y el otro de −8 para norte. Las predicciones son iguales. ¿Quién se equivocó?

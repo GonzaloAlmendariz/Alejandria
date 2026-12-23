@@ -56,4 +56,7 @@ comprueba("combinacion", 3 - 8, F(10 + 4, 2), 2)
 comprueba("matriz", por([[1, 3], [2, -1]], [2, 1])[0], por(G, [3, 1])[0], 5, por([[2, 1], [2, -1]], [3, 1])[0])
 comprueba("producto", 6, 4 * 4, 480)
 comprueba("determinante", det([[3, 1], [1, 2]]), 3, 2 * 3 * .5)
+# Los números que aparecen en las notas a mano.
+assert 27 + 14 == 41 and (500 - 320) / 4 == 45 and 9 + 16 + 144 == 169
+assert 7 + 7 == 14 and 3 * 2 - 1 * 1 == 5 and 25 - 9 == 16 and 3 ** 2 + 4 ** 2 == 5 ** 2
 print("Capítulo 15: flechas, movimientos y áreas, sin diferencias.")

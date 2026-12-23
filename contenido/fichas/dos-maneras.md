@@ -4,7 +4,12 @@ simbolos: [x, "‖x‖"]
 alias: [vector, vectores, flecha, norma, largo de un vector, espacio de variables, espacio de observaciones, base de datos como matriz, pitágoras, vector centrado]
 preguntas: ["¿Qué es un vector?", "¿Una variable puede ser una flecha?"]
 respuesta: "Una base se mira por filas o por columnas. Por filas, cada persona es un punto. Por columnas, cada variable es una flecha."
-formula: '\lVert\mathbf x-\bar x\mathbf 1\rVert^2=(n-1)S^2'
+formula: |
+  $$\lVert\n{1}{\mathbf x}-\n{2}{\bar x\mathbf 1}\rVert^2=\n{3}{(n-1)S^2}$$
+  1 arriba | una columna, vista como flecha
+  2 abajo | su promedio, repetido por persona
+  3 arriba | la varianza, antes de dividir
+  lee | una variable sin su promedio es una flecha, y su largo dice cuánto varía.
 figura: dos-maneras
 calculadora: dos-maneras
 apuesta:
@@ -15,6 +20,12 @@ confunde:
   - [punto, "Allá se comparan dos flechas por su ángulo. Aquí se aprende a ver una variable como flecha."]
 ---
 ## Notación
+:::anota
+$$\n{1}{\mathbf x}=(1,2,3)\qquad\n{2}{\lVert\mathbf x\rVert}$$
+1 abajo | la negrita avisa: es una lista
+2 arriba | las rayas dobles: cuánto mide
+:::
+
 - $n$ | **Personas** en la base. | 3
 - $\mathbf x$ | **Vector.** Una lista ordenada de números: una columna de la base. | $(1,2,3)$
 - $x_i$ | **El número de la persona $i$.** | $x_2=2$
@@ -31,39 +42,71 @@ Una base con $n$ personas y dos variables se puede dibujar de dos maneras.
 Las dos dicen lo mismo. La segunda sirve para ver la regresión como geometría.
 
 Con flechas se hacen dos cosas, y las dos van persona por persona:
-$$\mathbf x+\mathbf y=(x_1+y_1,\dots,x_n+y_n)\qquad a\,\mathbf x=(ax_1,\dots,ax_n)$$
+:::anota
+$$\mathbf x+\mathbf y=(\n{1}{x_1+y_1},\dots,\n{2}{x_n+y_n})$$
+1 arriba | la primera persona
+2 abajo | la última
+:::
+$$a\,\mathbf x=(ax_1,\dots,ax_n)$$
 
 Con mil personas hay mil ejes. No se puede dibujar, pero las cuentas son las mismas.
 
 ## Teorema
 ### a. El largo
-$$\lVert\mathbf x\rVert^2=x_1^2+x_2^2+\dots+x_n^2$$
+:::anota
+$$\lVert\mathbf x\rVert^2=\n{1}{x_1^2}+x_2^2+\dots+\n{2}{x_n^2}$$
+1 arriba | la primera persona
+2 abajo | y así, hasta la última
+:::
 ### b. Sin el promedio, el largo es la varianza
-$$\lVert\mathbf x-\bar x\mathbf 1\rVert^2=(n-1)S^2$$
+:::anota
+$$\lVert\mathbf x-\bar x\mathbf 1\rVert^2=\n{1}{(n-1)}\n{2}{S^2}$$
+1 abajo | las personas menos una
+2 arriba | la varianza
+:::
 ### c. Las dos partes de una columna
-$$\lVert\mathbf x\rVert^2=\underbrace{n\bar x^2}_{\text{el promedio}}+\underbrace{(n-1)S^2}_{\text{lo que varía}}$$
+:::anota
+$$\lVert\mathbf x\rVert^2=\n{1}{n\bar x^2}+\n{2}{(n-1)S^2}$$
+1 arriba | la parte del promedio
+2 abajo | la parte que varía
+:::
 
 ## Demostración
 ### 1. Dos personas
-La flecha $(x_1,x_2)$ avanza $x_1$ a la derecha y $x_2$ hacia arriba. Es el lado largo de un triángulo recto. Por Pitágoras, su largo al cuadrado es $x_1^2+x_2^2$.
+:::boceto pitagoras 4 3
+
+La flecha $(x_1,x_2)$ avanza $x_1$ a la derecha y $x_2$ hacia arriba. Por Pitágoras, su largo al cuadrado es $x_1^2+x_2^2$.
 ### 2. Una persona más
 Sobre ese piso, sube $x_3$. El piso y la subida forman otro ángulo recto:
-$$\lVert\mathbf x\rVert^2=(x_1^2+x_2^2)+x_3^2$$
+:::anota
+$$\lVert\mathbf x\rVert^2=(\n{1}{x_1^2+x_2^2})+\n{2}{x_3^2}$$
+1 arriba | el piso, ya medido
+2 abajo | la subida
+:::
 Cada persona agrega un eje perpendicular a todos los anteriores, y se repite el argumento. **Queda probado (a).**
 :::cuenta En la figura
 $(1,2,6)$: $1+4+36=41$. El largo es $\sqrt{41}=6.40$.
 :::
 ### 3. Restar el promedio
 Restar $\bar x\mathbf 1$ quita el mismo número a todos. Queda la flecha $(x_1-\bar x,\dots,x_n-\bar x)$. Por (a), su largo al cuadrado es
-$$\sum_{i=1}^n(x_i-\bar x)^2=(n-1)S^2$$
+:::anota
+$$\sum_{i=1}^n(\n{1}{x_i-\bar x})^2=\n{2}{(n-1)S^2}$$
+1 abajo | cuánto se aparta cada persona
+2 arriba | la varianza, sin dividir todavía
+:::
 por la definición de $S^2$. **Queda probado (b).**
 :::usa n-1
 Se divide entre $n-1$ porque a esa flecha le falta una dirección.
 :::
 ### 4. Volver a juntar
 Escribe $x_i=\bar x+(x_i-\bar x)$, eleva al cuadrado y suma:
-$$\sum x_i^2=n\bar x^2+2\bar x\sum(x_i-\bar x)+\sum(x_i-\bar x)^2$$
-El término del medio es cero, porque los desvíos suman cero. **Queda probado (c).**
+:::anota
+$$\sum x_i^2=\n{1}{n\bar x^2}+2\bar x\n{2}{\sum(x_i-\bar x)}+\n{3}{\sum(x_i-\bar x)^2}$$
+1 arriba | el promedio, una vez por persona
+2 abajo | cero: lo que sobra y lo que falta se compensan
+3 arriba | lo que varía
+:::
+**Queda probado (c).**
 :::usa sumatorias
 Los desvíos respecto del promedio siempre suman cero.
 :::
@@ -84,7 +127,13 @@ Tres personas tienen 1, 2 y 3 hijos, y dedican 1, 2 y 6 horas al día a cuidarlo
 1. **Largo al cuadrado de horas:** $1+4+36=41$.
 1. **La parte del promedio:** $3\cdot3^2=27$.
 1. **Lo que varía:** $4+1+9=14$. Entonces $S^2=14/2=7$.
-1. **Comprobación:** $27+14=41$.
+
+:::anota
+$$\n{1}{27}+\n{2}{14}=\n{3}{41}$$
+1 arriba | la parte del promedio
+2 abajo | lo que varía
+3 arriba | el largo al cuadrado: calza
+:::
 
 Casi toda la flecha de horas es promedio. Por eso, para estudiar por qué unas personas dedican más horas que otras, primero se resta.
 
@@ -104,7 +153,10 @@ Sumaste los números. Se suman los cuadrados y se saca la raíz.
 $9+16+144$.
 :::
 :::solución
-$\sqrt{169}=13$.
+:::anota
+$$\sqrt{\n{1}{9}+16+144}=\sqrt{169}=13$$
+1 abajo | 3 al cuadrado, y así con los otros
+:::
 :::
 ### De la flecha a la varianza
 La columna es $(2,4,9)$. ¿Cuánto vale $S^2$?
@@ -138,7 +190,12 @@ Dividiste entre 5.
 La parte del promedio es $5\cdot64=320$.
 :::
 :::solución
-$(500-320)/4=45$.
+:::anota
+$$\frac{\n{1}{500}-\n{2}{320}}{\n{3}{4}}=45$$
+1 arriba | la suma de los cuadrados
+2 arriba | la parte del promedio
+3 abajo | cinco personas menos una
+:::
 :::
 ### Todos iguales
 Las 200 personas respondieron lo mismo. Quitas el promedio. ¿Qué flecha queda?

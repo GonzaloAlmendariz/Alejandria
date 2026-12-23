@@ -4,7 +4,13 @@ simbolos: [A, Ax]
 alias: [matriz, matrices, transformación lineal, matrix transformation, linear map, matriz por vector, identidad, columnas de una matriz, multiplicar matriz]
 preguntas: ["¿Qué es una matriz?", "¿Qué hace una matriz con el espacio?"]
 respuesta: "Una matriz dice adónde va a parar cada flecha de la base. Con eso queda dicho adónde va todo lo demás."
-formula: 'A\mathbf v=v_1\mathbf a_1+v_2\mathbf a_2+\cdots'
+formula: |
+  $$A\mathbf v=\n{1}{v_1}\,\n{2}{\mathbf a_1}+\n{3}{v_2}\,\n{4}{\mathbf a_2}+\cdots$$
+  1 arriba | cuánto avanzas por la primera
+  2 abajo | adónde fue la primera flecha
+  3 arriba | cuánto por la segunda
+  4 abajo | adónde fue la segunda
+  lee | para saber adónde va un punto, usa su misma receta con las flechas movidas.
 figura: matriz
 calculadora: matriz
 apuesta:
@@ -15,6 +21,13 @@ confunde:
   - [determinante, "La matriz dice cómo se mueve todo. El determinante es un solo número: cuánto crece."]
 ---
 ## Notación
+:::anota
+$$\n{1}{a}_{\n{2}{2}\,\n{3}{1}}$$
+1 arriba | un número de la matriz $A$
+2 abajo | fila 2
+3 abajo | columna 1
+:::
+
 - $\mathbf i,\mathbf j,\mathbf k$ | **Las flechas de partida,** de largo uno, una por eje. | $(1,0,0)$ y las otras
 - $\mathbf v$ | **Un punto cualquiera.** | $(3,2)$
 - $A$ | **La matriz.** | 
@@ -24,7 +37,12 @@ confunde:
 
 ## Definición y supuestos
 Imagina que el espacio es una hoja cuadriculada. La estiras, la giras o la inclinas sin romperla ni curvarla, y dejas el centro quieto. Un movimiento $T$ así es **lineal**: respeta las sumas y los múltiplos.
-$$T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)\qquad T(c\,\mathbf v)=c\,T(\mathbf v)$$
+:::anota
+$$\n{1}{T(\mathbf u+\mathbf v)}=\n{2}{T(\mathbf u)+T(\mathbf v)}$$
+1 arriba | sumar primero y mover después
+2 abajo | mover primero y sumar después: da igual
+:::
+$$T(c\,\mathbf v)=c\,T(\mathbf v)$$
 
 La **matriz** de $T$ anota en sus columnas adónde fueron a parar las flechas de partida. El producto se define como una combinación de esas columnas:
 $$A\mathbf v=v_1\mathbf a_1+v_2\mathbf a_2+\cdots$$
@@ -36,7 +54,11 @@ La matriz que no mueve nada es la **identidad**, $I$: unos en la diagonal y cero
 Si $T$ es lineal y las columnas de $A$ son $T(\mathbf i),T(\mathbf j),\dots$, entonces $T(\mathbf v)=A\mathbf v$ para **todo** $\mathbf v$.
 ### b. La misma cuenta, por filas
 La coordenada $i$ de $A\mathbf v$ es
-$$a_{i1}v_1+a_{i2}v_2+\cdots$$
+:::anota
+$$\n{1}{a_{i1}}\,v_1+\n{2}{a_{i2}}\,v_2+\cdots$$
+1 arriba | fila $i$, primer número
+2 abajo | fila $i$, segundo número
+:::
 ### c. Al revés también
 Toda matriz da un movimiento lineal. Deja el centro en su lugar, y las rectas paralelas siguen paralelas.
 
@@ -48,7 +70,11 @@ Todo punto es una combinación de las flechas de partida.
 :::
 ### 2. Moverlo
 Como $T$ respeta sumas y múltiplos,
-$$T(\mathbf v)=v_1T(\mathbf i)+v_2T(\mathbf j)=v_1\mathbf a_1+v_2\mathbf a_2=A\mathbf v$$
+:::anota
+$$T(\mathbf v)=\n{1}{v_1T(\mathbf i)+v_2T(\mathbf j)}=\n{2}{v_1\mathbf a_1+v_2\mathbf a_2}=A\mathbf v$$
+1 arriba | la misma receta, con las flechas ya movidas
+2 abajo | las columnas de $A$ son justo eso
+:::
 La receta no cambió: tres de la roja y dos de la azul siguen siendo tres y dos, pero de las nuevas. **Queda probado (a).** Con más dimensiones hay más sumandos.
 :::cuenta En la hoja
 Si $\mathbf i$ fue a $(2,1)$ y $\mathbf j$ a $(-1,1)$, el punto $(3,2)$ va a $3(2,1)+2(-1,1)=(4,5)$.
@@ -65,10 +91,20 @@ Cuando $A\mathbf d=\mathbf 0$, la recta entera cae en un punto. Es lo que pasa a
 
 ## Un ejemplo resuelto
 **Una matriz que mueve.** Las columnas son $(2,1)$ y $(-1,1)$.
-$$\begin{pmatrix}2&-1\\1&1\end{pmatrix}\begin{pmatrix}3\\2\end{pmatrix}=\begin{pmatrix}2\cdot3-1\cdot2\\1\cdot3+1\cdot2\end{pmatrix}=\begin{pmatrix}4\\5\end{pmatrix}$$
+:::anota
+$$\begin{pmatrix}2&-1\\1&1\end{pmatrix}\begin{pmatrix}3\\2\end{pmatrix}=\n{1}{3\begin{pmatrix}2\\1\end{pmatrix}}+\n{2}{2\begin{pmatrix}-1\\1\end{pmatrix}}=\begin{pmatrix}4\\5\end{pmatrix}$$
+1 arriba | tres veces la primera columna
+2 abajo | dos veces la segunda
+:::
+Por filas sale igual: $2\cdot3-1\cdot2=4$ y $1\cdot3+1\cdot2=5$.
 
 **Una matriz que guarda datos.** Tres hogares con 1, 2 y 3 personas, y la recta $2+3x$:
-$$\begin{pmatrix}1&1\\1&2\\1&3\end{pmatrix}\begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}5\\8\\11\end{pmatrix}$$
+:::anota
+$$\n{1}{\begin{pmatrix}1&1\\1&2\\1&3\end{pmatrix}}\n{2}{\begin{pmatrix}2\\3\end{pmatrix}}=\n{3}{\begin{pmatrix}5\\8\\11\end{pmatrix}}$$
+1 abajo | la base: una fila por hogar
+2 arriba | los coeficientes
+3 abajo | una predicción por hogar
+:::
 Es la misma operación. Entran dos números, los coeficientes, y salen tres, las predicciones. Tu base también es un movimiento: lleva cada receta a su predicción.
 
 **Los tamaños** se leen filas por columnas. Una de $3\times2$ recibe 2 números y entrega 3.
@@ -89,7 +125,11 @@ Esa es la segunda coordenada.
 $2\,(1,2)+1\,(3,-1)$.
 :::
 :::solución
-$2\cdot1+1\cdot3=5$.
+:::anota
+$$2\cdot\n{1}{1}+1\cdot\n{2}{3}=5$$
+1 arriba | el primero de la columna $(1,2)$
+2 abajo | el primero de la columna $(3,-1)$
+:::
 :::
 ### Un cuarto de vuelta
 Al girar la hoja un cuarto de vuelta hacia la izquierda, $\mathbf i$ va a $(0,1)$ y $\mathbf j$ a $(-1,0)$. ¿Cuál es la primera coordenada del punto $(3,1)$ después del giro?
@@ -143,7 +183,13 @@ Correcto. La matriz tiene columnas $(2,2)$ y $(1,-1)$.
 $(3,1)=2\,(1,1)+1\,(1,-1)$.
 :::
 :::solución
-$2\,(3,1)+(1,3)=(7,5)$. No hizo falta escribir la matriz.
+:::anota
+$$2\,\n{1}{(3,1)}+\n{2}{(1,3)}=(7,5)$$
+1 arriba | adonde fue $(1,1)$
+2 abajo | adonde fue $(1,-1)$
+:::
+
+No hizo falta escribir la matriz.
 :::
 
 ## Cuándo no vale

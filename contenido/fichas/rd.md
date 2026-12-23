@@ -4,7 +4,11 @@ simbolos: [RD, RDD, h]
 alias: [regresión discontinua, discontinuidad, regression discontinuity, rdd, corte, punto de corte, puntaje, ventana, ancho de banda, bandwidth, rdrobust, manipulación del puntaje, mccrary, focalización, umbral, sisfoh]
 preguntas: ["El programa se da según un puntaje, ¿cómo mido su efecto?", "¿Qué tan cerca del corte debo mirar?"]
 respuesta: "Si un puntaje decide quién entra, compara a quienes quedaron apenas a cada lado. El escalón en la raya es el efecto ahí."
-formula: '\tau_c=\lim_{r\downarrow c}E[Y\mid R=r]-\lim_{r\uparrow c}E[Y\mid R=r]'
+formula: |
+  $$\tau_c=\n{1}{\lim_{r\downarrow c}}\n{2}{E[Y\mid R=r]}-\n{3}{\lim_{r\uparrow c}}E[Y\mid R=r]$$
+  1 abajo | acércate a la raya desde arriba
+  2 arriba | el promedio de quienes tienen puntaje $r$
+  3 abajo | ahora, desde abajo
 figura: rd
 calculadora: rd
 apuesta:
@@ -33,12 +37,25 @@ Para (b) y (c) se supone, además, que cerca del corte la relación es recta, co
 
 ## Teorema
 ### a. El escalón es el efecto
-$$\tau_c=E[Y(1)-Y(0)\mid R=c]$$
+:::anota
+$$\tau_c=E[\,\n{1}{Y(1)-Y(0)}\mid \n{2}{R=c}\,]$$
+1 arriba | con programa menos sin él
+2 abajo | solo en la raya
+:::
 ### b. Comparar promedios apunta mal
-La diferencia de promedios dentro de la ventana vale, en promedio, $\tau_c+\beta h$.
+La diferencia de promedios dentro de la ventana vale, en promedio:
+:::anota
+$$\n{1}{\tau_c}+\n{2}{\beta h}$$
+1 arriba | el efecto
+2 abajo | lo que sube solo, por tener más puntaje
+:::
 ### c. Dos rectas apuntan bien y cuestan más
 Con una recta a cada lado no hay sesgo. Pero la varianza del escalón es cerca de
-$$\frac{8\sigma^2}m\quad\text{en vez de}\quad\frac{2\sigma^2}m$$
+:::anota
+$$\n{1}{\frac{8\sigma^2}m}\quad\text{en vez de}\quad\n{2}{\frac{2\sigma^2}m}$$
+1 arriba | con dos rectas
+2 arriba | con dos promedios
+:::
 
 ## Demostración
 ### 1. Acercarse por los dos lados
@@ -47,14 +64,33 @@ Por arriba todos reciben: el promedio de $Y$ es $E[Y(1)\mid R=r]$, y al acercars
 Cerca del corte el sesgo de selección se hace cero.
 :::
 ### 2. El sesgo de los promedios
-A cada lado, la distancia promedio al corte es $h/2$. El promedio de arriba vale $\alpha+\tau_c+\beta\tfrac h2$, y el de abajo, $\alpha-\beta\tfrac h2$. La resta es $\tau_c+\beta h$. **Queda probado (b).**
+A cada lado, la distancia promedio al corte es $h/2$. Llama $\alpha$ a lo que se gana justo en la raya, sin programa. El promedio de arriba menos el de abajo:
+:::anota
+$$\Bigl(\alpha+\n{1}{\tau_c}+\n{2}{\beta\tfrac h2}\Bigr)-\Bigl(\alpha-\n{3}{\beta\tfrac h2}\Bigr)=\tau_c+\beta h$$
+1 arriba | el efecto
+2 abajo | a estos les sobra puntaje
+3 arriba | a estos les falta
+:::
+**Queda probado (b).**
 :::cuenta La beca
 Con $h=4$: $200+50\cdot4=400$. El doble del efecto real.
 :::
 ### 3. Predecir en el borde
 La recta de cada lado da, en el corte, $\bar Y$ menos la pendiente por la distancia. Su varianza es
-$$\frac{\sigma^2}m+\Bigl(\frac h2\Bigr)^2\frac{\sigma^2}{\sum u_i^2}$$
-Los puntajes repartidos parejo en un tramo de largo $h$ tienen varianza $\tfrac{h^2}{12}$, así que $\sum u_i^2\approx m\tfrac{h^2}{12}$. El segundo término es $3\sigma^2/m$, y el total, $4\sigma^2/m$. Son dos lados: $8\sigma^2/m$. **Queda probado (c).**
+:::anota
+$$\n{1}{\frac{\sigma^2}m}+\n{2}{\Bigl(\frac h2\Bigr)^2}\n{3}{\frac{\sigma^2}{\sum u_i^2}}$$
+1 arriba | la duda sobre el promedio
+2 abajo | qué tan lejos queda la raya, al cuadrado
+3 arriba | la duda sobre la pendiente
+:::
+Los puntajes repartidos parejo en un tramo de largo $h$ tienen varianza $\tfrac{h^2}{12}$, así que $\sum u_i^2\approx m\tfrac{h^2}{12}$. El segundo término queda en $3\sigma^2/m$:
+:::anota
+$$\n{1}{2}\Bigl(\n{2}{\frac{\sigma^2}m}+\n{3}{\frac{3\sigma^2}m}\Bigr)=\frac{8\sigma^2}m$$
+1 abajo | dos lados
+2 arriba | el promedio
+3 abajo | la pendiente cuesta tres veces más
+:::
+**Queda probado (c).**
 :::usa robusto
 $V(b)=\sigma^2/\sum u_i^2$, y la pendiente no se correlaciona con $\bar Y$.
 :::
@@ -71,7 +107,13 @@ La beca sube el ingreso futuro en 200 soles. Cada punto de nota trae 50 más, co
 | 2 puntos | 100 | 300 | 42 | 200 | 85 |
 | 1 punto | 50 | 250 | 60 | 200 | 120 |
 
-Los promedios son más precisos, alrededor de un número equivocado. Con rectas y ventana de 4, el intervalo es $200\pm118$.
+Los promedios son más precisos, alrededor de un número equivocado. Con rectas y ventana de 4:
+:::anota
+$$\n{1}{200}\pm1.96\cdot\n{2}{60}=\n{3}{82\text{ a }318}$$
+1 arriba | el escalón
+2 abajo | su error, de la tabla
+3 arriba | el cero queda afuera
+:::
 
 **Antes de mirar el escalón, tres revisiones:**
 1. **Cuenta los casos a cada lado.** Un montón justo encima de 14 es señal de puntajes acomodados.
@@ -102,7 +144,13 @@ Esa es la contribución de un lado. Son dos.
 $\beta h$.
 :::
 :::solución
-$0.7\cdot6=4.2$. Más que muchos efectos reales.
+:::anota
+$$\n{1}{0.7}\cdot\n{2}{6}=4.2$$
+1 arriba | lo que sube por cada punto
+2 abajo | el ancho de la ventana
+:::
+
+Más que muchos efectos reales.
 :::
 ### La mitad de la ventana
 Con dos rectas y casos parejos, reduces la ventana a la mitad. ¿Por cuánto se multiplica el error estándar?
@@ -159,7 +207,11 @@ rdrobust(y, nota, c = 14)
 ```
 
 ## Para el informe
-"Se comparó a postulantes a menos de 4 puntos del corte, con una recta a cada lado. La beca elevó el ingreso en 200 soles (IC 95 %: 82 a 318). El resultado vale para quienes obtuvieron notas cercanas a 14."
+:::anota
+"Se comparó a postulantes {1:a menos de 4 puntos} del corte, con una recta a cada lado. La beca elevó el ingreso en 200 soles (IC 95 %: 82 a 318). El resultado vale para {2:quienes obtuvieron notas cercanas a 14}."
+1 arriba | la ventana
+2 abajo | quien sacó 19 no tiene con quién compararse
+:::
 
 ## Dónde leerlo
 - Gelman e Imbens, <a href="https://www.nber.org/papers/w20405" target="_blank" rel="noreferrer">por qué no usar polinomios de grado alto</a>, en inglés.

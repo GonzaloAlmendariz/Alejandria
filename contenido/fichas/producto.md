@@ -4,18 +4,32 @@ simbolos: [AB, "X'X"]
 alias: [producto de matrices, multiplicación de matrices, multiplicar matrices, transpuesta, matriz identidad, x prima x, crossprod, composición]
 preguntas: ["¿Cómo se multiplican dos matrices?", "¿Qué hay dentro de X'X?"]
 respuesta: "Multiplicar dos matrices es hacer un movimiento después de otro. En AB, primero actúa B. El orden importa."
-formula: '(AB)_{ij}=\sum_k a_{ik}b_{kj}'
+formula: |
+  $$(AB)_{ij}=\n{1}{\sum_k}\n{2}{a_{ik}}\,\n{3}{b_{kj}}$$
+  1 abajo | suma las parejas
+  2 arriba | uno de la fila $i$ de $A$
+  3 abajo | uno de la columna $j$ de $B$
 figura: producto
 confunde:
   - [matriz, "Allá una matriz mueve un punto. Aquí se juntan dos movimientos en uno."]
 ---
 ## La idea
-Mueves la hoja con $B$ y después con $A$. El resultado es otro movimiento lineal, así que tiene su propia matriz. Esa es $AB$. Se lee de derecha a izquierda: $AB\mathbf v=A(B\mathbf v)$.
+Mueves la hoja con $B$ y después con $A$. El resultado es otro movimiento lineal, así que tiene su propia matriz. Esa es $AB$. Se lee de derecha a izquierda:
+:::anota
+$$AB\mathbf v=\n{1}{A}(\n{2}{B\mathbf v})$$
+1 arriba | después mueve $A$
+2 abajo | primero mueve $B$
+:::
 
 **Cómo se calcula.** La flecha $\mathbf j$ va primero a la columna $\mathbf b_j$, y después $A$ la lleva a $A\mathbf b_j$. Entonces:
 $$\text{columna } j \text{ de } AB = A\,\mathbf b_j$$
 Mirando una sola casilla, es **fila de $A$ por columna de $B$**:
-$$(AB)_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots$$
+:::anota
+$$(AB)_{ij}=\n{1}{a_{i1}}\n{2}{b_{1j}}+\n{3}{a_{i2}b_{2j}}+\cdots$$
+1 arriba | el primero de la fila
+2 abajo | el primero de la columna
+3 arriba | los segundos, y así
+:::
 
 **Tres reglas.**
 - **Tamaños:** en $(m\times k)(k\times p)$ los números de adentro deben coincidir, y sale $m\times p$.
@@ -25,17 +39,35 @@ $$(AB)_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots$$
 **La transpuesta,** $A'$, cambia filas por columnas. Cumple $(AB)'=B'A'$: la casilla $(i,j)$ de $(AB)'$ es la fila $j$ de $A$ por la columna $i$ de $B$, que es la fila $i$ de $B'$ por la columna $j$ de $A'$.
 
 **La que más vas a ver es $X'X$.** Cada casilla multiplica dos columnas de tu base, persona por persona, y suma. Con una columna de unos y otra $x$:
-$$X'X=\begin{pmatrix}n&\sum x_i\\\sum x_i&\sum x_i^2\end{pmatrix}\qquad X'\mathbf y=\begin{pmatrix}\sum y_i\\\sum x_iy_i\end{pmatrix}$$
+:::anota
+$$X'X=\begin{pmatrix}\n{1}{n}&\n{2}{\sum x_i}\\\sum x_i&\n{3}{\sum x_i^2}\end{pmatrix}$$
+1 arriba | cuántas personas hay
+2 arriba | la suma de la columna
+3 abajo | la suma de sus cuadrados
+:::
+:::anota
+$$X'\mathbf y=\begin{pmatrix}\n{1}{\sum y_i}\\\n{2}{\sum x_iy_i}\end{pmatrix}$$
+1 arriba | la suma de lo que quieres explicar
+2 abajo | cada $x$ por su $y$, y se suma
+:::
 Por muchas personas que haya, toda la regresión cabe en esas dos tablas pequeñas.
 
 ## Un ejemplo resuelto
 **Primero inclinar, después girar.** Inclinar lleva $\mathbf j$ a $(1,1)$. Girar un cuarto de vuelta lleva $(a,b)$ a $(-b,a)$.
-$$\underbrace{\begin{pmatrix}0&-1\\1&0\end{pmatrix}}_{\text{girar}}\underbrace{\begin{pmatrix}1&1\\0&1\end{pmatrix}}_{\text{inclinar}}=\begin{pmatrix}0&-1\\1&1\end{pmatrix}$$
+:::anota
+$$\n{1}{\begin{pmatrix}0&-1\\1&0\end{pmatrix}}\n{2}{\begin{pmatrix}1&1\\0&1\end{pmatrix}}=\n{3}{\begin{pmatrix}0&-1\\1&1\end{pmatrix}}$$
+1 abajo | después, girar
+2 arriba | primero, inclinar
+3 abajo | los dos en uno
+:::
 Al revés sale $\begin{pmatrix}1&-1\\1&0\end{pmatrix}$. Otra hoja.
 
 **Las tablas de una regresión.** Hijos 1, 2, 3 y horas 1, 2, 6:
-$$X'X=\begin{pmatrix}3&6\\6&14\end{pmatrix}\qquad X'\mathbf y=\begin{pmatrix}9\\23\end{pmatrix}$$
-El 14 es $1+4+9$. El 23 es $1\cdot1+2\cdot2+3\cdot6$.
+:::anota
+$$X'X=\begin{pmatrix}3&6\\6&\n{1}{14}\end{pmatrix}\qquad X'\mathbf y=\begin{pmatrix}9\\\n{2}{23}\end{pmatrix}$$
+1 abajo | $1+4+9$
+2 abajo | $1\cdot1+2\cdot2+3\cdot6$
+:::
 
 ## Problemas
 ### Una casilla
@@ -53,7 +85,11 @@ Hiciste $BA$.
 Fila 1 de $A$: $(2,1)$. Columna 2 de $B$: $(4,-2)$.
 :::
 :::solución
-$2\cdot4+1\cdot(-2)=6$.
+:::anota
+$$\n{1}{2\cdot4}+\n{2}{1\cdot(-2)}=6$$
+1 arriba | primero de la fila por primero de la columna
+2 abajo | segundo por segundo
+:::
 :::
 ### ¿De qué tamaño?
 $X$ tiene 800 personas y 4 columnas. ¿Cuántas casillas tiene $X'X$?

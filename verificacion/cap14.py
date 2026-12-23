@@ -74,4 +74,9 @@ comprueba("iv", 45 / .3, 5 / .25, 20 / .4)
 comprueba("debil", (.12 / .03) ** 2, 1000 * (6 / 3) ** 2)
 comprueba("emparejar", 1 / (1 - .4), .3 * 5 + .7 * 1)
 comprueba("mita", s * sqrt(1.9))
+# Los números que aparecen en las notas a mano.
+cerca(200 - 1.96 * 60, 82, .5), cerca(200 + 1.96 * 60, 318, .5)
+cerca(150 - 1.75 * 1.96 * 62.5, -64, .5), cerca(150 + 1.75 * 1.96 * 62.5, 364, .5)
+cerca(sqrt(2 / 100) * sqrt(1 + 9 * .3), .272, .0005), cerca(sqrt(2 / 100) * sqrt(1 + 9 * .1), .195, .0005), cerca(200 / 3.7, 54, .1)
+assert 80 * 1.25 == 100 and 20 * 5 == 100
 print("Capítulo 14: sesgo, cortes, instrumentos y parecidos, sin diferencias.")
