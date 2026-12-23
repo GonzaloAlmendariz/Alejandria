@@ -4,7 +4,12 @@ simbolos: ["±"]
 alias: [ficha técnica, ficha técnica de encuesta, metodología de la encuesta, margen de error publicado, transparencia, AAPOR, encuesta electoral, leer una encuesta]
 preguntas: ["¿Cómo sé si una encuesta publicada es seria?", "¿Qué debe decir una ficha técnica?", "¿El margen de error que publican es verdadero?"]
 respuesta: "Busca cómo eligieron a la gente antes que cuántos eran. Después revisa si el margen usa ese diseño y cuántos no contestaron."
-formula: '\text{margen}=1.96\sqrt{\text{deff}\cdot\frac{0.25}n}'
+formula: |
+  $$\text{margen}=\n{1}{1.96}\sqrt{\n{2}{\text{deff}}\cdot\frac{\n{3}{0.25}}{\n{4}{n}}}$$
+  1 abajo | para acertar 95 de cada 100 veces
+  2 arriba | lo que casi nadie incluye
+  3 arriba | un medio por un medio: el porcentaje más difícil, 50
+  4 abajo | cuántas entrevistas
 figura: ficha-tecnica
 calculadora: deff
 confunde:
@@ -21,12 +26,25 @@ Una ficha técnica dice cómo se hizo una encuesta. Léela en este orden:
 1. **¿Cómo se ponderó?**
 1. **¿El margen considera el diseño?**
 
-**Una cuenta que descubre mucho.** Calcula $98/\sqrt n$. Si coincide con el margen publicado, usaron la fórmula de una muestra simple. Si el diseño fue por manzanas, el margen verdadero es mayor.
+**Una cuenta que descubre mucho.** Calcula
+:::anota
+$$\frac{\n{1}{98}}{\n{2}{\sqrt n}}$$
+1 arriba | 1.96 por 50 puntos
+2 abajo | la raíz de las entrevistas que anuncian
+lee | el margen, en puntos, si hubieran sorteado persona por persona.
+:::
+Si coincide con el margen publicado, usaron la fórmula de una muestra simple. Si el diseño fue por manzanas, el margen verdadero es mayor.
 
 ## Un ejemplo resuelto
-El Barómetro de las Américas 2023 en el Perú declara ±2.5 puntos con 1535 casos. $98/\sqrt{1535}=2.50$: es el margen de una muestra simple, aunque el diseño tuvo varias etapas y estratos.
+El Barómetro de las Américas 2023 en el Perú declara ±2.5 puntos con 1535 casos, con un diseño de varias etapas y estratos.
+:::anota
+$$\frac{98}{\sqrt{1535}}=\n{1}{2.50}\qquad2.5\cdot\n{2}{\sqrt{1.5}}=\n{3}{3.1}$$
+1 arriba | igual al publicado: es el de una muestra simple
+2 abajo | si el efecto de diseño fuera 1.5
+3 arriba | el margen que habría que publicar
+:::
 
-Si el efecto de diseño fuera 1.5, el margen sería $2.5\cdot\sqrt{1.5}=3.1$. Ese 1.5 es una suposición mía para ver el orden de magnitud. Con la base de datos se puede calcular el real, pregunta por pregunta.
+Ese 1.5 es una suposición mía para ver el orden de magnitud. Con la base de datos se puede calcular el real, pregunta por pregunta.
 
 :::nota No es un pecado raro
 Muchas encuestas serias publican el margen simple porque es corto de explicar. Lo importante es que tú sepas que se queda corto.
@@ -48,7 +66,11 @@ Multiplicaste por el efecto de diseño. Va su raíz.
 Son 10 por manzana. El efecto de diseño es $1+9\cdot0.08$.
 :::
 :::solución
-$\text{deff}=1.72$ y $3.1\cdot\sqrt{1.72}\approx4.06$.
+:::anota
+$$\text{deff}=1+\n{1}{9}\cdot0.08=1.72\qquad3.1\cdot\n{2}{\sqrt{1.72}}\approx4.06$$
+1 arriba | los otros nueve de su manzana
+2 abajo | el margen va con la raíz
+:::
 :::
 ### ¿Qué dato falta?
 "Encuesta a 2400 personas mayores de edad, por internet, con cuotas de sexo, edad y región. Margen de error de ±2 puntos." ¿Cuál es el problema más grave?
@@ -69,6 +91,12 @@ La primera. Puede ser útil igual, con otras defensas: [[mal-elegidos|muchos, pe
 - **El margen general no sirve para un subgrupo.** Con 200 casos de los 1000, es más del doble.
 - **Un margen no incluye** a quienes no contestaron ni a quienes no estaban en la lista.
 
+:::anota
+$$\frac{98}{\sqrt{1000}}=\n{1}{3.1}\qquad\frac{98}{\sqrt{200}}=\n{2}{6.9}$$
+1 arriba | el margen que sale en la ficha
+2 abajo | el de los 200 jóvenes de esa misma encuesta
+:::
+
 ## En R
 ```r
 margen <- function(n, b = 1, icc = 0)
@@ -78,7 +106,11 @@ margen(1000, 10, 0.08)   # 4.06
 ```
 
 ## Para el informe
-"Muestra probabilística en tres etapas, estratificada por región: 100 manzanas, 10 viviendas por manzana y un adulto sorteado por vivienda. Respondió el 62 % de los elegidos. Margen de ±4.1 puntos para un porcentaje de 50, con el efecto de diseño incluido."
+:::anota
+"Muestra probabilística en tres etapas, estratificada por región: {1:100 manzanas, 10 viviendas por manzana} y un adulto sorteado por vivienda. Respondió el 62 % de los elegidos. Margen de ±4.1 puntos para un porcentaje de 50, {2:con el efecto de diseño incluido}."
+1 arriba | con esto cualquiera puede rehacer el margen
+2 abajo | la frase que falta en casi todas
+:::
 
 ## Dónde leerlo
 @lohr(16.5) repasa la calidad de una encuesta como un todo. La asociación AAPOR publica una lista de lo que toda encuesta debería declarar.

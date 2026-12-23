@@ -4,7 +4,13 @@ simbolos: ["n₂", k]
 alias: [segunda visita, revisita, callback, submuestra de no respondientes, dos fases, double sampling, hansen hurwitz, insistir, seguimiento a quienes no contestan, regresar]
 preguntas: ["¿Vale la pena volver a las casas donde nadie abrió?", "¿Cómo combino a quienes contestaron tarde?"]
 respuesta: "Sortea a unos cuantos de quienes no contestaron, consíguelos cueste lo que cueste y dales el peso de todos los que faltaron."
-formula: '\bar y=\frac{n_1}n\,\bar y_1+\frac{n_2}n\,\bar y_{2m}'
+formula: |
+  $$\bar y=\n{1}{\frac{n_1}n}\,\n{2}{\bar y_1}+\n{3}{\frac{n_2}n}\,\n{4}{\bar y_{2m}}$$
+  1 abajo | la parte que contestó
+  2 arriba | su promedio
+  3 abajo | la parte que no contestó
+  4 arriba | el promedio de los pocos que volviste a buscar
+  lee | los que contestaron, con su parte, más los que faltaron, con la suya.
 figura: segunda-visita
 confunde:
   - [no-responde, "El ajuste por celdas supone cómo son quienes faltan. Aquí les preguntas a algunos."]
@@ -12,17 +18,26 @@ confunde:
 ## La idea
 Visitaste $n$ casas. Contestaron $n_1$ y faltaron $n_2$. En vez de salir a buscar casas nuevas, sortea $m$ de las $n_2$ y dedícales todo: otro horario, otro encuestador, un incentivo.
 
-Esas $m$ son una muestra aleatoria simple de quienes faltaron. Su promedio $\bar y_{2m}$ estima el de todos ellos sin sesgo, así que
-$$\bar y=\frac{n_1}n\,\bar y_1+\frac{n_2}n\,\bar y_{2m}$$
-tiene en promedio el mismo valor que tendrías si hubieran contestado todos. **No hay que suponer nada sobre por qué no contestaron.** Es el mismo razonamiento de siempre: el sorteo hace el trabajo.
+Esas $m$ son una muestra aleatoria simple de quienes faltaron. Su promedio $\bar y_{2m}$ estima el de todos ellos sin sesgo. Al juntarlo con el de los primeros, te sale en promedio lo mismo que si hubieran contestado todos. **No hay que suponer nada sobre por qué no contestaron.**
 
-El precio es varianza, porque cada una de las $m$ habla por $k=n_2/m$. A la varianza de la muestra completa se le suma $\dfrac{(k-1)}n\,W_2S_2^2$, donde $W_2$ y $S_2^2$ son la parte y la varianza de quienes no contestan.
+El precio es varianza, porque cada una de las $m$ habla por $k=n_2/m$. A la varianza de la muestra completa se le suma
+:::anota
+$$\frac{\n{1}{k-1}}n\,\n{2}{W_2}\,\n{3}{S_2^2}$$
+1 arriba | a cuántas más representa cada casa; si vas a todas, cero
+2 abajo | la parte que no contesta
+3 arriba | qué tan distintos son entre ellos
+:::
 
 **La condición es dura:** las $m$ tienen que contestar, o casi todas. Por eso conviene que sean pocas y con mucho esfuerzo.
 
 ## Un ejemplo resuelto
 De 1000 casas contestan 600, y el 40 % usa el servicio. Sorteas 100 de las 400 restantes y logras entrevistarlas: lo usa el 55 %.
-$$\bar y=0.6\cdot40+0.4\cdot55=46\,\%$$
+:::anota
+$$\bar y=\n{1}{0.6}\cdot40+\n{2}{0.4}\cdot\n{3}{55}=46\,\%$$
+1 arriba | 600 de 1000
+2 abajo | los 400 que faltaron, no los 100
+3 arriba | lo que dijeron los 100
+:::
 Cada una de las 100 pesa por 4. Con solo los primeros habrías dicho 40, con un margen angosto de ±3.9.
 
 ## Problemas
@@ -41,7 +56,11 @@ Promediaste los dos grupos por igual.
 $0.7\cdot24+0.3\cdot34$.
 :::
 :::solución
-$16.8+10.2=27$.
+:::anota
+$$\n{1}{0.7}\cdot24+\n{2}{0.3}\cdot34=27$$
+1 arriba | 350 de 500
+2 abajo | 150 de 500, aunque solo hablaste con 30
+:::
 :::
 ### Dónde poner el dinero
 Contestó la mitad. Te alcanza para 200 encuestas fáciles en casas nuevas o para conseguir a 50 de los que faltaron. ¿Qué conviene?
@@ -73,7 +92,12 @@ d <- twophase(id = list(~1, ~1), strata = list(NULL, ~vuelta),
 ```
 
 ## Para el informe
-"De los 400 hogares sin respuesta se sorteó una submuestra de 100, visitada hasta cinco veces en distintos horarios. Se obtuvo la entrevista en 96."
+:::anota
+"De los {1:400 hogares sin respuesta} {2:se sorteó} una submuestra de 100, visitada hasta cinco veces en distintos horarios. Se obtuvo la entrevista en {3:96}."
+1 arriba | todos los que faltaron
+2 abajo | no los escogió el encuestador
+3 abajo | quedan cuatro por los que hay que suponer
+:::
 
 ## Dónde leerlo
 @lohr(8.3) la presenta entre las formas de tratar la falta de respuesta.

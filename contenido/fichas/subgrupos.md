@@ -4,7 +4,13 @@ simbolos: ["dᵢ"]
 alias: [subpoblación, subpoblaciones, dominio, dominios, subgrupo, filtrar la base, subset, analizar solo a mujeres, domain, subpop]
 preguntas: ["¿Puedo filtrar la base y quedarme solo con las mujeres?", "¿Por qué usar subset sobre el diseño y no sobre los datos?"]
 respuesta: "No borres a los demás. Un colegio sin nadie del subgrupo también es información: podría haberte salido con muchos."
-formula: 'z_g=\sum_{i\in g}w_i\,d_i\,y_i'
+formula: |
+  $$\n{1}{z_g}=\n{2}{\sum_{i\in g}}\n{3}{w_i}\,\n{4}{d_i}\,y_i$$
+  1 arriba | lo que aporta la manzana $g$ al total del subgrupo
+  2 abajo | suma a toda su gente
+  3 arriba | por cuántos habla cada uno
+  4 abajo | 1 si es del subgrupo, 0 si no
+  lee | nadie se borra: quien no es del subgrupo se queda y suma cero.
 figura: subgrupos
 confunde:
   - [estratos, "En un estrato fijaste cuántas entrevistas hacer. En un subgrupo, ese número salió del azar."]
@@ -22,9 +28,22 @@ El error mide cuánto habría cambiado tu resultado con otras manzanas. Que algu
 Cinco manzanas, en un solo estrato. Sus aportes al total estimado, ya con pesos, son 40, 0, 60, 0 y 50. El total es 150.
 
 **Con las cinco.** El promedio por manzana es 30, y los cuadrados de los desvíos suman $100+900+900+900+400=3200$:
-$$\widehat V=\frac54\cdot3200=4000,\qquad\text{error}=63.2$$
+:::anota
+$$\widehat V=\n{1}{\frac54}\cdot\n{2}{3200}=4000,\qquad\text{error}=\n{3}{63.2}$$
+1 arriba | cinco manzanas, entre cinco menos una
+2 abajo | los dos ceros ponen 1800 de aquí
+3 arriba | la raíz de 4000
+:::
 
-**Si borras las vacías.** Quedan 40, 60 y 50. $\widehat V=\tfrac32\cdot200=300$, y el error sale 17.3. El total es el mismo y el error, casi cuatro veces más chico de lo debido.
+**Si borras las vacías.** Quedan 40, 60 y 50:
+:::anota
+$$\widehat V=\n{1}{\frac32}\cdot\n{2}{200}=300,\qquad\text{error}=\n{3}{17.3}$$
+1 arriba | la cuenta cree que sorteaste tres
+2 abajo | se parecen mucho entre sí
+3 arriba | casi cuatro veces más chico de lo debido
+:::
+
+El total es el mismo, 150.
 
 ## Problemas
 ### Cuatro centros de salud
@@ -42,7 +61,11 @@ Falta el factor $\tfrac c{c-1}$, que aquí es $\tfrac43$.
 $\tfrac43\sum(z_g-15)^2$.
 :::
 :::solución
-$\tfrac43\cdot900=1200$ y $\sqrt{1200}\approx34.6$.
+:::anota
+$$\sqrt{\n{1}{\tfrac43}\cdot\n{2}{4\cdot15^2}}=\sqrt{1200}\approx34.6$$
+1 arriba | cuatro centros, con los vacíos
+2 abajo | los cuatro están a 15 del promedio, que es 15
+:::
 :::
 ### El orden de las órdenes
 ¿Qué haces para analizar solo a las mujeres?
@@ -63,6 +86,12 @@ La primera.
 - **Si el subgrupo es un estrato completo,** no hay problema: el diseño ya lo trata aparte.
 - **Con muy pocos casos** la cuenta sale bien hecha y aun así no sirve: [[publicable|cuándo un dato se publica]].
 
+:::anota
+$$\bar y_{\text{sub}}=\frac{\n{1}{\sum w_id_iy_i}}{\n{2}{\sum w_id_i}}$$
+1 arriba | el total del subgrupo
+2 abajo | cuántos son: también lo decidió el sorteo
+:::
+
 ## En R
 ```r
 library(survey)
@@ -74,7 +103,10 @@ svymean(~ingreso, subset(d, sexo == "mujer"))    # bien
 ```
 
 ## Para el informe
-"Las estimaciones por subgrupo conservan todos los estratos y conglomerados de la muestra."
+:::anota
+"Las estimaciones por subgrupo {1:conservan todos los estratos y conglomerados} de la muestra."
+1 abajo | también las manzanas donde no salió nadie del subgrupo
+:::
 
 ## Dónde leerlo
 @lohr(4.3) trata los dominios como una razón.

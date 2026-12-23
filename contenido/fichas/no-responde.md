@@ -4,7 +4,11 @@ simbolos: ["φ", NR]
 alias: [no respuesta, falta de respuesta, tasa de respuesta, sesgo por no respuesta, rechazo, ausentes, no contesta, missing at random, MAR, propensión a responder, ajuste por no respuesta, nonresponse]
 preguntas: ["¿Cuándo sesga que la gente no conteste?", "¿Qué tasa de respuesta es aceptable?", "¿Puedo reemplazar a quien no quiso contestar?"]
 respuesta: "Sesga cuando contestar va de la mano con lo que preguntas. Si no hay relación, solo pierdes casos."
-formula: '\text{sesgo}\approx\frac{\operatorname{Cov}(\varphi,y)}{\bar\varphi}'
+formula: |
+  $$\text{sesgo}\approx\frac{\n{1}{\operatorname{Cov}(\varphi,y)}}{\n{2}{\bar\varphi}}$$
+  1 arriba | si contestar va de la mano con lo que preguntas
+  2 abajo | qué parte de la gente contesta, en promedio
+  lee | cuánto te equivocas, en promedio, por quedarte con quienes contestaron.
 figura: no-responde
 apuesta:
   p: "La encuesta A logra que conteste el 80 %. La B, el 30 %. ¿Cuál tiene más sesgo?"
@@ -22,11 +26,25 @@ Las cuatro casas gastan 2, 4, 6 y 8. Mientras más gastan, menos abren la puerta
 - $\bar y_\varphi$ | **Hacia dónde va el promedio de quienes contestan.** | $4.17$
 - $\operatorname{Cov}(\varphi,y)$ | **La covarianza en la población,** dividida entre $N$. | $-0.5$
 - $h,\;W_h$ | **Celda de ajuste,** un grupo que conoces, y su parte de la población. |
+:::boceto puertas 2 0.9 4 0.7 6 0.5 8 0.3
 - $\bar\varphi_h,\;\operatorname{Cov}_h$ | **Lo mismo, dentro de la celda.** |
+
+:::anota
+$$\operatorname{Cov}=\frac{\n{1}{(0.9-0.6)}\n{2}{(2-5)}+\dots+(0.3-0.6)(8-5)}{4}=\n{3}{-0.5}$$
+1 arriba | la primera casa abre más que el promedio
+2 abajo | y gasta menos que el promedio
+3 arriba | negativa: cuando una sube, la otra baja
+:::
 
 ## Definición y supuestos
 Todos salen sorteados con la misma probabilidad y cada quien contesta con su $\varphi_i$, sin que influyan los demás. Con una muestra grande, el promedio de quienes contestan se acerca a
-$$\bar y_\varphi=\frac{\sum_i\varphi_iy_i}{\sum_i\varphi_i}$$
+:::anota
+$$\bar y_\varphi=\frac{\sum_i\n{1}{\varphi_i}\n{2}{y_i}}{\n{3}{\sum_i\varphi_i}}$$
+1 arriba | quien abre más la puerta cuenta más
+2 arriba | lo que contesta
+3 abajo | cuántos contestan, si fueras a todas las casas
+lee | un promedio en que cada persona pesa según lo fácil que es encontrarla.
+:::
 
 Se supone que:
 1. $\bar\varphi>0$ y, para el ajuste, que en cada celda contesta alguien.
@@ -36,31 +54,72 @@ Se supone que:
 
 ## Teorema
 ### a. El sesgo es una covarianza
-$$\bar y_\varphi-\bar y_{\mathcal U}=\frac{\operatorname{Cov}(\varphi,y)}{\bar\varphi}$$
+:::anota
+$$\n{1}{\bar y_\varphi-\bar y_{\mathcal U}}=\frac{\n{2}{\operatorname{Cov}(\varphi,y)}}{\n{3}{\bar\varphi}}$$
+1 abajo | lo que te sale menos lo real
+2 arriba | cero si contestar no tiene que ver
+3 abajo | si contestan pocos, el daño crece
+:::
 ### b. Si cada quien contesta siempre o nunca
-$$\text{sesgo}=(1-\bar\varphi)\,(\bar y_{\text{sí}}-\bar y_{\text{no}})$$
+:::anota
+$$\text{sesgo}=\n{1}{(1-\bar\varphi)}\,(\n{2}{\bar y_{\text{sí}}}-\n{3}{\bar y_{\text{no}}})$$
+1 abajo | la parte que no contesta
+2 arriba | el promedio que ves
+3 abajo | el que nunca ves
+:::
 Los promedios son los de quienes contestan y quienes no.
 ### c. Lo que queda después de ajustar
-$$\text{sesgo}=\sum_hW_h\,\frac{\operatorname{Cov}_h(\varphi,y)}{\bar\varphi_h}$$
+:::anota
+$$\text{sesgo}=\n{1}{\sum_hW_h}\,\frac{\n{2}{\operatorname{Cov}_h(\varphi,y)}}{\bar\varphi_h}$$
+1 abajo | cada celda, según su tamaño real
+2 arriba | lo que aún va junto dentro de la celda
+:::
 
 ## Demostración
 ### 1. Dividir entre $N$
-Arriba y abajo, $\bar y_\varphi=\dfrac{\frac1N\sum\varphi_iy_i}{\bar\varphi}$.
+:::anota
+$$\bar y_\varphi=\frac{\n{1}{\frac1N}\sum\varphi_iy_i}{\frac1N\sum\varphi_i}=\frac{\frac1N\sum\varphi_iy_i}{\n{2}{\bar\varphi}}$$
+1 arriba | lo mismo arriba y abajo: no cambia nada
+2 abajo | y lo de abajo ya es un promedio
+:::
 ### 2. Reconocer la covarianza
-El promedio de un producto es el producto de los promedios más la covarianza: $\frac1N\sum\varphi_iy_i=\bar\varphi\,\bar y_{\mathcal U}+\operatorname{Cov}(\varphi,y)$. Divide entre $\bar\varphi$ y resta $\bar y_{\mathcal U}$. **Queda probado (a).**
+:::anota
+$$\frac1N\sum\varphi_iy_i=\n{1}{\bar\varphi\,\bar y_{\mathcal U}}+\n{2}{\operatorname{Cov}(\varphi,y)}$$
+1 abajo | lo que saldría si no tuvieran nada que ver
+2 arriba | lo que se agrega porque van juntas
+:::
+Divide entre $\bar\varphi$ y resta $\bar y_{\mathcal U}$. **Queda probado (a).**
 :::usa covarianza
 $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$.
 :::
 :::cuenta En las cuatro casas
-$\tfrac14(1.8+2.8+3.0+2.4)=2.5$. La covarianza es $2.5-0.6\cdot5=-0.5$, y el sesgo, $-0.5/0.6=-0.83$.
+$$\tfrac14(1.8+2.8+3.0+2.4)=2.5$$
+:::anota
+$$\frac{\n{1}{2.5}-\n{2}{0.6\cdot5}}{0.6}=\frac{-0.5}{0.6}=\n{3}{-0.83}$$
+1 arriba | el promedio de los productos
+2 arriba | el producto de los promedios
+3 abajo | dirías 4.17 y el gasto real es 5
+:::
 :::
 ### 3. Dos clases de personas
-Si $\varphi_i$ es 1 o 0, el promedio de quienes contestan es $\bar y_{\text{sí}}$, y el de todos, $\bar\varphi\,\bar y_{\text{sí}}+(1-\bar\varphi)\,\bar y_{\text{no}}$. Réstalos. **Queda probado (b).**
+Si $\varphi_i$ es 1 o 0, solo ves $\bar y_{\text{sí}}$. Réstale el promedio de todos:
+:::anota
+$$\bar y_{\text{sí}}-\bigl[\n{1}{\bar\varphi\,\bar y_{\text{sí}}}+\n{2}{(1-\bar\varphi)\,\bar y_{\text{no}}}\bigr]=(1-\bar\varphi)(\bar y_{\text{sí}}-\bar y_{\text{no}})$$
+1 arriba | los que contestan, con su parte
+2 abajo | los que no, con la suya
+:::
+**Queda probado (b).**
 :::usa promedio-grupo
 El total es el promedio de los grupos con sus pesos.
 :::
 ### 4. Celda por celda
-Con el ajuste, el resultado tiende a $\sum_hW_h\,\bar y_{\varphi h}$, y el valor real es $\sum_hW_h\,\bar y_{\mathcal Uh}$. La diferencia es la suma de los sesgos de cada celda, y a cada uno se le aplica (a). **Queda probado (c).**
+:::anota
+$$\sum_hW_h\,\n{1}{\bar y_{\varphi h}}-\sum_hW_h\,\n{2}{\bar y_{\mathcal Uh}}=\sum_hW_h(\n{3}{\bar y_{\varphi h}-\bar y_{\mathcal Uh}})$$
+1 arriba | adonde va tu promedio en la celda
+2 abajo | el real de esa celda
+3 arriba | el sesgo de la celda: aplica (a)
+:::
+**Queda probado (c).**
 :::nota Cuándo desaparece
 Basta con que en cada celda todos tengan la misma $\varphi$, o la misma $y$. Por eso sirven las celdas que explican quién contesta **y** lo que preguntas.
 :::
@@ -68,9 +127,21 @@ Basta con que en cada celda todos tengan la misma $\varphi$, o la misma $y$. Por
 ## Un ejemplo resuelto
 El 60 % de una ciudad vive en casas y contesta el 80 % de las veces. El 40 % vive en edificios y contesta el 40 %. Están de acuerdo con una obra 50 y 30 %. El valor real es $0.6\cdot50+0.4\cdot30=42\,\%$.
 
-**Sin ajustar.** De cada 100 sorteados contestan $48+16=64$. Los de casas son el 75 % de las respuestas y no el 60 %. Sale $0.75\cdot50+0.25\cdot30=45\,\%$.
+**Sin ajustar.** De cada 100 sorteados contestan 48 de casas y 16 de edificios: 64.
+:::anota
+$$\n{1}{\frac{48}{64}}\cdot50+\n{2}{\frac{16}{64}}\cdot30=\n{3}{45\,\%}$$
+1 arriba | las casas son 75 % de las respuestas, no 60 %
+2 abajo | los edificios, 25 % y no 40 %
+3 arriba | tres puntos de más
+:::
 
-**Con el teorema.** La covarianza es $0.24+0.048-0.64\cdot0.42=0.0192$, y $0.0192/0.64=0.03$: tres puntos.
+**Con el teorema** salen los mismos tres puntos.
+:::anota
+$$\operatorname{Cov}=\n{1}{0.6\cdot0.8\cdot0.5}+\n{2}{0.4\cdot0.4\cdot0.3}-0.64\cdot0.42=0.0192$$
+1 arriba | casas: su parte, cuánto contestan, cuánto aprueban
+2 abajo | lo mismo con los edificios
+:::
+$$\frac{0.0192}{0.64}=0.03$$
 
 **Ajustando por tipo de vivienda** vuelve a 42, si dentro de cada tipo contestar no depende de la opinión. Eso no se puede comprobar con tu propia encuesta.
 
@@ -94,7 +165,12 @@ Usaste el 70 %. Va la parte que falta.
 $(1-0.7)\cdot(40-20)$.
 :::
 :::solución
-$0.3\cdot20=6$. El valor real es $0.7\cdot40+0.3\cdot20=34$.
+:::anota
+$$\n{1}{0.3}\cdot(\n{2}{40-20})=6$$
+1 abajo | los que no contestaron
+2 arriba | lo que separa a los dos grupos
+:::
+El valor real es $0.7\cdot40+0.3\cdot20=34$.
 :::
 ### El peor caso
 Contesta el 80 % y el 50 % de ellos dice que sí. Sin suponer nada de los demás, ¿cuál es el porcentaje más bajo que podría tener toda la población?
@@ -108,7 +184,12 @@ Restaste todo el 20 %. Quienes faltan aportan entre 0 y 20 puntos a un total de 
 ¿Y si todos los que faltan dijeran que no?
 :::
 :::solución
-$0.8\cdot50+0.2\cdot0=40$. Es un rango honesto, y no depende del tamaño de la muestra.
+:::anota
+$$\n{1}{0.8\cdot50}+0.2\cdot\n{2}{0}=40$$
+1 arriba | lo que sí sabes
+2 abajo | nadie de los que faltan dice que sí
+:::
+Con un 100 en vez de ese 0 sale 60. Entre 40 y 60 no tuviste que suponer nada, y con más encuestas el rango no se achica.
 :::
 ### ¿Qué celda elegirías?
 Encuesta sobre horas de trabajo. Contestan menos quienes pasan el día fuera. ¿Qué celdas de ajuste ayudan más?
@@ -142,7 +223,14 @@ Da un ejemplo en que ajustar por celdas aumente el sesgo.
 Busca dos sesgos dentro de las celdas que antes se cancelaban con la diferencia entre celdas.
 :::
 :::solución
-Dos celdas iguales. En A contesta el 50 % y su promedio es 10; en B contesta el 100 % y su promedio es 0. El real es 5. En A, quienes contestan promedian 15. Sin ajustar: $\tfrac{0.5\cdot15+1\cdot0}{1.5}=5$, exacto. Ajustando: $\tfrac{15+0}2=7.5$. Los dos errores se compensaban y corregiste uno. Es raro, y por eso conviene comparar tu resultado con algún dato externo.
+Dos celdas iguales. En A contesta el 50 % y su promedio es 10; en B contesta el 100 % y su promedio es 0. El real es 5. En A, quienes contestan promedian 15.
+:::anota
+$$\frac{0.5\cdot\n{1}{15}+1\cdot\n{2}{0}}{1.5}=5\qquad\frac{15+0}2=\n{3}{7.5}$$
+1 arriba | A sale 5 de más
+2 abajo | B pesa de más y tira hacia abajo
+3 arriba | con el ajuste solo queda el error de A
+:::
+Los dos errores se compensaban y corregiste uno. Es raro, y por eso conviene comparar tu resultado con algún dato externo.
 :::
 
 ## Cuándo no vale
@@ -165,7 +253,12 @@ base |> dplyr::mutate(tasa = weighted.mean(contesto, peso),
 ```
 
 ## Para el informe
-"Respondió el 64 % de los hogares seleccionados. Los pesos se ajustaron por tipo de vivienda, bajo el supuesto de que dentro de cada tipo la respuesta no depende de la opinión sobre la obra."
+:::anota
+"Respondió {1:el 64 %} de los hogares seleccionados. Los pesos se ajustaron {2:por tipo de vivienda}, {3:bajo el supuesto} de que dentro de cada tipo la respuesta no depende de la opinión sobre la obra."
+1 arriba | de todos los sorteados, no de los visitados
+2 abajo | las celdas
+3 abajo | dilo: no se puede comprobar con la encuesta
+:::
 
 ## Dónde leerlo
 @lohr(8.1) explica el sesgo, @lohr(8.4) los mecanismos por los que falta gente y @lohr(8.5), el ajuste por pesos.

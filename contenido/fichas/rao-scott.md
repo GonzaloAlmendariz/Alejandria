@@ -4,7 +4,13 @@ simbolos: ["δ", "F"]
 alias: [Rao-Scott, rao scott, ji cuadrado corregido, chi cuadrado con encuestas, chi cuadrado corregido, chi cuadrado por conglomerados, svychisq, design-based chi-square, corrección de segundo orden]
 preguntas: ["¿Puedo usar chi cuadrado si encuesté aulas completas?", "¿Por qué comparar por turno es más riesgoso que por sexo?", "¿Qué hace svychisq?"]
 respuesta: "Es la chi cuadrado de siempre, dividida entre lo que tu muestra perdió o ganó por encuestar grupos enteros."
-formula: 'X^2_{\text{RS}}=\frac{X^2}\delta,\qquad\delta=\frac{V_{\text{diseño}}(d)}{V_{\text{suelta}}(d)}'
+formula: |
+  $$\n{1}{X^2_{\text{RS}}}=\frac{\n{2}{X^2}}{\n{3}{\delta}},\qquad\delta=\frac{\n{4}{V_{\text{diseño}}(d)}}{\n{5}{V_{\text{suelta}}(d)}}$$
+  1 abajo | la chi cuadrado corregida
+  2 arriba | la de siempre
+  3 abajo | cuánto exageraba
+  4 arriba | lo que se mueve la diferencia, con tus aulas
+  5 abajo | con personas sueltas
 figura: rao-scott
 apuesta:
   p: "Dos tablas idénticas, con los mismos 200 alumnos de 10 aulas: 60 % contra 40 %. Una compara turnos, con cinco aulas en cada uno. La otra, mujeres y varones de las mismas aulas. ¿En cuál le crees más a la diferencia?"
@@ -16,6 +22,12 @@ confunde:
 ---
 ## Notación
 Diez aulas de 20 alumnos. Dicen que sí 60 de 100 en un grupo y 40 de 100 en el otro.
+:::anota
+$$\n{1}{d}=\n{2}{p_1}-\n{3}{p_2}=0.60-0.40=0.20$$
+1 abajo | la diferencia de la que hablamos todo el tiempo
+2 arriba | la parte de síes del primer grupo
+3 abajo | la del segundo
+:::
 - $p_1,\;p_2$ | **El porcentaje de cada grupo.** | $0.60$ y $0.40$
 - $n_1,\;n_2$ | **Cuántas personas hay en cada uno.** | $100$ y $100$
 - $d=p_1-p_2$ | **La diferencia.** | $0.20$
@@ -27,24 +39,53 @@ Diez aulas de 20 alumnos. Dicen que sí 60 de 100 en un grupo y 40 de 100 en el 
 - $b,\;\rho$ | **Alumnos por aula y correlación entre compañeros.** |
 
 ## Definición y supuestos
+Un aula entusiasta sube a las mujeres y a los varones a la vez. Si comparas aulas, eso estorba. Si comparas adentro, no:
+:::boceto pares 70 50 35 15 60 40 85 65 45 25
+
 La **prueba de Rao-Scott** divide la chi cuadrado común entre el efecto de diseño de lo que compara. En una tabla de 2 por 2 se compara una sola diferencia, y el divisor es
-$$\delta=\frac{V_{\text{diseño}}(d)}{V_{\text{suelta}}(d)},\qquad V_{\text{suelta}}(d)=\frac{p_1(1-p_1)}{n_1}+\frac{p_2(1-p_2)}{n_2}$$
+:::anota
+$$\n{1}{\delta}=\frac{V_{\text{diseño}}(d)}{V_{\text{suelta}}(d)},\qquad V_{\text{suelta}}(d)=\n{2}{\frac{p_1(1-p_1)}{n_1}}+\n{3}{\frac{p_2(1-p_2)}{n_2}}$$
+1 arriba | la letra delta
+2 arriba | lo que se mueve el primer porcentaje
+3 abajo | lo que se mueve el segundo
+lee | cuántas veces más se mueve la diferencia por haber encuestado aulas enteras.
+:::
 
 Para (b) se supone que hay muchas unidades primarias, de modo que $d$ sigue la curva normal. Para (c), que las aulas tienen $b$ alumnos, que dos compañeros tienen correlación $\rho$, y que dos alumnos de aulas distintas, cero.
 
 ## Teorema
 ### a. La común es un cociente al cuadrado
-$$X^2=\frac{d^2}{p(1-p)\bigl(\frac1{n_1}+\frac1{n_2}\bigr)}$$
+:::anota
+$$X^2=\frac{\n{1}{d^2}}{\n{2}{p(1-p)\bigl(\frac1{n_1}+\frac1{n_2}\bigr)}}$$
+1 arriba | la diferencia que viste, al cuadrado
+2 abajo | lo que se movería por azar, con personas sueltas
+:::
 ### b. Sin relación, crece $\delta$ veces
 $X^2$ se comporta como $\delta\cdot Z^2$, con $Z$ normal estándar. La probabilidad de falsa alarma deja de ser 5 % y pasa a ser
-$$P\bigl(|Z|>1.96/\sqrt\delta\bigr)$$
+:::anota
+$$P\bigl(|Z|>\n{1}{1.96}/\n{2}{\sqrt\delta}\bigr)$$
+1 arriba | el corte que creías usar
+2 abajo | lo baja: con $\delta=4$ el corte real es 0.98
+:::
 ### c. Cuánto vale $\delta$
-$$\begin{aligned}\text{entre aulas:}&\quad\delta=1+(b-1)\rho\\\text{dentro del aula:}&\quad\delta=1-\rho\end{aligned}$$
+:::anota
+$$\begin{aligned}\text{entre aulas:}&\quad\delta=\n{1}{1+(b-1)\rho}\\[14pt]\text{dentro del aula:}&\quad\delta=\n{2}{1-\rho}\end{aligned}$$
+1 arriba | el parecido entre compañeros estorba
+2 abajo | aquí ayuda: se cancela al restar
+:::
 "Dentro" quiere decir que cada aula aporta la mitad a cada grupo.
 
 ## Demostración
 ### 1. Las cuatro casillas se alejan lo mismo
-En la fila 1 esperas $n_1p$ síes y hubo $n_1p_1$. Como $p=\tfrac{n_1p_1+n_2p_2}{n_1+n_2}$, la distancia es $n_1(p_1-p)=\tfrac{n_1n_2}{n_1+n_2}\,d$. En las otras casillas es la misma, con más o con menos. Llámala $D$.
+En la fila 1 esperas $n_1p$ síes y hubo $n_1p_1$. Como $p=\tfrac{n_1p_1+n_2p_2}{n_1+n_2}$, la distancia es
+:::anota
+$$D=\n{1}{n_1p_1}-\n{2}{n_1p}=\n{3}{\frac{n_1n_2}{n_1+n_2}}\,d$$
+1 arriba | los síes que hubo
+2 abajo | los que esperabas si no hay relación
+3 arriba | solo depende de cuánta gente hay
+:::
+
+En las otras casillas es la misma, con más o con menos.
 :::usa ji
 $X^2=\sum(O-E)^2/E$.
 :::
@@ -52,23 +93,41 @@ $X^2=\sum(O-E)^2/E$.
 Esperas 50 y hubo 60. $D=\tfrac{100\cdot100}{200}\cdot0.2=10$.
 :::
 ### 2. Sumar
-$$X^2=D^2\Bigl[\frac1{n_1p}+\frac1{n_1(1-p)}+\frac1{n_2p}+\frac1{n_2(1-p)}\Bigr]=\frac{D^2}{p(1-p)}\Bigl(\frac1{n_1}+\frac1{n_2}\Bigr)$$
-porque $\tfrac1p+\tfrac1{1-p}=\tfrac1{p(1-p)}$. Y $D=d\big/\bigl(\tfrac1{n_1}+\tfrac1{n_2}\bigr)$. Reemplaza y se cancela una vez el paréntesis. **Queda probado (a).**
+:::anota
+$$\begin{aligned}X^2&=\n{1}{D^2}\Bigl[\frac1{n_1p}+\frac1{n_1(1-p)}+\frac1{n_2p}+\frac1{n_2(1-p)}\Bigr]\\[18pt]&=\frac{D^2}{\n{2}{p(1-p)}}\Bigl(\frac1{n_1}+\frac1{n_2}\Bigr)\end{aligned}$$
+1 arriba | la misma distancia en las cuatro casillas
+2 abajo | sale de juntar $\tfrac1p$ con $\tfrac1{1-p}$
+:::
+Y $D=d\big/\bigl(\tfrac1{n_1}+\tfrac1{n_2}\bigr)$. Reemplaza y se cancela una vez el paréntesis. **Queda probado (a).**
 ### 3. Separar en dos cocientes
 Si no hay relación, los dos porcentajes reales son iguales, y con muestras grandes el denominador de (a) y $V_{\text{suelta}}$ casi coinciden. Entonces
-$$X^2\approx\frac{d^2}{V_{\text{suelta}}}=\underbrace{\frac{d^2}{V_{\text{diseño}}}}_{Z^2}\cdot\underbrace{\frac{V_{\text{diseño}}}{V_{\text{suelta}}}}_\delta$$
+:::anota
+$$X^2\approx\frac{d^2}{V_{\text{suelta}}}=\n{1}{\frac{d^2}{V_{\text{diseño}}}}\cdot\n{2}{\frac{V_{\text{diseño}}}{V_{\text{suelta}}}}$$
+1 arriba | $Z^2$: la diferencia contra su error correcto
+2 abajo | $\delta$; el $V_{\text{diseño}}$ entra y sale
+:::
 La prueba común avisa cuando $\delta Z^2>1.96^2$, o sea $|Z|>1.96/\sqrt\delta$. **Queda probado (b).**
 :::usa valor-p
 $d$ entre su error estándar correcto es normal estándar si no hay relación.
 :::
 ### 4. Entre aulas
-Cada grupo es un conjunto de aulas completas. La varianza de cada porcentaje se multiplica por $1+(b-1)\rho$, y la de la diferencia también.
+Cada grupo es un conjunto de aulas completas:
+:::anota
+$$V(d)=\n{1}{[1+(b-1)\rho]}\cdot\n{2}{\bigl[V_{\text{suelta}}(p_1)+V_{\text{suelta}}(p_2)\bigr]}$$
+1 arriba | el mismo factor en los dos turnos: sale
+2 abajo | la varianza con personas sueltas
+:::
 :::usa deff
 El efecto de diseño de un promedio.
 :::
 ### 5. Dentro del aula
 Con varianza $\sigma^2$ por alumno, en un aula hay $\tfrac b2$ de cada grupo. Los dos promedios tienen varianza $\tfrac{2\sigma^2}b[1+(\tfrac b2-1)\rho]$ y covarianza $\rho\sigma^2$, porque cualquier par es de compañeros:
-$$V(d_{\text{aula}})=\frac{4\sigma^2}b\Bigl[1+\Bigl(\frac b2-1\Bigr)\rho-\frac b2\rho\Bigr]=\frac{4\sigma^2}b(1-\rho)$$
+:::anota
+$$V(d_{\text{aula}})=\frac{4\sigma^2}b\Bigl[1+\n{1}{\Bigl(\frac b2-1\Bigr)\rho}-\n{2}{\frac b2\rho}\Bigr]=\frac{4\sigma^2}b\n{3}{(1-\rho)}$$
+1 arriba | el parecido con los de tu grupo suma
+2 abajo | el parecido con los del otro grupo resta
+3 arriba | gana la resta, por uno
+:::
 Con sueltos sería $\tfrac{4\sigma^2}b$. **Queda probado (c).**
 :::usa covarianza
 $V(A-B)=V(A)+V(B)-2\operatorname{Cov}(A,B)$.
@@ -82,11 +141,30 @@ Síes de 20 alumnos. Mañana: 16, 8, 12, 15 y 9. Noche: 12, 4, 8, 11 y 5.
 
 **Por turno.**
 1. Porcentajes de la mañana: 0.80, 0.40, 0.60, 0.75 y 0.45. Su varianza muestral es 0.03125. La de la noche, igual.
-1. $V_{\text{diseño}}=0.03125/5+0.03125/5=0.0125$.
-1. $V_{\text{suelta}}=0.24/100+0.24/100=0.0048$.
-1. $\delta=2.604$ y $8.00/2.604=3.07$. Con 10 aulas y 2 turnos hay 8 grados de libertad, y $p=0.118$.
+1. Con el diseño y con personas sueltas:
 
-**Por sexo.** Las diferencias entre mujeres y varones de cada aula tienen varianza 0.04. Entre 10 aulas, $0.004$. El divisor es 0.833 y sale $8.00/0.833=9.60$. Con 9 grados de libertad, $p=0.013$.
+:::anota
+$$V_{\text{diseño}}=\n{1}{\frac{0.03125}5}+\frac{0.03125}5=0.0125$$
+1 abajo | cinco aulas por turno: divides entre 5
+:::
+:::anota
+$$V_{\text{suelta}}=\n{1}{\frac{0.24}{100}}+\frac{0.24}{100}=0.0048$$
+1 abajo | $0.6\cdot0.4$, entre los 100 alumnos
+:::
+:::anota
+$$\delta=\frac{0.0125}{0.0048}=\n{1}{2.604}\qquad\frac{8.00}{2.604}=\n{2}{3.07}$$
+1 arriba | la prueba común exageraba 2.6 veces
+2 abajo | con 8 grados de libertad, $p=0.118$
+:::
+Son 8 grados de libertad porque hay 10 aulas y 2 turnos.
+
+**Por sexo.** Las diferencias entre mujeres y varones de cada aula tienen varianza 0.04.
+:::anota
+$$\delta=\frac{\n{1}{0.04/10}}{0.0048}=\n{2}{0.833}\qquad\frac{8.00}{0.833}=\n{3}{9.60}$$
+1 arriba | la varianza de las brechas, entre 10 aulas
+2 abajo | menor que 1: el aula ayudó
+3 arriba | con 9 grados de libertad, $p=0.013$
+:::
 
 La chi cuadrado común da 8.00 y $p=0.005$ en los dos casos. No sabe que hay aulas.
 
@@ -110,7 +188,11 @@ No se multiplica por 4. Hay que mirar la curva normal más allá de $1.96/2$.
 Por encima de 0.98 desviaciones, a cada lado, queda un 16.35 %.
 :::
 :::solución
-$P(|Z|>0.98)=0.327$.
+:::anota
+$$P\Bigl(|Z|>\frac{1.96}{\n{1}{\sqrt4}}\Bigr)=P(|Z|>\n{2}{0.98})=0.327$$
+1 abajo | la raíz del divisor
+2 arriba | basta con casi un error estándar para que avise
+:::
 :::
 ### Desde qué divisor
 La chi cuadrado común da 8 en una tabla de 2 por 2 y tienes 8 grados de libertad. El corte de la F al 5 % es 5.32. ¿Desde qué divisor deja de ser significativa?
@@ -124,7 +206,12 @@ Usaste el corte 3.84, que supone infinitas aulas.
 $8/\delta=5.32$.
 :::
 :::solución
-$\delta=8/5.32=1.50$. Y $1+19\rho=1.5$ da $\rho\approx0.026$.
+:::anota
+$$\delta=\frac{\n{1}{8}}{\n{2}{5.32}}=1.50\;\Rightarrow\;1+\n{3}{19}\rho=1.5\;\Rightarrow\;\rho\approx0.026$$
+1 arriba | la chi cuadrado común
+2 abajo | lo que hay que pasar con 8 grados de libertad
+3 arriba | los compañeros de cada alumno, en aulas de 20
+:::
 :::
 ### ¿Qué ayuda más?
 Vas a comparar turnos con 200 alumnos por turno. ¿Qué plan conviene?
@@ -167,6 +254,12 @@ Si en unas aulas las mujeres dicen que sí mucho más que los varones y en otras
 - **Con celdas vacías** no se puede calcular.
 - **No arregla una mala muestra** ni la falta de respuesta. Solo corrige el error por azar.
 
+:::anota
+$$E=\n{1}{n_1\,p}=0\;\Rightarrow\;\n{2}{\frac{(O-E)^2}{0}}$$
+1 arriba | nadie dijo que sí en ningún grupo
+2 abajo | no se puede dividir: junta categorías
+:::
+
 ## En R
 ```r
 library(survey)
@@ -183,7 +276,11 @@ svychisq(~turno + resp, d)    # F = 3.07, p = 0.118
 ```
 
 ## Para el informe
-"La diferencia entre turnos no es estadísticamente significativa (chi cuadrado con corrección de Rao-Scott de segundo orden, F = 3.07, gl = 1 y 8, p = 0.118)."
+:::anota
+"La diferencia entre turnos no es estadísticamente significativa ({1:chi cuadrado con corrección de Rao-Scott de segundo orden}, F = 3.07, {2:gl = 1 y 8}, p = 0.118)."
+1 arriba | avisa que encuestaste aulas, no personas sueltas
+2 abajo | 8: diez aulas menos dos turnos
+:::
 
 ## Dónde leerlo
 @lohr(10.2) muestra el efecto del diseño en la chi cuadrado y @lohr(10.3), las correcciones.

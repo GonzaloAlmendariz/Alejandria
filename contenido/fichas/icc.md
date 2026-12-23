@@ -4,7 +4,12 @@ simbolos: [ICC, "ρ", roh]
 alias: [correlación intraclase, coeficiente de correlación intraclase, rho, roh, tasa de homogeneidad, homogeneidad, intraclass correlation, parecido entre vecinos, δ]
 preguntas: ["¿Cuánto se parecen los vecinos?", "¿Cómo mido si mis manzanas son homogéneas?"]
 respuesta: "Mide cuánto se parecen dos personas del mismo grupo. Va de casi cero, si dan igual que dos cualesquiera, a uno, si son idénticas."
-formula: '\text{ICC}=1-\frac B{B-1}\cdot\frac{\text{SC}_{\text{dentro}}}{\text{SC}_{\text{total}}}'
+formula: |
+  $$\n{1}{\text{ICC}}=\n{2}{1}-\n{3}{\frac B{B-1}}\cdot\n{4}{\frac{\text{SC}_{\text{dentro}}}{\text{SC}_{\text{total}}}}$$
+  1 arriba | cuánto se parecen los de un mismo grupo
+  2 abajo | empiezas en "idénticos"
+  3 arriba | un ajuste: con grupos de 25 es 1.04
+  4 abajo | quitas la parte de las diferencias que hay dentro del grupo
 figura: mudanza
 apuesta:
   p: "La mitad de los hogares de la Ciudad se muda al azar. Nadie cambia lo que gasta. ¿Qué pasa con el error de elegir cuatro manzanas completas?"
@@ -16,6 +21,13 @@ confunde:
 ---
 ## Notación
 Las cuatro casas gastan 2, 4, 6 y 8. A y B forman una manzana; C y D, la otra.
+:::anota
+$$\n{1}{d}_{\n{2}{g}\n{3}{j}}=\n{4}{y_{gj}}-\bar y_{\mathcal U}$$
+1 arriba | cuánto se aparta del promedio de todos
+2 abajo | en qué manzana vive
+3 abajo | cuál de las casas de esa manzana
+4 arriba | lo que gasta esa casa
+:::
 - $C$ | **Cuántos grupos hay.** | $2$
 - $B$ | **Cuántas unidades tiene cada grupo,** todas iguales. $N=CB$. | $2$
 - $y_{gj}$ | **El dato de la unidad $j$ del grupo $g$.** | $2,4\mid6,8$
@@ -26,22 +38,45 @@ Las cuatro casas gastan 2, 4, 6 y 8. A y B forman una manzana; C y D, la otra.
 
 ## Definición y supuestos
 La **correlación intraclase** es la correlación entre dos unidades distintas elegidas al azar de un mismo grupo:
-$$\text{ICC}=\frac{\text{promedio de }d_{gj}\,d_{gk}\text{ sobre las parejas del mismo grupo}}{\text{promedio de }d_{gj}^2\text{ sobre todos}}$$
+:::anota
+$$\text{ICC}=\frac{\n{1}{\text{promedio de }d_{gj}\,d_{gk}\text{, por parejas de vecinos}}}{\n{2}{\text{promedio de }d_{gj}^2\text{, de todos}}}$$
+1 arriba | suma si los dos gastan de más, o los dos de menos
+2 abajo | lo más que podría sumar: cada quien consigo mismo
+lee | cuando un vecino está por encima del promedio, qué tan seguido y qué tanto lo está el otro.
+:::
 
 Se supone que todos los grupos tienen el mismo tamaño $B\ge2$ y que no todos los datos son iguales. Es una propiedad de la población y de cómo está repartida, no de tu muestra.
 
 ## Teorema
 ### a. Una cuenta corta
-$$\text{ICC}=1-\frac B{B-1}\cdot\frac{\text{SC}_{\text{dentro}}}{\text{SC}_{\text{total}}}$$
+:::anota
+$$\text{ICC}=1-\frac B{B-1}\cdot\frac{\n{1}{\text{SC}_{\text{dentro}}}}{\n{2}{\text{SC}_{\text{total}}}}$$
+1 arriba | diferencias entre vecinos
+2 abajo | diferencias entre todos
+:::
 ### b. Sus límites
-$$-\frac1{B-1}\le\text{ICC}\le1$$
+:::anota
+$$\n{1}{-\frac1{B-1}}\le\text{ICC}\le\n{2}{1}$$
+1 arriba | vecinos lo más distintos que se puede
+2 abajo | vecinos idénticos
+:::
 ### c. Fija la distancia entre grupos
-$$\frac{\text{SC}_{\text{entre}}}{\text{SC}_{\text{total}}}=\frac{1+(B-1)\,\text{ICC}}B$$
+:::anota
+$$\n{1}{\frac{\text{SC}_{\text{entre}}}{\text{SC}_{\text{total}}}}=\frac{\n{2}{1}+\n{3}{(B-1)\,\text{ICC}}}B$$
+1 abajo | la parte que es diferencia entre manzanas
+2 arriba | cada casa consigo misma
+3 arriba | más lo que se parece a cada vecino
+:::
 
 ## Demostración
 ### 1. Elevar al cuadrado la suma de un grupo
 En un grupo, la suma de los $d$ es $B(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})$. Al cuadrado, una suma da sus cuadrados más todos los productos de parejas:
-$$B^2(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2=\sum_jd_{gj}^2+\sum_{j\ne k}d_{gj}d_{gk}$$
+:::anota
+$$\n{1}{B^2(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2}=\n{2}{\sum_jd_{gj}^2}+\n{3}{\sum_{j\ne k}d_{gj}d_{gk}}$$
+1 abajo | la suma del grupo, al cuadrado
+2 arriba | cada casa por sí misma
+3 abajo | cada casa por cada vecina: aquí está el parecido
+:::
 :::usa sumatorias
 $(a+b)^2=a^2+b^2+2ab$, con cualquier número de sumandos.
 :::
@@ -50,19 +85,39 @@ Primera manzana: $(-4)^2=16=(9+1)+2\cdot3$.
 :::
 ### 2. Juntar los grupos
 Suma sobre $g$. A la izquierda queda $B\cdot\text{SC}_{\text{entre}}$, porque $\text{SC}_{\text{entre}}=\sum_gB(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2$. A la derecha, la suma de cuadrados total más todos los productos:
-$$\sum_g\sum_{j\ne k}d_{gj}d_{gk}=B\,\text{SC}_{\text{entre}}-\text{SC}_{\text{total}}$$
+:::anota
+$$\n{1}{\sum_g\sum_{j\ne k}d_{gj}d_{gk}}=\n{2}{B\,\text{SC}_{\text{entre}}}-\n{3}{\text{SC}_{\text{total}}}$$
+1 abajo | todas las parejas de vecinos, de todas las manzanas
+2 arriba | lo que quedó a la izquierda
+3 abajo | los cuadrados, que pasan restando
+:::
 :::cuenta En las cuatro casas
 $2\cdot16-20=12$. Los productos son $3,3,3,3$.
 :::
 ### 3. Pasar a promedios
-Hay $CB(B-1)$ parejas ordenadas y $CB$ datos. Al dividir los dos promedios, $CB$ se cancela:
-$$\text{ICC}=\frac{B\,\text{SC}_{\text{entre}}-\text{SC}_{\text{total}}}{(B-1)\,\text{SC}_{\text{total}}}$$
+Son $C$ manzanas de $B$ casas, y cada casa tiene $B-1$ vecinas:
+:::anota
+$$\text{ICC}=\frac{\bigl(B\,\text{SC}_{\text{entre}}-\text{SC}_{\text{total}}\bigr)/\n{1}{CB(B-1)}}{\text{SC}_{\text{total}}/\n{2}{CB}}$$
+1 arriba | cuántas parejas hay
+2 abajo | cuántas casas hay
+:::
+:::anota
+$$\text{ICC}=\frac{B\,\text{SC}_{\text{entre}}-\text{SC}_{\text{total}}}{\n{1}{(B-1)}\,\text{SC}_{\text{total}}}$$
+1 abajo | $CB$ se cancela y solo queda esto
+:::
 Despeja $\text{SC}_{\text{entre}}/\text{SC}_{\text{total}}$ y sale **(c)**.
 :::cuenta En las cuatro casas
 $12/(1\cdot20)=0.6$.
 :::
 ### 4. Usar lo de dentro
-Reemplaza $\text{SC}_{\text{entre}}=\text{SC}_{\text{total}}-\text{SC}_{\text{dentro}}$. El numerador queda $(B-1)\text{SC}_{\text{total}}-B\,\text{SC}_{\text{dentro}}$. Divide. **Queda probado (a).**
+Lo de entre es el total menos lo de dentro. Reemplaza:
+:::anota
+$$\text{ICC}=\frac{\n{1}{(B-1)\,\text{SC}_{\text{total}}}-\n{2}{B\,\text{SC}_{\text{dentro}}}}{(B-1)\,\text{SC}_{\text{total}}}$$
+1 arriba | es igual al divisor: da el 1
+2 arriba | esto da la resta
+:::
+
+**Queda probado (a).**
 :::usa entre-dentro
 El total es lo de entre más lo de dentro.
 :::
@@ -74,7 +129,12 @@ Aparece cuando los grupos son más variados que la población al azar, como hoga
 
 ## Un ejemplo resuelto
 **La Ciudad.** De la suma de cuadrados total, 22.4 % está dentro de las 36 manzanas de 25 hogares.
-$$\text{ICC}=1-\frac{25}{24}\cdot0.224\approx0.77$$
+:::anota
+$$\text{ICC}=1-\n{1}{\frac{25}{24}}\cdot\n{2}{0.224}\approx\n{3}{0.77}$$
+1 arriba | manzanas de 25 hogares
+2 abajo | la parte que es diferencia entre vecinos
+3 arriba | se parecen muchísimo
+:::
 Es enorme. Está así para que el efecto se vea. En la realidad:
 
 | Contexto | ICC |
@@ -103,7 +163,12 @@ Falta restar de 1.
 Dentro: cada hogar está a 1 del promedio de su manzana. Total: $25+9+1+1+9+25$.
 :::
 :::solución
-$\text{SC}_{\text{dentro}}=6$ y $\text{SC}_{\text{total}}=70$. $1-2\cdot\tfrac6{70}\approx0.829$.
+:::anota
+$$1-\n{1}{2}\cdot\frac{\n{2}{6}}{\n{3}{70}}\approx0.829$$
+1 abajo | $B/(B-1)$, con parejas
+2 arriba | seis hogares, cada uno a 1 del promedio de su manzana
+3 abajo | $25+9+1+1+9+25$
+:::
 :::
 ### El límite de abajo
 ¿Cuál es el valor más bajo que puede tener la ICC con grupos de 5?
@@ -147,7 +212,11 @@ La ICC no es directamente esa proporción. Usa la parte (c).
 $(1+9\cdot0.2)/10$.
 :::
 :::solución
-$(1+1.8)/10=0.28$.
+:::anota
+$$\frac{\n{1}{1}+\n{2}{9\cdot0.2}}{10}=0.28$$
+1 arriba | con ICC cero quedaría solo esto: 10 %
+2 abajo | nueve compañeros, cada uno parecido en 0.2
+:::
 :::
 ### Mudarse no cambia el total
 Explica con (c) por qué, si mudas hogares sin cambiar su gasto, $\text{SC}_{\text{total}}$ queda igual y la ICC baja solo si los promedios de manzana se acercan.
@@ -163,6 +232,12 @@ $\text{SC}_{\text{total}}$ usa los datos y su promedio general, sin mirar en qu�
 - **Estimada con pocos grupos es muy insegura.** Con 10 manzanas puede salir 0.02 o 0.20 por casualidad.
 - **No viaja intacta de un país a otro,** ni de una variable a otra.
 
+:::anota
+$$\text{ICC con 10 manzanas}:\;\n{1}{0.02}\;\text{o}\;\n{2}{0.20}$$
+1 arriba | con 20 por manzana, la varianza sube a 1.4 veces
+2 abajo | la misma encuesta: a 4.8 veces
+:::
+
 ## En R
 ```r
 icc <- function(y, g) {            # grupos del mismo tamaño
@@ -173,7 +248,11 @@ icc(c(2, 4, 6, 8), c(1, 1, 2, 2))  # 0.6
 ```
 
 ## Para el informe
-"La correlación intraclase del gasto dentro de las manzanas fue de 0.08."
+:::anota
+"La correlación intraclase {1:del gasto} dentro de las manzanas fue de {2:0.08}."
+1 arriba | cada variable tiene la suya
+2 abajo | parece poco; con 20 por manzana, la varianza sube a 2.5 veces
+:::
 
 ## Dónde leerlo
 @lohr(5.2) la define con conglomerados iguales y la usa para comparar diseños.
