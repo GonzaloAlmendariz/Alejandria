@@ -16,7 +16,7 @@ Seis preguntas, en este orden:
 1. **¿Contra quién se compara?** Si hay "secundaria" y "superior", la que falta es la referencia. "Superior: 6.0" es 6 más que quienes tienen primaria, no que los de secundaria.
 1. **¿Qué va entre paréntesis?** Casi siempre el error estándar. A veces es la t o el valor p. Lo dice la nota al pie. Con el error, arma el intervalo: coeficiente más o menos dos errores.
 1. **¿Cómo se calculó el error?** "Agrupados por aula (40)". Cuenta los grupos.
-1. **¿Qué cambia de una columna a otra?** Los controles que se agregan. Si el coeficiente cambia mucho, la primera columna tenía un sesgo por variable omitida o por un control que no correspondía. Revisa también si cambió $N$.
+1. **¿Qué cambia de una columna a otra?** Los controles que se agregan. Un cambio grande del coeficiente puede venir de una variable omitida en la primera columna o de un [[malos|control que no corresponde]] en la segunda. En una [[si-no|logística]] puede cambiar aunque ninguna de las dos tenga sesgo. Revisa también si cambió $N$.
 
 Los asteriscos se miran después. Una casilla, por partes:
 :::anota

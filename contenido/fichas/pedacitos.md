@@ -198,7 +198,7 @@ El cambio total entre el inicio y el final. Las partes de abajo del cero restan.
 :::
 
 ## Cuándo no vale
-- **El teorema fundamental pide una antiderivada con fórmula.** La curva normal no tiene. Por eso hay tablas, y R suma tramos muy finos.
+- **Para calcular con el teorema hace falta una fórmula de la antiderivada.** La de la curva normal existe, pero no se puede escribir con funciones comunes. Por eso hay tablas, y R suma tramos muy finos.
 - **Si $f$ crece sin límite** en algún punto, la suma puede no acercarse a ningún número.
 - **Una integral es un área solo si $f\ge0$.**
 
