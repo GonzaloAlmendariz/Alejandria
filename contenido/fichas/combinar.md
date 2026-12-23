@@ -4,7 +4,13 @@ simbolos: ["λ", "m(x)"]
 alias: [combinar muestras, integrar datos, data integration, panel en línea, fusión de encuestas, estimador compuesto, estimador de diferencias, doubly robust, muestra de referencia, reference survey, registros administrativos]
 preguntas: ["¿Puedo juntar mi encuesta sorteada con un panel de internet?", "¿Cómo aprovecho un registro administrativo grande?"]
 respuesta: "Usa los muchos datos para predecir y los pocos sorteados para corregir. Así ganas precisión sin heredar el sesgo."
-formula: '\bar y_c=\bar m_{\mathcal U}+\frac1n\sum_{i\in\mathcal S}\bigl(y_i-m(x_i)\bigr)'
+formula: |
+  $$\bar y_c=\n{1}{\bar m_{\mathcal U}}+\n{2}{\frac1n\sum_{i\in\mathcal S}}\bigl(\n{3}{y_i}-\n{4}{m(x_i)}\bigr)$$
+  1 arriba | lo que la regla predice para todos
+  2 abajo | promedia en tu muestra sorteada
+  3 arriba | lo que la persona contestó
+  4 abajo | lo que la regla decía de ella
+  lee | la predicción para todos, corregida por lo que falló en la muestra sorteada.
 figura: combinar
 apuesta:
   p: "Tienes 400 encuestas sorteadas y 10 000 de un panel voluntario con un sesgo que desconoces. ¿Conviene juntarlas en una sola base y promediar todo?"
@@ -14,6 +20,12 @@ confunde:
   - [calibracion, "Calibrar trae totales de fuera. Aquí se trae una predicción completa, aprendida en otros datos."]
 ---
 ## Notación
+:::anota
+$$\n{1}{\bar m}_{\n{2}{\mathcal U}}$$
+1 arriba | la raya: promedio de las predicciones
+2 abajo | en toda la población, no solo en tu muestra
+:::
+
 - $A$ | **El estimador de la muestra sorteada.** Insesgado, con varianza $v$. | $v=2.5^2$
 - $B$ | **El del panel voluntario.** Tiene varianza $u$ y sesgo $b$. | $u=0.5^2$, $b=4$
 - $\lambda$ | **Cuánto pesa $B$ en la mezcla.** | entre $0$ y $1$
@@ -25,7 +37,14 @@ confunde:
 ## Definición y supuestos
 Hay dos maneras de combinar.
 
-**Mezclar resultados.** $C=(1-\lambda)A+\lambda B$. Se supone que las dos muestras son independientes.
+**Mezclar resultados.** Un solo número, con un peso para cada fuente:
+:::anota
+$$C=\n{1}{(1-\lambda)A}+\n{2}{\lambda B}$$
+1 arriba | la muestra sorteada, con el resto del peso
+2 abajo | el panel, con el peso que le des
+:::
+
+Se supone que las dos muestras son independientes.
 
 **Predecir y corregir.** Se aprende una regla $m(x)$ con el panel. Se aplica a toda la población, de la que conoces $x$ por un censo o un registro. Después se suma el error promedio que la regla tuvo en la muestra sorteada. Se supone que:
 1. La muestra sorteada es aleatoria simple y mide $x$ y $y$.
@@ -36,23 +55,56 @@ No se supone que $m$ sea buena.
 
 ## Teorema
 ### a. La mejor mezcla
-$$\lambda^*=\frac v{v+u+b^2}$$
-$$\text{ECM}(C)=v\,\frac{u+b^2}{v+u+b^2}<v$$
+:::anota
+$$\lambda^*=\frac{\n{1}{v}}{v+\n{2}{u+b^2}}$$
+1 arriba | cuánto tiembla tu muestra
+2 abajo | lo que falla el panel: tiembla y está corrido
+:::
+
+:::anota
+$$\text{ECM}(C)=v\,\n{1}{\frac{u+b^2}{v+u+b^2}}<\n{2}{v}$$
+1 arriba | menor que 1: algo siempre ganas
+2 abajo | lo que tenías sin el panel
+:::
+
 ### b. El sesgo solo se ve a medias
-$$E\bigl[(B-A)^2\bigr]=b^2+u+v$$
+:::anota
+$$E\bigl[(B-A)^2\bigr]=\n{1}{b^2}+\n{2}{u+v}$$
+1 arriba | el sesgo que buscas
+2 abajo | el azar de las dos muestras
+:::
+
 ### c. Predecir y corregir
-$$E(\bar y_c)=\bar y_{\mathcal U},\qquad V(\bar y_c)=(1-f)\frac{S_e^2}n$$
+:::anota
+$$\begin{aligned}E(\bar y_c)&=\n{1}{\bar y_{\mathcal U}}\\[6pt]V(\bar y_c)&=(1-f)\n{2}{\frac{S_e^2}n}\end{aligned}$$
+1 arriba | en promedio acierta, aunque la regla sea mala
+2 abajo | lo que falla la regla, en lugar de $S^2$
+:::
+
 para cualquier $m$.
 
 ## Demostración
 ### 1. El error de la mezcla
-$C$ tiene varianza $(1-\lambda)^2v+\lambda^2u$ y sesgo $\lambda b$. Su error cuadrático medio es
-$$(1-\lambda)^2v+\lambda^2q,\qquad q=u+b^2$$
+Su error cuadrático medio es
+:::anota
+$$\n{1}{(1-\lambda)^2v+\lambda^2u}+\n{2}{(\lambda b)^2}$$
+1 arriba | la varianza: cada peso sale al cuadrado
+2 abajo | el sesgo: solo lo trae el panel
+:::
+
+Con $q=u+b^2$ es más corto: $(1-\lambda)^2v+\lambda^2q$.
 :::usa sesgo-varianza
 Varianza más sesgo al cuadrado.
 :::
 ### 2. Completar el cuadrado
-Eso es igual a $(v+q)\Bigl(\lambda-\dfrac v{v+q}\Bigr)^2+\dfrac{vq}{v+q}$. El primer sumando es cero en $\lambda^*$, y ahí queda $\tfrac{vq}{v+q}$, que es menor que $v$. **Queda probado (a).**
+Eso es igual a
+:::anota
+$$(v+q)\n{1}{\Bigl(\lambda-\frac v{v+q}\Bigr)^2}+\n{2}{\frac{vq}{v+q}}$$
+1 abajo | cero en $\lambda^*$, y nunca menos
+2 arriba | lo que queda: menor que $v$
+:::
+
+**Queda probado (a).**
 :::cuenta Con los números de arriba
 $q=0.25+16=16.25$. $\lambda^*=6.25/22.5=0.28$, y el error total típico pasa de 2.50 a 2.12.
 :::
@@ -62,7 +114,14 @@ Si $b$ es grande, $\lambda^*$ se va a cero, y diez millones de respuestas no lo 
 ### 3. Lo que ves al comparar
 $B-A$ tiene promedio $b$ y varianza $u+v$. El promedio de su cuadrado es la suma. **Queda probado (b).** Una sola diferencia mezcla el sesgo con el azar de las dos muestras. Por eso una mezcla con $b$ estimado gana menos de lo que promete (a).
 ### 4. Predecir y corregir no tiene sesgo
-$m(x_i)$ es un número fijo para cada persona, así que $e_i$ también. El promedio de $e$ en una muestra simple es insesgado para $\bar e_{\mathcal U}=\bar y_{\mathcal U}-\bar m_{\mathcal U}$. Suma $\bar m_{\mathcal U}$, que es constante. La varianza es la de un promedio de $e$. **Queda probado (c).**
+$m(x_i)$ es un número fijo para cada persona, así que $e_i$ también. El promedio de $e$ en una muestra simple es insesgado para $\bar e_{\mathcal U}=\bar y_{\mathcal U}-\bar m_{\mathcal U}$.
+:::anota
+$$\bar y_c=\n{1}{\bar m_{\mathcal U}}+\n{2}{\bar e}$$
+1 arriba | un número fijo: no tiembla
+2 abajo | en promedio completa lo que falta para $\bar y_{\mathcal U}$
+:::
+
+La varianza es la de un promedio de $e$. **Queda probado (c).**
 :::usa error-estandar
 La fórmula de siempre, con $e_i$ en lugar de $y_i$.
 :::
@@ -75,10 +134,22 @@ Quieres el gasto mensual promedio en transporte. Un panel de 10 000 voluntarios 
 
 - Aplicas la regla a todos: $\bar m_{\mathcal U}=182$ soles.
 - En tu muestra sorteada de 400, la gente gastó en promedio 9 soles menos de lo que decía la regla.
-- Estimación: $182-9=173$.
-- La desviación de $y$ es 80 y la de los errores, 48. El error estándar baja de $80/\sqrt{400}=4.0$ a $48/\sqrt{400}=2.4$.
 
-Es como si tuvieras 1111 encuestas sorteadas en vez de 400. **Los 9 soles de corrección son el sesgo del panel,** medido con la muestra buena.
+:::anota
+$$\n{1}{182}-\n{2}{9}=\n{3}{173}$$
+1 arriba | lo que dice la regla, para todos
+2 abajo | el sesgo del panel, medido con la muestra buena
+3 arriba | la estimación corregida
+:::
+
+El error estándar también baja:
+:::anota
+$$\frac{\n{1}{80}}{\sqrt{400}}=4.0\qquad\frac{\n{2}{48}}{\sqrt{400}}=2.4$$
+1 arriba | lo que se diferencian las personas
+2 arriba | lo que se diferencian los errores de la regla
+:::
+
+Es como si tuvieras 1111 encuestas sorteadas en vez de 400.
 
 ## Problemas
 ### El peso del panel
@@ -96,7 +167,12 @@ Ese es el peso de la muestra sorteada.
 $v=9$, $u=1$, $b^2=16$.
 :::
 :::solución
-$9/(9+1+16)=0.346$.
+:::anota
+$$\frac{\n{1}{9}}{9+\n{2}{1}+\n{3}{16}}=0.346$$
+1 arriba | tu muestra, $3^2$
+2 abajo | lo que tiembla el panel
+3 abajo | su sesgo, $4^2$
+:::
 :::
 ### Cuánto vale predecir
 La desviación de $y$ es 50 y la de los errores de predicción, 30. ¿Por cuánto multiplica eso el valor de tu muestra?
@@ -168,7 +244,11 @@ c(mU + mean(e), sd(e) / sqrt(nrow(muestra)))
 ```
 
 ## Para el informe
-"Se usó un panel voluntario para predecir el gasto a partir de edad, distrito y ocupación. La predicción se corrigió con una muestra aleatoria de 400 personas, que sustenta el margen de error."
+:::anota
+"Se usó {1:un panel voluntario para predecir} el gasto a partir de edad, distrito y ocupación. La predicción se corrigió con {2:una muestra aleatoria de 400 personas}, que sustenta el margen de error."
+1 arriba | el trabajo del panel
+2 abajo | el trabajo de la muestra sorteada
+:::
 
 ## Dónde leerlo
 - @lohr(15.3) ordena las maneras de reducir el sesgo de estas muestras.

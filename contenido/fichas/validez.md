@@ -4,7 +4,11 @@ simbolos: [V]
 alias: [validez de constructo, validez de contenido, validez de criterio, validez convergente, construct validity, índice, medir un concepto, operacionalizar, indicador]
 preguntas: ["¿Cómo sé si mi índice mide lo que digo?", "¿Un alfa alto valida mi escala?"]
 respuesta: "Una medida es válida si se mueve con aquello que dice medir, y no con otra cosa. Repetir bien el mismo número no basta."
-formula: '|\operatorname{Corr}(X,\text{concepto})|\le\sqrt r'
+formula: |
+  $$|\n{1}{\operatorname{Corr}(X,\text{concepto})}|\le\n{2}{\sqrt r}$$
+  1 arriba | cuánto va tu medida con lo que quieres medir
+  2 abajo | el techo que pone el ruido
+  lee | con ruido, ninguna medida sigue del todo a lo que mide.
 figura: validez
 confunde:
   - [fiabilidad, "Una balanza que siempre marca dos kilos de más es fiable. No es válida."]
@@ -19,12 +23,27 @@ La validez no es un número que sale en la tabla. Es un argumento, y se arma con
 1. **Convergente.** ¿Va con lo que debería ir? Quien confía en las cortes debería denunciar más.
 1. **Divergente.** ¿No va con lo que no debería? Si tu índice de confianza se confunde con "contesta que sí a todo", hay un problema.
 
-**Lo que une fiabilidad y validez.** Por la ficha anterior, la correlación entre lo que mides y un concepto medido sin ruido es la correlación entre los dos verdaderos por $\sqrt r$. Como una correlación no pasa de 1, la validez no pasa de $\sqrt r$. **El ruido pone un techo.** Y nada pone un piso: se puede medir muy bien lo que no era.
+**Lo que une fiabilidad y validez.** Llama $C$ al concepto, medido sin ruido. La ficha anterior dice cuánto va tu medida con él:
+:::anota
+$$\n{1}{\operatorname{Corr}(X,C)}=\,\n{2}{\operatorname{Corr}(T,C)}\cdot\n{3}{\sqrt r}$$
+1 arriba | lo que alcanzas a ver
+2 abajo | si mides lo que era: como mucho, 1
+3 arriba | lo que se pierde por el ruido
+:::
+
+**El ruido pone un techo,** $\sqrt r$. Y nada pone un piso: se puede medir muy bien lo que no era.
 
 ## Un ejemplo resuelto
 Un índice de tres preguntas tiene fiabilidad de 0.81. Un registro independiente y casi sin error mide lo mismo, y la correlación entre los dos es 0.45.
 
-El techo es $\sqrt{0.81}=0.90$. Quedó en la mitad, así que el ruido no explica esa distancia: $0.45/0.90=0.50$ es la correlación entre lo que mide tu índice y el concepto. Buena parte del índice mide otra cosa.
+:::anota
+$$\frac{\n{1}{0.45}}{\n{2}{\sqrt{0.81}}}=\frac{0.45}{0.90}=\n{3}{0.50}$$
+1 arriba | la correlación que viste
+2 abajo | el techo, por el ruido
+3 arriba | lo que quedaría sin ruido
+:::
+
+El ruido no explica que quede en la mitad del techo. Buena parte del índice mide otra cosa.
 
 ## Problemas
 ### El techo
@@ -39,7 +58,11 @@ Falta la raíz.
 $\sqrt{0.49}$.
 :::
 :::solución
-0.70. Con cuatro preguntas así, la fiabilidad sube a 0.79 y el techo, a 0.89.
+:::anota
+$$\n{1}{\sqrt{0.49}}=0.70\qquad\n{2}{\sqrt{0.79}}=0.89$$
+1 arriba | con una pregunta
+2 abajo | con cuatro así, promediadas
+:::
 :::
 ### ¿Fiable, válida o las dos?
 Para medir el ingreso mensual preguntas el monto de la última boleta. La gente la tiene a la mano y contesta lo mismo si vuelves a preguntar. La mitad trabaja sin boleta y contesta cero. ¿Qué falla?
@@ -71,7 +94,11 @@ cor(base[c("indice", "denuncia", "aquiescencia")],
 ```
 
 ## Para el informe
-"El índice de confianza se asocia con haber denunciado un delito (r = 0.31) y casi no con la tendencia a estar de acuerdo con todo (r = 0.06)."
+:::anota
+"El índice de confianza se asocia con haber denunciado un delito ({1:r = 0.31}) y casi no con la tendencia a estar de acuerdo con todo ({2:r = 0.06})."
+1 arriba | va con lo que debería ir
+2 abajo | no va con lo que no debería
+:::
 
 ## Dónde leerlo
 @lohr(16.3) discute qué puede fallar entre el concepto y la respuesta.
