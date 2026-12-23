@@ -7,9 +7,9 @@ respuesta: "La pendiente de una curva en un solo punto. Si acercas una lupa, la 
 formula: |
   $$\n{1}{f'(x)}=\n{2}{\lim_{h\to0}}\frac{\n{3}{f(x+h)-f(x)}}{\n{4}{h}}$$
   1 arriba | la pendiente justo en $x$; la rayita dice "derivada"
-  2 abajo | mira a qué número se acerca cuando $h$ se achica
-  3 arriba | cuánto cambió la curva en un pasito
-  4 abajo | el tamaño del pasito
+  2 abajo | a qué número se acerca cuando $h$ se achica
+  3 arriba | cuánto cambió la curva en un paso corto
+  4 abajo | el tamaño del paso
 figura: derivada
 calculadora: derivada
 apuesta:
@@ -37,10 +37,10 @@ $$\frac{\n{1}{dy}}{\n{2}{dx}}$$
 Toma la pendiente entre $x$ y $x+h$. Achica $h$. Si esas pendientes se acercan a un solo número, ese número es la **derivada**:
 :::anota
 $$f'(x)=\n{4}{\lim_{h\to0}}\frac{\n{1}{f(x+h)}-\n{2}{f(x)}}{\n{3}{h}}$$
-1 arriba | la altura un pasito más allá
+1 arriba | la altura un paso más allá
 2 arriba | la altura donde estás
-3 abajo | lo que mide el pasito
-4 abajo | repite con pasitos cada vez más cortos
+3 abajo | lo que mide el paso
+4 abajo | repite con pasos cada vez más cortos
 lee | la pendiente de un tramo que se hace tan corto que casi es un punto.
 :::
 
@@ -52,18 +52,18 @@ Hace falta que el resultado sea el mismo si te acercas por la izquierda o por la
 ### a. Cuatro derivadas
 $$(x^2)'=2x\qquad\Bigl(\frac1x\Bigr)'=-\frac1{x^2}$$
 $$(\sqrt x)'=\frac1{2\sqrt x}\qquad\Bigl(\frac1{\sqrt x}\Bigr)'=-\frac1{2x\sqrt x}$$
-### b. La mejor recta
+### b. Recta tangente
 :::anota
 $$\n{1}{f(x+h)}=\n{2}{f(x)}+\n{3}{f'(x)\,h}+\n{4}{r(h)}$$
 1 arriba | la altura un poco más allá
 2 abajo | la altura de aquí
 3 arriba | lo que sube la recta: pendiente por paso
-4 abajo | lo que la recta no alcanza a ver
+4 abajo | lo que falta entre la recta y la curva
 :::
 Lo que sobra es mucho menor que el paso: $r(h)/h$ se acerca a cero. Ninguna otra recta cumple eso.
 
 ## Demostración
-### 1. El cuadrado
+### 1. Derivada del cuadrado
 :::anota
 $$\begin{aligned}\frac{(x+h)^2-x^2}h&=\frac{\n{1}{2xh+h^2}}h\\[16pt]&=\n{2}{2x+h}\\[16pt]&\to\n{3}{2x}\end{aligned}$$
 1 derecha | abres el cuadrado y el $x^2$ se cancela
@@ -73,14 +73,14 @@ $$\begin{aligned}\frac{(x+h)^2-x^2}h&=\frac{\n{1}{2xh+h^2}}h\\[16pt]&=\n{2}{2x+h
 :::cuenta En x = 3
 Con $h=1$ la pendiente es 7. Con 0.1, 6.1. Con 0.01, 6.01. Se acerca a 6.
 :::
-### 2. Uno entre x
+### 2. Derivada de uno entre $x$
 :::anota
 $$\begin{aligned}\frac1h\Bigl(\frac1{x+h}-\frac1x\Bigr)&=\frac1h\cdot\n{1}{\frac{-h}{x(x+h)}}\\[16pt]&=\n{2}{\frac{-1}{x(x+h)}}\end{aligned}$$
 1 derecha | restas las fracciones: arriba queda $x-(x+h)$
 2 derecha | la $h$ de arriba y la de abajo se van
 :::
 Se acerca a $-1/x^2$.
-### 3. La raíz
+### 3. Derivada de la raíz
 Multiplica arriba y abajo por $\sqrt{x+h}+\sqrt x$. Arriba queda $(x+h)-x=h$:
 :::anota
 $$\frac{\sqrt{x+h}-\sqrt x}h=\frac{\n{1}{1}}{\n{2}{\sqrt{x+h}+\sqrt x}}\ \to\ \frac1{\n{3}{2\sqrt x}}$$
@@ -88,19 +88,19 @@ $$\frac{\sqrt{x+h}-\sqrt x}h=\frac{\n{1}{1}}{\n{2}{\sqrt{x+h}+\sqrt x}}\ \to\ \f
 2 abajo | cuando $h$ se achica, las dos raíces son iguales
 3 abajo | dos veces la misma raíz
 :::
-### 4. Uno entre la raíz
-Junta los dos trucos anteriores:
+### 4. Derivada de uno entre la raíz
+Combina los dos pasos anteriores:
 :::anota
 $$\frac1h\Bigl(\frac1{\sqrt{x+h}}-\frac1{\sqrt x}\Bigr)=\frac{\n{1}{-1}}{\n{2}{\sqrt x\sqrt{x+h}}\,(\n{3}{\sqrt{x+h}+\sqrt x})}$$
 1 arriba | baja: por eso el menos
 2 abajo | de juntar las dos fracciones: se acerca a $x$
-3 abajo | del truco de la raíz: se acerca a $2\sqrt x$
+3 abajo | del paso de la raíz: se acerca a $2\sqrt x$
 :::
 Se acerca a $-\dfrac1{2x\sqrt x}$. **Queda probado (a).**
-:::nota Es la del error estándar
+:::nota Uso en el error estándar
 El margen baja como $1/\sqrt n$. Su derivada baja mucho más rápido.
 :::
-### 5. La recta que sobra menos
+### 5. Error de la recta tangente
 Define $r(h)=f(x+h)-f(x)-f'(x)h$. Dividido entre $h$ es la pendiente del tramo menos $f'(x)$, y por definición se acerca a cero. Si usas otra pendiente $m$, lo que sobra dividido entre $h$ se acerca a $f'(x)-m$, que no es cero. **Queda probado (b).**
 
 ## Un ejemplo resuelto
@@ -125,10 +125,10 @@ $$E'(n)=\n{1}{-}\frac{\n{2}{49}}{\n{3}{n\sqrt n}}$$
 | 400 | 4.9 | −0.0061 | −0.61 |
 | 1600 | 2.45 | −0.00077 | −0.08 |
 
-Al pasar de 100 a 400, el margen se divide entre 2 y la derivada entre 8. Cada encuesta sirve cada vez menos, y muy rápido.
+Al pasar de 100 a 400, el margen se divide entre 2 y la derivada entre 8. El aporte de cada encuesta cae mucho más rápido que el margen.
 
 ## Problemas
-### Con la fórmula
+### Derivada del cuadrado
 ¿Cuánto vale la derivada de $x^2$ en $x=5$?
 :::respuesta 10
 Correcto.
@@ -142,7 +142,7 @@ $2x$.
 :::solución
 $2\cdot5=10$.
 :::
-### Desde la definición
+### Pendiente de un tramo corto
 La pendiente de $x^2$ entre 5 y 5.1, ¿cuánto vale?
 :::respuesta 10.1
 Correcto. Se pasa de la derivada en exactamente $h$.
@@ -156,7 +156,7 @@ $(26.01-25)/0.1$.
 :::solución
 $2x+h=10.1$.
 :::
-### El margen con 900
+### Derivada del margen con 900 encuestas
 Con $E(n)=98/\sqrt n$, ¿cuánto vale la derivada en $n=900$, por cada 100 encuestas?
 :::respuesta -0.18 0.005
 Correcto.
@@ -179,7 +179,7 @@ $$\frac{-49}{\n{1}{900}\cdot\n{2}{30}}=\n{3}{-0.0018}$$
 :::
 Por cada 100, $-0.18$ puntos.
 :::
-### ¿Dónde no hay derivada?
+### Un punto sin derivada
 :::opciones
 - En la punta de una V :: Correcto. Por la izquierda la pendiente es −1 y por la derecha, 1.
 - En la cima de un cerro redondeado :: Ahí la derivada existe y vale cero.
@@ -191,7 +191,7 @@ Por cada 100, $-0.18$ puntos.
 :::solución
 En la punta.
 :::
-### Leer el signo
+### Signo de la segunda derivada
 La derivada de tu ingreso respecto de las horas que trabajas es positiva, y la derivada de esa derivada es negativa. Cuéntalo en palabras.
 :::pista
 ¿Sube? ¿Sube cada vez más o cada vez menos?
@@ -203,7 +203,7 @@ Trabajar más horas sube el ingreso, pero cada hora adicional suma menos que la 
 ## Cuándo no vale
 - **En saltos y esquinas** no hay derivada. En una [[rd|regresión discontinua]] se miran por separado la izquierda y la derecha.
 - **Es local.** Lo que dice en 400 encuestas no vale en 4000.
-- **Con datos sueltos no hay curva.** La derivada es del modelo que ajustaste, no de los puntos.
+- **Con datos sueltos no hay curva.** La derivada corresponde al modelo que ajustaste.
 
 ## En R
 ```r

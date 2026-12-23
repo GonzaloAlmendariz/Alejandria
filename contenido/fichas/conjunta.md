@@ -3,7 +3,7 @@ en: joint density, marginal, conditional density
 simbolos: ["f(x, y)"]
 alias: [densidad conjunta, distribución conjunta, distribución marginal, marginal, densidad condicional, joint distribution, normal bivariada, bivariada, dos variables aleatorias]
 preguntas: ["¿Qué es una distribución conjunta?", "¿En qué se diferencian la marginal y la condicional?"]
-respuesta: "Un cerro sobre un mapa de dos variables. Un corte del cerro, llevado a área 1, es la condicional. Todo el cerro sumado hacia una pared es la marginal."
+respuesta: "Dice cómo se reparten dos variables a la vez, y se dibuja como un cerro. Un corte del cerro es la condicional. Su proyección sobre un eje, la marginal."
 formula: |
   $$\n{1}{f(y\mid x)}=\frac{\n{2}{f(x,y)}}{\n{3}{f_X(x)}}$$
   1 abajo | cómo se reparte $y$ entre quienes tienen ese $x$
@@ -16,14 +16,14 @@ confunde:
 ## La idea
 Con una variable, la probabilidad es un área. Con dos, es un **volumen** debajo de un cerro de volumen 1.
 
-- **Marginal:** aplasta el cerro contra una pared. Es la distribución de $x$ sola, sin mirar $y$.
+- **Marginal:** suma el cerro en la dirección de $y$, como su sombra en una pared. Es la distribución de $x$ sola, sin mirar $y$.
 - **Condicional:** corta el cerro en un valor de $x$. El corte tiene la forma correcta, pero su área no es 1. Se divide entre ella, y esa área es justo la marginal, $f_X(x)$.
 - **Independientes:** si todos los cortes tienen la misma forma. Entonces $f(x,y)=f_X(x)\,f_Y(y)$.
 
 :::anota
 $$\n{1}{f_X(x)}=\n{2}{\int}\n{3}{f(x,y)}\,\n{4}{dy}$$
 1 arriba | la sombra en la pared de $x$
-2 abajo | junta todo lo que hay en ese $x$
+2 abajo | suma todo lo que hay en ese $x$
 3 arriba | la altura del cerro en el punto
 4 abajo | avanzas por $y$; $x$ se queda quieta
 :::
@@ -49,12 +49,12 @@ Los cortes tienen promedios distintos, así que no son independientes. Aquí, a 
 $$\n{1}{0.6\cdot1}=0.6\qquad\sqrt{\n{2}{1}-\n{3}{0.36}}=0.8$$
 1 abajo | su información, en promedio
 2 arriba | la dispersión de toda la población
-3 abajo | lo que se va al saber su interés
+3 abajo | lo que se descuenta al saber su interés
 :::
 Hay menos dispersión que en la población entera, pero queda mucha.
 
 ## Problemas
-### Un volumen
+### Probabilidad como volumen
 Con $f(x,y)=x+y$, ¿cuál es la probabilidad de que las dos estén por debajo de 0.5?
 :::respuesta 0.125
 Correcto.
@@ -72,7 +72,7 @@ $$\n{1}{0.5\cdot0.5}\cdot\n{2}{0.5}=0.125$$
 2 abajo | la altura promedio del cerro encima
 :::
 :::
-### Saber una ayuda a adivinar la otra
+### Desviación condicional
 Con correlación de 0.8 y desviaciones de 1, ¿cuál es la desviación de $y$ entre quienes tienen el mismo $x$?
 :::respuesta 0.6
 Correcto.
@@ -89,15 +89,15 @@ $\sqrt{1-0.64}$.
 :::solución
 0.6. Con una correlación alta, todavía queda más de la mitad de la dispersión.
 :::
-### ¿Alcanzan las marginales?
+### Conjunta a partir de las marginales
 Un informe publica cuántos aprueban al alcalde y cuántos confían en el municipio. ¿Puedes saber cuántos hacen las dos cosas?
 :::opciones
-- No :: Correcto. Muchos cerros distintos dejan las mismas sombras en las paredes.
+- No :: Correcto. Muchas distribuciones conjuntas distintas tienen las mismas marginales.
 - Sí, multiplicando :: Solo si fueran independientes, y casi seguro no lo son.
 - Sí, sumando :: Eso no da ninguna probabilidad.
 :::
 :::pista
-¿Cuántos cerros dejan la misma sombra?
+¿Cuántas conjuntas distintas tienen las mismas marginales?
 :::
 :::solución
 No. Hace falta la tabla cruzada o los microdatos.

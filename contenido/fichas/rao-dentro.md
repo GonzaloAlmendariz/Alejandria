@@ -3,7 +3,7 @@ en: Rao-Scott correction, generalized design effects
 simbolos: ["δⱼ"]
 alias: [rao scott por dentro, efectos de diseño generalizados, suma de chi cuadrado, combinación de chi cuadrado, corrección de primer orden, corrección de segundo orden, satterthwaite]
 preguntas: ["¿Por qué la chi cuadrado normal falla en una encuesta con manzanas?"]
-respuesta: "En una tabla grande, el diseño no infla todo por igual. Hay un efecto de diseño por dirección, y son valores propios. Rao-Scott divide entre su promedio."
+respuesta: "En una tabla grande hay un efecto de diseño por cada dirección, y son valores propios. La corrección de Rao-Scott divide entre su promedio."
 formula: |
   $$\n{1}{X^2}\approx\n{2}{\delta_1}\n{3}{Z_1^2}+\dots+\delta_qZ_q^2$$
   1 arriba | qué tan lejos está la tabla de lo esperado
@@ -16,9 +16,9 @@ confunde:
 ## La idea
 La chi cuadrado mide qué tan lejos están las casillas de lo esperado. Con $q$ grados de libertad hay $q$ direcciones en que una tabla se puede alejar.
 
-En una muestra simple, cada dirección tiembla lo mismo: $X^2=Z_1^2+\dots+Z_q^2$, con las $Z$ normales estándar. De ahí sale el corte de siempre.
+En una muestra simple, cada dirección varía lo mismo: $X^2=Z_1^2+\dots+Z_q^2$, con las $Z$ normales estándar. De ahí sale el corte de siempre.
 
-Con conglomerados, cada dirección tiembla distinto, según cuánto se parecen los vecinos en ella. Con tres opciones de voto hay dos direcciones:
+Con conglomerados, cada dirección tiene su propia varianza, según cuánto se parecen los vecinos en ella. Con tres opciones de voto hay dos direcciones:
 :::anota
 $$X^2\approx\n{1}{2.35}\,Z_1^2+\n{2}{1.10}\,Z_2^2$$
 1 arriba | votar por la primera o no: los vecinos coinciden
@@ -26,17 +26,17 @@ $$X^2\approx\n{1}{2.35}\,Z_1^2+\n{2}{1.10}\,Z_2^2$$
 :::
 Los $\delta_j$ son los valores propios de la matriz de efectos de diseño.
 
-- **Primer orden:** divide $X^2$ entre $\bar\delta$, el promedio, y usa el corte de siempre. Acierta en el centro, no en la forma.
+- **Primer orden:** divide $X^2$ entre $\bar\delta$, el promedio, y usa el corte de siempre. Corrige el promedio de la distribución, pero no su forma.
 - **Segundo orden:** ajusta también los grados de libertad. Es lo que hace `svychisq` por defecto, con una prueba F.
 
 :::anota
 $$\frac{\n{1}{X^2}}{\n{2}{\bar\delta}}$$
-1 arriba | la chi cuadrado de siempre, que salió inflada
+1 arriba | la chi cuadrado común, que sale inflada
 2 abajo | el efecto de diseño promedio
 :::
 
 ## Demostración
-### Del diseño a una suma de cuadrados
+### Distribución de $X^2$ con diseño complejo
 Junta las desviaciones de la tabla en un vector $\mathbf z$, medido de modo que con muestra simple tendría covarianza $I$. Entonces $X^2=\mathbf z'\mathbf z$. Con el diseño real, su covarianza es otra matriz simétrica, $D$.
 
 Por el teorema espectral, $D$ tiene direcciones perpendiculares $\mathbf v_j$ con valores $\delta_j$. Mide $\mathbf z$ en ellas: $c_j=\mathbf v_j'\mathbf z$. No están correlacionadas, y cada una tiene varianza $\delta_j$. Con muestras grandes son normales, así que $c_j=\sqrt{\delta_j}\,Z_j$, con las $Z_j$ independientes. Girar no cambia el largo:
@@ -62,16 +62,16 @@ Una simétrica solo estira, en direcciones perpendiculares.
 $$\n{1}{5.99}\cdot\n{2}{1.73}=\n{3}{10.3}$$
 1 arriba | el corte de una muestra simple
 2 abajo | el efecto de diseño promedio
-3 arriba | lo que de verdad hay que pasar
+3 arriba | el corte corregido
 :::
 
 No queda en 5 % exacto porque las dos direcciones son distintas. Con los $\delta$ iguales, quedaría exacto.
 
 ## Problemas
-### El promedio
+### Estadístico corregido
 Una tabla con 3 grados de libertad tiene efectos de diseño 3, 1.5 y 1.5. El $X^2$ común es 12. ¿Cuánto vale el corregido?
 :::respuesta 6
-Correcto. El corte es 7.81: ya no alcanza.
+Correcto. El corte es 7.81: el resultado no lo pasa.
 :::
 :::si 2
 Se divide entre el promedio, no entre la suma.
@@ -86,7 +86,7 @@ $$\frac{\n{1}{12}}{\n{2}{(3+1.5+1.5)/3}}=\frac{12}2=6$$
 2 abajo | el promedio de los tres efectos
 :::
 :::
-### Lo que se espera sin relación
+### Promedio del estadístico sin relación
 Con esos mismos efectos de diseño, ¿cuánto vale $X^2$ en promedio si no hay ninguna relación?
 :::respuesta 6
 Correcto. Una muestra simple daría 3.
@@ -103,8 +103,8 @@ $3+1.5+1.5=6$.
 
 ## Cuándo no vale
 - **Los $\delta_j$ se estiman,** y con pocas manzanas se estiman mal.
-- **Si son muy distintos,** el primer orden todavía avisa de más. Usa el segundo.
-- **No arregla casillas vacías** ni esperados muy chicos.
+- **Si son muy distintos,** el primer orden todavía da demasiadas falsas alarmas. Usa el segundo.
+- **No corrige casillas vacías** ni esperados muy chicos.
 
 ## En R
 ```r

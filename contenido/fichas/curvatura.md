@@ -3,7 +3,7 @@ en: Fisher information, standard error from the likelihood
 simbolos: ["I(θ)", "J"]
 alias: [información de fisher, fisher information, curvatura, información observada, matriz hessiana, hessiano, error estándar de máxima verosimilitud, distribución asintótica]
 preguntas: ["¿De dónde sale el error estándar de una logística?", "¿Qué es la información de Fisher?"]
-respuesta: "Un cerro angosto descarta rápido los valores vecinos: hay poca duda. Uno chato, mucha. El error estándar es uno entre la raíz de la curvatura."
+respuesta: "Un cerro angosto da un error chico, y uno chato, un error grande. El error estándar es uno entre la raíz de la curvatura."
 formula: |
   $$\n{1}{\text{EE}(\hat\theta)}\approx\frac1{\sqrt{\n{2}{-}\n{3}{\ell''(\hat\theta)}}}$$
   1 arriba | cuánto puede fallar tu estimación
@@ -16,7 +16,7 @@ apuesta:
   o: ["Es cuatro veces mayor", "Es el doble", "No cambia"]
   x: "Cada dato suma su propia curvatura. El error estándar, uno entre la raíz, baja a la mitad."
 confunde:
-  - [maximo-curva, "La cumbre dice cuál es la estimación. La curvatura, cuánto confiar en ella."]
+  - [maximo-curva, "La cumbre dice cuál es la estimación. La curvatura, qué tan precisa es."]
 ---
 ## Notación
 - $\ell(\theta)$ | **El logaritmo de la verosimilitud.** |
@@ -40,25 +40,25 @@ Supuestos, los mismos de la ficha anterior, y además:
 1. $\ell$ se parece a una parábola en el tramo que importa.
 
 ## Teorema
-### a. Dos formas de medir lo mismo
+### a. Igualdad de la información
 :::anota
 $$\n{1}{V\bigl[U(\theta_0)\bigr]}=\n{2}{E\bigl[-\ell''(\theta_0)\bigr]}=I(\theta_0)$$
 1 arriba | cuánto cambia la pendiente de una muestra a otra
 2 abajo | cuánto dobla el cerro, en promedio
 :::
-### b. El error estándar
+### b. Error estándar del estimador
 Con muestras grandes, $\hat\theta$ es casi normal alrededor de $\theta_0$, con
 :::anota
 $$\n{1}{V(\hat\theta)}\approx\frac1{\n{2}{I(\theta_0)}}$$
-1 arriba | cuánto se mueve la estimación
-2 abajo | más información, menos movimiento
+1 arriba | cuánto varía la estimación
+2 abajo | más información, menos varianza
 lee | la varianza es uno entre la información.
 :::
-### c. Es el de siempre
+### c. Caso de una proporción
 Para una proporción, $1/\sqrt J=\sqrt{\hat p(1-\hat p)/n}$.
 
 ## Demostración
-### 1. Derivar otra vez
+### 1. Segunda derivada
 Para un dato, $E[f'/f]=0$ para cualquier $\theta$, es decir, $\sum_y(\ln f)'f=0$. Deriva de nuevo con la regla del producto:
 :::anota
 $$\n{1}{\sum_y(\ln f)''f}+\n{2}{\sum_y(\ln f)'f'}=0$$
@@ -75,8 +75,8 @@ El puntaje promedia cero, así que a la izquierda está su varianza. Con $n$ dat
 :::usa maximo-curva
 El puntaje promedia cero en el valor real.
 :::
-### 2. De la pendiente a la distancia
-En la cumbre la pendiente es cero. Imita la pendiente con su recta alrededor de $\theta_0$:
+### 2. Distancia hasta la cumbre
+En la cumbre la pendiente es cero. Aproxima la pendiente con su recta alrededor de $\theta_0$:
 :::anota
 $$\n{1}{0}=U(\hat\theta)\approx\n{2}{U(\theta_0)}+\n{3}{\ell''(\theta_0)}\n{4}{(\hat\theta-\theta_0)}$$
 1 arriba | en la cumbre no hay pendiente
@@ -94,7 +94,7 @@ $$\n{1}{\hat\theta-\theta_0}\approx\frac{\n{2}{U(\theta_0)}}{\n{3}{I(\theta_0)}}
 :::usa taylor
 Una recta en lugar de la curva.
 :::
-### 3. Su varianza y su forma
+### 3. Varianza y distribución
 :::anota
 $$V(\hat\theta)\approx\frac{\n{1}{V(U)}}{\n{2}{I^2}}=\frac I{I^2}=\frac1I$$
 1 arriba | por (a), esto es $I$
@@ -104,7 +104,7 @@ Y $U$ es una suma de muchos términos independientes, así que es casi normal. *
 :::usa limite-central
 Una suma de muchos términos independientes es casi normal.
 :::
-### 4. En una proporción
+### 4. Cálculo para una proporción
 :::anota
 $$-\ell''(p)=\n{1}{\frac k{p^2}}+\n{2}{\frac{n-k}{(1-p)^2}}$$
 1 arriba | lo que aportan los síes
@@ -127,7 +127,7 @@ La raíz es 20.4, y el error estándar, $1/20.4=0.049$.
 1. **Error estándar:** 0.049.
 1. **Intervalo:** de 0.504 a 0.696.
 
-**¿Qué tan buena es la parábola?** En $p=0.5$ el cerro real baja 2.01 desde la cumbre. La parábola, casi lo mismo:
+**Calidad de la aproximación.** En $p=0.5$ el cerro real baja 2.01 desde la cumbre. La parábola, casi lo mismo:
 :::anota
 $$\tfrac12\cdot\n{1}{416.7}\cdot\n{2}{0.1^2}=2.08$$
 1 arriba | la curvatura
@@ -139,7 +139,7 @@ $$\tfrac12\cdot\n{1}{416.7}\cdot\n{2}{0.1^2}=2.08$$
 **En la escala del logit,** la curvatura es $np(1-p)=24$ y el error, $1/\sqrt{24}=0.204$. Es lo que muestra `glm`, y lo mismo que da el método delta.
 
 ## Problemas
-### Del cerro al error
+### Error a partir de la segunda derivada
 La segunda derivada en la cumbre es $-100$. ¿Cuál es el error estándar?
 :::respuesta 0.1
 Correcto.
@@ -153,7 +153,7 @@ $1/\sqrt{100}$.
 :::solución
 0.1.
 :::
-### Proporción chica
+### Curvatura con una proporción chica
 20 de 200 dijeron que sí. ¿Cuánto vale la curvatura en la cumbre?
 :::respuesta 2222 5
 Correcto. El error es 0.021.
@@ -167,7 +167,7 @@ $200/(0.1\cdot0.9)$.
 :::solución
 2222.
 :::
-### Un promedio
+### Información sobre un promedio
 Con datos normales de desviación 8, cada uno aporta una información de $1/64$ sobre el promedio. Con 256 datos, ¿cuál es el error estándar?
 :::respuesta 0.5
 Correcto. Es $8/\sqrt{256}$.
@@ -185,12 +185,12 @@ $$\n{1}{\frac{256}{64}}=4\qquad\frac1{\n{2}{\sqrt4}}=0.5$$
 2 abajo | la raíz de la información
 :::
 :::
-### Un cerro torcido
+### Verosimilitud asimétrica
 Con 1 sí de 20, el intervalo de más y menos 1.96 errores va de $-0.05$ a $0.15$. ¿Qué falló?
 :::opciones
 - El cerro es muy asimétrico y la parábola no se parece :: Correcto. Está pegado al borde. Conviene el intervalo por razón de verosimilitud, o el de Wilson.
 - La cumbre está mal calculada :: Es 0.05, y está bien.
-- El error estándar debería ser cero :: Eso pasaría con 0 de 20, y también sería engañoso.
+- El error estándar debería ser cero :: Eso pasaría con 0 de 20, y tampoco sería correcto.
 :::
 :::pista
 ¿Cómo se ve la curva cerca de $p=0$?
@@ -198,18 +198,18 @@ Con 1 sí de 20, el intervalo de más y menos 1.96 errores va de $-0.05$ a $0.15
 :::solución
 La parábola.
 :::
-### Una encuesta de manzanas
+### Encuesta por manzanas
 Usas `glm` común con datos de una encuesta por manzanas. ¿Qué pasa con los errores estándar?
 :::pista
-¿La curvatura sabe que los vecinos se parecen?
+¿La curvatura toma en cuenta que los vecinos se parecen?
 :::
 :::solución
 Salen chicos. La curvatura suma la información de cada persona como si fueran independientes. Con vecinos parecidos, el puntaje varía más de lo que dice la curvatura, y (a) deja de valer. La varianza correcta es $V(U)/I^2$, con $V(U)$ estimada por manzanas. Eso hace `svyglm`, y se llama error de sándwich.
 :::
 
 ## Cuándo no vale
-- **Con pocos datos o cerca de un borde,** la parábola no imita el cerro.
-- **Si el modelo está mal,** $V(U)$ y la curvatura ya no coinciden. El sándwich corrige el error, no el modelo.
+- **Con pocos datos o cerca de un borde,** la parábola no se parece al cerro.
+- **Si el modelo está mal,** $V(U)$ y la curvatura ya no coinciden. El sándwich corrige el error estándar. El modelo sigue mal planteado.
 - **Si el tramo posible depende de $\theta$,** como en una uniforme de 0 a $\theta$, nada de esto vale.
 
 ## En R
@@ -235,6 +235,6 @@ confint(m)                                        # por razón de verosimilitud
 - <a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials" target="_blank" rel="noreferrer">MIT, curso 18.05</a>, en inglés, la clase 10.
 
 ## Explícalo sin mirar
-1. Por qué un cerro angosto quiere decir poca duda.
+1. Por qué un cerro angosto quiere decir un error chico.
 1. Cómo se pasa de la curvatura al error estándar.
 1. Por qué falla con manzanas.

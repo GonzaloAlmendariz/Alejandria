@@ -3,7 +3,7 @@ en: sensitive questions, randomized response, list experiment
 simbolos: ["π"]
 alias: [pregunta sensible, respuesta aleatorizada, randomized response, warner, experimento de lista, list experiment, conteo de ítems, item count technique, deseabilidad social, compra de votos, preguntas incómodas]
 preguntas: ["¿Cómo pregunto algo que la gente no quiere admitir?", "¿Qué es un experimento de lista?"]
-respuesta: "Haz que nadie, ni tú, pueda saber qué contestó cada persona. Con un sorteo adentro, igual recuperas el porcentaje del grupo."
+respuesta: "Haz que nadie, ni tú, pueda saber qué contestó cada persona. Como el azar que agregas es conocido, igual puedes calcular el porcentaje del grupo."
 formula: |
   $$\n{1}{\hat\pi}=\n{2}{2}\Bigl(\n{3}{\hat p}-\n{4}{\frac14}\Bigr)$$
   1 arriba | a qué parte le pasó, estimada
@@ -13,12 +13,12 @@ formula: |
   lee | a los síes que oíste, quítales los de la moneda y duplica lo que queda.
 figura: sensible
 confunde:
-  - [sorteo, "Aquí el sorteo no reparte un programa. Reparte la pregunta."]
+  - [sorteo, "En un experimento se sortea el programa. Aquí se sortea la pregunta."]
 ---
 ## La idea
 **La moneda.** Pides a la persona que lance una moneda sin mostrarte. Si sale cara, contesta la verdad. Si sale sello, la lanza otra vez y dice que sí con cara y que no con sello.
 
-Un "sí" ya no delata a nadie. Y como conoces el sorteo, puedes descontarlo. Si $\pi$ es el porcentaje verdadero, la probabilidad de oír "sí" es
+Un "sí" ya no revela el secreto de nadie. Y como conoces las probabilidades de la moneda, puedes descontarlas. Si $\pi$ es el porcentaje verdadero, la probabilidad de oír "sí" es
 
 :::anota
 $$p=\n{1}{\frac12\pi}+\n{2}{\frac12\cdot\frac12}$$
@@ -30,10 +30,10 @@ Despeja: $\pi=2(p-\tfrac14)$. Al usar el porcentaje que viste, $\hat p$, el resu
 :::anota
 $$V(\hat\pi)=\n{1}{4}\cdot\n{2}{\frac{p(1-p)}n}$$
 1 arriba | el 2 de antes, al cuadrado
-2 abajo | lo que tiembla cualquier porcentaje
+2 abajo | la varianza de cualquier porcentaje
 :::
 
-**El secreto se paga con encuestas.**
+**Proteger la respuesta exige más encuestas.**
 
 **La lista.** A la mitad de la gente, elegida por sorteo, le muestras cuatro frases inofensivas. A la otra mitad, las mismas cuatro y la delicada. Cada quien dice **cuántas** se aplican a su caso, y no cuáles. La diferencia entre los dos promedios estima la parte a la que se aplica la delicada. Es una [[sorteo|diferencia de promedios]] de un experimento, con su mismo error estándar.
 
@@ -52,7 +52,7 @@ $$\hat\pi=2(\n{1}{0.34}-\n{2}{0.25})=\n{3}{0.18}$$
 El error estándar es $2\sqrt{0.34\cdot0.66/1000}=0.030$. Si hubieran contestado la verdad a una pregunta directa, sería 0.012. Para igualarlo harían falta unas seis veces más encuestas.
 
 ## Problemas
-### Con un dado
+### Respuesta con un dado
 Si sale 1, la persona dice que sí. Si sale 2, dice que no. Con cualquier otro, contesta la verdad. El 30 % dijo que sí. ¿Cuál es el porcentaje verdadero estimado?
 :::respuesta 20
 Correcto.
@@ -74,7 +74,7 @@ $$0.30=\n{1}{\tfrac16}+\n{2}{\tfrac46}\pi\quad\Longrightarrow\quad\pi=\bigl(0.30
 3 arriba | deshace los cuatro sextos
 :::
 :::
-### Una lista
+### Experimento de lista
 Con cuatro frases, el promedio es 1.92. Con cinco, 2.11. En cada grupo hay 500 personas y la desviación es 1.0. ¿Cuál es el error estándar de la estimación, en puntos?
 :::respuesta 6.32 0.05
 Correcto. La estimación es 19 %, y va de 7 a 31.
@@ -112,8 +112,8 @@ t.test(cuantas ~ lista_larga, data = base)
 ## Para el informe
 :::anota
 "La pregunta se hizo con un experimento de lista. La proporción estimada es {1:19 % (IC 95 %: 7 a 31)}, frente a {2:6 %} en la pregunta directa."
-1 abajo | un intervalo ancho: el precio del secreto
-2 abajo | lo que se admite de frente
+1 abajo | un intervalo ancho, propio de este método
+2 abajo | lo que se admite en voz alta
 :::
 
 ## Dónde leerlo

@@ -3,7 +3,7 @@ en: consistency, efficiency, properties of estimators
 simbolos: ["ECM(θ̂)"]
 alias: [consistencia, consistente, eficiencia, eficiente, estimador consistente, estimador eficiente, propiedades de los estimadores, consistency, efficiency, media o mediana, desigualdad de chebyshev]
 preguntas: ["¿Qué hace bueno a un estimador?", "¿Es mejor la media o la mediana?"]
-respuesta: "Que apunte bien, que tiemble poco y que mejore con más datos. Son cosas distintas: un estimador puede tener una y no las otras."
+respuesta: "Que no tenga sesgo, que varíe poco entre muestras y que se acerque al valor real con más datos."
 formula: |
   $$P\bigl(\n{1}{|\hat\theta-\theta|}>\n{2}{\varepsilon}\bigr)\le\frac{\n{3}{\text{ECM}(\hat\theta)}}{\varepsilon^2}$$
   1 arriba | cuánto fallas, hacia cualquier lado
@@ -14,30 +14,30 @@ confunde:
   - [sesgo-varianza, "Allá se mide un estimador con una muestra fija. Aquí también se mira qué pasa cuando la muestra crece."]
 ---
 ## La idea
-Cuatro preguntas para cualquier receta que saque un número de una muestra:
+Cuatro preguntas para cualquier estimador:
 
 | Pregunta | Nombre | Qué se mira |
 |---|---|---|
-| ¿Apunta al valor real? | Insesgado | $E(\hat\theta)=\theta$ |
+| ¿Acierta en promedio? | Insesgado | $E(\hat\theta)=\theta$ |
 | ¿Cuánto falla en total? | Error cuadrático medio | sesgo² + varianza |
 | ¿Mejora con más datos? | Consistente | Falla de más de $\varepsilon$ cada vez menos |
-| ¿Tiembla menos que otros? | Eficiente | La menor varianza |
+| ¿Varía menos que otros? | Eficiente | La menor varianza |
 
 :::anota
 $$\text{ECM}(\hat\theta)=\n{1}{\text{sesgo}^2}+\n{2}{V(\hat\theta)}$$
-1 arriba | apunta al lugar equivocado: más gente no lo quita
-2 abajo | tiembla: baja al entrevistar a más gente
+1 arriba | el sesgo: más gente no lo quita
+2 abajo | la varianza: baja al entrevistar a más gente
 :::
 
-**No van juntas.** Para el promedio de una población:
+**Son propiedades distintas,** y un estimador puede tener una sin las otras. Para el promedio de una población:
 - **La primera persona que contesta** es insesgada, y no es consistente: entrevistar a mil más no la cambia.
 - **$\dfrac{k+1}{n+2}$** en vez de $\dfrac kn$ tiene sesgo, y es consistente. Con pocos datos suele fallar menos.
-- **La mediana** en datos normales es insesgada y consistente, pero tiembla más que el promedio: para el mismo error necesita 57 % más encuestas.
+- **La mediana** en datos normales es insesgada y consistente, pero varía más que el promedio: para el mismo error necesita 57 % más encuestas.
 
-Con datos de colas muy largas pasa al revés, y la mediana gana.
+Con datos de colas muy largas pasa al revés: la mediana varía menos.
 
 ## Demostración
-### Si el error cuadrático medio se va a cero, es consistente
+### Error cuadrático medio y consistencia
 Llama $D=(\hat\theta-\theta)^2$. Cada vez que fallas en más de $\varepsilon$, $D$ es mayor que $\varepsilon^2$. En las demás, $D$ no es negativo. Entonces el promedio de $D$ no puede bajar de
 :::anota
 $$\n{1}{E(D)}\ge\n{2}{\varepsilon^2}\cdot\n{3}{P(|\hat\theta-\theta|>\varepsilon)}$$
@@ -67,18 +67,18 @@ Estimas una proporción real de 0.10 con 10 encuestas.
 :::anota
 $$\text{ECM}=\n{1}{0.0044}+\n{2}{0.0063}=0.0107$$
 1 arriba | el sesgo, 0.067, al cuadrado
-2 abajo | la varianza: tiembla menos que $k/n$
+2 abajo | la varianza: menor que la de $k/n$
 :::
 Aquí gana el primero. Si la proporción real fuera 0.30, sería al revés: 0.0210 contra 0.0157. Depende de dónde esté el valor real.
 
 ## Problemas
-### La mediana
+### Encuestas para la mediana
 En datos normales, la varianza de la mediana es 1.571 veces la del promedio. Tu promedio usó 400 encuestas. ¿Cuántas necesita la mediana para el mismo error?
 :::respuesta 628 1
 Correcto.
 :::
 :::si 400
-Tiembla más: necesita más.
+Varía más: necesita más.
 :::
 :::pista
 $400\cdot1.571$.
@@ -86,7 +86,7 @@ $400\cdot1.571$.
 :::solución
 628.
 :::
-### Chebyshev
+### Cota de Chebyshev
 Un estimador insesgado tiene error estándar de 2. ¿Cuál es la cota de la probabilidad de fallar por más de 10?
 :::respuesta 0.04
 Correcto. Vale para cualquier forma de la distribución.
@@ -104,10 +104,10 @@ $$\frac{\n{1}{2^2}}{\n{2}{10^2}}=0.04$$
 2 abajo | la falla que preguntan
 :::
 :::
-### ¿Consistente?
+### Encuesta por redes sociales
 Una encuesta por redes sociales estima el voto. Su sesgo es de 6 puntos con cualquier tamaño. ¿Es consistente?
 :::opciones
-- No :: Correcto. La varianza se va a cero y el sesgo se queda. Con un millón de respuestas falla por 6 puntos, con mucha seguridad.
+- No :: Correcto. La varianza se va a cero y el sesgo se queda. Con un millón de respuestas sigue fallando por unos 6 puntos.
 - Sí, porque la muestra es enorme :: El tamaño solo quita la varianza.
 - Sí, si se informa el margen de error :: El margen no incluye el sesgo.
 :::
@@ -119,7 +119,7 @@ No.
 :::
 
 ## Cuándo no vale
-- **"Eficiente" siempre es respecto de un modelo.** El promedio gana con datos normales, no con cualquier dato.
+- **"Eficiente" siempre es respecto de un modelo.** El promedio es el más eficiente con datos normales. Con otros datos puede no serlo.
 - **Consistente no quiere decir bueno con tu muestra.** Habla de muestras que crecen sin parar.
 
 ## En R

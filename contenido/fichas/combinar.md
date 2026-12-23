@@ -14,7 +14,7 @@ formula: |
 figura: combinar
 apuesta:
   p: "Tienes 400 encuestas sorteadas y 10 000 de un panel voluntario con un sesgo que desconoces. ¿Conviene juntarlas en una sola base y promediar todo?"
-  o: ["No, el panel mandaría y traería su sesgo", "Sí, siempre es mejor tener más datos", "No, el panel no sirve para nada"]
+  o: ["No, el panel dominaría y traería su sesgo", "Sí, siempre es mejor tener más datos", "No, el panel no sirve para nada"]
   x: "En la mezcla, 96 de cada 100 datos serían del panel. Sirve de otra manera: para predecir, o con un peso mucho menor."
 confunde:
   - [calibracion, "Calibrar trae totales de fuera. Aquí se trae una predicción completa, aprendida en otros datos."]
@@ -57,17 +57,17 @@ No se supone que $m$ sea buena.
 ### a. La mejor mezcla
 :::anota
 $$\lambda^*=\frac{\n{1}{v}}{v+\n{2}{u+b^2}}$$
-1 arriba | cuánto tiembla tu muestra
-2 abajo | lo que falla el panel: tiembla y está corrido
+1 arriba | cuánto varía tu muestra
+2 abajo | el error del panel: su varianza y su sesgo
 :::
 
 :::anota
 $$\text{ECM}(C)=v\,\n{1}{\frac{u+b^2}{v+u+b^2}}<\n{2}{v}$$
-1 arriba | menor que 1: algo siempre ganas
+1 arriba | menor que 1: el error siempre baja
 2 abajo | lo que tenías sin el panel
 :::
 
-### b. El sesgo solo se ve a medias
+### b. Estimación del sesgo del panel
 :::anota
 $$E\bigl[(B-A)^2\bigr]=\n{1}{b^2}+\n{2}{u+v}$$
 1 arriba | el sesgo que buscas
@@ -77,19 +77,19 @@ $$E\bigl[(B-A)^2\bigr]=\n{1}{b^2}+\n{2}{u+v}$$
 ### c. Predecir y corregir
 :::anota
 $$\begin{aligned}E(\bar y_c)&=\n{1}{\bar y_{\mathcal U}}\\[6pt]V(\bar y_c)&=(1-f)\n{2}{\frac{S_e^2}n}\end{aligned}$$
-1 arriba | en promedio acierta, aunque la regla sea mala
+1 arriba | insesgado, aunque la regla sea mala
 2 abajo | lo que falla la regla, en lugar de $S^2$
 :::
 
 para cualquier $m$.
 
 ## Demostración
-### 1. El error de la mezcla
+### 1. Error de la mezcla
 Su error cuadrático medio es
 :::anota
 $$\n{1}{(1-\lambda)^2v+\lambda^2u}+\n{2}{(\lambda b)^2}$$
 1 arriba | la varianza: cada peso sale al cuadrado
-2 abajo | el sesgo: solo lo trae el panel
+2 abajo | el sesgo: solo viene del panel
 :::
 
 Con $q=u+b^2$ es más corto: $(1-\lambda)^2v+\lambda^2q$.
@@ -108,16 +108,16 @@ $$(v+q)\n{1}{\Bigl(\lambda-\frac v{v+q}\Bigr)^2}+\n{2}{\frac{vq}{v+q}}$$
 :::cuenta Con los números de arriba
 $q=0.25+16=16.25$. $\lambda^*=6.25/22.5=0.28$, y la raíz del ECM pasa de 2.50 a 2.12.
 :::
-:::nota El sesgo pone el límite
-Si $b$ es grande, $\lambda^*$ se va a cero, y diez millones de respuestas no lo cambian.
+:::nota Límite que pone el sesgo
+Si $b$ es grande, $\lambda^*$ se acerca a cero, y diez millones de respuestas no lo cambian.
 :::
-### 3. Lo que ves al comparar
-$B-A$ tiene promedio $b$ y varianza $u+v$. El promedio de su cuadrado es la suma. **Queda probado (b).** Una sola diferencia mezcla el sesgo con el azar de las dos muestras. Por eso una mezcla con $b$ estimado gana menos de lo que promete (a).
-### 4. Predecir y corregir no tiene sesgo
+### 3. Diferencia entre las dos muestras
+$B-A$ tiene promedio $b$ y varianza $u+v$. El promedio de su cuadrado es la suma. **Queda probado (b).** Una sola diferencia mezcla el sesgo con el azar de las dos muestras. Por eso una mezcla con $b$ estimado reduce el error menos de lo que indica (a).
+### 4. Esperanza y varianza del estimador corregido
 $m(x_i)$ es un número fijo para cada persona, así que $e_i$ también. El promedio de $e$ en una muestra simple es insesgado para $\bar e_{\mathcal U}=\bar y_{\mathcal U}-\bar m_{\mathcal U}$.
 :::anota
 $$\bar y_c=\n{1}{\bar m_{\mathcal U}}+\n{2}{\bar e}$$
-1 arriba | un número fijo: no tiembla
+1 arriba | un número fijo: no varía
 2 abajo | en promedio completa lo que falta para $\bar y_{\mathcal U}$
 :::
 
@@ -125,8 +125,8 @@ La varianza es la de un promedio de $e$. **Queda probado (c).**
 :::usa error-estandar
 La fórmula de siempre, con $e_i$ en lugar de $y_i$.
 :::
-:::nota Una mala predicción no sesga
-Solo hace que $S_e$ sea grande. Si es peor que no predecir, puede hasta empeorar la varianza.
+:::nota Efecto de una mala predicción
+No produce sesgo, pero agranda $S_e$. Si es peor que no predecir, la varianza aumenta.
 :::
 
 ## Un ejemplo resuelto
@@ -138,7 +138,7 @@ Quieres el gasto mensual promedio en transporte. Un panel de 10 000 voluntarios 
 :::anota
 $$\n{1}{182}-\n{2}{9}=\n{3}{173}$$
 1 arriba | lo que dice la regla, para todos
-2 abajo | el sesgo del panel, medido con la muestra buena
+2 abajo | el sesgo del panel, medido con la muestra sorteada
 3 arriba | la estimación corregida
 :::
 
@@ -152,7 +152,7 @@ $$\frac{\n{1}{80}}{\sqrt{400}}=4.0\qquad\frac{\n{2}{48}}{\sqrt{400}}=2.4$$
 Es como si tuvieras 1111 encuestas sorteadas en vez de 400.
 
 ## Problemas
-### El peso del panel
+### Peso del panel
 Tu muestra tiene error estándar de 3. El panel, error de 1 y un sesgo que crees de 4. ¿Cuánto debe pesar el panel?
 :::respuesta 0.346 0.005
 Correcto: 9 entre 26.
@@ -170,11 +170,11 @@ $v=9$, $u=1$, $b^2=16$.
 :::anota
 $$\frac{\n{1}{9}}{9+\n{2}{1}+\n{3}{16}}=0.346$$
 1 arriba | tu muestra, $3^2$
-2 abajo | lo que tiembla el panel
+2 abajo | la varianza del panel
 3 abajo | su sesgo, $4^2$
 :::
 :::
-### Cuánto vale predecir
+### Ganancia por predecir
 La desviación de $y$ es 50 y la de los errores de predicción, 30. ¿Por cuánto multiplica eso el valor de tu muestra?
 :::respuesta 2.78 0.02
 Correcto.
@@ -188,10 +188,10 @@ $(50/30)^2$.
 :::solución
 $2500/900=2.78$.
 :::
-### Una regla pésima
+### Una regla sin información
 Usas $m(x)=0$ para todos. ¿Qué estimador resulta?
 :::opciones
-- El promedio de tu muestra :: Correcto. Sin predicción, la corrección es todo.
+- El promedio de tu muestra :: Correcto. Sin predicción, solo queda la corrección.
 - Cero :: La corrección suma el promedio de $y_i-0$.
 - El promedio del panel :: El panel no entra si la regla no usa nada de él.
 :::
@@ -199,9 +199,9 @@ Usas $m(x)=0$ para todos. ¿Qué estimador resulta?
 Reemplaza en la fórmula.
 :::
 :::solución
-$0+\tfrac1n\sum(y_i-0)=\bar y$. No perdiste nada.
+$0+\tfrac1n\sum(y_i-0)=\bar y$. Es el estimador que tendrías sin el panel.
 :::
-### Si la muestra no trae la respuesta
+### Muestra sorteada sin la respuesta
 Tu muestra sorteada mide $x$ pero no preguntó $y$. Solo el panel la tiene. Entonces la estimación es el promedio de $m(x_i)$ en la muestra sorteada. ¿Qué cambió?
 :::opciones
 - Ahora todo depende de que la regla del panel valga para los demás :: Correcto. Ya no hay con qué corregir.
@@ -214,7 +214,7 @@ Tu muestra sorteada mide $x$ pero no preguntó $y$. Solo el panel la tiene. Ento
 :::solución
 La primera. Es útil si $x$ explica bien quién se inscribe, y no se puede comprobar con esos datos.
 :::
-### ¿Se puede ver el sesgo?
+### Indicios de sesgo
 El panel da 48 y tu muestra, 42, con errores estándar de 0.5 y 3. ¿Puedes afirmar que el panel tiene sesgo? ¿Qué harías?
 :::pista
 Compara 6 con el error estándar de la diferencia.
