@@ -13,6 +13,13 @@ export const figura: Figura = (c) => {
   const n = p.length, xs = () => p.map((q) => q[0]), ys = () => p.map((q) => q[1]), prod = () => { const a = media(xs()), b = media(ys()); return p.map((q) => (q[0] - a) * (q[1] - b)); };
   const mas = () => suma(prod().filter((v) => v > 0)), menos = () => -suma(prod().filter((v) => v < 0));
 
+  /** Tamaños del dibujo. Las columnas caben con el área real; solo si alguien arrastra puntos a los extremos hace falta la escala `k`. */
+  const medidas = () => {
+    const W = s ? s.ancho() : 600, ancha = W >= 600, lado = Math.min(360, W - (ancha ? 282 : 34)), u = lado / 10, colH = ancha ? lado - 26 : 190, A = ancha ? 105 : W / 2 - 20;
+    return { W, ancha, lado, u, colH, A, k: Math.min(1, (colH * A) / (Math.max(mas(), menos(), 0.01) * u * u)) };
+  };
+  let s: ReturnType<typeof svg> | undefined;
+
   const R = recorrido(c.raiz, {
     nombre: "La covarianza, armada con rectángulos",
     formula: [String.raw`s_{xy}=\parte{reparte}{\frac{1}{n-1}}\;\parte{suma}{\sum_{i=1}^{n}}\;\parte{rect}{(x_i-\parte{medias}{\bar x})\,(y_i-\parte{medias}{\bar y})}`],
@@ -21,24 +28,24 @@ export const figura: Figura = (c) => {
       { titulo: "Cinco hogares", dice: () => "Cada punto es un hogar. Más a la derecha, más ingreso; más arriba, más gasto. Puedes moverlos en cualquier paso." },
       { titulo: "Los dos promedios", parte: "medias", ms: 1000, dice: () => `Las rayas pasan por el ingreso promedio, ${num(media(xs()))}, y el gasto promedio, ${num(media(ys()))}. Desde ahí se mide todo.` },
       { titulo: "Un rectángulo por hogar", parte: "rect", ms: 1500, dice: () => "El ancho es cuánto se aleja en ingreso; el alto, en gasto. Azul si se aleja hacia el mismo lado en las dos cosas. Blanco si va al revés." },
-      { titulo: "Juntas las áreas", parte: "suma", ms: 2000, dice: () => `Los rectángulos cambian de forma sin cambiar de área. Los azules suman ${num(mas())} y los blancos, ${num(menos())}.` },
+      { titulo: "Juntas las áreas", parte: "suma", ms: 2000, dice: () => `${medidas().k < 1 ? "Los rectángulos se apilan. Aquí no caben a su tamaño, así que todos se achican por igual." : "Los rectángulos cambian de forma sin cambiar de área."} Los azules suman ${num(mas())} y los blancos, ${num(menos())}.` },
       { titulo: "Restas los blancos", parte: "suma", ms: 1300, dice: () => { const d = mas() - menos(); return `Los blancos cuentan en contra: ${num(mas())} menos ${num(menos())} deja ${num(d)}.${Math.abs(d) < 0.005 ? " Se cancelan justo." : ""}`; } },
       { titulo: "Repartes entre n − 1", parte: "reparte", ms: 1300, dice: () => { const v = Sxy(xs(), ys()); return `${num(mas() - menos())} entre ${n - 1} es ${num(v)}. ${Math.abs(v) < 0.005 ? "Covarianza cero: saber el ingreso no te inclina a esperar más ni menos gasto en línea recta." : v > 0 ? "Es positiva: los dos suelen alejarse hacia el mismo lado." : "Es negativa: cuando uno sube, el otro suele bajar."}`; } },
     ],
     dibuja: (t) => pinta(t),
   });
-  const s = svg(R.figura, "Cinco hogares según ingreso y gasto, con un rectángulo por hogar que después se apila en una columna", "tirar");
-  s.s.setAttribute("role", "group");
+  const lienzo = s = svg(R.figura, "Cinco hogares según ingreso y gasto, con un rectángulo por hogar que después se apila en una columna", "tirar");
+  lienzo.s.setAttribute("role", "group");
   const pon = (i: number, x: number, y: number) => { p[i] = [Math.max(0, Math.min(10, Math.round(x))), Math.max(0, Math.min(10, Math.round(y)))]; caso.pinta(""); R.refresca(); };
-  arrastra(s.s, (i, q) => pon(i, (q[0] - geo.x) / geo.u, (geo.y - q[1]) / geo.u), (i, dx, dy) => pon(i, p[i][0] + dx, p[i][1] + dy));
+  arrastra(lienzo.s, (i, q) => pon(i, (q[0] - geo.x) / geo.u, (geo.y - q[1]) / geo.u), (i, dx, dy) => pon(i, p[i][0] + dx, p[i][1] + dy));
   const caso = elige(el("div", "", "<p class='rotulo sep'>Otros cinco hogares</p>", R.mandos), Object.entries(CASOS).map(([k, v]) => [k, v[0]] as const), "sube", (v) => { p = CASOS[v][1].map((q): P2 => [q[0], q[1]]); R.refresca(); }, "Otros cinco hogares");
 
   const pinta = (t: number) => {
-    const W = s.ancho(), ancha = W >= 600, lado = ancha ? Math.min(380, W - 250) : W - 34, u = lado / 10, x0 = 26, y0 = 14 + lado, X = (v: number) => x0 + v * u, Y = (v: number) => y0 - v * u;
+    const { W, ancha, lado, u, colH, A, k } = medidas(), x0 = 26, y0 = 14 + lado, X = (v: number) => x0 + v * u, Y = (v: number) => y0 - v * u;
     geo = { x: x0, y: y0, u };
-    const colH = ancha ? lado - 26 : 150, base = ancha ? y0 : y0 + 60 + colH, A = Math.min(100, ancha ? 100 : W * 0.3), x1 = ancha ? x0 + lado + 26 : W / 2 - A - 14, x2 = x1 + A + 14, H = base + 34;
+    const base = ancha ? y0 : y0 + 60 + colH, x1 = ancha ? x0 + lado + 26 : W / 2 - A - 7, x2 = x1 + A + 14, H = base + 34;
     const mx = media(xs()), my = media(ys()), a = suave(fase(t, 0)), b = fase(t, 1), d = fase(t, 2), e = suave(fase(t, 3)), g = suave(fase(t, 4));
-    const pr = prod(), M = mas(), m = menos(), k = Math.min(1, (colH * A) / (Math.max(M, m, 0.01) * u * u)), alto = (v: number) => (v * u * u * k) / A, neto = M - m, gana = neto >= 0, xg = gana ? x1 : x2;
+    const pr = prod(), M = mas(), m = menos(), alto = (v: number) => (v * u * u * k) / A, neto = M - m, gana = neto >= 0, xg = gana ? x1 : x2;
     const colorDe = (pos: boolean) => (pos ? C.estimacion : C.poblacion), borde = (pos: boolean) => `stroke="${pos ? "#fff" : C.tinta}" stroke-width="1.6"`;
     let q = lin([X(0), Y(0)], [X(10), Y(0)]) + lin([X(0), Y(0)], [X(0), Y(10)]) + txt(X(10), Y(0) + 22, "ingreso", { a: "end" }) + txt(X(0) + 8, Y(10) + 12, "gasto");
     // Huella: dónde estaba cada rectángulo antes de moverse
@@ -73,9 +80,9 @@ export const figura: Figura = (c) => {
         if (g === 1 && z > 24) q += apunta([gana ? x2 + A / 2 : x1 + A / 2, base - Math.min(colH - 40, z + 74)], [gana ? xg + A + 6 : xg - 6, base - z * 0.6], [`una de las`, `${n - 1} partes`], { curva: gana ? 0.2 : -0.2 });
       }
     }
-    if (t >= 2.9 && t < 3.05 && ancha) { const j = pr.indexOf(Math.max(...pr)), z = p[j]; if (pr[j] > 4) q += apunta([X(mx) - 60, Y(10) + 22], [Math.min(X(z[0]), X(mx)) + 8, Math.min(Y(z[1]), Y(my)) + 16], ["misma área,", "otra forma"], { curva: -0.2 }); }
+    if (t >= 2.9 && t < 3.05 && ancha && k === 1) { const j = pr.indexOf(Math.max(...pr)), z = p[j]; if (pr[j] > 4) q += apunta([X(mx) - 60, Y(10) + 22], [Math.min(X(z[0]), X(mx)) + 8, Math.min(Y(z[1]), Y(my)) + 16], ["misma área,", "otra forma"], { curva: -0.2 }); }
     q += p.map(([h, v], i) => `<g data-asa="${i}" tabindex="0" role="button" aria-label="Hogar ${i + 1}: ingreso ${h}, gasto ${v}. Muévelo con las flechas." style="cursor:grab;touch-action:none">${circ(X(h), Y(v), 22, "transparent")}${circ(X(h), Y(v), 9, C.muestra, 'stroke="#fff" stroke-width="2"')}</g>`).join("");
-    s.pon(W, H, q);
+    lienzo.pon(W, H, q);
   };
   c.dibuja(() => R.refresca());
 };

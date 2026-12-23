@@ -84,5 +84,5 @@ export function recorrido(raiz: HTMLElement, o: { nombre: string; formula: Texto
     if (a < de) return ir(a);
     para = anima(ms, (u) => ir(u === 1 ? a : de + (a - de) * u));
   }
-  return { figura, mandos, t: () => t, ir, corre, refresca: () => { formula(); escribe(); antes = -1; pinta(); } };
+  return { figura, mandos, t: () => t, ir: (x) => { para(); ir(x); }, corre, refresca: () => { formula(); escribe(); antes = -1; pinta(); } };
 }
