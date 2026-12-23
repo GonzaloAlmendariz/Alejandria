@@ -8,7 +8,7 @@ formula: |
   $$\%\Delta y=100\,(\n{1}{e^{\,b}}-\n{2}{1})\approx\n{3}{100\,b}$$
   1 arriba | por cuánto se multiplica $y$
   2 abajo | quitas lo que ya tenías
-  3 arriba | el atajo, si $b$ es chico
+  3 arriba | la aproximación, si $b$ es chico
   lee | el porcentaje de cambio es lo que se multiplica, menos uno, por cien.
 figura: logaritmo
 calculadora: log
@@ -16,7 +16,7 @@ confunde:
   - [si-no, "Allá el logaritmo es de los momios, no de la respuesta. No se lee en porcentaje de y."]
 ---
 ## La idea
-$\ln y$ es el número al que hay que elevar $e\approx2.718$ para obtener $y$. Lo que lo hace útil es una sola propiedad:
+$\ln y$ es el número al que hay que elevar $e\approx2.718$ para obtener $y$. Es útil por una propiedad:
 
 :::anota
 $$\ln(\n{1}{ab})=\n{2}{\ln a+\ln b}$$
@@ -31,9 +31,9 @@ $$\n{1}{\ln\frac{1100}{1000}}=\n{2}{\ln\frac{5500}{5000}}=\n{3}{0.095}$$
 3 arriba | el mismo paso: 10 % en los dos casos
 :::
 
-**El logaritmo mide distancias en proporción.** Con ingresos suele ser lo que interesa, y además recoge la cola larga de los más ricos.
+**El logaritmo mide distancias en proporción.** Con ingresos suele ser lo que interesa, y además reduce el peso de los ingresos muy altos.
 
-**De dónde sale la lectura.** Si $\ln y=a+bx$, al subir $x$ en 1 el logaritmo sube $b$. Entonces $y$ se multiplica por $e^b$, y el cambio en porcentaje es exactamente $100(e^b-1)$. Con $b$ chico, $e^b\approx1+b$, y basta leer $100b$.
+**Lectura del coeficiente.** Si $\ln y=a+bx$, al subir $x$ en 1 el logaritmo sube $b$. Entonces $y$ se multiplica por $e^b$, y el cambio en porcentaje es exactamente $100(e^b-1)$. Con $b$ chico, $e^b\approx1+b$, y basta leer $100b$.
 
 | Modelo | $x$ sube... | $y$ cambia... |
 |---|---|---|
@@ -46,7 +46,7 @@ $$\n{1}{\ln\frac{1100}{1000}}=\n{2}{\ln\frac{5500}{5000}}=\n{3}{0.095}$$
 En una regresión del logaritmo del ingreso, tener empleo formal lleva un coeficiente de 0.40 y un año más de estudios, 0.08.
 
 - **Estudios:** $e^{0.08}-1=8.3\,\%$. Leer "8 %" está bien.
-- **Empleo formal:** leer "40 %" ya no. Es 49 %.
+- **Empleo formal:** leer "40 %" es un error. Es 49 %.
 - **Al revés,** perder el empleo formal: $e^{-0.40}-1=-33\,\%$. No es simétrico, porque el porcentaje se toma sobre otra base.
 
 :::anota
@@ -57,13 +57,13 @@ $$\n{1}{e^{0.40}}-1=1.49-\n{2}{1}=\n{3}{49\,\%}$$
 :::
 
 ## Problemas
-### Un coeficiente grande
+### Lectura de un coeficiente grande
 El coeficiente sobre $\ln y$ es 0.70. ¿De cuántos por ciento es el cambio?
 :::respuesta 101.4 0.5
 Correcto. Se duplica.
 :::
 :::si 70
-Con coeficientes así de grandes, la lectura directa falla.
+Con coeficientes así de grandes, la lectura directa ya no sirve.
 :::
 :::si 201.4
 Eso es $e^b$ en porcentaje. Falta restar 1.
@@ -74,7 +74,7 @@ $100(e^{0.7}-1)$.
 :::solución
 $e^{0.7}=2.014$, o sea, 101 % más.
 :::
-### Elasticidad
+### Elasticidad del gasto en comida
 En una regresión de $\ln$(gasto en comida) con $\ln$(ingreso), el coeficiente es 0.6. Si el ingreso sube 10 %, ¿cuánto sube el gasto en comida, en porcentaje?
 :::respuesta 5.9 0.12
 Correcto. El gasto en comida crece menos que el ingreso.
@@ -99,8 +99,8 @@ Sube 5.9 %.
 :::
 
 ## Cuándo no vale
-- **No hay logaritmo de cero.** Sumar 1 antes de tomarlo parece inocente, y el coeficiente termina dependiendo de si mides en soles o en miles.
-- **Habla del centro en proporción.** El promedio de los logaritmos da la media geométrica, que es menor que la media. Dos grupos pueden tener el mismo ingreso medio y distinto promedio de logaritmos.
+- **No hay logaritmo de cero.** Si sumas 1 antes de tomarlo, el coeficiente pasa a depender de si mides en soles o en miles.
+- **Resume el centro con la media geométrica.** El promedio de los logaritmos lleva a esa media, que es menor que la aritmética. Dos grupos pueden tener el mismo ingreso medio y distinto promedio de logaritmos.
 - **"Puntos" y "por ciento" siguen siendo distintos.** Si $y$ ya es un porcentaje, no hace falta logaritmo para hablar de puntos.
 
 ## En R
@@ -114,7 +114,7 @@ lm(log(ingreso) ~ estudios + formal, base)
 ## Para el informe
 :::anota
 "Tener empleo formal se asocia con {1:un ingreso 49 % mayor} ({2:coeficiente de 0.40} sobre el logaritmo del ingreso)."
-1 arriba | ya traducido
+1 arriba | ya pasado a porcentaje
 2 abajo | para quien quiera rehacer la cuenta
 :::
 

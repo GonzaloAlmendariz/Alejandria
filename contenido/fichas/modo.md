@@ -16,7 +16,7 @@ confunde:
   - [deff, "La cuenta es la misma. Allá el parecido viene del barrio y aquí, de quien pregunta."]
 ---
 ## La idea
-**El encuestador.** Uno repregunta y otro no. Uno inspira confianza y otro, vergüenza. Las respuestas que recoge una misma persona se parecen un poco entre sí, y esa correlación $\rho_e$ actúa igual que la de los vecinos. Una revisión cita promedios de 0.031 en encuestas cara a cara y 0.009 por teléfono, con estudios bastante por encima.
+**El encuestador.** Uno repregunta y otro no. Con uno la gente se siente en confianza y con otro, incómoda. Las respuestas que recoge una misma persona se parecen un poco entre sí, y esa correlación $\rho_e$ actúa igual que la de los vecinos. Una revisión cita promedios de 0.031 en encuestas cara a cara y 0.009 por teléfono, con estudios bastante por encima.
 
 Parece poco. Pero un encuestador suele hacer muchas más entrevistas que las que se hacen en una manzana, y el efecto crece con $m-1$.
 
@@ -30,7 +30,7 @@ Dos mil entrevistas, con 50 encuestadores que hacen 40 cada uno y $\rho_e=0.03$:
 :::anota
 $$1+\n{1}{39}\cdot\n{2}{0.03}=2.17\qquad\frac{\n{3}{2000}}{2.17}\approx\n{4}{922}$$
 1 arriba | las otras 39 del encuestador
-2 abajo | un parecido de casi nada
+2 abajo | un parecido muy bajo
 3 arriba | las que hiciste
 4 abajo | las que valen
 :::
@@ -38,10 +38,10 @@ $$1+\n{1}{39}\cdot\n{2}{0.03}=2.17\qquad\frac{\n{3}{2000}}{2.17}\approx\n{4}{922
 Con 100 encuestadores que hacen 20, el efecto es 1.57 y valen por 1274. Contratar y capacitar a más gente puede servir más que hacer más encuestas.
 
 ## Problemas
-### Por teléfono
+### Operadores telefónicos
 Diez operadores hacen 150 llamadas completas cada uno, con $\rho_e=0.009$. ¿Cuál es el efecto de diseño por operador?
 :::respuesta 2.341 0.01
-Correcto. Una correlación de casi nada, por muchas llamadas.
+Correcto. Una correlación muy baja, multiplicada por muchas llamadas.
 :::
 :::si 1.009
 Falta multiplicar por los otros 149.
@@ -57,7 +57,7 @@ $$1+\n{1}{149}\cdot\n{2}{0.009}=2.34\qquad\frac{1500}{2.34}\approx\n{3}{641}$$
 3 arriba | lo que valen las 1500
 :::
 :::
-### ¿El cambio es real?
+### Cambio de modo entre dos años
 En 2024 preguntaste cara a cara y 8 % dijo que consume alcohol todos los días. En 2026 pasaste a internet y sale 14 %. ¿Qué puedes concluir?
 :::opciones
 - No puedes separar el cambio de consumo del cambio de modo :: Correcto. Además, pueden haber contestado personas distintas.
@@ -87,8 +87,8 @@ v[1] / sum(v)                         # correlación del encuestador
 ## Para el informe
 :::anota
 "Participaron 50 encuestadores, {1:con un máximo de 40 entrevistas cada uno}. Las entrevistas fueron presenciales, y {2:las preguntas sensibles se contestaron en la tableta} sin que el encuestador viera la respuesta."
-1 arriba | pone un tope al efecto del encuestador
-2 abajo | quita la vergüenza de decirlo en voz alta
+1 arriba | limita el efecto del encuestador
+2 abajo | evita decirlo en voz alta
 :::
 
 ## Dónde leerlo

@@ -1,7 +1,7 @@
 ---
 en: total survey error
 simbolos: [TSE]
-alias: [error total de encuesta, error no muestral, errores no muestrales, error de cobertura, error de medición, error de marco, total survey error, calidad de una encuesta, varianza del encuestador]
+alias: [error total de encuesta, undercoverage, subcobertura, error no muestral, errores no muestrales, error de cobertura, error de medición, error de marco, total survey error, calidad de una encuesta, varianza del encuestador]
 preguntas: ["¿Qué errores tiene una encuesta además del muestreo?", "¿En qué gasto primero para mejorar mi encuesta?"]
 respuesta: "Es la suma de todo lo que separa tu número del valor real: a quién no tenías en la lista, quién salió, quién no contestó y qué entendió."
 formula: |
@@ -24,7 +24,7 @@ Una encuesta estima qué parte de los adultos trabaja. El valor real es 60 %.
 :::anota
 $$\n{1}{\hat\theta}_{\n{2}{3}}$$
 1 arriba | el sombrero avisa: salió de algunas personas, no de todas
-2 abajo | en qué paso vas: el tercero, quienes contestaron
+2 abajo | el paso: el tercero, quienes contestaron
 :::
 
 - $\theta$ | **El valor real** en la población que te interesa. | $60$
@@ -43,7 +43,7 @@ El error de una encuesta nace en cinco lugares:
 1. **Muestreo.** Salieron unos y no otros.
 1. **No respuesta.** Algunos no contestan.
 1. **Medición.** La pregunta, el encuestador o la memoria cambian la respuesta.
-1. **Ajuste.** Pesar y calibrar corrige, y a veces estropea.
+1. **Ajuste.** Ponderar y calibrar corrige una parte, y a veces agrega error.
 
 Hay un sexto que no cabe en la resta: que la pregunta mida otra cosa. De eso trata [[validez|la validez]].
 
@@ -59,11 +59,11 @@ $$\hat\theta_5-\theta=\n{1}{e_1}+\n{2}{e_2}+\n{3}{e_3}+\n{4}{e_4+e_5}$$
 4 arriba | qué dijo, y qué hicieron los pesos
 :::
 
-### b. Y el error cuadrático medio es
+### b. El error cuadrático medio
 :::anota
 $$\begin{aligned}\text{ECM}&=\Bigl(\n{1}{\sum_k\operatorname{sesgo}_k}\Bigr)^2\\[4pt]&\quad+\n{2}{\sum_kV(e_k)}\end{aligned}$$
-1 arriba | empujones fijos: se suman con signo y se pueden tapar
-2 abajo | temblores: nunca se tapan, siempre agregan
+1 arriba | sesgos: se suman con signo y se pueden compensar
+2 abajo | varianzas: siempre suman, nunca se compensan
 :::
 
 ### c. Los encuestadores son conglomerados
@@ -75,7 +75,7 @@ $$V(\bar y)=\n{1}{\frac{\sigma^2}n}\,[1+\n{2}{(m-1)}\;\n{3}{\rho_e}]$$
 :::
 
 ## Demostración
-### 1. Una suma que se cancela sola
+### 1. Los pasos intermedios se cancelan
 Cada paso empieza donde terminó el anterior. Mira los dos primeros:
 :::anota
 $$\begin{aligned}e_1+e_2&=(\n{1}{\theta_1}-\theta)+(\hat\theta_2-\n{2}{\theta_1})\\[6pt]&=\n{3}{\hat\theta_2-\theta}\end{aligned}$$
@@ -99,22 +99,22 @@ $$\text{ECM}=\n{1}{\Bigl(E\sum_ke_k\Bigr)^2}+\n{2}{V\Bigl(\sum_ke_k\Bigr)}$$
 :::usa sesgo-varianza
 $\text{ECM}=V+\operatorname{sesgo}^2$.
 :::
-:::nota Los sesgos se pueden tapar entre sí
+:::nota Los sesgos se pueden compensar
 Uno de 4 y otro de −4 dan cero. Si arreglas solo uno, tu resultado empeora. Por eso hay que mirar todos antes de tocar uno.
 :::
-### 3. Los encuestadores
+### 3. Correlación dentro del encuestador
 Dos respuestas recogidas por la misma persona tienen correlación $\rho_e$, por el tono, la manera de repreguntar o lo que inspira. Es la misma situación de los vecinos de una manzana, con $m$ en lugar de $b$. **Queda probado (c).**
 :::usa deff
 $1+(b-1)\rho$ sale de contar las parejas que se parecen.
 :::
 
 ## Un ejemplo resuelto
-**¿En qué gasto primero?** Una encuesta tiene, en puntos, un error estándar de 1.5, un sesgo de no respuesta de 3 y uno de medición de 2, los dos hacia arriba.
+**Prioridad del gasto.** Una encuesta tiene, en puntos, un error estándar de 1.5, un sesgo de no respuesta de 3 y uno de medición de 2, los dos hacia arriba.
 
 :::anota
 $$\sqrt{(\n{1}{3}+\n{2}{2})^2+\n{3}{1.5^2}}=\n{4}{5.22}$$
 1 arriba | falta de respuesta
-2 abajo | medición: empuja al mismo lado, así que se suma
+2 abajo | medición: va al mismo lado, así que se suma
 3 arriba | el azar del sorteo
 4 abajo | la raíz del ECM, en puntos
 :::
@@ -128,7 +128,7 @@ $$\sqrt{(\n{1}{3}+\n{2}{2})^2+\n{3}{1.5^2}}=\n{4}{5.22}$$
 Con lo que cuesta duplicar la muestra se puede hacer cualquiera de las otras dos, y a veces las dos.
 
 ## Problemas
-### Encuestadores
+### Entrevistas por encuestador
 Veinte encuestadores hacen 60 entrevistas cada uno. La correlación entre las respuestas que recoge un mismo encuestador es 0.03. ¿Cuántas entrevistas valen las 1200?
 :::respuesta 433 2
 Correcto. Con cuarenta encuestadores de 30, valdrían 642.
@@ -147,13 +147,13 @@ $$\frac{\n{1}{1200}}{1+\n{2}{59}\cdot\n{3}{0.03}}=\frac{1200}{2.77}\approx433$$
 3 abajo | cuánto se parecen
 :::
 :::
-### Errores que se tapan
+### Sesgos que se compensan
 Los sesgos son $+4$ por no respuesta y $-3$ por medición, con error estándar de 1. Arreglas por completo la medición. ¿Cuál es ahora la raíz del ECM?
 :::respuesta 4.12 0.03
 Correcto. Antes era 1.41: mejoraste una parte y empeoró el total.
 :::
 :::si 1.41
-Ese es el de antes, cuando los sesgos se tapaban.
+Ese es el de antes, cuando los sesgos se compensaban.
 :::
 :::si 5
 Los sesgos se suman con su signo, y la varianza se suma al cuadrado.
@@ -162,9 +162,9 @@ Los sesgos se suman con su signo, y la varianza se suma al cuadrado.
 $\sqrt{4^2+1^2}$.
 :::
 :::solución
-$\sqrt{17}=4.12$. La salida no es dejar la pregunta mala, sino arreglar las dos.
+$\sqrt{17}=4.12$. Conviene arreglar las dos fuentes de sesgo.
 :::
-### ¿Qué error es?
+### Una lista desactualizada
 La lista de teléfonos no incluye a quienes cambiaron de número este año. ¿Qué error produce?
 :::opciones
 - De cobertura :: Correcto. No tenían ninguna posibilidad de salir.
@@ -177,7 +177,7 @@ La lista de teléfonos no incluye a quienes cambiaron de número este año. ¿Qu
 :::solución
 De cobertura.
 :::
-### ¿Y este?
+### Una pregunta doble
 Preguntas "¿usted y su familia ahorran?" y unos contestan por ellos y otros por el hogar. ¿Qué error es?
 :::opciones
 - De medición, por una pregunta que junta dos cosas :: Correcto. Dos personas en la misma situación contestan distinto.
@@ -190,17 +190,17 @@ Preguntas "¿usted y su familia ahorran?" y unos contestan por ellos y otros por
 :::solución
 De medición. Se arregla con dos preguntas y se descubre con una prueba piloto.
 :::
-### Tu última encuesta
-Haz la lista de los cinco errores para una encuesta en la que trabajaste. Para cada uno, escribe hacia qué lado crees que empuja y qué dato externo lo mostraría.
+### Errores de una encuesta propia
+Haz la lista de los cinco errores para una encuesta en la que trabajaste. Para cada uno, escribe hacia qué lado crees que sesga y qué dato externo lo mostraría.
 :::pista
 Empieza por la lista de donde salió la gente.
 :::
 :::solución
-No hay una respuesta única. Una buena respuesta tiene signo ("empuja hacia arriba, porque...") y una comparación posible: un censo, un registro administrativo, una submuestra con otro cuestionario o un segundo encuestador.
+No hay una respuesta única. Una buena respuesta tiene signo ("sesga hacia arriba, porque...") y una comparación posible: un censo, un registro administrativo, una submuestra con otro cuestionario o un segundo encuestador.
 :::
 
 ## Cuándo no vale
-- **La suma con signo es exacta; los tamaños casi nunca se conocen.** El mapa sirve para decidir dónde mirar.
+- **La suma con signo es exacta, pero los tamaños casi nunca se conocen.** El mapa sirve para decidir dónde mirar.
 - **Los errores no siempre son independientes.** Quien cuesta más conseguir suele contestar con menos cuidado.
 - **No dice nada de costo ni de tiempo,** que también son parte de la calidad.
 

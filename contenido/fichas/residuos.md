@@ -1,7 +1,7 @@
 ---
 en: Frisch-Waugh-Lovell theorem, partialling out, control variables
 simbolos: ["x̃"]
-alias: [variable de control, controlar, control estadístico, regresión múltiple, ajustar por, frisch waugh lovell, fwl, manteniendo constante, partialling out, variables dummy, colinealidad, multicolinealidad, vif]
+alias: [variable de control, covariable, covariate, regresor, controlar, control estadístico, regresión múltiple, ajustar por, frisch waugh lovell, fwl, manteniendo constante, partialling out, variables dummy, colinealidad, multicolinealidad, vif]
 preguntas: ["¿Qué significa controlar por otra variable?", "¿Qué quiere decir manteniendo lo demás constante?"]
 respuesta: "Controlar es quitarle a x lo que las otras variables ya explican y mirar si lo que sobra se mueve con y."
 formula: |
@@ -40,24 +40,24 @@ $$\n{1}{\tilde x}_{\n{2}{i}}$$
 - $R^2_{x\mid z}$ | **Qué parte de $x$ ya explica $z$.** | $0.5$
 
 ## Definición y supuestos
-La regresión larga elige $\hat\alpha,\hat\beta$ y $\hat\gamma$ para que $\sum e_i^2$ sea lo más chica posible. $z$ puede ser una variable o varias.
+La regresión larga elige $\hat\alpha,\hat\beta$ y $\hat\gamma$ para que $\sum e_i^2$ sea lo más chica posible. $z$ puede ser una variable o varias, y se llama **variable de control** o **covariable** (*covariate*).
 
 Se supone una sola cosa: que $\tilde x$ no sea cero en todos los casos. Si $z$ predice $x$ a la perfección, no queda nada que comparar. Se dice que son **colineales**.
 
 ## Teorema
-### a. Controlar es usar lo que sobra
+### a. Coeficiente con control
 :::anota
 $$\hat\beta=\frac{\n{1}{\sum\tilde x_iy_i}}{\sum\tilde x_i^2}=\frac{\n{2}{\sum\tilde x_i\tilde y_i}}{\sum\tilde x_i^2}$$
 1 arriba | con limpiar $x$ basta
 2 arriba | limpiar también $y$ da lo mismo
 :::
 
-### b. Si $z$ son grupos
+### b. Control por grupos
 :::anota
 $$\tilde x_i=x_i-\n{1}{\bar x_{g(i)}}$$
 1 abajo | el promedio de su propio grupo
 :::
-### c. Cuánta información queda
+### c. Variación restante
 :::anota
 $$\n{1}{\sum\tilde x_i^2}=\n{2}{(1-R^2_{x\mid z})}\sum(x_i-\bar x)^2$$
 1 arriba | lo que queda para comparar
@@ -65,7 +65,7 @@ $$\n{1}{\sum\tilde x_i^2}=\n{2}{(1-R^2_{x\mid z})}\sum(x_i-\bar x)^2$$
 :::
 
 ## Demostración
-### 1. Cómo son los residuos de cualquier regresión
+### 1. Residuos de cualquier regresión
 Cambia un coeficiente en $t$. Los residuos pasan de $e_i$ a $e_i-tw_i$, donde $w$ es su variable (o puros unos, si es el intercepto). La suma pasa a
 :::anota
 $$\sum e_i^2-\n{1}{2t\sum e_iw_i}+\n{2}{t^2\sum w_i^2}$$
@@ -77,14 +77,14 @@ Si $\sum e_iw_i$ no fuera cero, un $t$ chico con su mismo signo la bajaría. Com
 :::usa recta
 Lo mismo que $\sum e_i=0$ y $\sum e_ix_i=0$ en la recta, ahora con más variables.
 :::
-### 2. Qué sabemos de lo que sobra
+### 2. Propiedades de $\tilde x$
 $\tilde x$ es el residuo de predecir $x$ con $z$. Por el paso 1, $\sum\tilde x_i=0$ y $\sum\tilde x_iz_i=0$. Además $x=\hat x+\tilde x$, donde $\hat x$ se arma solo con unos y $z$. Entonces
 :::anota
 $$\sum\tilde x_ix_i=\n{1}{\sum\tilde x_i\hat x_i}+\sum\tilde x_i^2=\sum\tilde x_i^2$$
 1 abajo | cero: $\hat x$ está hecho de unos y $z$
 :::
 
-### 3. Multiplicar la regresión larga
+### 3. Producto con la regresión larga
 Multiplica $y_i=\hat\alpha+\hat\beta x_i+\hat\gamma z_i+e_i$ por $\tilde x_i$ y suma:
 :::anota
 $$\begin{aligned}\sum\tilde x_iy_i&=\n{1}{\hat\alpha\sum\tilde x_i}+\hat\beta\sum\tilde x_ix_i\\[6pt]&\quad+\n{2}{\hat\gamma\sum\tilde x_iz_i+\sum\tilde x_ie_i}\end{aligned}$$
@@ -96,12 +96,12 @@ Queda $\sum\tilde x_iy_i=\hat\beta\sum\tilde x_i^2$. El de $e$ es cero porque $\
 :::cuenta Las cuatro casas
 $\sum\tilde xy=-32+40-56+64=16$ y $\sum\tilde x^2=16$. Sale $\hat\beta=1$.
 :::
-### 4. Grupos
+### 4. Caso de los grupos
 Si $z$ son variables de 0 y 1, una por grupo, la mejor predicción de $x$ dentro de un grupo es una constante, y la constante que da menos error al cuadrado es su promedio. **Queda probado (b).**
 :::usa entre-dentro
 La desviación dentro del grupo.
 :::
-### 5. Lo que queda
+### 5. Suma de cuadrados restante
 $R^2_{x\mid z}$ es, por definición, $1-\sum\tilde x_i^2/\sum(x_i-\bar x)^2$. Despeja. **Queda probado (c).**
 :::cuenta Las cuatro casas
 $\sum(x-\bar x)^2=16+0+0+16=32$. Quedan 16, la mitad.
@@ -156,7 +156,7 @@ $$\frac{\n{1}{(-20+30)}+\n{2}{(-16+26)}}{\n{3}{16}}=1.25$$
 3 abajo | $\tilde x^2$ de los seis alumnos
 :::
 :::
-### Lo que queda por comparar
+### Variación restante tras un control
 La educación de la madre explica el 80 % de la del hijo en tu base de 1000. ¿A cuántos casos equivale la variación que queda después de controlarla?
 :::respuesta 200
 Correcto. El error estándar de $\hat\beta$ se parece al de una base de 200.
@@ -170,10 +170,10 @@ Usa (c).
 :::solución
 Queda el 20 %. Por eso dos variables casi iguales en una regresión dan coeficientes inestables.
 :::
-### Una variable repetida
+### Edad y año de nacimiento
 Calculas la edad como 2026 menos el año de nacimiento, y pones en la regresión las dos cosas. ¿Qué pasa?
 :::opciones
-- No se puede calcular ninguno de los dos :: Correcto. Lo que sobra de edad al quitar el año es cero, y el programa bota una de las dos.
+- No se puede calcular ninguno de los dos :: Correcto. Lo que sobra de edad al quitar el año es cero, y el programa descarta una de las dos.
 - Cada una se queda con la mitad del efecto :: No hay nada que reparta entre ellas.
 - Mejora la precisión, porque hay más información :: Es la misma información dos veces.
 :::
@@ -183,7 +183,7 @@ Calculas la edad como 2026 menos el año de nacimiento, y pones en la regresión
 :::solución
 La primera. El denominador de (a) es cero.
 :::
-### ¿Alcanza con quitar la zona al gasto?
+### Zona descontada solo del gasto
 Una colega quita la zona al gasto, pero deja los estudios enteros. Con las cuatro casas, ¿qué pendiente obtiene?
 :::respuesta 0.5
 Correcto. No es 1.
@@ -197,7 +197,7 @@ $u=-4,0,0,4$ y $\tilde y=-2,2,-2,2$.
 :::solución
 $(8+0+0+8)/32=0.5$. Hay que quitar la zona de $x$. Quitarla de $y$ es opcional.
 :::
-### Un control que no cambia nada
+### Control sin covarianza
 Demuestra que si $x$ y $z$ tienen covarianza cero, agregar $z$ no mueve el coeficiente de $x$.
 :::pista
 ¿Qué predice $z$ sobre $x$?
@@ -209,7 +209,7 @@ La pendiente de $x$ sobre $z$ es cero, así que $\hat x=\bar x$ y $\tilde x_i=x_
 ## Cuándo no vale
 - **"Manteniendo lo demás constante"** es una frase sobre la cuenta. No mantuviste nada: comparaste a quienes ya se parecían.
 - **Solo controla la parte recta.** Si $z$ actúa en curva, queda un resto. Ponerla en categorías ayuda.
-- **Donde no hay comparación, la recta la inventa.** Si en el centro nadie tiene menos de 10 años de estudio, la regresión extrapola.
+- **Donde no hay casos comparables, la recta extrapola.** Si en el centro nadie tiene menos de 10 años de estudio, la comparación en ese tramo sale solo de la forma de la recta.
 
 ## En R
 ```r

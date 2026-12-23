@@ -52,7 +52,7 @@ Al revés, $x=\sqrt y$, con derivada $\dfrac1{2\sqrt y}$.
 $$f_Y(y)=\n{1}{2\sqrt y}\cdot\n{2}{\frac1{2\sqrt y}}=\n{3}{1}$$
 1 arriba | $2x$, escrito con $y$
 2 abajo | cuánto se estiró el tramo
-3 arriba | pareja: la misma altura en todas partes
+3 arriba | constante: la misma altura en todas partes
 :::
 
 $Y$ es uniforme. Siempre pasa cuando transformas con la propia acumulada, porque $F_X(x)=x^2$.
@@ -74,7 +74,7 @@ $$\n{1}{e^{7}}=1097\qquad e^{7\n{2}{+0.32}}=1510$$
 La mediana pasa por la transformación sin cambiar de lugar: quien está al medio sigue al medio. El promedio, no. Por eso $e$ elevado al promedio de los logaritmos **no** es el ingreso promedio.
 
 ## Problemas
-### Calcular la altura
+### Altura de la densidad transformada
 $X$ es uniforme entre 0 y 1, e $Y=X^2$. ¿Cuánto vale la densidad de $Y$ en 0.25?
 :::respuesta 1
 Correcto. Cerca de cero es mucho más alta.
@@ -88,11 +88,11 @@ $1/(2\sqrt{0.25})$.
 :::solución
 :::anota
 $$\n{1}{1}\cdot\frac1{2\,\n{2}{\sqrt{0.25}}}=\frac1{2\cdot0.5}=1$$
-1 arriba | la altura de $X$, que es pareja
+1 arriba | la altura de $X$, que es constante
 2 abajo | el punto en la escala vieja: 0.5
 :::
 :::
-### ¿Qué se conserva?
+### Exponencial del promedio de logaritmos
 El promedio del logaritmo del gasto es 6.2, y su distribución es simétrica. ¿Qué es $e^{6.2}=493$?
 :::opciones
 - La mediana del gasto :: Correcto. Con una distribución simétrica, el promedio del logaritmo es su mediana, y la mediana se conserva.

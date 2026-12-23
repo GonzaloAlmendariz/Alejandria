@@ -7,15 +7,15 @@ respuesta: "Es la parte de la variación de tu medida que es señal y no ruido. 
 formula: |
   $$\n{1}{r}=\frac{\n{2}{V(T)}}{\n{3}{V(T)+V(E)}}$$
   1 arriba | entre 0 y 1: qué parte es señal
-  2 arriba | lo que de verdad distingue a las personas
-  3 abajo | todo lo que varían las respuestas: verdad más ruido
-  lee | de todo lo que cambian las respuestas, qué parte es verdad.
+  2 arriba | lo que distingue a las personas, sin el ruido
+  3 abajo | todo lo que varían las respuestas: valor verdadero más ruido
+  lee | de todo lo que varían las respuestas, qué parte se debe al valor verdadero.
 figura: fiabilidad
 calculadora: fiabilidad
 apuesta:
   p: "Dos cosas tienen una correlación real de 0.60. Mides cada una con una fiabilidad de 0.50. ¿Qué correlación verás?"
   o: ["0.30", "0.60", "0.42"]
-  x: "Se multiplica por la raíz del producto de las fiabilidades: $0.60\\cdot\\sqrt{0.5\\cdot0.5}=0.30$. El ruido esconde la mitad."
+  x: "Se multiplica por la raíz del producto de las fiabilidades: $0.60\\cdot\\sqrt{0.5\\cdot0.5}=0.30$. El ruido la reduce a la mitad."
 confunde:
   - [validez, "Fiable quiere decir que se repite. Válido, que mide lo que dice."]
   - [icc, "La cuenta es la misma: preguntas dentro de una persona, en vez de vecinos dentro de una manzana."]
@@ -24,7 +24,7 @@ confunde:
 :::anota
 $$\n{1}{X}=\n{2}{T}+\n{3}{E}$$
 1 arriba | lo que contesta
-2 abajo | lo que es de verdad
+2 abajo | su valor verdadero
 3 arriba | el ruido de ese día
 :::
 
@@ -45,30 +45,30 @@ $$\n{1}{X}=\n{2}{T}+\n{3}{E}$$
 **Medidas paralelas** son las que comparten el mismo $T$ y tienen la misma varianza de ruido. (a) y (c) las suponen.
 
 ## Teorema
-### a. Se ve al repetir
+### a. Correlación entre dos mediciones
 :::anota
 $$\operatorname{Corr}(\n{1}{X,X'})=\frac{\n{2}{V(T)}}{V(X)}=r$$
 1 abajo | la misma pregunta, hecha dos veces
 2 arriba | lo único que se repite
 :::
 
-### b. El ruido debilita las relaciones
+### b. Atenuación de las correlaciones
 :::anota
 $$\begin{aligned}\;\n{1}{\operatorname{Corr}(X,Y)}&=\,\n{2}{\operatorname{Corr}(T_x,T_y)}\\[6pt]&\quad\cdot\n{3}{\sqrt{r_xr_y}}\end{aligned}$$
 1 arriba | la que ves en tu tabla
-2 arriba | la de verdad, sin ruido
-3 abajo | menor que 1: encoge
+2 arriba | la verdadera, sin ruido
+3 abajo | menor que 1: la reduce
 :::
 
-### c. Promediar $k$ preguntas
+### c. Fiabilidad de un promedio de $k$ preguntas
 :::anota
 $$r_k=\frac{\n{1}{k\,r}}{1+\n{2}{(k-1)\,r}}$$
 1 arriba | más preguntas, más señal
-2 abajo | el freno: nunca pasa de 1
+2 abajo | por esto nunca pasa de 1
 :::
 
 ## Demostración
-### 1. Solo la parte verdadera covaría
+### 1. Covarianza entre dos mediciones
 :::anota
 $$\begin{aligned}\operatorname{Cov}(X,X')&=\,\n{1}{\operatorname{Cov}(T,T)}+\operatorname{Cov}(T,E')\\[6pt]&\quad+\,\n{2}{\operatorname{Cov}(E,T)+\operatorname{Cov}(E,E')}\end{aligned}$$
 1 arriba | lo verdadero consigo mismo: es $V(T)$
@@ -79,19 +79,19 @@ Queda $V(T)$. Divide entre $V(X)$, que es la varianza de las dos. **Queda probad
 :::usa covarianza
 La covarianza se reparte entre los sumandos.
 :::
-:::nota Por eso la fiabilidad se puede estimar
+:::nota Estimación de la fiabilidad
 $T$ no se ve, pero la correlación entre dos mediciones sí.
 :::
-### 2. Con dos variables
+### 2. Dos variables
 Igual que antes, $\operatorname{Cov}(X,Y)=\operatorname{Cov}(T_x,T_y)$. Lo que cambia es el denominador:
 :::anota
 $$\operatorname{Corr}(X,Y)=\n{1}{\frac{\operatorname{Cov}(T_x,T_y)}{\sqrt{V(T_x)V(T_y)}}}\;\n{2}{\sqrt{r_xr_y}}$$
-1 arriba | la correlación de verdad
+1 arriba | la correlación verdadera
 2 abajo | sale de $V(X)=V(T_x)/r_x$, una vez por variable
 :::
 
 **Queda probado (b).**
-:::cuenta La apuesta
+:::cuenta Con los números de la apuesta
 $0.60\cdot\sqrt{0.25}=0.30$.
 :::
 ### 3. El promedio de $k$ preguntas
@@ -107,8 +107,8 @@ $$r_k=\frac{\n{1}{r}}{r+\n{2}{\frac{1-r}k}}=\n{3}{\frac{kr}{1+(k-1)r}}$$
 :::usa error-estandar
 Promediar $k$ ruidos independientes divide la varianza entre $k$.
 :::
-:::nota El mismo número de antes
-$1+(k-1)r$ es el efecto de diseño. Allá el parecido estorbaba, porque querías gente distinta. Aquí ayuda, porque quieres preguntas que midan lo mismo.
+:::nota Relación con el efecto de diseño
+$1+(k-1)r$ es el efecto de diseño. Allá el parecido reducía la información, porque querías gente distinta. Aquí ayuda, porque quieres preguntas que midan lo mismo.
 :::
 
 ## Un ejemplo resuelto
@@ -131,12 +131,12 @@ $$\alpha=\n{1}{\frac k{k-1}}\Bigl(1-\frac{\n{2}{\sum_jV(X_j)}}{\n{3}{V(\sum_jX_j
 
 Con cuatro preguntas de varianza 1, la suma tiene varianza $4+12\cdot0.40=8.8$, y $\alpha=\tfrac43(1-\tfrac4{8.8})=0.73$. Cuando las preguntas no son paralelas, alfa queda por debajo de la fiabilidad o igual, siempre que los ruidos no se relacionen. Eso se enuncia sin demostrar.
 
-:::nota Qué valor es bueno
-Se repite mucho "más de 0.70". Es una costumbre. Para comparar promedios de grupos grandes sirve menos. Para decidir sobre una persona, 0.70 es poco.
+:::nota Valores de referencia
+El "más de 0.70" que se cita a menudo es una convención. Para comparar promedios de grupos grandes basta con menos. Para decidir sobre una persona, 0.70 es poco.
 :::
 
 ## Problemas
-### Alfa a mano
+### Cálculo del alfa
 Tres preguntas tienen varianza 1 y covarianza 0.5 entre cada par. ¿Cuánto vale alfa?
 :::respuesta 0.75
 Correcto.
@@ -150,7 +150,7 @@ La varianza de la suma es $3+6\cdot0.5=6$.
 :::solución
 $1.5\,(1-\tfrac36)=0.75$. Con (c): $\tfrac{1.5}{1+1}=0.75$.
 :::
-### Cuántas preguntas
+### Número de preguntas
 Una pregunta sola tiene fiabilidad de 0.30. ¿Cuántas parecidas hacen falta para llegar a 0.75?
 :::respuesta 7
 Correcto.
@@ -164,7 +164,7 @@ Despeja $k$: $k=\dfrac{r_k(1-r)}{r(1-r_k)}$.
 :::solución
 $\dfrac{0.75\cdot0.70}{0.30\cdot0.25}=7$.
 :::
-### Deshacer el ruido
+### Corrección por atenuación
 Ves una correlación de 0.28 entre dos índices con fiabilidades de 0.70 y 0.80. ¿Cuál sería sin ruido, según el modelo?
 :::respuesta 0.374 0.004
 Correcto.
@@ -182,15 +182,15 @@ $0.28/\sqrt{0.56}$.
 :::anota
 $$\frac{\n{1}{0.28}}{\n{2}{\sqrt{0.70\cdot0.80}}}=\frac{0.28}{0.748}=0.374$$
 1 arriba | la que viste
-2 abajo | cuánto la encogió el ruido
+2 abajo | cuánto la redujo el ruido
 :::
 
-Úsalo para entender el tamaño del problema. Como estimación tiene más error del que parece.
+Sirve como orientación. Como estimación tiene su propio error, porque las fiabilidades también se estiman.
 :::
-### ¿Qué revisar?
+### Una pregunta escrita al revés
 Alfa sale 0.15 en una escala de cinco preguntas. Cuatro están escritas en positivo ("confío en...") y una en negativo ("desconfío de..."). ¿Qué haces primero?
 :::opciones
-- Invertir la pregunta negativa :: Correcto. Con el código al revés, su covarianza con las demás es negativa y hunde el total.
+- Invertir la pregunta negativa :: Correcto. Con el código al revés, su covarianza con las demás es negativa y baja el alfa.
 - Borrar las preguntas hasta que suba :: Puede quedarte una escala que mide otra cosa.
 - Agregar más encuestas :: Alfa no depende del número de personas, salvo por su propio error.
 :::
@@ -200,7 +200,7 @@ Alfa sale 0.15 en una escala de cinco preguntas. Cuatro están escritas en posit
 :::solución
 La primera.
 :::
-### Medir mal una causa
+### Ruido en la variable explicativa
 En una recta que predice $Y$ con $X=T+E$, la pendiente es $\operatorname{Cov}(X,Y)/V(X)$. Muestra que queda multiplicada por la fiabilidad de $X$. ¿Y si el ruido está solo en $Y$?
 :::pista
 Reemplaza $\operatorname{Cov}(X,Y)=\operatorname{Cov}(T,Y)$.
@@ -208,11 +208,11 @@ Reemplaza $\operatorname{Cov}(X,Y)=\operatorname{Cov}(T,Y)$.
 :::solución
 :::anota
 $$\frac{\operatorname{Cov}(T,Y)}{V(X)}=\n{1}{\frac{\operatorname{Cov}(T,Y)}{V(T)}}\cdot\n{2}{\frac{V(T)}{V(X)}}=\beta\,r$$
-1 arriba | la pendiente de verdad
+1 arriba | la pendiente verdadera
 2 abajo | la fiabilidad de $X$
 :::
 
-Se achica hacia cero. Si el ruido está solo en $Y$, el numerador y el denominador no cambian: la pendiente queda igual y solo crece su error estándar.
+La pendiente se acerca a cero. Si el ruido está solo en $Y$, el numerador y el denominador no cambian: la pendiente queda igual y solo crece su error estándar.
 :::
 
 ## Cuándo no vale

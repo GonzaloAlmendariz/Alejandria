@@ -7,15 +7,15 @@ respuesta: "La misma cuenta de siempre, valor por probabilidad, con una integral
 formula: |
   $$\n{1}{E(X)}=\n{2}{\int}\n{3}{x}\,\n{4}{f(x)\,dx}$$
   1 arriba | el promedio
-  2 abajo | suma de todos los pedacitos
+  2 abajo | suma de todas las partes
   3 arriba | el valor
-  4 abajo | la probabilidad de caer en ese pedacito
+  4 abajo | la probabilidad de caer en esa parte
 figura: esperanza-cont
 confunde:
   - [esperanza, "Es la misma idea. Allá los valores se pueden contar, y aquí llenan un tramo."]
 ---
 ## La idea
-Corta en tramos finos. Cada uno tiene probabilidad $f(x)\,dx$. Valor por probabilidad, y a sumar. Para la varianza, el "valor" es la distancia al centro, al cuadrado:
+Corta en tramos finos. Cada uno tiene probabilidad $f(x)\,dx$. Multiplica cada valor por su probabilidad y suma. Para la varianza, el "valor" es la distancia al centro, al cuadrado:
 :::anota
 $$V(X)=\int\n{1}{(x-\mu)^2}\,\n{2}{f(x)\,dx}=\n{3}{E(X^2)-\mu^2}$$
 1 arriba | qué tan lejos cae del promedio, al cuadrado
@@ -34,7 +34,7 @@ $$E(X)=\n{1}{\frac{a+b}2}\qquad V(X)=\frac{\n{2}{(b-a)^2}}{\n{3}{12}}$$
 :::
 
 ## Demostración
-### La varianza de una uniforme
+### Varianza de una uniforme
 Mide desde el centro y llama $w=b-a$. La densidad es $1/w$ entre $-w/2$ y $w/2$. El promedio es 0, por simetría. Entonces
 :::anota
 $$V=\int_{\n{1}{-w/2}}^{w/2}\frac{\n{2}{x^2}}w\,dx=\frac1w\cdot\n{3}{\frac23\Bigl(\frac w2\Bigr)^3}=\frac{w^2}{12}$$
@@ -46,7 +46,7 @@ $$V=\int_{\n{1}{-w/2}}^{w/2}\frac{\n{2}{x^2}}w\,dx=\frac1w\cdot\n{3}{\frac23\Big
 :::usa pedacitos
 La antiderivada de $x^2$ es $x^3/3$.
 :::
-### La varianza, en dos pedazos
+### Fórmula corta de la varianza
 :::anota
 $$V(X)=\int x^2f-2\mu\n{1}{\int xf}+\mu^2\n{2}{\int f}=E(X^2)\n{3}{-2\mu^2+\mu^2}$$
 1 abajo | esto es el promedio, $\mu$
@@ -68,14 +68,14 @@ $$E(X)=\int_0^1\n{1}{x}\cdot\n{2}{2x}\,dx=\n{3}{\tfrac23}$$
 1. $E(X^2)=\int_0^12x^3\,dx=\tfrac12$.
 1. $V(X)=\tfrac12-\tfrac49=\tfrac1{18}=0.056$.
 
-La mediana es 0.707 y el promedio, 0.667. La cola de la izquierda jala al promedio.
+La mediana es 0.707 y el promedio, 0.667. La cola de la izquierda baja el promedio.
 
 **Entrevistas entre 20 y 40 minutos:** promedio de 30 y varianza de $400/12=33.3$. La desviación es de 5.8 minutos.
 
 **El redondeo.** Si anotas edades en años cumplidos, el error de redondeo es casi uniforme en un tramo de 1 año. Agrega una varianza de $1/12=0.083$, casi nada.
 
 ## Problemas
-### Otra densidad
+### Esperanza de otra densidad
 $f(x)=3x^2$ entre 0 y 1. ¿Cuánto vale $E(X)$?
 :::respuesta 0.75
 Correcto.
@@ -89,7 +89,7 @@ $\int_0^13x^3\,dx$.
 :::solución
 $3/4$.
 :::
-### Una espera
+### Espera de un bus
 El bus pasa cada 15 minutos y llegas en un momento cualquiera. ¿Cuál es la desviación estándar de tu espera?
 :::respuesta 4.33 0.02
 Correcto.
@@ -112,7 +112,7 @@ $$\frac{\n{1}{15}}{\n{2}{\sqrt{12}}}=4.33$$
 :::
 
 ## Cuándo no vale
-- **Hay densidades sin promedio.** Con Pareto y $\alpha\le1$, la integral crece sin parar. Con $\alpha\le2$ no hay varianza, y el error estándar de una muestra engaña.
+- **Hay densidades sin promedio.** Con Pareto y $\alpha\le1$, la integral crece sin parar. Con $\alpha\le2$ no hay varianza, y el error estándar de una muestra no es confiable.
 - **El promedio puede caer donde no hay nadie,** si la densidad tiene dos cerros.
 
 ## En R

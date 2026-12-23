@@ -17,7 +17,7 @@ apuesta:
   x: "La regresión da más peso a la zona donde x varía más. Si en el sur varía el doble, sale 2.0 aun con un censo."
 confunde:
   - [peso, "El peso corrige a quién entrevistaste. No convierte un coeficiente en el efecto promedio."]
-  - [robusto, "Ponderar cambia el coeficiente. El error robusto no lo toca."]
+  - [robusto, "Ponderar cambia el coeficiente. El error robusto no lo cambia."]
 ---
 ## Notación
 :::anota
@@ -51,7 +51,7 @@ $$E\Bigl(\n{1}{\sum_{\mathcal S}w_iq_i}\Bigr)=\n{2}{\sum_{\mathcal U}q_i}$$
 En (c) se agrega un modelo: el promedio de $Y$ dado $x$ es una recta, la misma para todos.
 
 ## Teorema
-### a. Lo que estima
+### a. Recta que se estima
 $b_w$ es un cociente de dos totales estimados, y apunta a
 
 :::anota
@@ -59,7 +59,7 @@ $$B=\frac{\n{1}{\sum_{\mathcal U}}(x_i-\bar x_{\mathcal U})y_i}{\sum_{\mathcal U
 1 arriba | toda la población, como en un censo
 :::
 
-### b. Qué mezcla
+### b. Promedio de los efectos por zona
 Si el modelo controla por zona,
 
 :::anota
@@ -69,11 +69,11 @@ $$B=\frac{\sum_g\n{1}{N_gV_g}\;\n{2}{\beta_g}}{\sum_gN_gV_g}$$
 :::
 
 No es el efecto promedio, $\sum_g\tfrac{N_g}N\beta_g$, salvo que $V_g$ o $\beta_g$ sean iguales.
-### c. Cuándo el peso sobra
+### c. Caso en que no hacen falta pesos
 Si la recta es la misma para todos y la probabilidad de entrar depende solo de $x$, la pendiente **sin** pesos también es insesgada, y suele ser más precisa.
 
 ## Demostración
-### 1. Una recta hecha de totales
+### 1. Recta a partir de totales
 Abre las sumas. Arriba queda
 :::anota
 $$\n{1}{\sum w_ix_iy_i}-\frac{\n{2}{\sum w_ix_i\sum w_iy_i}}{\n{3}{\sum w_i}}$$
@@ -86,7 +86,7 @@ Y abajo, lo mismo con $x$ en vez de $y$. Son totales ponderados. Cada uno estima
 :::usa peso
 Cada persona cuenta por $w_i$, y las sumas estiman totales.
 :::
-### 2. Mezclar zonas
+### 2. Mezcla de zonas
 Controlar por zona es restar a cada quien el promedio de la suya. Dentro de la zona $g$,
 
 :::anota
@@ -102,19 +102,19 @@ $\hat\beta=\sum\tilde x_iy_i/\sum\tilde x_i^2$, con $\tilde x$ medida desde el p
 :::cuenta Norte y sur
 $\dfrac{800\cdot1\cdot1+200\cdot4\cdot3}{800\cdot1+200\cdot4}=\dfrac{3200}{1600}=2.0$. El efecto promedio de los hogares es $0.8\cdot1+0.2\cdot3=1.4$.
 :::
-### 3. Si entrar depende solo de $x$
+### 3. Selección que depende solo de $x$
 Escribe $Y_i=\alpha+\beta x_i+\varepsilon_i$ con $E(\varepsilon_i\mid x_i)=0$. Entre quienes entraron,
 :::anota
 $$E(\n{1}{\varepsilon_i}\mid\n{2}{x_i},\,\n{3}{\text{entró}})=0$$
 1 arriba | lo que la recta no explica
 2 abajo | la barra se lee: entre quienes tienen este $x$
-3 arriba | haber entrado no dice nada más
+3 arriba | haber entrado no agrega información
 :::
  Entonces $E(b)=\beta$ sin pesos. **Queda probado (c).** Los pesos desiguales solo agregan variación.
 :::usa desiguales
-Lo que cuestan los pesos que varían sin necesidad.
+El aumento de varianza por pesos desiguales.
 :::
-:::nota Si entrar depende de $y$
+:::nota Selección que depende de $y$
 Falla el paso: quienes entran con un $x$ dado son los de $\varepsilon$ alto o bajo. Ahí hacen falta los pesos.
 :::
 
@@ -136,7 +136,7 @@ $$\frac{50\cdot1\cdot1+\n{1}{50}\cdot\n{2}{4}\cdot3}{50\cdot1+50\cdot4}=\frac{65
 
 **Ponderar quita el primero.** El segundo es propio de la regresión.
 
-**Para el 1.4** hay que preguntar por él: deja que el efecto cambie por zona, con una interacción, y promedia los dos efectos.
+**Para obtener 1.4,** deja que el efecto cambie por zona, con una interacción, y promedia los dos efectos.
 :::anota
 $$\n{1}{0.8}\cdot1+\n{2}{0.2}\cdot3=1.4$$
 1 arriba | el norte: 800 de 1000
@@ -144,7 +144,7 @@ $$\n{1}{0.8}\cdot1+\n{2}{0.2}\cdot3=1.4$$
 :::
 
 ## Problemas
-### Otra varianza
+### Zonas con la misma varianza
 Si en el sur $x$ variara igual que en el norte ($V=1$ en los dos), ¿cuánto daría la regresión ponderada?
 :::respuesta 1.4
 Correcto. Con varianzas iguales sí coincide con el efecto promedio.
@@ -162,7 +162,7 @@ $$\frac{\n{1}{800\cdot1}+\n{2}{200\cdot3}}{1000}=1.4$$
 2 arriba | el sur, ya sin el 4
 :::
 :::
-### Sin pesos
+### Regresión sin pesos
 Mismo caso, con 50 hogares por zona y varianzas iguales. ¿Cuánto da sin ponderar?
 :::respuesta 2
 Correcto: el punto medio entre 1 y 3.
@@ -176,12 +176,12 @@ Cada zona cuenta la mitad.
 :::solución
 $(50\cdot1+50\cdot3)/100=2$.
 :::
-### ¿Hace falta el peso?
+### Zonas rurales sobrerrepresentadas
 Entrevistaste de más a las zonas rurales. Tu regresión incluye la variable rural y crees que el efecto es el mismo en todas partes. ¿Qué haces?
 :::opciones
 - Reporto las dos, con y sin peso, y si se parecen elijo la más precisa :: Correcto. Si difieren mucho, el supuesto de un solo efecto está en duda.
 - Sin peso, y no lo menciono :: Tu supuesto puede fallar, y comparar cuesta poco.
-- Siempre con peso, porque la muestra lo trae :: Es una opción prudente para describir a la población. Aquí podría costar precisión sin dar nada.
+- Siempre con peso, porque la muestra lo trae :: Es una opción prudente para describir a la población. Aquí podría reducir la precisión sin ninguna ventaja.
 :::
 :::pista
 ¿Qué dice (c), y qué supone?
@@ -189,11 +189,11 @@ Entrevistaste de más a las zonas rurales. Tu regresión incluye la variable rur
 :::solución
 La primera. Muchos equipos usan siempre el peso porque nadie está seguro de conocer todo el diseño. También es una postura defendible.
 :::
-### Eligieron por el resultado
+### Selección según el resultado
 Un estudio entrevista de más a hogares pobres para tener suficientes, y estudia qué se asocia con la pobreza. ¿Se puede ir sin pesos?
 :::opciones
 - No, entrar dependió del resultado :: Correcto. Es la situación donde ponderar importa más.
-- Sí, si controlo por muchas variables :: Ningún control arregla haber elegido por $y$.
+- Sí, si controlo por muchas variables :: Ningún control corrige una selección hecha según $y$.
 - Sí, la pendiente no se altera nunca :: Entre los que entraron con un mismo $x$ hay demasiados pobres.
 :::
 :::pista
@@ -202,13 +202,13 @@ Un estudio entrevista de más a hogares pobres para tener suficientes, y estudia
 :::solución
 La primera.
 :::
-### Repetir personas
+### Base con personas repetidas
 Demuestra que si los pesos son enteros, la recta ponderada es la recta común de una base donde cada persona aparece $w_i$ veces. ¿Por qué entonces no conviene hacerlo así en la práctica?
 :::pista
 Compara la suma de errores en las dos bases.
 :::
 :::solución
-$\sum w_ie_i^2$ es la suma de $e_i^2$ con cada persona repetida: la misma función, el mismo mínimo. Pero el programa creería que hay $\sum w_i$ entrevistas y daría un error estándar ridículo. La pendiente es correcta y el error, no.
+$\sum w_ie_i^2$ es la suma de $e_i^2$ con cada persona repetida: la misma función, el mismo mínimo. Pero el programa creería que hay $\sum w_i$ entrevistas y daría un error estándar demasiado chico. La pendiente es correcta y el error, no.
 :::
 
 ## Cuándo no vale
@@ -242,5 +242,5 @@ sum(c(0.8, 0.2) * c(1, 3))                       # 1.4: promedio de los hogares
 ## Explícalo sin mirar
 1. Qué recta estima la regresión ponderada.
 1. Por qué ni con un censo sale el efecto promedio.
-1. Cuándo el peso sobra y cuándo es indispensable.
+1. Cuándo el peso no hace falta y cuándo es indispensable.
 1. Qué harías si con pesos y sin pesos te salen números muy distintos.
