@@ -25,11 +25,11 @@ export function Mezcla({ cap }: { cap: number }) {
     return () => { vale = false; };
   }, [vuelta, cap, antes]);
   const x = cola[i], alResponder = () => ponHecho(true);
-  return <section className="prob" id="mezcla"><div className="banda"><div className="ancho"><h2>La mezcla</h2>
-    <p className="leer" style={{ marginTop: 12 }}>Seis problemas revueltos{antes.length ? ", algunos de capítulos anteriores" : ""}. No dicen de qué ficha salen: en el trabajo tampoco te avisan qué fórmula toca.</p>
-    {!cola.length ? <Boton principal style={{ marginTop: 20 }} onClick={() => pon(1)}>Empezar la mezcla</Boton>
+  return <section className="prob" id="mezcla"><div className="banda"><div className="ancho"><h2>Problemas mezclados</h2>
+    <p className="leer" style={{ marginTop: 12 }}>Hasta seis problemas del capítulo{antes.length ? " y de capítulos anteriores" : ""}. La ficha de origen aparece al responder, para practicar también cómo reconocer el tema.</p>
+    {!cola.length ? <Boton principal style={{ marginTop: 20 }} onClick={() => pon(1)}>Empezar los problemas</Boton>
       : x ? <><p className="menor" style={{ marginTop: 24 }}>Problema {i + 1} de {cola.length}</p><ol className="pro">{x.e ? <ConVariantes key={`${vuelta}-${i}`} id={x.e} ficha={x.ficha} n={i + 1} semilla={vuelta * 10 + i + 3} alResponder={alResponder} /> : <UnProblema key={`${vuelta}-${i}`} p={x.p!} n={i + 1} ficha={x.ficha} clave={`${x.ficha}-p${x.k + 1}`} alResponder={alResponder} />}</ol>
-        {hecho && <div className="fila"><Boton principal onClick={() => { ponI(i + 1); ponHecho(false); }}>{i + 1 < cola.length ? "Siguiente problema" : "Terminar"}</Boton><Boton onClick={() => ve(`/ficha/${x.ficha}`)}>Era de: {porId.get(x.ficha)!.titulo}</Boton></div>}</>
-        : <div style={{ marginTop: 24 }}><p className="leer">Eso era todo. Acertar menos que en las fichas es normal: aquí también tenías que reconocer el tema.</p><div className="fila" style={{ marginTop: 16 }}><Boton principal onClick={() => { ponCola([]); pon(vuelta + 1); }}>Otra mezcla</Boton></div></div>}
+        {hecho && <div className="fila"><Boton principal onClick={() => { ponI(i + 1); ponHecho(false); }}>{i + 1 < cola.length ? "Siguiente problema" : "Terminar"}</Boton><Boton onClick={() => ve(`/ficha/${x.ficha}`)}>Ficha: {porId.get(x.ficha)!.titulo}</Boton></div>}</>
+        : <div style={{ marginTop: 24 }}><p className="leer">Problemas terminados. Es normal acertar menos que en las fichas, porque aquí también hay que reconocer el tema.</p><div className="fila" style={{ marginTop: 16 }}><Boton principal onClick={() => { ponCola([]); pon(vuelta + 1); }}>Mezclar de nuevo</Boton></div></div>}
   </div></div></section>;
 }

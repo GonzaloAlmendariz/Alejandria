@@ -28,7 +28,7 @@ type Opciones<U extends Uno> = {
 export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
   const lienzo = svg(m.raiz, o.rotulo), habla = dice(m.raiz, "96px"), f = fila(m.raiz);
   let apuesta: number | null = null, uno: U | null = null, l: U[] = [], u = 1, visto = false, tanda = 0, para = () => {};
-  const b1 = boton(f, o.botones[0], () => { uno = o.una(azar(m.semilla + 17 * ++tanda)); habla.innerHTML = o.diceUno(uno); b1.textContent = "Otra vez"; b1.classList.add("dos"); b2.hidden = false; pinta(); }, true);
+  const b1 = boton(f, o.botones[0], () => { uno = o.una(azar(m.semilla + 17 * ++tanda)); habla.innerHTML = o.diceUno(uno); b1.textContent = "Repetir"; b1.classList.add("dos"); b2.hidden = false; pinta(); }, true);
   const b2 = boton(f, o.botones[1], () => mil(), true);
   f.hidden = b2.hidden = true;
   const pinta = () => {
@@ -45,7 +45,7 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
     if (visto) { const [x, t] = o.linea(), der = X(x) > w * 0.5; s += real([X(x), base], [X(x), 40]) + txt(X(x) + (der ? -8 : 8), 54, t, { a: der ? "end" : "start", color: C.real, halo: "var(--escena)", w: 600 }); }
     if (apuesta !== null && (o.antes || visto)) {
       const [p, q] = o.apuesta(apuesta), xp = X(p), xq = X(q), medio = (xp + xq) / 2, ancla = medio < 80 ? "start" : medio > w - 80 ? "end" : "middle";
-      s += lin([xp, 26], [xq, 26], C.tinta, 3) + [xp, xq].map((x) => lin([x, 20], [x, base], C.tinta, 2, 'stroke-dasharray="4 5"')).join("") + txt(ancla === "start" ? 12 : ancla === "end" ? w - 12 : medio, 14, "Tu apuesta", { a: ancla, w: 600 });
+      s += lin([xp, 26], [xq, 26], C.tinta, 3) + [xp, xq].map((x) => lin([x, 20], [x, base], C.tinta, 2, 'stroke-dasharray="4 5"')).join("") + txt(ancla === "start" ? 12 : ancla === "end" ? w - 12 : medio, 14, "Apuesta", { a: ancla, w: 600 });
     }
     lienzo.pon(w, h, s);
   };
@@ -53,7 +53,7 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
     const r = azar(m.semilla + 1000 * ++tanda), primera = !visto, n = o.veces?.() ?? 1000;
     l = Array.from({ length: n }, () => o.una(r)); visto = true;
     const s = o.cuenta(l);
-    habla.innerHTML = s.dice; b1.hidden = true; b2.textContent = "Repetir otra vez"; b2.classList.add("dos");
+    habla.innerHTML = s.dice; b1.hidden = true; b2.textContent = "Repetir la simulación"; b2.classList.add("dos");
     para(); para = anima(primera ? 900 : 300, (x) => { u = x; pinta(); });
     if (primera) m.revela(s);
   };

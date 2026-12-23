@@ -64,7 +64,7 @@ function App() {
 class Red extends Component<{ children: ReactNode }, { error?: Error }> {
   override state: { error?: Error } = {};
   static getDerivedStateFromError(error: Error) { return { error }; }
-  override render() { return this.state.error ? <div className="banda"><h1>Algo falló</h1><p className="leer">Tu avance no se pierde. Vuelve a cargar la página. Detalle: {this.state.error.message}</p></div> : this.props.children; }
+  override render() { return this.state.error ? <div className="banda"><h1>Error al mostrar la página</h1><p className="leer">El avance está guardado. Vuelve a cargar la página. Detalle: {this.state.error.message}</p></div> : this.props.children; }
 }
 
 void inicia();

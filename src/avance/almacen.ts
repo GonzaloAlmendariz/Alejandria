@@ -8,7 +8,7 @@ declare global { interface Window { alejandriaEscritorio?: Puente & { escritorio
 
 /** La app abierta desde el iPad, por la red privada. La carpeta está en la Mac y a ratos no contesta. */
 export const enIpad = !window.alejandriaEscritorio && location.protocol === "https:" && location.hostname.endsWith(".ts.net");
-const SIN_MAC = "La Mac no contesta.";
+const SIN_MAC = "La Mac no responde.";
 
 /** La carpeta: por Electron en la app, por el servidor local en un navegador, por la red privada en el iPad. */
 function buscaPuente(): Puente | null {

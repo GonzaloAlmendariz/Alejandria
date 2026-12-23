@@ -33,8 +33,8 @@ export const alerta: Figura = (c) => {
   let p = 40, s = 0.9, f = 0.1;
   const g = svg(c.raiz, "Mil encuestas: malas y buenas, con alerta y sin ella"), nota = dice(c.raiz), m = el("div", "mandos", "", c.raiz);
   mando(m, { rotulo: "Encuestas malas, de 1000", min: 10, max: 500, paso: 10, valor: p, alMover: (v) => { p = v; pinta(); } });
-  mando(m, { rotulo: "Malas que la alerta detecta", min: 0.5, max: 1, paso: 0.05, valor: s, formato: (v) => pct(v), alMover: (v) => { s = v; pinta(); } });
-  mando(m, { rotulo: "Buenas que marca por error", min: 0, max: 0.3, paso: 0.01, valor: f, formato: (v) => pct(v), alMover: (v) => { f = v; pinta(); } });
+  mando(m, { rotulo: "Malas detectadas por la alerta", min: 0.5, max: 1, paso: 0.05, valor: s, formato: (v) => pct(v), alMover: (v) => { s = v; pinta(); } });
+  mando(m, { rotulo: "Buenas marcadas por error", min: 0, max: 0.3, paso: 0.01, valor: f, formato: (v) => pct(v), alMover: (v) => { f = v; pinta(); } });
   const pinta = () => {
     const W = g.ancho(), cols = 50, u = W / cols, a = Math.round(p * s), b = Math.round((1000 - p) * f);
     // Primero las marcadas; dentro de ellas, las malas.
