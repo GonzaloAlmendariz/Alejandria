@@ -4,7 +4,11 @@ simbolos: ["f(x)"]
 alias: [la altura no es la probabilidad, función de densidad, densidad mayor que uno, probabilidad de un punto, probabilidad como área, uniforme continua, distribución uniforme, probability density function, pdf]
 preguntas: ["¿Puede una densidad ser mayor que 1?", "¿Por qué la probabilidad de un valor exacto es cero?"]
 respuesta: "En una densidad, la probabilidad es el área. La altura dice cuánta probabilidad hay por minuto o por sol, y puede pasar de 1."
-formula: 'P(a\le X\le b)=\int_a^bf(x)\,dx'
+formula: |
+  $$\n{1}{P(a\le X\le b)}=\n{2}{\int_a^b}\n{3}{f(x)\,dx}$$
+  1 arriba | la probabilidad de caer entre $a$ y $b$
+  2 abajo | junta todos los pedacitos de ese tramo
+  3 arriba | altura por ancho: un área
 figura: altura-prob
 calculadora: altura-prob
 apuesta:
@@ -19,6 +23,14 @@ confunde:
 - $f(x)$ | **La densidad:** probabilidad por unidad de $x$. | $0.05$ por minuto
 - $P(a\le X\le b)$ | **La probabilidad de un tramo.** | $0.25$ entre 25 y 30
 - $c$ | **Un factor para cambiar de unidad.** | $\tfrac1{60}$, de minutos a horas
+
+:::anota
+$$\n{1}{P}(\n{2}{25}\le\n{3}{X}\le30)=\n{4}{0.25}$$
+1 arriba | probabilidad de que
+2 abajo | dure por lo menos 25 minutos
+3 arriba | lo que dura la entrevista, que todavía no sabes
+4 abajo | una de cada cuatro
+:::
 
 ## Definición y supuestos
 Una función $f$ es una **densidad** si:
@@ -36,10 +48,20 @@ Se usa que $f$ no pasa de algún número en los tramos que miras.
 $P(X=x)=0$ para cualquier $x$. Por eso da igual escribir $<$ o $\le$.
 ### b. Qué dice la altura
 Para un tramo corto de ancho $h$ con centro en $x$,
-$$P\Bigl(x-\tfrac h2\le X\le x+\tfrac h2\Bigr)\approx f(x)\,h$$
+:::anota
+$$P\Bigl(\n{1}{x-\tfrac h2\le X\le x+\tfrac h2}\Bigr)\approx\n{2}{f(x)}\,\n{3}{h}$$
+1 abajo | un tramo corto, con $x$ al medio
+2 arriba | la altura
+3 abajo | el ancho del tramo
+lee | la probabilidad de un tramo corto es altura por ancho.
+:::
 ### c. Cambiar de unidad
 Si $Y=cX$ con $c>0$, la densidad de $Y$ es
-$$f_Y(y)=\frac1c\,f\Bigl(\frac yc\Bigr)$$
+:::anota
+$$f_Y(y)=\n{1}{\frac1c}\,f\Bigl(\n{2}{\frac yc}\Bigr)$$
+1 arriba | si el ancho se achica, la altura crece lo mismo
+2 abajo | el mismo punto, escrito en la unidad vieja
+:::
 Lo que se angosta crece, y el área no cambia.
 
 ## Demostración
@@ -53,7 +75,13 @@ Es un solo tramo de la suma.
 ### 3. La misma área, medida de otra forma
 $Y$ está entre $y-\tfrac h2$ e $y+\tfrac h2$ cuando $X$ está en un tramo de ancho $h/c$ alrededor de $y/c$. Por (b), su probabilidad es casi $f(y/c)\cdot\tfrac hc$. Divide entre $h$ para tener la altura. **Queda probado (c).**
 :::cuenta De minutos a horas
-$c=1/60$. La altura pasa de $0.05$ a $0.05\cdot60=3$ por hora.
+Con $c=1/60$:
+:::anota
+$$\n{1}{0.05}\cdot\n{2}{60}=\n{3}{3}$$
+1 arriba | de probabilidad por minuto
+2 abajo | una hora trae 60 minutos
+3 arriba | por hora; no es una probabilidad
+:::
 :::
 
 ## Un ejemplo resuelto
@@ -61,9 +89,17 @@ Las entrevistas duran entre 20 y 40 minutos, todas las duraciones con la misma d
 
 1. **Altura:** el área debe ser 1, y el ancho es 20. Entonces $f=1/20=0.05$ por minuto.
 1. **Entre 25 y 30 minutos:** $5\cdot0.05=0.25$.
-1. **En horas:** de 0.333 a 0.667, con altura $3$ por hora. El mismo tramo mide $1/12$ de hora: $3/12=0.25$.
+1. **En horas:** de 0.333 a 0.667, con altura $3$ por hora. El mismo tramo mide $1/12$ de hora.
 
-Una altura de 3 no es un error. No es una probabilidad: es probabilidad **por hora**.
+:::anota
+$$\n{1}{5}\cdot\n{2}{0.05}=\n{3}{\tfrac1{12}}\cdot\n{4}{3}=0.25$$
+1 arriba | 5 minutos de ancho
+2 abajo | altura por minuto
+3 arriba | lo mismo, en horas
+4 abajo | altura por hora
+:::
+
+Una altura de 3 no es un error: es probabilidad **por hora**.
 
 **Con una altura que cambia.** Si $f(x)=2x$ entre 0 y 1, la probabilidad de estar por debajo de 0.5 es un triángulo de base 0.5 y altura 1: 0.25. No hace falta integrar.
 
@@ -111,7 +147,11 @@ La mitad del ancho no tiene la mitad del área.
 Uno menos el triángulo de abajo.
 :::
 :::solución
-$1-0.25=0.75$.
+:::anota
+$$\n{1}{1}-\n{2}{\tfrac12\cdot0.5\cdot1}=0.75$$
+1 arriba | toda el área
+2 abajo | el triángulo de abajo: base por altura, entre dos
+:::
 :::
 ### Leer un gráfico
 Un gráfico de densidad del ingreso, en miles de soles, llega a 0.6. Otro, en soles, llega a 0.0006. ¿Qué concluyes?

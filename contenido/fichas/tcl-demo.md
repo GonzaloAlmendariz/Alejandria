@@ -4,14 +4,24 @@ simbolos: [TCL]
 alias: [demostración del teorema central del límite, demostración del límite central, prueba del tcl, lindeberg, método de reemplazo, berry esseen, condiciones del límite central]
 preguntas: ["¿Por qué funciona el teorema central del límite?"]
 respuesta: "Se cambian los datos, uno por uno, por números normales con igual promedio y varianza. Cada cambio casi no se nota, y la suma de todos tampoco."
-formula: '\frac{\bar X_n-\mu}{\sigma/\sqrt n}\ \to\ N(0,\,1)'
+formula: |
+  $$\frac{\n{1}{\bar X_n-\mu}}{\n{2}{\sigma/\sqrt n}}\ \n{3}{\to}\ \n{4}{N(0,\,1)}$$
+  1 arriba | cuánto falló el promedio
+  2 abajo | contado en errores estándar
+  3 arriba | se acerca, cuando $n$ crece
+  4 abajo | la campana, con centro 0 y desviación 1
 figura: tcl-demo
 confunde:
   - [limite-central, "Allá está para qué sirve y cuándo falla. Aquí, por qué es cierto."]
 ---
 ## La idea
 **Teorema.** $X_1,\dots,X_n$ son independientes, con la misma distribución, promedio $\mu$ y varianza $\sigma^2$ finita. Entonces, para cualquier $z$,
-$$P\Bigl(\frac{\bar X_n-\mu}{\sigma/\sqrt n}\le z\Bigr)\to\Phi(z)$$
+:::anota
+$$P\Bigl(\n{1}{\frac{\bar X_n-\mu}{\sigma/\sqrt n}}\le\n{2}{z}\Bigr)\to\n{3}{\Phi(z)}$$
+1 abajo | el promedio, estandarizado
+2 arriba | un corte cualquiera, por ejemplo 1.96
+3 abajo | el área de la campana hasta ese corte
+:::
 
 Esta demostración pide un poco más: que $E|X|^3$ también sea finito. Es cierto en toda población real, porque nadie tiene un ingreso infinito.
 
@@ -20,20 +30,41 @@ El truco es que una suma de normales independientes ya es normal, sin aproximar 
 ## Demostración
 ### Preparar
 Estandariza, para que cada $X_i$ tenga promedio 0 y varianza 1. Toma $Z_1,\dots,Z_n$ normales estándar, independientes de todo. Hay que comparar
-$$S=\frac{X_1+\dots+X_n}{\sqrt n}\qquad\text{y}\qquad Z=\frac{Z_1+\dots+Z_n}{\sqrt n}$$
+:::anota
+$$S=\frac{\n{1}{X_1+\dots+X_n}}{\sqrt n}\qquad Z=\frac{\n{2}{Z_1+\dots+Z_n}}{\n{3}{\sqrt n}}$$
+1 arriba | tus datos
+2 arriba | números sacados de una campana
+3 abajo | para que la varianza siga en 1
+:::
 $Z$ es exactamente normal estándar. Para comparar, usa una función suave $g$ con $|g'''|\le M$, y mira $E\,g(S)$ contra $E\,g(Z)$.
 ### Cambiar uno
 Llama $R$ a la suma de los demás, ya dividida entre $\sqrt n$. $R$ no depende de $X_1$ ni de $Z_1$. Por Taylor, con un término más,
-$$g\Bigl(R+\frac{X_1}{\sqrt n}\Bigr)=g(R)+g'(R)\frac{X_1}{\sqrt n}+g''(R)\frac{X_1^2}{2n}+\text{resto}$$
+:::anota
+$$g\Bigl(\n{1}{R}+\n{2}{\frac{X_1}{\sqrt n}}\Bigr)=g(R)+g'(R)\n{3}{\frac{X_1}{\sqrt n}}+g''(R)\n{4}{\frac{X_1^2}{2n}}+\text{resto}$$
+1 arriba | todos los demás
+2 abajo | un solo dato: con $n$ grande, un pasito
+3 arriba | en promedio es 0, igual que con $Z_1$
+4 abajo | en promedio es $1/(2n)$, igual que con $Z_1$
+:::
 y el resto no pasa de $\dfrac{M|X_1|^3}{6\,n\sqrt n}$. Con $Z_1$ es igual.
 :::usa taylor
 Con tres derivadas, el resto de la parábola crece con el cubo del paso.
 :::
 Toma esperanzas y resta. Como $X_1$ y $Z_1$ tienen el mismo promedio y la misma varianza, y son independientes de $R$, los tres primeros términos **se cancelan**. Solo quedan los restos:
-$$\bigl|E\,g(\text{con }X_1)-E\,g(\text{con }Z_1)\bigr|\le\frac{M\,(E|X|^3+E|Z|^3)}{6\,n\sqrt n}$$
+:::anota
+$$\n{1}{\bigl|E\,g(\text{con }X_1)-E\,g(\text{con }Z_1)\bigr|}\le\frac{M\,\n{2}{(E|X|^3+E|Z|^3)}}{\n{3}{6\,n\sqrt n}}$$
+1 abajo | lo que se nota al cambiar un dato
+2 arriba | un número fijo: no crece con $n$
+3 abajo | con 100 datos, ya es 6000
+:::
 ### Cambiar todos
 Son $n$ cambios, y cada uno mueve eso a lo más:
-$$|E\,g(S)-E\,g(Z)|\le\frac{M\,(E|X|^3+E|Z|^3)}{6\sqrt n}\to0$$
+:::anota
+$$|E\,g(S)-E\,g(Z)|\le\n{1}{n}\cdot\frac{M\,(E|X|^3+E|Z|^3)}{6\,\n{2}{n\sqrt n}}=\frac{M\,(E|X|^3+E|Z|^3)}{\n{3}{6\sqrt n}}$$
+1 arriba | un cambio por dato
+2 abajo | la $n$ se va, y queda la raíz
+3 abajo | crece con $n$: todo se achica hasta cero
+:::
 ### De funciones suaves a probabilidades
 "$S\le z$" vale 1 o 0: es un escalón, y no es suave. Encierra el escalón entre dos rampas suaves, una que baja un poco antes de $z$ y otra que baja un poco después, en un ancho $h$. $P(S\le z)$ queda entre los promedios de las dos rampas. Para cada rampa ya se probó que $S$ y $Z$ dan lo mismo al crecer $n$. Y con $Z$, las dos rampas difieren a lo más en la probabilidad de caer en ese borde, que no pasa de $2h\cdot0.4$. Como $h$ es tan chico como quieras, los límites coinciden. **Queda probado.**
 
@@ -75,7 +106,12 @@ Falta dividir entre la raíz de $p(1-p)$.
 $0.82/0.3$.
 :::
 :::solución
-2.733.
+:::anota
+$$\frac{\n{1}{0.81}+\n{2}{0.01}}{\n{3}{0.3}}=2.733$$
+1 arriba | el 1 es raro y queda lejos
+2 arriba | el 0 es común y queda cerca
+3 abajo | la desviación, raíz de $0.1\cdot0.9$
+:::
 :::
 ### ¿Qué falla con manzanas?
 ¿Qué paso de la demostración se rompe si los datos son vecinos parecidos?

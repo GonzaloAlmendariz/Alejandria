@@ -4,7 +4,11 @@ simbolos: [PCA, "λ₁/Σλ"]
 alias: [componentes principales, análisis de componentes principales, acp, pca, principal components, índice de riqueza, índice de bienes, índice socioeconómico, wealth index, reducir dimensiones, cargas]
 preguntas: ["¿Cómo se arma un índice de riqueza?", "¿Qué hace un análisis de componentes principales?"]
 respuesta: "Busca la mejor forma de resumir muchas preguntas en un número: la combinación que más diferencia a la gente. Es la primera dirección propia de sus correlaciones."
-formula: '\max_{\lVert\mathbf a\rVert=1}\ \mathbf a^{\prime}S\,\mathbf a=\lambda_1'
+formula: |
+  $$\n{1}{\max_{\lVert\mathbf a\rVert=1}}\ \n{2}{\mathbf a^{\prime}S\,\mathbf a}=\n{3}{\lambda_1}$$
+  1 abajo | prueba todos los pesos, con largo 1
+  2 arriba | cuánto diferencia a la gente el índice con esos pesos
+  3 abajo | lo más que se puede: el primer valor propio
 figura: componentes
 calculadora: componentes
 apuesta:
@@ -23,8 +27,23 @@ confunde:
 - $\mathbf v_j,\ \lambda_j$ | **Direcciones y valores propios** de $S$, de mayor a menor. | $\lambda_1=1.82$
 - $c_1=\mathbf v_1'\mathbf z$ | **El primer componente:** el puntaje de un hogar. | $0.91$
 
+:::anota
+$$\n{1}{z}_{\n{2}{j}}=\frac{\n{3}{x_j-\bar x_j}}{\n{4}{s_j}}$$
+1 arriba | la respuesta, sin unidades
+2 abajo | de la pregunta número $j$
+3 arriba | cuánto se aparta del promedio
+4 abajo | contado en desviaciones
+:::
+
 ## Definición y supuestos
 El **primer componente principal** es la combinación $\mathbf a'\mathbf z$ con más varianza, entre todas las que tienen $\lVert\mathbf a\rVert=1$. El segundo es la de más varianza entre las perpendiculares al primero, y así sigue.
+:::anota
+$$\text{índice}=\n{1}{a_1}\n{2}{z_1}+a_2z_2+\n{3}{a_3}z_3$$
+1 arriba | cuánto pesa la refrigeradora
+2 abajo | si el hogar la tiene, estandarizado
+3 arriba | cuánto pesa el auto
+lee | cada bien, por lo que pesa, y se suma todo en un puntaje.
+:::
 
 Sin el límite en el largo no habría máximo: bastaría multiplicar los pesos por mil.
 
@@ -34,20 +53,33 @@ Supuestos: las variables están centradas y, si tienen unidades distintas, estan
 ### a. El primero es la primera dirección propia
 $\mathbf a=\mathbf v_1$, y su varianza es $\lambda_1$.
 ### b. Los componentes no se repiten
-$$V(c_j)=\lambda_j,\qquad\operatorname{Cov}(c_i,c_j)=0$$
+:::anota
+$$\n{1}{V(c_j)=\lambda_j}\qquad\n{2}{\operatorname{Cov}(c_i,c_j)=0}$$
+1 abajo | cada uno varía lo que dice su valor propio
+2 abajo | saber uno no te dice nada del otro
+:::
 ### c. La varianza se reparte
 $\lambda_1+\dots+\lambda_k$ es la varianza total, que es $k$ si estandarizas. Quedarte con los $m$ primeros deja afuera, en promedio, una distancia al cuadrado de $\lambda_{m+1}+\dots+\lambda_k$ por hogar.
 
 ## Demostración
 ### 1. Escribir los pesos en las direcciones propias
 Como $S$ es simétrica, tiene $k$ direcciones propias perpendiculares de largo 1. Escribe $\mathbf a=\sum c_j\mathbf v_j$, con $\sum c_j^2=1$. Entonces
-$$V(\mathbf a'\mathbf z)=\mathbf a'S\mathbf a=\sum_j\lambda_jc_j^2\le\lambda_1$$
+:::anota
+$$V(\mathbf a'\mathbf z)=\mathbf a'S\mathbf a=\sum_j\n{1}{\lambda_j}\n{2}{c_j^2}\le\n{3}{\lambda_1}$$
+1 arriba | lo que varía cada dirección
+2 abajo | qué parte de tus pesos va por ahí; suman 1
+3 arriba | un promedio no pasa del mayor
+:::
 con igualdad en $\mathbf a=\mathbf v_1$. Si pides que sea perpendicular a $\mathbf v_1$, entonces $c_1=0$ y el máximo es $\lambda_2$. **Queda probado (a).**
 :::usa espectral
 Ahí se demuestra que esas direcciones existen siempre.
 :::
 ### 2. Varianzas y covarianzas
-$$\operatorname{Cov}(c_i,c_j)=\mathbf v_i'S\mathbf v_j=\lambda_j\,\mathbf v_i'\mathbf v_j$$
+:::anota
+$$\operatorname{Cov}(c_i,c_j)=\mathbf v_i'\n{1}{S\mathbf v_j}=\n{1}{\lambda_j}\,\n{2}{\mathbf v_i'\mathbf v_j}$$
+1 arriba | $S$ solo la estira: es $\lambda_j\mathbf v_j$
+2 abajo | 1 si es la misma, 0 si forman ángulo recto
+:::
 Es $\lambda_j$ si $i=j$, y cero si no, porque son perpendiculares. **Queda probado (b).**
 :::usa var-combinacion
 La misma cuenta vale para la covarianza de dos combinaciones.
@@ -62,7 +94,12 @@ La sombra es el punto del plano más cercano.
 
 ## Un ejemplo resuelto
 Tres bienes: refrigeradora, internet y auto. Los tienen 60 %, 50 % y 20 % de los hogares. Las correlaciones, inventadas:
-$$S=\begin{pmatrix}1&0.6&0.3\\0.6&1&0.3\\0.3&0.3&1\end{pmatrix}$$
+:::anota
+$$S=\begin{pmatrix}\n{1}{1}&\n{2}{0.6}&0.3\\0.6&1&0.3\\0.3&\n{3}{0.3}&1\end{pmatrix}$$
+1 arriba | cada bien consigo mismo
+2 derecha | refrigeradora e internet suelen ir juntos
+3 abajo | el auto va menos con internet
+:::
 1. **Valores propios:** 1.82, 0.78 y 0.40. Suman 3.
 1. **El primero junta** $1.82/3=61\,\%$.
 1. **Sus pesos:** $0.63$, $0.63$ y $0.46$. El auto pesa menos porque va menos con los otros dos.
@@ -73,6 +110,14 @@ $$S=\begin{pmatrix}1&0.6&0.3\\0.6&1&0.3\\0.3&0.3&1\end{pmatrix}$$
 | 1 | no | no | no | −1.63 |
 | 2 | sí | sí | no | 0.91 |
 | 3 | sí | sí | sí | 2.06 |
+
+El puntaje del hogar 2, sumando:
+:::anota
+$$\n{1}{0.63\cdot0.82}+\n{2}{0.63\cdot1}+\n{3}{0.46\cdot(-0.5)}=0.91$$
+1 arriba | tiene refrigeradora
+2 abajo | tiene internet
+3 arriba | no tiene auto: resta
+:::
 
 Después se ordenan los hogares y se cortan en quintiles. El puntaje no tiene unidades: sirve para ordenar.
 
@@ -117,7 +162,12 @@ Falta sumar lo que no tiene, que resta.
 $0.63\cdot(-1.22)+0.63\cdot1+0.46\cdot(-0.5)$.
 :::
 :::solución
-$-0.77+0.63-0.23=-0.37$.
+:::anota
+$$\n{1}{-0.77}+\n{2}{0.63}\n{3}{-0.23}=-0.37$$
+1 arriba | sin refrigeradora
+2 abajo | con internet
+3 arriba | sin auto
+:::
 :::
 ### Un bien que tienen casi todos
 El 98 % de los hogares tiene electricidad. ¿Qué haces con esa variable?
@@ -159,7 +209,11 @@ base$indice <- pc$x[, 1]   # revisa el signo: que más bienes sea más
 ```
 
 ## Para el informe
-"El índice de riqueza es el primer componente principal de 14 bienes y servicios, estandarizados. Se excluyeron los que tiene más de 95 % o menos de 5 % de los hogares. Reúne 31 % de la varianza."
+:::anota
+"El índice de riqueza es el primer componente principal de 14 bienes y servicios, estandarizados. Se excluyeron {1:los que tiene más de 95 % o menos de 5 %} de los hogares. {2:Reúne 31 % de la varianza.}"
+1 arriba | casi no diferencian a nadie
+2 abajo | lo que cuenta un solo número de los 14
+:::
 
 ## Dónde leerlo
 - <a href="https://researchonline.lshtm.ac.uk/id/eprint/10851" target="_blank" rel="noreferrer">Vyas y Kumaranayake, 2006</a>, en inglés: cómo se arma un índice socioeconómico paso a paso.

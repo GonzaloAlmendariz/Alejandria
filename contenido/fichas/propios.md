@@ -4,7 +4,11 @@ simbolos: ["Av = λv", "λ"]
 alias: [valores propios, vectores propios, autovalores, autovectores, eigenvalor, eigenvector, eigenvalue, eigenvalues, direcciones propias, ecuación característica]
 preguntas: ["¿Qué es un valor propio?", "¿Qué es un vector propio?"]
 respuesta: "Una matriz desvía casi todas las flechas. Unas pocas salen por la misma recta por la que entraron: el valor propio dice cuánto se estiraron."
-formula: 'A\mathbf v=\lambda\mathbf v'
+formula: |
+  $$\n{1}{A}\n{2}{\mathbf v}=\n{3}{\lambda}\n{2}{\mathbf v}$$
+  1 abajo | la matriz: mueve todas las flechas
+  2 arriba | una flecha que sale por la misma recta
+  3 abajo | cuánto se estiró; se lee "lambda"
 figura: propios
 calculadora: propios
 apuesta:
@@ -21,9 +25,23 @@ confunde:
 - $I$ | **La identidad:** unos en la diagonal, ceros afuera. |
 - $\operatorname{tr}A$ | **La traza:** la suma de la diagonal. | $5+5=10$
 
+La matriz de varianzas y covarianzas, casilla por casilla:
+:::anota
+$$S=\begin{pmatrix}\n{1}{5}&\n{2}{3}\\3&\n{3}{5}\end{pmatrix}$$
+1 arriba | varianza de la confianza en el Congreso
+2 derecha | cuánto suben juntas; abajo se repite
+3 abajo | varianza de la del Poder Judicial
+:::
+
 ## Definición y supuestos
-$\mathbf v\ne\mathbf 0$ es un **vector propio** de $A$, con **valor propio** $\lambda$, si
-$$A\mathbf v=\lambda\mathbf v$$
+$\mathbf v\ne\mathbf 0$ es un **vector propio** de $A$, con **valor propio** $\lambda$, si al pasar por la matriz solo cambia de largo. Con la $S$ del ejemplo:
+:::anota
+$$\begin{pmatrix}5&3\\3&5\end{pmatrix}\n{1}{\begin{pmatrix}1\\1\end{pmatrix}}=\n{2}{\begin{pmatrix}8\\8\end{pmatrix}}=\n{3}{8}\begin{pmatrix}1\\1\end{pmatrix}$$
+1 arriba | entra en diagonal
+2 abajo | $5+3$ en cada fila
+3 arriba | sale en la misma diagonal, 8 veces más larga
+lee | la matriz le hace a esta flecha lo mismo que un simple número.
+:::
 Se cumple solo para algunas flechas, no para todas. Si $\mathbf v$ sirve, también sirve cualquier múltiplo: lo que importa es la recta. Aquí se usan de largo 1.
 
 Para los puntos (b) y (c), $S$ es **simétrica**, como toda matriz de covarianzas: la casilla $(1,2)$ es igual a la $(2,1)$.
@@ -31,39 +49,78 @@ Para los puntos (b) y (c), $S$ es **simétrica**, como toda matriz de covarianza
 ## Teorema
 ### a. Dónde buscarlos
 $\lambda$ es un valor propio si y solo si $\det(A-\lambda I)=0$. En una de 2 por 2,
-$$\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0$$
+:::anota
+$$\lambda^2-\n{1}{(\operatorname{tr}A)}\,\lambda+\n{2}{\det A}=0$$
+1 arriba | la suma de la diagonal
+2 abajo | cuánto agranda las áreas
+:::
 Por eso suman la traza, y multiplicados dan el determinante.
 ### b. En una simétrica de 2 por 2
 Los dos valores existen, y si son distintos, sus direcciones son perpendiculares.
 ### c. La dirección donde la gente más se diferencia
-Si $S$ es la matriz de covarianzas, la varianza de los datos en la dirección $\mathbf u$ de largo 1 es $\mathbf u'S\mathbf u$. Lo mayor que puede valer es el valor propio más grande, y eso pasa en su vector.
+Si $S$ es la matriz de covarianzas, la varianza de los datos en la dirección $\mathbf u$ de largo 1 es $\mathbf u'S\mathbf u$.
+:::anota
+$$\n{1}{\mathbf u'}\n{2}{S}\,\n{1}{\mathbf u}\le\n{3}{\lambda_1}$$
+1 arriba | hacia dónde miras la nube
+2 abajo | cómo varían y se mueven juntas las preguntas
+3 abajo | el valor propio más grande: de ahí no pasa
+:::
+Lo mayor que puede valer es el valor propio más grande, y eso pasa en su vector.
 
 ## Demostración
 ### 1. Llevar todo a un lado
 $A\mathbf v=\lambda\mathbf v$ es lo mismo que $(A-\lambda I)\mathbf v=\mathbf 0$. La $I$ hace falta porque a una matriz no se le puede restar un número.
 ### 2. Aplastar
 Eso pide una flecha que no sea cero y que $A-\lambda I$ mande al cero. Existe justo cuando la matriz aplasta, o sea, cuando su determinante es cero. En $\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$:
-$$(a-\lambda)(d-\lambda)-bc=\lambda^2-(a+d)\lambda+(ad-bc)$$
+:::anota
+$$\n{1}{(a-\lambda)(d-\lambda)}-\n{2}{bc}=\lambda^2-\n{3}{(a+d)}\lambda+\n{4}{(ad-bc)}$$
+1 arriba | la diagonal, con $\lambda$ restado
+2 abajo | la otra diagonal
+3 arriba | la traza
+4 abajo | el determinante
+:::
 Las dos soluciones de esa ecuación suman $a+d$ y su producto es $ad-bc$. **Queda probado (a).**
 :::usa inversa
 Si el determinante no es cero, hay inversa, y lo único que va al cero es el cero.
 :::
 ### 3. Que existan
-Con $c=b$, lo que va dentro de la raíz es $(a+d)^2-4(ad-b^2)=(a-d)^2+4b^2$, que nunca es negativo.
+Con $c=b$, al resolver la ecuación queda dentro de la raíz:
+:::anota
+$$(a+d)^2-4(ad-b^2)=\n{1}{(a-d)^2}+\n{2}{4b^2}$$
+1 arriba | un cuadrado nunca es negativo
+2 abajo | este tampoco: la raíz siempre existe
+:::
 ### 4. Que sean perpendiculares
-Como $S$ es simétrica, $(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)$. A la izquierda da $\lambda_1\mathbf v_1\cdot\mathbf v_2$ y a la derecha, $\lambda_2\mathbf v_1\cdot\mathbf v_2$. Si $\lambda_1\ne\lambda_2$, el producto punto tiene que ser cero. **Queda probado (b).**
+Como $S$ es simétrica, $(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)$. Cada lado se estira con su propio valor:
+:::anota
+$$\n{1}{\lambda_1}\,\n{2}{\mathbf v_1\cdot\mathbf v_2}=\n{3}{\lambda_2}\,\n{2}{\mathbf v_1\cdot\mathbf v_2}$$
+1 arriba | por ejemplo, 8
+2 abajo | el mismo número a los dos lados
+3 arriba | por ejemplo, 2: solo empatan si ese número es cero
+:::
+Si $\lambda_1\ne\lambda_2$, el producto punto tiene que ser cero. **Queda probado (b).**
 :::usa perpendicular
 Producto punto cero quiere decir ángulo recto.
 :::
 ### 5. La mayor varianza
 Escribe $\mathbf u=c_1\mathbf v_1+c_2\mathbf v_2$, con $c_1^2+c_2^2=1$. Entonces
-$$\mathbf u'S\mathbf u=\lambda_1c_1^2+\lambda_2c_2^2\le\lambda_1(c_1^2+c_2^2)=\lambda_1$$
+:::anota
+$$\mathbf u'S\mathbf u=\n{1}{\lambda_1}c_1^2+\n{2}{\lambda_2}c_2^2\le\lambda_1\n{3}{(c_1^2+c_2^2)}=\lambda_1$$
+1 arriba | el valor grande
+2 abajo | cámbialo por el grande y la suma solo puede crecer
+3 arriba | vale 1: la flecha mide 1
+:::
 Se alcanza con $c_1=1$. **Queda probado (c).**
 :::usa var-combinacion
 La varianza de una combinación es $\mathbf a'S\mathbf a$.
 :::
 :::cuenta A 22.5 grados
-$c_1^2=\cos^2(22.5^\circ)=0.854$. La varianza es $8\cdot0.854+2\cdot0.146=7.12$. Menos que 8.
+:::anota
+$$8\cdot\n{1}{0.854}+2\cdot\n{2}{0.146}=\n{3}{7.12}$$
+1 arriba | $\cos^2(22.5^\circ)$: casi todo va por la buena
+2 abajo | lo que falta para 1
+3 arriba | menos que 8
+:::
 :::
 
 ## Un ejemplo resuelto
@@ -81,7 +138,13 @@ $$S=\begin{pmatrix}5&3\\3&5\end{pmatrix}$$
 | 90°, solo Poder Judicial | 5 | La desvía a 59° |
 | **135°, la diferencia** | **2** | **La deja en 135°** |
 
-**Cómo se lee.** La primera dirección es una confianza general, y junta 8 de 10: el 80 % de la varianza. La segunda, con 20 %, es a cuál de las dos le cree más.
+**Cómo se lee.** La primera dirección es una confianza general. La segunda, a cuál de las dos le cree más.
+:::anota
+$$\frac{\n{1}{8}}{\n{2}{8+2}}=\n{3}{80\,\%}$$
+1 arriba | la varianza de la suma
+2 abajo | toda la varianza, que también es $5+5$
+3 arriba | lo que un solo número te cuenta de la gente
+:::
 
 ## Problemas
 ### Los de esta forma
@@ -124,7 +187,11 @@ Multiplica: la primera fila da $2+1$.
 Calcula $A\mathbf v$ y compáralo con $\mathbf v$.
 :::
 :::solución
-3.
+:::anota
+$$\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\n{1}{\begin{pmatrix}3\\3\end{pmatrix}}=\n{2}{3}\begin{pmatrix}1\\1\end{pmatrix}$$
+1 abajo | $2+1$ arriba y $0+3$ abajo
+2 arriba | tres veces la misma flecha
+:::
 :::
 ### Cambiar el signo
 Las varianzas siguen en 5 y la covarianza pasa a $-3$. ¿Qué dirección diferencia más a la gente?
