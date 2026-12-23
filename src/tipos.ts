@@ -8,7 +8,7 @@ export type TipoSeccion = "idea" | "notacion" | "supuestos" | "teorema" | "demos
 export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string };
 export type Base = {
   id: string; cap: number; completa: boolean; titulo: string; necesita: string[]; mejor: string[]; en: string; simbolos: string[]; alias: string[]; preguntas: string[];
-  borrador?: boolean; falta?: string; respuesta: string; respuestaLlana: string; formula?: string; figura?: string; calculadora?: string; ejercicios: string[];
+  borrador?: boolean; falta?: string; respuesta: string; respuestaLlana: string; formula?: string; figura?: string; calculadora?: string; ejercicios: string[]; lohr: string[];
 };
 export type Resumen = Base & { escrita: boolean; partes: TipoSeccion[]; problemas: string[] };
 export type Ficha = Base & { apuesta: { p: string; o: string[]; x: string } | null; confunde: { con: string; dice: string }[]; secciones: Seccion[] };
@@ -16,4 +16,5 @@ export type Capitulo = {
   n: number; pregunta: string; texto: string; entrada: { ficha: string; p: string; o: string[]; x: string }[];
   secciones: ({ tipo: "texto"; titulo: string; html: string; margen: { titulo: string; html: string }[] } | { tipo: "figura"; titulo: string; figura: string; html: string; margen: [] })[];
 };
-export type Guia = { id: string; titulo: string; preguntas: string[]; html: string; pasos: { titulo: string; html: string }[] };
+export type Guia = { id: string; titulo: string; preguntas: string[]; html: string; pasos: { titulo: string; html: string; calculadora?: { cual: string; datos: Record<string, string> }; copia?: string }[] };
+export type Historia = { id: string; titulo: string; anio: number; cuando: string; lugar: string; capitulos: number[]; fichas: string[]; linea: string; html: string; queda: string; duda: { titulo: string; html: string }; fuentes: string };

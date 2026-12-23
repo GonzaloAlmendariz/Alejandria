@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { anota, avanceActual, useAvance } from "../avance/almacen";
-import { CAPITULOS, cargas, fichas, parteDe, porId } from "../catalogo";
+import { CAPITULOS, cargas, fichas, historias, parteDe, porId } from "../catalogo";
+import { guardadas } from "../avance/eventos";
 import { baja, Boton, Copiable, Html, ve } from "../comun/piezas";
 import { Figura } from "../figuras";
 import type { Ficha as F, Lado, Parte, Seccion } from "../tipos";
@@ -74,8 +75,8 @@ export function Ficha({ id }: { id: string }) {
         {modos}<h1>{f.titulo}</h1><p className="nombres"><span lang="en">{f.en}</span>{f.simbolos.length > 0 && `, se escribe ${f.simbolos.slice(0, 3).join(", ")}`}</p>
         <Html html={f.respuesta} como="p" clase="entrada" />
         {f.formula && <Html html={f.formula} clase="ec formula" />}
-        {f.calculadora && CUENTAS[f.calculadora] && <Calculadora cual={f.calculadora} />}
-        <div className="fila" style={{ marginTop: 24 }}>{teoria.length > 0 && <Boton principal onClick={() => baja(`s-${teoria[0].tipo}`)}>Ver la teoría</Boton>}{s("problemas") && <Boton onClick={() => baja("s-problemas")}>Ir a los problemas</Boton>}</div>
+        {f.calculadora && CUENTAS[f.calculadora] && <Calculadora key={f.calculadora} cual={f.calculadora} />}
+        <div className="fila" style={{ marginTop: 24 }}>{teoria.length > 0 && <Boton principal onClick={() => baja(`s-${teoria[0].tipo}`)}>Ver la teoría</Boton>}{s("problemas") && <Boton onClick={() => baja("s-problemas")}>Ir a los problemas</Boton>}<Boton aria-pressed={guardadas(eventos).includes(id)} onClick={() => anota({ tipo: "ajuste", clave: `guardada:${id}`, valor: guardadas(eventos).includes(id) ? "" : "si" })}>{guardadas(eventos).includes(id) ? "Guardada para estudiar" : "Guardar para estudiar"}</Boton><Boton onClick={() => print()}>Imprimir</Boton></div>
       </div>
     </div>
     <nav className="salta" aria-label="Partes de la ficha"><div className="fila">{f.secciones.filter((x) => ATAJOS[x.tipo]).map((x) => <Boton key={x.tipo} className="chico" onClick={() => baja(`s-${x.tipo}`)}>{ATAJOS[x.tipo]}</Boton>)}<Boton className="chico" onClick={() => baja("s-uso")}>Para usarla</Boton></div></nav>
@@ -88,6 +89,7 @@ export function Ficha({ id }: { id: string }) {
       {s("informe") && <Bloque s={s("informe")!} />}
       <section><h2>Antes y después</h2>{f.necesita.length > 0 && <><p className="rotulo">Se apoya en</p><div className="fila" style={{ margin: "8px 0 16px" }}>{f.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div></>}{despues.length > 0 && <><p className="rotulo">Abre el paso a</p><div className="fila" style={{ marginTop: 8 }}>{despues.map((x) => <Boton key={x.id} onClick={() => ve(`/ficha/${x.id}`)}>{x.titulo}</Boton>)}</div></>}</section>
       {s("lecturas") && <Bloque s={s("lecturas")!} />}
+      {historias.filter((h) => h.fichas.includes(id)).map((h) => <section key={h.id}><h2>Una historia, {h.cuando}</h2><p className="aviso">{h.linea}</p><Boton style={{ marginTop: 12 }} onClick={() => ve(`/historia/${h.id}`)}>{h.titulo}</Boton></section>)}
       {s("explica") && <Bloque s={s("explica")!} />}
       <section><h2>Tus notas</h2>{veces > 0 && <p className="menor" style={{ marginBottom: 12 }}>Has respondido {veces} {veces === 1 ? "problema" : "problemas"} de esta ficha.</p>}<Notas ficha={id} /></section>
     </div></div>

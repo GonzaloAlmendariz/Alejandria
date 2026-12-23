@@ -294,8 +294,8 @@ export const CUENTAS: Record<string, Cuenta> = {
   } },
 };
 
-export function Calculadora({ cual }: { cual: string }) {
-  const c = CUENTAS[cual], [x, pon] = useState(() => Object.fromEntries(c.campos.map(([k, , v]) => [k, v])));
+export function Calculadora({ cual, datos = {} }: { cual: string; datos?: Record<string, string> }) {
+  const c = CUENTAS[cual], [x, pon] = useState(() => Object.fromEntries(c.campos.map(([k, , v]) => [k, datos[k] ?? v])));
   const v = Object.fromEntries(Object.entries(x).map(([k, t]) => [k, t.trim() ? lee(t) : NaN])), es = (k: string) => c.listas?.includes(k), malo = c.campos.find(([k]) => !es(k) && x[k].trim() && !Number.isFinite(v[k])), falta = c.campos.find(([k]) => !x[k].trim() && k !== "N" && k !== "m" && k !== "t");
   const r = malo ? `"${x[malo[0]]}" no es un número.` : falta ? `Falta: ${falta[1]}.` : c.hace(v, Object.fromEntries((c.listas ?? []).map((k) => [k, x[k].split(/[;,\s]+/).filter(Boolean).map(Number)])));
   return <section className="calc" aria-label="Calculadora"><h3>Con tus números</h3>

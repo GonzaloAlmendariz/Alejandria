@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { anota, copia, elige, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
-import { avanceDe, dia, paraHoy } from "../avance/eventos";
-import { cargas, edicionLohr, fichas, guias, porId } from "../catalogo";
-import { Boton, Html, ve } from "../comun/piezas";
+import { avanceDe, dia, paraHoy, type Evento } from "../avance/eventos";
+import { CAPITULOS, cargas, edicionLohr, fichas, guias, parteDe, porId } from "../catalogo";
+import { Boton, Copiable, Html, ve } from "../comun/piezas";
+import { Calculadora } from "./Calculadora";
 import type { Ficha } from "../tipos";
 import { seMuestra } from "../ejercicios/variantes";
 import { ConVariantes, UnProblema } from "./Problemas";
@@ -27,13 +28,21 @@ export function Repaso() {
       : id && f ? <p className="leer" style={{ marginTop: 16 }}>Esta ficha no tiene problemas. <Boton onClick={() => ponI(i + 1)}>Seguir</Boton></p>
         : !id && <p className="leer" style={{ marginTop: 16 }}>{cola.length ? "Eso era todo por hoy." : debe.length ? "Hoy no toca nada." : "Cuando respondas problemas en las fichas, aquí volverán a los 2, 7, 21, 60 y 120 días. Nunca más de tres por día."}</p>}
     {!id && debe.length > 0 && <><h2 style={{ marginTop: 48 }}>Lo que viene</h2><ul className="lista">{debe.map(({ x, a }) => <li key={x.id}><a className="item" href={`#/ficha/${x.id}`}><b>{x.titulo}</b><span className="r">{a.debe! <= hoy ? "Ya toca" : a.debe! - hoy === 1 ? "Mañana" : `En ${a.debe! - hoy} días`}</span><span className="menor">{a.estado === "por afirmar" ? "Por afirmar" : a.estado === "dominada" ? "Dominada" : "En marcha"}</span></a></li>)}</ul></>}
+    <Mapa eventos={eventos} />
   </div></div>;
+}
+
+const DICE = { "sin ver": "sin abrir", vista: "vista", "en marcha": "en marcha", "por afirmar": "por afirmar", dominada: "dominada" };
+/** Cada bloque es una ficha: contorno si no la abriste, a medio llenar si va en marcha, lleno si ya es tuya. */
+function Mapa({ eventos }: { eventos: Evento[] }) {
+  return <section style={{ marginTop: 64 }}><h2>Tu mapa</h2><p className="leer" style={{ margin: "12px 0 8px" }}>Cada bloque es una ficha. Vacío: sin responder. A medias: en marcha. Lleno: dominada, con aciertos en tres días distintos y uno de ellos tras tres semanas.</p>
+    <div className="mapa">{CAPITULOS.map((c) => <div key={c.n}><a href={`#/capitulo/${c.n}`}>{c.n}. {c.titulo}</a><div>{c.fichas.map((f) => { const e = avanceDe(f.id, eventos).estado; return <a key={f.id} className={`bloque ${parteDe(c.n).clave} ${e === "vista" ? "abierta" : e.replace(" ", "-")}`} href={`#/ficha/${f.id}`} title={`${f.titulo}: ${DICE[e]}`} aria-label={`${f.titulo}, ${DICE[e]}`} />; })}</div></div>)}</div></section>;
 }
 
 export function Guia({ id }: { id: string }) {
   const g = guias.find((x) => x.id === id);
   if (!g) return <div className="banda"><div className="ancho"><h1>No existe esa guía</h1></div></div>;
-  return <article className="banda"><div className="ancho"><h1>{g.titulo}</h1><div style={{ marginTop: 16 }}><Html html={g.html} /></div>{g.pasos.map((p, i) => <section className="paso" key={i}><div><h3>{i + 1}. {p.titulo}</h3><Html html={p.html} /></div></section>)}</div></article>;
+  return <article className="banda"><div className="ancho"><h1>{g.titulo}</h1><div style={{ marginTop: 16 }}><Html html={g.html} /></div>{g.pasos.map((p, i) => <section className="paso" key={i}><div><h3>{i + 1}. {p.titulo}</h3><Html html={p.html} />{p.copia && <><p className="codigo copia">{p.copia}</p><Copiable rotulo="Copiar el texto" texto={p.copia} /></>}</div>{p.calculadora && <div><Calculadora cual={p.calculadora.cual} datos={p.calculadora.datos} /></div>}</section>)}</div></article>;
 }
 
 export function Ajustes() {

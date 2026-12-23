@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useAvance } from "../avance/almacen";
-import { avanceDe, dia, paraHoy } from "../avance/eventos";
+import { avanceDe, dia, guardadas, paraHoy } from "../avance/eventos";
 import { CAPITULOS, fichas, guias, lista, PARTES, porId } from "../catalogo";
 import { Faro } from "../comun/faro";
 import { Boton, Html, Portada as Lamina, ve } from "../comun/piezas";
@@ -16,6 +16,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
   const { eventos } = useAvance();
   const hoy = paraHoy(fichas.filter((f) => f.escrita), eventos, dia(Date.now()));
   const ultima = [...eventos].reverse().find((e) => e.tipo === "abrio" && porId.get(e.ficha)?.escrita), f = porId.get(ultima?.tipo === "abrio" ? ultima.ficha : "error-estandar")!;
+  const guardo = guardadas(eventos).filter((x) => porId.has(x));
   const encendido = useMemo(() => Object.fromEntries(PARTES.map((p) => { const suyas = fichas.filter((x) => p.caps.includes(x.cap)); return [p.clave, suyas.filter((x) => avanceDe(x.id, eventos).estado === "dominada").length / suyas.length]; })) as Record<"matematica" | "estadistica" | "muestreo" | "impacto", number>, [eventos]);
   return <>
     <div className="port"><div className="txt">
@@ -26,6 +27,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
     </div>
       <div className="cartel"><div className="marco"><Faro encendido={encendido} />{([["9.5%", "La luz", "El laboratorio"], ["23.5%", "El cilindro", "Evaluación de impacto"], ["37.5%", "El octágono", "Encuestas"], ["54%", "El cuadrado", "Estadística"], ["75%", "La roca", "Matemática"]] as const).map(([y, a, b]) => <p key={a} className="rot" style={{ top: y }}><b>{a}</b>{b}</p>)}</div></div></div>
     {guias.length > 0 && <div className="banda"><div className="ancho"><h2>¿Qué necesitas hacer?</h2><p className="leer" style={{ marginTop: 12 }}>Guías cortas para dudas de trabajo. Cada paso abre la ficha que lo explica.</p><div className="fila" style={{ marginTop: 20 }}>{guias.map((g) => <Boton key={g.id} onClick={() => ve(`/guia/${g.id}`)}>{g.titulo}</Boton>)}</div></div></div>}
+    {guardo.length > 0 && <div className="banda"><div className="ancho"><h2>Guardaste para estudiar</h2><div className="fila" style={{ marginTop: 20 }}>{guardo.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{porId.get(x)!.titulo}</Boton>)}</div></div></div>}
     <div className="banda" id="temario"><div className="ancho"><h2>Temario</h2><p className="leer" style={{ marginTop: 12 }}>Veinte capítulos en cuatro partes. El número es el orden: ninguno pide algo que venga después. Los tres últimos son un estante, para una maestría o por gusto.</p>
       <div className="partes">{PARTES.map((p) => <article key={p.clave}><Lamina n={p.caps[0]} /><h3 style={{ marginTop: 16 }}>{p.titulo}</h3><Caps ns={p.caps} /></article>)}</div>
       <h2 style={{ marginTop: 64 }}>Tres recorridos</h2><p className="leer" style={{ marginTop: 12 }}>Si no quieres ir en fila, cada uno llega antes a lo que buscas.</p>

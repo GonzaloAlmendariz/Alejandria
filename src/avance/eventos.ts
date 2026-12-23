@@ -59,3 +59,10 @@ export function une(...listas: Evento[][]) {
   for (const l of listas) for (const e of l) if (!m.has(e.id)) m.set(e.id, e);
   return [...m.values()];
 }
+
+/** Fichas marcadas para estudiar después, en el orden en que se guardaron. Manda la última marca de cada una. */
+export function guardadas(eventos: Evento[]) {
+  const m = new Map<string, boolean>();
+  for (const e of eventos) if (e.tipo === "ajuste" && e.clave.startsWith("guardada:")) { const k = e.clave.slice(9); m.delete(k); m.set(k, Boolean(e.valor)); }
+  return [...m].filter(([, v]) => v).map(([k]) => k);
+}

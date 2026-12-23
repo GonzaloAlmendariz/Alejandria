@@ -1,0 +1,20 @@
+---
+titulo: "La pregunta de Dandekar"
+anio: 1944
+lugar: Calcuta
+capitulos: [20]
+fichas: [cramer]
+linea: 'La cota de Cramér-Rao salió de la pregunta de un alumno.'
+---
+En 1944 C. R. Rao, de unos 24 años, daba clases de estimación en Calcuta. Mencionó un resultado de Fisher: en muestras muy grandes, ningún estimador puede ser más preciso que cierto límite. Un alumno, Vinayak Dandekar, preguntó si también valía para muestras finitas. Rao no supo contestar. Esa noche lo resolvió con una desigualdad que ya conocía y al día siguiente lo llevó a clase. Lo publicó en 1945.
+
+Había llegado al instituto de estadística casi por descarte: buscaba un puesto militar y lo rechazaron por joven.
+
+## Qué te queda
+Hay un piso para la varianza que ningún truco atraviesa.
+
+## Lo que no se sabe
+Es un relato del entorno del propio Rao, contado muchos años después.
+
+## Fuentes
+- [Bhāvanā](https://bhavana.org.in/glimpses-from-the-life-and-work-of-dr-c-r-rao/)

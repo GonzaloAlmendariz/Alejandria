@@ -130,7 +130,7 @@ export function compilaFicha(archivo, temario) {
     borrador: Boolean(c.borrador), falta: c.falta ?? "", respuesta: texto(c.respuesta ?? "", true), respuestaLlana: c.respuesta ?? "",
     formula: c.formula ? formula(c.formula, true) : "", figura: c.figura ?? "", calculadora: c.calculadora ?? "",
     apuesta: c.apuesta ? { p: texto(c.apuesta.p, true), o: c.apuesta.o.map((o) => texto(o, true)), x: texto(c.apuesta.x, true) } : null,
-    confunde: (c.confunde ?? []).map(([con, dice]) => ({ con, dice: texto(dice, true) })), ejercicios: c.ejercicios ?? [], secciones: [],
+    confunde: (c.confunde ?? []).map(([con, dice]) => ({ con, dice: texto(dice, true) })), ejercicios: c.ejercicios ?? [], lohr: [...new Set([...cuerpo.matchAll(/@lohr\(([^)]+)\)/g)].map((m) => m[1]))], secciones: [],
   };
   try {
     const [suelto, partes] = corta(cuerpo, "##");
@@ -187,10 +187,33 @@ export function compilaCapitulo(archivo) {
   };
 }
 
+/** "deff n=600 b=20": la calculadora que se abre y los números con los que empieza. */
+const conDatos = (arg) => { if (!arg) return undefined; const [cual, ...d] = arg.split(/\s+/); return { cual, datos: Object.fromEntries(d.map((x) => x.split("="))) }; };
+
 export function compilaGuia(archivo) {
   const [c, cuerpo] = cabecera(archivo);
   const [intro, pasos] = corta(cuerpo, "##");
-  return { id: path.basename(archivo, ".md"), titulo: c.titulo, preguntas: c.preguntas ?? [], html: texto(intro), pasos: pasos.map(([titulo, d]) => ({ titulo, html: texto(d) })) };
+  return {
+    id: path.basename(archivo, ".md"), orden: c.orden, titulo: c.titulo, preguntas: c.preguntas ?? [], html: texto(intro),
+    pasos: pasos.map(([titulo, d]) => {
+      const [t, l] = bloques(d), extra = l.find((x) => !["calculadora", "copia"].includes(x.tipo));
+      if (extra) throw new Error(`${archivo}: bloque desconocido ":::${extra.tipo}" en una guía`);
+      return { titulo, html: texto(t), calculadora: conDatos(l.find((x) => x.tipo === "calculadora")?.arg), copia: l.find((x) => x.tipo === "copia")?.dentro };
+    }),
+  };
+}
+
+/** Una historia: media página, qué te queda, qué no se sabe y de dónde sale. */
+export function compilaHistoria(archivo) {
+  const [c, crudo] = cabecera(archivo), cuerpo = crudo.replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0"); // 2 037 615 no se parte en dos líneas
+  const [relato, partes] = corta(cuerpo, "##");
+  const p = Object.fromEntries(partes), duda = ["Lo que no se sabe", "Lo que está en disputa"].find((x) => p[x]);
+  for (const x of ["Qué te queda", "Fuentes"]) if (!p[x]) throw new Error(`${archivo}: falta "${x}"`);
+  if (!duda) throw new Error(`${archivo}: una historia dice siempre qué no se sabe`);
+  return {
+    id: path.basename(archivo, ".md"), titulo: c.titulo, anio: c.anio, cuando: String(c.cuando ?? c.anio), lugar: c.lugar, capitulos: c.capitulos ?? [], fichas: c.fichas ?? [], linea: c.linea,
+    html: texto(relato), queda: texto(p["Qué te queda"]), duda: { titulo: duda, html: texto(p[duda]) }, fuentes: texto(p.Fuentes),
+  };
 }
 
 const lista = (raiz, carpeta) => {
@@ -201,7 +224,7 @@ const lista = (raiz, carpeta) => {
 export function todo(raiz) {
   const temario = leeTemario(raiz);
   const fichas = lista(raiz, "fichas").map((a) => compilaFicha(a, temario));
-  return { temario, fichas, capitulos: lista(raiz, "capitulos").map(compilaCapitulo), guias: lista(raiz, "guias").map(compilaGuia) };
+  return { temario, fichas, capitulos: lista(raiz, "capitulos").map(compilaCapitulo), guias: lista(raiz, "guias").map(compilaGuia).sort((a, b) => a.orden - b.orden), historias: lista(raiz, "historias").map(compilaHistoria).sort((a, b) => a.anio - b.anio) };
 }
 
 /** Complemento de Vite: "virtual:catalogo" y cada ficha por separado, para que la app abra rápido. */
@@ -218,7 +241,7 @@ export function complementoContenido(raiz) {
         const t = todo(raiz), hechas = new Map(t.fichas.map((f) => [f.id, f]));
         const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, en: "", simbolos: [], alias: [], preguntas: [], respuesta: "", respuestaLlana: "", partes: [], problemas: [], ejercicios: [] }));
         const cargas = t.fichas.map((f) => `${JSON.stringify(f.id)}:()=>import(${JSON.stringify("virtual:ficha/" + f.id)})`).join(",");
-        return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const edicionLohr=${LOHR.edicion};export const cargas={${cargas}};`;
+        return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
       }
       if (id.startsWith(FI)) return `export default ${JSON.stringify(compilaFicha(path.join(raiz, "contenido/fichas", id.slice(FI.length) + ".md"), leeTemario(raiz)))}`;
     },

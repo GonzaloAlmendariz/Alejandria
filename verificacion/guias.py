@@ -1,0 +1,42 @@
+"""Rehace los números que usan las guías de trabajo."""
+from math import ceil, sqrt
+
+from comun import RAIZ, cerca
+
+G = {a.stem: a.read_text(encoding="utf8") for a in (RAIZ / "contenido" / "guias").glob("*.md")}
+
+
+def dice(guia, *trozos):
+    for t in trozos:
+        assert t in G[guia], f"guía {guia}: no encuentro {t!r}"
+
+
+z = 1.959964
+n0 = z * z * 2500 / 25
+assert ceil(n0) == 385
+deff = 1 + 9 * 0.05
+assert ceil(385 * deff) == 559
+assert ceil(559 / 0.65) == 860
+dice("cuanta-gente", "385", "1.45", "559", "860")
+
+ef = lambda n, b, r: n / (1 + (b - 1) * r)
+assert round(ef(600, 10, 0.15)) == 255 and round(ef(600, 20, 0.15)) == 156
+dice("alumnos-aula", "600 alumnos en 60 aulas valen como 255", "en 30 aulas valen como 156")
+optimo = sqrt(60 / 5 * 0.85 / 0.15)
+assert round(optimo) == 8
+# Varianza por sol gastado, comparada con la del óptimo.
+v = lambda b: (60 + 5 * b) * (1 + (b - 1) * 0.15) / b
+for b in (6, 12):
+    assert v(b) / v(optimo) < 1.05, b
+
+m = lambda n, d: 100 * z * sqrt(d * 0.25 / n)
+cerca(m(1000, 1), 3.1, 0.05)
+cerca(m(1000, 1.8), 4.2, 0.05)
+cerca(1 + 16 * 0.05, 1.8)
+dice("escribir-ficha", "±3.1", "±4.2")
+
+e = sqrt(2 * 2**2)
+cerca(e, 2.8, 0.05)
+cerca(7 - z * e, 1.5, 0.05)
+cerca(7 + z * e, 12.5, 0.05)
+dice("dos-grupos", "de 1.5 a 12.5")

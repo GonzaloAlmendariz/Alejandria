@@ -15,7 +15,7 @@ const solo = process.argv.find((a) => a.startsWith("--solo="))?.slice(7), fotos 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-qa-"));
 const sirve = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview"], { cwd: raiz, env: { ...process.env, PORT: String(port), ALEJANDRIA_CARPETA: path.join(tmp, "c"), ALEJANDRIA_ESPEJO: path.join(tmp, "e") }, stdio: ["ignore", "ignore", "inherit"] });
 const fallas = [], falla = (donde, que) => { fallas.push(`${donde}: ${que}`); console.log(`  FALLA ${donde}: ${que}`); };
-const { fichas, capitulos, guias } = todo(raiz);
+const { fichas, capitulos, guias, historias } = todo(raiz);
 const van = fichas.filter((f) => !solo || f.id === solo || solo === `cap${String(f.cap).padStart(2, "0")}`);
 
 async function pagina(b, op) {
@@ -72,8 +72,11 @@ try {
     await p.locator(".modo button").nth(1).click();
     for (let k = 0; k < 10; k++) { const op = p.locator("[data-modo=estudiar] .opciones button:not([disabled])"); if (k === 0 && (await op.count())) await op.first().click(); await mide(p); const s = p.locator("[data-modo=estudiar] .b:not(.dos)", { hasText: "Seguir:" }); if (!(await s.count())) break; await s.click(); }
   });
-  for (const c of capitulos.filter((c) => !solo || solo === `cap${String(c.n).padStart(2, "0")}`)) trabajos.push(async (p) => { await abre(p, `/capitulo/${c.n}`, `[data-capitulo="${c.n}"]`); await mueve(p); await mide(p); });
-  if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", ...guias.map((g) => `/guia/${g.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });
+  for (const c of capitulos.filter((c) => !solo || solo === `cap${String(c.n).padStart(2, "0")}`)) trabajos.push(async (p) => { await abre(p, `/capitulo/${c.n}`, `[data-capitulo="${c.n}"]`); await mueve(p); await mide(p);
+    await p.getByText("Empezar la mezcla").click(); await p.waitForSelector("#mezcla .pro > li"); await mide(p);
+    if (!/^Problema 1 de [3-6]$/.test(await p.locator("#mezcla p.menor").first().innerText())) falla(p.donde, "la mezcla salió corta");
+  });
+  if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });
   const cola = trabajos.flatMap((t) => [[t, false], [t, true]]);
   await Promise.all([...Array(Math.min(4, os.cpus().length))].map(async () => {
     const esc = await pagina(b, { viewport: { width: 1440, height: 932 } }), tel = await pagina(b, { viewport: { width: 390, height: 844 }, colorScheme: "dark", hasTouch: true });

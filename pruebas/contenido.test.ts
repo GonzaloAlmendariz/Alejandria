@@ -70,7 +70,7 @@ describe("capítulos", () => {
 });
 
 describe("escritura", () => {
-  const archivos = ["contenido/fichas", "contenido/capitulos", "contenido/guias"].flatMap((d) => { const r = path.join(raiz, d); return fs.existsSync(r) ? fs.readdirSync(r).map((a) => path.join(r, a)) : []; });
+  const archivos = ["contenido/fichas", "contenido/capitulos", "contenido/guias", "contenido/historias", "contenido/laboratorio"].flatMap((d) => { const r = path.join(raiz, d); return fs.existsSync(r) ? fs.readdirSync(r).map((a) => path.join(r, a)) : []; });
   it.each(archivos.map((a) => [path.basename(a), a] as const))("%s respeta el estilo", (_, a) => {
     const t = fs.readFileSync(a, "utf8").replace(/```[\s\S]*?```/g, "").replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, "");
     expect(t.match(/\p{Extended_Pictographic}/u)?.[0]).toBeUndefined();
