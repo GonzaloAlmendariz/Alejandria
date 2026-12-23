@@ -1,13 +1,14 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { CAPITULOS, edicionLohr, fichas, guias, historias, lohr } from "../catalogo";
 import { llano } from "../buscador/buscar";
 import { Boton } from "../comun/piezas";
+import { useRecuerdo } from "../comun/ritmo";
 import type { Resumen } from "../tipos";
 
 const Fila = ({ f, nombre }: { f: Resumen; nombre?: string }) => <a className="item" href={`#/ficha/${f.id}`}><span><b>{nombre ?? f.titulo}</b><span className="menor" lang={nombre ? "es" : "en"}>{nombre ? `ver ${f.titulo}` : f.en}</span></span><span className="r" dangerouslySetInnerHTML={{ __html: nombre ? "" : f.escrita ? f.respuesta : "Por escribir." }} /><span className="menor">Capítulo {f.cap}<br />{CAPITULOS[f.cap - 1].titulo}</span></a>;
 
 export function Indice() {
-  const [ver, pon] = useState<"hacer" | "letras" | "simbolos" | "capitulos" | "libro" | "historias">(guias.length ? "hacer" : "letras"), [filtro, ponFiltro] = useState("");
+  const [ver, pon] = useRecuerdo<"hacer" | "letras" | "simbolos" | "capitulos" | "libro" | "historias">("orden", guias.length ? "hacer" : "letras"), [filtro, ponFiltro] = useRecuerdo("filtro", "");
   const q = llano(filtro.trim()), pasa = (...t: string[]) => !q || t.some((x) => llano(x).includes(q));
   const letras = useMemo(() => {
     const e = fichas.flatMap((f) => [{ n: f.titulo, f, r: false }, ...f.alias.map((n) => ({ n, f, r: true }))]).filter((x) => pasa(x.n, x.f.en, x.f.titulo));

@@ -6,13 +6,15 @@ import "@fontsource/architects-daughter/index.css";
 import "./estilos/mano.css";
 import "./estilos/variables.css";
 import "./estilos/app.css";
-import { Component, StrictMode, useEffect, useState, type ReactNode } from "react";
+import "./estilos/fluidez.css";
+import { Component, StrictMode, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./comun/anotada";
 import { inicia, useAvance } from "./avance/almacen";
 import { Buscador } from "./buscador/Buscador";
-import { CAPITULOS, dinamicas, guias, historias, porId } from "./catalogo";
+import { CAPITULOS, dinamicas, traeFicha, guias, historias, porId } from "./catalogo";
 import { VistaBreve } from "./comun/piezas";
+import { cambia, enUnRato, ponLugar } from "./comun/ritmo";
 import { Capitulo } from "./pantallas/Capitulo";
 import { Diseno } from "./pantallas/Diseno";
 import { Ficha } from "./pantallas/Ficha";
@@ -38,7 +40,18 @@ const MENU = [["", "Portada"], ["indice", "Índice"], ["laboratorio", "Laborator
 
 function App() {
   const [r, pon] = useState(ruta), [busca, ponBusca] = useState(false), a = useAvance();
-  useEffect(() => { const f = () => { pon(ruta()); scrollTo(0, 0); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
+  useEffect(() => {
+    let turno = 0;
+    const f = async () => {
+      const mio = ++turno, va = ruta();
+      // La pantalla de antes se queda hasta que la ficha esté lista; si tarda, entra con su aviso.
+      if (va[0] === "ficha") await Promise.race([traeFicha(va[1] ?? "").catch(() => null), new Promise((s) => setTimeout(s, 400))]);
+      if (mio === turno) { cambia(scrollY); pon(va); }
+    };
+    addEventListener("hashchange", f);
+    return () => { turno = -1; removeEventListener("hashchange", f); };
+  }, []);
+  useLayoutEffect(ponLugar, [r]);
   useEffect(() => {
     const f = (e: KeyboardEvent) => { const escribe = (e.target as Element).matches?.("input,textarea,select"); if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !escribe)) { e.preventDefault(); ponBusca(true); } };
     addEventListener("keydown", f);
@@ -53,7 +66,7 @@ function App() {
       <nav className="nav" aria-label="Pantallas">{MENU.map(([k, t]) => <a key={k} href={`#/${k}`} aria-current={p === k ? "page" : undefined}>{t}</a>)}</nav>
       <button type="button" className="buscar-b" onClick={() => ponBusca(true)}>Buscar <kbd>{/Mac/.test(navigator.userAgent) ? "Cmd K" : "Ctrl K"}</kbd></button>
     </div></header>
-    <main>{p === "ficha" ? <Ficha id={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={() => ponBusca(true)} />}</main>
+    <main>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={() => ponBusca(true)} />}</main>
     {a.problema && <p className="aviso-guardado" role="status">Tu avance está a salvo en este navegador, pero no se pudo copiar a la carpeta. {a.problema}</p>}
     <Buscador abierto={busca} cierra={() => ponBusca(false)} /><VistaBreve />
   </>;
@@ -66,4 +79,6 @@ class Red extends Component<{ children: ReactNode }, { error?: Error }> {
 }
 
 void inicia();
+// Las letras de las fórmulas y de las notas se piden desde el principio: si llegan con la ficha ya a la vista, la mueven.
+enUnRato(() => { for (const [f, t] of [["Architects Daughter", "a"], ["Numeros a Mano", "1"], ["KaTeX_Main", "a"], ["KaTeX_Math", "a"], ["KaTeX_Size1", "("], ["KaTeX_Size2", "("]]) void document.fonts.load(`${f === "KaTeX_Math" ? "italic " : ""}18px "${f}"`, t); });
 createRoot(document.getElementById("raiz")!).render(<StrictMode><Red><App /></Red></StrictMode>);

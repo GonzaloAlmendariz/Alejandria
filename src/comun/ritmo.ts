@@ -1,0 +1,88 @@
+import { useEffect, useLayoutEffect, useState, type RefObject } from "react";
+
+/* Lo que hace que leer no se corte: volver a donde ibas y no acomodar una ficha larga de un solo golpe. */
+
+/** Cuando el navegador tenga un rato libre. Safari no tiene requestIdleCallback. */
+export const enUnRato = (f: (queda: () => number) => void): (() => void) => {
+  if (typeof requestIdleCallback === "function") { const n = requestIdleCallback((d) => f(() => d.timeRemaining()), { timeout: 500 }); return () => cancelIdleCallback(n); }
+  const n = setTimeout(() => f(() => 0), 30);
+  return () => clearTimeout(n);
+};
+
+/* ---- Volver a donde ibas ---- */
+type Recuerdo = { y?: number } & Record<string, unknown>;
+const LUGAR = "alejandria-lugares";
+let recuerdos: Record<string, Recuerdo> = {};
+try { recuerdos = JSON.parse(sessionStorage.getItem(LUGAR) ?? "{}") as typeof recuerdos; } catch { /* sin almacenamiento */ }
+
+/** Cada parada del historial tiene su clave: la misma ficha abierta dos veces recuerda dos lugares. */
+function clave() {
+  const k = (history.state as { k?: string } | null)?.k;
+  if (k) return k;
+  const nueva = crypto.randomUUID?.() ?? String(Math.random());
+  history.replaceState({ k: nueva }, "");
+  return nueva;
+}
+let aqui = clave(), meta = recuerdos[aqui]?.y ?? 0;
+const de = (k: string) => (recuerdos[k] ??= {});
+const guarda = () => { if (!meta) de(aqui).y = scrollY; try { sessionStorage.setItem(LUGAR, JSON.stringify(recuerdos)); } catch { /* sin almacenamiento */ } };
+history.scrollRestoration = "manual";
+addEventListener("pagehide", guarda);
+document.addEventListener("visibilitychange", () => { if (document.hidden) guarda(); });
+
+/** Se llama justo antes de cambiar de pantalla. */
+export function cambia(antes: number) { de(aqui).y = antes; aqui = clave(); meta = de(aqui).y ?? 0; }
+
+/** Pone la página donde estaba y la sostiene mientras llegan las figuras, que le cambian el alto. */
+export function ponLugar() {
+  const y = meta;
+  scrollTo({ top: y, behavior: "instant" });
+  if (!y) return () => {};
+  const mira = new ResizeObserver(() => scrollTo({ top: y, behavior: "instant" })), GESTOS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+  const quita = () => { mira.disconnect(); clearTimeout(n); GESTOS.forEach((g) => removeEventListener(g, suelta)); }, suelta = () => { meta = 0; quita(); };
+  const n = setTimeout(suelta, 1500);
+  mira.observe(document.body);
+  GESTOS.forEach((g) => addEventListener(g, suelta, { passive: true }));
+  return quita;
+}
+
+/** Como useState, pero al volver atrás a esta pantalla sigue como la dejaste. */
+export function useRecuerdo<T>(nombre: string, inicial: T) {
+  const [k] = useState(aqui), [v, pon] = useState(() => (nombre in de(k) ? (de(k)[nombre] as T) : inicial));
+  return [v, (x: T) => { de(k)[nombre] = x; pon(x); }] as const;
+}
+
+/* ---- Acomodar por partes ---- */
+const PARTES = "[data-ficha]>section:not(.escena),#s-uso,.paso,.pro>li";
+let acaba: (() => void) | null = null;
+/** Acomoda ya lo que falte, con sus notas a mano. Hace falta antes de saltar a una sección, para caer en el sitio exacto, y antes de imprimir. */
+export function acabaPartes() {
+  if (!acaba) return;
+  acaba();
+  document.querySelectorAll<HTMLElement & { coloca(): void }>("nota-formula:not(.flechas,.numerada)").forEach((n) => n.coloca());
+}
+addEventListener("beforeprint", acabaPartes);
+
+/** Lo que está fuera de la pantalla se acomoda después, de arriba abajo y en los ratos libres. */
+export function usePorPartes(ref: RefObject<HTMLElement | null>, cuando: unknown) {
+  useLayoutEffect(() => {
+    const a = ref.current;
+    if (!a || meta) return; // Al volver a media ficha hace falta el alto real desde el principio.
+    const faltan = [...a.querySelectorAll<HTMLElement>(PARTES)];
+    a.dataset.porPartes = "";
+    let para = () => {};
+    const fin = () => { para(); delete a.dataset.porPartes; if (acaba === fin) acaba = null; };
+    const sigue = (queda: () => number) => {
+      do { const e = faltan.shift(); if (!e) { para = enUnRato(fin); return; } e.dataset.ya = ""; void e.offsetHeight; } while (queda() > 8);
+      para = enUnRato(sigue);
+    };
+    para = enUnRato(sigue);
+    acaba = fin;
+    return fin;
+  }, [ref, cuando]);
+}
+
+/** Hace algo cuando ya pasó la prisa de abrir, y otra vez si cambia `cuando`. */
+export function useDespues(f: () => void, cuando: unknown) {
+  useEffect(() => { let para = () => {}; const n = setTimeout(() => { para = enUnRato(f); }, 2500); return () => { clearTimeout(n); para(); }; }, [cuando]);
+}

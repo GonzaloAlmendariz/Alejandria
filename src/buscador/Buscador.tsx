@@ -2,6 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { anota, useAvance } from "../avance/almacen";
 import { CAPITULOS, dinamicas, fichas, guias, historias, porId } from "../catalogo";
 import { ve } from "../comun/piezas";
+import { useDespues } from "../comun/ritmo";
 import { creaBuscador, llano } from "./buscar";
 
 type Otra = { ruta: string; titulo: string; clase: string; dice: string; claves: string };
@@ -11,19 +12,23 @@ const OTRAS: Otra[] = [
   ...dinamicas.map((d) => ({ ruta: `/laboratorio/${d.id}`, titulo: d.titulo, clase: `Laboratorio, capítulo ${d.capitulo}`, dice: d.linea, claves: `laboratorio dinámica juego ${d.titulo} ${d.linea} ${d.fichas.map((x) => porId.get(x)!.titulo).join(" ")}` })),
 ];
 
+/** El índice de búsqueda se arma un poco después de abrir y se rehace solo si cambian tus notas o tus otros nombres. */
+let hecho: { con: string; busca: ReturnType<typeof creaBuscador> } | null = null;
+const listo = (con: string) => (hecho?.con === con ? hecho : (hecho = { con, busca: creaBuscador(fichas, ...(JSON.parse(con) as [Record<string, string>, Record<string, string[]>])) })).busca;
+
 export function Buscador({ abierto, cierra }: { abierto: boolean; cierra: () => void }) {
   const ref = useRef<HTMLDialogElement>(null), [q, pon] = useState(""), [i, ponI] = useState(0), { eventos } = useAvance(), consulta = useDeferredValue(q);
-  const busca = useMemo(() => {
-    if (!abierto) return () => [];
+  const propio = useMemo(() => {
     const notas: Record<string, string> = {}, propios: Record<string, string[]> = {};
     for (const e of eventos) { if (e.tipo === "nota") notas[e.ficha] = `${notas[e.ficha] ?? ""} ${e.texto}`; if (e.tipo === "ajuste" && e.clave.startsWith("alias:")) (propios[e.valor] ??= []).push(e.clave.slice(6)); }
-    return creaBuscador(fichas, notas, propios);
-  }, [abierto, eventos]);
+    return JSON.stringify([notas, propios]);
+  }, [eventos]);
+  useDespues(() => void listo(propio), propio);
   const hall = useMemo(() => {
     const p = llano(consulta).split(/\s+/).filter((x) => x.length > 3);
     const g = p.length ? OTRAS.map((x) => ({ x, n: p.filter((y) => llano(x.claves).includes(y)).length })).filter((x) => x.n >= Math.max(1, Math.ceil(p.length * 0.6))).sort((a, b) => b.n - a.n).slice(0, 3) : [];
-    return [...busca(consulta).slice(0, 7).map((id) => ({ ruta: `/ficha/${id}`, f: porId.get(id)!, g: undefined })), ...g.map(({ x }) => ({ ruta: x.ruta, f: undefined, g: x }))];
-  }, [busca, consulta]);
+    return [...(abierto ? listo(propio)(consulta) : []).slice(0, 7).map((id) => ({ ruta: `/ficha/${id}`, f: porId.get(id)!, g: undefined })), ...g.map(({ x }) => ({ ruta: x.ruta, f: undefined, g: x }))];
+  }, [abierto, propio, consulta]);
   useEffect(() => { const d = ref.current!; if (abierto && !d.open) { pon(""); d.showModal(); } else if (!abierto && d.open) d.close(); }, [abierto]);
   useEffect(() => ponI(0), [consulta]);
   const abre = (r: string) => { cierra(); ve(r); };

@@ -14,7 +14,10 @@ class Anotada extends HTMLElement {
   connectedCallback() {
     this.mira = new ResizeObserver(() => { if (Math.abs(this.clientWidth - this.ancho) > 1) this.coloca(); });
     this.mira.observe(this);
-    void document.fonts.load('18px "Architects Daughter"').then(() => document.fonts.ready).then(() => { if (this.isConnected) this.coloca(); });
+    void document.fonts.load('18px "Architects Daughter"').then(() => document.fonts.ready).then(() => {
+      // Si todavía no se ha acomodado su sección, la coloca el ResizeObserver cuando aparezca, ya con las letras cargadas.
+      if (this.isConnected && (this.ancho || (this.checkVisibility?.({ contentVisibilityAuto: true }) ?? true))) this.coloca();
+    });
   }
   disconnectedCallback() { this.mira?.disconnect(); }
 

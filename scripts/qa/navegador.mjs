@@ -26,7 +26,7 @@ async function pagina(b, op) {
   p.on("pageerror", (e) => falla(p.donde, `error: ${e.message}`));
   return p;
 }
-const abre = async (p, ruta, espera, state = "visible") => { p.donde = ruta; await p.goto(`${url}#${ruta}`); await p.waitForSelector(espera, { state }); await p.evaluate(() => document.fonts.ready); };
+const abre = async (p, ruta, espera, state = "visible") => { p.donde = ruta; await p.goto(`${url}#${ruta}`); await p.waitForSelector(espera, { state }); await p.waitForFunction(() => !document.querySelector("[data-por-partes]")); await p.evaluate(() => document.fonts.ready.then(() => new Promise((s) => requestAnimationFrame(() => requestAnimationFrame(s))))); };
 async function mide(p) {
   const r = await p.evaluate(() => {
     const ancho = document.documentElement.clientWidth, fuera = [];
@@ -82,6 +82,14 @@ try {
     if (!/^Problema 1 de [3-6]$/.test(await p.locator("#mezcla p.menor").first().innerText())) falla(p.donde, "la mezcla salió corta");
   });
   if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });
+  // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
+  if (!solo) trabajos.push(async (p) => {
+    await abre(p, "/indice", "main h1"); await p.getByRole("button", { name: "Capítulos", exact: true }).click(); await p.evaluate(() => scrollTo(0, 3000));
+    await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.waitForSelector("[data-ficha=varianzas]"); await p.getByText("Ir a los problemas").click(); await p.waitForTimeout(800);
+    const y = await p.evaluate(() => Math.round(document.querySelector("#s-problemas").getBoundingClientRect().top)); if (y < 60 || y > 170) falla(p.donde, `el salto a los problemas cayó a ${y} px`);
+    await p.goBack(); await p.waitForSelector(".letra, .lista"); await p.waitForTimeout(300);
+    const v = await p.evaluate(() => scrollY); if (Math.abs(v - 3000) > 2) falla(p.donde, `al volver al índice quedó en ${v} y estaba en 3000`);
+  });
   // El laboratorio se juega entero: mandos, apuesta, revelar, explicar y el gemelo.
   if (!solo || solo === "laboratorio") {
     trabajos.push(async (p) => { await abre(p, "/laboratorio", "[data-figura] .ciudad"); await mueve(p); await mide(p); });
