@@ -4,7 +4,13 @@ simbolos: [HT, "t̂"]
 alias: [horvitz thompson, estimador de horvitz-thompson, estimador pi, pi estimator, estimador de expansión, estimador de narain, elefante de basu, probabilidades desiguales, PPS, proporcional al tamaño]
 preguntas: ["¿Cómo estimo un total si no todos tenían la misma probabilidad?", "¿Cuándo conviene dar más probabilidad a unos que a otros?"]
 respuesta: "Suma cada dato dividido entre su probabilidad de salir. Acierta en promedio con cualquier diseño, pero solo es preciso si las probabilidades siguen a lo que mides."
-formula: '\hat t=\sum_{i\in\mathcal S}\frac{y_i}{\pi_i}'
+formula: |
+  $$\n{1}{\hat t}=\n{2}{\sum_{i\in\mathcal S}}\frac{\n{3}{y_i}}{\n{4}{\pi_i}}$$
+  1 arriba | el total que estimas; el sombrero avisa que es estimado
+  2 abajo | suma solo las casas que salieron
+  3 arriba | lo que gasta la casa $i$
+  4 abajo | su probabilidad de salir
+  lee | divide cada dato entre su probabilidad de salir y súmalos todos.
 figura: horvitz
 confunde:
   - [peso, "Es la misma suma de $w_iy_i$. Aquí interesa cuánto cambia de una muestra a otra."]
@@ -12,9 +18,22 @@ confunde:
 ## La idea
 Que sea insesgado ya está probado en la ficha de [[peso|peso]]: cada probabilidad se cancela. Falta saber cuándo es bueno.
 
-Escribe el total con indicadoras, $\hat t=\sum_i\tfrac{y_i}{\pi_i}Z_i$. Es una suma, así que su varianza junta todas las parejas de covarianzas. Con las que probaste en [[inclusion|probabilidad de inclusión]],
-$$V(\hat t\,)=\sum_{i=1}^N\sum_{j=1}^N(\pi_{ij}-\pi_i\pi_j)\,\frac{y_i}{\pi_i}\,\frac{y_j}{\pi_j}$$
-con $\pi_{ii}=\pi_i$. Mira los cocientes $y_i/\pi_i$. Si el diseño tiene tamaño fijo $n$ y las probabilidades son proporcionales a $y$, todos los cocientes son iguales a $t/n$. La suma de $n$ números iguales a $t/n$ siempre da $t$: **la varianza es cero.**
+Escribe el total con indicadoras, $\hat t=\sum_i\tfrac{y_i}{\pi_i}Z_i$. Es una suma, así que su varianza junta las covarianzas de todas las parejas de casas, las de [[inclusion|probabilidad de inclusión]]:
+:::anota
+$$V(\hat t\,)=\n{1}{\sum_{i=1}^N\sum_{j=1}^N}(\n{2}{\pi_{ij}-\pi_i\pi_j})\,\n{3}{\frac{y_i}{\pi_i}}\,\frac{y_j}{\pi_j}$$
+1 arriba | todas las parejas, y cada casa consigo misma
+2 abajo | cuánto más, o menos, salen juntas de lo esperado
+3 arriba | lo que aporta la casa $i$ si sale
+:::
+con $\pi_{ii}=\pi_i$. Supón que siempre salen $n$ casas y que la probabilidad de cada una va en proporción a lo que gasta. Entonces todas aportan lo mismo:
+:::anota
+$$\n{1}{\pi_i=\frac{n\,y_i}t}\;\Rightarrow\;\n{2}{\frac{y_i}{\pi_i}=\frac tn}\;\Rightarrow\;\hat t=\n{3}{n\cdot\frac tn}=t$$
+1 arriba | si gasta el doble, sale el doble
+2 abajo | la $y_i$ se cancela: ya no importa qué casa salió
+3 arriba | $n$ partes iguales
+:::
+
+El total sale exacto en cada sorteo: **la varianza es cero.**
 
 No puedes hacerlo, porque para eso tendrías que conocer $y$. Pero a menudo conoces algo que se le parece: el número de viviendas de una manzana, los alumnos de un colegio, las ventas del año pasado. Sortear con probabilidad proporcional a ese tamaño baja el error cuando lo que mides crece con él.
 
@@ -27,7 +46,13 @@ Cuatro casas gastan 2, 4, 6 y 8. El total es 20. Sorteas una sola.
 | Según el gasto | 20, 20, 20, 20 | 20 | 0 |
 | Al revés del gasto | 5, 13.3, 30, 80 | 20 | 22 |
 
-Las tres son insesgadas. La última es casi inútil.
+Las tres son insesgadas. La última es casi inútil, porque la casa que más gasta casi nunca sale:
+:::anota
+$$\hat t=\frac{\n{1}{8}}{\n{2}{0.1}}=\n{3}{80}$$
+1 arriba | la casa D gasta 8
+2 abajo | al revés del gasto, le toca la probabilidad más baja
+3 arriba | el total real es 20
+:::
 
 ## Problemas
 ### Estima un total
@@ -45,7 +70,11 @@ Dividiste la suma entre la probabilidad promedio. Cada dato va con la suya.
 $120/0.2$ es el primero.
 :::
 :::solución
-$120/0.2+300/0.5+80/0.1=600+600+800=2000$.
+:::anota
+$$\n{1}{\frac{120}{0.2}}+\frac{300}{0.5}+\n{2}{\frac{80}{0.1}}=600+600+800=2000$$
+1 arriba | sale 1 de cada 5 veces: habla por 5 colegios
+2 abajo | sale 1 de cada 10: habla por 10
+:::
 :::
 ### ¿Qué usarías?
 Vas a sortear distritos para estimar cuántos hogares cocinan con leña. ¿Con qué probabilidades?
@@ -65,6 +94,12 @@ La primera. Las tres aciertan en promedio y difieren en el error.
 - **Si una probabilidad muy chica cae en una unidad grande,** una sola respuesta puede mover todo el total.
 - **Una probabilidad pensada para una variable puede ser mala para otra.** En una encuesta con cien preguntas no hay un reparto perfecto para todas.
 - **La fórmula de la varianza pide las $\pi_{ij}$,** que casi nunca vienen en la base. En la práctica se usa [[ultimo|el último conglomerado]].
+
+:::anota
+$$\frac{\n{1}{500}}{\n{2}{0.01}}=50\,000$$
+1 arriba | una sola respuesta, de una unidad grande
+2 abajo | que casi nunca salía
+:::
 
 ## En R
 ```r

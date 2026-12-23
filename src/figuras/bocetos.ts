@@ -20,4 +20,28 @@ const cuadrados = (w: number, y: number[]) => {
   return lienzo(w, t + 58, "Cuatro casas en una recta. La distancia de cada una al promedio es el lado de un cuadrado, y la varianza reparte el área de todos.", d);
 };
 
-export const bocetos: Record<string, (w: number, datos: number[]) => string> = { cuadrados };
+/** Dos calles de dos casas: la distancia dentro de cada calle y la que hay entre calles. */
+const calles = (w: number, y: number[]) => {
+  const corta = w < 560, W = Math.min(w, 620), M = corta ? 24 : 70, X = (v: number) => M + ((v - y[0]) / (y[3] - y[0])) * (W - 2 * M), m = [media(y.slice(0, 2)), media(y.slice(2))], mu = media(y), b = 176;
+  let d = lin([X(mu), 74], [X(mu), b + 14], "currentColor", 2, 'stroke-dasharray="4 5"');
+  m.forEach((c, k) => { const a = X(y[2 * k]), z = X(y[2 * k + 1]); d += rec(a, b - 26, z - a, 26, "var(--marcador)", 'stroke="currentColor" stroke-width="2"') + lin([X(c), b - 60], [X(c), b - 26], "currentColor", 2) + lin([X(c), b - 60], [X(mu), b - 60], "currentColor", 4) + txt(X(c), b + 58, `calle ${k + 1}`, { a: "middle", color: "currentColor" }); });
+  d += lin([X(y[0]) - 16, b], [X(y[3]) + 16, b], "currentColor");
+  for (const v of y) d += circ(X(v), b, 8, C.poblacion, filete) + txt(X(v), b + 32, num(v), { a: "middle", t: 18, color: "currentColor", lectura: true });
+  d += apunta([X(mu), 18], [(X(m[1]) + X(mu)) / 2, b - 67], corta ? ["entre calles: si visitas", "las dos, deja de ser azar"] : ["entre calles: está lejos una de la otra,", "pero visitas las dos y deja de ser azar"]);
+  d += apunta([X(m[0]), b + 104], [X(m[0]) + 34, b - 8], corta ? ["dentro de la calle:", "esto sí es azar"] : ["dentro de la calle: no sabes cuál te toca,", "y esto es lo único que queda"], { debajo: true, a: corta ? "middle" : "start", curva: 0.3 });
+  return lienzo(w, b + 136, "Cuatro casas en dos calles. La distancia entre calles es grande y la de dentro, chica.", d);
+};
+
+/** Puntos y la recta que sale del origen: cuánto se sale cada uno. */
+const residuos = (w: number, q: number[]) => {
+  const xs = q.filter((_, i) => i % 2 === 0), ys = q.filter((_, i) => i % 2), B = suma(ys) / suma(xs), corta = w < 560, W = Math.min(w, 560), H = 330, mx = Math.max(...xs) * 1.12, my = Math.max(B * mx, ...ys), X = (v: number) => 14 + (v / mx) * (W - 28), Y = (v: number) => H - 34 - (v / my) * (H - 60);
+  let d = lin([X(0), Y(0)], [X(mx), Y(0)], "currentColor") + lin([X(0), Y(0)], [X(0), Y(my)], "currentColor") + lin([X(0), Y(0)], [X(mx), Y(B * mx)], "currentColor", 3);
+  xs.forEach((x, i) => { d += lin([X(x), Y(ys[i])], [X(x), Y(B * x)], "var(--marcador)", 10) + lin([X(x), Y(ys[i])], [X(x), Y(B * x)], "currentColor", 1.6, 'stroke-dasharray="3 4"') + circ(X(x), Y(ys[i]), 7, C.muestra, 'stroke="currentColor" stroke-width="2"'); });
+  d += txt(X(mx), H - 10, "familias", { a: "end", color: "currentColor" }) + txt(X(0) + 8, 24, "agua", { color: "currentColor" });
+  const k = xs.length - 1, s = ys[k] < B * xs[k] ? k : k - 1;
+  d += apunta([X(mx), Y(B * xs[s]) + (corta ? 104 : 96)], [X(xs[s]) + 8, Y((ys[s] + B * xs[s]) / 2) + 4], ["lo que se sale", "de la recta"], { a: "end", debajo: true, curva: 0.2 });
+  d += apunta([X(xs[0]) + (corta ? 0 : 10), 62], [X(xs[1]) + 4, Y(B * xs[1]) - 5], corta ? ["todas gastan", `${num(B)} por familia`] : ["aquí estarían todas si cada", `familia gastara ${num(B)}`], { a: "start" });
+  return lienzo(w, H, "Cada punto es una comunidad. La recta sale del origen y los trazos cortos son lo que cada una se aparta de ella.", d);
+};
+
+export const bocetos: Record<string, (w: number, datos: number[]) => string> = { cuadrados, calles, residuos };

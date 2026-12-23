@@ -4,7 +4,12 @@ simbolos: ["B̂"]
 alias: [estimador de razón, razón, cociente, ratio, ratio estimator, estimación por razón, estimador de hajek, hajek, variable auxiliar, tasa, por hogar]
 preguntas: ["¿Cómo calculo gasto por persona a partir de una muestra de hogares?", "¿Cómo uso un total que ya conozco para mejorar mi estimación?"]
 respuesta: "Divide dos totales de la misma muestra. Si suben y bajan juntos, buena parte del ruido se cancela al dividir."
-formula: '\hat B=\frac{\sum_{\mathcal S}w_iy_i}{\sum_{\mathcal S}w_ix_i}'
+formula: |
+  $$\n{1}{\hat B}=\frac{\n{2}{\sum_{\mathcal S}w_iy_i}}{\n{3}{\sum_{\mathcal S}w_ix_i}}$$
+  1 arriba | soles por persona, estimado
+  2 arriba | todos los soles
+  3 abajo | todas las personas
+  lee | el total de una cosa entre el total de la otra, los dos de la misma muestra.
 figura: razon
 confunde:
   - [recta, "La razón es una recta obligada a pasar por el origen. La recta libre también usa el punto de partida."]
@@ -17,11 +22,24 @@ Dos situaciones llevan a la misma cuenta.
 
 **Conoces el total de otra cosa.** Quieres el agua que consume una provincia y sabes cuántos habitantes tiene. Mides en tu muestra los litros por habitante, $\hat B$, y multiplicas por la población conocida.
 
-**Por qué funciona.** Escribe el error del cociente con $B=t_y/t_x$, el valor real:
-$$\hat B-B=\frac{\bar y-B\bar x}{\bar x}$$
+**Por qué funciona.** Si todas las familias consumieran lo mismo, las comunidades caerían en la recta. El error sale de cuánto se apartan. Estas cuatro se apartan más que las del ejemplo, para que se note:
+:::boceto residuos 10 28 20 32 30 70 40 70
+
+Escribe el error del cociente con $B=t_y/t_x$, el valor real:
+:::anota
+$$\n{1}{\hat B-B}=\frac{\n{2}{\bar y-B\bar x}}{\n{3}{\bar x}}$$
+1 abajo | cuánto se equivoca tu cociente
+2 arriba | el promedio de lo que cada casa se sale de la recta
+3 abajo | el promedio de familias en tu muestra
+:::
 Arriba está el promedio de los residuos $d_i=y_i-Bx_i$, que en la población suman cero. Con una muestra simple grande, abajo hay casi $\bar x_{\mathcal U}$, y entonces
-$$V(\hat B)\approx\frac1{\bar x_{\mathcal U}^2}\Bigl(1-\frac nN\Bigr)\frac{S_d^2}n$$
-Ya no importa cuánto varía $y$, sino cuánto se aparta de la recta $y=Bx$. Si $y$ es casi proporcional a $x$, los residuos son chicos.
+:::anota
+$$V(\hat B)\approx\n{1}{\frac1{\bar x_{\mathcal U}^2}}\,\n{2}{\Bigl(1-\frac nN\Bigr)}\frac{\n{3}{S_d^2}}n$$
+1 abajo | por dividir entre $\bar x$
+2 arriba | se achica si visitas a casi todos
+3 arriba | qué tanto se salen de la recta
+:::
+Ya no importa cuánto varía $y$.
 
 Es una aproximación, porque se reemplazó $\bar x$ por su valor real. La prueba completa usa [[delta|linealización]].
 
@@ -39,7 +57,15 @@ Cuatro comunidades de 10, 20, 30 y 40 familias consumen 21, 39, 62 y 78 metros c
 | B y D | 58.5 | 48.8 |
 | C y D | 70 | 50 |
 
-La segunda columna es $25\,\bar y/\bar x$, porque el promedio de familias, 25, se conoce. El valor real es 50. El error típico baja de 12.5 a 1.0, y queda un sesgo de 0.1.
+La última columna, para A y B:
+:::anota
+$$\n{1}{25}\cdot\frac{\n{2}{21+39}}{\n{3}{10+20}}=25\cdot2=50$$
+1 abajo | familias por comunidad: se conoce de antes
+2 arriba | el agua de A y B
+3 abajo | las familias de A y B
+:::
+
+El valor real es 50. El error típico baja de 12.5 a 1.0, y queda un sesgo de 0.1.
 
 ## Problemas
 ### Por persona
@@ -57,7 +83,11 @@ Ese es el gasto por hogar.
 Total de soles entre total de personas.
 :::
 :::solución
-$(60+90+50)/(4+5+1)=20$.
+:::anota
+$$\frac{\n{1}{60+90+50}}{\n{2}{4+5+1}}=\frac{200}{10}=20$$
+1 arriba | todos los soles juntos
+2 abajo | todas las personas juntas, y recién divides
+:::
 :::
 ### ¿Cuándo no ayuda?
 Conoces el número de ventanas de cada casa. ¿Te sirve para mejorar la estimación del promedio de llamadas telefónicas?
@@ -78,6 +108,12 @@ La primera. Con una muestra grande ayuda si la correlación supera la mitad de $
 - **Si la relación no pasa por cero,** conviene [[recta|regresión]].
 - **Si el total conocido es viejo o de otra población,** arrastras su error.
 
+:::anota
+$$\hat t_y=\n{1}{\hat B}\cdot\n{2}{t_x}$$
+1 arriba | bien medido en tu muestra
+2 abajo | si el censo se quedó 10 % corto, tu total también
+:::
+
 ## En R
 ```r
 x <- c(10, 20, 30, 40); y <- c(21, 39, 62, 78)
@@ -89,7 +125,10 @@ sqrt(c(mean((simple - 50)^2), mean((razon - 50)^2)))   # 12.55 0.96
 ```
 
 ## Para el informe
-"El gasto por persona se estimó como el cociente entre el gasto total y el número de personas de los hogares encuestados."
+:::anota
+"El gasto por persona se estimó como {1:el cociente entre el gasto total y el número de personas} de los hogares encuestados."
+1 abajo | una sola división, al final; no el promedio de cada hogar
+:::
 
 ## Dónde leerlo
 @lohr(4.1) desarrolla la estimación de razón y su sesgo.
