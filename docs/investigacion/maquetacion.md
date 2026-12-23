@@ -41,7 +41,7 @@ Diez pantallas: portada, índice, capítulo, ficha, lista del laboratorio, una d
 
 **La figura manda el alto.** El amarillo mide lo que mide su figura. A su lado van la idea y los botones, que terminan a la misma altura. La fórmula y "Con tus números" pasan debajo. Si la figura es alta, como La Ciudad, suben a llenar el lado derecho.
 
-**Más cerca lo que va junto.** Quedan 64 píxeles entre secciones y de 16 a 32 dentro de ellas, siempre en pasos de 8. El título queda más cerca de su texto que de la sección anterior, como pide el [principio de proximidad](https://www.nngroup.com/articles/gestalt-proximity/). Usar múltiplos de una misma medida es lo que da [ritmo vertical](https://alistapart.com/article/settingtypeontheweb).
+**Más cerca lo que va junto.** Quedan 64 píxeles entre secciones y de 16 a 32 dentro de ellas, casi siempre en pasos de 8. El título queda más cerca de su texto que de la sección anterior, como pide el [principio de proximidad](https://www.nngroup.com/articles/gestalt-proximity/). Usar múltiplos de una misma medida es lo que da [ritmo vertical](https://alistapart.com/article/settingtypeontheweb).
 
 **Los grupos llenan su fila.** Cuatro botones van en dos por dos, y ocho guías en cuatro columnas iguales. Ninguno queda solo.
 
