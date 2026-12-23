@@ -73,11 +73,10 @@ el coeficiente $\hat\beta_3$ es exactamente $\text{DD}$.
 ### c. Su error estándar
 Con $n$ personas por grupo, varianza $\sigma^2$ y correlación $r$ entre las dos medidas de cada persona:
 :::anota
-$$V(\text{DD})=\frac{\n{1}{4}\,\n{2}{\sigma^2}}{\n{3}{n}}\,\n{4}{(1-r)}$$
+$$V(\text{DD})=\frac{\n{1}{4\sigma^2}}{\n{2}{n}}\,\n{3}{(1-r)}$$
 1 arriba | cuatro promedios, cuatro errores
-2 arriba | cuánto varían las personas
-3 abajo | cuántas hay en cada grupo
-4 arriba | lo que ganas si son las mismas
+2 abajo | personas en cada grupo
+3 abajo | baja si son las mismas personas
 :::
 Si encuestas a **otras personas** cada vez, $r=0$ y queda $4\sigma^2/n$.
 
