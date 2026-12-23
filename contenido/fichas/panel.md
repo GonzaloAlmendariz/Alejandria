@@ -1,0 +1,88 @@
+---
+en: panel data, fixed effects, two-way fixed effects
+simbolos: ["αᵢ", "δₜ"]
+alias: [efectos fijos, fixed effects, datos de panel, panel data, twfe, efectos fijos de dos vías, primeras diferencias, first differences, estimador intra, within estimator, feols, dummies por persona, heterogeneidad no observada]
+preguntas: ["¿Qué hacen los efectos fijos?", "¿Qué gano si encuesto a las mismas personas varias veces?"]
+respuesta: "Compara a cada persona consigo misma. Lo que en ella no cambia con el tiempo se borra, aunque nunca lo hayas medido."
+formula: 'y_{it}=\alpha_i+\delta_t+\beta x_{it}+e_{it}'
+figura: panel
+confunde:
+  - [multinivel, "Los efectos fijos borran las diferencias entre grupos. El multinivel las estima."]
+  - [residuos, "Es controlar por la persona: a cada dato se le resta su propio promedio."]
+---
+## La idea
+Un **panel** sigue a las mismas personas, colegios o distritos en varios momentos. Eso permite poner una constante por persona, $\alpha_i$, que recoge todo lo suyo que no cambia: el barrio donde creció, su carácter, lo que nunca preguntaste.
+
+Poner una variable por persona parece mucho. Pero [[residuos|controlar por grupos]] es restar el promedio del grupo, y aquí el grupo es la persona:
+$$y_{it}-\bar y_i=\beta\,(x_{it}-\bar x_i)+\dots$$
+
+**Solo cuenta quien cambia.** Si alguien tiene siempre el mismo $x$, su resta es cero y no aporta nada. Por eso no se puede estimar el efecto de algo fijo, como el lugar de nacimiento.
+
+**Con dos momentos,** es lo mismo que restar después menos antes y hacer una regresión con los cambios.
+
+**Con constantes también por momento,** $\delta_t$, se quita lo que le pasó a todos a la vez, como una crisis. Con dos grupos y dos momentos, eso es la [[did|doble resta]].
+
+## Un ejemplo resuelto
+Horas de trabajo y ánimo, de 0 a 20, en dos momentos.
+
+| Persona | $x$ | $y$ | $x-\bar x_i$ | $y-\bar y_i$ |
+|---|---|---|---|---|
+| Ana | 2, 4 | 14, 12 | −1, 1 | 1, −1 |
+| Beto | 6, 8 | 18, 16 | −1, 1 | 1, −1 |
+
+**Juntando los cuatro datos,** la pendiente es 0.6: quienes trabajan más tienen mejor ánimo. Eso compara a Ana con Beto.
+
+**Con efectos fijos,** es $\dfrac{-4}4=-1$. Cuando una misma persona trabaja una hora más, su ánimo baja 1.
+
+Los dos números son ciertos. Beto tiene mejor ánimo y trabaja más por algo que no medimos, y al comparar a cada uno consigo mismo eso desaparece.
+
+## Problemas
+### Tres momentos
+Carla tiene $x=1,2,6$ e $y=5,8,11$. Solo con ella, ¿qué pendiente sale al restar sus promedios?
+:::respuesta 1.0714
+Correcto.
+:::
+:::si 3
+Eso es del primer al segundo momento. Usa los tres.
+:::
+:::pista
+Las distancias son $-2,-1,3$ y $-3,0,3$.
+:::
+:::solución
+$\dfrac{6+0+9}{4+1+9}=\dfrac{15}{14}=1.07$.
+:::
+### ¿Qué se puede estimar?
+Tienes un panel de 5 años de los mismos hogares, con efectos fijos por hogar. ¿Cuál de estos efectos **no** puedes estimar?
+:::opciones
+- El de haber nacido en la sierra :: Correcto. No cambia nunca, y se va con la constante del hogar.
+- El de recibir una transferencia que algunos ganan y otros pierden :: Cambia dentro del hogar. Se puede.
+- El de tener un hijo más :: Cambia en algunos hogares. Se puede, con ellos.
+:::
+:::pista
+¿Cuál tiene $x_{it}-\bar x_i=0$ para todos?
+:::
+:::solución
+La primera.
+:::
+
+## Cuándo no vale
+- **Lo que cambia con el tiempo no se borra.** Si alguien trabaja más porque se enfermó un familiar, ahí sigue el sesgo.
+- **El error de medida pesa más.** Al restar queda poca señal y todo el ruido.
+- **Los que se van.** Un panel pierde gente, y no al azar.
+- **Con programas que empiezan en fechas distintas,** las dos constantes juntas hacen [[prohibidas|comparaciones prohibidas]].
+
+## En R
+```r
+library(fixest)
+d <- data.frame(id = c("A", "A", "B", "B"), x = c(2, 4, 6, 8), y = c(14, 12, 18, 16))
+coef(lm(y ~ x, d))["x"]                    # 0.6
+coef(feols(y ~ x | id, d))                 # -1
+
+feols(y ~ x | id + anio, base, cluster = ~id)
+```
+
+## Para el informe
+"El modelo incluye efectos fijos por hogar y por año: compara a cada hogar consigo mismo y descuenta lo que afectó a todos cada año."
+
+## Dónde leerlo
+Cunningham, <a href="https://mixtape.scunning.com/" target="_blank" rel="noreferrer">Causal Inference: The Mixtape</a>, tiene un capítulo sobre panel, gratis y en inglés.

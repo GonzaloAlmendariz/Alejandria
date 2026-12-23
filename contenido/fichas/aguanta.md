@@ -1,0 +1,87 @@
+---
+en: sensitivity analysis, honest DiD, breakdown value
+simbolos: [M]
+alias: [análisis de sensibilidad, sensitivity analysis, honestdid, rambachan roth, valor de quiebre, breakdown, robustez, qué tan robusto es, desviación de tendencias paralelas]
+preguntas: ["¿Qué tan torcidas tendrían que ir las tendencias para borrar mi resultado?", "¿Cómo muestro que mi resultado es robusto?"]
+respuesta: "En vez de afirmar que el supuesto se cumple, di cuánto tendría que fallar para que tu conclusión cambie."
+formula: '\hat\theta\pm(1.96\,\text{EE}+M\,\delta)'
+figura: aguanta
+calculadora: aguanta
+confunde:
+  - [paralelas, "Allá se discute si el supuesto es creíble. Aquí se mide cuánto importa que falle."]
+---
+## La idea
+Tendencias paralelas nunca se cumple exacto. La pregunta útil es **cuánto puede fallar**.
+
+Una regla de medida natural está en los años previos. Busca el mayor salto que dio la brecha entre dos años seguidos cuando todavía no había programa. Llámalo $\delta$. Ese movimiento ocurrió por otras razones, así que algo parecido pudo ocurrir justo después.
+
+Supón que la tendencia se torció, después del programa, a lo más $M$ veces ese salto. Entonces el efecto está entre $\hat\theta-M\delta$ y $\hat\theta+M\delta$, y a eso se le suma el error de muestreo.
+
+**El valor de quiebre** es el $M$ con el que el intervalo toca el cero:
+$$M^*=\frac{|\hat\theta|-1.96\,\text{EE}}\delta$$
+
+- Con $M^*=2$, la tendencia tendría que torcerse el doble de lo peor que se vio antes. Aguanta bien.
+- Con $M^*=0.3$, basta un tercio de lo que ya pasó una vez. Es frágil.
+
+No hay un corte que separe lo bueno de lo malo. Se informa, y quien lee decide.
+
+## Un ejemplo resuelto
+El efecto un año después es de 5 puntos, con error estándar de 1. En los años previos, las brechas se movieron 0.5, −2 y 1. El mayor salto es $\delta=2$.
+
+- **Sin torcerse** ($M=0$): $5\pm1.96$, de 3.0 a 7.0.
+- **Igual a lo peor de antes** ($M=1$): $5\pm3.96$, de 1.0 a 9.0. Todavía es positivo.
+- **Quiebre:** $M^*=\dfrac{5-1.96}2=1.52$.
+
+"El resultado se sostiene mientras la tendencia no se desvíe más de una vez y media lo máximo que se desvió antes."
+
+:::nota Un caso peruano
+En el estudio de Juntos y el castigo físico, el resultado aguanta hasta cerca del 60 % de la mayor desviación previa. Los autores lo dicen, y por eso se les cree más.
+:::
+
+## Problemas
+### El quiebre
+Efecto de 3.5, error estándar de 0.8 y mayor salto previo de 2.5. ¿Cuánto vale $M^*$?
+:::respuesta 0.773 0.005
+Correcto.
+:::
+:::si 1.4
+Falta descontar el error de muestreo.
+:::
+:::pista
+$3.5-1.96\cdot0.8$.
+:::
+:::solución
+$(3.5-1.568)/2.5=0.77$.
+:::
+### ¿A cuál le crees más?
+El estudio A da 8 puntos con quiebre de 0.4. El B, 3 puntos con quiebre de 2. ¿Qué concluyes?
+:::opciones
+- Que el signo de B es más confiable, aunque su efecto sea menor :: Correcto. El tamaño y la firmeza son cosas distintas.
+- Que A es mejor, porque el efecto es mayor :: Un desvío de menos de la mitad de lo ya visto lo borra.
+- Que A no tiene efecto :: Frágil no quiere decir cero.
+:::
+:::pista
+¿Qué mide el quiebre?
+:::
+:::solución
+La primera.
+:::
+
+## Cuándo no vale
+- **Esta cuenta es la versión simple.** Trata a $\delta$ como si se conociera, y también tiene error. El paquete HonestDiD lo toma en cuenta y deja que el desvío crezca con los años.
+- **Con muy pocos años previos,** $\delta$ sale chico porque hubo pocas ocasiones de ver un salto.
+- **La idea sirve fuera de aquí.** Para una regresión: ¿qué tan fuerte tendría que ser lo que omití?
+
+## En R
+```r
+quiebre <- function(efecto, ee, salto) (abs(efecto) - 1.96 * ee) / salto
+quiebre(5, 1, 2)                       # 1.52
+
+library(HonestDiD)                     # la versión completa
+```
+
+## Para el informe
+"El resultado se mantiene si, después del programa, las tendencias se desviaron hasta 1.5 veces la mayor desviación observada en los años previos."
+
+## Dónde leerlo
+La <a href="https://arxiv.org/pdf/2503.13323v3" target="_blank" rel="noreferrer">guía de Baker y otros</a> resume el método de Rambachan y Roth. El caso de <a href="https://bettercarenetwork.org/sites/default/files/2026-01/peru_cash_transfer_punishment.pdf" target="_blank" rel="noreferrer">Juntos</a> lo aplica.

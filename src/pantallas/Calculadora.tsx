@@ -122,6 +122,13 @@ export const CUENTAS: Record<string, Cuenta> = {
     const g = a ** 2 / (a ** 2 + e ** 2);
     return { valor: num(g * y + (1 - g) * m), dice: `La encuesta pesa ${fijo(100 * g, 0)} %. El error baja de ${num(e)} a ${num(Math.sqrt(g) * e)}.` };
   } },
+  did: { campos: [["a", "Con programa, antes", "46"], ["b", "Con programa, después", "58"], ["c", "Sin programa, antes", "50"], ["d", "Sin programa, después", "55"]], hace: ({ a, b, c, d }) => ({ valor: num(b - a - (d - c)), dice: `Es el efecto, si los cambios sin programa habrían sido iguales. Un grupo cambió ${num(b - a)} y el otro, ${num(d - c)}.${c > 0 && a > 0 ? ` Suponiendo el mismo cambio en porcentaje, daría ${num(b - (a * d) / c)}.` : ""}` }) },
+  prohibidas: { campos: [["a", "Temprana, primer año", "2"], ["b", "Temprana, segundo año", "6"], ["c", "Tardía, primer año", "2"]], hace: ({ a, b, c }) => ({ valor: num(a + (c - b) / 2), dice: `Es lo que da la regresión habitual con esos tres efectos. Su promedio es ${num((a + b + c) / 3)}. La comparación permitida da ${num(a)} y la prohibida, ${num(c - (b - a))}.` }) },
+  aguanta: { campos: [["e", "Efecto", "5"], ["s", "Error estándar", "1"], ["d", "Mayor salto previo", "2"]], hace: ({ e, s, d }) => {
+    if (!(s > 0 && d > 0)) return "El error y el salto deben ser mayores que cero.";
+    const q = (Math.abs(e) - 1.96 * s) / d;
+    return q <= 0 ? { valor: "0", dice: "Ya con tendencias paralelas el intervalo contiene el cero." } : { valor: num(q), dice: "Es el valor de quiebre: cuántas veces el peor salto previo tendría que torcerse la tendencia para que el intervalo toque el cero." };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);
