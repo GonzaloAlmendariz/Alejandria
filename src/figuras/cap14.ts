@@ -1,5 +1,5 @@
 import { azar, fijo, media, normal, num, S2, suma, Sxy, type Azar } from "../comun/numeros";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, flecha, lin, mando, montana, quebrada, real, rec, svg, txt, type Figura } from "./kit";
+import { apunta, boton, C, circ, dice, el, elige, fila, filete, flecha, lin, mando, montana, quebrada, real, rec, recuerda, svg, txt, type Figura } from "./kit";
 
 const FINO = 'stroke="rgba(22,25,31,.6)" stroke-width="1"', CORTADA = 'stroke-dasharray="8 7"';
 
@@ -122,16 +122,30 @@ export const emparejar: Figura = (c) => {
 export const mita: Figura = (c) => {
   let suav = 3, sem = 1;
   const F = 14, K = 20, s = svg(c.raiz, "Mapa de 280 pueblos con una frontera vertical en el medio"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  const mapa = (r: Azar) => { let z = [...Array(F * K)].map(() => normal(r)); for (let v = 0; v < suav; v++) z = z.map((_, i) => { const y = Math.floor(i / K), x = i % K, l = [z[i]]; if (y) l.push(z[i - K]); if (y < F - 1) l.push(z[i + K]); if (x) l.push(z[i - 1]); if (x < K - 1) l.push(z[i + 1]); return media(l); }); const m = media(z), d = Math.sqrt(S2(z)); return z.map((v) => (v - m) / d); };
-  const t = (z: number[]) => { const a = z.filter((_, i) => i % K < K / 2), b = z.filter((_, i) => i % K >= K / 2); return (media(a) - media(b)) / Math.sqrt(S2(a) / a.length + S2(b) / b.length); };
+  // Se repite 150 veces por cada posición del mando: va con listas de números fijas y sin copias.
+  const M = F * K, vecinos = Array.from({ length: M }, (_, i) => [i, i - K, i + K, i % K ? i - 1 : -1, i % K < K - 1 ? i + 1 : -1].filter((q) => q >= 0 && q < M));
+  const mapa = (r: Azar) => {
+    let z = new Float64Array(M), w = new Float64Array(M), m = 0, d = 0;
+    for (let i = 0; i < M; i++) z[i] = normal(r);
+    for (let v = 0; v < suav; v++) { for (let i = 0; i < M; i++) { const l = vecinos[i]; let a = 0; for (let q = 0; q < l.length; q++) a += z[l[q]]; w[i] = a / l.length; } [z, w] = [w, z]; }
+    for (const v of z) m += v / M;
+    for (const v of z) d += (v - m) ** 2 / (M - 1);
+    return z.map((v) => (v - m) / Math.sqrt(d));
+  };
+  const t = (z: Float64Array) => {
+    const m = [0, 0], d = [0, 0], n = M / 2, lado = (i: number) => (i % K < K / 2 ? 0 : 1);
+    for (let i = 0; i < M; i++) m[lado(i)] += z[i] / n;
+    for (let i = 0; i < M; i++) d[lado(i)] += (z[i] - m[lado(i)]) ** 2 / (n - 1);
+    return (m[0] - m[1]) / Math.sqrt(d[0] / n + d[1] / n);
+  };
   let falsa = 0;
-  const cuenta = () => { const r = azar(500 + suav); falsa = [...Array(150)].filter(() => Math.abs(t(mapa(r))) > 1.96).length / 150; };
+  const falsas = recuerda<number>(), cuenta = () => { falsa = falsas(String(suav), () => { const r = azar(500 + suav); return [...Array(150)].filter(() => Math.abs(t(mapa(r))) > 1.96).length / 150; }); };
   mando(g, { rotulo: "Cuánto se parecen los vecinos", min: 0, max: 6, paso: 1, valor: suav, alMover: (v) => { suav = v; cuenta(); pinta(); } });
   boton(fila(c.raiz), "Otro mapa", () => { sem++; pinta(); }, true);
   const T = ["#ffffff", "#d3ddf0", "#9fb6df", "#5f84c6", C.estimacion];
   const pinta = () => {
     const z = mapa(azar(sem * 13 + 1)), W = s.ancho(), u = W / K, H = u * F + 40, q = t(z);
-    s.pon(W, H, z.map((v, i) => rec((i % K) * u + 0.5, Math.floor(i / K) * u + 37, u - 1, u - 1, T[Math.max(0, Math.min(4, Math.floor(v / 0.8 + 2.5)))])).join("") + real([W / 2, 34], [W / 2, H], 4) + apunta([W / 2 - 24, 16], [W / 2 - 6, 30], W < 560 ? ["no hizo nada"] : ["esta frontera no hizo nada"], { a: "end", curva: 0.04 }));
+    s.pon(W, H, [...z].map((v, i) => rec((i % K) * u + 0.5, Math.floor(i / K) * u + 37, u - 1, u - 1, T[Math.max(0, Math.min(4, Math.floor(v / 0.8 + 2.5)))])).join("") + real([W / 2, 34], [W / 2, H], 4) + apunta([W / 2 - 24, 16], [W / 2 - 6, 30], W < 560 ? ["no hizo nada"] : ["esta frontera no hizo nada"], { a: "end", curva: 0.04 }));
     nota.textContent = `Más azul, más consumo. La frontera no hizo nada. En este mapa el cociente t es ${fijo(Math.abs(q), 1)}: ${Math.abs(q) > 1.96 ? "parece un efecto claro." : "no llama la atención."} De 150 mapas así, el ${Math.round(falsa * 100)} % "encuentra" un efecto con el error común.`;
   };
   cuenta(); c.dibuja(pinta);

@@ -1,4 +1,4 @@
-import { azar, fijo, media, normal, num, Phi } from "../comun/numeros";
+import { azar, fijo, normal, num, Phi } from "../comun/numeros";
 import { anima, boton, C, circ, dice, el, elige, fila, filete, flechita, lin, mando, pol, quebrada, quieto, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 import { conNotas } from "./notas";
 import { plano } from "./plano";
@@ -51,8 +51,8 @@ export const buenEstimador: Figura = (c) => {
   const s = svg(c.raiz, "Cuatro montañas de estimaciones alrededor del valor real"), nota = dice(c.raiz);
   mando(c.raiz, { rotulo: "Tamaño de la muestra", min: 0, max: 4, paso: 1, valor: i, formato: (v) => String(NN[v]), alMover: (v) => { i = v; pinta(); } });
   const mem: Record<string, number[][]> = {}, saca = () => (mem[pob + i] ??= (() => {
-    const r = azar(200 + i), n = NN[i], S: number[][] = [[], [], [], []];
-    for (let k = 0; k < R; k++) { const y = [...Array(n)].map(() => { const z = normal(r); return pob === "normal" ? 20 + 6 * z : 20 + (6 * z) / Math.sqrt(-Math.log(1 - r())); }), o = [...y].sort((a, b) => a - b), m = media(y); S[0].push(y[0]); S[1].push(m); S[2].push(n % 2 ? o[(n - 1) / 2] : (o[n / 2 - 1] + o[n / 2]) / 2); S[3].push(m * 0.85); }
+    const r = azar(200 + i), n = NN[i], S: number[][] = [[], [], [], []], y = new Float64Array(n);
+    for (let k = 0; k < R; k++) { let t = 0; for (let q = 0; q < n; q++) { const z = normal(r); y[q] = pob === "normal" ? 20 + 6 * z : 20 + (6 * z) / Math.sqrt(-Math.log(1 - r())); t += y[q]; } S[0].push(y[0]); const o = y.sort(), m = t / n; S[1].push(m); S[2].push(n % 2 ? o[(n - 1) / 2] : (o[n / 2 - 1] + o[n / 2]) / 2); S[3].push(m * 0.85); }
     return S;
   })());
   const pinta = () => {

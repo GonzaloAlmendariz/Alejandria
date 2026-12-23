@@ -1,6 +1,6 @@
 import { azar, fijo, normal, num } from "../comun/numeros";
 import { propios as propiosDe } from "../comun/algebra";
-import { anima, boton, C, circ, dice, el, elige, fila, filete, flecha, lin, mando, pol, quebrada, quieto, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, boton, C, circ, dice, el, elige, fila, filete, flecha, lin, mando, pol, quebrada, quieto, real, rec, recuerda, svg, txt, type Figura, type P2 } from "./kit";
 import { espacio3d, pun, type V3 } from "./espacio";
 import { conNotas, encima } from "./notas";
 
@@ -101,12 +101,15 @@ export const svd: Figura = (c) => {
   }));
   const T = img[0].map((_, i) => img[0].map((_, j) => img.reduce((s, f) => s + f[i] * f[j], 0))), { l, v } = propiosDe(T), d = l.map((x) => Math.sqrt(Math.max(0, x))), pes = img.map((f) => v.map((w) => pun(f, w))), tot = l.reduce((a, b) => a + Math.max(0, b), 0);
   let k = 2;
+  /** Las 784 casillas como una sola imagen, a 20 puntos por casilla para que los bordes queden nítidos. */
+  const foto = (X: number[][]) => { const e = document.createElement("canvas"), t = e.getContext("2d")!; e.width = e.height = N * 20; X.forEach((f, i) => f.forEach((a, j) => { const g = Math.round(255 * Math.max(0, Math.min(1, a))); t.fillStyle = `rgb(${g},${g},${g})`; t.fillRect(j * 20, i * 20, 20, 20); })); return e.toDataURL(); };
+  const original = foto(img), fotos = recuerda<string>();
   const s = svg(c.raiz, "Un faro hecho de 784 casillas, rehecho con unas pocas capas, y el peso de cada capa"), nota = dice(c.raiz);
   mando(c.raiz, { rotulo: "Capas que guardas", min: 1, max: 14, paso: 1, valor: k, alMover: (n) => { k = n; pinta(); } });
   const pinta = () => {
-    const W = s.ancho(), z = Math.min((W - 16) / 2, 250), q = z / N, cas = (X: number[][], x0: number) => X.map((f, i) => f.map((a, j) => { const g = Math.round(255 * Math.max(0, Math.min(1, a))); return `<rect x="${(x0 + j * q).toFixed(2)}" y="${(i * q).toFixed(2)}" width="${(q + 0.4).toFixed(2)}" height="${(q + 0.4).toFixed(2)}" fill="rgb(${g},${g},${g})"/>`; }).join("")).join("");
-    const R = pes.map((p) => img[0].map((_, j) => { let t = 0; for (let m = 0; m < k; m++) t += p[m] * v[m][j]; return t; })), H = z + 118, w = Math.min(2 * z + 16, W) / 14, base = z + 100;
-    const D = conNotas(W, H, cas(img, 0) + cas(R, z + 16) + txt(0, z + 20, "original", { t: 14 }) + txt(z + 16, z + 20, `con ${k} ${k === 1 ? "capa" : "capas"}`, { t: 14 }) + d.slice(0, 14).map((x, i) => rec(i * w + 2, base - Math.max(1.5, (x / d[0]) * 66), w - 4, Math.max(1.5, (x / d[0]) * 66), i < k ? C.estimacion : "#fff", i < k ? "" : filete)).join("") + lin([0, base], [14 * w, base], C.tinta, 2), { arriba: [{ q: [z / 2, 0], t: "el faro completo" }, { q: [z * 1.5 + 16, 0], t: k === 1 ? "una sola capa: puras rayas" : k < 5 ? "ya se reconoce con pocas capas" : "casi no se nota lo que falta" }], abajo: [{ q: [(k / 2) * w, base], t: "las capas que guardas" }, k < 13 && { q: [((k + 14) / 2) * w, base], t: "las que botas pesan poco" }] });
+    const W = s.ancho(), z = Math.min((W - 16) / 2, 250), cas = (foto: string, x0: number) => `<image href="${foto}" x="${x0}" y="0" width="${z}" height="${z}"/>`;
+    const rehecho = fotos(String(k), () => foto(pes.map((p) => img[0].map((_, j) => { let t = 0; for (let m = 0; m < k; m++) t += p[m] * v[m][j]; return t; })))), H = z + 118, w = Math.min(2 * z + 16, W) / 14, base = z + 100;
+    const D = conNotas(W, H, cas(original, 0) + cas(rehecho, z + 16) + txt(0, z + 20, "original", { t: 14 }) + txt(z + 16, z + 20, `con ${k} ${k === 1 ? "capa" : "capas"}`, { t: 14 }) + d.slice(0, 14).map((x, i) => rec(i * w + 2, base - Math.max(1.5, (x / d[0]) * 66), w - 4, Math.max(1.5, (x / d[0]) * 66), i < k ? C.estimacion : "#fff", i < k ? "" : filete)).join("") + lin([0, base], [14 * w, base], C.tinta, 2), { arriba: [{ q: [z / 2, 0], t: "el faro completo" }, { q: [z * 1.5 + 16, 0], t: k === 1 ? "una sola capa: puras rayas" : k < 5 ? "ya se reconoce con pocas capas" : "casi no se nota lo que falta" }], abajo: [{ q: [(k / 2) * w, base], t: "las capas que guardas" }, k < 13 && { q: [((k + 14) / 2) * w, base], t: "las que botas pesan poco" }] });
     s.pon(W, D.H, D.s);
     nota.textContent = `Guardas ${k * (2 * N + 1)} números en vez de 784, y conservas ${fijo((100 * l.slice(0, k).reduce((a, b) => a + b, 0)) / tot, 1)} % de la suma de cuadrados. Las barras son los valores singulares: los primeros llevan casi todo.`;
   };

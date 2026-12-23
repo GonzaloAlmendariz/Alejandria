@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, sortea, suma, type Azar } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, MU, PARADAS, TODOS } from "./ciudad3d";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, montana, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, montana, quebrada, real, rec, recuerda, svg, txt, type Figura, type P2 } from "./kit";
 
 const Y = PARADAS.mezclados;
 
@@ -12,10 +12,20 @@ export const noResponde: Figura = (c) => {
   elige(c.raiz, [[100, "100 sorteados"], [400, "400 sorteados"]], n, (v) => { n = v; pinta(); }, "Tamaño");
   elige(c.raiz, [["no", "Sin ajustar"], ["si", "Ajustado por distrito"]], "no", (v) => { aj = v === "si"; pinta(); }, "Pesos");
   boton(fila(c.raiz), "Otra encuesta", () => { sem++; pinta(); }, true);
+  // Quiénes salen sorteados y con qué suerte no depende de los mandos de abajo: solo se saca una vez por tamaño.
+  const sorteadas = recuerda<{ i: number; u: number }[][]>(), barrio = new Int8Array(900);
+  DISTRITOS.forEach((d, h) => d.forEach((i) => { barrio[i] = h; }));
   const pinta = () => {
     const fi = Y.map((v) => 1 / (1 + Math.exp((k * (v - MU)) / 9 - 0.3))), encuesta = (r: Azar) => sortea(TODOS, n, r).filter((i) => r() < fi[i]);
-    const est = (z: number[]) => { if (!aj) return media(z.map((i) => Y[i])); const q = new Set(z), m = DISTRITOS.map((d) => d.filter((i) => q.has(i))).map((a, h) => [a.length ? media(a.map((i) => Y[i])) : NaN, DISTRITOS[h].length]).filter(([a]) => !Number.isNaN(a)); return suma(m.map(([a, w]) => a * w)) / suma(m.map(([, w]) => w)); };
-    const r = azar(8), v = [...Array(500)].map(() => est(encuesta(r))), cruda = (d: number[]) => suma(d.map((i) => fi[i] * Y[i])) / suma(d.map((i) => fi[i])), va = aj ? suma(DISTRITOS.map((d) => d.length * cruda(d))) / 900 : cruda(TODOS), z = encuesta(azar(sem * 31)), W = s.ancho(), H = 236, lo = 13, hi = 28, X = (x: number) => ((x - lo) / (hi - lo)) * W, cas = Math.round(W / 7), pila = Array<number>(cas).fill(0);
+    const est = (l: { i: number; u: number }[]) => {
+      const S = [0, 0, 0, 0], C = [0, 0, 0, 0];
+      for (const { i, u } of l) if (u < fi[i]) { S[barrio[i]] += Y[i]; C[barrio[i]]++; }
+      if (!aj) return suma(S) / suma(C);
+      let a = 0, w = 0;
+      S.forEach((x, h) => { if (C[h]) { a += (DISTRITOS[h].length * x) / C[h]; w += DISTRITOS[h].length; } });
+      return a / w;
+    };
+    const v = sorteadas(String(n), () => { const r = azar(8); return [...Array(500)].map(() => sortea(TODOS, n, r).map((i) => ({ i, u: r() }))); }).map(est), cruda = (d: number[]) => suma(d.map((i) => fi[i] * Y[i])) / suma(d.map((i) => fi[i])), va = aj ? suma(DISTRITOS.map((d) => d.length * cruda(d))) / 900 : cruda(TODOS), z = encuesta(azar(sem * 31)), W = s.ancho(), H = 236, lo = 13, hi = 28, X = (x: number) => ((x - lo) / (hi - lo)) * W, cas = Math.round(W / 7), pila = Array<number>(cas).fill(0);
     for (const x of v) pila[Math.max(0, Math.min(cas - 1, Math.floor((X(x) / W) * cas)))]++;
     const cima = Math.max(...pila), alto = H - 28 - (126 * cima) / Math.max(60, cima);
     ciudad.pon(z, Y);
