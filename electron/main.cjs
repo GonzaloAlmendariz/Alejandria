@@ -1,10 +1,12 @@
 "use strict";
 
+const { spawn } = require("node:child_process");
 const { app, BrowserWindow, Menu, dialog, ipcMain, protocol, session, shell } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 const politica = require("./politica.cjs");
 const { carpetaSugerida, creaAlmacen } = require("./avance.cjs");
+const ipad = require("./ipad.cjs");
 
 const { ESQUEMA, ANFITRION } = politica;
 const DEV = politica.servidorDev(process.env, app.isPackaged);
@@ -17,7 +19,7 @@ app.userAgentFallback = app.userAgentFallback.replaceAll(/[^\x20-\x7e]+/g, "i");
 
 protocol.registerSchemesAsPrivileged([{ scheme: ESQUEMA, privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: false } }]);
 
-const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json; charset=utf-8" };
+const { TIPOS } = ipad;
 let ventana = null;
 let almacen = null;
 const confiable = (url) => politica.esConfiable(url, DEV);
@@ -33,13 +35,55 @@ function rutaDe(url) {
 }
 
 const rutaAjustes = () => path.join(app.getPath("userData"), "ajustes.json");
+function ajustes() { try { return JSON.parse(fs.readFileSync(rutaAjustes(), "utf8")); } catch { return {}; /* todavía no hay */ } }
+const ajusta = (cambio) => fs.writeFileSync(rutaAjustes(), JSON.stringify({ ...ajustes(), ...cambio }, null, 2));
 
 function abreAlmacen() {
-  let carpeta = politica.carpetaDePrueba(process.env, app.isPackaged);
-  if (!carpeta) {
-    try { carpeta = JSON.parse(fs.readFileSync(rutaAjustes(), "utf8")).carpeta; } catch { /* todavía no hay ajustes */ }
-  }
+  const carpeta = politica.carpetaDePrueba(process.env, app.isPackaged) || ajustes().carpeta;
   almacen = creaAlmacen({ carpeta: carpeta || carpetaSugerida(), espejo: path.join(app.getPath("userData"), "avance") });
+}
+
+/* El iPad: un servidor que solo oye en esta Mac y Tailscale delante. */
+let servidor = null;
+let activando = "";
+let problemaIpad = "";
+const estadoIpad = () => ({ hay: Boolean(ipad.buscaPrograma()), activo: Boolean(ajustes().ipad && servidor), activando, direccion: ajustes().ipad ? `https://${ajustes().ipad.anfitrion}/` : "", dueno: ajustes().ipad?.dueno ?? "", problema: problemaIpad });
+
+/** En la versión de desarrollo la ventana usa Vite, así que lo que recibe el iPad se construye aparte. */
+function construyeParaIpad() {
+  const raiz = app.getAppPath();
+  if (!DEV) return Promise.resolve(path.join(raiz, "dist"));
+  const sale = path.join(raiz, ".ipad");
+  return new Promise((listo, falla) => {
+    const p = spawn(process.execPath, [path.join(raiz, "node_modules/vite/bin/vite.js"), "build", "--outDir", sale, "--emptyOutDir"], { cwd: raiz, env: { ...process.env, ELECTRON_RUN_AS_NODE: "1" }, stdio: ["ignore", "ignore", "inherit"] });
+    p.on("error", falla);
+    p.on("exit", (codigo) => (codigo ? falla(new Error("No se pudo preparar la versión del iPad.")) : listo(sale)));
+  });
+}
+
+async function enciendeIpad() {
+  if (servidor) return;
+  const raiz = await construyeParaIpad();
+  const s = ipad.creaServidor({ raiz, almacen: () => almacen, acceso: () => ajustes().ipad, alGuardar: () => ventana?.webContents.send("avance:cambio") });
+  await new Promise((listo, falla) => {
+    s.once("error", (e) => falla(e.code === "EADDRINUSE" ? new Error(`Otro programa usa el puerto ${ipad.PUERTO} de esta Mac.`) : e));
+    s.listen(ipad.PUERTO, "127.0.0.1", listo);
+  });
+  servidor = s;
+}
+function apagaServidor() { servidor?.close(); servidor?.closeAllConnections(); servidor = null; }
+
+/** Al abrir la app: enciende lo que ya estaba activado y avisa si Tailscale cambió por su cuenta. */
+async function retomaIpad() {
+  const acceso = ajustes().ipad;
+  if (!acceso) return;
+  try {
+    await enciendeIpad();
+    const programa = ipad.buscaPrograma();
+    if (!programa) throw new Error("Tailscale ya no está instalado en esta Mac.");
+    const r = await ipad.revisa(programa);
+    if (!r.nuestro || ipad.sitio(r.nombre, r.nuestro) !== acceso.anfitrion || r.dueno !== acceso.dueno) throw new Error("La dirección cambió en Tailscale. Vuelve a activar el acceso.");
+  } catch (e) { problemaIpad = e.message; }
 }
 
 function puente(canal, accion) {
@@ -57,8 +101,30 @@ function instalaPuentes() {
     const r = await dialog.showOpenDialog(ventana, { title: "Carpeta del avance", buttonLabel: "Guardar aquí", properties: ["openDirectory", "createDirectory"] });
     if (r.canceled || !r.filePaths[0]) return almacen.leer();
     const leido = almacen.mudar(r.filePaths[0]);
-    fs.writeFileSync(rutaAjustes(), JSON.stringify({ carpeta: r.filePaths[0] }, null, 2));
+    ajusta({ carpeta: r.filePaths[0] });
     return leido;
+  });
+  puente("ipad:estado", estadoIpad);
+  puente("ipad:activar", async () => {
+    if (activando) return estadoIpad();
+    const programa = ipad.buscaPrograma();
+    if (!programa) throw new Error("Falta instalar Tailscale en esta Mac.");
+    activando = "conectando";
+    try {
+      await enciendeIpad();
+      const acceso = await ipad.publica(programa, (url) => { activando = "permiso"; afuera(url); });
+      ajusta({ ipad: acceso });
+      problemaIpad = "";
+    } catch (e) { if (!ajustes().ipad) apagaServidor(); throw e; } finally { activando = ""; }
+    return estadoIpad();
+  });
+  puente("ipad:apagar", async () => {
+    ajusta({ ipad: null }); // primero se cierra la puerta; después se le avisa a Tailscale
+    apagaServidor();
+    problemaIpad = "";
+    const programa = ipad.buscaPrograma();
+    if (programa) await ipad.retira(programa).catch(() => { /* sin servidor detrás, la dirección ya no abre nada */ });
+    return estadoIpad();
   });
 }
 
@@ -114,7 +180,7 @@ else {
   app.on("second-instance", () => { if (ventana) { if (ventana.isMinimized()) ventana.restore(); ventana.focus(); } });
   app.whenReady().then(async () => {
     if (!app.isPackaged && process.platform === "darwin") app.dock?.setIcon(path.join(__dirname, "assets", "Alejandria-1024.png"));
-    session.defaultSession.setPermissionRequestHandler((_w, _p, responde) => responde(false));
+    session.defaultSession.setPermissionRequestHandler((_w, permiso, responde) => responde(permiso === "clipboard-sanitized-write")); // solo los botones de copiar
     abreAlmacen();
     instalaPuentes();
     menu();
@@ -124,6 +190,7 @@ else {
       try { return new Response(await fs.promises.readFile(ruta), { headers: { "Content-Type": TIPOS[path.extname(ruta)] ?? "application/octet-stream" } }); } catch { return new Response("No existe", { status: 404 }); }
     });
     await abreVentana();
+    void retomaIpad();
     app.on("activate", () => { if (!BrowserWindow.getAllWindows().length) void abreVentana(); });
   }).catch((e) => { console.error(e); if (HUMO) terminaHumo({ mensaje: String(e) }, 1); else app.quit(); });
   app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });

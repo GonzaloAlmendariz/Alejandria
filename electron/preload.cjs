@@ -9,4 +9,10 @@ contextBridge.exposeInMainWorld("alejandriaEscritorio", Object.freeze({
   guardar: (eventos) => ipcRenderer.invoke("avance:guardar", eventos),
   elegir: () => ipcRenderer.invoke("avance:elegir"),
   mostrar: () => ipcRenderer.invoke("avance:mostrar"),
+  alCambiar: (avisa) => { ipcRenderer.on("avance:cambio", () => avisa()); },
+  ipad: Object.freeze({
+    estado: () => ipcRenderer.invoke("ipad:estado"),
+    activar: () => ipcRenderer.invoke("ipad:activar"),
+    apagar: () => ipcRenderer.invoke("ipad:apagar"),
+  }),
 }));

@@ -62,8 +62,8 @@ $$\begin{aligned}&\n{1}{E[Y\mid D=1]-E[Y\mid D=0]}\\&\quad=\n{2}{\text{ATT}}+\n{
 ### c. Si mides lo que importa
 Cuando $B(x)=0$ para todo $x$,
 :::anota
-$$\text{ATT}=\n{1}{\sum_x}\n{2}{P(x\mid D=1)}\,\bigl[\n{3}{\bar Y_1(x)-\bar Y_0(x)}\bigr]$$
-1 abajo | suma grupo por grupo de parecidos
+$$\begin{aligned}\text{ATT}&=\n{1}{\sum_x}\n{2}{P(x\mid D=1)}\\&\qquad\times\bigl[\n{3}{\bar Y_1(x)-\bar Y_0(x)}\bigr]\end{aligned}$$
+1 arriba | suma grupo por grupo de parecidos
 2 arriba | qué parte de los que recibieron son así
 3 abajo | la diferencia dentro del grupo
 :::

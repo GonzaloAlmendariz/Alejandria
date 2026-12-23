@@ -29,7 +29,7 @@ export const replicas: Figura = (c) => {
   const s = svg(c.raiz, "Cuatro aulas y el resultado al quitar cada una"), nota = dice(c.raiz);
   const pinta = () => {
     const W = s.ancho(), w = W / 4, u = Math.min(16, (w - 14) / 6), H = 300, X = (p: number) => ((p - 0.5) / 0.18) * (W - 40) + 20;
-    const aulas = m.map((n, g) => `<g opacity="${sin === g + 1 ? 0.18 : 1}">${[...Array(n).keys()].map((k) => rec(g * w + 5 + (k % 6) * u, 30 + Math.floor(k / 6) * u, u - 2, u - 2, k < si[g] ? C.muestra : C.poblacion)).join("")}${txt(g * w + 5, 18, w > 100 ? `Aula ${g + 1}: ${si[g]} de ${n}` : `${si[g]} de ${n}`, { t: 14, w: 600 })}</g>`).join("");
+    const aulas = m.map((n, g) => `<g opacity="${sin === g + 1 ? 0.18 : 1}">${[...Array(n).keys()].map((k) => rec(g * w + 5 + (k % 6) * u, 30 + Math.floor(k / 6) * u, u - 2, u - 2, k < si[g] ? C.muestra : C.poblacion)).join("")}${txt(g * w + 5, 18, w > 118 ? `Aula ${g + 1}: ${si[g]} de ${n}` : `${si[g]} de ${n}`, { t: 14, w: 600 })}</g>`).join("");
     const y = 214, marcas = rep.map((p, g) => (sin === 0 || sin === g + 1 ? lin([X(th), y - 18 - g * 16], [X(p), y - 18 - g * 16], C.estimacion, 5) + circ(X(p), y - 18 - g * 16, 6, C.estimacion) : "")).join("");
     s.pon(W, H, aulas + lin([20, y], [W - 20, y]) + marcas + lin([X(th), y - 80], [X(th), y + 8], C.tinta, 3) + [0.5, 0.55, 0.6, 0.65].map((p) => txt(X(p), y + 26, `${Math.round(p * 100)} %`, { a: "middle" })).join("") + txt(X(th), y + 50, "con todas", { a: "middle", w: 600 }));
     const g = sin - 1;
