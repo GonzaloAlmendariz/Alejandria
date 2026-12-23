@@ -90,8 +90,8 @@ const pares = (w: number, q: number[]) => {
   for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * cel, a = Y(q[2 * i]), b = Y(q[2 * i + 1]); d += rec(x - 9, a, 18, b - a, "var(--marcador)") + circ(x, a, 8, C.muestra, 'stroke="currentColor" stroke-width="2"') + circ(x, b, 8, C.poblacion, filete) + txt(x, base + 22, `aula ${i + 1}`, { a: "middle", t: 14, color: "currentColor" }); }
   const X = (i: number) => x0 + (i + 0.5) * cel;
   d += apunta([W - 4, 18], [X(alto) + 12, Y(q[2 * alto]) - 6], corta ? ["aula entusiasta:", "suben los dos"] : ["aula entusiasta: suben los dos"], { a: "end", curva: -0.1 }) + apunta([Math.max(corta ? 62 : 130, X(bajo)), 60], [X(bajo), Y(q[2 * bajo]) - 12], corta ? ["aula apática:", "bajan los dos"] : ["aula apática: bajan los dos"]);
-  d += apunta([(X(1) + X(2)) / 2, base + 66], [X(2) - 13, Y((q[4] + q[5]) / 2)], [`la distancia es siempre ${num(q[0] - q[1])}: esa no baila`], { debajo: true, curva: 0.1 });
-  return lienzo(w, base + 84, "Cinco aulas. En cada una, el punto negro son las mujeres y el blanco los varones. Suben y bajan juntos, y la distancia entre los dos no cambia.", d);
+  d += apunta([(X(1) + X(2)) / 2, base + 66], [X(2) - 13, Y((q[4] + q[5]) / 2)], corta ? [`la distancia es siempre ${num(q[0] - q[1])}:`, "esa no baila"] : [`la distancia es siempre ${num(q[0] - q[1])}: esa no baila`], { debajo: true, curva: 0.1 });
+  return lienzo(w, base + (corta ? 104 : 84), "Cinco aulas. En cada una, el punto negro son las mujeres y el blanco los varones. Suben y bajan juntos, y la distancia entre los dos no cambia.", d);
 };
 
 /** Casas con la puerta más o menos abierta: el ancho negro es qué tan seguido contestan. */

@@ -97,10 +97,13 @@ $2\cdot16-20=12$. Los productos son $3,3,3,3$.
 ### 3. Pasar a promedios
 Son $C$ manzanas de $B$ casas, y cada casa tiene $B-1$ vecinas:
 :::anota
-$$\text{ICC}=\frac{\bigl(B\,\text{SC}_{\text{entre}}-\text{SC}_{\text{total}}\bigr)/\n{1}{CB(B-1)}}{\text{SC}_{\text{total}}/\n{2}{CB}}=\frac{B\,\text{SC}_{\text{entre}}-\text{SC}_{\text{total}}}{\n{3}{(B-1)}\,\text{SC}_{\text{total}}}$$
+$$\text{ICC}=\frac{\bigl(B\,\text{SC}_{\text{entre}}-\text{SC}_{\text{total}}\bigr)/\n{1}{CB(B-1)}}{\text{SC}_{\text{total}}/\n{2}{CB}}$$
 1 arriba | cuántas parejas hay
 2 abajo | cuántas casas hay
-3 abajo | $CB$ se cancela y solo queda esto
+:::
+:::anota
+$$\text{ICC}=\frac{B\,\text{SC}_{\text{entre}}-\text{SC}_{\text{total}}}{\n{1}{(B-1)}\,\text{SC}_{\text{total}}}$$
+1 abajo | $CB$ se cancela y solo queda esto
 :::
 Despeja $\text{SC}_{\text{entre}}/\text{SC}_{\text{total}}$ y sale **(c)**.
 :::cuenta En las cuatro casas
