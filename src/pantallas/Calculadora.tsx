@@ -53,6 +53,17 @@ export const CUENTAS: Record<string, Cuenta> = {
     const e = Math.sqrt(S2(z) / z.length), m = media(z), q = tCuantil(0.975, z.length - 1);
     return { valor: num(e), dice: `Es el error estándar. La estimación es ${num(m)}. Con ${z.length - 1} grados de libertad el corte es ${fijo(q, 2)}, y el intervalo al 95 % va de ${num(m - q * e)} a ${num(m + q * e)}.` };
   } },
+  calibracion: { campos: [["a", "Peso total: mujeres en A", "400"], ["b", "Mujeres en B", "200"], ["c", "Hombres en A", "300"], ["d", "Hombres en B", "100"], ["f", "Total real de mujeres", "500"], ["g", "Total real en A", "600"], ["p", "Población", "1000"]], hace: ({ a, b, c, d, f, g, p }) => {
+    if (!(Math.min(a, b, c, d) > 0 && f > 0 && g > 0 && p > f && p > g)) return "Los cuatro grupos necesitan peso, y la población debe ser mayor que cada total.";
+    let w = [a, b, c, d];
+    for (let i = 0; i < 500; i++) {
+      const [m, h] = [f / (w[0] + w[1]), (p - f) / (w[2] + w[3])];
+      w = [w[0] * m, w[1] * m, w[2] * h, w[3] * h];
+      const [x, y] = [g / (w[0] + w[2]), (p - g) / (w[1] + w[3])];
+      w = [w[0] * x, w[1] * y, w[2] * x, w[3] * y];
+    }
+    return { valor: w.map((v) => fijo(v, 0)).join(", "), dice: `Son los cuatro grupos después del raking, en el mismo orden. Multiplica los pesos por ${[a, b, c, d].map((v, i) => fijo(w[i] / v, 3)).join(", ")}.` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);

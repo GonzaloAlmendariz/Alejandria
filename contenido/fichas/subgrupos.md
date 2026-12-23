@@ -4,7 +4,7 @@ simbolos: ["dᵢ"]
 alias: [subpoblación, subpoblaciones, dominio, dominios, subgrupo, filtrar la base, subset, analizar solo a mujeres, domain, subpop]
 preguntas: ["¿Puedo filtrar la base y quedarme solo con las mujeres?", "¿Por qué usar subset sobre el diseño y no sobre los datos?"]
 respuesta: "No borres a los demás. Un colegio sin nadie del subgrupo también es información: podría haberte salido con muchos."
-formula: 'z_g=\sum_{i\in g}w_i\,d_i\,y_i,\qquad d_i=\begin{cases}1&\text{está en el subgrupo}\\0&\text{no está}\end{cases}'
+formula: 'z_g=\sum_{i\in g}w_i\,d_i\,y_i'
 figura: subgrupos
 confunde:
   - [estratos, "En un estrato fijaste cuántas entrevistas hacer. En un subgrupo, ese número salió del azar."]

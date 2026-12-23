@@ -1,0 +1,93 @@
+import { azar, fijo, media, num, sortea, suma, type Azar } from "../comun/numeros";
+import { ciudad3d, DISTRITOS, MU, PARADAS, TODOS } from "./ciudad3d";
+import { boton, C, circ, dice, el, elige, fila, filete, lin, mando, montana, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+
+const Y = PARADAS.mezclados;
+
+/** Los que más gastan abren menos la puerta. */
+export const noResponde: Figura = (c) => {
+  let k = 1, n = 100, aj = false, sem = 1;
+  const ciudad = ciudad3d(c, "En negro, los hogares sorteados que contestaron."), s = svg(c.raiz, "Promedios de 500 encuestas y el valor real"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  mando(g, { rotulo: "Cuánto se esconde quien más gasta", min: 0, max: 2, paso: 0.1, valor: k, formato: (v) => (v ? fijo(v, 1) : "nada"), alMover: (v) => { k = v; pinta(); } });
+  elige(c.raiz, [[100, "100 sorteados"], [400, "400 sorteados"]], n, (v) => { n = v; pinta(); }, "Tamaño");
+  elige(c.raiz, [["no", "Sin ajustar"], ["si", "Ajustado por distrito"]], "no", (v) => { aj = v === "si"; pinta(); }, "Pesos");
+  boton(fila(c.raiz), "Otra encuesta", () => { sem++; pinta(); }, true);
+  const pinta = () => {
+    const fi = Y.map((v) => 1 / (1 + Math.exp((k * (v - MU)) / 9 - 0.3))), encuesta = (r: Azar) => sortea(TODOS, n, r).filter((i) => r() < fi[i]);
+    const est = (z: number[]) => { if (!aj) return media(z.map((i) => Y[i])); const q = new Set(z), m = DISTRITOS.map((d) => d.filter((i) => q.has(i))).map((a, h) => [a.length ? media(a.map((i) => Y[i])) : NaN, DISTRITOS[h].length]).filter(([a]) => !Number.isNaN(a)); return suma(m.map(([a, w]) => a * w)) / suma(m.map(([, w]) => w)); };
+    const r = azar(8), v = [...Array(500)].map(() => est(encuesta(r))), cruda = (d: number[]) => suma(d.map((i) => fi[i] * Y[i])) / suma(d.map((i) => fi[i])), va = aj ? suma(DISTRITOS.map((d) => d.length * cruda(d))) / 900 : cruda(TODOS), z = encuesta(azar(sem * 31)), W = s.ancho(), H = 180, lo = 13, hi = 28, X = (x: number) => ((x - lo) / (hi - lo)) * W;
+    ciudad.pon(z, Y);
+    s.pon(W, H, montana(v, { w: W, h: H, lo, hi, casillas: Math.round(W / 7), minimo: 60 }) + lin([0, H - 28], [W, H - 28]) + real([X(MU), 20], [X(MU), H - 28], 3) + [15, 20, 25].map((x) => txt(X(x), H - 6, x, { a: "middle" })).join(""));
+    const b = va - MU;
+    nota.textContent = `De ${n} sorteados contestaron ${z.length}. Los promedios se juntan alrededor de ${fijo(va, 1)}, y el real es ${fijo(MU, 1)}: un sesgo de ${num(b, 1)} soles. ${Math.abs(b) < 0.05 ? "Falta gente y no hay sesgo, porque contestar no depende del gasto." : aj ? "Ajustar por distrito quita una parte. Dentro de cada distrito, quien más gasta sigue abriendo menos." : n === 400 ? "Con más encuestas la montaña se angosta en el mismo lugar equivocado." : "El azar no lo va a compensar."}`;
+  };
+  c.dibuja(pinta);
+};
+
+/** Raking en una tabla de dos por dos. */
+export const calibracion: Figura = (c) => {
+  const D = [400, 200, 300, 100], NOM = ["Mujeres, sede A", "Mujeres, sede B", "Hombres, sede A", "Hombres, sede B"];
+  let w = [...D], pasos = 0;
+  const s = svg(c.raiz, "Cuatro grupos con área según lo que pesan"), nota = dice(c.raiz), f = fila(c.raiz);
+  const ajusta = (t: [number[], number][]) => { w = [...w]; for (const [k, meta] of t) { const a = meta / suma(k.map((i) => w[i])); k.forEach((i) => (w[i] *= a)); } pasos++; pinta(); };
+  boton(f, "Calzar el sexo", () => ajusta([[[0, 1], 500], [[2, 3], 500]]), true);
+  boton(f, "Calzar la sede", () => ajusta([[[0, 2], 600], [[1, 3], 400]]), true);
+  boton(f, "Empezar de nuevo", () => { w = [...D]; pasos = 0; pinta(); });
+  const pinta = () => {
+    const W = s.ancho(), T = Math.min(300, W * 0.72), x0 = (W - T) / 2, tot = suma(w), ok = (a: number, b: number) => Math.abs(a - b) < 0.5;
+    let o = "";
+    [[0, 1], [2, 3]].forEach(([a, b], f) => { const y = f ? 30 + ((w[0] + w[1]) / tot) * T : 30, h = ((w[a] + w[b]) / tot) * T, wa = (w[a] / (w[a] + w[b])) * T; o += rec(x0, y, wa, h, f ? "#fff" : C.muestra, filete) + rec(x0 + wa, y, T - wa, h, f ? C.poblacion : "#4a4f59", filete) + txt(x0 + wa / 2, y + h / 2 + 5, Math.round(w[a]), { a: "middle", w: 600, color: f ? C.tinta : "#fff" }) + txt(x0 + wa + (T - wa) / 2, y + h / 2 + 5, Math.round(w[b]), { a: "middle", w: 600, color: f ? C.tinta : "#fff" }); });
+    const filaT = (i: number, t: string, v: number, m: number) => { const y = 58 + T + i * 26; return txt(0, y, t, { w: 600 }) + txt(W * 0.62, y, `suma ${Math.round(v)}`, { a: "end" }) + txt(W, y, ok(v, m) ? `calza con ${m}` : `debe ser ${m}`, { a: "end", w: ok(v, m) ? 600 : 500 }); };
+    s.pon(W, T + 150, txt(x0, 18, "izquierda, sede A; derecha, sede B", { t: 14 }) + o + filaT(0, "Mujeres", w[0] + w[1], 500) + filaT(1, "Hombres", w[2] + w[3], 500) + filaT(2, "Sede A", w[0] + w[2], 600) + filaT(3, "Sede B", w[1] + w[3], 400));
+    const n = [40, 20, 30, 10], ne = tot ** 2 / suma(w.map((v, i) => (v * v) / n[i])), listo = ok(w[0] + w[1], 500) && ok(w[0] + w[2], 600);
+    nota.textContent = `${pasos === 0 ? "Son 100 encuestados que representan a 1000. Arriba, mujeres; abajo, hombres. Ningún total calza." : listo ? `Los cuatro totales calzan después de ${pasos} pasos.` : "Calzaste un lado y el otro se movió."} Peso por persona: ${NOM.map((t, i) => `${t}, ${fijo(w[i] / n[i], 1)}`).join("; ")}. Los 100 casos valen por ${Math.round(ne)}.`;
+  };
+  c.dibuja(pinta);
+};
+
+/** Doce alumnos matriculados en una o más de seis aulas. */
+export const variasAulas: Figura = (c) => {
+  const M = [[0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 5], [0, 2, 3, 4, 5], [1, 2, 3, 4], [0, 1, 4, 5], [0, 2, 4], [1, 3], [2, 5], [0], [3], [4], [1]], y = [1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0], pares: number[][] = [];
+  for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) pares.push([a, b]);
+  let par = [0, 3];
+  const r = azar(12), s = svg(c.raiz, "Doce alumnos en filas y seis aulas en columnas; en negro, los cuestionarios de las aulas sorteadas"), nota = dice(c.raiz);
+  boton(fila(c.raiz), "Sortear dos aulas", () => { par = pares[Math.floor(r() * 15)]; pinta(); }, true);
+  const est = (p: number[], rep: boolean) => { let a = 0, b = 0; M.forEach((l, i) => l.forEach((g) => { if (p.includes(g)) { const w = rep ? 1 / l.length : 1; a += w * y[i]; b += w; } })); return (100 * a) / b; };
+  const pinta = () => {
+    const W = s.ancho(), h = 24, x0 = 74, u = Math.min(52, (W - x0 - 78) / 6), xs = x0 + 6 * u + 10, tot = (rep: boolean) => { let a = 0, b = 0; M.forEach((l, i) => { a += (rep ? 1 : l.length) * y[i]; b += rep ? 1 : l.length; }); return (100 * a) / b; };
+    s.pon(W, 40 + 12 * h, txt(xs, 18, "cursos", { t: 14 }) + [...Array(6).keys()].map((g) => rec(x0 + g * u, 26, u - 4, 12 * h, par.includes(g) ? "rgba(255,255,255,.55)" : "transparent") + txt(x0 + g * u + u / 2 - 2, 18, g + 1, { a: "middle", w: par.includes(g) ? 700 : 500 })).join("") + M.map((l, i) => { const Yc = 26 + i * h + h / 2; return txt(0, Yc + 5, y[i] ? "satisfecho" : "no", { t: 14, w: y[i] ? 600 : 500 }) + l.map((g) => circ(x0 + g * u + u / 2 - 2, Yc, 8, par.includes(g) ? C.muestra : C.poblacion, filete)).join("") + txt(xs, Yc + 5, l.length, { w: 600 }); }).join(""));
+    const q = suma(M.map((l) => l.filter((g) => par.includes(g)).length)), dos = M.filter((l) => par.every((g) => l.includes(g))).length;
+    nota.textContent = `Salieron las aulas ${par[0] + 1} y ${par[1] + 1}: ${q} cuestionarios, y ${dos} alumnos aparecen en las dos. Sin repartir, ${fijo(est(par, false), 0)} % de satisfechos. Repartiendo el peso entre sus cursos, ${fijo(est(par, true), 0)} %. El real es 50 %. Si juntas todas las aulas, sin repartir da ${fijo(tot(false), 0)} % y repartiendo, 50 %.`;
+  };
+  c.dibuja(pinta);
+};
+
+/** Error total según el tope del peso. */
+export const recorte: Figura = (c) => {
+  let t = 40, d = 5;
+  const s = svg(c.raiz, "Sesgo, varianza y error total según el tope"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  mando(g, { rotulo: "Tope del peso", min: 10, max: 50, paso: 1, valor: t, alMover: (v) => { t = v; pinta(); } });
+  mando(g, { rotulo: "Diferencia real entre los grupos", min: 0, max: 20, paso: 1, valor: d, alMover: (v) => { d = v; pinta(); } });
+  const vz = (k: number) => 100 * ((1 - k / 100) ** 2 / 90 + (k / 100) ** 2 / 10), sg = (k: number) => ((k / 100 - 0.5) * d) ** 2;
+  const pinta = () => {
+    const W = s.ancho(), H = 270, pie = H - 30, ks = [...Array(81).keys()].map((i) => 10 + i / 2), X = (k: number) => 8 + ((k - 10) / 40) * (W - 16), my = Math.max(3.2, Math.min(9, sg(10) + vz(10))), Yy = (v: number) => pie - Math.min(1, v / my) * (pie - 50), mejor = ks.reduce((a, k) => (vz(k) + sg(k) < vz(a) + sg(a) ? k : a), 50), cur = (f: (k: number) => number, col: string, w: number) => quebrada(ks.map((k) => [X(k), Yy(f(k))] as P2), col, w);
+    s.pon(W, H, cur(vz, C.poblacion, 4) + cur(sg, C.muestra, 3) + cur((k) => vz(k) + sg(k), C.estimacion, 5) + lin([X(t), 44], [X(t), pie], C.tinta, 2, 'stroke-dasharray="7 6"') + circ(X(t), Yy(vz(t) + sg(t)), 8, C.estimacion, filete) + lin([0, pie], [W, pie]) + [10, 20, 30, 40, 50].map((k) => txt(X(k), H - 8, k, { a: k === 10 ? "start" : k === 50 ? "end" : "middle" })).join("") + txt(0, 18, "blanco: varianza; negro: sesgo al cuadrado;", { t: 14, w: 600 }) + txt(0, 36, "azul: la suma", { t: 14, w: 600 }));
+    nota.textContent = `Con tope de ${t}, el error total es ${fijo(Math.sqrt(vz(t) + sg(t)), 2)}: varianza de ${fijo(vz(t), 2)} y sesgo de ${num((t / 100 - 0.5) * d, 1)}. Sin tope sería 1.67. El mejor tope aquí es ${Math.round(mejor)}. ${d === 0 ? "Si los grupos son iguales, ponderar no hace falta." : d >= 12 ? "Con grupos tan distintos, casi no conviene recortar." : ""} En una encuesta real no conoces la diferencia, solo la estimas.`;
+  };
+  c.dibuja(pinta);
+};
+
+/** Mil puertas y una segunda vuelta por sorteo. */
+export const segundaVisita: Figura = (c) => {
+  let m = 0, sem = 1;
+  const r0 = azar(41), sinR = new Set(sortea([...Array(1000).keys()], 400, r0)), y = [...Array(1000).keys()].map((i) => (r0() < (sinR.has(i) ? 0.55 : 0.4) ? 1 : 0));
+  const s = svg(c.raiz, "Mil casas: contestaron en la primera visita, en la segunda o nunca"), nota = dice(c.raiz);
+  mando(c.raiz, { rotulo: "Casas que vuelves a buscar", min: 0, max: 200, paso: 10, valor: m, alMover: (v) => { m = v; pinta(); } });
+  boton(fila(c.raiz), "Otro sorteo de esas casas", () => { sem++; pinta(); });
+  const pinta = () => {
+    const falta = [...sinR], z = new Set(sortea(falta, m, azar(sem * 9))), W = s.ancho(), col = 50, u = W / col, p1 = media(TODOS.concat([...Array(100).keys()].map((i) => i + 900)).filter((i) => !sinR.has(i)).map((i) => y[i])), p2 = m ? media([...z].map((i) => y[i])) : NaN, H = 20 * u + 96, X = (p: number) => 8 + ((p - 0.3) / 0.35) * (W - 16), est = m ? 0.6 * p1 + 0.4 * p2 : p1, e = 1.96 * Math.sqrt((est * (1 - est)) / 1000 + (m ? 0.16 * ((p2 * (1 - p2)) / m) * (1 - m / 400) : 0)), re = media(y), yb = 20 * u + 44;
+    s.pon(W, H, [...Array(1000).keys()].map((i) => rec((i % col) * u + 0.5, Math.floor(i / col) * u + 0.5, u - 1.5, u - 1.5, z.has(i) ? C.estimacion : sinR.has(i) ? C.poblacion : C.muestra)).join("") + lin([0, yb], [W, yb]) + rec(X(est - e), yb - 9, X(est + e) - X(est - e), 18, C.estimacion) + circ(X(est), yb, 7, "#fff", filete) + real([X(re), yb - 22], [X(re), yb + 22], 3) + [0.3, 0.4, 0.5, 0.6].map((p) => txt(X(p), yb + 46, `${Math.round(p * 100)} %`, { a: p === 0.3 ? "start" : "middle" })).join(""));
+    nota.textContent = m ? `Las ${m} casas en azul hablan por las 400 que faltaron: cada una pesa ${num(400 / m, 1)}. La estimación es ${fijo(est * 100, 1)} % y el real, ${fijo(re * 100, 1)} %. El margen es de ±${fijo(e * 100, 1)} puntos y ya no hay sesgo.` : `En negro, las 600 que contestaron; en blanco, las 400 que faltan. Con ellas solas sale ${fijo(p1 * 100, 1)} %, y el real es ${fijo(re * 100, 1)} %. El margen de ±${fijo(e * 100, 1)} no lo sabe.`;
+  };
+  c.dibuja(pinta);
+};
