@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { anota, elige, enIpad, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
 import { avanceDe, dia, paraHoy, type Evento } from "../avance/eventos";
+import { preguntaDe } from "../avance/repaso";
 import { CAPITULOS, cargas, edicionLohr, fichas, guias, parteDe, porId } from "../catalogo";
 import { Boton, Copiable, Html, ve } from "../comun/piezas";
 import { Calculadora } from "./Calculadora";
@@ -18,14 +19,12 @@ export function Repaso() {
   const pregunta = useMemo(() => {
     if (!f) return null;
     const veces = eventos.filter((e) => e.tipo === "respuesta" && e.ficha === f.id).length;
-    const ps = f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [], conNumero = ps.map((p, k) => ({ p, k })).filter((x) => x.p.respuesta || x.p.opciones), v = f.ejercicios.filter(seMuestra);
-    const t = [...v.map((e) => ({ e })), ...conNumero, ...(v.length + conNumero.length ? [] : ps.map((p, k) => ({ p, k })))];
-    return t.length ? { ...t[veces % t.length], semilla: veces + 2 } : null;
+    return preguntaDe(f.ejercicios.filter(seMuestra), f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [], veces);
   }, [f]); // la pregunta queda fija mientras la respondes
   if (!cola) return <div className="banda" />;
   const debe = fichas.map((x) => ({ x, a: avanceDe(x.id, eventos) })).filter((y) => y.a.debe !== null).sort((a, b) => a.a.debe! - b.a.debe!), hoy = dia(Date.now());
   return <div className="banda"><div className="ancho"><h1>Repaso</h1>
-    {id && pregunta ? <><p className="menor" style={{ marginTop: 16 }}>Pregunta {i + 1} de {cola.length}: {f!.titulo}</p><ol className="pro">{"e" in pregunta && pregunta.e ? <ConVariantes key={id} id={pregunta.e} ficha={id} n={i + 1} semilla={pregunta.semilla} alResponder={() => ponHecho(true)} /> : "p" in pregunta && pregunta.p ? <UnProblema key={id} p={pregunta.p} n={i + 1} ficha={id} clave={`${id}-p${pregunta.k! + 1}`} alResponder={() => ponHecho(true)} /> : null}</ol><div className="fila">{hecho && <Boton principal onClick={() => ponI(i + 1)}>{i + 1 < cola.length ? "Siguiente" : "Terminar"}</Boton>}<Boton onClick={() => ve(`/ficha/${id}`)}>Abrir la ficha</Boton></div></>
+    {id && pregunta ? <><p className="menor" style={{ marginTop: 16 }}>Pregunta {i + 1} de {cola.length}. Reconocer el tema es parte del ejercicio.</p><ol className="pro">{"e" in pregunta ? <ConVariantes key={id} id={pregunta.e} ficha={id} n={i + 1} semilla={pregunta.semilla} alResponder={() => ponHecho(true)} /> : <UnProblema key={id} p={pregunta.p} n={i + 1} ficha={id} clave={`${id}-p${pregunta.k + 1}`} alResponder={() => ponHecho(true)} />}</ol><div className="fila">{hecho && <Boton principal onClick={() => ponI(i + 1)}>{i + 1 < cola.length ? "Siguiente" : "Terminar"}</Boton>}<Boton onClick={() => ve(`/ficha/${id}`)}>{hecho ? `Era de: ${f!.titulo}` : "Abrir la ficha"}</Boton></div></>
       : id && f ? <p className="leer" style={{ marginTop: 16 }}>Esta ficha no tiene problemas. <Boton onClick={() => ponI(i + 1)}>Seguir</Boton></p>
         : !id && <p className="leer" style={{ marginTop: 16 }}>{cola.length ? "Eso era todo por hoy." : debe.length ? "Hoy no toca nada." : "Cuando respondas problemas en las fichas, aquí volverán a los 2, 7, 21, 60 y 120 días. Nunca más de tres por día."}</p>}
     {!id && debe.length > 0 && <><h2 style={{ marginTop: 48 }}>Lo que viene</h2><ul className="lista">{debe.map(({ x, a }) => <li key={x.id}><a className="item" href={`#/ficha/${x.id}`}><b>{x.titulo}</b><span className="r">{a.debe! <= hoy ? "Ya toca" : a.debe! - hoy === 1 ? "Mañana" : `En ${a.debe! - hoy} días`}</span><span className="menor">{a.estado === "por afirmar" ? "Por afirmar" : a.estado === "dominada" ? "Dominada" : "En marcha"}</span></a></li>)}</ul></>}
