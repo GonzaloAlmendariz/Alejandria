@@ -1,0 +1,165 @@
+---
+en: linear independence, rank
+simbolos: [rango, d]
+alias: [independencia lineal, rango, rank, colinealidad perfecta, colinealidad, multicolinealidad, por qué sale na en r, variable de referencia, categoría de referencia, trampa de las dummies, dummy variable trap]
+preguntas: ["¿Por qué R me devolvió NA en un coeficiente?", "¿Qué es el rango de una matriz?"]
+respuesta: "El rango cuenta cuántas columnas de tu base aportan algo nuevo. Las demás se arman con las que ya tenías."
+formula: 'X\mathbf d=\mathbf 0\ \Rightarrow\ \mathbf d=\mathbf 0'
+figura: rango
+calculadora: rango
+apuesta:
+  p: "Pones en una regresión la constante, una columna de norte y otra de sur. R da NA en sur. ¿Qué pasó?"
+  o: ["Sobraba una columna", "R se equivocó", "En el sur faltan datos"]
+  x: "Norte más sur da la constante. La tercera columna no agrega nada, y R la deja fuera."
+confunde:
+  - [independencia, "Allá, dos variables al azar no se dan información. Aquí, ninguna columna se arma con las otras."]
+---
+## Notación
+- $X$ | **La matriz** con tus columnas. | $\mathbf 1$, norte y sur
+- $p$ | **Cuántas columnas** tiene. | 3
+- $\mathbf d$ | **Una receta que da cero.** | $(1,-1,-1)$
+- $\text{rango}(X)$ | **El mayor número de columnas** que son independientes entre sí. | 2
+- $\mathbf b$ | **Los coeficientes** de la regresión. | $(20,-8,0)$
+
+## Definición y supuestos
+Las columnas de $X$ son **independientes** si la única combinación que da cero es la que no usa ninguna:
+$$X\mathbf d=\mathbf 0\ \Rightarrow\ \mathbf d=\mathbf 0$$
+El **rango** es cuántas columnas independientes se pueden escoger, a lo más.
+
+## Teorema
+### a. Alguna sobra
+Las columnas no son independientes si y solo si alguna se arma con las otras.
+### b. La receta es única solo si son independientes
+Si $X\mathbf d=\mathbf 0$ con $\mathbf d\ne\mathbf 0$, entonces $\mathbf b$ y $\mathbf b+t\,\mathbf d$ dan **las mismas predicciones** para cualquier $t$.
+### c. Lo mismo se ve en la tabla chica
+$X'X\mathbf d=\mathbf 0$ si y solo si $X\mathbf d=\mathbf 0$. Por eso las ecuaciones normales tienen una sola solución justo cuando las columnas son independientes.
+
+## Demostración
+### 1. De una receta que da cero a la columna que sobra
+Supón $d_1\mathbf x_1+\dots+d_p\mathbf x_p=\mathbf 0$ con, por ejemplo, $d_p\ne0$. Despeja:
+$$\mathbf x_p=-\frac{d_1}{d_p}\mathbf x_1-\dots-\frac{d_{p-1}}{d_p}\mathbf x_{p-1}$$
+Al revés, si $\mathbf x_p=c_1\mathbf x_1+\cdots$, pasa todo a un lado: es una receta que da cero, y usa $-1$ de $\mathbf x_p$. **Queda probado (a).**
+:::cuenta Norte y sur
+$1\cdot\mathbf 1-1\cdot\text{norte}-1\cdot\text{sur}=\mathbf 0$. Entonces sur es $\mathbf 1$ menos norte.
+:::
+### 2. Moverse sin que cambie nada
+$$X(\mathbf b+t\mathbf d)=X\mathbf b+t\,X\mathbf d=X\mathbf b$$
+Al revés, si dos recetas $\mathbf b$ y $\mathbf c$ dan lo mismo, $X(\mathbf b-\mathbf c)=\mathbf 0$. Si las columnas son independientes, $\mathbf b=\mathbf c$. **Queda probado (b).**
+:::usa matriz
+Una matriz respeta sumas y múltiplos.
+:::
+### 3. Pasar a la tabla chica
+Si $X\mathbf d=\mathbf 0$, multiplica por $X'$ y sale $X'X\mathbf d=\mathbf 0$. Al revés, si $X'X\mathbf d=\mathbf 0$, multiplica por $\mathbf d'$:
+$$\mathbf d'X'X\mathbf d=\lVert X\mathbf d\rVert^2=0$$
+Una flecha de largo cero es cero en todo: $X\mathbf d=\mathbf 0$. **Queda probado (c),** con (b) aplicado a $X'X$.
+:::usa punto
+El producto de una flecha por sí misma es su largo al cuadrado.
+:::
+
+## Un ejemplo resuelto
+Dos personas del norte gastan 10 y 14, y una del sur gasta 20. Las columnas son $(1,1,1)$, norte $(1,1,0)$ y sur $(0,0,1)$.
+
+| Constante | Norte | Sur | Predicción | Error al cuadrado |
+|---|---|---|---|---|
+| 12 | 0 | 8 | 12, 12, 20 | 8 |
+| 0 | 12 | 20 | 12, 12, 20 | 8 |
+| 20 | −8 | 0 | 12, 12, 20 | 8 |
+
+Tres recetas distintas y la misma predicción. R se queda con la última: deja en NA la columna que sobra. Con ella fuera, la constante es el promedio del sur, y el $-8$ es norte menos sur. El sur pasa a ser la **categoría de referencia**.
+
+**Cuando casi se repiten,** R no avisa. Si dos variables tienen correlación $r$, el error estándar de cada coeficiente crece así, con lo demás igual:
+
+| Correlación | Factor de inflación, VIF | El error se multiplica por |
+|---|---|---|
+| 0.5 | 1.33 | 1.15 |
+| 0.9 | 5.26 | 2.29 |
+| 0.99 | 50.3 | 7.09 |
+
+De dónde sale está en la ficha de la [[inversa]].
+
+## Problemas
+### Cuatro distritos
+Pones una columna por cada uno de cuatro distritos, más la constante. ¿Cuál es el rango?
+:::respuesta 4
+Correcto. Son 5 columnas y una sobra.
+:::
+:::si 5
+Las cuatro columnas de distrito suman la constante.
+:::
+:::si 3
+Solo sobra una.
+:::
+:::pista
+¿Cuántas quedan después de sacar una?
+:::
+:::solución
+4.
+:::
+### Otra receta
+En el ejemplo, pon la constante en 5. ¿Cuánto debe valer sur para que la predicción sea la misma?
+:::respuesta 15
+Correcto. Y norte, 7.
+:::
+:::si 8
+Eso era con la constante en 12.
+:::
+:::pista
+La persona del sur debe seguir con 20.
+:::
+:::solución
+$5+15=20$ y $5+7=12$.
+:::
+### ¿Son independientes?
+$(1,2,3)$, $(1,1,1)$ y $(3,5,7)$.
+:::opciones
+- No, la tercera se arma con las otras :: Correcto. Es dos veces la primera más la segunda.
+- Sí, ninguna es múltiplo de otra :: No basta mirar de a dos. Prueba combinar.
+- Sí, son tres columnas de tres números :: El tamaño permite que lo sean. No lo garantiza.
+:::
+:::pista
+Prueba $2\,(1,2,3)+(1,1,1)$.
+:::
+:::solución
+$(2,4,6)+(1,1,1)=(3,5,7)$.
+:::
+### Dos resultados
+Dos colegas corren la misma regresión. Uno da un coeficiente de 8 para sur y el otro de −8 para norte. Las predicciones son iguales. ¿Quién se equivocó?
+:::pista
+¿Qué categoría dejó fuera cada uno?
+:::
+:::solución
+Nadie. Usaron otra categoría de referencia. El primero compara sur con norte y el segundo, norte con sur.
+:::
+### Edad, año y nacimiento
+Quieres separar el efecto de la edad, del año de la encuesta y del año de nacimiento. Los pones como tres columnas de números, con la constante. ¿Qué va a pasar?
+:::pista
+Año de la encuesta menos año de nacimiento.
+:::
+:::solución
+Edad es año de la encuesta menos año de nacimiento, casi exactamente. Una sobra y R da NA. Ningún programa lo arregla: hay que suponer algo más para separar los tres.
+:::
+
+## Cuándo no vale
+- **Si solo quieres predecir,** una columna que sobra no hace daño: la predicción es la misma.
+- **Sacar una variable "por colineal" no es gratis.** Puede ser el control que necesitabas. Un error estándar grande dice que tus datos no separan las dos cosas, y eso es información.
+- **Un VIF de 10 no es una frontera.** Mira si el intervalo te sirve.
+
+## En R
+```r
+gasto <- c(10, 14, 20)
+norte <- c(1, 1, 0)
+sur   <- c(0, 0, 1)
+
+coef(lm(gasto ~ norte + sur))       # 20, -8, NA
+qr(cbind(1, norte, sur))$rank       # 2
+coef(lm(gasto ~ 0 + norte + sur))   # 12 y 20
+```
+
+## Dónde leerlo
+- Margalit y Rabinoff, <a href="https://textbooks.math.gatech.edu/ila/" target="_blank" rel="noreferrer">Interactive Linear Algebra</a>, gratis y con figuras que se mueven, en inglés.
+- @lohr(11.6) y @lohr(4.4): al calibrar pasa lo mismo si pides totales que se repiten, como hombres, mujeres y todos.
+
+## Explícalo sin mirar
+1. Qué significa el NA de R.
+1. Por qué la predicción es única aunque la receta no.
+1. Qué es la categoría de referencia.

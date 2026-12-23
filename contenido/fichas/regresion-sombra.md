@@ -1,0 +1,120 @@
+---
+en: hat matrix, Gauss-Markov theorem, leverage
+simbolos: [H, "h", BLUE]
+alias: [regresión como proyección, matriz sombrero, hat matrix, palanca, leverage, gauss markov, blue, grados de libertad, varianza de los coeficientes, mejor estimador lineal insesgado]
+preguntas: ["¿Qué es la matriz sombrero?", "¿Qué dice el teorema de Gauss-Markov?"]
+respuesta: "Si alumbras tus datos a plomo sobre el plano de las variables, la sombra es la regresión. La altura que falta son los residuos."
+formula: "\\hat{\\mathbf y}=\\underbrace{X(X'X)^{-1}X'}_{H}\\,\\mathbf y"
+figura: regresion-sombra
+confunde:
+  - [proyeccion, "Allá se demuestra que la sombra es lo más cercano. Aquí se usa para hallar varianzas y para saber qué punto pesa más."]
+---
+## La idea
+De las ecuaciones normales, $\mathbf b=(X'X)^{-1}X'\mathbf y$. Entonces $\hat{\mathbf y}=X\mathbf b=H\mathbf y$. La matriz $H$ le pone el sombrero a $\mathbf y$: es la que proyecta.
+
+- **Proyectar dos veces es como una:** $HH=H$. La sombra de una sombra es ella misma.
+- **La palanca** de la persona $i$ es $h_{ii}$, su casilla en la diagonal. Dice cuánto se mueve su predicción si su propio dato sube 1. Va de 0 a 1.
+- **Suman el número de columnas:** $\sum h_{ii}=p$. A los residuos les quedan $n-p$ direcciones, y por eso $\sigma^2$ se estima dividiendo entre $n-p$.
+
+**La varianza de los coeficientes.** Si los errores tienen la misma varianza $\sigma^2$ y no se relacionan,
+$$V(\mathbf b)=\sigma^2(X'X)^{-1}$$
+**Gauss-Markov.** Con esos supuestos, y si el modelo es correcto en promedio, ninguna otra combinación lineal de los datos que no tenga sesgo es más precisa que mínimos cuadrados. No pide que los errores sean normales.
+
+## Demostración
+### La varianza
+$\mathbf b=A\mathbf y$, con $A=(X'X)^{-1}X'$. Entonces
+$$V(\mathbf b)=A(\sigma^2I)A'=\sigma^2(X'X)^{-1}X'X(X'X)^{-1}=\sigma^2(X'X)^{-1}$$
+:::usa var-combinacion
+$V(A\mathbf y)=A\,V(\mathbf y)\,A'$.
+:::
+### Gauss-Markov
+Quieres estimar una combinación $\mathbf q'\boldsymbol\beta$, por ejemplo una pendiente. Mínimos cuadrados usa $\mathbf c_0'\mathbf y$, con $\mathbf c_0=X(X'X)^{-1}\mathbf q$. Un competidor usa $\mathbf c'\mathbf y$.
+
+1. **Sin sesgo.** $E(\mathbf c'\mathbf y)=\mathbf c'X\boldsymbol\beta$ debe ser $\mathbf q'\boldsymbol\beta$ siempre. Eso pide $X'\mathbf c=\mathbf q$. También se cumple con $\mathbf c_0$.
+1. **La diferencia.** Sea $\mathbf d=\mathbf c-\mathbf c_0$. Entonces $X'\mathbf d=\mathbf 0$: es perpendicular a todas las columnas.
+1. **Pitágoras.** $\mathbf c_0$ es una combinación de las columnas, así que $\mathbf c_0\perp\mathbf d$, y
+$$V(\mathbf c'\mathbf y)=\sigma^2\lVert\mathbf c\rVert^2=\sigma^2\bigl(\lVert\mathbf c_0\rVert^2+\lVert\mathbf d\rVert^2\bigr)$$
+Lo menor se alcanza con $\mathbf d=\mathbf 0$. **Queda probado.**
+:::usa perpendicular
+Los cuadrados de los largos se suman.
+:::
+:::nota Otra vez el ángulo recto
+Apartarse de mínimos cuadrados agrega una flecha perpendicular, y solo alarga.
+:::
+### Las palancas suman p
+La suma de la diagonal no cambia si se da vuelta a un producto: $\sum_i(AB)_{ii}=\sum_{i,k}a_{ik}b_{ki}=\sum_k(BA)_{kk}$. Entonces la de $X\cdot(X'X)^{-1}X'$ es la de $(X'X)^{-1}X'X=I$, que tiene $p$ unos.
+
+## Un ejemplo resuelto
+Hogares de 1, 2 y 3 personas. Con una sola variable, $h_{ii}=\dfrac1n+\dfrac{(x_i-\bar x)^2}{\sum(x_j-\bar x)^2}$.
+
+| Personas | Palanca |
+|---|---|
+| 1 | $\tfrac13+\tfrac12=0.83$ |
+| 2 | $\tfrac13+0=0.33$ |
+| 3 | $\tfrac13+\tfrac12=0.83$ |
+
+Suman 2: la constante y la pendiente. Si el hogar de 3 personas sube su gasto en 6, su propia predicción sube 5. Si lo hace el de 2, sube 2.
+
+**Un competidor sin sesgo.** Para la pendiente, usar solo los extremos, $(y_3-y_1)/2$, es aquí lo mismo que mínimos cuadrados. En cambio, $y_2-y_1$ tampoco tiene sesgo, y su varianza es $2\sigma^2$ contra $0.5\,\sigma^2$.
+
+## Problemas
+### Direcciones que quedan
+Una regresión con 50 personas, la constante y 4 variables. ¿Entre cuánto se divide para estimar $\sigma^2$?
+:::respuesta 45
+Correcto.
+:::
+:::si 46
+Falta contar la constante.
+:::
+:::si 49
+Ese es el de un promedio.
+:::
+:::pista
+$n-p$, con $p=5$.
+:::
+:::solución
+$50-5=45$.
+:::
+### El promedio de las palancas
+En esa misma regresión, ¿cuánto vale la palanca promedio?
+:::respuesta 0.1
+Correcto. Una de más de 0.2 o 0.3 merece una mirada.
+:::
+:::pista
+Suman 5 entre 50 personas.
+:::
+:::solución
+$5/50=0.1$.
+:::
+### ¿Qué garantiza Gauss-Markov?
+:::opciones
+- La menor varianza entre los lineales sin sesgo :: Correcto. Con errores de igual varianza y sin relación entre sí.
+- Que el coeficiente es causal :: No dice nada de causas. Supone que el modelo es correcto.
+- La menor varianza entre todos :: Un estimador con algo de sesgo, como el de un modelo multinivel, puede errar menos.
+:::
+:::pista
+Fíjate en las tres palabras: lineal, sin sesgo, mejor.
+:::
+:::solución
+La primera.
+:::
+
+## Cuándo no vale
+- **En una encuesta con conglomerados** los errores se relacionan. $\sigma^2(X'X)^{-1}$ ya no es la varianza, y hace falta la [[robusto|robusta]].
+- **Palanca alta no es error.** Dice que ese punto puede mover la recta, no que lo haga.
+- **Si el modelo está mal,** el mejor estimador lineal sin sesgo lo es de algo que no buscabas.
+
+## En R
+```r
+personas <- c(1, 2, 3); gasto <- c(6, 6, 12)
+m <- lm(gasto ~ personas)
+hatvalues(m)                          # 0.83, 0.33, 0.83
+
+X <- model.matrix(m)
+H <- X %*% solve(crossprod(X)) %*% t(X)
+H %*% gasto                           # 5, 8, 11
+sum(diag(H))                          # 2
+```
+
+## Dónde leerlo
+@lohr(11.2) da la varianza que vale en encuestas, en lugar de la de Gauss-Markov.

@@ -1,0 +1,197 @@
+---
+en: projection, least squares
+simbolos: [ŷ, "X'X b = X'y"]
+alias: [proyección, proyección ortogonal, mínimos cuadrados, ecuaciones normales, normal equations, least squares, valores ajustados, sombra, r cuadrado geométrico]
+preguntas: ["¿Qué es una proyección?", "¿Qué tiene que ver la regresión con una proyección?", "¿De dónde salen las ecuaciones normales?"]
+respuesta: "El punto más cercano al que puedes llegar cuando solo te permiten moverte en ciertas direcciones. Lo que falta queda en ángulo recto."
+formula: "X'X\\,\\mathbf b=X'\\mathbf y"
+figura: proyeccion
+calculadora: proyeccion
+ejercicios: [c06-proy-17]
+apuesta:
+  p: "Tres hogares de 1, 2 y 3 personas gastan 6, 6 y 12 soles al día en pasajes. ¿Qué recta se acerca más?"
+  o: ["2 + 3 × personas", "0 + 4 × personas", "6 + 1 × personas"]
+  x: "Sus errores al cuadrado suman 6. Las otras suman 8 y 14."
+confunde:
+  - [recta, "Es la misma cuenta. Allá se minimiza con sumas. Aquí se ve por qué, y sirve con cualquier número de variables."]
+---
+## Notación
+- $\mathbf y$ | **Lo que quieres explicar.** Una flecha con un número por hogar. | $(6,6,12)$
+- $X$ | **Tus columnas.** Aquí, unos y personas. | $\mathbf 1$ y $(1,2,3)$
+- $\mathbf b$ | **La receta:** cuánto de cada columna. | $(2,3)$
+- $\hat{\mathbf y}=X\mathbf b$ | **El punto más cercano** que se puede armar con las columnas. | $(5,8,11)$
+- $\mathbf e=\mathbf y-\hat{\mathbf y}$ | **Lo que falta:** los residuos. Una sola flecha. | $(1,-2,1)$
+- $X'$ | **La transpuesta.** Cada fila de $X'$ es una columna de $X$. |
+
+## Definición y supuestos
+Las combinaciones de las columnas de $X$ forman un plano, o algo parecido con más dimensiones. Casi nunca $\mathbf y$ está en él.
+
+La **proyección** de $\mathbf y$ es el punto $X\mathbf b$ de ese plano que deja más corta la flecha $\mathbf y-X\mathbf b$. Su largo al cuadrado es la suma de los errores al cuadrado:
+$$\lVert\mathbf y-X\mathbf b\rVert^2=\sum e_i^2$$
+
+No se supone nada sobre cómo se generaron los datos. Es geometría.
+
+## Teorema
+### a. El más cercano deja un ángulo recto
+$X\mathbf b$ es el punto más cercano **si y solo si** el error es perpendicular a cada columna:
+$$X'(\mathbf y-X\mathbf b)=\mathbf 0$$
+### b. Las ecuaciones normales
+$$X'X\,\mathbf b=X'\mathbf y$$
+Con una sola columna, $b=\dfrac{\mathbf x\cdot\mathbf y}{\mathbf x\cdot\mathbf x}$.
+### c. Pitágoras y el R²
+Si hay columna de unos,
+$$\sum(y_i-\bar y)^2=\sum(\hat y_i-\bar y)^2+\sum e_i^2$$
+y $R^2=\cos^2\theta$, con $\theta$ el ángulo entre $\mathbf y$ y $\hat{\mathbf y}$ sin su promedio.
+
+## Demostración
+### 1. Si hay ángulo recto, nada está más cerca
+Toma cualquier otra receta $\mathbf c$. Escribe su error así:
+$$\mathbf y-X\mathbf c=\underbrace{(\mathbf y-X\mathbf b)}_{\mathbf e}+\underbrace{X(\mathbf b-\mathbf c)}_{\text{dentro del plano}}$$
+$\mathbf e$ es perpendicular a cada columna, y por eso también a cualquier combinación de ellas. Por Pitágoras,
+$$\lVert\mathbf y-X\mathbf c\rVert^2=\lVert\mathbf e\rVert^2+\lVert X(\mathbf b-\mathbf c)\rVert^2\ \ge\ \lVert\mathbf e\rVert^2$$
+:::usa perpendicular
+Si dos flechas son perpendiculares, los cuadrados de los largos se suman.
+:::
+:::cuenta La recta 6 + 1x
+Su error al cuadrado es 14. El de la mejor es 6. Los 8 que sobran son el largo al cuadrado entre $(5,8,11)$ y $(7,8,9)$.
+:::
+### 2. Si no hay ángulo recto, se puede mejorar
+Supón que $\mathbf e\cdot\mathbf x\ne0$ para alguna columna $\mathbf x$. Muévete $t$ en esa dirección:
+$$\lVert\mathbf e-t\mathbf x\rVert^2=\lVert\mathbf e\rVert^2-2t\,\mathbf e\cdot\mathbf x+t^2\,\mathbf x\cdot\mathbf x$$
+Con $t=\dfrac{\mathbf e\cdot\mathbf x}{\mathbf x\cdot\mathbf x}$ queda $\lVert\mathbf e\rVert^2-\dfrac{(\mathbf e\cdot\mathbf x)^2}{\mathbf x\cdot\mathbf x}$, que es menor. No estabas en el más cercano. **Queda probado (a).**
+### 3. De los ceros a las ecuaciones
+Cada fila de $X'$ es una columna de $X$, así que $X'\mathbf e$ junta todos los productos punto en una lista. Pedir que sean cero es
+$$X'\mathbf y-X'X\mathbf b=\mathbf 0$$
+Son tantas ecuaciones como columnas. Con una columna, $\mathbf x\cdot\mathbf y=b\,\mathbf x\cdot\mathbf x$. **Queda probado (b).**
+:::usa producto
+$X'X$ guarda los productos punto entre columnas.
+:::
+:::cuenta En los tres hogares
+$3a+6b=24$ y $6a+14b=54$. Sale $a=2$ y $b=3$.
+:::
+### 4. Quitar el promedio
+Como $\mathbf e\perp\mathbf 1$, los residuos suman cero y el promedio de $\hat{\mathbf y}$ es $\bar y$. Entonces
+$$\mathbf y-\bar y\mathbf 1=(\hat{\mathbf y}-\bar y\mathbf 1)+\mathbf e$$
+El paréntesis está en el plano, y $\mathbf e$ le es perpendicular. Pitágoras da la igualdad de (c).
+### 5. El R² es un ángulo
+En ese triángulo recto, $\cos\theta$ es el lado que explica la recta entre el lado largo. Al cuadrado:
+$$\cos^2\theta=\frac{\sum(\hat y_i-\bar y)^2}{\sum(y_i-\bar y)^2}=R^2$$
+**Queda probado (c).**
+:::cuenta En los tres hogares
+$24=18+6$. $R^2=18/24=0.75$. El coseno es 0.866: 30 grados.
+:::
+
+## Un ejemplo resuelto
+Tres hogares tienen 1, 2 y 3 personas, y gastan 6, 6 y 12 soles al día en pasajes.
+
+| Recta | Predicción | Error | Suma de cuadrados |
+|---|---|---|---|
+| $8+0x$ | 8, 8, 8 | −2, −2, 4 | 24 |
+| $6+1x$ | 7, 8, 9 | −1, −2, 3 | 14 |
+| $0+4x$ | 4, 8, 12 | 2, −2, 0 | 8 |
+| $\mathbf{2+3x}$ | 5, 8, 11 | 1, −2, 1 | **6** |
+
+**La comprobación** no necesita comparar con ninguna otra recta. El error $(1,-2,1)$ contra los unos da $1-2+1=0$, y contra personas, $1-4+3=0$. Son dos ceros porque el plano tiene dos direcciones.
+
+**El n − 1, de paso.** El promedio también es una proyección, sobre la columna de unos. Al quitarlo, al error le quedan dos direcciones y no tres. Por eso la varianza se divide entre 2.
+
+## Problemas
+### Otros gastos
+Los mismos hogares gastan 6, 4 y 8. ¿Cuál es la pendiente?
+:::respuesta 1
+Correcto. La recta es $4+x$.
+:::
+:::si 3
+Esa era la pendiente del ejemplo.
+:::
+:::pista
+$3a+6b=18$ y $6a+14b=38$.
+:::
+:::solución
+De la primera, $a=6-2b$. En la segunda: $36-12b+14b=38$, y $b=1$.
+:::
+### Su R²
+¿Cuánto vale el $R^2$ con esos gastos, 6, 4 y 8?
+:::respuesta 0.25
+Correcto. El ángulo es de 60 grados.
+:::
+:::si 0.5
+Ese es el coseno. Falta elevarlo al cuadrado.
+:::
+:::si 0.75
+Esa es la parte que no explica.
+:::
+:::pista
+Predicciones 5, 6 y 7. El promedio es 6.
+:::
+:::solución
+Lo que explica: $1+0+1=2$. El total: $0+4+4=8$. $2/8=0.25$.
+:::
+### ¿Son residuos?
+Alguien te muestra los residuos 2, −1 y −1 para los hogares de 1, 2 y 3 personas, y dice que vienen de esta regresión.
+:::opciones
+- No pueden ser :: Correcto. Suman cero, pero contra personas dan −3.
+- Sí, porque suman cero :: Falta la segunda condición.
+- Depende de los gastos :: Con cualquier gasto, los residuos cumplen los dos ceros.
+:::
+:::pista
+Multiplícalos por personas.
+:::
+:::solución
+$2\cdot1-1\cdot2-1\cdot3=-3\ne0$.
+:::
+### La soga más corta
+Proyectas $(3,4)$ sobre la dirección $(1,0)$. ¿Cuánto mide lo que falta?
+:::respuesta 4
+Correcto. La proyección es $(3,0)$.
+:::
+:::si 5
+Ese es el largo de la flecha completa.
+:::
+:::si 3
+Ese es el largo de la proyección.
+:::
+:::pista
+¿Cuál es el punto más cercano sobre el eje horizontal?
+:::
+:::solución
+Lo que falta es $(0,4)$.
+:::
+### Calibrar también es proyectar
+En una encuesta, calibras con sexo y edad. ¿Por qué ayuda si esas variables explican bien tu respuesta?
+:::pista
+¿Qué parte de $\mathbf y$ está en el plano de las variables de control, y qué parte no?
+:::
+:::solución
+Lo que el sexo y la edad explican se estima sin error, porque los totales del censo se conocen. Solo aporta error lo que queda fuera del plano: el residuo. Mientras más corto sea, menor es la varianza.
+:::
+
+## Cuándo no vale
+- **Es geometría, no causa.** Que la flecha del error sea corta no dice que el tamaño del hogar produzca el gasto.
+- **La predicción siempre es única. La receta, no.** Si una columna se arma con las otras, hay infinitos $\mathbf b$. Mira [[rango|independencia y rango]].
+- **Con pesos cambia el ángulo recto.** Si el tercer hogar pesa el doble, salen 1.64 y 3.27, y los ceros se cumplen al multiplicar cada error por su peso.
+
+## En R
+```r
+personas <- c(1, 2, 3)
+gasto    <- c(6, 6, 12)
+m <- lm(gasto ~ personas)
+coef(m)                          # 2 y 3
+resid(m)                         # 1, -2, 1
+
+X <- model.matrix(m)
+crossprod(X, resid(m))           # dos ceros
+solve(crossprod(X), crossprod(X, gasto))   # 2 y 3, a mano
+```
+
+## De vuelta a Lohr
+- @lohr(11.1) usa las ecuaciones normales, y @lohr(11.2) las escribe con pesos: $X'WX\mathbf b=X'W\mathbf y$.
+- @lohr(11.6) muestra la calibración como regresión.
+
+En inglés, <a href="https://textbooks.math.gatech.edu/ila/least-squares.html" target="_blank" rel="noreferrer">Interactive Linear Algebra, sección 6.5</a>, tiene una figura donde se arrastra $\mathbf y$.
+
+## Explícalo sin mirar
+1. Qué se quiere acortar.
+1. Por qué el error tiene que quedar en ángulo recto.
+1. Cuántos ceros se cumplen y por qué.
+1. Qué ángulo es el R².

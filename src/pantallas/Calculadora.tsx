@@ -161,6 +161,33 @@ export const CUENTAS: Record<string, Cuenta> = {
     const D = a * d - b * c;
     return { valor: num(D), dice: D === 0 ? "La hoja se aplasta: no hay vuelta atrás." : `Cualquier área se multiplica por ${num(Math.abs(D))}.${D < 0 ? " Además, la hoja queda dada vuelta." : ""}` };
   } },
+  punto: { campos: [["x", "Valores de x", "1 2 3"], ["y", "Valores de y", "1 2 6"]], listas: ["x", "y"], hace: (_, { x, y }) => {
+    if (x.length !== y.length || x.length < 2) return "Las dos listas deben tener el mismo largo.";
+    const p = x.reduce((t, v, i) => t + v * y[i], 0), r = Sxy(x, y) / Math.sqrt(S2(x) * S2(y));
+    return { valor: num(p), dice: isFinite(r) ? `Es el producto punto. Sin sus promedios, el coseno es ${fijo(r, 3)}, que es la correlación, y el ángulo, ${fijo((Math.acos(Math.max(-1, Math.min(1, r))) * 180) / Math.PI, 0)} grados.` : "Es el producto punto. Una de las dos no varía, así que no hay correlación." };
+  } },
+  proyeccion: { campos: [["x", "Valores de x", "1 2 3"], ["y", "Valores de y", "6 6 12"]], listas: ["x", "y"], hace: (_, { x, y }) => {
+    if (x.length !== y.length || x.length < 2) return "Las dos listas deben tener el mismo largo.";
+    if (!S2(x)) return "x no varía: su columna repite a la de unos.";
+    const b = Sxy(x, y) / S2(x), a = media(y) - b * media(x), e = y.map((v, i) => v - a - b * x[i]), q = e.reduce((t, v) => t + v * v, 0), T = S2(y) * (y.length - 1);
+    return { valor: `${num(a)} + ${num(b)}x`, dice: `Residuos: ${e.map((v) => num(v)).join(", ")}. Sus cuadrados suman ${num(q)}.${T ? ` R² = ${num(1 - q / T)}, un ángulo de ${fijo((Math.acos(Math.sqrt(Math.max(0, 1 - q / T))) * 180) / Math.PI, 0)} grados.` : ""}` };
+  } },
+  rango: { campos: [["r", "Correlación entre dos variables", "0.9"]], hace: ({ r }) => Math.abs(r) >= 1 ? "Una sobra: se arma con la otra, y R da NA." : { valor: num(1 / (1 - r * r)), dice: `Es el VIF. El error estándar de cada coeficiente se multiplica por ${num(1 / Math.sqrt(1 - r * r))}.` } },
+  sistemas: { campos: [["a", "Ecuación 1: por x", "3"], ["b", "por y", "6"], ["e", "da", "24"], ["c", "Ecuación 2: por x", "6"], ["d", "por y", "14"], ["f", "da", "54"]], hace: ({ a, b, e, c, d, f }) => {
+    const D = a * d - b * c;
+    return D ? { valor: `${num((e * d - b * f) / D)} y ${num((a * f - e * c) / D)}`, dice: "Los valores de x e y. Es la única solución." } : a * f === c * e && b * f === d * e ? "Una ecuación repite a la otra: hay infinitas soluciones." : "Se contradicen: no hay solución.";
+  } },
+  inversa: { campos: [["a", "Fila 1, columna 1", "3"], ["b", "Fila 1, columna 2", "6"], ["c", "Fila 2, columna 1", "6"], ["d", "Fila 2, columna 2", "14"]], hace: ({ a, b, c, d }) => {
+    const D = a * d - b * c;
+    return D ? { valor: `${num(d / D)}, ${num(-b / D)}`, dice: `Es la primera fila. La segunda: ${num(-c / D)}, ${num(a / D)}. El determinante es ${num(D)}.` } : "El determinante es cero: no tiene inversa.";
+  } },
+  nucleo: { campos: [["m", "Unidades", "20"], ["k", "Condiciones que piden algo distinto", "2"]], hace: ({ m, k }) => !(m >= 1 && k >= 0) ? "Escribe números positivos." : k >= m ? "No queda ninguna dirección: todo está fijado." : { valor: String(m - k), dice: "Direcciones en que te puedes mover sin tocar las condiciones." } },
+  "var-combinacion": { campos: [["a", "Coeficiente de la primera", "1"], ["v", "Su varianza", "5"], ["b", "Coeficiente de la segunda", "-1"], ["w", "Su varianza", "5"], ["c", "Covarianza", "3"]], hace: ({ a, v, b, w, c }) => {
+    if (!(v >= 0 && w >= 0)) return "Las varianzas no pueden ser negativas.";
+    if (c * c > v * w * (1 + 1e-9)) return "Esa covarianza no es posible: la correlación pasaría de 1.";
+    const V = Math.max(0, a * a * v + b * b * w + 2 * a * b * c);
+    return { valor: num(V), dice: `Es la varianza. El error estándar es ${num(Math.sqrt(V))}. Sin la covarianza dirías ${num(a * a * v + b * b * w)}.` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);
