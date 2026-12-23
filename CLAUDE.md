@@ -12,6 +12,7 @@ App personal de Gonzalo para aprender estadística, muestreo y evaluación de im
 - ArtTracker y FlowTracker son solo de lectura desde aquí.
 
 ## Escritura
+- Antes de escribir o corregir un texto que lee una persona, carga el skill `criterio-redaccion` si está disponible. Donde difiera de estas reglas, valen estas.
 - Español, tono natural, frases cortas. Primero lo que el lector gana con saberlo, luego el detalle.
 - Decimales con punto. Comillas dobles rectas. Sin emojis, sin punto medio, sin raya.
 - La matemática va entre `$`. Cada símbolo se explica en Notación o donde aparece por primera vez.
