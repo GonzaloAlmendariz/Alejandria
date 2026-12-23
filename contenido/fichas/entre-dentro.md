@@ -37,7 +37,7 @@ $$-3=-1+(-2)$$
 
 ## Teorema
 ### a. Con sumas de cuadrados
-$$\begin{aligned}\sum_g\sum_j(y_{gj}-\bar y_{\mathcal U})^2&=\sum_g\sum_j(y_{gj}-\bar y_g)^2\\&\quad+\sum_gN_g(\bar y_g-\bar y_{\mathcal U})^2\end{aligned}$$
+$$\begin{aligned}&\sum_g\sum_j(y_{gj}-\bar y_{\mathcal U})^2\\&\quad=\sum_g\sum_j(y_{gj}-\bar y_g)^2\\&\qquad+\sum_gN_g(\bar y_g-\bar y_{\mathcal U})^2\end{aligned}$$
 ### b. Con una variable aleatoria
 $$\begin{aligned}V(Y)&=E\bigl[V(Y\mid G)\bigr]\\&\quad+V\bigl[E(Y\mid G)\bigr]\end{aligned}$$
 ### c. Partir más fino
