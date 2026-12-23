@@ -37,3 +37,28 @@ assert S2(d) * 5 / 6 == S2(a) / 2 + S2(b) / 2 - S2([x - y for x, y in zip(a, b)]
 
 # 1.96 errores con 2.4 millones de respuestas, en puntos.
 assert 196 * sqrt(0.25 / 2.4e6) < 0.1
+
+# Berkeley, 1973: los porcentajes salen de los admitidos que publica el artículo.
+cerca(100 * 3738 / 8442, 44, 0.5)
+cerca(100 * 1494 / 4321, 35, 0.5)
+# Dos carreras inventadas que aceptan al 60 % y al 20 %, sin mirar el sexo.
+entra = lambda a, b: (F(60, 100) * a + F(20, 100) * b) / (a + b)
+assert (entra(80, 20), entra(20, 80)) == (F(52, 100), F(28, 100))
+dice("berkeley", "8 442", "4 321", "44 %", "35 %", "52 %", "28 %")
+
+# Treinta por siete: 96 niños para 10 puntos, el doble por el diseño, y la correlación que eso supone.
+simple = round(1.96**2 * 0.25 / 0.1**2)
+assert simple == 96 and 2 * simple == 192 and 192 / 30 == 6.4 and 30 * 7 == 210
+cerca(F(2 - 1, 7 - 1), 0.17, 0.005)
+dice("treinta-por-siete", "bastan 96", "192", "6.4", "210", "0.17")
+
+# Dos mitades: el error estándar de su promedio es la mitad de la diferencia.
+assert media([F(42), F(46)]) == 44 and S2([F(42), F(46)]) / 2 == F(46 - 42, 2) ** 2 == 4
+dice("dos-equipos", "42 y 46", "es 44", "estándar es 2")
+
+# Estilos de enseñanza: varianzas de docente y de alumno en matemática, según la réplica.
+icc = 20.122 / (20.122 + 57.364)
+cerca(icc, 0.26, 0.005)
+por_clase = 950 / 37
+assert round(por_clase) == 26 and round(950 / (1 + (por_clase - 1) * icc)) == 128
+dice("estilos", "0.26", "unos 26", "unos 128")
