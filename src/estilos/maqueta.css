@@ -136,7 +136,7 @@ main .ancho>h1+:is(.entrada,.leer,.intro){grid-column:7/-1;margin-top:8px!import
 .paso{grid-template-columns:minmax(0,1fr) 280px;gap:20px 32px}
 .paso .leer{max-width:none}
 .lado{padding:16px 12px}   /* 256 px libres: dos notas con flecha, una junto a otra */
-.nota>div{grid-template-columns:96px minmax(0,1fr) 192px}
+.nota{grid-template-columns:minmax(96px,max-content) minmax(0,1fr) 192px}
 .ancho>h2~div>.leer:only-child>nota-formula{width:min(904px,calc((100vw - 2*var(--borde))*3/4 - 8px))}
 .item{grid-template-columns:minmax(0,384px) minmax(0,1fr) 150px}
 .ancho>h2~.lista .item:not(.libro),.ancho>section>.lista .item:not(.libro){grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) 112px;column-gap:24px}
