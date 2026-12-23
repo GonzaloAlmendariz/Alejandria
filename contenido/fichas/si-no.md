@@ -1,0 +1,179 @@
+---
+en: logistic regression, odds ratio, linear probability model
+simbolos: [RM, logit, OR]
+alias: [regresión logística, logística, logit, probit, momios, razón de momios, odds ratio, odds, chances, razón de probabilidades, modelo de probabilidad lineal, variable dicotómica, variable binaria, efecto marginal, average marginal effect, ame]
+preguntas: ["¿Cómo hago una regresión si la respuesta es sí o no?", "¿Cómo interpreto una razón de momios?"]
+respuesta: "La logística dobla la recta para que la probabilidad no salga de 0 y 1. Ajústala así, y cuenta el resultado en puntos."
+formula: '\ln\frac p{1-p}=\alpha+\beta x'
+figura: si-no
+calculadora: si-no
+apuesta:
+  p: "En dos grupos, un programa multiplica por 9 los momios de votar. Al juntarlos, los multiplica por 5.4, sin que falte ninguna variable. ¿Qué pasó?"
+  o: ["Nada raro: las razones de momios no se promedian", "Hay una variable omitida", "Un error de cálculo"]
+  x: "En los dos grupos el programa sube 40 puntos, y en el total también. Los puntos se promedian. Los momios, no."
+confunde:
+  - [log, "Allá e elevado al coeficiente multiplica a y. Aquí multiplica a los momios."]
+  - [recta, "Con x de 0 y 1, la recta común ya da la diferencia de proporciones exacta."]
+---
+## Notación
+- $p$ | **La probabilidad de un sí,** dado $x$. | $0.50$
+- $\dfrac p{1-p}$ | **Los momios.** Cuántos sí hay por cada no. | $1$
+- $\operatorname{logit}p=\ln\dfrac p{1-p}$ | **El logaritmo de los momios.** Va de menos infinito a infinito. | $0$
+- $\eta=\alpha+\beta x$ | **La parte recta** del modelo. |
+- $\text{RM}=e^\beta$ | **La razón de momios** al subir $x$ en 1. | $9$
+- $p_0,\;p_1$ | **La probabilidad antes y después** de subir $x$. | $0.10$ y $0.50$
+
+## Definición y supuestos
+La **regresión logística** supone que
+$$\ln\frac p{1-p}=\alpha+\beta x\quad\Longleftrightarrow\quad p=\frac1{1+e^{-(\alpha+\beta x)}}$$
+y que cada respuesta es un sí o un no con esa probabilidad, independiente de las demás.
+
+Los coeficientes se eligen por **máxima verosimilitud**: los que hacen más probable lo que se observó. No hay fórmula cerrada, y el programa los busca por aproximaciones. Cómo lo hace se ve en el [[maximo-curva|capítulo 20]].
+
+## Teorema
+### a. Lo que multiplica
+Subir $x$ en 1 multiplica los momios por $e^\beta$, sea cual sea $x$.
+### b. Lo que cambia en puntos
+Con $r=e^\beta$,
+$$p_1-p_0=\frac{p_0(1-p_0)(r-1)}{1+p_0(r-1)}$$
+Depende de $p_0$: es casi nada cerca de 0 y de 1.
+### c. Qué se puede promediar
+Si dos grupos pesan $W_1$ y $W_2$ y $x$ se reparte igual en los dos, la diferencia en puntos del total es el promedio, con esos pesos, de las diferencias de cada grupo. La razón de momios no cumple eso.
+
+## Demostración
+### 1. Restar logaritmos
+$$\ln\frac{p_1}{1-p_1}-\ln\frac{p_0}{1-p_0}=\bigl[\alpha+\beta(x+1)\bigr]-[\alpha+\beta x]=\beta$$
+Una resta de logaritmos es el logaritmo de un cociente. Eleva $e$ a los dos lados. **Queda probado (a).**
+:::usa log
+$\ln a-\ln b=\ln(a/b)$, y $e^{\ln c}=c$.
+:::
+### 2. Volver a probabilidades
+Los nuevos momios son $r\,\dfrac{p_0}{1-p_0}$. Unos momios $m$ corresponden a $p=\tfrac m{1+m}$:
+$$p_1=\frac{r\,p_0}{1-p_0+r\,p_0}=\frac{r\,p_0}{1+p_0(r-1)}$$
+Resta $p_0$ y junta sobre el mismo denominador. Arriba queda $rp_0-p_0-p_0^2(r-1)=p_0(1-p_0)(r-1)$. **Queda probado (b).**
+:::cuenta Con $r=9$
+Desde 0.10: $\dfrac{0.09\cdot8}{1.8}=0.40$. Desde 0.50: $\dfrac{0.25\cdot8}5=0.40$. Desde 0.98: $\dfrac{0.0196\cdot8}{8.84}=0.018$.
+:::
+### 3. Promediar
+En el total, la proporción con $x=1$ es $W_1p_{11}+W_2p_{12}$, y con $x=0$, $W_1p_{01}+W_2p_{02}$. La resta es $W_1(p_{11}-p_{01})+W_2(p_{12}-p_{02})$. Para los momios basta un contraejemplo.
+:::cuenta El contraejemplo
+Grupo 1: de 10 a 50 %. Grupo 2: de 50 a 90 %. En los dos, momios por 9. En el total, de 30 a 70 %: $\bigl(\tfrac73\bigr)^2=5.4$.
+:::
+**Queda probado (c).**
+:::usa promedio-grupo
+La proporción total es el promedio de las proporciones, con el peso de cada grupo.
+:::
+:::nota Una consecuencia incómoda
+Agregar una variable que no tiene relación con $x$ cambia la razón de momios, aunque no haya ningún sesgo. No compares razones de momios entre modelos distintos ni entre países.
+:::
+
+## Un ejemplo resuelto
+Una logística para "votó en la última elección" da $\alpha=-1.2$ y un coeficiente de 0.7 para recibir una visita.
+
+**Sin visita.** $p_0=\dfrac1{1+e^{1.2}}=0.231$.
+**Con visita.** $p_1=\dfrac1{1+e^{0.5}}=0.378$.
+
+- **Razón de momios:** $e^{0.7}=2.01$. "Los momios se duplican."
+- **En puntos:** 14.6 más. "De cada 100 personas visitadas, votan 15 más."
+- **En porcentaje:** $0.378/0.231=1.63$. La probabilidad sube 63 %, **no se duplica**.
+
+El error clásico es leer el 2.01 como "el doble de probable". Solo se parece cuando la probabilidad es chica.
+
+**Si hay más variables,** calcula las dos probabilidades para cada persona, réstalas y promedia. Es el **efecto marginal promedio**, y es lo que conviene reportar.
+
+## Problemas
+### Del coeficiente a los puntos
+La probabilidad de base es 0.20 y la razón de momios, 3. ¿Cuánto vale la nueva probabilidad?
+:::respuesta 0.4286
+Correcto. Sube 23 puntos.
+:::
+:::si 0.6
+Triplicaste la probabilidad. Lo que se triplica son los momios.
+:::
+:::si 0.75
+Eso son los nuevos momios. Falta pasarlos a probabilidad.
+:::
+:::pista
+Momios de 0.25. Por 3 son 0.75. Y $m/(1+m)$.
+:::
+:::solución
+$0.75/1.75=0.429$.
+:::
+### La razón de momios de una tabla
+De 200 mujeres, 120 dicen que sí. De 200 hombres, 80. ¿Cuánto vale la razón de momios de mujeres contra hombres?
+:::respuesta 2.25
+Correcto. La razón de proporciones es 1.5.
+:::
+:::si 1.5
+Esa es la de proporciones, 60 entre 40.
+:::
+:::pista
+$\dfrac{120/80}{80/120}$.
+:::
+:::solución
+$1.5/0.667=2.25$.
+:::
+### ¿Qué se escribe?
+En una encuesta el 85 % aprueba. Entre los que recibieron información, la razón de momios es 2. ¿Qué frase es correcta?
+:::opciones
+- "La aprobación sube de 85 a 92 %" :: Correcto. Momios de 5.67, por 2 son 11.3, y eso es 91.9 %.
+- "Es el doble de probable que aprueben" :: Tendría que pasar de 85 a 170 %.
+- "La aprobación sube 100 %" :: Los momios suben 100 %. La aprobación, 7 puntos.
+:::
+:::pista
+Pasa a momios y vuelve.
+:::
+:::solución
+La primera.
+:::
+### ¿Y si uso una recta?
+Tienes un experimento con respuesta de sí o no, y $x$ es haber recibido el programa. ¿Qué da una regresión común?
+:::opciones
+- La diferencia exacta de proporciones, y con error robusto sirve muy bien :: Correcto. Con dos grupos no hay nada que doblar.
+- Un resultado sin sentido, porque puede salir de 0 y 1 :: Con $x$ de 0 y 1, los ajustados son dos proporciones.
+- Lo mismo que la logística :: La logística da momios. Al pasarla a puntos sí coinciden.
+:::
+:::pista
+¿Qué da la recta cuando $x$ solo vale 0 y 1?
+:::
+:::solución
+La primera. Con variables continuas y probabilidades cerca de 0 o 1, la logística se comporta mejor.
+:::
+### Dónde se nota más
+Con $\beta$ chico, $r-1\approx\beta$ y el cambio es casi $\beta\,p_0(1-p_0)$. ¿En qué $p_0$ es mayor, y cuánto vale?
+:::pista
+Escribe $p(1-p)=\tfrac14-(p-\tfrac12)^2$.
+:::
+:::solución
+En $p_0=\tfrac12$, con $\beta/4$. De ahí una regla rápida: divide el coeficiente entre 4 y tienes el mayor cambio posible en puntos, por unidad de $x$. Un coeficiente de 0.2 da a lo más 5 puntos.
+:::
+
+## Cuándo no vale
+- **Si una variable separa perfectamente** los sí de los no, el coeficiente se va a infinito y el programa avisa, o no.
+- **Con muy pocos sí,** los coeficientes salen exagerados.
+- **Independencia entre respuestas.** Con conglomerados hay que agrupar, igual que en una recta.
+
+## En R
+```r
+m <- glm(voto ~ visita + edad, family = binomial, data = base)
+exp(coef(m))                                       # razones de momios
+
+p1 <- predict(m, transform(base, visita = 1), type = "response")
+p0 <- predict(m, transform(base, visita = 0), type = "response")
+mean(p1 - p0)                                      # efecto promedio en puntos
+
+library(survey)                                    # con diseño
+svyglm(voto ~ visita + edad, design = d, family = quasibinomial())
+```
+
+## Para el informe
+"La visita elevó la participación en 14.6 puntos porcentuales, de 23.1 a 37.8 % (razón de momios de 2.0)."
+
+## De vuelta a Lohr
+@lohr(11.5) hace la logística con encuestas complejas y muestra por qué el error común no sirve.
+
+## Explícalo sin mirar
+1. Qué son los momios, con un partido de fútbol.
+1. Por qué una razón de momios de 2 no es "el doble de probable".
+1. Por qué los puntos se promedian y los momios no.
+1. Cómo pasarías una logística a una frase que entienda cualquiera.

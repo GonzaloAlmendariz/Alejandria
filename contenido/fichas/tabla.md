@@ -1,0 +1,93 @@
+---
+en: reading a regression table
+simbolos: ["***", SE, N]
+alias: [tabla de regresión, leer una tabla, asteriscos, estrellas de significancia, errores entre paréntesis, categoría de referencia, stargazer, modelsummary, artículo académico, paper, constante, efectos fijos sí]
+preguntas: ["¿Cómo leo la tabla de regresión de un artículo?", "¿Qué significan los asteriscos y el número entre paréntesis?"]
+respuesta: "Busca primero qué es y, en qué unidades está y qué fila responde la pregunta. Los asteriscos, al final."
+figura: tabla-publicada
+confunde:
+  - [coeficiente, "Allá se trata de qué fila tiene derecho a una frase causal. Aquí, de cómo leer cualquiera."]
+---
+## La idea
+Seis preguntas, en este orden:
+
+1. **¿Qué es $y$ y en qué unidades está?** Puntos, soles, logaritmo, sí o no. Está en el título. Sin eso, ningún número dice nada.
+1. **¿Qué fila responde la pregunta?** Suele ser la primera. Las demás son controles.
+1. **¿Contra quién se compara?** Si hay "secundaria" y "superior", la que falta es la referencia. "Superior: 6.0" es 6 más que quienes tienen primaria, no que los de secundaria.
+1. **¿Qué va entre paréntesis?** Casi siempre el error estándar. A veces es la t o el valor p. Lo dice la nota al pie. Con el error, arma el intervalo: coeficiente más o menos dos errores.
+1. **¿Cómo se calculó el error?** "Agrupados por aula (40)". Cuenta los grupos.
+1. **¿Qué cambia de una columna a otra?** Los controles que se agregan. Si el coeficiente se mueve mucho, algo se estaba colando. Revisa también si cambió $N$.
+
+Recién ahí, los asteriscos. Dicen si el valor p baja de cierto umbral. No dicen si el efecto es grande.
+
+## Un ejemplo resuelto
+Nota de matemática, de 0 a 100.
+
+| | (1) | (2) |
+|---|---|---|
+| Programa | 4.8 (1.9)** | 3.1 (1.6)* |
+| Mujer | | 1.2 (0.7)* |
+| Secundaria | | 2.5 (0.9)*** |
+| Superior | | 6.0 (1.1)*** |
+| Constante | 58.2 (1.3)*** | 54.0 (1.5)*** |
+| N | 1000 | 940 |
+| R² | 0.02 | 0.11 |
+
+Errores agrupados por aula (40). * p < 0.10, ** p < 0.05, *** p < 0.01. Educación de la madre: la referencia es primaria.
+
+- **El programa,** con controles: 3.1 puntos, con intervalo de $3.1\pm3.2$. Va de casi nada a 6.
+- **El coeficiente bajó de 4.8 a 3.1,** pero también se perdieron 60 alumnos. No se sabe cuánto es por los controles y cuánto por ellos.
+- **Superior contra secundaria:** $6.0-2.5=3.5$ puntos. Su error no está en la tabla.
+- **54.0** es la nota predicha para un varón, con madre de primaria y sin programa.
+- **R² de 0.11** no es malo. Dice que las notas varían por muchas otras cosas.
+
+## Problemas
+### Una persona concreta
+Con la columna (2), ¿qué nota se predice para una mujer con madre de secundaria que recibió el programa?
+:::respuesta 60.8
+Correcto.
+:::
+:::si 57.7
+Faltó el programa.
+:::
+:::si 6.8
+Faltó la constante.
+:::
+:::pista
+Suma la constante y las tres filas.
+:::
+:::solución
+$54.0+3.1+1.2+2.5=60.8$.
+:::
+### El intervalo
+En la columna (1), ¿cuál es el límite inferior del intervalo de 95 % del programa? Usa 1.96.
+:::respuesta 1.08 0.02
+Correcto. Con 40 aulas convendría la t, que da 0.96.
+:::
+:::si 2.9
+Restaste un solo error estándar.
+:::
+:::pista
+$4.8-1.96\cdot1.9$.
+:::
+:::solución
+$4.8-3.72=1.08$.
+:::
+
+## Cuándo no vale
+- **Sin asteriscos no quiere decir "no hay efecto".** Mira el intervalo: puede caber un efecto grande.
+- **Dos filas, una con asteriscos y otra sin,** no son por eso distintas entre sí.
+- **Si la tabla no dice unidades, $N$ ni cómo se calculó el error,** no se puede leer. Pídelo.
+
+## En R
+```r
+library(modelsummary)
+modelsummary(list(m1, m2), stars = FALSE, statistic = "conf.int",
+             vcov = ~aula, gof_map = c("nobs", "r.squared"))
+```
+
+## Para el informe
+"El programa se asocia con 3.1 puntos más en matemática (IC 95 %: −0.1 a 6.3; 940 alumnos en 40 aulas)."
+
+## Dónde leerlo
+@lohr(11.4) sobre qué preguntarle a una regresión hecha con datos de encuesta.

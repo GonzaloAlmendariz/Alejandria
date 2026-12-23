@@ -95,6 +95,33 @@ export const CUENTAS: Record<string, Cuenta> = {
     return { valor: num(r), dice: `Es el error robusto de la diferencia (HC2). El común diría ${num(c)}: ${Math.abs(c / r - 1) < 0.02 ? "casi lo mismo." : c < r ? "se queda corto." : "exagera."}` };
   } },
   log: { campos: [["b", "Coeficiente sobre ln(y)", "0.40"]], hace: ({ b }) => Math.abs(b) > 20 ? "Ese coeficiente es demasiado grande para leerlo así." : { valor: `${fijo(100 * (Math.exp(b) - 1), 1)} %`, dice: `Es el cambio en y cuando x sube en 1. La lectura rápida diría ${fijo(100 * b, 1)} %.` } },
+  agrupados: { campos: [["b", "Casos por grupo", "25"], ["g", "Grupos", "40"], ["r", "Parecido de la respuesta", "0.20"], ["x", "Parecido de x (1 si todo el grupo es igual)", "1"]], hace: ({ b, g, r, x }) => {
+    const f = 1 + (b - 1) * r * x;
+    if (!(b >= 1 && g > 1 && r >= 0 && r <= 1 && x <= 1 && f > 0)) return "Revisa los números: los parecidos van de 0 a 1.";
+    return { valor: num(f), dice: `La varianza se multiplica por eso, y el error estándar por ${num(Math.sqrt(f))}. Tus ${fijo(b * g, 0)} casos valen por ${fijo((b * g) / f, 0)}.${g < 30 ? " Con tan pocos grupos, el error agrupado también se queda corto: usa CR2." : ""}` };
+  } },
+  "pesos-regresion": { campos: [["n", "Hogares de la zona 1", "800"], ["v", "Varianza de x", "1"], ["b", "Efecto", "1"], ["m", "Hogares de la zona 2", "200"], ["w", "Varianza de x", "4"], ["c", "Efecto", "3"]], hace: ({ n, v, b, m, w, c }) => n > 0 && m > 0 && v >= 0 && w >= 0 && v + w > 0 ? { valor: num((n * v * b + m * w * c) / (n * v + m * w)), dice: `Es lo que da la regresión con pesos, controlando la zona. El efecto promedio de los hogares es ${num((n * b + m * c) / (n + m))}.` } : "Los hogares deben ser más que cero, y x tiene que variar en alguna zona." },
+  "si-no": { campos: [["p", "Probabilidad de partida, en %", "23.1"], ["b", "Coeficiente logístico", "0.7"]], hace: ({ p, b }) => {
+    if (!(p > 0 && p < 100) || Math.abs(b) > 20) return "La probabilidad va entre 0 y 100, sin tocarlos.";
+    const r = Math.exp(b), q = (100 * r * p) / (100 - p + r * p);
+    return { valor: `${fijo(q, 1)} %`, dice: `Es la nueva probabilidad: ${fijo(Math.abs(q - p), 1)} puntos ${q >= p ? "más" : "menos"}. La razón de momios es ${num(r)}.` };
+  } },
+  likert: { campos: [["p", "Porcentajes, de la opción 1 a la última", "10 20 40 20 10"]], listas: ["p"], hace: (_, { p }) => {
+    const t = p.reduce((a, b) => a + b, 0);
+    if (p.length < 2 || p.some((x) => x < 0) || t <= 0) return "Escribe los porcentajes en orden.";
+    const n = p.length;
+    return { valor: `${fijo((100 * (p[n - 1] + p[n - 2])) / t, 0)} %`, dice: `Es lo que suman las dos opciones más altas. El promedio es ${num(p.reduce((a, x, i) => a + x * (i + 1), 0) / t)} de ${n}.${Math.abs(t - 100) > 1 ? ` Tus porcentajes suman ${num(t)}; los ajusté a 100.` : ""}` };
+  } },
+  multinivel: { campos: [["y", "Promedio del grupo", "80"], ["n", "Casos del grupo", "5"], ["m", "Promedio general", "60"], ["r", "Correlación intraclase", "0.10"]], hace: ({ y, n, m, r }) => {
+    if (!(n >= 1 && r >= 0 && r <= 1)) return "Hace falta al menos un caso y una correlación entre 0 y 1.";
+    const l = (n * r) / (1 + (n - 1) * r);
+    return { valor: num(m + l * (y - m)), dice: `El grupo pesa ${fijo(100 * l, 0)} % y el promedio general, ${fijo(100 - 100 * l, 0)} %.` };
+  } },
+  areas: { campos: [["y", "Resultado de la encuesta", "50"], ["e", "Su error estándar", "8"], ["m", "Predicción del modelo", "38"], ["a", "Error típico del modelo", "4"]], hace: ({ y, e, m, a }) => {
+    if (!(e > 0 && a > 0)) return "Los dos errores deben ser mayores que cero.";
+    const g = a ** 2 / (a ** 2 + e ** 2);
+    return { valor: num(g * y + (1 - g) * m), dice: `La encuesta pesa ${fijo(100 * g, 0)} %. El error baja de ${num(e)} a ${num(Math.sqrt(g) * e)}.` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);

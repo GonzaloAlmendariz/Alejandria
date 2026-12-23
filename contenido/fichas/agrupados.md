@@ -1,0 +1,175 @@
+---
+en: cluster-robust standard errors, Moulton factor
+simbolos: [CR, "ρ"]
+alias: [errores agrupados, error estándar agrupado, clustered standard errors, cluster, conglomerado en regresión, factor de moulton, moulton, cluster robust, vce cluster, pocos grupos, wild bootstrap, cr2, asignación por aula]
+preguntas: ["¿Por qué debo agrupar los errores por aula o manzana?", "¿Por qué variable agrupo los errores?"]
+respuesta: "Si el programa se dio por aula, cada aula es casi un solo dato. El error agrupado suma primero dentro del aula y después compara aulas."
+formula: '\text{factor}=1+(B-1)\,\rho_x\,\rho'
+figura: agrupados
+calculadora: agrupados
+apuesta:
+  p: "Un programa se sortea entre 40 aulas de 25 alumnos y no sirve de nada. La correlación entre compañeros es 0.20. Con errores robustos sin agrupar, ¿cada cuánto dirás que sirve?"
+  o: [El 42 % de las veces, El 5 %, El 10 %]
+  x: "La varianza verdadera es 5.8 veces la que calcula el programa. Parece que tienes 1000 datos y tienes 172."
+confunde:
+  - [robusto, "El robusto deja que cada caso tenga su dispersión. El agrupado deja, además, que los del mismo grupo se parezcan."]
+  - [deff, "Es el mismo efecto de diseño, con un factor más: cuánto se parece x dentro del grupo."]
+---
+## Notación
+- $g$ | **Un grupo:** aula, manzana, colegio. Hay $C$. | $40$ aulas
+- $B$ | **Casos por grupo.** | $25$
+- $u_i=x_i-\bar x$ | **La distancia de $x$ a su promedio.** |
+- $\rho$ | **La correlación entre los $\varepsilon$ de dos casos del mismo grupo.** | $0.20$
+- $\rho_x$ | **Cuánto se parece $x$ dentro del grupo.** $$\rho_x=\frac{\sum_g\sum_{i\ne j}u_iu_j}{(B-1)\sum u_i^2}$$ | $1$ si $x$ es igual en toda el aula
+- $e_i$ | **El residuo** de la regresión. |
+
+## Definición y supuestos
+1. $Y_i=\alpha+\beta x_i+\varepsilon_i$, con $E(\varepsilon_i)=0$.
+1. Casos de grupos **distintos** no se correlacionan. Dentro del grupo puede pasar cualquier cosa.
+1. Hay muchos grupos. "Muchos" cuenta grupos, no personas.
+
+Para la fórmula (b), además: todos los $\varepsilon$ tienen varianza $\sigma^2$, la correlación dentro es siempre $\rho$ y los grupos tienen el mismo tamaño $B$.
+
+## Teorema
+### a. Sumar dentro y después comparar
+$$V(b)=\frac{\sum_gV\bigl(\sum_{i\in g}u_i\varepsilon_i\bigr)}{\bigl(\sum u_i^2\bigr)^2}$$
+El **error agrupado** cambia cada varianza por $\bigl(\sum_{i\in g}u_ie_i\bigr)^2$.
+### b. Cuánto crece
+$$V(b)=\frac{\sigma^2}{\sum u_i^2}\,\bigl[1+(B-1)\rho_x\rho\bigr]$$
+### c. Dos casos extremos
+Si $x$ es igual en todo el grupo, $\rho_x=1$. Si cada grupo tiene el mismo promedio de $x$, $\rho_x=-\tfrac1{B-1}$ y el factor es $1-\rho$.
+
+## Demostración
+### 1. Juntar por grupo
+$b-\beta=\sum u_i\varepsilon_i/\sum u_i^2$. Ordena la suma de arriba por grupos: $\sum_g\bigl(\sum_{i\in g}u_i\varepsilon_i\bigr)$. Los grupos no se correlacionan entre sí, así que la varianza de esa suma es la suma de varianzas. **Queda probado (a).**
+:::usa robusto
+El paso 1 de allá. Aquí no se puede separar caso por caso, porque dentro del grupo hay covarianzas.
+:::
+### 2. Abrir la varianza de un grupo
+$$\begin{aligned}V\Bigl(\sum_{i\in g}u_i\varepsilon_i\Bigr)&=\sigma^2\sum_{i\in g}u_i^2\\&\quad+\rho\,\sigma^2\sum_{i\ne j}u_iu_j\end{aligned}$$
+:::usa covarianza
+La varianza de una suma lleva una covarianza por cada pareja ordenada.
+:::
+### 3. Sumar los grupos
+El primer término suma $\sigma^2\sum u_i^2$. El segundo, por la definición de $\rho_x$, suma $\rho\,\sigma^2(B-1)\rho_x\sum u_i^2$. Saca factor común y divide entre $(\sum u_i^2)^2$. **Queda probado (b).**
+### 4. Todo el grupo igual
+Si $u_i=u_g$ para todos, $\sum_{i\ne j}u_iu_j=B(B-1)u_g^2=(B-1)\sum_{i\in g}u_i^2$. Entonces $\rho_x=1$: es el efecto de diseño de siempre.
+:::cuenta 40 aulas de 25
+$1+24\cdot0.20=5.8$. Los 1000 alumnos valen por $1000/5.8=172$.
+:::
+### 5. El mismo reparto en cada grupo
+Si en cada grupo $\sum_{i\in g}u_i=0$, entonces
+$$\sum_{i\ne j}u_iu_j=0-\sum_{i\in g}u_i^2$$
+y $\rho_x=-\tfrac1{B-1}$. El factor queda en $1-\rho$: **menos que uno**. Es lo que se gana al sortear dentro de cada aula. **Queda probado (c).**
+:::usa entre-dentro
+Restar el promedio del grupo quita todo lo que el grupo comparte.
+:::
+
+## Un ejemplo resuelto
+El mismo programa, con los mismos 1000 alumnos. La nota tiene desviación de 15 y la correlación en el aula es 0.20.
+
+**Error común:** $2\cdot15/\sqrt{1000}=0.95$ puntos.
+
+| Cómo se sorteó | Factor | Error verdadero |
+|---|---|---|
+| Aulas enteras | 5.8 | 2.28 |
+| La mitad de cada aula | 0.8 | 0.85 |
+
+Una diferencia de 3 puntos es enorme con el primer cálculo ($3/0.95=3.2$) y dudosa si se sorteó por aulas ($3/2.28=1.3$).
+
+**¿Por qué variable agrupo?** Por la unidad que se sorteó. Si la encuesta sorteó manzanas, por manzana. Si el programa se dio por colegio, por colegio, aunque la muestra sea de aulas. Si las dos cosas pasaron, por la más grande.
+
+## Problemas
+### Un parecido chico
+Aulas de 25, programa por aula, correlación de 0.05. ¿Por cuánto se multiplica la varianza?
+:::respuesta 2.2
+Correcto. Con 0.05 ya anuncias el 19 % de las veces algo que no existe.
+:::
+:::si 1.05
+Falta multiplicar por los otros 24 compañeros.
+:::
+:::si 1.48
+Esa es la raíz: lo que crece el error estándar.
+:::
+:::pista
+$1+24\cdot0.05$.
+:::
+:::solución
+$1+1.2=2.2$.
+:::
+### Una característica del alumno
+Ahora $x$ son las horas de estudio de cada alumno, con $\rho_x=0.10$. La correlación de la nota sigue en 0.20 y $B=25$. ¿Cuál es el factor?
+:::respuesta 1.48
+Correcto. Mucho menos que 5.8, porque $x$ varía dentro del aula.
+:::
+:::si 5.8
+Ese es para algo que toda el aula comparte.
+:::
+:::pista
+Los dos parecidos se multiplican.
+:::
+:::solución
+$1+24\cdot0.10\cdot0.20=1.48$.
+:::
+### Más alumnos o más aulas
+Con el programa por aula y $\rho=0.20$, tienes 40 aulas de 25. ¿Qué reduce más el error?
+:::opciones
+- Pasar a 80 aulas de 25 :: Correcto. La varianza baja a la mitad.
+- Pasar a 40 aulas de 50 :: El factor sube a 10.8, y con el doble de alumnos la varianza baja solo 7 %.
+- Da igual, son 2000 alumnos :: Cuenta con el factor en cada caso.
+:::
+:::pista
+Compara factor dividido entre número de alumnos.
+:::
+:::solución
+$5.8/1000=0.0058$ al comienzo. 80 aulas: $5.8/2000=0.0029$. 50 por aula: $10.8/2000=0.0054$.
+:::
+### Doce colegios
+Tu programa se asignó entre 12 colegios. ¿Bastan los errores agrupados?
+:::opciones
+- No del todo: con tan pocos grupos se quedan cortos :: Correcto. Usa CR2 con sus grados de libertad, o una prueba por permutación de los colegios.
+- Sí, si hay muchos alumnos por colegio :: El supuesto 3 cuenta grupos.
+- Mejor no agrupar, porque son pocos :: Queda peor. El problema no desaparece por no mirarlo.
+:::
+:::pista
+¿Cuántas sumas de grupo estás promediando?
+:::
+:::solución
+La primera. No hay un número mágico: según el caso, "pocos" va de menos de 20 a menos de 50.
+:::
+### Un solo dato por aula
+$x$ es igual en toda el aula y las aulas tienen el mismo tamaño. Demuestra que la pendiente es la misma si usas solo el promedio de cada aula.
+:::pista
+Todos los alumnos de un aula comparten $x$.
+:::
+:::solución
+Por la ficha de la recta, bastan los promedios de cada valor de $x$, con peso igual a su número de casos. Con aulas iguales, cada aula pesa lo mismo, y la recta con 40 promedios es la de los 1000 alumnos. Es la manera más simple de no engañarse: analiza 40 datos.
+:::
+
+## Cuándo no vale
+- **Donde no hay acuerdo.** Unos aconsejan agrupar por lo más grande, por prudencia. Otros responden que decide cómo se sorteó, y que agrupar de más agranda el error sin motivo. En encuestas por conglomerados las dos posturas llevan a lo mismo: la unidad que se sorteó primero.
+- **Poner efectos fijos por aula no reemplaza agrupar,** si lo que comparan los compañeros no es solo un nivel común.
+- **Grupos de tamaños muy distintos** se comportan como si fueran menos.
+
+## En R
+```r
+library(estimatr)
+lm_robust(nota ~ programa, data = base, clusters = aula)     # CR2
+
+library(survey)                                              # con pesos y estratos
+d <- svydesign(ids = ~manzana, strata = ~estrato, weights = ~w, data = base)
+svyglm(gasto ~ programa, design = d)
+```
+
+## Para el informe
+"El programa se asignó por aula. Los errores estándar están agrupados por aula (40 aulas, CR2)."
+
+## De vuelta a Lohr
+- @lohr(11.2) llega al mismo error desde el diseño: suma por conglomerado y compara conglomerados.
+- @lohr(5.2) es donde nace el factor $1+(B-1)\rho$.
+
+## Explícalo sin mirar
+1. Qué se suma primero en el error agrupado y por qué.
+1. Los dos parecidos que tienen que juntarse para que el error crezca.
+1. Por qué sortear dentro del aula es tan bueno.
+1. En tu última base, cuál era la unidad que se sorteó.
