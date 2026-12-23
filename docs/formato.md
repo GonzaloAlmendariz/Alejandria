@@ -6,7 +6,7 @@ El id, el título, el capítulo, la clase y lo que necesita salen de `contenido/
 `en`, `simbolos`, `alias`, `preguntas`, `respuesta` (hasta 25 palabras), `formula`, `figura`, `calculadora`, `ejercicios` (ids del banco), `apuesta` (`p`, `o` con la correcta primero, `x`), `confunde` (pares id y texto), `borrador`, `falta`.
 
 ## Secciones
-La idea, Notación, Definición y supuestos, Teorema, Demostración, Comprobarlo a mano, Un ejemplo resuelto, Problemas, Cuándo no vale, En R, Para el informe, De vuelta a Lohr (o Dónde leerlo) y Explícalo sin mirar. Una figura extra es `## Figura nombre | Título`.
+La idea, Notación, Definición y supuestos, Teorema, Demostración, Comprobarlo a mano, Un ejemplo resuelto, Problemas, Cuándo no vale, En R, Para el informe, De vuelta a Lohr (o Dónde leerlo) y Explícalo sin mirar. Una figura extra es `## Figura nombre | Título`. Si el nombre empieza con `recorrido-`, es una figura por pasos con su propia fórmula: vive en `src/figuras/recorridos/`, se arma con `recorrido.ts` y sus números se rehacen en `verificacion/recorridos.py`.
 
 - **Notación:** una fila por símbolo, `- símbolo | qué es | en las cuatro casas`.
 - **Teorema:** cada `### a. …` va en la banda azul. **Demostración:** un `###` por paso.

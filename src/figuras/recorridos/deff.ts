@@ -1,16 +1,15 @@
-import { fijo, num } from "../../../src/comun/numeros";
-import { C, el, elige, filete, flechita, lin, mando, rec, svg, txt, type Caja } from "../../../src/figuras/kit";
-import { entre, fase, recorrido, suave, turno } from "./recorrido";
+import { fijo, num } from "../../comun/numeros";
+import { C, el, elige, filete, flechita, lin, mando, rec, svg, txt, type Figura } from "../kit";
+import { entre, fase, recorrido, suave, turno } from "../recorrido";
 
 const n = 12;
 const casa = (x: number, y: number, a: number) => `M${x - a} ${y + a}V${y - a * 0.2}L${x} ${y - a * 1.1}L${x + a} ${y - a * 0.2}V${y + a}Z`;
 
-export function deff(c: Caja) {
+export const figura: Figura = (c) => {
   let b = 4, ro = 0.25;
   const de = () => 1 + (b - 1) * ro, ef = () => n / de();
   const R = recorrido(c.raiz, {
-    donde: "Capítulo 6: Efecto de diseño", titulo: "Lo que se repite entre vecinos",
-    entrada: "Doce entrevistas y una tabla de doce por doce. La fórmula del efecto de diseño es lo que mide cada fila.",
+    nombre: "Lo que se repite entre vecinos",
     formula: [String.raw`\parte{deff}{\text{deff}}=\parte{uno}{1}+\parte{vecinos}{(b-1)}\,\parte{vecinos}{\rho}`, String.raw`\parte{ef}{n_{\text{ef}}}=\frac{n}{\parte{ef}{\text{deff}}}`],
     lee: "tú cuentas una vez, y cada vecino tuyo que también respondió repite una parte.",
     pasos: [
@@ -64,4 +63,4 @@ export function deff(c: Caja) {
   /** Nota sobre la tabla: lleva un fondo liso para que las rayas no crucen las letras. */
   const nota = (x: number, y: number, qx: number, qy: number, l: string[], curva = -0.12) => rec(x - 6, y - 18, Math.max(...l.map((k) => k.length)) * 9 + 10, l.length * 21 + 6, C.escena) + l.map((k, i) => `<text class="mano" x="${x}" y="${y + i * 21}" font-size="17">${k}</text>`).join("") + flechita([x - 8, y + 4], [qx, qy], curva);
   c.dibuja(() => R.refresca());
-}
+};

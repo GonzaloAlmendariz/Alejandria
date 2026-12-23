@@ -3,7 +3,7 @@ import { anota, avanceActual, useAvance } from "../avance/almacen";
 import { CAPITULOS, cargas, dinamicas, fichas, historias, parteDe, porId } from "../catalogo";
 import { guardadas } from "../avance/eventos";
 import { baja, Boton, Copiable, Html, ve } from "../comun/piezas";
-import { Figura } from "../figuras";
+import { esRecorrido, Figura } from "../figuras";
 import type { Ficha as F, Lado, Parte, Seccion } from "../tipos";
 import { Calculadora, CUENTAS } from "./Calculadora";
 import { seMuestra } from "../ejercicios/variantes";
@@ -19,6 +19,7 @@ const Libre = ({ s }: { s: Seccion }) => (s.html || s.lados?.length ? <div class
 
 function UnaSeccion({ s, f }: { s: Seccion; f: F }) {
   const id = `s-${s.tipo}`;
+  if (s.tipo === "figura" && esRecorrido(s.figura!)) return <section className="recorrido"><div className="banda"><div className="ancho"><h2>{s.titulo}</h2><Html html={s.html} /></div></div><Figura nombre={s.figura!} cap={f.cap} /></section>;
   if (s.tipo === "figura") return <section className="escena"><div className="banda"><div className="ancho"><h2>{s.titulo}</h2><Html html={s.html} /><Figura nombre={s.figura!} cap={f.cap} /></div></div></section>;
   if (s.tipo === "teorema") {
     const letra = /^[a-e]\. /, dentro = (s.partes ?? []).filter((p) => letra.test(p.titulo)), fuera = (s.partes ?? []).filter((p) => !letra.test(p.titulo));

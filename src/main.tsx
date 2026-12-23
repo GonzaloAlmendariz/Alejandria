@@ -6,6 +6,7 @@ import "@fontsource/architects-daughter/index.css";
 import "./estilos/mano.css";
 import "./estilos/variables.css";
 import "./estilos/app.css";
+import "./estilos/recorrido.css";
 import { Component, StrictMode, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./comun/anotada";

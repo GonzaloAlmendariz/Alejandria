@@ -1,6 +1,6 @@
-import { media, num, suma, Sxy } from "../../../src/comun/numeros";
-import { apunta, arrastra, C, circ, el, elige, lin, rec, svg, txt, type Caja, type P2 } from "../../../src/figuras/kit";
-import { entre, fase, recorrido, suave, turno } from "./recorrido";
+import { media, num, suma, Sxy } from "../../comun/numeros";
+import { apunta, arrastra, C, circ, el, elige, lin, rec, svg, txt, type Figura, type P2 } from "../kit";
+import { entre, fase, recorrido, suave, turno } from "../recorrido";
 
 const CASOS: Record<string, [string, P2[]]> = {
   sube: ["Suben juntos", [[2, 3], [4, 2], [5, 6], [7, 5], [9, 9]]],
@@ -8,14 +8,13 @@ const CASOS: Record<string, [string, P2[]]> = {
   nada: ["Sin relación", [[2, 5], [3, 8], [5, 2], [7, 8], [8, 5]]],
 };
 
-export function covarianza(c: Caja) {
+export const figura: Figura = (c) => {
   let p = CASOS.sube[1].map((q): P2 => [q[0], q[1]]), geo = { x: 30, y: 370, u: 34 };
   const n = p.length, xs = () => p.map((q) => q[0]), ys = () => p.map((q) => q[1]), prod = () => { const a = media(xs()), b = media(ys()); return p.map((q) => (q[0] - a) * (q[1] - b)); };
   const mas = () => suma(prod().filter((v) => v > 0)), menos = () => -suma(prod().filter((v) => v < 0));
 
   const R = recorrido(c.raiz, {
-    donde: "Capítulo 1: Covarianza", titulo: "La covarianza, armada con rectángulos",
-    entrada: "Cada hogar aporta un rectángulo. Juntarlos, restarlos y repartirlos es calcular la fórmula de derecha a izquierda.",
+    nombre: "La covarianza, armada con rectángulos",
     formula: [String.raw`s_{xy}=\parte{reparte}{\frac{1}{n-1}}\;\parte{suma}{\sum_{i=1}^{n}}\;\parte{rect}{(x_i-\parte{medias}{\bar x})\,(y_i-\parte{medias}{\bar y})}`],
     lee: "lo que se aleja en ingreso por lo que se aleja en gasto, sumado y repartido.",
     pasos: [
@@ -79,4 +78,4 @@ export function covarianza(c: Caja) {
     s.pon(W, H, q);
   };
   c.dibuja(() => R.refresca());
-}
+};

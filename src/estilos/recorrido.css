@@ -1,8 +1,7 @@
-.pro-cab{padding-bottom:32px}.pro-cab h1{max-width:18ch}.pro-cab .entrada{margin-top:16px}
-.rec{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"esc cab" "esc ec" "esc pasos";border-top:1px solid var(--linea)}
+.recorrido .banda{padding-bottom:28px}
+.rec{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"esc ec" "esc pasos";border-top:1px solid var(--linea)}
 .rec-esc{grid-area:esc;padding:32px clamp(16px,3vw,44px)}
-.rec-fijo{display:grid;gap:20px}@media (min-width:901px) and (min-height:780px){.rec-fijo{position:sticky;top:24px}}
-.rec-cab{grid-area:cab;padding:32px max(3.5vw,20px) 0}.rec-cab h2{margin-top:8px}.rec-cab .entrada{font:var(--t-lectura);margin-top:12px}
+.rec-fijo{display:grid;gap:20px}@media (min-width:901px) and (min-height:900px){.rec-fijo{position:sticky;top:148px}}
 .rec-ec{grid-area:ec;margin:20px max(3.5vw,20px) 0;padding:12px 0 16px;border:1px solid var(--linea);border-width:1px 0}
 .rec-ec .ec{font-size:25px;padding:8px 4px;margin:0 -4px}.rec-ec .lee{font-size:18px;line-height:23px;margin-top:8px}
 .rec-ec [data-parte]{display:inline-block;border-radius:2px;transition:background-color var(--m-estado),box-shadow var(--m-estado)}
@@ -23,6 +22,7 @@
 .ahora{font:400 18px/27px var(--lectura)}.ahora b{font-weight:600}
 @media (min-width:901px){.ahora{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .sep{margin-bottom:8px}
-@media (max-width:900px){.rec{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"cab" "ec" "esc" "pasos"}.rec-ec{margin-bottom:20px}.rec-ec .ec{font-size:21px}
+@media (max-width:900px){.rec{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"ec" "esc" "pasos"}.rec-ec{margin-bottom:20px}.rec-ec .ec{font-size:21px}
 .ahora{min-height:162px}.rec-pasos .que{display:none}.rec-pasos button{padding:6px 12px}}
 @media (min-width:560px) and (max-width:900px){.ahora{min-height:108px}}
+@media print{.rec{display:block;border:0}.rec-pasos,.rec-ec{padding-left:0;padding-right:0;margin-left:0;margin-right:0}.rec-pasos button[aria-current]{border-color:transparent;box-shadow:none}}

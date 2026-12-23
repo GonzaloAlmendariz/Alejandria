@@ -3,6 +3,9 @@ import type { Figura as Hace } from "./kit";
 
 /** Cada figura vive en el módulo de su capítulo y se carga cuando hace falta. */
 const MODULOS = import.meta.glob<Record<string, Hace>>("./cap*.ts");
+/** Un recorrido es una figura por pasos con su propia fórmula. Se llama `recorrido-x` y vive en `recorridos/x.ts`. */
+const RECORRIDOS = import.meta.glob<{ figura: Hace }>("./recorridos/*.ts");
+export const esRecorrido = (nombre: string) => nombre.startsWith("recorrido-");
 const camel = (s: string) => s.replace(/-(\w)/g, (_, l: string) => l.toUpperCase());
 
 /** Monta una figura en `raiz` y devuelve cómo quitarla. */
@@ -21,10 +24,9 @@ export function Figura({ nombre, cap }: { nombre: string; cap: number }) {
   useEffect(() => {
     const raiz = ref.current!;
     let fuera = false, quita = () => {};
-    const n = String(cap).padStart(2, "0");
-    void MODULOS[`./cap${n}.ts`]?.().then((m) => {
+    const n = String(cap).padStart(2, "0"), llega = esRecorrido(nombre) ? RECORRIDOS[`./recorridos/${nombre.slice(10)}.ts`]?.().then((m) => m.figura) : MODULOS[`./cap${n}.ts`]?.().then((m) => m[camel(nombre)]);
+    void llega?.then((hace) => {
       if (fuera) return;
-      const hace = m[camel(nombre)];
       if (!hace) throw new Error(`No existe la figura ${nombre} del capítulo ${cap}`);
       quita = monta(raiz, hace);
     });
