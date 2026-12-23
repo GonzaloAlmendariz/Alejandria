@@ -4,7 +4,11 @@ simbolos: ["Δ⁰"]
 alias: [tendencias paralelas, supuesto de tendencias paralelas, parallel trends, tendencias previas, pre-trends, tendencias comunes, placebo, supuesto de diferencias en diferencias]
 preguntas: ["¿Cómo sé si las tendencias eran paralelas?", "¿El supuesto de tendencias paralelas se puede probar?"]
 respuesta: "Es un supuesto sobre un camino que nadie vio: cómo habría seguido el grupo con programa si no lo hubiera recibido."
-formula: 'E(\text{DD})-\text{ATT}=\Delta^0_1-\Delta^0_0'
+formula: |
+  $$\n{1}{E(\text{DD})-\text{ATT}}=\n{2}{\Delta^0_1}-\n{3}{\Delta^0_0}$$
+  1 abajo | cuánto se equivoca la doble resta
+  2 arriba | lo que habría cambiado el grupo con programa
+  3 abajo | lo que cambió el otro
 figura: paralelas
 apuesta:
   p: "Cinco años antes del programa, los dos grupos subían igual. ¿Queda probado que habrían seguido igual después?"
@@ -15,6 +19,13 @@ confunde:
   - [no-es-no, "No rechazar que las tendencias previas sean iguales no prueba que lo sean."]
 ---
 ## Notación
+:::anota
+$$\n{1}{\Delta}^{\n{2}{0}}_{\n{3}{1}}$$
+1 abajo | un cambio: después menos antes
+2 arriba | sin programa
+3 abajo | el grupo que sí lo recibió
+:::
+
 - $\Delta^0_1$ | **Cuánto habría cambiado el grupo 1 sin programa.** No se ve. |
 - $\Delta^0_0$ | **Cuánto cambió el grupo 0.** Se ve. | $2$
 - $a,\;c$ | **Los niveles de partida** de los grupos 1 y 0, sin programa. | $10$ y $12$
@@ -22,13 +33,24 @@ confunde:
 - $\text{DD}_{-1}$ | **La doble resta con dos momentos previos.** También se le dice **placebo**. | debería ser $0$
 
 ## Definición y supuestos
-**Tendencias paralelas** quiere decir $\Delta^0_1=\Delta^0_0$. Se suponen, además, que nadie se anticipa y que no hay derrames.
+**Tendencias paralelas** quiere decir:
+:::anota
+$$\n{1}{\Delta^0_1}=\n{2}{\Delta^0_0}$$
+1 arriba | esto no lo vio nadie
+2 abajo | esto sí está en tus datos
+:::
+Se suponen, además, que nadie se anticipa y que no hay derrames.
 
 No es un hecho de los datos. Es una afirmación sobre un mundo que no ocurrió, y hay que defenderla con lo que se sabe del lugar y del programa.
 
 ## Teorema
 ### a. El sesgo
-$$E(\text{DD})=\text{ATT}+(\Delta^0_1-\Delta^0_0)$$
+:::anota
+$$\n{1}{E(\text{DD})}=\n{2}{\text{ATT}}+(\n{3}{\Delta^0_1-\Delta^0_0})$$
+1 arriba | lo que calculas, en promedio
+2 abajo | lo que quieres
+3 arriba | lo que se cuela si no iban igual
+:::
 ### b. Depende de la escala
 Si las tendencias son paralelas en soles y también en porcentaje, entonces los dos grupos partían del mismo nivel, o no cambió nada.
 ### c. Lo que dice el pasado
@@ -36,14 +58,24 @@ Si la diferencia de tendencias es $d$ en cada período, antes y después, el pla
 
 ## Demostración
 ### 1. El sesgo
-En la demostración de la doble resta, el cambio del grupo 1 es $\text{ATT}+\Delta^0_1$ y el del grupo 0, $\Delta^0_0$. Réstalos sin suponer que son iguales. **Queda probado (a).**
+En la demostración de la doble resta, cada grupo cambia por su lado. Réstalos sin suponer que habrían cambiado igual:
+:::anota
+$$E(\text{DD})=(\n{1}{\text{ATT}+\Delta^0_1})-\n{2}{\Delta^0_0}$$
+1 arriba | cambio del grupo con programa
+2 abajo | cambio del otro: ya no se cancela
+:::
+**Queda probado (a).**
 :::usa did
 Paso 1: sumar y restar $Y_{i1}(0)$.
 :::
 ### 2. Dos escalas a la vez
 Sin programa, el grupo 0 pasa de $c$ a $c+\Delta$. Paralelas en soles lleva al grupo 1 a $a+\Delta$. Paralelas en porcentaje lo lleva a $a\cdot\tfrac{c+\Delta}c=a+\tfrac ac\Delta$. Las dos cosas a la vez piden
-$$\Delta\Bigl(1-\frac ac\Bigr)=0$$
-o sea, $\Delta=0$ o $a=c$. **Queda probado (b).**
+:::anota
+$$\n{1}{\Delta}\,\Bigl(\n{2}{1-\frac ac}\Bigr)=0$$
+1 arriba | o nadie cambió
+2 abajo | o partían del mismo nivel, $a=c$
+:::
+**Queda probado (b).**
 :::cuenta De 10 y 12
 El grupo 0 sube de 12 a 14. En soles, el contrafactual del otro es 12. En porcentaje, $10\cdot\tfrac{14}{12}=11.67$.
 :::
@@ -51,7 +83,13 @@ El grupo 0 sube de 12 a 14. En soles, el contrafactual del otro es 12. En porcen
 Elegir entre soles y logaritmos es elegir el supuesto. Hazlo antes de ver los resultados.
 :::
 ### 3. El placebo
-Con dos momentos previos no hay programa, así que $\text{ATT}=0$ en (a) y queda solo la diferencia de tendencias de ese período, $d$. Si se mantiene, es también el sesgo de después. Para lo segundo basta un caso: grupos que iban iguales hasta que, el mismo año del programa, cerró una fábrica en uno de los dos. **Queda probado (c).**
+Usa (a) con dos momentos previos:
+:::anota
+$$E(\text{DD}_{-1})=\n{1}{0}+\n{2}{d}$$
+1 arriba | todavía no hay programa, ni efecto
+2 abajo | lo que ya se venían separando
+:::
+Si $d$ se mantiene, es también el sesgo de después. Para lo segundo basta un caso: grupos que iban iguales hasta que, el mismo año del programa, cerró una fábrica en uno de los dos. **Queda probado (c).**
 
 ## Un ejemplo resuelto
 Ingreso mensual, en soles.
@@ -61,9 +99,20 @@ Ingreso mensual, en soles.
 | Con programa | 760 | 800 | 900 |
 | Sin programa | 1000 | 1040 | 1090 |
 
-**La doble resta:** $(900-800)-(1090-1040)=50$ soles.
+**La doble resta:**
+:::anota
+$$\n{1}{(900-800)}-\n{2}{(1090-1040)}=50$$
+1 arriba | con programa subieron 100 soles
+2 abajo | sin programa, 50
+:::
 
-**El placebo:** $(800-760)-(1040-1000)=0$. En soles, venían iguales.
+**El placebo,** la misma cuenta un período antes:
+:::anota
+$$\n{1}{(800-760)}-\n{2}{(1040-1000)}=0$$
+1 arriba | subieron 40
+2 abajo | también 40
+:::
+En soles, venían iguales.
 
 **En porcentaje:** antes, uno subía 5.3 % y el otro, 4 %. No venían iguales. Después, 12.5 % contra 4.8 %.
 
@@ -99,7 +148,13 @@ Ese es en soles.
 Sin programa, $100\cdot1.3$.
 :::
 :::solución
-$145-130=15$. En soles, $145-160=-15$.
+:::anota
+$$145-\n{1}{100}\cdot\n{2}{1.3}=15$$
+1 arriba | donde empezaron
+2 abajo | lo que crecieron los demás: 260 entre 200
+:::
+
+En soles, $145-160=-15$.
 :::
 ### ¿Cuál es buena señal?
 ¿Cuál de estos argumentos ayuda más a creer en tendencias paralelas?
@@ -150,7 +205,11 @@ dd(800, 760, 1040, 1000)      # placebo: 0 y 9.6
 ```
 
 ## Para el informe
-"El resultado supone que, sin el programa, los ingresos de ambos grupos habrían crecido en el mismo monto. En los dos años previos lo hicieron. Con el supuesto en porcentajes, el efecto es de 62 soles."
+:::anota
+"El resultado supone que, {1:sin el programa}, los ingresos de ambos grupos habrían crecido en el mismo monto. En los dos años previos lo hicieron. Con el supuesto en porcentajes, el efecto es de {2:62 soles}."
+1 arriba | se dice claro qué hay que creer
+2 abajo | en montos eran 50
+:::
 
 ## Dónde leerlo
 - Roth (2022), sobre <a href="https://www.aeaweb.org/doi/10.1257/aeri.20210236" target="_blank" rel="noreferrer">los peligros de probar las tendencias previas</a>, en inglés.

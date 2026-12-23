@@ -4,7 +4,11 @@ simbolos: [det, "ad−bc"]
 alias: [determinante, área de un paralelogramo, volumen, matriz singular, aplastar, ad menos bc, varianza generalizada]
 preguntas: ["¿Qué mide el determinante?", "¿Qué significa que el determinante sea cero?"]
 respuesta: "Cuántas veces crece el área o el volumen al aplicar una matriz. Si es cero, el espacio quedó aplastado y no hay vuelta atrás."
-formula: '\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc'
+formula: |
+  $$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=\n{1}{ad}-\n{2}{bc}$$
+  1 arriba | una diagonal
+  2 abajo | menos la otra
+  lee | cuántas veces crece cualquier dibujo.
 figura: determinante
 calculadora: determinante
 ejercicios: [c05-area-16]
@@ -21,18 +25,30 @@ Al mover la hoja, todos los cuadraditos cambian de tamaño en la misma proporci�
 **Hacer dos movimientos multiplica los factores:** $\det(AB)=\det A\cdot\det B$.
 
 **En estadística.** La matriz de varianzas de dos variables tiene determinante
-$$S_1^2S_2^2(1-r^2)$$
-Mide cuánto espacio ocupa la nube. Si $r=1$, la nube es una línea y el determinante es cero. Es lo que pasa cuando dos variables dicen lo mismo.
+:::anota
+$$\n{1}{S_1^2\,S_2^2}\,(\n{2}{1-r^2})$$
+1 arriba | cuánto varía cada una
+2 abajo | cero, si las dos dicen lo mismo
+:::
+Mide cuánto espacio ocupa la nube. Si $r=1$, la nube es una línea.
 
 ## Demostración
 ### De dónde sale ad menos bc
 El cuadradito se convierte en un paralelogramo con lados $(a,c)$ y $(b,d)$. Toma todos los números positivos y $ad>bc$.
 
+:::boceto rectangulo 2 0.5 0.5 1.5
+
 Enciérralo en un rectángulo de ancho $a+b$ y alto $c+d$. Sobran seis piezas:
 - dos triángulos de base $a$ y alto $c$: juntos suman $ac$;
 - dos triángulos de base $b$ y alto $d$: juntos suman $bd$;
 - dos rectángulos de $b$ por $c$: juntos suman $2bc$.
-$$(a+b)(c+d)-ac-bd-2bc=ad-bc$$
+:::anota
+$$\n{1}{(a+b)(c+d)}-\n{2}{ac}-\n{3}{bd}-\n{4}{2bc}=ad-bc$$
+1 arriba | el rectángulo entero
+2 abajo | dos triángulos
+3 arriba | los otros dos
+4 abajo | dos rectángulos
+:::
 :::cuenta En la figura
 Lados $(2,\,0.5)$ y $(0.5,\,1.5)$. Rectángulo: $2.5\cdot2=5$. Sobran $1+0.75+0.5=2.25$. Queda $2.75$, que es $3-0.25$.
 :::
@@ -42,7 +58,11 @@ El dibujo cambia, y la fórmula es la misma. Si las flechas intercambian lugares
 
 ## Un ejemplo resuelto
 Los números de la confianza en dos instituciones: varianzas de 5 y covarianza de 3.
-$$\det\begin{pmatrix}5&3\\3&5\end{pmatrix}=25-9=16$$
+:::anota
+$$\det\begin{pmatrix}5&3\\3&5\end{pmatrix}=\n{1}{25}-\n{2}{9}=16$$
+1 arriba | 5 por 5: las varianzas
+2 abajo | 3 por 3: lo que comparten
+:::
 La correlación es $3/5=0.6$. Por la otra fórmula: $5\cdot5\cdot(1-0.36)=16$.
 
 Con correlación de 0.99, el determinante sería $25\cdot0.0199=0.5$. La nube casi es una línea.
@@ -60,7 +80,11 @@ Van restados: $ad-bc$.
 $3\cdot2-1\cdot1$.
 :::
 :::solución
-$6-1=5$.
+:::anota
+$$\n{1}{3\cdot2}-\n{2}{1\cdot1}=5$$
+1 arriba | una diagonal
+2 abajo | menos la otra
+:::
 :::
 ### ¿Cuándo se aplasta?
 Las columnas son $(2,1)$ y $(6,k)$. ¿Qué valor de $k$ aplasta la hoja?

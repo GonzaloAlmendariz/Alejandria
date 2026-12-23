@@ -4,7 +4,10 @@ simbolos: [DiD, ATT, DD]
 alias: [diferencias en diferencias, dif en dif, doble diferencia, did, difference in differences, antes y después, línea de base, grupo de comparación, att, efecto en los tratados]
 preguntas: ["Tengo antes y después en dos grupos, ¿cómo mido el efecto?", "¿Por qué no basta comparar antes y después?"]
 respuesta: "Al cambio de quienes recibieron el programa le restas el cambio de quienes no. Ese segundo cambio hace de contrafactual."
-formula: '(\bar Y_{1,\text{desp}}-\bar Y_{1,\text{antes}})-(\bar Y_{0,\text{desp}}-\bar Y_{0,\text{antes}})'
+formula: |
+  $$(\n{1}{\bar Y_{1,\text{desp}}-\bar Y_{1,\text{antes}}})-(\n{2}{\bar Y_{0,\text{desp}}-\bar Y_{0,\text{antes}}})$$
+  1 arriba | cuánto cambiaron los que recibieron
+  2 abajo | cuánto cambiaron los demás, sin programa
 figura: did
 calculadora: did
 ejercicios: [c09-did-20]
@@ -17,6 +20,14 @@ confunde:
   - [paralelas, "Esa es la condición que hace que esta resta sea un efecto."]
 ---
 ## Notación
+Los dos números de abajo dicen quién y cuándo:
+:::anota
+$$\n{1}{\bar Y}_{\n{2}{1}\,\n{3}{0}}$$
+1 arriba | la raya quiere decir promedio
+2 abajo | el grupo: 1 es el que recibe
+3 abajo | el momento: 0 es antes
+:::
+
 - $G_i$ | **Vale 1 si $i$ es del grupo que recibirá el programa.** |
 - $t$ | **El momento:** 0 antes, 1 después. |
 - $Y_{it}(0),\;Y_{it}(1)$ | **Lo que le pasaría en $t$** sin programa y con él. |
@@ -25,11 +36,22 @@ confunde:
 - $\text{DD}$ | **La doble resta.** | $(15-10)-(14-12)=3$
 
 ## Definición y supuestos
-$$\text{ATT}=E\bigl[Y_{i1}(1)-Y_{i1}(0)\mid G_i=1\bigr]$$
+:::anota
+$$\text{ATT}=\n{1}{E}\bigl[\n{2}{Y_{i1}(1)}-\n{3}{Y_{i1}(0)}\mid \n{4}{G_i=1}\bigr]$$
+1 abajo | el promedio de lo que sigue
+2 arriba | lo que les pasó después, con programa
+3 abajo | lo que les habría pasado sin él: nadie lo vio
+4 arriba | solo quienes lo recibieron
+lee | en promedio, cuánto cambió el programa a quienes lo recibieron.
+:::
 
 Se supone que:
 1. **Tendencias paralelas.** Sin programa, los dos grupos habrían cambiado igual en promedio:
-$$\begin{aligned}&E[Y_{i1}(0)-Y_{i0}(0)\mid G=1]\\&\quad=E[Y_{i1}(0)-Y_{i0}(0)\mid G=0]\end{aligned}$$
+:::anota
+$$\begin{aligned}&\n{1}{E[Y_{i1}(0)-Y_{i0}(0)\mid G=1]}\\&\quad=\n{2}{E[Y_{i1}(0)-Y_{i0}(0)\mid G=0]}\end{aligned}$$
+1 arriba | lo que habría cambiado el grupo con programa
+2 abajo | lo que cambió el otro: esto sí se ve
+:::
 1. **Nadie se anticipa.** Antes del programa, $Y_{i0}=Y_{i0}(0)$ también en el grupo 1.
 1. El programa de unos no afecta a los otros.
 
@@ -40,20 +62,43 @@ $$\begin{aligned}&E[Y_{i1}(0)-Y_{i0}(0)\mid G=1]\\&\quad=E[Y_{i1}(0)-Y_{i0}(0)\m
 Bajo 1, 2 y 3, $E(\text{DD})=\text{ATT}$.
 ### b. Es una interacción
 En la regresión
-$$y=\beta_0+\beta_1G+\beta_2t+\beta_3\,G\,t$$
+:::anota
+$$y=\n{1}{\beta_0}+\n{2}{\beta_1}G+\n{3}{\beta_2}t+\n{4}{\beta_3}\,G\,t$$
+1 abajo | el grupo sin programa, antes
+2 arriba | cuánto más tenía el otro, antes
+3 abajo | cuánto cambió el grupo sin programa
+4 arriba | cuánto más cambió el otro
+:::
 el coeficiente $\hat\beta_3$ es exactamente $\text{DD}$.
 ### c. Su error estándar
-Con $n$ personas por grupo y varianza $\sigma^2$, si son **otras personas** cada vez, $V(\text{DD})=\dfrac{4\sigma^2}n$. Si son **las mismas**, con correlación $r$ entre sus dos medidas, es $\dfrac{4\sigma^2(1-r)}n$.
+Con $n$ personas por grupo, varianza $\sigma^2$ y correlación $r$ entre las dos medidas de cada persona:
+:::anota
+$$V(\text{DD})=\frac{\n{1}{4\sigma^2}}{\n{2}{n}}\,\n{3}{(1-r)}$$
+1 arriba | cuatro promedios, cuatro errores
+2 abajo | personas en cada grupo
+3 abajo | baja si son las mismas personas
+:::
+Si encuestas a **otras personas** cada vez, $r=0$ y queda $4\sigma^2/n$.
 
 ## Demostración
 ### 1. Sumar y restar lo que no se ve
 En el grupo 1, el cambio esperado es $E[Y_{i1}(1)-Y_{i0}(0)\mid G=1]$, por el supuesto 2. Suma y resta $Y_{i1}(0)$:
-$$\begin{aligned}&\underbrace{E[Y_{i1}(1)-Y_{i1}(0)\mid G=1]}_{\text{ATT}}\\&\quad+\underbrace{E[Y_{i1}(0)-Y_{i0}(0)\mid G=1]}_{\text{lo que habría cambiado igual}}\end{aligned}$$
+:::anota
+$$\begin{aligned}&\n{1}{E[Y_{i1}(1)-Y_{i1}(0)\mid G=1]}\\&\quad+\n{2}{E[Y_{i1}(0)-Y_{i0}(0)\mid G=1]}\end{aligned}$$
+1 arriba | el ATT: con programa menos sin programa
+2 abajo | lo que habría cambiado igual, sin programa
+:::
 :::usa contrafactual
 $Y_{i1}(0)$ existe para quien recibió el programa, aunque nadie lo haya visto.
 :::
 ### 2. Restar el otro grupo
-El cambio esperado del grupo 0 es $E[Y_{i1}(0)-Y_{i0}(0)\mid G=0]$. Por el supuesto 1 es igual al segundo término de arriba. Al restar, se cancela. **Queda probado (a).**
+El cambio esperado del grupo 0 es $E[Y_{i1}(0)-Y_{i0}(0)\mid G=0]$. Por el supuesto 1 es igual al segundo término de arriba. Llama $\Delta$ a los dos:
+:::anota
+$$E(\text{DD})=\bigl(\text{ATT}+\n{1}{\Delta}\bigr)-\n{2}{\Delta}=\text{ATT}$$
+1 arriba | lo que habría cambiado el grupo 1
+2 abajo | lo que cambió el grupo 0: es igual y se va
+:::
+**Queda probado (a).**
 :::cuenta Con los cuatro promedios
 Sin programa, el grupo 1 habría pasado de 10 a 12. Pasó a 15. El efecto es 3.
 :::
@@ -63,7 +108,14 @@ La regresión puede calzar los cuatro promedios sin error: $\beta_0=\bar Y_{00}$
 Con dos variables de sí o no, la interacción es una diferencia de diferencias.
 :::
 ### 4. La varianza
-Con personas distintas son cuatro promedios independientes, y cada uno aporta $\sigma^2/n$. Con las mismas personas, el cambio de cada una tiene varianza $2\sigma^2-2r\sigma^2$, y se restan dos promedios de cambios: $2\cdot\tfrac{2\sigma^2(1-r)}n$. **Queda probado (c).**
+Con personas distintas son cuatro promedios independientes, y cada uno aporta $\sigma^2/n$. Con las mismas personas, el cambio de cada una tiene varianza $2\sigma^2-2r\sigma^2$, y se restan dos promedios de cambios:
+:::anota
+$$V(\text{DD})=\n{1}{2}\cdot\frac{\n{2}{2\sigma^2(1-r)}}{\n{3}{n}}$$
+1 abajo | dos grupos
+2 arriba | lo que varía el cambio de una persona
+3 abajo | personas por grupo
+:::
+**Queda probado (c).**
 :::usa covarianza
 La varianza de una resta baja cuando las dos cosas van juntas.
 :::
@@ -76,11 +128,23 @@ Control de salud al día, con 400 niños encuestados en cada casilla.
 | Con programa | 46 % | 58 % | 12 |
 | Sin programa | 50 % | 55 % | 5 |
 
-**Efecto:** $12-5=7$ puntos.
+:::anota
+$$\n{1}{(58-46)}-\n{2}{(55-50)}=\n{3}{7}$$
+1 arriba | subió 12 donde hubo programa
+2 abajo | subió 5 donde no hubo
+3 arriba | puntos que aportó el programa
+:::
 
 **Error,** si son niños distintos: cada porcentaje tiene varianza $p(1-p)/400$, y las cuatro suman $0.00247$. La raíz es $5.0$ puntos.
 
-**Intervalo:** $7\pm9.7$, de −2.7 a 16.7. Con 1600 encuestas todavía no se distingue de cero. **Restar dos veces cuesta:** cada resta suma varianza. Si se sortearon distritos, hay que agrupar por distrito y el intervalo es aún más ancho.
+:::anota
+$$7\pm\n{1}{1.96}\cdot\n{2}{4.97}=\n{3}{-2.7\text{ a }16.7}$$
+1 arriba | para acertar 95 de cada 100 veces
+2 abajo | el error estándar, en puntos
+3 arriba | el cero está adentro
+:::
+
+Con 1600 encuestas todavía no se distingue de cero. **Restar dos veces cuesta:** cada resta suma varianza. Si se sortearon distritos, hay que agrupar por distrito y el intervalo es aún más ancho.
 
 ## Problemas
 ### Las mismas personas
@@ -98,7 +162,12 @@ Esa es la varianza.
 $4\cdot400\cdot0.4/200$.
 :::
 :::solución
-$\sqrt{3.2}=1.79$.
+:::anota
+$$\sqrt{\frac{4\cdot\n{1}{20^2}\cdot\n{2}{(1-0.6)}}{\n{3}{200}}}=\sqrt{3.2}=1.79$$
+1 arriba | cuánto varían las personas, al cuadrado
+2 arriba | lo que queda por ser las mismas
+3 abajo | personas por grupo
+:::
 :::
 ### Lo que habría pasado
 Una zona pasa de 20 a 26 y otra, sin programa, de 18 a 21. ¿Cuánto habría valido la primera después, sin programa?
@@ -164,7 +233,11 @@ lm_robust(y ~ g * t, data = base, clusters = distrito, weights = w)
 ```
 
 ## Para el informe
-"En los distritos con programa el control de salud creció 7 puntos porcentuales más que en los de comparación (IC 95 %: −2.7 a 16.7)."
+:::anota
+"En los distritos con programa el control de salud creció {1:7 puntos porcentuales más} que en los de comparación (IC 95 %: {2:−2.7 a 16.7})."
+1 arriba | la doble resta: 12 menos 5
+2 abajo | incluye el cero: podría no haber efecto
+:::
 
 ## Dónde leerlo
 - La <a href="https://arxiv.org/pdf/2503.13323v3" target="_blank" rel="noreferrer">guía de Baker y otros</a> empieza por este caso de dos por dos y construye el resto encima, en inglés.

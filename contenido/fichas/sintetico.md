@@ -4,7 +4,12 @@ simbolos: [w]
 alias: [control sintético, una política en una sola región, synthetic control, abadie, donantes, donor pool, placebo en el espacio, un solo caso tratado, estudio de caso comparado, perú sintético, velasco]
 preguntas: ["¿Cómo evalúo una política que se aplicó en un solo lugar?", "¿Qué es un control sintético?"]
 respuesta: "Si ningún lugar se parece al tuyo, arma uno con pedazos de otros: el promedio ponderado que mejor copió su historia antes del cambio."
-formula: '\hat\tau_t=Y_{1t}-\sum_jw_jY_{jt}'
+formula: |
+  $$\hat\tau_t=\n{1}{Y_{1t}}-\n{2}{\sum_j}\n{3}{w_j}\n{4}{Y_{jt}}$$
+  1 arriba | tu región, en el año $t$
+  2 abajo | suma sobre las otras regiones
+  3 arriba | cuánto pesa cada una
+  4 abajo | lo que le pasó a esa
 figura: sintetico
 apuesta:
   p: "Una política se aplicó en una sola región. Hay 14 regiones para comparar. ¿Cuál es el valor p más chico que puedes obtener repitiendo el cálculo con cada una?"
@@ -15,6 +20,13 @@ confunde:
   - [emparejar, "Emparejar busca personas parecidas en variables. Aquí se busca copiar una trayectoria."]
 ---
 ## Notación
+:::anota
+$$\n{1}{\hat Y}^{\,\n{2}{0}}_{\n{3}{1t}}$$
+1 arriba | el sombrero: calculado, nadie lo vio
+2 arriba | el cero: sin la política
+3 abajo | tu región, en el año $t$
+:::
+
 - $Y_{1t}$ | **La región con la política,** en el año $t$. | $20,22,25$
 - $Y_{jt}$ | **Los donantes,** las que no la tuvieron. | A: $10,14,20$. B: $30,30,30$
 - $w_j$ | **El peso del donante $j$.** Ninguno es negativo y suman 1. | $\tfrac12$ y $\tfrac12$
@@ -26,35 +38,65 @@ confunde:
 Los pesos se eligen para que la sintética copie a la real **antes** de la política. Después se comparan.
 
 Para entender cuándo funciona, se supone que sin política
-$$Y_{jt}(0)=\delta_t+\lambda_t\mu_j+\varepsilon_{jt}$$
-donde los $\varepsilon$ son ruido independiente, con promedio cero y varianza $\sigma^2$. Si $\lambda_t$ no cambiara, serían tendencias paralelas. Aquí se permite que un mismo golpe, como el precio del cobre, afecte más a unas que a otras.
+:::anota
+$$Y_{jt}(0)=\n{1}{\delta_t}+\n{2}{\lambda_t}\,\n{3}{\mu_j}+\n{4}{\varepsilon_{jt}}$$
+1 arriba | lo que les pasa a todas ese año
+2 abajo | un golpe, como el precio del cobre
+3 arriba | cuánto le pega a esta región
+4 abajo | ruido, que en promedio es cero
+:::
+Los $\varepsilon$ son independientes y tienen varianza $\sigma^2$. Si $\lambda_t$ no cambiara, serían tendencias paralelas. Aquí un mismo golpe puede afectar más a unas que a otras.
 
 Se supone además que la política no tocó a los donantes.
 
 ## Teorema
 ### a. Qué debe calzar
 Si los pesos suman 1,
-$$\begin{aligned}\hat\tau_t&=\tau_t+\lambda_t\Bigl(\mu_1-\sum_jw_j\mu_j\Bigr)\\&\quad+\varepsilon_{1t}-\sum_jw_j\varepsilon_{jt}\end{aligned}$$
+:::anota
+$$\begin{aligned}\hat\tau_t&=\n{1}{\tau_t}+\lambda_t\Bigl(\n{2}{\mu_1-\sum_jw_j\mu_j}\Bigr)\\&\quad+\n{3}{\varepsilon_{1t}-\sum_jw_j\varepsilon_{jt}}\end{aligned}$$
+1 arriba | el efecto
+2 arriba | cero, si la mezcla reacciona como tu región
+3 abajo | ruido, que no se va
+:::
 ### b. Copiar el pasado sirve
 Si no hubiera ruido, calzar **un** año con $\lambda_t\ne0$ bastaría para que el paréntesis sea cero, y la brecha sería exactamente el efecto.
 ### c. El ruido que queda
 Con pesos fijos y el paréntesis en cero,
-$$V(\hat\tau_t)=\sigma^2\Bigl(1+\sum_jw_j^2\Bigr)$$
+:::anota
+$$V(\hat\tau_t)=\sigma^2\Bigl(\n{1}{1}+\n{2}{\sum_jw_j^2}\Bigr)$$
+1 arriba | tu región, que es una sola
+2 abajo | los donantes: si son varios, se achica
+:::
 
 ## Demostración
 ### 1. Restar
-$$\begin{aligned}Y_{1t}-\sum_jw_jY_{jt}&=\tau_t+\delta_t\Bigl(1-\sum_jw_j\Bigr)\\&\quad+\lambda_t\Bigl(\mu_1-\sum_jw_j\mu_j\Bigr)\\&\quad+\varepsilon_{1t}-\sum_jw_j\varepsilon_{jt}\end{aligned}$$
-Los pesos suman 1 y $\delta_t$ se va. **Queda probado (a).**
+:::anota
+$$\begin{aligned}Y_{1t}-\sum_jw_jY_{jt}&=\tau_t+\n{1}{\delta_t\Bigl(1-\sum_jw_j\Bigr)}\\&\quad+\lambda_t\Bigl(\mu_1-\sum_jw_j\mu_j\Bigr)\\&\quad+\varepsilon_{1t}-\sum_jw_j\varepsilon_{jt}\end{aligned}$$
+1 arriba | los pesos suman 1: esto es cero
+:::
+**Queda probado (a).**
 :::usa did
 Con un solo donante y $\lambda_t$ fija es la doble resta.
 :::
 ### 2. Un año sin ruido
-Antes de la política $\tau_t=0$. Si la brecha es cero y no hay ruido, $\lambda_t(\mu_1-\sum w_j\mu_j)=0$. Con $\lambda_t\ne0$, el paréntesis es cero, y lo es para siempre porque no depende de $t$. **Queda probado (b).**
+Antes de la política $\tau_t=0$. Si la brecha es cero y no hay ruido:
+:::anota
+$$\n{1}{\lambda_t}\,\Bigl(\n{2}{\mu_1-\sum_jw_j\mu_j}\Bigr)=0$$
+1 arriba | no es cero
+2 abajo | entonces lo es esto, y en todos los años
+:::
+El paréntesis no depende de $t$. **Queda probado (b).**
 :::nota Con ruido hacen falta muchos años
 En pocos años se puede calzar el ruido por casualidad. Por eso el método pide un pasado largo y bien copiado.
 :::
 ### 3. La varianza
-Los $\varepsilon$ son independientes: el de la región aporta $\sigma^2$ y cada donante, $w_j^2\sigma^2$. **Queda probado (c).** Repartir entre varios donantes baja el ruido, pero nunca de $\sigma^2$: hay una sola región con política.
+Los $\varepsilon$ son independientes y sus varianzas se suman:
+:::anota
+$$V(\hat\tau_t)=\n{1}{\sigma^2}+\sum_j\n{2}{w_j^2\,\sigma^2}$$
+1 arriba | la de tu región
+2 abajo | la de un donante, con su peso al cuadrado
+:::
+**Queda probado (c).** Repartir entre varios donantes baja el ruido, pero nunca de $\sigma^2$: hay una sola región con política.
 :::usa varianzas
 Constantes al cuadrado y suma de varianzas.
 :::
@@ -71,11 +113,22 @@ Una región cambia su política de impuestos después del año 3.
 
 **Pesos.** Con mitad de A y mitad de B: 20, 22 y 25. Copia el pasado sin error. C no entra.
 
-**Después,** la sintética vale 27 y 29. Las brechas son −3 y −6.
+**Después,** la sintética vale 27 y 29. Las brechas son −3 y −6. La del último año:
+:::anota
+$$\n{1}{23}-\bigl(\n{2}{\tfrac12\cdot26+\tfrac12\cdot32}\bigr)=\n{3}{-6}$$
+1 arriba | tu región
+2 abajo | mitad de A y mitad de B: 29
+3 arriba | lo que se le atribuye a la política
+:::
 
 **¿Y si comparabas con el promedio de los tres?** Daba 17.3, 19 y 21 antes: ni el nivel ni la subida.
 
-**¿Es azar?** Repite todo como si la política hubiera sido en A, luego en B, luego en C. Si las otras brechas son mucho más chicas, la tuya llama la atención. Con 3 donantes, el valor p más chico posible es $\tfrac14$.
+**¿Es azar?** Repite todo como si la política hubiera sido en A, luego en B, luego en C. Si las otras brechas son mucho más chicas, la tuya llama la atención. Con 3 donantes, el valor p más chico posible es:
+:::anota
+$$\frac{\n{1}{1}}{\n{2}{4}}$$
+1 arriba | la tuya, si es la más extrema
+2 abajo | tu región y los tres donantes
+:::
 
 :::nota El Perú sintético
 Martinelli y Vega (2019) armaron un Perú con otros países de la región para estudiar el gobierno de Velasco. La brecha del PIB por habitante es de 10 % en 1975 y 30 % en 1980. Estiman en 0.13 la probabilidad de ver algo así por azar.
@@ -108,10 +161,16 @@ Ese es el del segundo.
 $30w+40(1-w)=34$.
 :::
 :::solución
+:::anota
+$$30\,\n{1}{w}+40\,\n{2}{(1-w)}=34$$
+1 arriba | el peso del primero
+2 abajo | lo que queda para el segundo
+:::
+
 $40-10w=34$, $w=0.6$.
 :::
 ### El ruido
-$\sigma=2$ y hay cuatro donantes con peso 0.25 cada uno. ¿Cuál es el error típico de la brecha de un año?
+$\sigma=2$ y hay cuatro donantes con peso 0.25 cada uno. ¿Cuál es el error estándar de la brecha de un año?
 :::respuesta 2.236 0.01
 Correcto. Con un solo donante sería 2.83.
 :::
@@ -161,7 +220,11 @@ library(tidysynth)                 # busca los pesos y hace los placebos
 ```
 
 ## Para el informe
-"La región sintética combina a partes iguales dos regiones y reproduce sin error los tres años previos. Dos años después de la política, la región está 6 puntos por debajo de su versión sintética."
+:::anota
+"La región sintética {1:combina a partes iguales dos regiones} y reproduce sin error los tres años previos. Dos años después de la política, la región está {2:6 puntos por debajo} de su versión sintética."
+1 arriba | los pesos: un medio y un medio
+2 abajo | 23 contra 29
+:::
 
 ## Dónde leerlo
 - <a href="https://revistas.pucp.edu.pe/index.php/economia/article/download/21589/21221" target="_blank" rel="noreferrer">Martinelli y Vega (2019)</a>, el Perú sintético y el gobierno de Velasco, en Economía PUCP.

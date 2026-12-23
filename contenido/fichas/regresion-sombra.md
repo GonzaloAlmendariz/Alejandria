@@ -4,26 +4,44 @@ simbolos: [H, "h", BLUE]
 alias: [regresión como proyección, matriz sombrero, hat matrix, palanca, leverage, gauss markov, blue, grados de libertad, varianza de los coeficientes, mejor estimador lineal insesgado]
 preguntas: ["¿Qué es la matriz sombrero?", "¿Qué dice el teorema de Gauss-Markov?"]
 respuesta: "Si alumbras tus datos a plomo sobre el plano de las variables, la sombra es la regresión. La altura que falta son los residuos."
-formula: "\\hat{\\mathbf y}=\\underbrace{X(X'X)^{-1}X'}_{H}\\,\\mathbf y"
+formula: |
+  $$\n{1}{\hat{\mathbf y}}=\n{2}{X(X'X)^{-1}X'}\,\n{3}{\mathbf y}$$
+  1 arriba | la sombra: lo que predice la recta
+  2 abajo | $H$, la matriz que proyecta
+  3 arriba | tus datos
 figura: regresion-sombra
 confunde:
   - [proyeccion, "Allá se demuestra que la sombra es lo más cercano. Aquí se usa para hallar varianzas y para saber qué punto pesa más."]
 ---
 ## La idea
 De las ecuaciones normales, $\mathbf b=(X'X)^{-1}X'\mathbf y$. Entonces $\hat{\mathbf y}=X\mathbf b=H\mathbf y$. La matriz $H$ le pone el sombrero a $\mathbf y$: es la que proyecta.
+:::anota
+$$\hat y_i=\n{1}{h_{ii}}\,\n{2}{y_i}+\n{3}{\text{lo de los demás}}$$
+1 arriba | la palanca: cuánto se escucha a sí mismo
+2 abajo | su propio dato
+3 arriba | lo que ponen los otros
+:::
 
 - **Proyectar dos veces es como una:** $HH=H$. La sombra de una sombra es ella misma.
 - **La palanca** de la persona $i$ es $h_{ii}$, su casilla en la diagonal. Dice cuánto se mueve su predicción si su propio dato sube 1. Va de 0 a 1.
 - **Suman el número de columnas:** $\sum h_{ii}=p$. A los residuos les quedan $n-p$ direcciones, y por eso $\sigma^2$ se estima dividiendo entre $n-p$.
 
 **La varianza de los coeficientes.** Si los errores tienen la misma varianza $\sigma^2$ y no se relacionan,
-$$V(\mathbf b)=\sigma^2(X'X)^{-1}$$
+:::anota
+$$V(\mathbf b)=\n{1}{\sigma^2}\,\n{2}{(X'X)^{-1}}$$
+1 arriba | el ruido de cada dato
+2 abajo | baja con más datos y más variados
+:::
 **Gauss-Markov.** Con esos supuestos, y si el modelo es correcto en promedio, ninguna otra combinación lineal de los datos que no tenga sesgo es más precisa que mínimos cuadrados. No pide que los errores sean normales.
 
 ## Demostración
 ### La varianza
 $\mathbf b=A\mathbf y$, con $A=(X'X)^{-1}X'$. Entonces
-$$V(\mathbf b)=A(\sigma^2I)A'=\sigma^2(X'X)^{-1}X'X(X'X)^{-1}=\sigma^2(X'X)^{-1}$$
+:::anota
+$$\begin{aligned}V(\mathbf b)&=A(\n{1}{\sigma^2I})A'\\&=\sigma^2(X'X)^{-1}\n{2}{X'X(X'X)^{-1}}\end{aligned}$$
+1 arriba | mismo ruido en todos, sin relación
+2 abajo | una deshace a la otra: queda $\sigma^2(X'X)^{-1}$
+:::
 :::usa var-combinacion
 $V(A\mathbf y)=A\,V(\mathbf y)\,A'$.
 :::
@@ -33,7 +51,11 @@ Quieres estimar una combinación $\mathbf q'\boldsymbol\beta$, por ejemplo una p
 1. **Sin sesgo.** $E(\mathbf c'\mathbf y)=\mathbf c'X\boldsymbol\beta$ debe ser $\mathbf q'\boldsymbol\beta$ siempre. Eso pide $X'\mathbf c=\mathbf q$. También se cumple con $\mathbf c_0$.
 1. **La diferencia.** Sea $\mathbf d=\mathbf c-\mathbf c_0$. Entonces $X'\mathbf d=\mathbf 0$: es perpendicular a todas las columnas.
 1. **Pitágoras.** $\mathbf c_0$ es una combinación de las columnas, así que $\mathbf c_0\perp\mathbf d$, y
-$$V(\mathbf c'\mathbf y)=\sigma^2\lVert\mathbf c\rVert^2=\sigma^2\bigl(\lVert\mathbf c_0\rVert^2+\lVert\mathbf d\rVert^2\bigr)$$
+:::anota
+$$V(\mathbf c'\mathbf y)=\sigma^2\bigl(\n{1}{\lVert\mathbf c_0\rVert^2}+\n{2}{\lVert\mathbf d\rVert^2}\bigr)$$
+1 arriba | mínimos cuadrados
+2 abajo | lo que añade el competidor: nunca resta
+:::
 Lo menor se alcanza con $\mathbf d=\mathbf 0$. **Queda probado.**
 :::usa perpendicular
 Los cuadrados de los largos se suman.
@@ -45,7 +67,13 @@ Apartarse de mínimos cuadrados agrega una flecha perpendicular, y solo alarga.
 La suma de la diagonal no cambia si se da vuelta a un producto: $\sum_i(AB)_{ii}=\sum_{i,k}a_{ik}b_{ki}=\sum_k(BA)_{kk}$. Entonces la de $X\cdot(X'X)^{-1}X'$ es la de $(X'X)^{-1}X'X=I$, que tiene $p$ unos.
 
 ## Un ejemplo resuelto
-Hogares de 1, 2 y 3 personas. Con una sola variable, $h_{ii}=\dfrac1n+\dfrac{(x_i-\bar x)^2}{\sum(x_j-\bar x)^2}$.
+Hogares de 1, 2 y 3 personas. Con una sola variable:
+:::anota
+$$h_{ii}=\n{1}{\frac1n}+\frac{\n{2}{(x_i-\bar x)^2}}{\n{3}{\sum(x_j-\bar x)^2}}$$
+1 arriba | lo que pesa por ser uno de $n$
+2 arriba | qué tan lejos está del centro
+3 abajo | las distancias de todos, sumadas
+:::
 
 | Personas | Palanca |
 |---|---|
@@ -73,7 +101,11 @@ Ese es el de un promedio.
 $n-p$, con $p=5$.
 :::
 :::solución
-$50-5=45$.
+:::anota
+$$\n{1}{50}-\n{2}{5}=45$$
+1 arriba | personas
+2 abajo | la constante y 4 variables
+:::
 :::
 ### El promedio de las palancas
 En esa misma regresión, ¿cuánto vale la palanca promedio?
@@ -84,7 +116,11 @@ Correcto. Una de más de 0.2 o 0.3 merece una mirada.
 Suman 5 entre 50 personas.
 :::
 :::solución
-$5/50=0.1$.
+:::anota
+$$\frac{\n{1}{5}}{\n{2}{50}}=0.1$$
+1 arriba | las palancas suman las columnas
+2 abajo | repartidas entre las personas
+:::
 :::
 ### ¿Qué garantiza Gauss-Markov?
 :::opciones

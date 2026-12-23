@@ -75,4 +75,7 @@ comprueba("prohibidas", rara(1, 4, 3), 10, 2009)
 assert rara(2, 10, 2) == -2
 comprueba("sintetico", 52 - (.6 * 50 + .4 * 40), .6, sqrt(4 * (1 + 4 * .25 ** 2)))
 comprueba("aguanta", (3.5 - 1.96 * .8) / 2.5)
+# Los números que aparecen en las notas a mano.
+cerca(7 - 1.96 * 4.97, -2.7, .05), cerca(7 + 1.96 * 4.97, 16.7, .05)
+assert 260 / 200 == 1.3 and 145 - 130 == 15 and 23 - 29 == -6
 print("Capítulo 13: doble resta, efectos fijos, eventos, etapas y control sintético, sin diferencias.")

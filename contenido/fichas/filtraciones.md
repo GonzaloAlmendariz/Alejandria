@@ -4,7 +4,10 @@ simbolos: []
 alias: [discontinuidad difusa, fuzzy rd, corte difuso, incumplimiento en el corte, filtración, subcobertura, regresión discontinua difusa]
 preguntas: ["¿Qué hago si algunos sobre el corte no reciben y otros debajo sí?", "¿Qué es una discontinuidad difusa?"]
 respuesta: "Si cruzar la raya solo sube la probabilidad de recibir, divide el salto en el resultado entre el salto en la participación."
-formula: '\tau=\frac{\text{salto en }Y}{\text{salto en participación}}'
+formula: |
+  $$\tau=\frac{\n{1}{\text{salto en }Y}}{\n{2}{\text{salto en participación}}}$$
+  1 arriba | qué cambió por quedar del lado elegible
+  2 abajo | cuántos más entraron por eso
 figura: filtraciones
 calculadora: filtraciones
 confunde:
@@ -12,7 +15,13 @@ confunde:
   - [rd, "Si todos cumplen, el salto en participación vale 1 y las dos cuentas coinciden."]
 ---
 ## La idea
-Los cortes de papel casi nunca se cumplen del todo. Hay hogares elegibles que no se inscriben y otros que entran por otra vía. En la raya, la participación no pasa de 0 a 100 %, sino de 15 a 65 %, por ejemplo.
+Los cortes de papel casi nunca se cumplen del todo. Hay hogares elegibles que no se inscriben y otros que entran por otra vía. En la raya, la participación no pasa de 0 a 100 %. Pasa, por ejemplo, de 15 a 65 %:
+:::anota
+$$\n{1}{65\,\%}-\n{2}{15\,\%}=\n{3}{50\,\%}$$
+1 arriba | participan, justo encima
+2 abajo | justo debajo: entraron por otra vía
+3 arriba | entraron por cruzar la raya
+:::
 
 Comparar a quienes recibieron con quienes no, cerca del corte, vuelve a traer el sesgo: inscribirse es una decisión. Lo que **no** eligieron es de qué lado de la raya cayeron.
 
@@ -25,10 +34,14 @@ Su cociente es el efecto en quienes entraron **porque** cruzaron la raya. Es la 
 ## Un ejemplo resuelto
 En la Jornada Escolar Completa el corte era de ocho secciones. Al cruzarlo, la participación sube 47.9 puntos. Supón que la nota de matemática sube 0.116 desviaciones.
 
-$$\frac{0.116}{0.479}=0.24$$
+:::anota
+$$\frac{\n{1}{0.116}}{\n{2}{0.479}}=\n{3}{0.24}$$
+1 arriba | el efecto de ser elegible
+2 abajo | las que entraron por cruzar la raya
+3 arriba | el efecto de participar
+:::
 
-- **0.116** es el efecto de ser elegible.
-- **0.24** es el efecto de participar, en las escuelas que entraron por tener ocho.
+El 0.24 habla solo de las escuelas que entraron por tener ocho secciones.
 
 Las dos cifras sirven. La primera, para decidir si se mueve el corte. La segunda, para saber qué hace la jornada.
 
@@ -52,7 +65,11 @@ Ese es el efecto de ser elegible.
 El salto en participación es 0.50.
 :::
 :::solución
-$40/0.50=80$.
+:::anota
+$$\frac{\n{1}{40}}{\n{2}{0.65-0.15}}=80$$
+1 arriba | soles de más por ser elegible
+2 abajo | los que entraron por cruzar
+:::
 :::
 ### ¿Qué comparación está bien?
 Hay elegibles que no se inscribieron. ¿Qué haces con ellos?
@@ -83,7 +100,11 @@ salto_y / salto_d                                   # la misma idea, a mano
 ```
 
 ## Para el informe
-"Cruzar el corte elevó la participación en 50 puntos y el ingreso en 40 soles. El efecto de participar, en quienes entraron por el corte, es de 80 soles."
+:::anota
+"Cruzar el corte elevó la participación en 50 puntos y {1:el ingreso en 40 soles}. El efecto de participar, en quienes entraron por el corte, es de {2:80 soles}."
+1 arriba | para decidir si se mueve el corte
+2 abajo | para saber qué hace el programa
+:::
 
 ## Dónde leerlo
 La segunda parte de la guía de <a href="https://arxiv.org/abs/2301.08958" target="_blank" rel="noreferrer">Cattaneo, Idrobo y Titiunik</a> trata cortes difusos y puntajes de pocos valores, en inglés.

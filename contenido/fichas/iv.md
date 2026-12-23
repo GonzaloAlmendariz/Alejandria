@@ -4,7 +4,11 @@ simbolos: [Z, IV, 2SLS]
 alias: [variables instrumentales, instrumento, instrumental variables, mc2e, mínimos cuadrados en dos etapas, two stage least squares, 2sls, exclusión, restricción de exclusión, relevancia, estimador de wald, endogeneidad, primera etapa, forma reducida]
 preguntas: ["¿Qué es una variable instrumental?", "¿Cómo sé si un instrumento es válido?"]
 respuesta: "Algo que empuja a participar, y que solo puede cambiar el resultado por esa puerta. Mira cuánto movió el resultado y divide entre cuánto empujó."
-formula: '\hat\beta_{IV}=\frac{\operatorname{Cov}(Z,Y)}{\operatorname{Cov}(Z,D)}'
+formula: |
+  $$\hat\beta_{IV}=\frac{\n{1}{\operatorname{Cov}(Z,Y)}}{\n{2}{\operatorname{Cov}(Z,D)}}$$
+  1 arriba | cuánto movió el resultado
+  2 abajo | cuánto empujó a participar
+  lee | lo que el empujón movió el resultado, entre lo que movió la participación.
 figura: iv
 calculadora: iv
 apuesta:
@@ -16,6 +20,13 @@ confunde:
   - [omitida, "Un control tapa el camino que conoces. Un instrumento sirve aunque no sepas qué falta."]
 ---
 ## Notación
+:::anota
+$$\n{1}{\operatorname{Cov}}(\n{2}{Z},\n{3}{Y})$$
+1 arriba | cuánto se mueven juntas dos cosas
+2 abajo | el empujón
+3 arriba | el resultado
+:::
+
 - $D$ | **La participación,** o la causa que te interesa. |
 - $Z$ | **El instrumento.** | ganar un vale
 - $u$ | **Todo lo demás que mueve $Y$,** medido o no. |
@@ -24,7 +35,13 @@ confunde:
 - $\beta$ | **El efecto de $D$.** | $60/0.4=150$
 
 ## Definición y supuestos
-$$Y=\alpha+\beta D+u$$
+:::anota
+$$Y=\n{1}{\alpha}+\n{2}{\beta}\,\n{3}{D}+\n{4}{u}$$
+1 arriba | el punto de partida
+2 abajo | lo que buscas
+3 arriba | si participó
+4 abajo | todo lo demás, medido o no
+:::
 Si $D$ y $u$ están relacionadas, la regresión común se equivoca. $Z$ sirve de instrumento si:
 1. **Empuja:** $\operatorname{Cov}(Z,D)\ne0$. Se ve en los datos.
 1. **No tiene otra puerta:** $\operatorname{Cov}(Z,u)=0$. Reúne dos cosas: que $Z$ se repartió como al azar, y que solo actúa a través de $D$ (la **exclusión**). **No se puede probar con los datos.**
@@ -35,15 +52,29 @@ Si el efecto cambia de persona a persona hace falta, además, que $Z$ no empuje 
 ### a. El cociente
 $$\beta=\frac{\operatorname{Cov}(Z,Y)}{\operatorname{Cov}(Z,D)}$$
 ### b. Con un instrumento de sí o no
-$$\beta=\frac{E[Y\mid Z=1]-E[Y\mid Z=0]}{E[D\mid Z=1]-E[D\mid Z=0]}=\frac\rho\pi$$
-Si los efectos varían, ese número es el promedio en los **cumplidores**.
+:::anota
+$$\beta=\frac{\n{1}{E[Y\mid 1]-E[Y\mid 0]}}{\n{2}{E[D\mid 1]-E[D\mid 0]}}=\frac\rho\pi$$
+1 arriba | el resultado, con empujón y sin él
+2 abajo | la participación, con empujón y sin él
+:::
+El 1 y el 0 son los valores de $Z$. Si los efectos varían, ese número es el promedio en los **cumplidores**.
 ### c. Si hay otra puerta
-Si $Z$ cambia $Y$ directamente en $\gamma$, el cociente da $\beta+\dfrac\gamma\pi$.
+Si $Z$ cambia $Y$ directamente en $\gamma$, el cociente da:
+:::anota
+$$\n{1}{\beta}+\frac{\n{2}{\gamma}}{\n{3}{\pi}}$$
+1 abajo | el efecto
+2 arriba | lo que entra por la otra puerta
+3 abajo | si empuja poco, el error crece
+:::
 
 ## Demostración
 ### 1. Tomar covarianzas con $Z$
-$$\operatorname{Cov}(Z,Y)=\beta\operatorname{Cov}(Z,D)+\operatorname{Cov}(Z,u)$$
-El último es cero por (2). Divide, que por (1) se puede. **Queda probado (a).**
+:::anota
+$$\operatorname{Cov}(Z,Y)=\n{1}{\beta}\operatorname{Cov}(Z,D)+\n{2}{\operatorname{Cov}(Z,u)}$$
+1 arriba | es un número fijo: sale
+2 abajo | cero por (2): no hay otra puerta
+:::
+Divide, que por (1) se puede. **Queda probado (a).**
 :::usa covarianza
 La covarianza reparte sumas, y con una constante es cero.
 :::
@@ -52,8 +83,12 @@ Con $D$ en lugar de $Z$ sale $\beta+\tfrac{\operatorname{Cov}(D,u)}{V(D)}$. El �
 :::
 ### 2. Dos grupos
 Si $Z$ vale 0 o 1 y $q=P(Z=1)$,
-$$\operatorname{Cov}(Z,Y)=q(1-q)\bigl(E[Y\mid1]-E[Y\mid0]\bigr)$$
-Lo mismo con $D$. Al dividir, $q(1-q)$ se cancela. **Queda probado (b).** La lectura por cumplidores está demostrada en la ficha de lo ofrecido y lo recibido.
+:::anota
+$$\operatorname{Cov}(Z,Y)=\n{1}{q(1-q)}\bigl(\n{2}{E[Y\mid1]-E[Y\mid0]}\bigr)$$
+1 arriba | con $D$ sale igual: al dividir se cancela
+2 abajo | la diferencia entre los dos grupos
+:::
+**Queda probado (b).** La lectura por cumplidores está demostrada en la ficha de lo ofrecido y lo recibido.
 :::usa ofrecido
 Quienes participan siempre o nunca no aportan a ninguna de las dos diferencias.
 :::
@@ -61,7 +96,12 @@ Quienes participan siempre o nunca no aportan a ninguna de las dos diferencias.
 $\dfrac{1060-1000}{0.60-0.20}=\dfrac{60}{0.4}=150$.
 :::
 ### 3. La otra puerta
-Ahora $Y=\alpha+\beta D+\gamma Z+u$. Repite el paso 1: aparece $\gamma V(Z)$ arriba. Al dividir, $\gamma\,\tfrac{V(Z)}{\operatorname{Cov}(Z,D)}=\tfrac\gamma\pi$, porque $\pi$ es la pendiente de $D$ sobre $Z$. **Queda probado (c).**
+Ahora $Y=\alpha+\beta D+\gamma Z+u$. Repite el paso 1:
+:::anota
+$$\operatorname{Cov}(Z,Y)=\beta\operatorname{Cov}(Z,D)+\n{1}{\gamma\,V(Z)}$$
+1 arriba | esto se coló por la otra puerta
+:::
+Al dividir, $\gamma\,\tfrac{V(Z)}{\operatorname{Cov}(Z,D)}=\tfrac\gamma\pi$, porque $\pi$ es la pendiente de $D$ sobre $Z$. **Queda probado (c).**
 :::cuenta Un bono de pasaje
 El vale trae 10 soles por otra vía: el error no es 10, es $10/0.4=25$.
 :::
@@ -77,9 +117,12 @@ Se sortean 500 vales entre 1000 jóvenes.
 | Se capacitó | 60 % | 20 % |
 | Ingreso | 1060 | 1000 |
 
-- **Forma reducida:** 60 soles. Es el efecto de ganar un vale.
-- **Primera etapa:** 0.40.
-- **Efecto de capacitarse,** en quienes fueron gracias al vale: 150 soles.
+:::anota
+$$\frac{\n{1}{1060-1000}}{\n{2}{0.60-0.20}}=\n{3}{150}$$
+1 arriba | forma reducida: ganar un vale trae 60 soles
+2 abajo | primera etapa: 0.40 fueron gracias al vale
+3 arriba | el efecto de capacitarse, en ellos
+:::
 
 **La comparación ingenua,** capacitados contra no capacitados, daba 220. Se anotan más los que ya buscaban trabajo con ganas.
 
@@ -117,7 +160,11 @@ Se divide, no se multiplica.
 $\gamma/\pi$.
 :::
 :::solución
-$5/0.25=20$.
+:::anota
+$$\frac{\n{1}{5}}{\n{2}{0.25}}=20$$
+1 arriba | lo que entra por la otra vía
+2 abajo | el empujón
+:::
 :::
 ### El error estándar
 La forma reducida es 60 con error de 20, y $\pi=0.4$ se conoce muy bien. ¿Cuál es, más o menos, el error estándar del cociente?
@@ -173,7 +220,11 @@ coef(m2)["vale"] / coef(m1)["vale"]        # el mismo número
 ```
 
 ## Para el informe
-"El vale, asignado por sorteo, elevó la capacitación en 40 puntos y el ingreso en 60 soles. Entre quienes se capacitaron gracias al vale, el efecto es de 150 soles. Se supone que el vale no influyó por otra vía."
+:::anota
+"El vale, {1:asignado por sorteo}, elevó la capacitación en 40 puntos y el ingreso en 60 soles. Entre quienes se capacitaron gracias al vale, el efecto es de 150 soles. Se supone que {2:el vale no influyó por otra vía}."
+1 arriba | esto se verifica
+2 abajo | esto solo se puede argumentar
+:::
 
 ## Dónde leerlo
 - J-PAL resume el <a href="https://www.povertyactionlab.org/print/pdf/node/1593?lang=en" target="_blank" rel="noreferrer">servicio militar y el delito en Argentina</a>, en inglés.
