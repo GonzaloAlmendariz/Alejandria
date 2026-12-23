@@ -4,7 +4,13 @@ simbolos: ["E(Y|X)", b, "R²"]
 alias: [regresión lineal, regresión, mínimos cuadrados, mco, ols, least squares, recta de regresión, pendiente, intercepto, coeficiente de regresión, r cuadrado, residuo, promedio condicional, valor ajustado]
 preguntas: ["¿Qué calcula en realidad una regresión?", "¿De dónde sale la pendiente?"]
 respuesta: "Para cada valor de x hay un promedio de y. La regresión es la recta que pasa lo más cerca posible de esos promedios."
-formula: 'b=\frac{S_{xy}}{S_x^2},\qquad a=\bar y-b\,\bar x'
+formula: |
+  $$\n{1}{b}=\frac{\n{2}{S_{xy}}}{\n{3}{S_x^2}},\qquad \n{4}{a}=\bar y-b\,\bar x$$
+  1 abajo | cuánto sube $y$ por cada paso de $x$
+  2 arriba | cuánto se mueven juntas
+  3 abajo | cuánto se mueve $x$ sola
+  4 arriba | la altura de la recta en $x=0$
+  lee | la pendiente es lo que se mueven juntas, repartido entre lo que se mueve $x$.
 figura: escalera
 calculadora: recta
 apuesta:
@@ -17,6 +23,13 @@ confunde:
 ---
 ## Notación
 Tres hogares tienen 1, 2 y 3 personas que trabajan, y gastan 4, 3 y 8.
+:::anota
+$$\n{1}{e_i}=\n{2}{y_i}-\n{3}{\hat y_i}$$
+1 abajo | el residuo: lo que la recta no alcanza
+2 arriba | lo que gasta el hogar número $i$
+3 abajo | el sombrero: lo que la recta dice que gastaría
+:::
+
 - $x_i,\;y_i$ | **Los dos datos de cada caso.** | $1,2,3$ y $4,3,8$
 - $\bar x,\;\bar y$ | **Sus promedios.** | $2$ y $5$
 - $u_i=x_i-\bar x$ | **La distancia de $x$ a su promedio.** Suma cero. | $-1,0,1$
@@ -27,54 +40,107 @@ Tres hogares tienen 1, 2 y 3 personas que trabajan, y gastan 4, 3 y 8.
 - $R^2$ | **Qué parte de la variación de $y$ recoge la recta.** | $0.57$
 
 ## Definición y supuestos
-La **recta de mínimos cuadrados** es la que hace más chica la suma $\sum e_i^2$ entre todas las rectas posibles.
+:::boceto residuos 4 3 8
+
+La **recta de mínimos cuadrados** es la que deja menos área amarilla entre todas las rectas posibles:
+:::anota
+$$\sum e_i^2=\n{1}{\sum_{i=1}^{n}}\bigl(\n{2}{y_i}-\n{3}{(a+bx_i)}\bigr)^2$$
+1 abajo | junta los cuadrados de todos los hogares
+2 arriba | el punto
+3 abajo | la recta, a la altura de ese punto
+:::
 
 Solo se supone que $x$ no vale lo mismo en todos los casos. No hace falta que la relación sea recta, ni que los residuos sean normales, ni que $x$ cause $y$. Todo lo que sigue es aritmética de una lista.
 
 ## Teorema
 ### a. La recta
-$$b=\frac{\sum u_iy_i}{\sum u_i^2}=\frac{S_{xy}}{S_x^2}$$
-$$a=\bar y-b\,\bar x$$
+:::anota
+$$b=\frac{\n{1}{\sum u_iy_i}}{\n{2}{\sum u_i^2}}=\frac{S_{xy}}{S_x^2}$$
+1 arriba | cada $y$, según qué tan lejos del centro está su $x$
+2 abajo | cuánto varía $x$ en total
+:::
+
+:::anota
+$$a=\n{1}{\bar y-b\,\bar x}$$
+1 abajo | la recta pasa por los dos promedios
+:::
+
 ### b. Los residuos
-$$\sum e_i=0,\qquad\sum e_ix_i=0$$
+:::anota
+$$\n{1}{\sum e_i=0},\qquad\n{2}{\sum e_ix_i=0}$$
+1 arriba | lo que falta por arriba se compensa por abajo
+2 abajo | lo que sobra ya no sube ni baja con $x$
+:::
+
 ### c. Bastan los promedios
 La recta es la misma si reemplazas cada $y_i$ por el promedio de quienes comparten su $x$.
 ### d. Cuánto recoge
-$$R^2=1-\frac{\sum e_i^2}{\sum(y_i-\bar y)^2}=r^2$$
+:::anota
+$$R^2=1-\frac{\n{1}{\sum e_i^2}}{\n{2}{\sum(y_i-\bar y)^2}}=r^2$$
+1 arriba | lo que la recta no recoge
+2 abajo | todo lo que varía $y$
+:::
 
 ## Demostración
 Llama $v_i=y_i-\bar y$. Las $u_i$ y las $v_i$ suman cero.
 ### 1. La recta pasa por el centro
 Cualquier recta se puede escribir como $\bar y+c+b\,(x-\bar x)$. Su suma de errores es
-$$\sum(v_i-bu_i-c)^2=\sum(v_i-bu_i)^2+n\,c^2$$
-porque el término cruzado, $-2c\sum(v_i-bu_i)$, es cero. Lo mejor es $c=0$: la recta pasa por $(\bar x,\bar y)$, y eso es $a=\bar y-b\bar x$.
+
+:::anota
+$$\sum(v_i-bu_i-c)^2=\sum(v_i-bu_i)^2+\n{1}{n\,c^2}$$
+1 abajo | nunca resta: lo mejor es $c=0$
+:::
+
+porque el término cruzado, $-2c\sum(v_i-bu_i)$, es cero. Con $c=0$, la recta pasa por $(\bar x,\bar y)$, y eso es $a=\bar y-b\bar x$.
 :::usa sumatorias
 Las distancias al promedio suman cero.
 :::
 ### 2. La mejor pendiente
 Abre el cuadrado y completa:
-$$\begin{aligned}\sum(v_i-bu_i)^2&=\sum v_i^2-2b\sum u_iv_i+b^2\sum u_i^2\\[6pt]&=\sum u_i^2\Bigl(b-\frac{\sum u_iv_i}{\sum u_i^2}\Bigr)^2\\[6pt]&\quad+\sum v_i^2-\frac{\bigl(\sum u_iv_i\bigr)^2}{\sum u_i^2}\end{aligned}$$
-Lo único que depende de $b$ es un cuadrado. Vale cero en $b=\sum u_iv_i/\sum u_i^2$. Además $\sum u_iv_i=\sum u_iy_i$, porque $\bar y\sum u_i=0$. **Queda probado (a).**
+$$\sum(v_i-bu_i)^2=\sum v_i^2-2b\sum u_iv_i+b^2\sum u_i^2$$
+:::anota
+$$=\sum u_i^2\n{1}{\Bigl(b-\frac{\sum u_iv_i}{\sum u_i^2}\Bigr)^2}+\n{2}{\sum v_i^2-\frac{\bigl(\sum u_iv_i\bigr)^2}{\sum u_i^2}}$$
+1 arriba | lo único que mueves al elegir $b$: hazlo cero
+2 abajo | aquí no hay ninguna $b$: es lo que queda
+:::
+
+El cuadrado vale cero en $b=\sum u_iv_i/\sum u_i^2$. Además $\sum u_iv_i=\sum u_iy_i$, porque $\bar y\sum u_i=0$. **Queda probado (a).**
 :::cuenta Tres hogares
 $\sum u_iv_i=(-1)(-1)+0+(1)(3)=4$ y $\sum u_i^2=2$. $b=2$ y $a=5-2\cdot2=1$.
 :::
 ### 3. Lo que sobra
 $e_i=v_i-bu_i$ suma cero. Y
-$$\sum e_iu_i=\sum u_iv_i-b\sum u_i^2=0$$
+
+:::anota
+$$\sum e_iu_i=\sum u_iv_i-\n{1}{b\sum u_i^2}=0$$
+1 abajo | por la fórmula de $b$, esto también es $\sum u_iv_i$
+:::
+
 Como $x_i=\bar x+u_i$, también $\sum e_ix_i=0$. **Queda probado (b).** Lo que sobra no guarda ninguna relación recta con $x$.
 :::cuenta Tres hogares
 $1-2+1=0$ y $1\cdot1-2\cdot2+1\cdot3=0$.
 :::
 ### 4. Borrar los hogares
 Toma un grupo $g$ de $n_g$ casos con el mismo $x_g$ y promedio $\bar y_g$. Para cualquier recta,
-$$\begin{aligned}&\sum_{i\in g}(y_i-a-bx_g)^2\\[6pt]&\quad=\sum_{i\in g}(y_i-\bar y_g)^2+n_g(\bar y_g-a-bx_g)^2\end{aligned}$$
-El primer sumando no depende de la recta. Hacer mínimo el total es hacer mínima la suma de los segundos, que solo usa promedios y tamaños. **Queda probado (c).**
+:::anota
+$$\begin{aligned}&\sum_{i\in g}(y_i-a-bx_g)^2\\[6pt]&\quad=\n{1}{\sum_{i\in g}(y_i-\bar y_g)^2}+\n{2}{n_g(\bar y_g-a-bx_g)^2}\end{aligned}$$
+1 abajo | dentro del grupo: la recta no lo cambia
+2 abajo | solo usa el promedio del grupo y su tamaño
+:::
+
+Hacer mínimo el total es hacer mínima la suma de los segundos. **Queda probado (c).**
 :::usa entre-dentro
 La misma partición: dentro del grupo y entre grupos.
 :::
 ### 5. El R cuadrado
 El último renglón del paso 2 dice que $\sum e_i^2=\sum v_i^2-\dfrac{(\sum u_iv_i)^2}{\sum u_i^2}$. Divide entre $\sum v_i^2$:
-$$\frac{\sum e_i^2}{\sum v_i^2}=1-\frac{(\sum u_iv_i)^2}{\sum u_i^2\sum v_i^2}=1-r^2$$
+
+:::anota
+$$\frac{\n{1}{\sum e_i^2}}{\sum v_i^2}=1-\n{2}{\frac{(\sum u_iv_i)^2}{\sum u_i^2\sum v_i^2}}=1-r^2$$
+1 arriba | lo que sobra
+2 abajo | la correlación, al cuadrado
+:::
+
 **Queda probado (d).**
 :::usa covarianza
 $r$ es la covarianza entre las dos desviaciones.
@@ -93,9 +159,24 @@ Una encuesta da el gasto diario promedio por años de estudio.
 
 **Las sumas,** con cada fila repetida según sus hogares:
 - $\sum u^2=20\cdot30.25+50\cdot0.25+30\cdot20.25=1225$
-- $\sum uv=20(-5.5)(-7.8)+50(-0.5)(-1.8)+30(4.5)(8.2)=2010$
+- $\sum uv=2010$, que sale así:
 
-**La recta.** $b=2010/1225=1.64$ y $a=21.8-1.64\cdot11.5=2.93$. Cada año más de estudios viene con 1.64 soles más.
+:::anota
+$$\n{1}{20}(\n{2}{-5.5})(\n{3}{-7.8})+50(-0.5)(-1.8)+30(4.5)(8.2)=2010$$
+1 arriba | los hogares con 6 años de estudio
+2 abajo | están 5.5 años debajo del promedio
+3 arriba | y gastan 7.8 soles menos que el promedio
+:::
+
+**La recta:**
+:::anota
+$$b=\frac{\n{1}{2010}}{\n{2}{1225}}=\n{3}{1.64}$$
+1 arriba | lo que suben juntos
+2 abajo | lo que varían los estudios
+3 arriba | soles más por cada año
+:::
+
+Y $a=21.8-1.64\cdot11.5=2.93$.
 
 **Lo que esconde.** De 6 a 11 años sube 1.2 por año, y de 11 a 16 sube 2. La recta da un número intermedio. Antes de reportarla, mira la tabla.
 
@@ -115,7 +196,12 @@ Es el cambio total. Falta dividir entre los 2 pasos.
 $u=-1,0,1$.
 :::
 :::solución
-$\dfrac{-10+0+20}{1+0+1}=5$.
+:::anota
+$$\frac{\n{1}{-10}+0+\n{2}{20}}{\n{3}{1+0+1}}=5$$
+1 arriba | el primer grupo, un paso a la izquierda
+2 arriba | el último, un paso a la derecha
+3 abajo | el del medio no cuenta
+:::
 :::
 ### El intercepto
 $\bar x=12$, $\bar y=30$ y $b=1.5$. ¿Cuánto vale $a$?
@@ -189,7 +275,11 @@ coef(lm(y ~ x, g, weights = n))          # 2.93 1.64
 ```
 
 ## Para el informe
-"Cada año adicional de estudios se asocia con 1.64 soles más de gasto diario. La relación es descriptiva y no implica un efecto de estudiar."
+:::anota
+"{1:Cada año adicional de estudios} se asocia con 1.64 soles más de gasto diario. {2:La relación es descriptiva} y no implica un efecto de estudiar."
+1 arriba | un paso de $x$
+2 abajo | la cuenta no dice por qué
+:::
 
 ## De vuelta a Lohr
 - @lohr(4.2) usa esta recta para mejorar un estimador, con la población como referencia.

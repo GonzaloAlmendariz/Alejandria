@@ -4,7 +4,13 @@ simbolos: [CR, "ρ"]
 alias: [errores agrupados, error estándar agrupado, clustered standard errors, cluster, conglomerado en regresión, factor de moulton, moulton, cluster robust, vce cluster, pocos grupos, wild bootstrap, cr2, asignación por aula]
 preguntas: ["¿Por qué debo agrupar los errores por aula o manzana?", "¿Por qué variable agrupo los errores?"]
 respuesta: "Si el programa se dio por aula, cada aula es casi un solo dato. El error agrupado suma primero dentro del aula y después compara aulas."
-formula: '\text{factor}=1+(B-1)\,\rho_x\,\rho'
+formula: |
+  $$\n{1}{\text{factor}}=1+\n{2}{(B-1)}\,\n{3}{\rho_x}\,\n{4}{\rho}$$
+  1 arriba | por cuánto se multiplica la varianza
+  2 abajo | los compañeros de aula de cada alumno
+  3 arriba | cuánto comparten $x$
+  4 abajo | cuánto se parecen sus notas
+  lee | el error crece con el tamaño del aula, y solo si los compañeros se parecen en las dos cosas.
 figura: agrupados
 calculadora: agrupados
 apuesta:
@@ -16,6 +22,12 @@ confunde:
   - [deff, "Es el mismo efecto de diseño, con un factor más: cuánto se parece x dentro del grupo."]
 ---
 ## Notación
+:::anota
+$$\n{1}{\sum_g}\;\n{2}{\sum_{i\in g}}u_ie_i$$
+1 arriba | y después recorre las aulas
+2 abajo | primero suma a los alumnos del aula $g$
+:::
+
 - $g$ | **Un grupo:** aula, manzana, colegio. Hay $C$. | $40$ aulas
 - $B$ | **Casos por grupo.** | $25$
 - $u_i=x_i-\bar x$ | **La distancia de $x$ a su promedio.** |
@@ -32,34 +44,75 @@ Para la fórmula (b), además: todos los $\varepsilon$ tienen varianza $\sigma^2
 
 ## Teorema
 ### a. Sumar dentro y después comparar
-$$V(b)=\frac{\sum_gV\bigl(\sum_{i\in g}u_i\varepsilon_i\bigr)}{\bigl(\sum u_i^2\bigr)^2}$$
+:::anota
+$$V(b)=\frac{\sum_gV\bigl(\n{1}{\sum_{i\in g}u_i\varepsilon_i}\bigr)}{\n{2}{\bigl(\sum u_i^2\bigr)^2}}$$
+1 arriba | un solo número por aula
+2 abajo | lo mismo que en el error robusto
+:::
+
 El **error agrupado** cambia cada varianza por $\bigl(\sum_{i\in g}u_ie_i\bigr)^2$.
 ### b. Cuánto crece
-$$V(b)=\frac{\sigma^2}{\sum u_i^2}\,\bigl[1+(B-1)\rho_x\rho\bigr]$$
+:::anota
+$$V(b)=\n{1}{\frac{\sigma^2}{\sum u_i^2}}\,\bigl[1+(B-1)\n{2}{\rho_x\rho}\bigr]$$
+1 arriba | la fórmula común
+2 abajo | si uno de los dos es cero, no crece
+:::
+
 ### c. Dos casos extremos
 Si $x$ es igual en todo el grupo, $\rho_x=1$. Si cada grupo tiene el mismo promedio de $x$, $\rho_x=-\tfrac1{B-1}$ y el factor es $1-\rho$.
 
 ## Demostración
 ### 1. Juntar por grupo
-$b-\beta=\sum u_i\varepsilon_i/\sum u_i^2$. Ordena la suma de arriba por grupos: $\sum_g\bigl(\sum_{i\in g}u_i\varepsilon_i\bigr)$. Los grupos no se correlacionan entre sí, así que la varianza de esa suma es la suma de varianzas. **Queda probado (a).**
+$b-\beta=\sum u_i\varepsilon_i/\sum u_i^2$. Ordena la suma de arriba por grupos:
+:::anota
+$$\sum u_i\varepsilon_i=\n{1}{\sum_{i\in\text{aula }1}u_i\varepsilon_i}+\n{2}{\sum_{i\in\text{aula }2}u_i\varepsilon_i}+\cdots$$
+1 arriba | los compañeros van juntos, se parezcan o no
+2 abajo | otra aula: no tiene relación con la primera
+:::
+
+La varianza de esa suma es la suma de varianzas. **Queda probado (a).**
 :::usa robusto
 El paso 1 de allá. Aquí no se puede separar caso por caso, porque dentro del grupo hay covarianzas.
 :::
 ### 2. Abrir la varianza de un grupo
-$$\begin{aligned}V\Bigl(\sum_{i\in g}u_i\varepsilon_i\Bigr)&=\sigma^2\sum_{i\in g}u_i^2\\&\quad+\rho\,\sigma^2\sum_{i\ne j}u_iu_j\end{aligned}$$
+:::anota
+$$\begin{aligned}V\Bigl(\sum_{i\in g}u_i\varepsilon_i\Bigr)&=\n{1}{\sigma^2\sum_{i\in g}u_i^2}\\&\quad+\n{2}{\rho\,\sigma^2\sum_{i\ne j}u_iu_j}\end{aligned}$$
+1 arriba | cada alumno por su cuenta
+2 abajo | cada alumno con cada compañero
+:::
+
 :::usa covarianza
 La varianza de una suma lleva una covarianza por cada pareja ordenada.
 :::
 ### 3. Sumar los grupos
-El primer término suma $\sigma^2\sum u_i^2$. El segundo, por la definición de $\rho_x$, suma $\rho\,\sigma^2(B-1)\rho_x\sum u_i^2$. Saca factor común y divide entre $(\sum u_i^2)^2$. **Queda probado (b).**
+:::anota
+$$\n{1}{\sigma^2\sum u_i^2}+\rho\,\sigma^2\,\n{2}{(B-1)\rho_x\sum u_i^2}$$
+1 arriba | todos los alumnos de todas las aulas
+2 abajo | todas las parejas, por la definición de $\rho_x$
+:::
+
+Saca factor común y divide entre $(\sum u_i^2)^2$. **Queda probado (b).**
 ### 4. Todo el grupo igual
-Si $u_i=u_g$ para todos, $\sum_{i\ne j}u_iu_j=B(B-1)u_g^2=(B-1)\sum_{i\in g}u_i^2$. Entonces $\rho_x=1$: es el efecto de diseño de siempre.
+Si $u_i=u_g$ para todos,
+:::anota
+$$\sum_{i\ne j}u_iu_j=\n{1}{B(B-1)}u_g^2=(B-1)\n{2}{\sum_{i\in g}u_i^2}$$
+1 arriba | cada uno de los $B$ tiene $B-1$ compañeros
+2 abajo | es $B$ veces $u_g^2$
+:::
+
+Entonces $\rho_x=1$: es el efecto de diseño de siempre.
 :::cuenta 40 aulas de 25
 $1+24\cdot0.20=5.8$. Los 1000 alumnos valen por $1000/5.8=172$.
 :::
 ### 5. El mismo reparto en cada grupo
 Si en cada grupo $\sum_{i\in g}u_i=0$, entonces
-$$\sum_{i\ne j}u_iu_j=0-\sum_{i\in g}u_i^2$$
+
+:::anota
+$$\sum_{i\ne j}u_iu_j=\n{1}{0}-\n{2}{\sum_{i\in g}u_i^2}$$
+1 arriba | la suma del aula, al cuadrado
+2 abajo | menos cada alumno consigo mismo
+:::
+
 y $\rho_x=-\tfrac1{B-1}$. El factor queda en $1-\rho$: **menos que uno**. Es lo que se gana al sortear dentro de cada aula. **Queda probado (c).**
 :::usa entre-dentro
 Restar el promedio del grupo quita todo lo que el grupo comparte.
@@ -68,12 +121,24 @@ Restar el promedio del grupo quita todo lo que el grupo comparte.
 ## Un ejemplo resuelto
 El mismo programa, con los mismos 1000 alumnos. La nota tiene desviación de 15 y la correlación en el aula es 0.20.
 
-**Error común:** $2\cdot15/\sqrt{1000}=0.95$ puntos.
+**Error común:**
+:::anota
+$$\frac{\n{1}{2\cdot15}}{\n{2}{\sqrt{1000}}}=\n{3}{0.95}$$
+1 arriba | dos mitades, con desviación de 15
+2 abajo | como si cada alumno fuera un dato aparte
+3 arriba | puntos de la nota
+:::
 
 | Cómo se sorteó | Factor | Error verdadero |
 |---|---|---|
 | Aulas enteras | 5.8 | 2.28 |
 | La mitad de cada aula | 0.8 | 0.85 |
+
+:::anota
+$$0.95\cdot\n{1}{\sqrt{5.8}}=\n{2}{2.28}$$
+1 arriba | aulas enteras de 25, con parecido de 0.20
+2 abajo | más del doble de lo que dice el programa
+:::
 
 Una diferencia de 3 puntos es enorme con el primer cálculo ($3/0.95=3.2$) y dudosa si se sorteó por aulas ($3/2.28=1.3$).
 
@@ -122,7 +187,12 @@ Con el programa por aula y $\rho=0.20$, tienes 40 aulas de 25. ¿Qué reduce má
 Compara factor dividido entre número de alumnos.
 :::
 :::solución
-$5.8/1000=0.0058$ al comienzo. 80 aulas: $5.8/2000=0.0029$. 50 por aula: $10.8/2000=0.0054$.
+Al comienzo es $5.8/1000=0.0058$.
+:::anota
+$$\frac{\n{1}{5.8}}{2000}=0.0029\qquad\frac{\n{2}{10.8}}{2000}=0.0054$$
+1 arriba | 80 aulas de 25: el mismo factor
+2 arriba | 40 aulas de 50: el factor casi se duplica
+:::
 :::
 ### Doce colegios
 Tu programa se asignó entre 12 colegios. ¿Bastan los errores agrupados?
@@ -162,7 +232,11 @@ svyglm(gasto ~ programa, design = d)
 ```
 
 ## Para el informe
-"El programa se asignó por aula. Los errores estándar están agrupados por aula (40 aulas, CR2)."
+:::anota
+"{1:El programa se asignó por aula}. Los errores estándar están {2:agrupados por aula} (40 aulas, CR2)."
+1 arriba | la unidad que se sorteó
+2 abajo | la misma unidad
+:::
 
 ## De vuelta a Lohr
 - @lohr(11.2) llega al mismo error desde el diseño: suma por conglomerado y compara conglomerados.
