@@ -63,13 +63,14 @@ export function acabaPartes() {
 }
 addEventListener("beforeprint", acabaPartes);
 
-/** Lo que está fuera de la pantalla se acomoda después, de arriba abajo y en los ratos libres. */
+/** Quien lo usa ya trae data-por-partes puesto: las figuras miden su sitio antes de que esto corra, y sin él acomodarían toda la ficha.
+ *  Lo que está fuera de la pantalla se acomoda después, de arriba abajo y en los ratos libres. */
 export function usePorPartes(ref: RefObject<HTMLElement | null>, cuando: unknown) {
   useLayoutEffect(() => {
     const a = ref.current;
-    if (!a || meta) return; // Al volver a media ficha hace falta el alto real desde el principio.
+    if (!a) return;
+    if (meta) { delete a.dataset.porPartes; return; } // Al volver a media ficha hace falta el alto real desde el principio.
     const faltan = [...a.querySelectorAll<HTMLElement>(PARTES)];
-    a.dataset.porPartes = "";
     let para = () => {};
     const fin = () => { para(); delete a.dataset.porPartes; if (acaba === fin) acaba = null; };
     const sigue = (queda: () => number) => {
@@ -82,7 +83,12 @@ export function usePorPartes(ref: RefObject<HTMLElement | null>, cuando: unknown
   }, [ref, cuando]);
 }
 
-/** Hace algo cuando ya pasó la prisa de abrir, y otra vez si cambia `cuando`. */
-export function useDespues(f: () => void, cuando: unknown) {
-  useEffect(() => { let para = () => {}; const n = setTimeout(() => { para = enUnRato(f); }, 2500); return () => { clearTimeout(n); para(); }; }, [cuando]);
+/** Hace algo por pasos cuando ya pasó la prisa de abrir, y otra vez si cambia `cuando`. `paso` dice si terminó. */
+export function useDespues(paso: () => boolean, cuando: unknown) {
+  useEffect(() => {
+    let para = () => {};
+    const sigue = (queda: () => number) => { do { if (paso()) return; } while (queda() > 8); para = enUnRato(sigue); };
+    const n = setTimeout(() => { para = enUnRato(sigue); }, 1500);
+    return () => { clearTimeout(n); para(); };
+  }, [cuando]);
 }

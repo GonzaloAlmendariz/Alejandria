@@ -8,7 +8,7 @@ formula: |
   $$\text{efecto de }x=\n{1}{\beta_1}+\n{2}{\beta_3}\n{3}{z}$$
   1 arriba | el efecto cuando $z$ es cero
   2 abajo | cuánto cambia el efecto por cada unidad de $z$
-  3 arriba | en quién estás mirando
+  3 arriba | el grupo del que hablas
   lee | el efecto de $x$ es uno de partida, más un tanto por cada unidad de $z$.
 figura: interaccion
 confunde:
@@ -23,9 +23,9 @@ $$y=\beta_0+\n{1}{\beta_1x}+\n{2}{\beta_2z}+\n{3}{\beta_3\,xz}$$
 3 arriba | lo que agrega tener las dos
 :::
 
-Junta lo que acompaña a $x$: $(\beta_1+\beta_3z)$. El efecto de $x$ ya no es un número, sino una recta en $z$.
+Junta lo que acompaña a $x$: $(\beta_1+\beta_3z)$. El efecto de $x$ depende de $z$, y esa dependencia es una recta.
 
-**Con dos variables de sí o no,** son cuatro promedios y cuatro coeficientes. Calzan exactos:
+**Con dos variables de sí o no,** son cuatro promedios y cuatro coeficientes. Coinciden exactamente:
 
 | | $z=0$ | $z=1$ |
 |---|---|---|
@@ -34,7 +34,7 @@ Junta lo que acompaña a $x$: $(\beta_1+\beta_3z)$. El efecto de $x$ ya no es un
 
 La diferencia de la segunda columna menos la de la primera es $(\beta_1+\beta_3)-\beta_1=\beta_3$. **La interacción es una diferencia de diferencias.**
 
-**El error más común** es leer $\beta_1$ como "el efecto de $x$". Es el efecto cuando $z=0$. Si $z$ es la edad, habla de recién nacidos. Resta antes la edad promedio, y $\beta_1$ será el efecto a la edad promedio. $\beta_3$ no cambia.
+**Un error frecuente** es leer $\beta_1$ como "el efecto de $x$". Es el efecto cuando $z=0$. Si $z$ es la edad, habla de recién nacidos. Resta antes la edad promedio, y $\beta_1$ será el efecto a la edad promedio. $\beta_3$ no cambia.
 
 ## Un ejemplo resuelto
 Un taller y la nota, por turno.
@@ -49,13 +49,13 @@ $\beta_0=60$, $\beta_1=4$ y $\beta_2=-10$. La interacción:
 $$\beta_3=\n{1}{(62-50)}-\n{2}{(64-60)}=\n{3}{8}$$
 1 arriba | lo que suma el taller en la tarde: 12
 2 abajo | lo que suma en la mañana: 4
-3 arriba | lo que la tarde gana de más
+3 arriba | lo que el taller suma de más en la tarde
 :::
 
-**El precio.** Con $n$ personas repartidas por igual en las cuatro casillas, el error de $\beta_3$ es el doble que el del efecto promedio: suma cuatro promedios de $n/4$, con varianza $16\sigma^2/n$, y el efecto promedio compara dos mitades, con $4\sigma^2/n$. Para ver una interacción **del mismo tamaño** que el efecto promedio hace falta cuatro veces la muestra.
+**Tamaño de muestra.** Con $n$ personas repartidas por igual en las cuatro casillas, el error de $\beta_3$ es el doble que el del efecto promedio: suma cuatro promedios de $n/4$, con varianza $16\sigma^2/n$, y el efecto promedio compara dos mitades, con $4\sigma^2/n$. Para ver una interacción **del mismo tamaño** que el efecto promedio hace falta cuatro veces la muestra.
 
 ## Problemas
-### A cierta edad
+### Efecto a los 40 años
 $y=20+3x+0.5\,\text{edad}-0.1\,x\cdot\text{edad}$. ¿Cuál es el efecto de $x$ a los 40 años?
 :::respuesta -1
 Correcto. Ayuda a los menores de 30 y daña a los mayores.
@@ -77,7 +77,7 @@ $$\n{1}{3}-\n{2}{0.1}\cdot\n{3}{40}=-1$$
 3 arriba | la edad
 :::
 :::
-### Cuánta gente
+### Tamaño de muestra para una interacción
 Para detectar un efecto promedio de 5 puntos necesitas 800 personas. ¿Cuántas para detectar una interacción de 2.5 puntos entre dos grupos iguales?
 :::respuesta 12800
 Correcto. Dieciséis veces más.
@@ -86,7 +86,7 @@ Correcto. Dieciséis veces más.
 Eso sería para una interacción de 5 puntos.
 :::
 :::pista
-Cuatro por la interacción. Y la mitad del tamaño pide otras cuatro.
+Cuatro por la interacción. Y la mitad del tamaño multiplica por otras cuatro.
 :::
 :::solución
 :::anota

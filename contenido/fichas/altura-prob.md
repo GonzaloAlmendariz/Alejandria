@@ -7,7 +7,7 @@ respuesta: "En una densidad, la probabilidad es el área. La altura dice cuánta
 formula: |
   $$\n{1}{P(a\le X\le b)}=\n{2}{\int_a^b}\n{3}{f(x)\,dx}$$
   1 arriba | la probabilidad de caer entre $a$ y $b$
-  2 abajo | junta todos los pedacitos de ese tramo
+  2 abajo | suma todas las partes de ese tramo
   3 arriba | altura por ancho: un área
 figura: altura-prob
 calculadora: altura-prob
@@ -44,9 +44,9 @@ Es un modelo. En la práctica todo se anota redondeado, y una densidad describe 
 Se usa que $f$ no pasa de algún número en los tramos que miras.
 
 ## Teorema
-### a. Un punto no tiene probabilidad
+### a. Probabilidad de un punto
 $P(X=x)=0$ para cualquier $x$. Por eso da igual escribir $<$ o $\le$.
-### b. Qué dice la altura
+### b. Significado de la altura
 Para un tramo corto de ancho $h$ con centro en $x$,
 :::anota
 $$\n{1}{P(\text{tramo})}\approx\n{2}{f(x)}\,\n{3}{h}$$
@@ -55,7 +55,7 @@ $$\n{1}{P(\text{tramo})}\approx\n{2}{f(x)}\,\n{3}{h}$$
 3 abajo | el ancho del tramo
 lee | la probabilidad de un tramo corto es altura por ancho.
 :::
-### c. Cambiar de unidad
+### c. Cambio de unidad
 Si $Y=cX$ con $c>0$, la densidad de $Y$ es
 :::anota
 $$f_Y(y)=\n{1}{\frac1c}\,f\Bigl(\n{2}{\frac yc}\Bigr)$$
@@ -65,14 +65,14 @@ $$f_Y(y)=\n{1}{\frac1c}\,f\Bigl(\n{2}{\frac yc}\Bigr)$$
 Lo que se angosta crece, y el área no cambia.
 
 ## Demostración
-### 1. Un tramo cada vez más angosto
+### 1. Tramo cada vez más angosto
 Si $f$ no pasa de $M$ cerca de $x$, el área sobre un tramo de ancho $h$ no pasa de $Mh$. La probabilidad del punto es menor que eso para cualquier $h$, por chico que sea. Solo puede ser cero. **Queda probado (a).**
-### 2. Un rectángulo casi igual
+### 2. Aproximación con un rectángulo
 En un tramo corto, $f$ casi no cambia y el área se parece a la de un rectángulo de altura $f(x)$. **Queda probado (b).**
 :::usa pedacitos
 Es un solo tramo de la suma.
 :::
-### 3. La misma área, medida de otra forma
+### 3. Misma área en otra unidad
 $Y$ está entre $y-\tfrac h2$ e $y+\tfrac h2$ cuando $X$ está en un tramo de ancho $h/c$ alrededor de $y/c$. Por (b), su probabilidad es casi $f(y/c)\cdot\tfrac hc$. Divide entre $h$ para tener la altura. **Queda probado (c).**
 :::cuenta De minutos a horas
 Con $c=1/60$:
@@ -104,7 +104,7 @@ Una altura de 3 no es un error: es probabilidad **por hora**.
 **Con una altura que cambia.** Si $f(x)=2x$ entre 0 y 1, la probabilidad de estar por debajo de 0.5 es un triángulo de base 0.5 y altura 1: 0.25. No hace falta integrar.
 
 ## Problemas
-### Un tramo
+### Probabilidad de pasar de 36 minutos
 En las entrevistas de 20 a 40 minutos, ¿cuál es la probabilidad de pasar de 36?
 :::respuesta 0.2
 Correcto.
@@ -121,7 +121,7 @@ $4\cdot0.05$.
 :::solución
 0.2.
 :::
-### Hallar la altura
+### Altura de una densidad constante
 Una variable va de 0 a 5 con densidad constante. ¿Cuál es la altura?
 :::respuesta 0.2
 Correcto.
@@ -135,7 +135,7 @@ Altura por 5 igual a 1.
 :::solución
 $1/5$.
 :::
-### Un triángulo
+### Densidad en forma de triángulo
 Con $f(x)=2x$ entre 0 y 1, ¿cuál es la probabilidad de estar entre 0.5 y 1?
 :::respuesta 0.75
 Correcto.
@@ -153,7 +153,7 @@ $$\n{1}{1}-\n{2}{\tfrac12\cdot0.5\cdot1}=0.75$$
 2 abajo | el triángulo de abajo: base por altura, entre dos
 :::
 :::
-### Leer un gráfico
+### Dos gráficos del mismo ingreso
 Un gráfico de densidad del ingreso, en miles de soles, llega a 0.6. Otro, en soles, llega a 0.0006. ¿Qué concluyes?
 :::opciones
 - Pueden ser los mismos datos :: Correcto. Al dividir la escala entre mil, la altura se multiplica por mil.
@@ -166,17 +166,17 @@ Un gráfico de densidad del ingreso, en miles de soles, llega a 0.6. Otro, en so
 :::solución
 Pueden ser los mismos.
 :::
-### Una altura de 80
+### Densidad de 80
 Tu histograma de proporciones muestra una densidad de 80. Un colega dice que es imposible, porque una probabilidad no pasa de 1. ¿Qué le contestas?
 :::pista
 Las proporciones están todas entre 0 y 1, y muchas estimaciones caen en un tramo angosto.
 :::
 :::solución
-Que la altura no es una probabilidad. Si casi todas las proporciones caen en un tramo de un punto porcentual, el ancho es 0.01 y la altura tiene que rondar 100 para que el área sume 1.
+La altura es probabilidad por unidad, y puede pasar de 1. Si casi todas las proporciones caen en un tramo de un punto porcentual, el ancho es 0.01 y la altura tiene que rondar 100 para que el área sume 1.
 :::
 
 ## Cuándo no vale
-- **Si hay valores con probabilidad propia,** una densidad no alcanza. Muchos hogares gastan exactamente cero en alquiler.
+- **Si hay valores con probabilidad propia,** una densidad sola no basta. Muchos hogares gastan exactamente cero en alquiler.
 - **Una densidad estimada depende del suavizado** que eligió el programa.
 - **Comparar alturas** entre dos gráficos exige la misma unidad.
 

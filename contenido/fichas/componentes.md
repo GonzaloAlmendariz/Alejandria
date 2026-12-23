@@ -50,19 +50,19 @@ Sin el límite en el largo no habría máximo: bastaría multiplicar los pesos p
 Supuestos: las variables están centradas y, si tienen unidades distintas, estandarizadas. $S$ es simétrica. No se supone nada sobre causas ni sobre qué mide el índice.
 
 ## Teorema
-### a. El primero es la primera dirección propia
+### a. Primer componente
 $\mathbf a=\mathbf v_1$, y su varianza es $\lambda_1$.
-### b. Los componentes no se repiten
+### b. Componentes sin correlación
 :::anota
 $$\n{1}{V(c_j)=\lambda_j}\qquad\n{2}{\operatorname{Cov}(c_i,c_j)=0}$$
 1 abajo | cada uno varía lo que dice su valor propio
 2 abajo | si uno sube, el otro no tiende a subir ni a bajar
 :::
-### c. La varianza se reparte
+### c. Reparto de la varianza
 $\lambda_1+\dots+\lambda_k$ es la varianza total, que es $k$ si estandarizas. Quedarte con los $m$ primeros deja afuera, en promedio, una distancia al cuadrado de $\lambda_{m+1}+\dots+\lambda_k$ por hogar.
 
 ## Demostración
-### 1. Escribir los pesos en las direcciones propias
+### 1. Pesos en las direcciones propias
 Como $S$ es simétrica, tiene $k$ direcciones propias perpendiculares de largo 1. Escribe $\mathbf a=\sum c_j\mathbf v_j$, con $\sum c_j^2=1$. Entonces
 :::anota
 $$V(\mathbf a'\mathbf z)=\mathbf a'S\mathbf a=\sum_j\n{1}{\lambda_j}\n{2}{c_j^2}\le\n{3}{\lambda_1}$$
@@ -84,9 +84,9 @@ Es $\lambda_j$ si $i=j$, y cero si no, porque son perpendiculares. **Queda proba
 :::usa var-combinacion
 La misma cuenta vale para la covarianza de dos combinaciones.
 :::
-### 3. El total no cambia
+### 3. Varianza total
 El largo al cuadrado de $\mathbf z$ es $\sum z_j^2$ y también $\sum c_j^2$, porque girar los ejes no cambia los largos. En promedio, el primero da la suma de las varianzas y el segundo, $\sum\lambda_j$.
-### 4. Lo que se pierde
+### 4. Varianza que se pierde
 Al quedarte con $m$ componentes, reemplazas cada hogar por su sombra en ese plano. Lo que falta es $c_{m+1}^2+\dots+c_k^2$, y en promedio, la suma de esos $\lambda$. **Queda probado (c).**
 :::usa proyeccion
 La sombra es el punto del plano más cercano.
@@ -122,7 +122,7 @@ $$\n{1}{0.63\cdot0.82}+\n{2}{0.63\cdot1}+\n{3}{0.46\cdot(-0.5)}=0.91$$
 Después se ordenan los hogares y se cortan en quintiles. El puntaje no tiene unidades: sirve para ordenar.
 
 ## Problemas
-### Cuánto junta
+### Porcentaje del primer componente
 Los valores propios de cinco preguntas estandarizadas son 2.5, 1, 0.7, 0.5 y 0.3. ¿Qué porcentaje junta el primero?
 :::respuesta 50
 Correcto.
@@ -136,7 +136,7 @@ Suman 5.
 :::solución
 $2.5/5=50\,\%$.
 :::
-### Todas iguales
+### Correlaciones iguales
 Cuatro preguntas tienen correlación de 0.4 entre todas. El primer valor propio es $1+3\cdot0.4$. ¿Qué porcentaje junta?
 :::respuesta 55
 Correcto. Los pesos son iguales: es casi el promedio simple.
@@ -150,7 +150,7 @@ $2.2/4$.
 :::solución
 55 %.
 :::
-### Un puntaje
+### Puntaje de un hogar
 Un hogar tiene internet, y no tiene refrigeradora ni auto. Con los pesos del ejemplo, ¿cuál es su puntaje?
 :::respuesta -0.37 0.02
 Correcto.
@@ -172,7 +172,7 @@ $$\n{1}{-0.77}+\n{2}{0.63}\n{3}{-0.23}=-0.37$$
 ### Un bien que tienen casi todos
 El 98 % de los hogares tiene electricidad. ¿Qué haces con esa variable?
 :::opciones
-- Sacarla del índice :: Correcto. Casi no diferencia, y al estandarizarla, no tenerla vale −7 y manda en el puntaje.
+- Sacarla del índice :: Correcto. Casi no diferencia, y al estandarizarla, no tenerla vale −7 y domina el puntaje.
 - Darle más peso, porque es importante :: El método pesa lo que diferencia, no lo que importa.
 - Dejarla, no cambia nada :: Estandarizada, un 2 % de hogares queda muy lejos del resto.
 :::
@@ -182,7 +182,7 @@ El 98 % de los hogares tiene electricidad. ¿Qué haces con esa variable?
 :::solución
 Sacarla. Una guía del Programa Mundial de Alimentos usa como corte los bienes que tiene más de 95 % o menos de 5 %.
 :::
-### El campo queda abajo
+### Hogares rurales en los quintiles pobres
 Tu índice incluye agua por tubería, cable e internet. Casi todos los quintiles pobres son rurales. ¿Qué revisarías?
 :::pista
 ¿El índice mide riqueza o vivir donde hay redes?
@@ -193,7 +193,7 @@ El primer componente puede estar midiendo urbanización. Un hogar rural con tier
 
 ## Cuándo no vale
 - **Se pensó para variables continuas.** Con bienes de sí o no funciona, pero las correlaciones quedan limitadas. Hay versiones que usan correlaciones policóricas.
-- **Más varianza no es más importancia.** Ordena por cuánto diferencia a la gente.
+- **La varianza no indica importancia.** El método ordena por cuánto diferencia a la gente.
 - **No compara años ni países** si calculas pesos nuevos en cada uno.
 - **En una encuesta con pesos,** las correlaciones se calculan con ellos.
 
@@ -213,7 +213,7 @@ base$indice <- pc$x[, 1]   # revisa el signo: que más bienes sea más
 :::anota
 Se excluyeron {1:los que tiene más de 95 % o menos de 5 %} de los hogares. {2:Reúne 31 % de la varianza.}"
 1 arriba | casi no diferencian a nadie
-2 abajo | lo que cuenta un solo número de los 14
+2 abajo | lo que recoge un solo número de los 14
 :::
 
 ## Dónde leerlo
@@ -223,4 +223,4 @@ Se excluyeron {1:los que tiene más de 95 % o menos de 5 %} de los hogares. {2:R
 ## Explícalo sin mirar
 1. Qué se maximiza, y por qué se fija el largo de los pesos.
 1. Qué quiere decir que un componente junte 61 %.
-1. Qué cosas no te dice ese porcentaje.
+1. Qué no indica ese porcentaje.

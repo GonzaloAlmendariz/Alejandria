@@ -3,13 +3,13 @@ en: logistic regression, odds ratio, linear probability model
 simbolos: [RM, logit, OR]
 alias: [regresión logística, logística, logit, probit, momios, razón de momios, odds ratio, odds, chances, razón de probabilidades, modelo de probabilidad lineal, variable dicotómica, variable binaria, efecto marginal, average marginal effect, ame]
 preguntas: ["¿Cómo hago una regresión si la respuesta es sí o no?", "¿Cómo interpreto una razón de momios?"]
-respuesta: "La logística dobla la recta para que la probabilidad no salga de 0 y 1. Ajústala así, y cuenta el resultado en puntos."
+respuesta: "La logística curva la recta para que la probabilidad quede entre 0 y 1. El resultado conviene reportarlo en puntos porcentuales."
 formula: |
   $$\n{1}{\ln}\n{2}{\frac p{1-p}}=\n{3}{\alpha+\beta x}$$
-  1 arriba | estira la escala: ya no hay piso ni techo
+  1 arriba | estira la escala: ya no hay mínimo ni máximo
   2 abajo | los momios: cuántos sí por cada no
   3 arriba | la recta de siempre
-  lee | la recta no predice la probabilidad, sino el logaritmo de sus momios.
+  lee | la recta predice el logaritmo de los momios.
 figura: si-no
 calculadora: si-no
 apuesta:
@@ -49,13 +49,13 @@ y que cada respuesta es un sí o un no con esa probabilidad, independiente de la
 Los coeficientes se eligen por **máxima verosimilitud**: los que hacen más probable lo que se observó. No hay fórmula cerrada, y el programa los busca por aproximaciones. Cómo lo hace se ve en el [[maximo-curva|capítulo 20]].
 
 ## Teorema
-### a. Lo que multiplica
+### a. Efecto sobre los momios
 :::anota
 $$\frac{p_1}{1-p_1}=\n{1}{e^\beta}\cdot\n{2}{\frac{p_0}{1-p_0}}$$
 1 arriba | el mismo número, partas de donde partas
 2 abajo | los momios antes de subir $x$ en 1
 :::
-### b. Lo que cambia en puntos
+### b. Efecto en puntos
 Con $r=e^\beta$,
 
 :::anota
@@ -64,11 +64,11 @@ $$p_1-p_0=\frac{\n{1}{p_0(1-p_0)}(r-1)}{1+p_0(r-1)}$$
 :::
 
 Depende de $p_0$.
-### c. Qué se puede promediar
+### c. Promedio entre grupos
 Si dos grupos pesan $W_1$ y $W_2$ y $x$ se reparte igual en los dos, la diferencia en puntos del total es el promedio, con esos pesos, de las diferencias de cada grupo. La razón de momios no cumple eso.
 
 ## Demostración
-### 1. Restar logaritmos
+### 1. Resta de logaritmos
 :::anota
 $$\begin{aligned}&\n{1}{\ln\frac{p_1}{1-p_1}-\ln\frac{p_0}{1-p_0}}\\[6pt]&\quad=\n{2}{\bigl[\alpha+\beta(x+1)\bigr]-[\alpha+\beta x]}=\beta\end{aligned}$$
 1 arriba | restar logaritmos es dividir los momios
@@ -79,7 +79,7 @@ Eleva $e$ a los dos lados. **Queda probado (a).**
 :::usa log
 $\ln a-\ln b=\ln(a/b)$, y $e^{\ln c}=c$.
 :::
-### 2. Volver a probabilidades
+### 2. De momios a probabilidad
 Los nuevos momios son $r\,\dfrac{p_0}{1-p_0}$. La probabilidad es la parte de los sí entre todos:
 :::anota
 $$p_1=\frac{\n{1}{r\,p_0}}{\n{2}{1-p_0}+r\,p_0}=\frac{r\,p_0}{1+p_0(r-1)}$$
@@ -91,7 +91,7 @@ Resta $p_0$ y junta sobre el mismo denominador. Arriba queda $rp_0-p_0-p_0^2(r-1
 :::cuenta Con $r=9$
 Desde 0.10: $\dfrac{0.09\cdot8}{1.8}=0.40$. Desde 0.50: $\dfrac{0.25\cdot8}5=0.40$. Desde 0.98: $\dfrac{0.0196\cdot8}{8.84}=0.018$.
 :::
-### 3. Promediar
+### 3. Promedio de las diferencias
 En el total, la proporción con $x=1$ es $W_1p_{11}+W_2p_{12}$, y con $x=0$, $W_1p_{01}+W_2p_{02}$. La resta es
 :::anota
 $$\n{1}{W_1(p_{11}-p_{01})}+\n{2}{W_2(p_{12}-p_{02})}$$
@@ -100,14 +100,14 @@ $$\n{1}{W_1(p_{11}-p_{01})}+\n{2}{W_2(p_{12}-p_{02})}$$
 :::
 
 Para los momios basta un contraejemplo.
-:::cuenta El contraejemplo
+:::cuenta Contraejemplo
 Grupo 1: de 10 a 50 %. Grupo 2: de 50 a 90 %. En los dos, momios por 9. En el total, de 30 a 70 %: $\bigl(\tfrac73\bigr)^2=5.4$.
 :::
 **Queda probado (c).**
 :::usa promedio-grupo
 La proporción total es el promedio de las proporciones, con el peso de cada grupo.
 :::
-:::nota Una consecuencia incómoda
+:::nota Comparación entre modelos
 Agregar una variable que no tiene relación con $x$ cambia la razón de momios, aunque no haya ningún sesgo. No compares razones de momios entre modelos distintos ni entre países.
 :::
 
@@ -124,7 +124,7 @@ $$p_0=\frac1{1+\n{1}{e^{1.2}}}=0.231\qquad p_1=\frac1{1+\n{2}{e^{0.5}}}=0.378$$
 - **En puntos:** 14.6 más. "De cada 100 personas visitadas, votan 15 más."
 - **En porcentaje:** $0.378/0.231=1.63$. La probabilidad sube 63 %, **no se duplica**.
 
-El error clásico es leer el 2.01 como "el doble de probable". Solo se parece cuando la probabilidad es chica.
+Un error frecuente es leer el 2.01 como "el doble de probable". Solo se parece cuando la probabilidad es chica.
 
 **Si hay más variables,** calcula las dos probabilidades para cada persona, réstalas y promedia. Es el **efecto marginal promedio**, y es lo que conviene reportar.
 
@@ -169,7 +169,7 @@ $$\frac{\n{1}{120/80}}{\n{2}{80/120}}=\frac{1.5}{0.667}=2.25$$
 2 abajo | hombres: 80 sí, 120 no
 :::
 :::
-### ¿Qué se escribe?
+### Frase para el informe
 En una encuesta el 85 % aprueba. Entre los que recibieron información, la razón de momios es 2. ¿Qué frase es correcta?
 :::opciones
 - "La aprobación sube de 85 a 92 %" :: Correcto. Momios de 5.67, por 2 son 11.3, y eso es 91.9 %.
@@ -182,10 +182,10 @@ Pasa a momios y vuelve.
 :::solución
 La primera.
 :::
-### ¿Y si uso una recta?
+### Regresión lineal con respuesta de sí o no
 Tienes un experimento con respuesta de sí o no, y $x$ es haber recibido el programa. ¿Qué da una regresión común?
 :::opciones
-- La diferencia exacta de proporciones, y con error robusto sirve muy bien :: Correcto. Con dos grupos no hay nada que doblar.
+- La diferencia exacta de proporciones, y con error robusto sirve muy bien :: Correcto. Con dos grupos, la recta pasa por las dos proporciones.
 - Un resultado sin sentido, porque puede salir de 0 y 1 :: Con $x$ de 0 y 1, los ajustados son dos proporciones.
 - Lo mismo que la logística :: La logística da momios. Al pasarla a puntos sí coinciden.
 :::
@@ -195,17 +195,17 @@ Tienes un experimento con respuesta de sí o no, y $x$ es haber recibido el prog
 :::solución
 La primera. Con variables continuas y probabilidades cerca de 0 o 1, la logística se comporta mejor.
 :::
-### Dónde se nota más
+### Mayor cambio en puntos
 Con $\beta$ chico, $r-1\approx\beta$ y el cambio es casi $\beta\,p_0(1-p_0)$. ¿En qué $p_0$ es mayor, y cuánto vale?
 :::pista
 Escribe $p(1-p)=\tfrac14-(p-\tfrac12)^2$.
 :::
 :::solución
-En $p_0=\tfrac12$, con $\beta/4$. De ahí una regla rápida: divide el coeficiente entre 4 y tienes el mayor cambio posible en puntos, por unidad de $x$. Un coeficiente de 0.2 da a lo más 5 puntos.
+En $p_0=\tfrac12$, con $\beta/4$. De ahí una regla rápida: divide el coeficiente entre 4 y tienes el mayor cambio posible en puntos, por unidad de $x$. Un coeficiente de 0.2 da como máximo 5 puntos.
 :::
 
 ## Cuándo no vale
-- **Si una variable separa perfectamente** los sí de los no, el coeficiente se va a infinito y el programa avisa, o no.
+- **Si una variable separa perfectamente** los sí de los no, el coeficiente crece sin límite. El programa no siempre avisa.
 - **Con muy pocos sí,** los coeficientes salen exagerados.
 - **Independencia entre respuestas.** Con conglomerados hay que agrupar, igual que en una recta.
 

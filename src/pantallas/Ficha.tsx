@@ -9,6 +9,7 @@ import type { Ficha as F, Lado, Parte, Seccion } from "../tipos";
 import { Calculadora, CUENTAS } from "./Calculadora";
 import { seMuestra } from "../ejercicios/variantes";
 import { ConVariantes, UnProblema } from "./Problemas";
+import { useReparto } from "./reparto";
 
 /** El texto para el informe, sin las notas a mano. */
 const sinNotas = (html: string) => { const b = new DOMParser().parseFromString(html, "text/html").body; b.querySelectorAll(".anota-notas,.anota-lee").forEach((x) => x.remove()); return b.textContent!.trim(); };
@@ -70,18 +71,19 @@ export function Ficha({ id }: { id: string }) {
   const s = (t: string) => f.secciones.find((x) => x.tipo === t), teoria = f.secciones.filter((x) => TEORIA.includes(x.tipo)), veces = eventos.filter((e) => e.tipo === "respuesta" && e.ficha === id).length;
   const modos = <div className="fila modo" role="group" aria-label="Modo"><Boton aria-pressed={modo === "consultar"} onClick={() => ponModo("consultar")}>Consultar</Boton><Boton aria-pressed={modo === "estudiar"} onClick={() => ponModo("estudiar")}>Estudiar</Boton></div>;
   if (modo === "estudiar") return <Estudiar f={f} modos={modos} migas={migas} />;
-  return <article data-ficha={id} ref={hoja}>
-    <div className={`fic ${f.figura ? "" : "sola"}`}>
+  return <article data-ficha={id} data-por-partes="" ref={hoja}>
+    <Entrada f={f}>
       {f.figura && <div className="escena"><Figura nombre={f.figura} cap={f.cap} /></div>}
       <div className="txt">{migas}
         {f.borrador && <div className="borrador"><b>Borrador</b><p className="aviso">{f.falta || "Falta terminarla y comprobarla."}</p></div>}
         {modos}<h1>{f.titulo}</h1><p className="nombres"><span lang="en">{f.en}</span>{f.simbolos.length > 0 && `, se escribe ${f.simbolos.slice(0, 3).join(", ")}`}</p>
         <Html html={f.respuesta} como="p" clase="entrada" />
         {f.formula && <Html html={f.formula} clase="ec formula" />}
+        <div className="fila acciones">{teoria.length > 0 && <Boton principal onClick={() => baja(`s-${teoria[0].tipo}`)}>Ver la teoría</Boton>}{s("problemas") && <Boton onClick={() => baja("s-problemas")}>Ir a los problemas</Boton>}<Boton aria-pressed={guardadas(eventos).includes(id)} onClick={() => anota({ tipo: "ajuste", clave: `guardada:${id}`, valor: guardadas(eventos).includes(id) ? "" : "si" })}>{guardadas(eventos).includes(id) ? "Guardada para estudiar" : "Guardar para estudiar"}</Boton><Boton onClick={() => print()}>Imprimir</Boton></div>
+        {(f.necesita.length > 0 || despues.length > 0) && <nav className="vecinas" aria-label="Fichas vecinas"><Vecinas rotulo="Se apoya en" ids={f.necesita} /><Vecinas rotulo="Abre el paso a" ids={despues.map((x) => x.id)} /></nav>}
         {f.calculadora && CUENTAS[f.calculadora] && <Calculadora key={f.calculadora} cual={f.calculadora} />}
-        <div className="fila" style={{ marginTop: 24 }}>{teoria.length > 0 && <Boton principal onClick={() => baja(`s-${teoria[0].tipo}`)}>Ver la teoría</Boton>}{s("problemas") && <Boton onClick={() => baja("s-problemas")}>Ir a los problemas</Boton>}<Boton aria-pressed={guardadas(eventos).includes(id)} onClick={() => anota({ tipo: "ajuste", clave: `guardada:${id}`, valor: guardadas(eventos).includes(id) ? "" : "si" })}>{guardadas(eventos).includes(id) ? "Guardada para estudiar" : "Guardar para estudiar"}</Boton><Boton onClick={() => print()}>Imprimir</Boton></div>
       </div>
-    </div>
+    </Entrada>
     <nav className="salta" aria-label="Partes de la ficha"><div className="fila">{f.secciones.filter((x) => ATAJOS[x.tipo]).map((x) => <Boton key={x.tipo} className="chico" onClick={() => baja(`s-${x.tipo}`)}>{ATAJOS[x.tipo]}</Boton>)}<Boton className="chico" onClick={() => baja("s-uso")}>Para usarla</Boton></div></nav>
     {teoria.map((x, i) => <UnaSeccion key={i} s={x} f={f} />)}
     {s("problemas") && <UnaSeccion s={s("problemas")!} f={f} />}
@@ -98,6 +100,15 @@ export function Ficha({ id }: { id: string }) {
       <section><h2>Tus notas</h2>{veces > 0 && <p className="menor" style={{ marginBottom: 12 }}>Has respondido {veces} {veces === 1 ? "problema" : "problemas"} de esta ficha.</p>}<Notas ficha={id} /></section>
     </div></div>
   </article>;
+}
+
+const Vecinas = ({ rotulo, ids }: { rotulo: string; ids: string[] }) => (ids.length ? <div><p className="rotulo" style={{ marginBottom: 8 }}>{rotulo}</p>{ids.slice(0, 3).map((x) => <a key={x} href={`#/ficha/${x}`}>{nombre(x)}</a>)}</div> : null);
+
+/** La figura y la idea lado a lado. */
+function Entrada({ f, children }: { f: F; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useReparto(ref, f.id);
+  return <div className={`fic ${f.figura ? "" : "sola"}`} ref={ref}>{children}</div>;
 }
 
 /** El mismo contenido, de a un paso: apuesta, figura, teoría, problemas y contarlo con tus palabras. */

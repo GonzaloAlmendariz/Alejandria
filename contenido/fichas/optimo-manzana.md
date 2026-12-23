@@ -3,7 +3,7 @@ en: optimal cluster size, cost function
 simbolos: ["b*", "g(b)"]
 alias: [óptimo por manzana, encuestas por manzana con derivadas, costo por encuesta efectiva, función de costo, diseño óptimo, presupuesto de campo]
 preguntas: ["¿De dónde sale la fórmula de encuestas por manzana?", "¿Cuánto cuesta equivocarse en el óptimo?"]
-respuesta: "Pocas por manzana gastan en viajes y muchas repiten vecinos parecidos. Lo mejor está donde un exceso compensa al otro."
+respuesta: "Con pocas por manzana sube el gasto en viajes, y con muchas se repiten vecinos parecidos. El óptimo iguala los dos costos marginales."
 formula: |
   $$\n{1}{b^*}=\sqrt{\n{2}{\frac{c_1}{c_2}}\cdot\n{3}{\frac{1-\rho}\rho}}$$
   1 arriba | cuántas encuestas hacer en cada manzana
@@ -39,7 +39,7 @@ Una **encuesta efectiva** vale lo que una de muestra simple. Con $c$ manzanas y 
 $$g(b)=\frac{(\n{1}{c_1}+\n{2}{c_2b})\,\n{3}{\bigl[1+(b-1)\rho\bigr]}}{\n{4}{b}}$$
 1 arriba | llegar, una vez
 2 arriba | las encuestas, una por una
-3 arriba | el castigo por preguntar a vecinos parecidos
+3 arriba | el aumento por preguntar a vecinos parecidos
 4 abajo | repartido entre las que hiciste
 lee | lo que cuesta una manzana, agrandado por lo que se repite, entre las encuestas que trajiste.
 :::
@@ -48,11 +48,11 @@ Lo que se minimiza es $g$. Con un presupuesto fijo, el $b$ que la hace más chic
 Supuestos: manzanas parecidas en tamaño, el mismo $b$ en todas, $0<\rho<1$ y una población mucho más grande que la muestra.
 
 ## Teorema
-### a. El mejor número
+### a. Número óptimo
 $$b^*=\sqrt{\frac{c_1}{c_2}\cdot\frac{1-\rho}\rho}$$
-### b. Es el único
+### b. Mínimo único
 $g$ baja antes de $b^*$ y sube después.
-### c. Equivocarse un poco cuesta poco
+### c. Costo de apartarse del óptimo
 Si usas $k$ veces el óptimo, la parte del costo que depende de $b$ se multiplica por
 :::anota
 $$\frac12\Bigl(\n{1}{k}+\n{2}{\frac1k}\Bigr)$$
@@ -61,7 +61,7 @@ $$\frac12\Bigl(\n{1}{k}+\n{2}{\frac1k}\Bigr)$$
 :::
 
 ## Demostración
-### 1. Separar en sumandos
+### 1. Descomposición en sumandos
 Abre el producto y divide entre $b$:
 :::anota
 $$g(b)=\n{1}{c_1\rho+c_2(1-\rho)}+\frac{\n{2}{c_1(1-\rho)}}b+\n{3}{c_2\rho}\,b$$
@@ -72,23 +72,23 @@ $$g(b)=\n{1}{c_1\rho+c_2(1-\rho)}+\frac{\n{2}{c_1(1-\rho)}}b+\n{3}{c_2\rho}\,b$$
 :::cuenta En el ejemplo
 $K=9+9=18$, $A=81$ y $B=1$. Queda $g(b)=18+81/b+b$.
 :::
-### 2. Igualar la pendiente a cero
+### 2. Pendiente igual a cero
 :::anota
 $$g'(b)=\n{1}{-\frac A{b^2}}+\n{2}{B}=0\qquad b^*=\n{3}{\sqrt{\frac AB}}$$
 1 arriba | lo que ahorras en viajes con una encuesta más
 2 abajo | lo que pierdes por repetir vecinos
-3 arriba | donde las dos cosas empatan
+3 arriba | donde las dos cosas son iguales
 :::
 Reemplaza $A$ y $B$. **Queda probado (a).**
 :::usa reglas
 La derivada de $1/b$ es $-1/b^2$.
 :::
-### 3. Que sea el fondo
+### 3. Comprobación del mínimo
 $g''(b)=2A/b^3>0$. La pendiente crece siempre y cruza el cero una sola vez. **Queda probado (b).**
 :::usa minimo
 Con segunda derivada positiva, basta la pendiente cero.
 :::
-### 4. Apartarse del óptimo
+### 4. Costo fuera del óptimo
 En $b^*$ los dos sumandos son iguales: $A/b^*=Bb^*=\sqrt{AB}$. Con $k$ veces más encuestas:
 :::anota
 $$\n{1}{2\sqrt{AB}}\ \to\ \n{2}{\frac{\sqrt{AB}}k}+\n{3}{k\sqrt{AB}}$$
@@ -119,10 +119,10 @@ $$g(9)=\frac{\n{1}{(90+90)}\cdot\n{2}{1.8}}{\n{3}{9}}=36$$
 - 50 manzanas de 9: 450 encuestas, deff de 1.8, **250 efectivas**.
 - 31 manzanas de 20: 620 encuestas, deff de 2.9, **214 efectivas**.
 
-Con menos encuestas sabes más. Y con 15 por manzana cada efectiva cuesta solo 7 % más que con 9. Cerca del fondo la curva es casi plana, y hay margen para decidir por supervisión, reemplazos o jornada.
+El primer plan tiene menos encuestas y más precisión. Con 15 por manzana cada efectiva cuesta solo 7 % más que con 9. Cerca del fondo la curva es casi plana, y hay margen para decidir por supervisión, reemplazos o jornada.
 
 ## Problemas
-### Otro campo
+### Óptimo con otros costos
 $c_1=40$, $c_2=10$ y $\rho=0.20$. ¿Cuántas por manzana?
 :::respuesta 4
 Correcto.
@@ -143,10 +143,10 @@ $$\sqrt{\n{1}{\frac{40}{10}}\cdot\n{2}{\frac{0.8}{0.2}}}=\sqrt{16}=4$$
 2 abajo | cuatro partes propias por una compartida
 :::
 :::
-### Leer la pendiente
+### Pendiente con 3 por manzana
 En el ejemplo, ¿cuánto vale $g'(3)$?
 :::respuesta -8
-Correcto. Una más por manzana todavía abarata.
+Correcto. Una más por manzana todavía baja el costo.
 :::
 :::si 8
 Es negativa: $-81/9+1$.
@@ -160,7 +160,7 @@ $g'(b)=-81/b^2+1$.
 :::solución
 $-9+1=-8$.
 :::
-### El doble de lo óptimo
+### Doble del óptimo
 Por logística haces el doble de encuestas por manzana que el óptimo. ¿En qué porcentaje sube la parte del costo que depende de $b$?
 :::respuesta 25
 Correcto. Hacer la mitad cuesta lo mismo.
@@ -174,7 +174,7 @@ $(2+0.5)/2$.
 :::solución
 $1.25$: 25 % más.
 :::
-### Sube la gasolina
+### Aumento del costo de llegada
 Llegar a una manzana pasa a costar cuatro veces más. ¿Qué le pasa al óptimo?
 :::opciones
 - Se duplica :: Correcto. Va con la raíz del costo.
@@ -187,10 +187,10 @@ $\sqrt4$.
 :::solución
 Se duplica.
 :::
-### Dos preguntas
+### Dos preguntas con distinto óptimo
 Tu encuesta mide el voto, con $\rho=0.02$, y el acceso a agua, con $\rho=0.25$. Con los costos del ejemplo, ¿qué harías?
 :::pista
-Calcula los dos óptimos. Después mira qué curva perdona más.
+Calcula los dos óptimos. Después mira cuánto sube cada curva al apartarte.
 :::
 :::solución
 Salen 21 y 5. Una salida intermedia es la raíz de su producto, unas 10: es el doble de uno y la mitad del otro, y por (c) cada parte variable sube cerca de 25 %. Si una pregunta importa más, acércate a su óptimo.

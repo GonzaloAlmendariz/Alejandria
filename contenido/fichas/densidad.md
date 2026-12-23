@@ -7,8 +7,8 @@ respuesta: "La acumulada dice qué parte queda por debajo de cada valor. Su pend
 formula: |
   $$\n{1}{F(x)}=\n{2}{\int_{-\infty}^x}\n{3}{f(t)\,dt}$$
   1 arriba | qué parte de la gente queda en $x$ o por debajo
-  2 abajo | junta desde lo más bajo hasta $x$
-  3 arriba | la gente de cada pedacito
+  2 abajo | suma desde lo más bajo hasta $x$
+  3 arriba | la gente de cada parte
 figura: densidad
 calculadora: densidad
 apuesta:
@@ -25,11 +25,11 @@ confunde:
 - $F^{-1}(p)$ | **La acumulada al revés.** Es otra forma de escribir $q_p$. |
 - $U$ | **Un número al azar** entre 0 y 1, con densidad constante. | lo que da `runif`
 
-Mayúscula y minúscula son dos cosas distintas:
+La mayúscula es la acumulada y la minúscula, la densidad:
 :::anota
 $$\n{1}{F}(0.5)=0.25\qquad\n{2}{f}(0.5)=1$$
 1 abajo | cuánto se juntó hasta 0.5: la cuarta parte
-2 abajo | qué tan apretada está la gente en 0.5
+2 abajo | cuánta gente se concentra en 0.5
 :::
 
 ## Definición y supuestos
@@ -43,46 +43,46 @@ $$F(\n{1}{q_p})=\n{2}{p}$$
 lee | el valor que deja debajo a esa parte de la gente.
 :::
 
-Se supone que $f$ no salta en el punto que miras, y que $F$ sube sin tramos planos donde la inviertes.
+Se supone que $f$ es continua, sin saltos, en el punto que miras, y que $F$ sube sin tramos planos donde la inviertes.
 
 ## Teorema
-### a. Un tramo es una resta
+### a. Probabilidad de un tramo
 :::anota
 $$P(a<X\le b)=\n{1}{F(b)}-\n{2}{F(a)}$$
 1 arriba | todos los que quedan hasta $b$
 2 abajo | menos los que ya estaban antes de $a$
 :::
-### b. La pendiente de una es la altura de la otra
+### b. Pendiente de la acumulada
 :::anota
 $$\n{1}{F'(x)}=\n{2}{f(x)}$$
 1 arriba | qué tan rápido se junta gente al avanzar
 2 abajo | qué tanta gente hay justo ahí
 :::
-### c. Sortear lo que quieras
+### c. Simulación con la acumulada
 Si $U$ se sortea entre 0 y 1, $F^{-1}(U)$ tiene acumulada $F$.
-### d. El error de un percentil
+### d. Error estándar de un percentil
 En una muestra simple grande, con $\hat q_p$ el percentil de la muestra,
 :::anota
 $$\n{1}{\text{EE}(\hat q_p)}\approx\frac{\n{2}{\sqrt{p(1-p)/n}}}{\n{3}{f(q_p)}}$$
-1 abajo | cuánto se mueve el percentil de una muestra a otra
+1 abajo | cuánto varía el percentil de una muestra a otra
 2 arriba | el error de una proporción común
-3 abajo | cuánta gente hay cerca: con poca, el percentil baila
+3 abajo | cuánta gente hay cerca: con poca, el percentil varía más
 :::
 
 ## Demostración
-### 1. Restar lo que sobra
+### 1. Resta de acumuladas
 Lo que queda hasta $b$ es lo que queda hasta $a$ más lo que hay entre los dos. Despeja. **Queda probado (a).**
-### 2. Avanzar un poco
+### 2. Derivada de la acumulada
 $F(x+h)-F(x)$ es el área de un tramo de ancho $h$, casi $f(x)h$. Divide entre $h$ y achica. **Queda probado (b).**
 :::usa altura-prob
 La probabilidad de un tramo corto es altura por ancho.
 :::
-### 3. Dar vuelta la acumulada
+### 3. Inversa de la acumulada
 Como $F$ sube, $F^{-1}(U)\le x$ pasa justo cuando $U\le F(x)$. Y un número sorteado entre 0 y 1 queda por debajo de $F(x)$ con probabilidad $F(x)$. **Queda probado (c).**
-:::nota Es lo que hace R
+:::nota Simulación en R
 Detrás de `rexp` o de `rnorm` hay números entre 0 y 1, transformados.
 :::
-### 4. De un error en vertical a uno en horizontal
+### 4. De la proporción al percentil
 Mira la proporción de la muestra por debajo del percentil real $q_p$. Es una proporción común: su error es $\sqrt{p(1-p)/n}$. El percentil de la muestra es el valor donde esa proporción llega a $p$. Si la proporción se desvía en $\Delta$, hay que moverse en horizontal $\Delta$ entre la pendiente, que es $f(q_p)$. **Queda probado (d),** como aproximación.
 :::usa delta
 La derivada de $F^{-1}$ es uno entre la derivada de $F$.
@@ -114,7 +114,7 @@ $$F(x)=1-\n{1}{e^{-x/\n{2}{10}}}$$
 - Mediana: $10\ln2=6.9$ minutos. Queda por debajo del promedio, porque unas pocas esperas son muy largas.
 
 ## Problemas
-### Un tramo
+### Probabilidad entre 0.2 y 0.6
 Con $F(x)=x^2$ entre 0 y 1, ¿cuál es la probabilidad de estar entre 0.2 y 0.6?
 :::respuesta 0.32
 Correcto.
@@ -135,7 +135,7 @@ $$\n{1}{0.6^2}-\n{2}{0.2^2}=0.36-0.04=0.32$$
 2 abajo | menos lo que había hasta 0.2
 :::
 :::
-### Un percentil
+### Percentil 81
 Con la misma acumulada, ¿cuál es el percentil 81?
 :::respuesta 0.9
 Correcto.
@@ -149,7 +149,7 @@ $x^2=0.81$.
 :::solución
 0.9.
 :::
-### Esperar más
+### Espera de más de 20 minutos
 En las llamadas, ¿qué probabilidad hay de esperar más de 20 minutos?
 :::respuesta 0.135
 Correcto.
@@ -163,10 +163,10 @@ $e^{-2}$.
 :::solución
 $e^{-2}=0.135$.
 :::
-### ¿Dónde es más difícil estimar un percentil?
+### Percentil con más error
 En una encuesta de ingresos, ¿cuál tiene más error?
 :::opciones
-- El percentil 95 :: Correcto. Ahí la densidad es bajísima, y se divide entre ella.
+- El percentil 95 :: Correcto. Ahí la densidad es muy baja, y se divide entre ella.
 - La mediana :: La parte de arriba de la fórmula es mayor, pero hay mucha más gente cerca.
 - Todos el mismo :: Depende de cuánta gente haya cerca de cada uno.
 :::
@@ -182,7 +182,7 @@ En tu encuesta, la mediana del ingreso sale exactamente 1000 en la muestra y en 
 ¿Cómo contesta la gente cuando le preguntan cuánto gana?
 :::
 :::solución
-No. Mucha gente redondea a 1000, y la acumulada da un salto ahí. La fórmula supone una densidad que no salta. Conviene informar un intervalo construido desde la proporción, como hace `svyquantile`, y contar que hubo redondeo.
+No. Mucha gente redondea a 1000, y la acumulada da un salto ahí. La fórmula supone una densidad que no salta. Conviene informar un intervalo construido desde la proporción, como hace `svyquantile`, e indicar que hubo redondeo.
 :::
 
 ## Cuándo no vale

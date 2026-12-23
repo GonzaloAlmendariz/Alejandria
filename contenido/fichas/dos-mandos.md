@@ -14,7 +14,7 @@ confunde:
   - [proyeccion, "Es la misma respuesta por otro camino. Allá sale de un ángulo recto, y aquí de dos pendientes iguales a cero."]
 ---
 ## La idea
-La recta $a+bx$ tiene dos mandos. Para cada par $(a,b)$ hay una suma de errores al cuadrado:
+La recta $a+bx$ tiene dos números que elegir, el intercepto $a$ y la pendiente $b$. Para cada par $(a,b)$ hay una suma de errores al cuadrado:
 :::anota
 $$\text{SCE}(\n{1}{a},\n{2}{b})=\sum(\n{3}{y_i}-\n{4}{a-bx_i})^2$$
 1 arriba | la altura de la recta
@@ -39,7 +39,7 @@ $$b=\frac{\n{1}{\sum(x_i-\bar x)(y_i-\bar y)}}{\n{2}{\sum(x_i-\bar x)^2}}$$
 2 abajo | cuánto se mueve $x$ sola
 :::
 
-**Que sea el fondo** y no una cima se ve sin derivar: cualquier otra recta suma lo mismo más un cuadrado.
+**Es un mínimo,** y se comprueba sin derivar: cualquier otra recta suma lo mismo más un cuadrado.
 
 ## Un ejemplo resuelto
 Hogares de 1, 2 y 3 personas, y gastos de 6, 6 y 12.
@@ -59,7 +59,7 @@ $$\n{1}{24}-\n{2}{3}a-\n{3}{6}b=0$$
 En $(6,1)$, las derivadas valen $-2(24-18-6)=0$ y $-2(54-36-14)=-8$. En la dirección de $a$ no hay mejora, pero en la de $b$ sí. Hacen falta los **dos** ceros.
 
 ## Problemas
-### Una pendiente
+### Derivada respecto de la pendiente
 En la recta $a=0$, $b=4$ del mismo ejemplo, ¿cuánto vale la derivada respecto de $b$?
 :::respuesta 4
 Correcto. Es positiva: conviene bajar $b$.
@@ -81,7 +81,7 @@ $$-2\,(\n{1}{2\cdot1}\n{2}{-2\cdot2}+\n{3}{0\cdot3})=-2\cdot(-2)=4$$
 3 arriba | el de 3 personas cayó justo en la recta
 :::
 :::
-### Dado el mejor a
+### Cálculo del intercepto
 En tus datos, $\bar x=10$, $\bar y=50$ y $b=3$. ¿Cuánto vale $a$?
 :::respuesta 20
 Correcto. La recta siempre pasa por los dos promedios.
@@ -97,7 +97,7 @@ $50-30$.
 :::
 
 ## Cuándo no vale
-- **Si $x$ no varía,** el valle no tiene un fondo: es un canal. Infinitas recetas dan lo mismo.
+- **Si $x$ no varía,** el valle no tiene un fondo: es un canal. Infinitas rectas dan la misma suma.
 - **Un canal muy largo** quiere decir que $a$ y $b$ se compensan. Se arregla restándole a $x$ su promedio.
 
 ## En R

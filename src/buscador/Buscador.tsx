@@ -3,7 +3,7 @@ import { anota, useAvance } from "../avance/almacen";
 import { CAPITULOS, dinamicas, fichas, guias, historias, porId } from "../catalogo";
 import { ve } from "../comun/piezas";
 import { useDespues } from "../comun/ritmo";
-import { creaBuscador, llano } from "./buscar";
+import { armaBuscador, llano } from "./buscar";
 
 type Otra = { ruta: string; titulo: string; clase: string; dice: string; claves: string };
 const OTRAS: Otra[] = [
@@ -12,9 +12,13 @@ const OTRAS: Otra[] = [
   ...dinamicas.map((d) => ({ ruta: `/laboratorio/${d.id}`, titulo: d.titulo, clase: `Laboratorio, capítulo ${d.capitulo}`, dice: d.linea, claves: `laboratorio dinámica juego ${d.titulo} ${d.linea} ${d.fichas.map((x) => porId.get(x)!.titulo).join(" ")}` })),
 ];
 
-/** El índice de búsqueda se arma un poco después de abrir y se rehace solo si cambian tus notas o tus otros nombres. */
-let hecho: { con: string; busca: ReturnType<typeof creaBuscador> } | null = null;
-const listo = (con: string) => (hecho?.con === con ? hecho : (hecho = { con, busca: creaBuscador(fichas, ...(JSON.parse(con) as [Record<string, string>, Record<string, string[]>])) })).busca;
+/** El índice de búsqueda se arma por partes, un poco después de abrir, y se rehace solo si cambian tus notas o tus otros nombres. */
+type Indice = { con: string; pasos: ReturnType<typeof armaBuscador>; busca?: (q: string) => string[] };
+let indice: Indice | null = null;
+const de = (con: string) => (indice?.con === con ? indice : (indice = { con, pasos: armaBuscador(fichas, ...(JSON.parse(con) as [Record<string, string>, Record<string, string[]>])) }));
+/** Un paso más. Dice si ya terminó. */
+const avanza = (x: Indice) => { if (!x.busca) { const r = x.pasos.next(); if (r.done) x.busca = r.value; } return Boolean(x.busca); };
+const listo = (con: string) => { const x = de(con); while (!avanza(x)); return x.busca!; };
 
 export function Buscador({ abierto, cierra }: { abierto: boolean; cierra: () => void }) {
   const ref = useRef<HTMLDialogElement>(null), [q, pon] = useState(""), [i, ponI] = useState(0), { eventos } = useAvance(), consulta = useDeferredValue(q);
@@ -23,7 +27,7 @@ export function Buscador({ abierto, cierra }: { abierto: boolean; cierra: () => 
     for (const e of eventos) { if (e.tipo === "nota") notas[e.ficha] = `${notas[e.ficha] ?? ""} ${e.texto}`; if (e.tipo === "ajuste" && e.clave.startsWith("alias:")) (propios[e.valor] ??= []).push(e.clave.slice(6)); }
     return JSON.stringify([notas, propios]);
   }, [eventos]);
-  useDespues(() => void listo(propio), propio);
+  useDespues(() => avanza(de(propio)), propio);
   const hall = useMemo(() => {
     const p = llano(consulta).split(/\s+/).filter((x) => x.length > 3);
     const g = p.length ? OTRAS.map((x) => ({ x, n: p.filter((y) => llano(x.claves).includes(y)).length })).filter((x) => x.n >= Math.max(1, Math.ceil(p.length * 0.6))).sort((a, b) => b.n - a.n).slice(0, 3) : [];

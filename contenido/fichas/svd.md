@@ -3,7 +3,7 @@ en: singular value decomposition, SVD
 simbolos: [SVD, "UDV'"]
 alias: [descomposición en valores singulares, valores singulares, singular value decomposition, aproximación de rango bajo, comprimir una imagen, biplot]
 preguntas: ["¿Qué hace la computadora cuando pides componentes principales?"]
-respuesta: "Parte cualquier tabla en capas, de la más importante a la menos. Cada capa es una columna por una fila."
+respuesta: "Descompone cualquier tabla en capas, de la más importante a la menos. Cada capa es una columna por una fila."
 formula: |
   $$\n{1}{X}=\n{2}{U}\,\n{3}{D}\,\n{4}{V'}$$
   1 arriba | tu tabla: personas por preguntas
@@ -29,10 +29,10 @@ lee | la tabla es una suma de capas, y cada capa es una columna por una fila.
 
 **Es lo mismo que los componentes.** Si $X$ está centrada, con $n$ filas, la matriz de covarianzas es $\tfrac1{n-1}X'X$. Sus direcciones propias son las $\mathbf v_j$, y sus valores propios, $\lambda_j=\dfrac{d_j^2}{n-1}$. `prcomp` usa la SVD directamente porque redondea menos que calcular $X'X$.
 
-**Quedarse con las primeras capas** da la mejor imitación de la tabla con esa cantidad de capas. Es el teorema de Eckart y Young, que aquí se usa sin demostrarlo.
+**Quedarse con las primeras capas** da la mejor aproximación de la tabla con esa cantidad de capas. Es el teorema de Eckart y Young, que aquí se usa sin demostrarlo.
 
 ## Demostración
-### De dónde salen las capas
+### Existencia de las capas
 $X'X$ es simétrica y no tiene valores propios negativos, porque $\mathbf a'X'X\mathbf a=\lVert X\mathbf a\rVert^2$. Por el teorema espectral tiene direcciones perpendiculares $\mathbf v_j$, con valores que llamamos $d_j^2$.
 
 Para los que no son cero, define $\mathbf u_j=X\mathbf v_j/d_j$. Son perpendiculares y de largo 1:
@@ -55,13 +55,13 @@ $$X=\begin{pmatrix}2&2\\1&-1\end{pmatrix},\qquad X'X=\begin{pmatrix}5&3\\3&5\end
 :::anota
 $$\n{1}{\begin{pmatrix}2&2\\1&-1\end{pmatrix}}=\n{2}{\begin{pmatrix}2&2\\0&0\end{pmatrix}}+\n{3}{\begin{pmatrix}0&0\\1&-1\end{pmatrix}}$$
 1 arriba | la tabla entera
-2 abajo | la capa 1 guarda 8 de los 10
+2 abajo | la capa 1 recoge 8 de los 10
 3 arriba | la capa 2, los otros 2
 :::
 La primera sola conserva $8/10=80\,\%$ de la suma de cuadrados. Lo que falta es justo $d_2^2$.
 
 ## Problemas
-### De singular a propio
+### De valor singular a valor propio
 En una tabla centrada de 51 personas, el primer valor singular es 20. ¿Cuánta varianza tiene el primer componente?
 :::respuesta 8
 Correcto.
@@ -79,7 +79,7 @@ $$\frac{\n{1}{20^2}}{\n{2}{51-1}}=\frac{400}{50}=8$$
 2 abajo | personas menos una, como en toda varianza
 :::
 :::
-### Cuánto se conserva
+### Porcentaje que conserva la primera capa
 Los valores singulares son 6, 3 y 2. ¿Qué porcentaje de la suma de cuadrados conserva la primera capa?
 :::respuesta 73.5 0.3
 Correcto.
@@ -100,7 +100,7 @@ $$\frac{\n{1}{6^2}}{\n{2}{6^2+3^2+2^2}}=\frac{36}{49}=73.5\,\%$$
 
 ## Cuándo no vale
 - **Sin centrar, la primera capa es casi el promedio.** Para componentes, centra antes.
-- **No acepta huecos.** Hay que decidir antes qué hacer con quien no contestó.
+- **No acepta datos faltantes.** Hay que decidir antes qué hacer con quien no contestó.
 
 ## En R
 ```r

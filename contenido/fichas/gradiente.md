@@ -14,7 +14,7 @@ confunde:
   - [parcial, "Una derivada parcial mira una dirección. El gradiente las junta y sirve para cualquiera."]
 ---
 ## La idea
-En un mapa de cerros, cada **curva de nivel** une los puntos de igual altura. Curvas juntas, subida empinada. Curvas separadas, terreno casi plano.
+En un mapa de cerros, cada **curva de nivel** une los puntos de igual altura. Donde están juntas, la subida es empinada. Donde están separadas, el terreno es casi plano.
 
 El **gradiente** es una flecha dibujada sobre el mapa, con las dos derivadas parciales como coordenadas. Si avanzas un paso chico $\mathbf d$, la altura cambia en
 :::anota
@@ -45,7 +45,7 @@ $$\nabla f=(\n{1}{2x},\ \n{2}{6z})=(6,\ 6)$$
 1. **Un paso de $(0.1,\,0)$:** sube cerca de 0.6. El cambio exacto es $0.61$.
 
 ## Problemas
-### Calcular
+### Cálculo del gradiente
 $f(x,z)=xz$ en $(4,3)$. ¿Cuál es la primera coordenada del gradiente?
 :::respuesta 3
 Correcto. El gradiente es $(3,4)$.
@@ -77,7 +77,7 @@ $$\sqrt{\n{1}{3^2}+\n{2}{4^2}}=5$$
 2 abajo | lo que avanza hacia el norte
 :::
 :::
-### Caminar sin subir
+### Dirección sin cambio de altura
 El gradiente es $(2,-1)$. ¿Qué dirección no cambia la altura?
 :::opciones
 - (1, 2) :: Correcto. 2 − 2 = 0.

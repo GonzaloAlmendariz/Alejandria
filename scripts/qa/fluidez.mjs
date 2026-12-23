@@ -75,11 +75,12 @@ try {
     // 3. Buscar: abrir el cuadro y cada letra.
     await p.goto("about:blank"); await p.goto(url); await p.waitForSelector(".port h1"); await calma(p);
     const pinta = (f, a) => p.evaluate(([f, a]) => new Promise((s) => { const t = performance.now(); new Function("a", f)(a); requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => s(performance.now() - t); c.port2.postMessage(0); }); }), [f, a]);
+    const recien = await pinta("document.querySelector('.buscar-b').click()"); await p.keyboard.press("Escape"); await p.reload(); await p.waitForSelector(".port h1"); await p.waitForTimeout(4000);
     const abrir = await pinta("document.querySelector('.buscar-b').click()"), teclas = [];
     await calma(p);
     const frase = "cuanta gente encuesto";
     for (let i = 1; i <= frase.length; i++) { teclas.push(await pinta("const e=document.querySelector('.buscador input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,a);e.dispatchEvent(new Event('input',{bubbles:true}))", frase.slice(0, i))); await p.waitForTimeout(60); }
-    m.buscar = { abrir: r(abrir), "letra típica": r(mediana(teclas)), "peor letra": r(Math.max(...teclas)) };
+    m.buscar = { "abrir recién entrando": r(recien), abrir: r(abrir), "letra típica": r(mediana(teclas)), "peor letra": r(Math.max(...teclas)) };
 
     // 4. Recorrer una ficha de arriba abajo: trabajo por cuadro.
     m.recorrer = {};

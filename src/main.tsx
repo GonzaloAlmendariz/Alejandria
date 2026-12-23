@@ -6,6 +6,7 @@ import "@fontsource/architects-daughter/index.css";
 import "./estilos/mano.css";
 import "./estilos/variables.css";
 import "./estilos/app.css";
+import "./estilos/maqueta.css";
 import "./estilos/fluidez.css";
 import { Component, StrictMode, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -15,6 +16,7 @@ import { preparaSinInternet } from "./avance/sinInternet";
 import { Buscador } from "./buscador/Buscador";
 import { CAPITULOS, dinamicas, traeFicha, guias, historias, porId } from "./catalogo";
 import { VistaBreve } from "./comun/piezas";
+import { traeFiguras } from "./figuras";
 import { cambia, enUnRato, ponLugar } from "./comun/ritmo";
 import { Capitulo } from "./pantallas/Capitulo";
 import { Diseno } from "./pantallas/Diseno";
@@ -47,7 +49,7 @@ function App() {
     const f = async () => {
       const mio = ++turno, va = ruta();
       // La pantalla de antes se queda hasta que la ficha esté lista; si tarda, entra con su aviso.
-      if (va[0] === "ficha") await Promise.race([traeFicha(va[1] ?? "").catch(() => null), new Promise((s) => setTimeout(s, 400))]);
+      if (va[0] === "ficha") await Promise.race([Promise.all([traeFicha(va[1] ?? ""), traeFiguras(porId.get(va[1])?.cap ?? 0)]).catch(() => null), new Promise((s) => setTimeout(s, 400))]);
       if (mio === turno) { cambia(scrollY); pon(va); }
     };
     addEventListener("hashchange", f);

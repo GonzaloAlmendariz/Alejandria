@@ -12,24 +12,31 @@ Medido el 23 de diciembre de 2026 en Chromium, con `scripts/qa/fluidez.mjs`. El 
 El desplazamiento ya iba bien: en computadora no se perdió ningún cuadro en las cuatro fichas medidas.
 
 ## Antes y después
+Las dos versiones llevan ya el nuevo orden de pantallas.
+
 | Medida | Computadora | Teléfono lento |
 |:--|:--|:--|
-| Del capítulo a "Error estándar" | 271 a 98 ms | 1351 a 513 ms |
-| Del capítulo a "Cuatro varianzas" | 177 a 73 ms | 833 a 288 ms |
-| Mayor congelamiento, "Error estándar" | 174 ms a menos de 50 | 744 a 216 ms |
-| Mayor congelamiento, "Cuatro varianzas" | 116 ms a menos de 50 | 521 a 139 ms |
-| Abrir el buscador | 50 a 11 ms | 153 a 44 ms |
-| Lo que se mueve la página al volver | hasta 919 px a 0 | hasta 1886 px a 0 |
-| Archivo principal | 1399 a 828 kB | igual |
+| Del capítulo a "Error estándar" | 335 a 144 ms | 1123 a 432 ms |
+| Del capítulo a "Cuatro varianzas" | 136 a 63 ms | 677 a 231 ms |
+| Mayor congelamiento, "Error estándar" | 212 a 58 ms | 697 a 188 ms |
+| Mayor congelamiento, "Cuatro varianzas" | 78 ms a menos de 50 | 436 a 99 ms |
+| Abrir el buscador, cuatro segundos después de entrar | 47 a 7 ms | 119 a 32 ms |
+| Abrir el buscador recién entrando | 36 a 28 ms | 144 a 128 ms |
+| Lo que se mueve la página al volver | hasta 925 px a 0 | hasta 1910 px a 0 |
+| Archivo principal | 1475 a 857 kB | igual |
 
-Cada cambio de ficha es la mediana de tres intentos. El buscador se midió una vez por aparato. En el teléfono lento se ve primero la ficha y el resto se acomoda enseguida.
+Cada cambio de ficha es la mediana de tres intentos, y cada apertura de la app, de cinco. El buscador se midió una vez por aparato. Entre una corrida y otra los tiempos varían: "Error estándar" en computadora dio entre 282 y 335 ms antes del cambio.
 
-Abrir la app en la portada quedó casi igual: la primera imagen pasó de 308 a 284 ms en el teléfono lento (mediana de diez). Justo después hay un poco más de trabajo, de 36 a 86 ms trabados, y no busqué de qué parte viene. Abrir directo en "Error estándar" bajó de 1276 a 668 ms.
+En el teléfono lento se ve primero la ficha y el resto se acomoda enseguida. Abrir la app en la portada quedó casi igual, de 368 a 324 ms. Justo después hay algo más de trabajo, de 45 a 81 ms trabados, y no busqué de qué parte viene.
+
+La medida "salto" sigue marcando 0.345 en "Error estándar" y 0.125 en "La regresión como promedio condicional". Grabé los cuadros que se pintan de verdad: la entrada sale completa en el primero, y las piezas se reparten antes de pintarlo. Antes se veían dos o tres cuadros a medio armar.
 
 ## Cómo quedó hecho
 - `src/comun/ritmo.ts` recuerda el lugar de cada parada del historial, también al recargar. Lo sostiene hasta segundo y medio mientras llegan las figuras, y lo suelta al primer gesto.
 - El mismo archivo acomoda la ficha por partes, de arriba abajo y en los ratos libres, con `content-visibility`. Al terminar no queda nada puesto. Saltar a una sección o imprimir acaba primero lo que falte.
-- La pantalla anterior se queda hasta que la ficha está lista, 400 ms como máximo.
+- La pantalla anterior se queda hasta que la ficha y sus figuras están listas, 400 ms como máximo. Así la entrada se dibuja de una vez.
+- `src/pantallas/reparto.ts` acomoda las piezas junto a la figura antes de pintar, y repite si faltaba llegar una letra.
+- El índice del buscador se arma de a cinco fichas, en ratos libres, desde un segundo y medio después de abrir. Armado de golpe daba un tirón de 150 ms al desplazarse en el teléfono lento.
 - Las letras de fórmulas y notas se piden al abrir la app. Si llegaban con la ficha a la vista, la movían.
 - No se agregó ninguna animación. "Reducir movimiento" sigue igual.
 
