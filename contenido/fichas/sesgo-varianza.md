@@ -17,7 +17,7 @@ apuesta:
   o: [Unas 3 décimas de punto, Se reduce a la mitad, Se reduce a la cuarta parte]
   x: "El error estándar sí baja a la mitad, de 2.04 a 1.02. Pero casi todo es sesgo: el total pasa de 5.40 a 5.10."
 confunde:
-  - [error-estandar, "El error estándar mide solo la varianza. No dice nada del sesgo."]
+  - [error-estandar, "**\"Con más encuestas, el error desaparece.\"** Es falso si hay sesgo. Más encuestas reducen el error estándar, que solo mide la varianza. El sesgo queda igual."]
 ---
 ## Notación
 En las cuatro casas quieres el promedio real, que es 5. Pero sorteas dos casas y te quedas con la que gasta más.
@@ -72,6 +72,8 @@ $$\n{1}{\Phi}(\n{2}{1.96-b})-\Phi(\n{3}{-1.96-b})$$
 Si $\hat\theta$ es insesgado, con $\theta\ne0$ y $V>0$, existe un $k<1$ tal que $k\hat\theta$ tiene menor ECM.
 
 ## Demostración
+**El plan.** El estimador cambia con cada muestra y el valor real está quieto. Entre los dos se pone el promedio del estimador, $E(\hat\theta)$, y el error se separa en azar y sesgo. Esa separación da (a) y la posición del intervalo en (b). Para (c) se reduce el estimador y se busca dónde el error es menor.
+
 ### 1. Separar en dos partes
 Suma y resta $E(\hat\theta)$. No cambia nada, y separa dos cosas:
 :::anota

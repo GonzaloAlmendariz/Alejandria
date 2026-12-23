@@ -119,4 +119,6 @@ comprueba("coeficiente", 50 + 1200 * .1)
 comprueba("robusto", al_reves[0], iguales[0] - iguales[1], sqrt(1 * 1 + 0 + 1 * 1) / 2)
 comprueba("interaccion", 3 - .1 * 40, 800 * 16)
 comprueba("log", 100 * (exp(.7) - 1), 100 * (1.1 ** .6 - 1))
+# errores comunes, en "Se confunde con"
+cerca(exp(.5), 1.65, .005), dice("log", "0.50", "65 %", "1.65")
 print("Capítulo 11: regresión, controles, sesgo, error robusto y logaritmo, sin diferencias.")

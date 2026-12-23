@@ -1,11 +1,11 @@
-import { useEffect, type RefObject } from "react";
+import { useLayoutEffect, type RefObject } from "react";
 
 const PARTES = ["calc", "formula", "vecinas"], AIRE = 48;
 
 /** Junto a una figura alta sobra espacio: suben a ocuparlo, si caben, la calculadora, la fórmula y las fichas vecinas.
  *  Se decide al dibujarse la figura y al cambiar el ancho, nunca mientras alguien mueve un mando. */
 export function useReparto(ref: RefObject<HTMLDivElement | null>, id: string) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const fic = ref.current, figura = fic?.querySelector<HTMLElement>(":scope>.escena>.figura"), txt = fic?.querySelector(":scope>.txt");
     if (!fic || !figura || !txt) return;
     let ancho = 0, fuera = false;
@@ -26,7 +26,9 @@ export function useReparto(ref: RefObject<HTMLDivElement | null>, id: string) {
     const mira = new ResizeObserver(() => {
       if (figura.offsetHeight < 80 || innerWidth === ancho) return;
       ancho = innerWidth;
-      void document.fonts.ready.then(() => requestAnimationFrame(() => { if (!fuera) reparte(); }));
+      // Se reparte antes de pintar, para que nadie vea moverse las piezas, y otra vez si faltaba llegar alguna letra.
+      reparte();
+      if (document.fonts.status !== "loaded") void document.fonts.ready.then(() => requestAnimationFrame(() => { if (!fuera) reparte(); }));
     });
     mira.observe(figura);
     return () => { fuera = true; mira.disconnect(); delete fic.dataset.sube; };

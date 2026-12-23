@@ -125,4 +125,9 @@ b = [25 * media([y[i] for i in s]) / media([x[i] for i in s]) for s in muestras(
 assert [round(float(v), 1) for v in a] == [30, 41.5, 49.5, 50.5, 58.5, 70] and [round(float(v), 2) for v in b] == [50, 51.88, 49.5, 50.5, 48.75, 50]
 assert (round(sqrt(E((v - 50) ** 2 for v in a)), 2), round(sqrt(E((v - 50) ** 2 for v in b)), 2), round(float(E(b)) - 50, 1)) == (12.55, 0.96, 0.1)
 comprueba("razon", F(200, 10))
+
+# Lo que dicen las notas a mano y los bocetos
+assert round(109 ** 2 / (9 + 100 ** 2), 2) == 1.19
+assert round(1.96 * 50) == 98 and F(1, 5) * F(10, 25) * F(9, 24) == F(3, 100)
+assert F(28 + 32 + 70 + 70, 10 + 20 + 30 + 40) == 2
 print("Capítulo 5: diseños, pesos, estratos y saltos, sin diferencias.")

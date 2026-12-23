@@ -39,7 +39,7 @@ export const cuotas: Figura = (c) => {
     const m5 = media(v);
     s.pon(W, H + 40, baja(40, montana(v, { w: W, h: H, lo, hi, casillas: Math.round(W / 7), minimo: 60 }) + lin([0, H - 28], [W, H - 28]) + real([X(MU), 18], [X(MU), H - 28], 3) + [15, 20, 25].map((x) => txt(X(x), H - 6, x, { a: "middle" })).join(""))
       + apunta([2, 16], [X(m5) - (que === "sorteo" ? 14 : 0), 62], ["500 encuestas así"], { a: "start", curva: que === "sorteo" ? 0.06 : -0.12 }) + apunta([W - 2, 16], [X(MU) + 6, 66], ["el valor real"], { a: "end", curva: -0.08 }));
-    nota.textContent = `Son 25 hogares por distrito en los dos planes. Esta encuesta da ${fijo(media(z.map((k) => Y[k])), 1)}; en promedio dan ${fijo(media(v), 1)}, y el real es ${fijo(MU, 1)}. ${que === "cuota" ? "La muestra calza por distrito y se equivoca igual. Quien más gasta pasa menos tiempo en casa, y nadie lo nota en la tabla de cuotas." : "Dentro de cada distrito eligió el azar, y los promedios rodean al valor real."}`;
+    nota.textContent = `Son 25 hogares por distrito en los dos planes. Esta encuesta da ${fijo(media(z.map((k) => Y[k])), 1)}; en promedio dan ${fijo(media(v), 1)}, y el real es ${fijo(MU, 1)}. ${que === "cuota" ? "La muestra coincide por distrito y se equivoca igual. Quien más gasta pasa menos tiempo en casa, y nadie lo nota en la tabla de cuotas." : "Dentro de cada distrito eligió el azar, y los promedios rodean al valor real."}`;
   };
   c.dibuja(pinta);
 };

@@ -4,7 +4,11 @@ simbolos: [ker A, "Au = 0"]
 alias: [núcleo, espacio nulo, null space, kernel, nullity, teorema del rango, método del cubo, sistema homogéneo, muestreo balanceado]
 preguntas: ["¿Qué es el núcleo de una matriz?", "¿Qué puedo cambiar sin romper las cuotas?"]
 respuesta: "Todas las direcciones en que puedes moverte sin que cambie lo que la matriz mide. En el método del cubo, son los cambios que no tocan los totales."
-formula: 'A\mathbf u=\mathbf 0'
+formula: |
+  $$\n{1}{A}\n{2}{\mathbf u}=\n{3}{\mathbf 0}$$
+  1 arriba | lo que quieres respetar
+  2 abajo | el cambio que haces
+  3 arriba | ningún total se movió
 figura: nucleo
 calculadora: nucleo
 apuesta:
@@ -15,6 +19,13 @@ confunde:
   - [cubo, "Allá está el método completo para sacar la muestra. Aquí, por qué siempre hay una dirección por donde seguir."]
 ---
 ## Notación
+:::anota
+$$\n{1}{(1\ \ 1\ \ 1)}\cdot(\n{2}{1},\n{3}{-1},0)=0$$
+1 arriba | la condición: que la suma no cambie
+2 abajo | un hogar sube
+3 arriba | otro baja lo mismo
+:::
+
 - $A$ | **Las condiciones.** Una fila por cada una. | $(1\ \ 1\ \ 1)$
 - $K$ | **Cuántas condiciones** hay. | 1
 - $m$ | **Cuántas incógnitas.** | 3
@@ -22,7 +33,12 @@ confunde:
 - $\ker A$ | **El núcleo:** todas esas direcciones. |
 
 ## Definición y supuestos
-$$\ker A=\{\mathbf u:\ A\mathbf u=\mathbf 0\}$$
+:::anota
+$$\n{1}{\ker A}=\{\mathbf u\n{2}{:}\ \n{3}{A\mathbf u=\mathbf 0}\}$$
+1 arriba | el núcleo de $A$
+2 abajo | se lee "tales que"
+3 arriba | no mueven ningún total
+:::
 Son los movimientos que $A$ no nota. El cero siempre está. La pregunta es si hay algo más.
 
 **En una encuesta,** las filas de $A$ son los totales que quieres respetar, y $\mathbf u$ es un cambio en las probabilidades de los hogares.
@@ -35,13 +51,28 @@ Si $\mathbf p$ cumple $A\mathbf p=\mathbf b$, las demás soluciones son exactame
 ### c. Siempre hay por dónde moverse
 Si hay **más incógnitas que condiciones,** $m>K$, el núcleo tiene algo más que el cero.
 ### d. Cuántas direcciones
-$$\text{direcciones del núcleo}=m-\text{rango}(A)$$
+:::anota
+$$\text{direcciones}=\n{1}{m}-\n{2}{\text{rango}(A)}$$
+1 arriba | las incógnitas
+2 abajo | las condiciones que dicen algo nuevo
+:::
 
 ## Demostración
 ### 1. Combinar y trasladar
-$A(a\mathbf u+b\mathbf v)=a\mathbf 0+b\mathbf 0=\mathbf 0$. **Queda probado (a).** Si $\mathbf q$ es otra solución, $A(\mathbf q-\mathbf p)=\mathbf b-\mathbf b=\mathbf 0$, así que $\mathbf q-\mathbf p$ está en el núcleo. Y sumarle a $\mathbf p$ algo del núcleo no cambia $\mathbf b$. **Queda probado (b).**
+:::anota
+$$A(a\mathbf u+b\mathbf v)=a\,\n{1}{A\mathbf u}+b\,\n{2}{A\mathbf v}=\mathbf 0$$
+1 arriba | cero
+2 abajo | también cero
+:::
+**Queda probado (a).** Si $\mathbf q$ es otra solución, $A(\mathbf q-\mathbf p)=\mathbf b-\mathbf b=\mathbf 0$, así que $\mathbf q-\mathbf p$ está en el núcleo. Y sumarle a $\mathbf p$ algo del núcleo no cambia $\mathbf b$. **Queda probado (b).**
 ### 2. Una condición y dos incógnitas o más
-$a_1u_1+a_2u_2+\dots=0$. Si $a_1=0$, sirve $(1,0,0,\dots)$. Si no, pon $u_2=1$, los demás en cero, y $u_1=-a_2/a_1$. En los dos casos hay una solución que no es toda ceros.
+Si $a_1=0$, sirve $(1,0,0,\dots)$. Si no, pon $u_2=1$ y los demás en cero:
+:::anota
+$$a_1\n{1}{\left(-\frac{a_2}{a_1}\right)}+a_2\cdot\n{2}{1}=0$$
+1 arriba | $u_1$ se ajusta para compensar
+2 abajo | $u_2$, el que elegiste
+:::
+ En los dos casos hay una solución que no es toda ceros.
 ### 3. De K − 1 condiciones a K
 Supón que ya lo sabes para $K-1$ condiciones. Toma $K$ condiciones y $m>K$ incógnitas.
 - Si $u_1$ no aparece en ninguna, sirve $(1,0,0,\dots)$.
@@ -67,6 +98,14 @@ Tres hogares, y quieres elegir dos. Cada muestra es una lista de unos y ceros: u
 1. **Condición:** la suma no cambia, $u_1+u_2+u_3=0$. Una condición y tres incógnitas: quedan dos direcciones. Por ejemplo, $(1,-1,0)$ y $(0,1,-1)$.
 1. **Caminas** por $(1,-1,0)$. Hacia un lado chocas a $\tfrac13$, en $(1,\tfrac13,\tfrac23)$. Hacia el otro, también a $\tfrac13$. Un hogar quedó decidido.
 1. **Queda** la dirección $(0,1,-1)$. Caminas otra vez, y llegas a una esquina: $(1,1,0)$ o $(1,0,1)$.
+
+El primer paso, con números:
+:::anota
+$$\left(\tfrac23,\tfrac23,\tfrac23\right)+\n{1}{\tfrac13}\,(1,-1,0)=\left(\n{2}{1},\n{3}{\tfrac13},\tfrac23\right)$$
+1 arriba | hasta chocar con la pared
+2 abajo | ya está elegido
+3 arriba | cedió lo mismo: suman 2
+:::
 
 Siempre terminan elegidos dos. Al repetirlo muchas veces, cada una de las tres muestras sale un tercio de las veces.
 
@@ -97,7 +136,11 @@ Una de las cinco condiciones se deduce de otras.
 El rango es 4, no 5.
 :::
 :::solución
-$30-4=26$.
+:::anota
+$$\n{1}{30}-\n{2}{4}=26$$
+1 arriba | manzanas
+2 abajo | condiciones que dicen algo nuevo
+:::
 :::
 ### En una regresión
 Tu regresión tiene la constante y una columna por cada uno de 25 departamentos. ¿Cuántas direcciones tiene el núcleo de $X$?
@@ -124,7 +167,13 @@ Tres hogares de 2, 3 y 5 personas. Quieres que no cambie ni el número de hogare
 Prueba las dos condiciones con cada una.
 :::
 :::solución
-$(2,-3,1)$. Con dos condiciones y tres hogares, no hay otra dirección.
+:::anota
+$$2\cdot\n{1}{2}-3\cdot\n{1}{3}+1\cdot\n{1}{5}=\n{2}{0}$$
+1 arriba | personas de cada hogar
+2 abajo | el total no cambia
+:::
+
+Es $(2,-3,1)$. Con dos condiciones y tres hogares, no hay otra dirección.
 :::
 ### Dos hogares al final
 En el método del cubo con dos condiciones, el vuelo suele parar con dos hogares sin decidir. ¿Por qué no con tres?

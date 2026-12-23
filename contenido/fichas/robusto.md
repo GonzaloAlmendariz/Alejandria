@@ -16,7 +16,7 @@ apuesta:
   o: [El 36 % de las veces, El 5 %, El 1 %]
   x: "El error común mezcla las dos dispersiones y sale menos de la mitad de lo que debía."
 confunde:
-  - [agrupados, "El robusto admite dispersiones distintas. No tiene en cuenta que los casos de un aula se parecen."]
+  - [agrupados, "**\"Con el error robusto ya se consideran las aulas.\"** Es falso. El robusto admite dispersiones distintas, pero supone que los casos de un aula no se parecen. Para eso está el error agrupado."]
   - [error-estandar, "Es la misma idea, aplicada a una pendiente."]
 ---
 ## Notación
@@ -71,6 +71,8 @@ Reemplaza $\sigma_i^2$ por $e_i^2$. Con dos grupos da
 $$\frac{n_1-1}{n_1}\cdot\frac{s_1^2}{n_1}+\frac{n_0-1}{n_0}\cdot\frac{s_0^2}{n_0}$$
 
 ## Demostración
+**El plan.** La pendiente es una suma de errores con pesos fijos, y la varianza de una suma así se calcula sin suponer que todos se dispersan igual. Eso da (a). Con dos grupos las sumas se pueden hacer completas, y ahí aparece la falla de la fórmula común: intercambia los tamaños de los grupos.
+
 ### 1. Pendiente como suma ponderada
 :::anota
 $$b=\frac{\sum u_iY_i}{\sum u_i^2}=\beta+\n{1}{\frac{\sum u_i\varepsilon_i}{\sum u_i^2}}$$

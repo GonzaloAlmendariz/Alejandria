@@ -183,4 +183,13 @@ assert [N for N, v in mercado.items() if v == tope] == [49, 50]
 dentro = [N for N, v in mercado.items() if 2 * log(float(tope / v)) < Z**2]
 assert (min(dentro), max(dentro)) == (31, 127)
 comprueba("verosimilitud", L(0.8, 4, 5) / 0.5**5, F(1, 8), r**4)
+# Los números de las notas a mano.
+assert F(5 + 6, 2) - F(6 + 8, 2) == F(-3, 2) and round(561 / 10001, 4) == 0.0561 and round(2 / comb(10, 5), 4) == 0.0079
+assert round(3 / sqrt(5 / 3), 2) == 2.32 and round((0.52 - 0.50) / 0.0204, 2) == 0.98 and round(3.4 / 1.96, 3) == 1.735 and round(sqrt(50), 2) == 7.07
+assert F(81, 100 * 9) == F(144, 400 * 4) == F(9, 100) and round(9 * sqrt(2 / 40), 2) == 2.01 and F(45, 80 + 45) == F(36, 100) and round(2.801585**2, 2) == 7.85
+assert round(1.96**2 * 0.2 * 0.8 / 0.04**2, 2) == 384.16 and round(98 / sqrt(828), 2) == 3.41 and round(98 / sqrt(300), 2) == 5.66
+assert round(98 / sqrt(1200), 1) == 2.8 and round(2 * 98 / sqrt(1200), 1) == 5.7 and round(2.8 * 9.02 * sqrt(1 / (0.25 * 900)), 1) == 1.7
+assert round(1.5 + 1.645 * 1.8, 3) == 4.461 and round(0.95**20, 2) == 0.36 and round(1 - 0.95**20, 2) == 0.64 and round(1 - 0.95**10, 3) == 0.401
+assert round(sqrt(7 / 8), 2) == 0.94 and round(sqrt(1.9 / 300), 3) == 0.080 and round(2.776 * 5 / sqrt(5), 2) == 6.21 and round(2.26 * 1.90, 2) == 4.29
+assert round(0.8**4 * 0.2 / 0.5**5, 2) == 2.62 and round(2.277**4, 1) == 26.9 and F(55, 100) * 200 == 110 and F(3, 10) * 120 == 36
 print("Capítulo 4: permutaciones, poder, muestras y verosimilitud, sin diferencias.")

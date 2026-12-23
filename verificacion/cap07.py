@@ -113,4 +113,9 @@ comprueba("rao-scott", 200 * Phi(-1.96 / 2), 8 / 5.32, 0)
 comprueba("subgrupos", sqrt(4 / 3 * 900))
 comprueba("publicable", 140 / 8, 2 * .9 / (.1 * .15 ** 2))
 comprueba("ficha-tecnica", 3.1 * sqrt(1.72))
+
+# Lo que dicen las notas a mano y los bocetos
+assert media([F(v) for v in (18, 25, 21, 30, 26)]) == 24 and F(36 + 1 + 9 + 36 + 4, 5 * 4) == F(43, 10)
+assert round(98 / sqrt(200), 1) == 6.9 and F(2, 50) == F(4, 100) and round(100 * 2 / 3) == 67
+assert round(100 * 1.5 / 0.1) == 1500 and round(1 + 19 * 0.08, 2) == 2.52
 print("Capítulo 7: varianza estimada, réplicas, Rao-Scott y márgenes, sin diferencias.")

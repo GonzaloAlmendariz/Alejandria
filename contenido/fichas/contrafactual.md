@@ -4,7 +4,11 @@ simbolos: ["Y(1)", "Y(0)", "τ", ATE, ATT]
 alias: [resultados potenciales, efecto causal, efecto promedio, efecto del programa, efecto en los tratados, average treatment effect, impacto]
 preguntas: ["¿Funcionó el programa?", "¿Qué habría pasado sin el programa?", "Tengo antes y después, pero sin grupo de control, ¿alcanza?"]
 respuesta: "Es lo que le habría pasado a la misma gente, en el mismo momento, si no hubiera recibido el programa. Nunca se ve."
-formula: '\tau_i=Y_i(1)-Y_i(0)'
+formula: |
+  $$\n{1}{\tau_i}=\n{2}{Y_i(1)}-\n{3}{Y_i(0)}$$
+  1 arriba | el efecto en la persona $i$
+  2 abajo | lo que le pasa con el programa
+  3 arriba | lo que le habría pasado sin él
 figura: contrafactual
 apuesta:
   p: "Un programa se entrega a las dos casas más pobres y las ayuda a las dos. Comparas su gasto con el de las otras dos. ¿Qué es más probable que veas?"
@@ -16,6 +20,12 @@ confunde:
 ---
 ## Notación
 Son las cuatro casas de siempre. Ahora cada una tiene dos gastos posibles, y solo uno llega a ocurrir.
+:::anota
+$$Y_{\n{1}{A}}(\n{2}{1})=\n{3}{5}$$
+1 abajo | de qué casa hablas
+2 arriba | 1 con el programa, 0 sin él; no es multiplicar
+3 abajo | lo que gastaría
+:::
 
 | Casa | Sin programa | Con programa | Efecto |
 |:--|--:|--:|--:|
@@ -33,7 +43,13 @@ Son las cuatro casas de siempre. Ahora cada una tiene dos gastos posibles, y sol
 - $\tau_T$ | **El efecto promedio en quienes lo recibieron** (ATT). | con A y B: $2.5$
 
 ## Definición y supuestos
-El efecto de un programa en una persona es la diferencia entre sus dos resultados posibles. Uno ocurrió y el otro no, así que **a cada persona siempre le falta un dato**. Es el problema de fondo de toda evaluación, y ninguna muestra grande lo resuelve.
+El efecto de un programa en una persona es la diferencia entre sus dos resultados posibles. Si la casa A recibió el programa:
+:::anota
+$$\tau_A=\n{1}{5}-\n{2}{\boxed{\;?\;}}$$
+1 arriba | lo que gastó: lo ves
+2 abajo | lo que habría gastado: no lo verás nunca
+:::
+**A cada persona siempre le falta un dato.** Es el problema de fondo de toda evaluación, y ninguna muestra grande lo resuelve.
 
 Un antes y después tampoco. Usa el pasado como si fuera el contrafactual, y en un año cambian muchas otras cosas.
 
@@ -46,16 +62,35 @@ El contrafactual es que esa persona no lo reciba. Si el programa no existiera, t
 
 ## Teorema
 ### a. Lo observado
-$$Y_i=T_iY_i(1)+(1-T_i)Y_i(0)$$
+:::anota
+$$Y_i=\n{1}{T_i}Y_i(1)+\n{2}{(1-T_i)}Y_i(0)$$
+1 arriba | 1 si lo recibió: deja pasar este
+2 abajo | entonces este es 0 y borra al otro
+:::
 ### b. Promedio de efectos
-$$\tau=\bar Y(1)-\bar Y(0)$$
+:::anota
+$$\tau=\n{1}{\bar Y(1)}-\n{2}{\bar Y(0)}$$
+1 arriba | el promedio, si todos lo recibieran
+2 abajo | el promedio, si nadie lo recibiera
+:::
 ### c. Lo que nunca se sabrá
 Aunque conocieras $\bar Y(1)$, $\bar Y(0)$ y las dos varianzas, solo podrías acotar cuánto varía el efecto entre personas:
-$$(\sigma_1-\sigma_0)^2\le V(\tau_i)\le(\sigma_1+\sigma_0)^2$$
+:::anota
+$$(\n{1}{\sigma_1}-\n{2}{\sigma_0})^2\le \n{3}{V(\tau_i)}\le(\sigma_1+\sigma_0)^2$$
+1 arriba | cuánto varía la gente con el programa
+2 abajo | y sin él
+3 arriba | cuánto cambia el efecto de una persona a otra
+:::
 
 ## Demostración
 ### 1. Un interruptor
-Si $T_i=1$, el segundo término se borra y queda $Y_i(1)$. Si $T_i=0$, queda $Y_i(0)$. **Queda probado (a).** Es el mismo truco de $Z_i$ en el muestreo: una variable de ceros y unos que decide qué se ve.
+Prueba con los dos valores de $T_i$:
+:::anota
+$$\begin{aligned}T_i=1:\quad&1\cdot Y_i(1)+\n{1}{0\cdot Y_i(0)}\\[16pt]T_i=0:\quad&\n{2}{0\cdot Y_i(1)}+1\cdot Y_i(0)\end{aligned}$$
+1 derecha | se borra lo que no ocurrió
+2 derecha | ahora se borra lo otro
+:::
+**Queda probado (a).** Es el mismo truco de $Z_i$ en el muestreo: una variable de ceros y unos que decide qué se ve.
 :::usa sorteado
 Allí $Z_i$ decidía a quién ves. Aquí $T_i$ decide cuál de sus dos resultados ves.
 :::
@@ -63,7 +98,12 @@ Allí $Z_i$ decidía a quién ves. Aquí $T_i$ decide cuál de sus dos resultado
 Si reciben A y B, ves 5, 6, 6 y 8.
 :::
 ### 2. Restar promedios
-$$\tau=\frac1N\sum_{i=1}^{N}\bigl[Y_i(1)-Y_i(0)\bigr]=\bar Y(1)-\bar Y(0)$$
+:::anota
+$$\tau=\n{1}{\frac1N\sum_{i=1}^{N}}\bigl[\n{2}{Y_i(1)-Y_i(0)}\bigr]=\n{3}{\bar Y(1)-\bar Y(0)}$$
+1 abajo | el promedio de todos los efectos
+2 arriba | el efecto en cada uno: nunca se ve
+3 abajo | dos promedios: estos sí se pueden estimar
+:::
 Una suma de restas es la resta de las sumas. **Queda probado (b).** Es la salida del problema: no puedes conocer ningún efecto individual, pero sí puedes aspirar a estimar dos promedios.
 :::usa sumatorias
 Una suma de sumas se puede partir.
@@ -73,7 +113,11 @@ $$\tfrac{5+6+7+8}4-5=6.5-5=1.5$$
 :::
 ### 3. La varianza del efecto
 Es la varianza de una resta:
-$$V(\tau_i)=\sigma_1^2+\sigma_0^2-2\operatorname{Cov}\bigl(Y_i(1),Y_i(0)\bigr)$$
+:::anota
+$$V(\tau_i)=\n{1}{\sigma_1^2+\sigma_0^2}-2\n{2}{\operatorname{Cov}\bigl(Y_i(1),Y_i(0)\bigr)}$$
+1 arriba | cada una se ve en un grupo
+2 abajo | pide ver las dos cosas en la misma persona
+:::
 La covarianza no se puede estimar nunca, porque nadie muestra los dos resultados a la vez. Lo único que se sabe es que la correlación va de −1 a 1, así que la covarianza va de $-\sigma_1\sigma_0$ a $\sigma_1\sigma_0$. Al poner los extremos quedan dos cuadrados perfectos. **Queda probado (c).**
 :::usa covarianza
 La varianza de una resta, y que la correlación no pasa de 1.
@@ -85,9 +129,19 @@ Los efectos 3, 2, 1 y 0 tienen varianza 1.25. Con $\sigma_1^2=1.25$ y $\sigma_0^
 ## Un ejemplo resuelto
 Las casas A y B reciben el programa. El mismo año, por una buena cosecha, todas habrían gastado 1 sol más de todos modos. ¿Qué dicen un antes y después y una comparación con C y D?
 
-**Antes y después.** A y B gastaban 3 en promedio. Después gastan $5+1$ y $6+1$, que promedian 6.5. La diferencia es 3.5.
+**Antes y después.** A y B gastaban 3 en promedio.
+:::anota
+$$\frac{(5+\n{1}{1})+(6+1)}2-\n{2}{3}=3.5$$
+1 arriba | la cosecha, que habría llegado igual
+2 abajo | lo que gastaban antes
+:::
 
-**Contra las otras.** C y D gastan ahora 7 y 9, que promedian 8. La diferencia es $6.5-8=-1.5$.
+**Contra las otras.** C y D gastan ahora 7 y 9.
+:::anota
+$$\n{1}{6.5}-\n{2}{8}=-1.5$$
+1 arriba | A y B, con el programa
+2 abajo | C y D, que siempre gastaron más
+:::
 
 **El efecto en A y B** es $(3+2)/2=2.5$. Ninguna de las dos comparaciones lo encontró. La primera le sumó la cosecha y la segunda le restó la distancia que ya había.
 
@@ -107,7 +161,12 @@ Esa es la distancia que ya había entre los dos grupos.
 ¿Con qué número hay que comparar el 19?
 :::
 :::solución
-$19-16=3$. El resto, $16-22=-6$, es sesgo de selección. Los dos suman el $-3$ que se ve.
+:::anota
+$$\n{1}{19}-\n{2}{16}=3$$
+1 arriba | lo que gastan
+2 abajo | lo que habrían gastado ellos mismos
+:::
+El resto, $16-22=-6$, es sesgo de selección. Los dos suman el $-3$ que se ve.
 :::
 ### Efectos escondidos
 A la mitad de las personas un programa les suma 4 puntos y a la otra mitad les quita 4. ¿Cuánto vale el efecto promedio?
@@ -121,7 +180,12 @@ Promedia también a quienes perdieron.
 Suma todos los efectos y divide.
 :::
 :::solución
-$\tfrac12\cdot4+\tfrac12\cdot(-4)=0$. Por eso conviene decidir de antemano en qué grupos vas a mirar por separado.
+:::anota
+$$\n{1}{\tfrac12\cdot4}+\n{2}{\tfrac12\cdot(-4)}=0$$
+1 arriba | la mitad que gana
+2 abajo | la mitad que pierde
+:::
+Por eso conviene decidir de antemano en qué grupos vas a mirar por separado.
 :::
 ### En todos y en quienes lo recibieron
 Una parte $p$ de la gente recibió el programa. Demuestra que $\tau=p\,\tau_T+(1-p)\,\tau_C$, donde $\tau_C$ es el efecto que habría tenido en los demás. Compruébalo cuando reciben A y B.
@@ -159,7 +223,10 @@ mean((y1 - y0)[c("A", "B")]) # 2.5, en quienes lo recibieron
 ```
 
 ## Para el informe
-"El efecto se define como la diferencia entre el gasto de los hogares con el programa y el que habrían tenido, en los mismos meses, sin él."
+:::anota
+"El efecto se define como la diferencia entre el gasto de los hogares con el programa y {1:el que habrían tenido, en los mismos meses, sin él}."
+1 abajo | el contrafactual, dicho sin jerga
+:::
 
 ## Dónde leerlo
 - La evaluación de impacto en la práctica, 2.ª edición, capítulo 3. Es gratuito y está en español.

@@ -4,7 +4,12 @@ simbolos: ["αᵢ", "δₜ"]
 alias: [efectos fijos, fixed effects, datos de panel, panel data, twfe, efectos fijos de dos vías, primeras diferencias, first differences, estimador intra, within estimator, feols, dummies por persona, heterogeneidad no observada]
 preguntas: ["¿Qué hacen los efectos fijos?", "¿Qué gano si encuesto a las mismas personas varias veces?"]
 respuesta: "Compara a cada persona consigo misma. Lo que en ella no cambia con el tiempo se borra, aunque nunca lo hayas medido."
-formula: 'y_{it}=\alpha_i+\delta_t+\beta x_{it}+e_{it}'
+formula: |
+  $$y_{it}=\n{1}{\alpha_i}+\n{2}{\delta_t}+\n{3}{\beta}\,x_{it}+\n{4}{e_{it}}$$
+  1 arriba | lo fijo de cada persona
+  2 abajo | lo que le pasó a todos ese año
+  3 arriba | lo que buscas
+  4 abajo | lo que falta explicar
 figura: panel
 confunde:
   - [multinivel, "Los efectos fijos borran las diferencias entre grupos. El multinivel las estima."]
@@ -14,7 +19,12 @@ confunde:
 Un **panel** sigue a las mismas personas, colegios o distritos en varios momentos. Eso permite poner una constante por persona, $\alpha_i$, que recoge todo lo suyo que no cambia: el barrio donde creció, su carácter, lo que nunca preguntaste.
 
 Poner una variable por persona parece mucho. Pero [[residuos|controlar por grupos]] es restar el promedio del grupo, y aquí el grupo es la persona:
-$$y_{it}-\bar y_i=\beta\,(x_{it}-\bar x_i)+\dots$$
+:::anota
+$$\n{1}{y_{it}-\bar y_i}=\n{2}{\beta}\,(\n{3}{x_{it}-\bar x_i})+\dots$$
+1 arriba | cuánto se aparta hoy de su propio promedio
+2 abajo | lo que buscas
+3 arriba | si nunca cambia, esto es cero
+:::
 
 **Solo cuenta quien cambia.** Si alguien tiene siempre el mismo $x$, su resta es cero y no aporta nada. Por eso no se puede estimar el efecto de algo fijo, como el lugar de nacimiento.
 
@@ -32,7 +42,14 @@ Horas de trabajo y ánimo, de 0 a 20, en dos momentos.
 
 **Juntando los cuatro datos,** la pendiente es 0.6: quienes trabajan más tienen mejor ánimo. Eso compara a Ana con Beto.
 
-**Con efectos fijos,** es $\dfrac{-4}4=-1$. Cuando una misma persona trabaja una hora más, su ánimo baja 1.
+**Con efectos fijos,** multiplica las dos últimas columnas, suma y divide:
+:::anota
+$$\hat\beta=\frac{\n{1}{(-1-1)}+\n{2}{(-1-1)}}{\n{3}{1+1+1+1}}=-1$$
+1 arriba | Ana
+2 arriba | Beto
+3 abajo | las distancias de $x$, al cuadrado
+:::
+Cuando una misma persona trabaja una hora más, su ánimo baja 1.
 
 Los dos números son ciertos. Beto tiene mejor ánimo y trabaja más por algo que no medimos, y al comparar a cada uno consigo mismo eso desaparece.
 
@@ -49,7 +66,11 @@ Eso es del primer al segundo momento. Usa los tres.
 Las distancias son $-2,-1,3$ y $-3,0,3$.
 :::
 :::solución
-$\dfrac{6+0+9}{4+1+9}=\dfrac{15}{14}=1.07$.
+:::anota
+$$\frac{\n{1}{6+0+9}}{\n{2}{4+1+9}}=\frac{15}{14}=1.07$$
+1 arriba | cada distancia de $x$ por la de $y$
+2 abajo | las distancias de $x$, al cuadrado
+:::
 :::
 ### ¿Qué se puede estimar?
 Tienes un panel de 5 años de los mismos hogares, con efectos fijos por hogar. ¿Cuál de estos efectos **no** puedes estimar?
@@ -82,7 +103,11 @@ feols(y ~ x | id + anio, base, cluster = ~id)
 ```
 
 ## Para el informe
-"El modelo incluye efectos fijos por hogar y por año: compara a cada hogar consigo mismo y descuenta lo que afectó a todos cada año."
+:::anota
+"El modelo incluye {1:efectos fijos por hogar} y por año: compara a cada hogar consigo mismo y descuenta {2:lo que afectó a todos cada año}."
+1 arriba | una constante por hogar, que se lleva lo que no cambia
+2 abajo | una crisis, por ejemplo
+:::
 
 ## Dónde leerlo
 Cunningham, <a href="https://mixtape.scunning.com/" target="_blank" rel="noreferrer">Causal Inference: The Mixtape</a>, tiene un capítulo sobre panel, gratis y en inglés.

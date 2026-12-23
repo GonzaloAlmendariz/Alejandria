@@ -4,7 +4,12 @@ simbolos: [fpc, "1 − n/N", f]
 alias: [corrección por población finita, factor de corrección, cpf, población finita, fracción de muestreo, sin reemplazo, sampling fraction]
 preguntas: ["¿Importa si encuesté a casi todos?", "Mi población es chica, ¿la fórmula cambia?", "Mi población es de unos cientos de docentes, ¿qué hago?", "¿Necesito más encuestas si la ciudad es más grande?"]
 respuesta: "Achica la varianza cuando entrevistas a una buena parte de la población: a quienes ya entrevistaste no les queda azar."
-formula: 'V(\bar y)=\Bigl(1-\frac nN\Bigr)\frac{S^2}n'
+formula: |
+  $$\n{1}{V(\bar y)}=\Bigl(\n{2}{1-\frac nN}\Bigr)\frac{{\n{3}{S^2}}}{\n{4}{n}}$$
+  1 arriba | cuánto se mueve el promedio entre sorteos
+  2 abajo | la parte que no entrevistaste
+  3 arriba | cuánto se diferencian los hogares
+  4 abajo | a cuántos entrevistaste
 figura: correccion
 calculadora: fpc
 apuesta:
@@ -16,6 +21,13 @@ confunde:
   - [cuanta-gente, "La cuenta de cuánta gente supone una población enorme. Con esta corrección la ajustas."]
 ---
 ## Notación
+Aquí aparecen dos letras parecidas que no son lo mismo:
+:::anota
+$$\n{1}{Y_k}\qquad\qquad\n{2}{y_i}$$
+1 arriba | el papel que saques en el turno $k$: puede ser cualquiera
+2 abajo | el gasto de la casa $i$: está escrito desde antes
+:::
+
 - $f=n/N$ | **La fracción de muestreo.** Qué parte de la población entrevistas. | $\tfrac24$
 - $1-n/N$ | **La corrección.** Multiplica a la varianza. | $\tfrac12$
 - $\sigma^2$ | **La varianza de un solo sorteo.** Divide entre $N$. | $5$
@@ -32,17 +44,33 @@ Se supone que:
 
 ## Teorema
 ### a. Con reemplazo
-$$V(\bar y)=\frac{\sigma^2}n$$
+:::anota
+$$V(\bar y)=\frac{{\n{1}{\sigma^2}}}{\n{2}{n}}$$
+1 arriba | lo que varía un solo papel
+2 abajo | cuántos sacas
+:::
 ### b. Sin reemplazo
-$$V(\bar y)=\frac{N-n}{N-1}\cdot\frac{\sigma^2}n=\Bigl(1-\frac nN\Bigr)\frac{S^2}n$$
+:::anota
+$$\begin{aligned}V(\bar y)&=\n{1}{\frac{N-n}{N-1}}\cdot\frac{\sigma^2}n\\[4pt]&=\Bigl(\n{2}{1-\frac nN}\Bigr)\frac{S^2}n\end{aligned}$$
+1 arriba | los papeles que quedan en la bolsa
+2 abajo | lo mismo, si usas $S^2$ en vez de $\sigma^2$
+:::
 ### c. Cuánta gente, corregido
-$$n=\frac{n_0}{1+n_0/N}$$
+:::anota
+$$n=\frac{{\n{1}{n_0}}}{\n{2}{1+n_0/N}}$$
+1 arriba | las que harían falta en un país enorme
+2 abajo | mientras más chica la población, más divide
+:::
 
 ## Demostración
 Es otro camino que el de la ficha de [[error-estandar|error estándar]]. Allí se sumaba sobre las personas, con $Z_i$. Aquí se suma sobre las extracciones, con $Y_k$: $\bar y=\tfrac1n(Y_1+\cdots+Y_n)$.
 ### 1. Una sola extracción
 Antes de sacar nada, el papel número $k$ puede ser cualquiera de los $N$ con igual probabilidad. Así que toda extracción, sea la primera o la última, tiene
-$$E(Y_k)=\bar y_{\mathcal U}\qquad V(Y_k)=\sigma^2$$
+:::anota
+$$\n{1}{E(Y_k)=\bar y_{\mathcal U}}\qquad \n{2}{V(Y_k)=\sigma^2}$$
+1 arriba | en promedio, el de todas las casas
+2 abajo | varía como varían las casas
+:::
 :::usa varianzas
 La varianza de un sorteo de una unidad es $\sigma^2$, la que divide entre $N$.
 :::
@@ -51,7 +79,12 @@ $$\sigma^2=\tfrac14(9+1+1+9)=5$$
 :::
 ### 2. Si devuelves los papeles
 Las extracciones no se influyen y todas sus covarianzas son cero:
-$$V(\bar y)=\frac1{n^2}\sum_{k=1}^{n}V(Y_k)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n$$
+:::anota
+$$V(\bar y)=\n{1}{\frac1{n^2}}{\n{2}{\sum_{k=1}^{n}V(Y_k)}}=\frac{n\sigma^2}{n^2}=\n{3}{\frac{\sigma^2}n}$$
+1 abajo | dividir entre $n$ sale al cuadrado
+2 arriba | $n$ papeles que varían igual
+3 abajo | una $n$ se cancela
+:::
 **Queda probado (a).**
 :::usa covarianza
 La varianza de una suma, cuando las covarianzas son cero.
@@ -61,9 +94,16 @@ $$\tfrac52=2.5$$
 :::
 ### 3. La covarianza, si no los devuelves
 Llama $\gamma$ a la covarianza entre dos extracciones. Es la misma para cualquier par y no depende de cuántas hagas en total. Entonces puedes elegir el caso más cómodo: vaciar la bolsa. La suma de los $N$ papeles es siempre la misma, y una constante no varía:
-$$\begin{aligned}0&=V(Y_1+\cdots+Y_N)\\[4pt]&=N\sigma^2+N(N-1)\gamma\end{aligned}$$
-$$\gamma=-\frac{\sigma^2}{N-1}$$
-Es negativa: si el primer papel fue alto, los que quedan son en promedio más bajos.
+:::anota
+$$\begin{aligned}0&=V(\n{1}{Y_1+\cdots+Y_N})\\[16pt]&=N\sigma^2+\n{2}{N(N-1)\gamma}\end{aligned}$$
+1 derecha | la bolsa entera: siempre suma 20
+2 derecha | cada papel con todos los demás
+:::
+:::anota
+$$\gamma=\n{1}{-}\frac{\sigma^2}{\n{2}{N-1}}$$
+1 arriba | si sale uno alto, quedan más bajos
+2 abajo | se reparte entre los que quedan
+:::
 :::usa covarianza
 Una varianza por cada extracción y una covarianza por cada par ordenado.
 :::
@@ -72,7 +112,12 @@ $$\gamma=-\tfrac53$$
 Directo: $E(Y_1Y_2)=\tfrac{280}{12}=\tfrac{70}3$, y $\tfrac{70}3-25=-\tfrac53$.
 :::
 ### 4. Sumar con esas covarianzas
-$$\begin{aligned}V(\bar y)&=\frac1{n^2}\bigl[n\sigma^2+n(n-1)\gamma\bigr]\\[6pt]&=\frac{\sigma^2}n\Bigl[1-\frac{n-1}{N-1}\Bigr]\\[6pt]&=\frac{\sigma^2}n\cdot\frac{N-n}{N-1}\end{aligned}$$
+:::anota
+$$\begin{aligned}V(\bar y)&=\frac1{n^2}\bigl[n\sigma^2+\n{1}{n(n-1)\gamma}\bigr]\\[16pt]&=\frac{\sigma^2}n\Bigl[1-\n{2}{\frac{n-1}{N-1}}\Bigr]\\[16pt]&=\frac{\sigma^2}n\cdot\n{3}{\frac{N-n}{N-1}}\end{aligned}$$
+1 derecha | ahora sí hay que contar las parejas
+2 derecha | $\gamma$ es negativa: por eso resta
+3 derecha | los que quedan en la bolsa
+:::
 Ahora cambia $\sigma^2$ por $\tfrac{N-1}N S^2$. El $N-1$ se cancela y queda $\tfrac{N-n}N=1-\tfrac nN$. **Queda probado (b).**
 :::usa varianzas
 La relación entre $\sigma^2$ y $S^2$.
@@ -82,7 +127,12 @@ $$\tfrac52\cdot\tfrac23=\tfrac53$$
 :::
 ### 5. Despejar $n$
 Con una población enorme, $n_0$ entrevistas dan varianza $S^2/n_0$. Busca la $n$ que da la misma en tu población:
-$$\Bigl(1-\frac nN\Bigr)\frac1n=\frac1{n_0}\;\Rightarrow\;\frac1n=\frac1{n_0}+\frac1N$$
+:::anota
+$$\n{1}{\Bigl(1-\frac nN\Bigr)\frac1n}=\n{2}{\frac1{n_0}}\;\Rightarrow\;\frac1n=\frac1{n_0}+\n{3}{\frac1N}$$
+1 arriba | tu población, con $n$ entrevistas
+2 abajo | la población enorme, con $n_0$
+3 arriba | lo que ayuda que sea chica
+:::
 Al invertir sale $n=\dfrac{n_0}{1+n_0/N}$. **Queda probado (c).** Se ve que $n$ nunca pasa de $N$, por más precisión que pidas.
 :::casas
 Si $n_0=4$: $\tfrac1n=\tfrac14+\tfrac14$, y $n=2$. Dos casas sin repetir valen lo que cuatro de un pueblo enorme.
@@ -91,11 +141,13 @@ Si $n_0=4$: $\tfrac1n=\tfrac14+\tfrac14$, y $n=2$. Dos casas sin repetir valen l
 ## Un ejemplo resuelto
 Una red de colegios tiene 300 docentes. Sorteas 120 y sus horas de preparación tienen una desviación estándar de 15. ¿Cuánto cambia la corrección?
 
-**Sin corregir:** $15/\sqrt{120}\approx1.37$.
+:::anota
+$$\n{1}{\sqrt{1-\tfrac{120}{300}}}\cdot\n{2}{\frac{15}{\sqrt{120}}}=\n{3}{1.06}$$
+1 arriba | queda por entrevistar el 60 %; su raíz es 0.775
+2 abajo | 1.37 horas, si la red fuera enorme
+3 arriba | horas de error, con tus 300 docentes
+:::
 
-**La corrección:** $1-120/300=0.6$, y su raíz es $0.775$.
-
-**Corregido:** $0.775\cdot1.37\approx1.06$.
 :::nota Dicho de otra manera
 Tus 120 docentes valen lo que $120/0.6=200$ de una red enorme.
 :::
@@ -136,7 +188,12 @@ Multiplicaste por 1 − 385/1000. La fórmula divide entre 1 + n₀/N.
 $n_0=385$ y $N=1000$.
 :::
 :::solución
-$385/1.385=277.98$, que se redondea a 278.
+:::anota
+$$\frac{\n{1}{385}}{1+\n{2}{385/1000}}=277.98$$
+1 arriba | las de una población enorme
+2 abajo | qué parte de tu universidad serían
+:::
+Se redondea hacia arriba: 278.
 :::
 ### La regla del 5 %
 Muchos manuales dicen que la corrección se puede ignorar si entrevistas a menos del 5 % de la población. Si entrevistas justo al 5 % y la ignoras, ¿en qué porcentaje sale más grande el error estándar?
@@ -184,7 +241,11 @@ ceiling(385 / (1 + 385 / 1000))    # 278
 ```
 
 ## Para el informe
-"Se entrevistó a 120 de los 300 docentes. Los errores estándar incluyen la corrección por población finita."
+:::anota
+"Se entrevistó a {1:120 de los 300 docentes}. Los errores estándar incluyen la {2:corrección por población finita}."
+1 arriba | con los dos números, cualquiera puede rehacer la cuenta
+2 abajo | el error ya está achicado
+:::
 
 ## De vuelta a Lohr
 - @lohr(2.3): la corrección en la varianza de la media.

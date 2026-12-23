@@ -14,7 +14,10 @@ class Anotada extends HTMLElement {
   connectedCallback() {
     this.mira = new ResizeObserver(() => { if (Math.abs(this.clientWidth - this.ancho) > 1) this.coloca(); });
     this.mira.observe(this);
-    void document.fonts.load('18px "Architects Daughter"').then(() => document.fonts.ready).then(() => { if (this.isConnected) this.coloca(); });
+    void document.fonts.load('18px "Architects Daughter"').then(() => document.fonts.ready).then(() => {
+      // Si todavía no se ha acomodado su sección, la coloca el ResizeObserver cuando aparezca, ya con las letras cargadas.
+      if (this.isConnected && (this.ancho || (this.checkVisibility?.({ contentVisibilityAuto: true }) ?? true))) this.coloca();
+    });
   }
   disconnectedCallback() { this.mira?.disconnect(); }
 
@@ -127,6 +130,9 @@ class Boceto extends HTMLElement {
 const HOJA = 620, todas = () => document.querySelectorAll<Anotada>("nota-formula");
 addEventListener("beforeprint", () => todas().forEach((n) => { n.style.width = `${HOJA}px`; n.coloca(); const e = n.querySelector<HTMLElement>(".anota-ec")!; if (e.scrollWidth > e.clientWidth + 1) { e.style.zoom = String((0.98 * e.clientWidth) / e.scrollWidth); e.style.maxWidth = "none"; } }));
 addEventListener("afterprint", () => todas().forEach((n) => { n.style.width = ""; n.coloca(); }));
+
+/* Las letras de una fórmula se piden cuando su sección se acomoda, que puede ser después de colocar sus notas: al llegar, se mide otra vez. */
+document.fonts.addEventListener("loadingdone", () => todas().forEach((n) => { if (n.matches(".flechas,.numerada") && n.clientWidth) n.coloca(); }));
 
 customElements.define("nota-formula", Anotada);
 customElements.define("nota-boceto", Boceto);

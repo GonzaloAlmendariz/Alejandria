@@ -4,7 +4,10 @@ simbolos: [t, gl, df]
 alias: [t de student, prueba t, t-test, student, grados de libertad, muestra pequeña, muestras chicas, "2.26", "1.96", distribución t]
 preguntas: ["¿Por qué uso t y no z?", "Tengo pocos casos, ¿qué uso?"]
 respuesta: "Porque la desviación también la estimas con tu muestra. Con pocos casos a veces sale chica, y la t agranda el multiplicador para compensar."
-formula: '\bar y\pm t_{n-1}\cdot\frac s{\sqrt n}'
+formula: |
+  $$\bar y\pm \n{1}{t_{n-1}}\cdot\frac {\n{2}{s}}{\sqrt n}$$
+  1 abajo | ocupa el lugar del 1.96 y es más grande
+  2 arriba | la desviación de tu muestra, que también es una estimación
 figura: t-no-z
 confunde:
   - [n-1, "Ese $n-1$ corrige el tamaño de la varianza. Aquí el mismo $n-1$ dice qué tan insegura es."]
@@ -15,7 +18,11 @@ El 1.96 sale de una campana que supone conocida la desviación $S$. En una encue
 Cuando $s$ sale chica por casualidad, tu intervalo queda demasiado angosto, y justo ahí es más fácil fallar. Cuando sale grande, se ensancha de más. Los dos errores no se compensan. Con 5 casos, un intervalo hecho con 1.96 atrapa el valor real 87.8 de cada 100 veces y no 95.
 
 William Gosset encontró en 1908 la curva exacta de
-$$t=\frac{\bar y-\mu}{s/\sqrt n}$$
+:::anota
+$$t=\frac{{\n{1}{\bar y-\mu}}}{\n{2}{s}/\sqrt n}$$
+1 arriba | cuánto falló tu promedio
+2 abajo | esto también cambia de muestra a muestra
+:::
 cuando la población es normal. Depende de los **grados de libertad**, $n-1$, y tiene más gente lejos del centro que la campana. Trabajaba en la cervecería Guinness y firmó como Student.
 
 Con más casos, $s$ se acerca a $S$ y la t se junta con la campana.
@@ -28,7 +35,13 @@ Con más casos, $s$ se acerca a $S$ y la t se junta con la campana.
 | 30 | 94.0 % | 2.05 |
 | 100 | 94.7 % | 1.98 |
 
-Con 10 hogares, promedio 24 y $s=6$: el error estándar es $6/\sqrt{10}=1.90$ y el margen, $2.26\cdot1.90=4.29$. Con 1.96 habrías dicho 3.72.
+Con 10 hogares, promedio 24 y $s=6$: el error estándar es $6/\sqrt{10}=1.90$. El margen:
+:::anota
+$$\n{1}{2.26}\cdot\n{2}{1.90}=4.29$$
+1 arriba | en vez de 1.96, porque son 10 casos
+2 abajo | el error estándar
+:::
+Con 1.96 habrías dicho 3.72.
 
 ## Problemas
 ### Cinco talleres
@@ -46,7 +59,11 @@ Falta dividir $s$ entre la raíz de 5.
 Multiplicador por $s/\sqrt n$.
 :::
 :::solución
-$2.776\cdot5/\sqrt5\approx6.21$.
+:::anota
+$$2.776\cdot\frac{\n{1}{5}}{\n{2}{\sqrt5}}\approx6.21$$
+1 arriba | la desviación, en asistentes
+2 abajo | la raíz de cinco talleres
+:::
 :::
 ### Mil encuestas
 Con 1000 casos, ¿importa usar t o z?

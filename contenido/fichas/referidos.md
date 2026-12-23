@@ -12,7 +12,7 @@ formula: |
   lee | de todo el peso, qué parte dijo que sí. Quien conoce a mucha gente pesa menos.
 figura: referidos
 confunde:
-  - [varias-aulas, "La corrección es la misma. Allá el número de cursos se conoce y las aulas se sortean. Aquí nada de eso está asegurado."]
+  - [varias-aulas, "**\"Con muchos entrevistados, ya no importa por quién se empezó.\"** Es falso si las cadenas son cortas, porque el resultado describe a los conocidos de las semillas. La corrección por contactos es la de varias aulas, pero allá las aulas se sortean."]
 ---
 ## La idea
 No hay lista de trabajadores del hogar, de migrantes recientes ni de personas que se inyectan drogas. Pero se conocen entre sí. Empiezas con unas pocas **semillas**, les das cupones, y cada persona trae a otras.

@@ -21,12 +21,17 @@ export const signo = (x: string) => {
 
 type Doc = { id: string; titulo: string; en: string; alias: string; simbolos: string; preguntas: string; respuesta: string; notas: string };
 
-export function creaBuscador(fichas: Resumen[], notas: Record<string, string> = {}, propios: Record<string, string[]> = {}) {
+type Busca = (consulta: string) => string[];
+/** Arma el índice de a pocas fichas: quien lo llama decide cuándo seguir, para no trabar la pantalla. */
+export function* armaBuscador(fichas: Resumen[], notas: Record<string, string> = {}, propios: Record<string, string[]> = {}): Generator<void, Busca> {
   const m = new MiniSearch<Doc>({ fields: ["titulo", "en", "alias", "simbolos", "preguntas", "respuesta", "notas"], tokenize: corta, processTerm: (t) => (VACIAS.has(t) ? null : raiz(t)) });
-  m.addAll(fichas.map((f) => ({ id: f.id, titulo: f.titulo, en: f.en, alias: [...f.alias, ...(propios[f.id] ?? [])].join(" ; "), simbolos: f.simbolos.join(" ; "), preguntas: f.preguntas.join(" ; "), respuesta: f.respuestaLlana, notas: notas[f.id] ?? "" })));
-  const clave = (s: string) => corta(s).filter((t) => !VACIAS.has(t)).map(raiz).join(" ");
-  const nombres = fichas.map((f) => ({ id: f.id, n: [f.titulo, f.en, ...f.alias, ...(propios[f.id] ?? [])].map(clave) }));
-  return (consulta: string): string[] => {
+  const clave = (s: string) => corta(s).filter((t) => !VACIAS.has(t)).map(raiz).join(" "), nombres: { id: string; n: string[] }[] = [];
+  for (const [i, f] of fichas.entries()) {
+    m.add({ id: f.id, titulo: f.titulo, en: f.en, alias: [...f.alias, ...(propios[f.id] ?? [])].join(" ; "), simbolos: f.simbolos.join(" ; "), preguntas: f.preguntas.join(" ; "), respuesta: f.respuestaLlana, notas: notas[f.id] ?? "" });
+    nombres.push({ id: f.id, n: [f.titulo, f.en, ...f.alias, ...(propios[f.id] ?? [])].map(clave) });
+    if (i % 5 === 4) yield;
+  }
+  return (consulta) => {
     const q = consulta.trim();
     if (!q) return [];
     const s = signo(q), k = clave(q), palabras = k ? k.split(" ") : [];
@@ -39,4 +44,10 @@ export function creaBuscador(fichas: Resumen[], notas: Record<string, string> = 
       .map((r) => { const c = new Set(r.queryTerms).size / n; return { id: r.id as string, c, p: r.score * c ** 1.5 }; }).filter((r, _, l) => r.c >= (l.some((x) => x.c >= 0.5) ? 0.5 : 0.3)).sort((a, b) => b.p - a.p).map((r) => r.id) : [];
     return [...new Set([...exactos, ...nombre, ...flojos, ...empieza, ...texto])];
   };
+}
+
+/** El buscador completo, de una vez. */
+export function creaBuscador(...con: Parameters<typeof armaBuscador>): Busca {
+  const g = armaBuscador(...con);
+  for (;;) { const r = g.next(); if (r.done) return r.value; }
 }

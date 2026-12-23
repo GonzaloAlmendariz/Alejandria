@@ -4,20 +4,49 @@ simbolos: ["C(N,n)", "n!"]
 alias: [combinaciones, coeficiente binomial, factorial, número combinatorio, N sobre n]
 preguntas: ["¿Cuántas muestras distintas hay?", "¿Por qué la probabilidad de salir es n/N?"]
 respuesta: Es cuántos grupos distintos de n personas se pueden formar con N, sin importar el orden.
-formula: '\binom Nn=\frac{N!}{n!\,(N-n)!}'
+formula: |
+  $$\n{1}{\binom Nn}=\frac{{\n{2}{N!}}}{\n{3}{n!\,}{\n{4}{(N-n)!}}}$$
+  1 arriba | cuántos grupos de $n$ salen de $N$
+  2 arriba | todas las formas de ordenar a los $N$
+  3 abajo | el orden entre los elegidos no cuenta
+  4 abajo | ni el orden de los que se quedan
 figura: contar
 ---
 ## La idea
-Sorteas dos casas de cuatro. Para la primera hay 4 opciones y para la segunda quedan 3: son $4\cdot3=12$ maneras. Pero "A y luego D" es la misma muestra que "D y luego A". Cada pareja se contó dos veces, así que hay $12/2=6$ muestras.
+Sorteas dos casas de cuatro. ¿Cuántas parejas distintas hay?
+:::anota
+$$\frac{\n{1}{4}\cdot\n{2}{3}}{\n{3}{2}}=\n{4}{6}$$
+1 arriba | opciones para la primera casa
+2 arriba | las que quedan para la segunda
+3 abajo | AD y DA son la misma pareja
+4 abajo | parejas distintas
+:::
 
-En general, elegir $n$ en orden se puede hacer de $N(N-1)\cdots(N-n+1)$ maneras, y cada grupo aparece $n!$ veces, una por cada orden. Al dividir queda la fórmula. El **factorial**, $n!$, es $n(n-1)\cdots2\cdot1$, y por convención $0!=1$.
+En general, elegir $n$ en orden se puede hacer de $N(N-1)\cdots(N-n+1)$ maneras, y cada grupo aparece $n!$ veces, una por cada orden. Al dividir queda la fórmula. El signo ! se llama **factorial**:
+:::anota
+$$\n{1}{4!}=\n{2}{4\cdot3\cdot2\cdot1}=\n{3}{24}$$
+1 arriba | se lee "cuatro factorial"
+2 abajo | multiplicas bajando de uno en uno hasta 1
+3 arriba | las maneras de poner en fila a cuatro personas
+:::
+Por convención, $0!=1$.
 
 **Por qué cada unidad sale con probabilidad $n/N$.** Cuenta las muestras que contienen a la casa A: ya está A, falta elegir a las otras $n-1$ entre las $N-1$ restantes. Entonces:
-$$\frac{\binom{N-1}{n-1}}{\binom Nn}=\frac{(N-1)!}{(n-1)!\,(N-n)!}\cdot\frac{n!\,(N-n)!}{N!}=\frac nN$$
+:::anota
+$$\frac{{\n{1}{\binom{N-1}{n-1}}}}{\n{2}{\binom Nn}}=\frac{(N-1)!}{(n-1)!\,(N-n)!}\cdot\frac{n!\,(N-n)!}{N!}=\n{3}{\frac nN}$$
+1 arriba | las muestras donde está A
+2 abajo | todas las muestras
+3 arriba | casi todo se cancela y queda esto
+:::
 Los $(N-n)!$ se cancelan. De $n!/(n-1)!$ queda $n$ y de $(N-1)!/N!$ queda $1/N$.
 
 **Y para una pareja.** Con A y B adentro, faltan $n-2$ entre $N-2$. El mismo cálculo da
-$$\frac{\binom{N-2}{n-2}}{\binom Nn}=\frac nN\cdot\frac{n-1}{N-1}$$
+:::anota
+$$\frac{{\n{1}{\binom{N-2}{n-2}}}}{\binom Nn}=\n{2}{\frac nN}\cdot\n{3}{\frac{n-1}{N-1}}$$
+1 arriba | las muestras donde están A y B
+2 abajo | A sale
+3 arriba | B sale, con un lugar y una casa menos
+:::
 
 ## Problemas
 ### Tres de seis
@@ -35,7 +64,11 @@ No es 6 por 3. Hay 6 opciones, luego 5, luego 4, y después se divide entre los 
 $6\cdot5\cdot4$ cuenta cada grupo varias veces. ¿Cuántas?
 :::
 :::solución
-$$\binom63=\frac{6\cdot5\cdot4}{3\cdot2\cdot1}=\frac{120}{6}=20$$
+:::anota
+$$\binom63=\frac{{\n{1}{6\cdot5\cdot4}}}{\n{2}{3\cdot2\cdot1}}=\frac{120}{6}=20$$
+1 arriba | tres casas, en orden
+2 abajo | cada grupo de 3 aparece en 6 órdenes
+:::
 :::
 ### Las dos juntas
 En ese pueblo de 6, sorteas 3. ¿Con qué probabilidad salen A y B a la vez?

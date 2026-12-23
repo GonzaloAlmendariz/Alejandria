@@ -11,7 +11,7 @@ formula: |
   lee | con ruido, ninguna medida sigue del todo a lo que mide.
 figura: validez
 confunde:
-  - [fiabilidad, "Una balanza que siempre marca dos kilos de más es fiable. No es válida."]
+  - [fiabilidad, "**\"Si siempre da lo mismo, mide bien.\"** Es falso. Una balanza que siempre marca dos kilos de más es fiable y no es válida."]
 ---
 ## La idea
 Quieres medir la **confianza en las instituciones** y preguntas si la persona votó en la última elección. Todos recuerdan bien si votaron, así que la respuesta es fiable. Pero en el Perú votar es obligatorio: la pregunta mide sobre todo quién puede pagar la multa o vive lejos.

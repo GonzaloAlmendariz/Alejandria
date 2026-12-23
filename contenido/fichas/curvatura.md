@@ -16,7 +16,7 @@ apuesta:
   o: ["Es cuatro veces mayor", "Es el doble", "No cambia"]
   x: "Cada dato suma su propia curvatura. El error estándar, uno entre la raíz, baja a la mitad."
 confunde:
-  - [maximo-curva, "La cumbre dice cuál es la estimación. La curvatura, qué tan precisa es."]
+  - [maximo-curva, "**\"Si el cerro es más alto, la estimación es más precisa.\"** Es falso. La altura sola no lo dice: importa lo angosto que es alrededor de la cumbre. La cumbre da la estimación, y la curvatura, su precisión."]
 ---
 ## Notación
 - $\ell(\theta)$ | **El logaritmo de la verosimilitud.** |
@@ -58,6 +58,8 @@ lee | la varianza es uno entre la información.
 Para una proporción, $1/\sqrt J=\sqrt{\hat p(1-\hat p)/n}$.
 
 ## Demostración
+**El plan.** El estimador es el lugar de una cumbre, y casi nunca tiene una fórmula para calcular su varianza. Pero cerca de ahí la pendiente del cerro es casi una recta, y la distancia hasta la cumbre es pendiente entre curvatura. La varianza de esa pendiente se conoce por el paso 1: es la curvatura promedio.
+
 ### 1. Segunda derivada
 Para un dato, $E[f'/f]=0$ para cualquier $\theta$, es decir, $\sum_y(\ln f)'f=0$. Deriva de nuevo con la regla del producto:
 :::anota

@@ -4,7 +4,13 @@ simbolos: ["w", "λ"]
 alias: [calibrar, raking, rake, posestratificación, postestratificación, iterative proportional fitting, ajuste a totales conocidos, estimador de regresión, GREG, poststratification, ajustar al censo, factores de expansión calibrados]
 preguntas: ["¿Cómo hago que mi muestra calce con el censo?", "¿Qué diferencia hay entre raking y posestratificación?", "¿Con qué variables conviene calibrar?"]
 respuesta: "Mueve los pesos lo menos posible hasta que la muestra reproduzca totales que ya conoces, como mujeres, jóvenes o matrícula."
-formula: '\sum_{i\in\mathcal S}w_ix_i=X,\quad w\text{ cerca de }d'
+formula: |
+  $$\n{1}{\sum_{i\in\mathcal S}}\n{2}{w_i}\n{3}{x_i}=\n{4}{X},\quad w\text{ cerca de }d$$
+  1 abajo | suma a todos los encuestados
+  2 arriba | el peso nuevo de cada uno
+  3 abajo | un 1 si es mujer, un 0 si no
+  4 arriba | cuántas mujeres dice el censo que hay
+  lee | los pesos suman lo que ya sabes de la población, y cambian lo menos posible.
 figura: calibracion
 calculadora: calibracion
 apuesta:
@@ -25,11 +31,29 @@ Cien encuestados de una población de 900. Son 60 mujeres y 30 jóvenes.
 - $\lambda'x_i$ | **La suma de cada multiplicador por su variable.** | $-\tfrac13$, una mujer mayor
 - $e_i$ | **Lo que $x$ no explica de $y$** en la persona $i$. |
 
+Así se arma el peso de una mujer mayor:
+:::anota
+$$w_i=\n{1}{9}\cdot\bigl(1+\n{2}{0\cdot1}+\n{3}{\bigl(-\tfrac13\bigr)\cdot1}+\n{4}{\tfrac23\cdot0}\bigr)=6$$
+1 abajo | su peso de diseño
+2 arriba | el multiplicador de todos: nada
+3 abajo | por ser mujer, un tercio menos
+4 arriba | no es joven: no se mueve
+:::
+
 ## Definición y supuestos
 **Calibrar** es buscar los pesos que cumplen
-$$\sum_{i\in\mathcal S}w_ix_i=X$$
+:::anota
+$$\n{1}{\sum_{i\in\mathcal S}w_ix_i}=\n{2}{X}$$
+1 abajo | lo que dice tu muestra, ya con pesos
+2 arriba | lo que dice el censo
+:::
 y que están lo más cerca posible de los del diseño. El método **lineal** mide la distancia con
-$$D(w)=\sum_{i\in\mathcal S}\frac{(w_i-d_i)^2}{d_i}$$
+:::anota
+$$D(w)=\sum_{i\in\mathcal S}\frac{\n{1}{(w_i-d_i)^2}}{\n{2}{d_i}}$$
+1 arriba | cuánto moviste cada peso, al cuadrado
+2 abajo | mover 3 importa menos si el peso ya era grande
+lee | una sola cifra que dice cuánto cambiaste los pesos en total.
+:::
 
 El **raking** mide la distancia de otra manera y da pesos siempre positivos. Se calcula calzando un total, después otro, y repitiendo. La **posestratificación** usa un solo juego de grupos que no se cruzan.
 
@@ -37,33 +61,70 @@ Se supone que los totales $X$ son correctos y miden lo mismo que tu pregunta, y 
 
 ## Teorema
 ### a. Los pesos más cercanos
-Si unos pesos de la forma $w_i=d_i(1+\lambda'x_i)$ cumplen los totales, son los que tienen menor $D$, y son los únicos.
+Si unos pesos de esta forma cumplen los totales, son los que tienen menor $D$, y son los únicos:
+:::anota
+$$w_i=\n{1}{d_i}(1+\n{2}{\lambda'x_i})$$
+1 abajo | el peso de antes
+2 arriba | sus correcciones, sumadas
+:::
 ### b. Con grupos que no se cruzan
-$$w_i=d_i\cdot\frac{N_h}{\widehat N_h}$$
+:::anota
+$$w_i=d_i\cdot\frac{\n{1}{N_h}}{\n{2}{\widehat N_h}}$$
+1 arriba | cuántos hay de verdad en el grupo
+2 abajo | cuántos dice tu muestra que hay
+:::
 $\widehat N_h$ es la suma de los $d_i$ del grupo.
 ### c. Solo queda lo que $x$ no explica
 Si escribes $y_i=\beta'x_i+e_i$, con cualquier $\beta$,
-$$\sum_{\mathcal S}w_iy_i-\sum_{\mathcal U}y_i=\sum_{\mathcal S}w_ie_i-\sum_{\mathcal U}e_i$$
+:::anota
+$$\n{1}{\sum_{\mathcal S}w_iy_i-\sum_{\mathcal U}y_i}=\n{2}{\sum_{\mathcal S}w_ie_i-\sum_{\mathcal U}e_i}$$
+1 arriba | tu error con lo que preguntas
+2 abajo | es el error con las sobras y nada más
+:::
 
 ## Demostración
 ### 1. Comparar con otros pesos
 Sean $v_i$ otros pesos que también cumplen los totales. Escribe $v_i-d_i=(v_i-w_i)+(w_i-d_i)$, eleva al cuadrado, divide entre $d_i$ y suma:
-$$D(v)=D(w)+\sum\frac{(v_i-w_i)^2}{d_i}+2\sum\frac{(v_i-w_i)(w_i-d_i)}{d_i}$$
+:::anota
+$$D(v)=\n{1}{D(w)}+\n{2}{\sum\frac{(v_i-w_i)^2}{d_i}}+\n{3}{2\sum\frac{(v_i-w_i)(w_i-d_i)}{d_i}}$$
+1 abajo | lo que se movieron los nuestros
+2 arriba | cuánto se apartan los otros de los nuestros
+3 abajo | el cruce: el paso 2 lo borra
+:::
 ### 2. El término cruzado es cero
 Como $w_i-d_i=d_i\lambda'x_i$, los $d_i$ se cancelan:
-$$\sum(v_i-w_i)\,\lambda'x_i=\lambda'\Bigl(\sum v_ix_i-\sum w_ix_i\Bigr)=\lambda'(X-X)=0$$
+:::anota
+$$\sum(v_i-w_i)\,\lambda'x_i=\lambda'\Bigl(\n{1}{\sum v_ix_i}-\n{2}{\sum w_ix_i}\Bigr)=0$$
+1 arriba | los otros pesos también dan $X$
+2 abajo | y los nuestros: $X-X$
+:::
 :::nota La misma idea de siempre
 Un cuadrado se parte en dos y el cruce desaparece. Pasó con entre y dentro, y volverá en la proyección.
 :::
 ### 3. El menor es $w$
-Queda $D(v)=D(w)+\sum(v_i-w_i)^2/d_i$. Lo que se suma nunca es negativo, y solo es cero si $v=w$. **Queda probado (a).**
+:::anota
+$$D(v)=D(w)+\n{1}{\sum\frac{(v_i-w_i)^2}{d_i}}$$
+1 arriba | nunca es negativo, y es cero solo si $v=w$
+:::
+Cualquier otro juego de pesos queda más lejos. **Queda probado (a).**
 ### 4. Un juego de grupos
-Con un indicador por grupo, $\lambda'x_i=\lambda_h$ es igual para todos los del grupo $h$. El total pide $(1+\lambda_h)\widehat N_h=N_h$, y de ahí sale el factor. **Queda probado (b).**
+Cada persona está en un solo grupo, así que recibe una sola corrección, $\lambda_h$. El total pide:
+:::anota
+$$\n{1}{(1+\lambda_h)}\,\n{2}{\widehat N_h}=N_h$$
+1 arriba | el mismo factor para todo el grupo
+2 abajo | lo que sumaban sus pesos
+:::
+Despeja el factor. **Queda probado (b).**
 :::usa estratos
 Dentro de cada grupo el promedio no cambia. Cambia cuánto pesa cada grupo.
 :::
 ### 5. Lo que $x$ explica sale exacto
-$\sum_{\mathcal S}w_iy_i=\beta'\sum_{\mathcal S}w_ix_i+\sum_{\mathcal S}w_ie_i$. El primer sumando es $\beta'X$, que es también lo que vale en la población. Al restar se cancela. **Queda probado (c).**
+:::anota
+$$\sum_{\mathcal S}w_iy_i=\n{1}{\beta'\sum_{\mathcal S}w_ix_i}+\n{2}{\sum_{\mathcal S}w_ie_i}$$
+1 arriba | vale $\beta'X$, igual que en la población: se cancela
+2 abajo | lo único que puede fallar
+:::
+**Queda probado (c).**
 :::cuenta Un caso extremo
 Si $y$ fuera exactamente una suma de efectos de sexo y edad, todos los $e_i$ serían cero y el total saldría sin error.
 :::
@@ -77,8 +138,19 @@ Con peso 9 para todos, la muestra representa 540 mujeres y 270 jóvenes. El cens
 | Mujeres encuestadas | 40 | 20 |
 
 Llama $g$, $m$ y $j$ a lo que se suma al peso de todos, de las mujeres y de los jóvenes:
-$$\begin{aligned}100g+60m+30j&=0\\60g+60m+20j&=-60\\30g+20m+30j&=120\end{aligned}$$
-La solución es $g=0$, $m=-3$, $j=6$. Los pesos quedan en 9 para hombres mayores, 15 para hombres jóvenes, 6 para mujeres mayores y 12 para mujeres jóvenes. Comprueba: $40\cdot6+20\cdot12=480$ y $10\cdot15+20\cdot12=390$.
+:::anota
+$$\begin{aligned}\n{1}{100g+60m+30j}&=0\\[16pt]\n{2}{60g+60m+20j}&=-60\\[16pt]\n{3}{30g+20m+30j}&=120\end{aligned}$$
+1 derecha | todos: ya sumaban 900, no cambia
+2 derecha | las 60 mujeres: de 540 a 480
+3 derecha | los 30 jóvenes: de 270 a 390
+:::
+La solución es $g=0$, $m=-3$, $j=6$. Los pesos quedan en 9 para hombres mayores, 15 para hombres jóvenes, 6 para mujeres mayores y 12 para mujeres jóvenes. Las mujeres ya calzan:
+:::anota
+$$\n{1}{40\cdot6}+20\cdot\n{2}{12}=480$$
+1 arriba | las mayores bajan de 9 a 6
+2 abajo | las jóvenes: 9, menos 3 y más 6
+:::
+Los jóvenes también: $10\cdot15+20\cdot12=390$.
 
 Con raking salen 8.67, 15.98, 6.25 y 11.51. Llega a los mismos totales con otra idea de distancia.
 
@@ -99,7 +171,11 @@ Al revés: la muestra tenía pocos hombres, así que cada uno debe pesar más.
 $20\cdot\dfrac{1500}{1200}$.
 :::
 :::solución
-$20\cdot1.25=25$.
+:::anota
+$$20\cdot\frac{\n{1}{1500}}{\n{2}{1200}}=25$$
+1 arriba | los hombres que hay
+2 abajo | los que representa tu muestra: faltan
+:::
 :::
 ### Un paso de raking
 Cien casos con peso 10: mujeres 40 en la sede A y 20 en la B; hombres 30 y 10. La población tiene 500 mujeres y 500 hombres. Después de calzar el sexo, ¿cuánto suman los pesos de la sede A? La población tiene ahí 600.
@@ -113,7 +189,11 @@ Ese es el total antes de ajustar.
 Las mujeres se multiplican por $\tfrac{500}{600}$ y los hombres por $\tfrac{500}{400}$.
 :::
 :::solución
-$400\cdot\tfrac56+300\cdot\tfrac54=333.3+375=708.3$.
+:::anota
+$$400\cdot\n{1}{\frac56}+300\cdot\n{2}{\frac54}=333.3+375=708.3$$
+1 arriba | mujeres: había 600 y son 500
+2 abajo | hombres: había 400 y son 500
+:::
 :::
 ### ¿Con qué calibrar?
 Encuesta sobre consumo de frutas. Tienes totales confiables de tres variables. ¿Cuál ayuda más?
@@ -147,7 +227,14 @@ Muestra que el método lineal puede dar pesos negativos y que la posestratificac
 Mira $1+\lambda'x_i$ cuando hay varias variables.
 :::
 :::solución
-En el método lineal, el factor es $1+\lambda_1x_1+\lambda_2x_2+\dots$. Si dos correcciones hacia abajo caen en la misma persona, por ejemplo $-0.6$ y $-0.7$, el factor es $-0.3$. En posestratificación el factor es $N_h/\widehat N_h$, cociente de dos números positivos. El raking multiplica factores positivos, así que tampoco da negativos.
+En el método lineal las correcciones se suman, y dos hacia abajo pueden caer en la misma persona:
+:::anota
+$$1+\n{1}{(-0.6)}+\n{2}{(-0.7)}=\n{3}{-0.3}$$
+1 arriba | por su sexo
+2 abajo | por su edad
+3 arriba | se quitó más de lo que había
+:::
+En posestratificación el factor es $N_h/\widehat N_h$, cociente de dos números positivos. El raking multiplica factores positivos, así que tampoco da negativos.
 :::
 
 ## Cuándo no vale
@@ -171,7 +258,12 @@ unique(round(weights(rk), 2))             # 8.67 15.98 6.25 11.51
 ```
 
 ## Para el informe
-"Los pesos se calibraron con raking a los totales de sexo, edad y región del censo. El efecto de diseño por ponderación es 1.11."
+:::anota
+"Los pesos se calibraron {1:con raking} a los totales de {2:sexo, edad y región} del censo. El efecto de diseño por ponderación es {3:1.11}."
+1 arriba | calzar un total, después otro, y repetir
+2 abajo | lo único que calza seguro
+3 arriba | cien casos valen como 90
+:::
 
 ## Dónde leerlo
 @lohr(8.6) trata posestratificación y raking. @lohr(4.2) presenta la regresión, que es el otro lado de la misma cuenta, y @lohr(4.4), la posestratificación en su caso más simple.

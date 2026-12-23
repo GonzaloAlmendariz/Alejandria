@@ -18,7 +18,7 @@ apuesta:
   o: ["Sí, la misma", Solo una parecida, "No, hacen falta los hogares"]
   x: "Sale idéntica si cada promedio pesa según su número de hogares."
 confunde:
-  - [covarianza, "La correlación no cambia si inviertes x e y. La pendiente sí."]
+  - [covarianza, "**\"Si $y$ sube $b$ cuando $x$ sube uno, entonces $x$ sube $1/b$ cuando $y$ sube uno.\"** Es falso, salvo que los puntos formen una recta exacta. La correlación no cambia si inviertes $x$ e $y$. La pendiente sí."]
   - [promedio-grupo, "El promedio por grupo puede tener cualquier forma. La recta lo resume en dos números."]
 ---
 ## Notación
@@ -82,6 +82,8 @@ $$R^2=1-\frac{\n{1}{\sum e_i^2}}{\n{2}{\sum(y_i-\bar y)^2}}=r^2$$
 :::
 
 ## Demostración
+**El plan.** Hay que elegir dos números a la vez, $a$ y $b$. Primero se ve que la recta pasa por el centro de los datos, y así solo queda $b$. Luego se completa un cuadrado, que da la mejor pendiente y también lo que sobra. Con ese sobrante se prueba lo demás.
+
 Llama $v_i=y_i-\bar y$. Las $u_i$ y las $v_i$ suman cero.
 ### 1. Paso por el centro
 Cualquier recta se puede escribir como $\bar y+c+b\,(x-\bar x)$. Su suma de errores es

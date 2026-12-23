@@ -4,7 +4,11 @@ simbolos: [A⁻¹, VIF]
 alias: [matriz inversa, inversa, inverse, solve, factor de inflación de varianza, vif, multicolinealidad, matriz invertible, deshacer una matriz]
 preguntas: ["¿Qué es la inversa de una matriz?", "¿Qué es el VIF?"]
 respuesta: "La matriz que deshace lo que hizo otra. Existe solo si nada quedó aplastado. Si casi se aplasta, sus números son enormes."
-formula: '\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}'
+formula: |
+  $$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{\n{1}{-1}}=\frac1{\n{2}{ad-bc}}\begin{pmatrix}\n{3}{d}&-b\\[14pt]-c&\n{3}{a}\end{pmatrix}$$
+  1 arriba | no es una potencia: quiere decir deshacer
+  2 abajo | el área: si es cero, no hay inversa
+  3 arriba | cambian de lugar
 figura: inversa
 calculadora: inversa
 confunde:
@@ -12,21 +16,40 @@ confunde:
 ---
 ## La idea
 Si $A$ mueve la hoja, $A^{-1}$ la devuelve a su lugar:
-$$A^{-1}A=AA^{-1}=I$$
+:::anota
+$$\n{1}{A^{-1}}\n{2}{A}=AA^{-1}=\n{3}{I}$$
+1 arriba | después, deshace
+2 abajo | primero, mueve
+3 arriba | todo quedó como estaba
+:::
 Con ella, $A\mathbf x=\mathbf b$ se resuelve como $\mathbf x=A^{-1}\mathbf b$. Existe cuando la hoja no quedó aplastada, es decir, con determinante distinto de cero.
 
-**Para deshacer dos movimientos,** se empieza por el último: $(AB)^{-1}=B^{-1}A^{-1}$. Como con los zapatos y las medias.
+**Para deshacer dos movimientos,** se empieza por el último, como con los zapatos y las medias:
+:::anota
+$$(AB)^{-1}=\n{1}{B^{-1}}\n{2}{A^{-1}}$$
+1 arriba | después, las medias
+2 abajo | primero, los zapatos
+:::
 
 **Cuando casi se aplasta.** Volver de una hoja muy delgada obliga a estirar muchísimo. Un cambio pequeño en $\mathbf b$ se vuelve enorme en $\mathbf x$. Eso les pasa a los coeficientes cuando dos variables dicen casi lo mismo.
 
 ## Demostración
 ### La fórmula de dos por dos
 Multiplica, fila por columna:
-$$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}$$
+:::anota
+$$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\begin{pmatrix}\n{1}{ad-bc}&0\\\n{2}{0}&ad-bc\end{pmatrix}$$
+1 arriba | el mismo número en la diagonal
+2 abajo | $cd-dc$: se cancela
+:::
 Dividido entre $ad-bc$, queda la identidad. En el otro orden sale lo mismo.
 ### El factor de inflación
 La varianza del primer coeficiente es $\sigma^2$ por la primera casilla de $(X'X)^{-1}$. Con dos variables sin su promedio, $X'X=\begin{pmatrix}s_1&c\\c&s_2\end{pmatrix}$, y por la fórmula esa casilla es
-$$\frac{s_2}{s_1s_2-c^2}=\frac1{s_1}\cdot\underbrace{\frac1{1-r^2}}_{\text{VIF}},\qquad r^2=\frac{c^2}{s_1s_2}$$
+:::anota
+$$\frac{s_2}{s_1s_2-c^2}=\frac1{\n{1}{s_1}}\cdot\n{2}{\frac1{1-r^2}}$$
+1 abajo | cuánto varía tu variable
+2 arriba | el VIF: 1 si no comparten nada
+:::
+Aquí $r^2=c^2/(s_1s_2)$, la correlación al cuadrado.
 Sin la otra variable sería $1/s_1$. El VIF es cuánto crece la varianza por compartir información.
 :::usa regresion-sombra
 Ahí se demuestra que la varianza de los coeficientes es $\sigma^2(X'X)^{-1}$.
@@ -40,8 +63,15 @@ Las ecuaciones de los tres hogares: $X'X=\begin{pmatrix}3&6\\6&14\end{pmatrix}$ 
 
 1. **Determinante:** $42-36=6$.
 1. **Inversa:** $\dfrac16\begin{pmatrix}14&-6\\-6&3\end{pmatrix}$.
-1. **Constante:** $(14\cdot24-6\cdot54)/6=(336-324)/6=2$.
-1. **Pendiente:** $(-6\cdot24+3\cdot54)/6=(-144+162)/6=3$.
+1. **Constante,** con la primera fila: $(336-324)/6=2$.
+1. **Pendiente,** con la segunda:
+
+:::anota
+$$\frac{\n{1}{-6\cdot24}+\n{2}{3\cdot54}}{\n{3}{6}}=3$$
+1 arriba | primera casilla por el 24
+2 arriba | segunda por el 54
+3 abajo | el determinante
+:::
 
 La casilla de la pendiente es $3/6=0.5$: su varianza es $0.5\,\sigma^2$, lo mismo que $\sigma^2/\sum u_i^2=\sigma^2/2$.
 
@@ -61,7 +91,11 @@ Falta dividir entre el determinante.
 El determinante es 10. Arriba a la izquierda va $d$.
 :::
 :::solución
-$3/10=0.3$.
+:::anota
+$$\frac{\n{1}{3}}{\n{2}{4\cdot3-1\cdot2}}=0.3$$
+1 arriba | la $d$ sube a este lugar
+2 abajo | el determinante, 10
+:::
 :::
 ### Inflación
 Dos variables tienen correlación de 0.8. ¿Por cuánto se multiplica el error estándar de cada coeficiente?
@@ -75,7 +109,11 @@ Ese es el VIF, que va con la varianza. Falta la raíz.
 $1/(1-0.64)$, y luego la raíz.
 :::
 :::solución
-$\sqrt{2.78}=1.67$.
+:::anota
+$$\sqrt{\frac1{1-\n{1}{0.8^2}}}=\sqrt{\n{2}{2.78}}=1.67$$
+1 abajo | lo que comparten: 0.64
+2 arriba | el VIF
+:::
 :::
 ### ¿Cuál no tiene inversa?
 :::opciones
@@ -87,7 +125,11 @@ $\sqrt{2.78}=1.67$.
 Busca un determinante cero.
 :::
 :::solución
-$2\cdot2-4\cdot1=0$.
+:::anota
+$$\n{1}{2\cdot2}-\n{2}{4\cdot1}=0$$
+1 arriba | una diagonal
+2 abajo | la otra: iguales, se aplastó
+:::
 :::
 
 ## Cuándo no vale

@@ -13,7 +13,7 @@ formula: |
   lee | a los síes que oíste, quítales los de la moneda y duplica lo que queda.
 figura: sensible
 confunde:
-  - [sorteo, "En un experimento se sortea el programa. Aquí se sortea la pregunta."]
+  - [sorteo, "**\"Si la respuesta lleva azar, el resultado no sirve.\"** Es falso. No sirve para saber de una persona, pero las probabilidades de la moneda se conocen y se descuentan en el grupo. Aquí se sortea la pregunta, y en un experimento, el programa."]
 ---
 ## La idea
 **La moneda.** Pides a la persona que lance una moneda sin mostrarte. Si sale cara, contesta la verdad. Si sale sello, la lanza otra vez y dice que sí con cara y que no con sello.

@@ -50,4 +50,8 @@ assert [round(m, 1) for m in medias] == [12.5, 17.1, 25.2, 31.7]
 assert [sum(v < 16 for v in a) for a in G] == [158, 98, 6, 0]
 assert round(sum(medias) / 4, 1) == 21.6 and round(sum(w * m for w, m in zip((0.4, 0.4, 0.1, 0.1), medias)), 1) == 17.5
 assert (round(100 * 158 / 225), round(100 * 158 / 262), round(100 * 158 / 900), round(100 * 262 / 900)) == (70, 60, 18, 29)
+# Los números de las notas a mano.
+assert F(225, 900) * F(158, 225) == F(158, 900) and F(9, 10) * 40 == 36 and F(1, 10) * 960 == 96 and round(36 / 132, 2) == 0.27
+assert round(98 / 262, 3) == 0.374 and F(20, 100) * 40 == 8 and F(50, 100) * 60 == 30 and round(8 / 38, 2) == 0.21
+assert 3 * 9 + 0 + 3 * 9 == 54 and F(16 + 36, 2) + F(9 + 9, 2) == 35 and F(500 - 380, 500) == F(24, 100) and round(1 - 0.6**3, 3) == 0.784
 print("Capítulo 2: reglas, tablas y problemas, sin diferencias.")

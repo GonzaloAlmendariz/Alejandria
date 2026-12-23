@@ -4,7 +4,11 @@ simbolos: ["Σ xᵢ/πᵢ"]
 alias: [método del cubo, muestreo equilibrado, muestra balanceada, muestreo balanceado, balanced sampling, cube method, deville tillé, samplecube, fase de vuelo, fase de aterrizaje]
 preguntas: ["¿Cómo sorteo aulas que calcen por turno, ciclo y tamaño a la vez?", "¿Qué es el muestreo equilibrado que usa la ENDES?"]
 respuesta: "Sortea entre todas las muestras posibles, pero caminando solo por donde los totales que ya conoces salen bien."
-formula: '\sum_{i\in\mathcal S}\frac{x_i}{\pi_i}=\sum_{i=1}^Nx_i'
+formula: |
+  $$\n{1}{\sum_{i\in\mathcal S}\frac{x_i}{\pi_i}}=\n{2}{\sum_{i=1}^Nx_i}$$
+  1 arriba | la matrícula total que estimas con las aulas que salieron
+  2 abajo | la matrícula total del registro, que ya conoces
+  lee | elige solo entre las muestras que aciertan en lo que ya sabes.
 figura: cubo
 apuesta:
   p: "Conoces la matrícula de todas las aulas. ¿Por qué no elegir a mano la muestra que mejor calza con el total?"
@@ -16,6 +20,12 @@ confunde:
 ---
 ## Notación
 Tres aulas de 10, 20 y 30 alumnos, cada una con probabilidad $\tfrac12$.
+:::anota
+$$s=(\n{1}{1},\n{2}{1},\n{3}{0})$$
+1 arriba | el aula de 10 sale
+2 abajo | la de 20 también
+3 arriba | la de 30 no
+:::
 - $\pi$ | **Las probabilidades que fijas,** $(\pi_1,\dots,\pi_N)$. Es un punto dentro del cubo. | $(\tfrac12,\tfrac12,\tfrac12)$
 - $s$ | **Una muestra,** $(s_1,\dots,s_N)$, con 1 si sale y 0 si no. Es una esquina. | $(1,1,0)$
 - $x_i$ | **Lo que ya conoces** de cada unidad, antes de sortear. | $10,20,30$
@@ -25,7 +35,13 @@ Tres aulas de 10, 20 y 30 alumnos, cada una con probabilidad $\tfrac12$.
 
 ## Definición y supuestos
 Una muestra está **equilibrada** en $x$ si el total estimado es exacto:
-$$\sum_{i=1}^Na_i\,s_i=\sum_{i=1}^Nx_i$$
+:::anota
+$$\sum_{i=1}^N\n{1}{a_i}\,\n{2}{s_i}=\n{3}{\sum_{i=1}^Nx_i}$$
+1 arriba | lo que aporta el aula si sale: sus alumnos entre su probabilidad
+2 abajo | 1 si sale, 0 si no
+3 arriba | todos los alumnos del registro
+lee | lo que suman las aulas que salieron es justo el total que ya conocías.
+:::
 Cada condición es una ecuación con las $s_i$ como incógnitas. Es un plano que corta el cubo, y pasa por $\pi$, porque $\sum a_i\pi_i=\sum x_i$.
 
 **El método.** Empieza en $\pi$ y repite:
@@ -38,16 +54,31 @@ Hace falta conocer $x$ de **todas** las unidades antes del sorteo.
 
 ## Teorema
 ### a. Respeta las probabilidades
-$$E(s_i)=\pi_i$$
+:::anota
+$$\n{1}{E(s_i)}=\n{2}{\pi_i}$$
+1 arriba | qué tan seguido termina saliendo
+2 abajo | lo que le prometiste al empezar
+:::
 ### b. Respeta el equilibrio
-En todo el vuelo se cumple $\sum_ia_i\,s_i=\sum_ix_i$.
+En todo el vuelo se cumple
+:::anota
+$$\n{1}{\sum_ia_i\,s_i}=\n{2}{\sum_ix_i}$$
+1 arriba | el total estimado, en cada punto del camino
+2 abajo | el que ya conoces
+:::
 ### c. Queda poco por aterrizar
 Al terminar el vuelo, hay a lo más $K$ coordenadas que no son 0 ni 1.
 
 ## Demostración
 ### 1. Un paso no mueve el promedio
 Estás en un punto $q$. Vas a $q+\lambda_1u$ con probabilidad $\tfrac{\lambda_2}{\lambda_1+\lambda_2}$ y a $q-\lambda_2u$ con $\tfrac{\lambda_1}{\lambda_1+\lambda_2}$. La posición esperada es
-$$q+\frac{\lambda_1\lambda_2-\lambda_2\lambda_1}{\lambda_1+\lambda_2}\,u=q$$
+:::anota
+$$\n{1}{\frac{\lambda_2}{\lambda_1+\lambda_2}}(q+\n{2}{\lambda_1u})+\n{3}{\frac{\lambda_1}{\lambda_1+\lambda_2}}(q-\lambda_2u)=\n{4}{q}$$
+1 arriba | si el otro lado está lejos, vas más seguido a este
+2 abajo | cuánto avanzas
+3 arriba | la distancia de un lado es la probabilidad del otro
+4 abajo | $\lambda_1\lambda_2$ entra sumando y restando: se cancela
+:::
 :::usa esperanza
 Cada destino por su probabilidad.
 :::
@@ -60,18 +91,38 @@ Después de cada paso, la posición esperada es donde estabas. Entonces la esper
 El promedio de los promedios condicionales, paso a paso.
 :::
 ### 3. El total no cambia
-Al caminar $\lambda u$, el total estimado cambia en $\lambda\sum_ia_iu_i$, y elegiste $u$ para que eso sea cero. Como al empezar era exacto, lo sigue siendo. **Queda probado (b).**
+Al caminar $\lambda u$ desde $q$, el total estimado pasa a ser
+:::anota
+$$\sum_ia_i(q_i+\lambda u_i)=\n{1}{\sum_ia_iq_i}+\lambda\,\n{2}{\sum_ia_iu_i}$$
+1 arriba | el que tenías
+2 abajo | elegiste $u$ para que esto sea cero
+:::
+
+Al empezar era exacto y lo sigue siendo. **Queda probado (b).**
 :::cuenta En las tres aulas
 $20\cdot1+40\cdot1+60\cdot(-1)=0$.
 :::
 ### 4. Cuándo se acaban las direcciones
-Supón que quedan $m$ coordenadas libres. Buscas $m$ números que cumplan $K$ ecuaciones iguales a cero. Si $m>K$ hay más incógnitas que ecuaciones, y siempre existe una solución que no es toda ceros: se puede seguir volando. El vuelo solo para cuando $m\le K$. Cada paso decide al menos una coordenada, así que termina. **Queda probado (c).**
+Supón que quedan $m$ coordenadas libres. Buscas $m$ números que cumplan $K$ ecuaciones iguales a cero.
+:::anota
+$$\n{1}{m}>\n{2}{K}$$
+1 arriba | aulas todavía en duda
+2 abajo | condiciones que pediste
+:::
+Mientras sea así, hay más incógnitas que ecuaciones y siempre existe una solución que no es toda ceros: se puede seguir volando. El vuelo solo para cuando $m\le K$. Cada paso decide al menos una coordenada, así que termina. **Queda probado (c).**
 :::nota Lo que se usa aquí
 Que un sistema con más incógnitas que ecuaciones, igualado a cero, tiene soluciones distintas de cero. Se demuestra en [[nucleo|núcleo]], capítulo 16.
 :::
 
 ## Un ejemplo resuelto
-En las tres aulas la condición es $20s_1+40s_2+60s_3=60$. Corta al cubo en un cuadrilátero con cuatro puntas:
+En las tres aulas, la condición es
+:::anota
+$$\n{1}{20}\,s_1+40\,s_2+60\,s_3=\n{2}{60}$$
+1 arriba | 10 alumnos entre un medio
+2 abajo | $10+20+30$, los alumnos que hay
+:::
+
+Corta al cubo en un cuadrilátero con cuatro puntas:
 
 | Punta | Qué significa | Total estimado |
 |---|---|---|
@@ -82,7 +133,14 @@ En las tres aulas la condición es $20s_1+40s_2+60s_3=60$. Corta al cubo en un c
 
 Aterrizar en $(0,1,\tfrac13)$ es sortear el aula de 30 con probabilidad un tercio. Si sale, el total estimado es 100; si no, 40.
 
-Con una moneda por aula, el error estándar del total es $\sqrt{10^2+20^2+30^2}=37.4$. Con el cubo queda cerca de 21. Con tres aulas aterrizar pesa mucho. Con más aulas pesa cada vez menos.
+Con una moneda por aula, el error estándar del total es
+:::anota
+$$\sqrt{\n{1}{10^2}+20^2+30^2}=\n{2}{37.4}$$
+1 arriba | el aula de 10 aporta 0 o 20: siempre falla por 10
+2 abajo | alumnos, de un total de 60
+:::
+
+Con el cubo queda cerca de 21. Con tres aulas aterrizar pesa mucho. Con más aulas pesa cada vez menos.
 
 :::nota En una encuesta real
 La ficha técnica de la ENDES dice que usa muestreo equilibrado, "conocido también como el método del cubo", con niños menores de 5 años y mujeres en edad fértil entre sus variables.
@@ -101,7 +159,12 @@ Esos son los alumnos de la muestra. Cada uno pesa 2.
 Cada alumno pesa $1/\pi=2$.
 :::
 :::solución
-$2\cdot(15+45)=120=15+25+35+45$. También lo está la de 25 y 35.
+:::anota
+$$\n{1}{2\cdot(15+45)}=120=\n{2}{15+25+35+45}$$
+1 arriba | cada alumno que salió habla por dos
+2 abajo | todos los que hay
+:::
+También lo está la de 25 y 35.
 :::
 ### Un paso del vuelo
 Estás en $(1,\tfrac14,\tfrac12)$, con las aulas de 10, 20 y 30. La dirección es $(0,3,-2)$. Hacia un lado llegas a $(1,1,0)$ y hacia el otro a $(1,0,\tfrac23)$. ¿Con qué probabilidad vas al primero?
@@ -118,7 +181,11 @@ Solo si las dos distancias fueran iguales.
 Las distancias son $\lambda_1=\tfrac14$ y $\lambda_2=\tfrac1{12}$.
 :::
 :::solución
-$\dfrac{1/12}{1/4+1/12}=\dfrac{1/12}{1/3}=\dfrac14$.
+:::anota
+$$\frac{\n{1}{1/12}}{\n{2}{1/4+1/12}}=\frac{1/12}{1/3}=\frac14$$
+1 arriba | la distancia al otro lado
+2 abajo | las dos distancias juntas
+:::
 :::
 ### El corte de tamaño fijo
 Tres aulas iguales, con probabilidad $\tfrac23$ cada una, y la única condición es que salgan dos. ¿Qué figura es el corte y cuántas veces hay que aterrizar?
@@ -161,6 +228,12 @@ $a_i$ vale 1 para las del estrato y 0 para las demás. La condición dice que $\
 - **Equilibrar por algo que no va con lo que mides** no mejora nada.
 - **La falta de respuesta rompe el equilibrio** que lograste. Suele hacer falta [[calibracion|calibrar]] después, con las mismas variables.
 
+:::anota
+$$\n{1}{N}=5\text{ aulas},\quad\n{2}{K}=4\text{ condiciones}$$
+1 arriba | pocas aulas
+2 abajo | un paso de vuelo y hasta cuatro por aterrizar
+:::
+
 ## En R
 ```r
 library(sampling)
@@ -172,7 +245,11 @@ rbind(estimado = colSums((X / pik)[s > 0.5, ]), real = colSums(X))
 ```
 
 ## Para el informe
-"Las aulas se seleccionaron con muestreo equilibrado (método del cubo), con probabilidad proporcional a la matrícula y equilibrio por turno y ciclo."
+:::anota
+"Las aulas se seleccionaron con muestreo equilibrado (método del cubo), con {1:probabilidad proporcional a la matrícula} y {2:equilibrio por turno y ciclo}."
+1 arriba | esto va en los pesos
+2 abajo | la muestra calza con el registro en estas dos cosas
+:::
 
 ## Dónde leerlo
 - Deville y Tillé (2004), <i lang="en">Efficient balanced sampling: the cube method</i>.

@@ -4,14 +4,23 @@ simbolos: [F]
 alias: [instrumento débil, weak instruments, primera etapa débil, f mayor que 10, anderson rubin, estadístico f, regla de 10]
 preguntas: ["¿Mi instrumento es débil?", "¿Basta con que F sea mayor que 10?"]
 respuesta: "Si el empujón es chico, divides entre un número cercano a cero. El resultado salta, y el intervalo habitual no lo avisa."
-formula: 'F=\Bigl(\frac{\hat\pi}{\text{EE}(\hat\pi)}\Bigr)^2'
+formula: |
+  $$F=\Bigl(\frac{\n{1}{\hat\pi}}{\n{2}{\text{EE}(\hat\pi)}}\Bigr)^2$$
+  1 arriba | cuánto empuja el instrumento
+  2 abajo | cuánto tiembla esa medida
 figura: debil
 calculadora: debil
 confunde:
   - [iv, "Allá la duda es si hay otra puerta. Aquí, si el empujón es bastante fuerte."]
 ---
 ## La idea
-El estimador es un cociente, $\hat\rho/\hat\pi$. Si $\hat\pi$ está cerca de cero, un poco de azar abajo cambia todo: 10 entre 0.05 es 200, y 10 entre 0.02 es 500.
+El estimador es un cociente, $\hat\rho/\hat\pi$. Si $\hat\pi$ está cerca de cero, un poco de azar abajo cambia todo:
+:::anota
+$$\frac{10}{\n{1}{0.05}}=200\qquad\frac{10}{\n{2}{0.02}}=\n{3}{500}$$
+1 abajo | un empujón chico
+2 abajo | otra muestra: apenas 0.03 menos
+3 arriba | más del doble
+:::
 
 Pasan tres cosas:
 - **La distribución deja de ser una campana.** Tiene colas largas, y a veces dos jorobas.
@@ -30,7 +39,14 @@ El vale sube la participación en 0.08, con error de 0.025. El ingreso sube 12 s
 - **Cociente:** $12/0.08=150$. El mismo de un instrumento fuerte.
 - **F:** $(0.08/0.025)^2=10.2$. Pasa la regla vieja.
 - **Error aproximado:** $5/0.08=62.5$. Con 1.96: de 28 a 272.
-- **Con la corrección de 1.75:** $150\pm214$. Contiene el cero.
+- **Con la corrección de 1.75,** el intervalo contiene el cero.
+
+:::anota
+$$150\pm\n{1}{1.75}\cdot\n{2}{1.96\cdot62.5}=\n{3}{-64\text{ a }364}$$
+1 arriba | la corrección, con $F$ cerca de 10
+2 abajo | el margen de siempre
+3 arriba | ya no se sabe ni el signo
+:::
 
 El primer intervalo se podía publicar. El segundo dice que no se sabe.
 
@@ -47,7 +63,11 @@ Ese es el cociente t. Falta elevarlo al cuadrado.
 $(0.12/0.03)^2$.
 :::
 :::solución
-$4^2=16$.
+:::anota
+$$\Bigl(\frac{\n{1}{0.12}}{\n{2}{0.03}}\Bigr)^2=4^2=16$$
+1 arriba | el empujón
+2 abajo | su error
+:::
 :::
 ### ¿Más datos ayudan?
 Tienes $F=9$ con 1000 personas. ¿Con cuántas llegarías a $F=36$, si el empujón es el mismo?
@@ -80,7 +100,11 @@ AR.test(ivmodel(Y = base$ingreso, D = base$capacitado, Z = base$vale))
 ```
 
 ## Para el informe
-"El F de la primera etapa es de 10.2. Dado que el instrumento es débil, se reporta el intervalo de Anderson-Rubin."
+:::anota
+"El F de la primera etapa es de {1:10.2}. Dado que el instrumento es débil, se reporta el {2:intervalo de Anderson-Rubin}."
+1 arriba | 0.08 entre 0.025, al cuadrado
+2 abajo | vale aunque el empujón sea chico
+:::
 
 ## Dónde leerlo
 Lee, McCrary, Moreira y Porter (2022), sobre <a href="https://www.nber.org/papers/w29124" target="_blank" rel="noreferrer">qué tan grande debe ser F</a>, en inglés.

@@ -16,7 +16,7 @@ apuesta:
   o: ["50 manzanas con 9 encuestas", "31 manzanas con 20 encuestas", "Son iguales, cuestan lo mismo"]
   x: "Las 450 encuestas del primer plan valen por 250 independientes. Las 620 del segundo, por 214."
 confunde:
-  - [cuantos-manzana, "Es la ficha para usarla en campo. Aquí se demuestra y se ve cuánto cuesta apartarse."]
+  - [cuantos-manzana, "**\"Si dos planes cuestan lo mismo, el de más encuestas da más precisión.\"** Es falso si las encuestas de más son de vecinos parecidos: aquí, 450 encuestas valen más que 620. La otra ficha sirve para usarlo en campo. En esta se demuestra."]
 ---
 ## Notación
 - $c_1$ | **Llegar a una manzana.** | 90 soles
@@ -61,6 +61,8 @@ $$\frac12\Bigl(\n{1}{k}+\n{2}{\frac1k}\Bigr)$$
 :::
 
 ## Demostración
+**El plan.** El costo y el parecido entre vecinos aparecen multiplicados, y así no se ve qué pasa al cambiar $b$. Al abrir el producto queda una parte fija, otra que baja con $b$ y otra que sube. El óptimo está donde las dos pendientes se compensan. (c) parte de ahí y mide cuánto cuesta alejarse.
+
 ### 1. Descomposición en sumandos
 Abre el producto y divide entre $b$:
 :::anota

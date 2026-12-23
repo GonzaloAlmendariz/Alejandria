@@ -16,7 +16,7 @@ apuesta:
   o: ["Muy empinada", "Muy alta", "Plana"]
   x: "Donde hay mucha gente, avanzar un poco acumula mucho. La altura de una es la pendiente de la otra."
 confunde:
-  - [altura-prob, "Allá se lee un tramo como área. Aquí se guarda esa área, desde el comienzo, en otra curva."]
+  - [altura-prob, "**\"Donde la acumulada está más alta hay más gente.\"** Es falso. Hay más gente donde sube más rápido. Que esté alta indica que la mayor parte quedó por debajo. La otra ficha lee un tramo como área. Aquí esa área se guarda en otra curva."]
 ---
 ## Notación
 - $f(x)$ | **La densidad.** | $2x$ entre 0 y 1
@@ -70,6 +70,8 @@ $$\n{1}{\text{EE}(\hat q_p)}\approx\frac{\n{2}{\sqrt{p(1-p)/n}}}{\n{3}{f(q_p)}}$
 :::
 
 ## Demostración
+**El plan.** La acumulada guarda áreas, así que un tramo es una resta y su pendiente es la altura de la densidad. Para (c) se lee la curva al revés. En (d), el error de un percentil es difícil de calcular, y el de una proporción ya se conoce: se parte de ese y se pasa al otro eje con la pendiente.
+
 ### 1. Resta de acumuladas
 Lo que queda hasta $b$ es lo que queda hasta $a$ más lo que hay entre los dos. Despeja. **Queda probado (a).**
 ### 2. Derivada de la acumulada

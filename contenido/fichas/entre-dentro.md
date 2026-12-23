@@ -4,7 +4,10 @@ simbolos: ["V(Y|G)", "E[V(Y|G)]", SSB, SSW]
 alias: [ley de la varianza total, varianza total, descomposición de la varianza, ANOVA, análisis de varianza, varianza entre grupos, varianza dentro de grupos, law of total variance]
 preguntas: ["¿Las diferencias están entre las aulas o dentro de ellas?", "¿Cuánto explica el grupo?"]
 respuesta: "Lo que varía una población se parte en dos: cuánto difieren los grupos entre sí y cuánto difieren las personas dentro de cada grupo."
-formula: 'V(Y)=\underbrace{E\bigl[V(Y\mid G)\bigr]}_{\text{dentro}}+\underbrace{V\bigl[E(Y\mid G)\bigr]}_{\text{entre}}'
+formula: |
+  $$V(Y)=\underbrace{E\bigl[\n{1}{V(Y\mid G)}\bigr]}_{\text{dentro}}+\underbrace{V\bigl[\n{2}{E(Y\mid G)}\bigr]}_{\text{entre}}$$
+  1 arriba | cuánto difieren las personas de un mismo grupo
+  2 arriba | el promedio de cada grupo
 figura: entre-dentro
 apuesta:
   p: "Vas a sortear unas pocas aulas completas. ¿Cuándo te conviene más?"
@@ -15,6 +18,14 @@ confunde:
   - [icc, "La correlación intraclase resume las dos partes en un solo número."]
 ---
 ## Notación
+Cuando hay grupos, cada dato lleva dos números de sitio:
+:::anota
+$$y_{\n{1}{g}\n{2}{j}}\qquad\qquad\bar y_{\n{3}{g}}$$
+1 abajo | en qué barrio está
+2 arriba | qué casa es, dentro del barrio
+3 abajo | promedio del barrio: ya no hay casa
+:::
+
 El pueblo sigue dividido en dos barrios: abajo A y B, con 2 y 4; arriba C y D, con 6 y 8.
 - $g$ | **Un grupo.** Hay varios y no se pisan. | abajo, arriba
 - $N_g$ | **Cuántas unidades tiene.** | $2$ y $2$
@@ -25,8 +36,13 @@ El pueblo sigue dividido en dos barrios: abajo A y B, con 2 y 4; arriba C y D, c
 - $\text{SSW},\;\text{SSB}$ | **Sumas de cuadrados dentro y entre.** Son las siglas en inglés, que también salen en R y en Lohr. | $4$ y $16$
 
 ## Definición y supuestos
-La distancia de una persona al promedio general se puede recorrer en dos tramos: de la persona al promedio de su grupo, y de ahí al promedio general.
-$$y_{gj}-\bar y_{\mathcal U}=(y_{gj}-\bar y_g)+(\bar y_g-\bar y_{\mathcal U})$$
+La distancia de una persona al promedio general se puede recorrer en dos tramos:
+:::anota
+$$\n{1}{y_{gj}-\bar y_{\mathcal U}}=\n{2}{(y_{gj}-\bar y_g)}+\n{3}{(\bar y_g-\bar y_{\mathcal U})}$$
+1 arriba | de la persona al promedio de todos
+2 abajo | de la persona a su grupo
+3 arriba | del grupo al promedio de todos
+:::
 Lo sorprendente es que, al elevar al cuadrado y sumar, los tramos no se mezclan.
 
 Solo se supone que cada unidad está en un grupo y en uno solo. No importa el tamaño de los grupos ni la forma de los datos.
@@ -37,17 +53,29 @@ $$-3=-1+(-2)$$
 
 ## Teorema
 ### a. Con sumas de cuadrados
-$$\begin{aligned}&\sum_g\sum_j(y_{gj}-\bar y_{\mathcal U})^2\\&\quad=\sum_g\sum_j(y_{gj}-\bar y_g)^2\\&\qquad+\sum_gN_g(\bar y_g-\bar y_{\mathcal U})^2\end{aligned}$$
+:::anota
+$$\begin{aligned}&\n{1}{\sum_g\sum_j(y_{gj}-\bar y_{\mathcal U})^2}=\\[4pt]&\quad\sum_g\sum_j(y_{gj}-\bar y_g)^2\\[4pt]&\quad+\n{2}{\sum_gN_g(\bar y_g-\bar y_{\mathcal U})^2}\end{aligned}$$
+1 arriba | todo: cada persona contra el promedio general
+2 abajo | entre: los grupos; el renglón de arriba es lo de dentro
+:::
 ### b. Con una variable aleatoria
-$$\begin{aligned}V(Y)&=E\bigl[V(Y\mid G)\bigr]\\&\quad+V\bigl[E(Y\mid G)\bigr]\end{aligned}$$
+:::anota
+$$\begin{aligned}V(Y)&=\n{1}{E\bigl[V(Y\mid G)\bigr]}\\&\quad+\n{2}{V\bigl[E(Y\mid G)\bigr]}\end{aligned}$$
+1 arriba | dentro: la varianza de un grupo típico
+2 abajo | entre: cuánto varían los promedios
+:::
 ### c. Partir más fino
 Si divides los grupos en otros más chicos, la parte de entre no baja y la de dentro no sube.
 
 ## Demostración
 ### 1. Abrir el cuadrado
 Con los dos tramos de la definición, el cuadrado tiene tres partes. La del medio, dentro de un grupo $g$, es
-$$2(\bar y_g-\bar y_{\mathcal U})\sum_j(y_{gj}-\bar y_g)=0$$
-porque $\bar y_g-\bar y_{\mathcal U}$ no depende de $j$, y las distancias al promedio del propio grupo suman cero.
+:::anota
+$$\n{1}{2(\bar y_g-\bar y_{\mathcal U})}{\n{2}{\sum_j(y_{gj}-\bar y_g)}}=0$$
+1 arriba | igual para todos los del grupo: sale
+2 abajo | suma cero, como siempre
+:::
+Por eso los dos tramos no se mezclan.
 :::usa sumatorias
 Una constante sale de la suma, y las distancias a la media suman cero.
 :::
@@ -65,9 +93,17 @@ Entre: $2\cdot4+2\cdot4=16$.
 :::
 ### 3. La misma cuenta con esperanzas
 Llama $m(G)=E(Y\mid G)$ y $R=Y-m(G)$. Entonces $Y=m(G)+R$ y, por la ficha anterior, las dos partes tienen covarianza cero:
-$$V(Y)=V\bigl[m(G)\bigr]+V(R)$$
+:::anota
+$$V(Y)=\n{1}{V\bigl[m(G)\bigr]}+\n{2}{V(R)}$$
+1 arriba | entre: ya está
+2 abajo | falta ver que esto es la parte de dentro
+:::
 Falta ver que $V(R)$ es la parte de dentro. Como $E(R\mid G)=0$, su varianza es $E(R^2)$, y promediando primero por grupo:
-$$E(R^2)=E\bigl[E(R^2\mid G)\bigr]=E\bigl[V(Y\mid G)\bigr]$$
+:::anota
+$$E(R^2)=E\bigl[\n{1}{E(R^2\mid G)}\bigr]=E\bigl[\n{2}{V(Y\mid G)}\bigr]$$
+1 arriba | primero promedias dentro de cada grupo
+2 abajo | eso es la varianza del grupo
+:::
 **Queda probado (b).**
 :::usa promedio-grupo
 Lo que sobra al quitar el promedio del grupo no tiene covarianza con nada que dependa del grupo.
@@ -91,9 +127,17 @@ Tres aulas de tres alumnos tienen estas notas: 10, 12 y 14; 13, 15 y 17; 16, 18 
 **Los promedios.** Por aula, 12, 15 y 18. En total, 15.
 
 **Dentro.** En cada aula las distancias son −2, 0 y 2, con cuadrados que suman 8.
-$$\text{SSW}=8+8+8=24$$
+:::anota
+$$\n{1}{\text{SSW}}=\n{2}{8+8+8}=24$$
+1 arriba | W de <i>within</i>, dentro
+2 abajo | un 8 por aula
+:::
 **Entre.** Las distancias de los promedios son −3, 0 y 3.
-$$\text{SSB}=3\cdot9+3\cdot0+3\cdot9=54$$
+:::anota
+$$\n{1}{\text{SSB}}=\n{2}{3\cdot9}+3\cdot0+3\cdot9=54$$
+1 arriba | B de <i>between</i>, entre
+2 abajo | tres alumnos, a 3 puntos del total
+:::
 **El total** es $24+54=78$, y la parte de entre es $54/78\approx69$ %.
 :::nota Compruébalo
 Suma directamente los nueve cuadrados de las distancias a 15: $25+9+1+4+0+4+1+9+25=78$.
@@ -118,7 +162,11 @@ La distancia de cada promedio al general es 3, no 6. Y es la varianza de los pro
 El promedio general es 23. Usa (b).
 :::
 :::solución
-Dentro: $\tfrac12(16+36)=26$. Entre: $\tfrac12(9+9)=9$. Total, 35.
+:::anota
+$$\n{1}{\tfrac12(16+36)}+\n{2}{\tfrac12(9+9)}=35$$
+1 arriba | dentro: el promedio de las dos varianzas
+2 abajo | entre: cada promedio está a 3 del general
+:::
 :::
 ### Cuánto dice el aula
 En una escuela, la suma total de cuadrados de las notas es 500 y la de dentro de las aulas, 380. ¿Qué proporción está entre aulas?
@@ -135,7 +183,12 @@ Dividiste entre la parte de dentro. Va el total.
 Lo que no está dentro está entre.
 :::
 :::solución
-$(500-380)/500=0.24$. En una regresión, este número es el $R^2$ de predecir la nota con el aula.
+:::anota
+$$\frac{\n{1}{500-380}}{\n{2}{500}}=0.24$$
+1 arriba | lo que no está dentro
+2 abajo | todo
+:::
+En una regresión, este número es el $R^2$ de predecir la nota con el aula.
 :::
 ### ¿Para qué sirve cada una?
 Puedes usar los distritos de dos maneras: sortear hogares dentro de todos, o sortear unos pocos distritos y entrevistarlos completos. Los distritos son muy distintos entre sí. ¿Qué conviene?
@@ -157,7 +210,11 @@ Suma y resta $E(Y\mid G)$ y usa que lo que sobra no tiene covarianza con el grup
 :::
 :::solución
 Con $R=Y-E(Y\mid G)$ y $d(G)=E(Y\mid G)-h(G)$:
-$$E\bigl[(R+d(G))^2\bigr]=E(R^2)+E\bigl[d(G)^2\bigr]$$
+:::anota
+$$E\bigl[(R+d(G))^2\bigr]=\n{1}{E(R^2)}+\n{2}{E\bigl[d(G)^2\bigr]}$$
+1 arriba | lo que no puedes adivinar con el grupo
+2 abajo | lo que fallas por no usar el promedio
+:::
 porque $E[R\,d(G)]=0$. El segundo término se hace cero con $h(G)=E(Y\mid G)$, y lo que queda es la varianza de dentro. Por eso una regresión busca promedios condicionales.
 :::
 
@@ -173,7 +230,13 @@ anova(lm(nota ~ aula))[["Sum Sq"]]   # 54 entre, 24 dentro
 ```
 
 ## Para el informe
-"El 69 % de la variación de las notas está entre aulas y el 31 % dentro de ellas." Di cuántos grupos hay y de qué tamaño.
+:::anota
+"El 69 % de la variación de las notas {1:está entre aulas} y el {2:31 % dentro de ellas}."
+1 arriba | saber el aula ya dice mucho
+2 abajo | lo que cambia de un alumno a otro
+:::
+
+Di cuántos grupos hay y de qué tamaño.
 
 ## De vuelta a Lohr
 - @lohr(3.2): la suma de cuadrados partida por estratos.

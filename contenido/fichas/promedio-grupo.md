@@ -4,7 +4,11 @@ simbolos: ["E[Y|X]", "E(Y|G)"]
 alias: [esperanza condicional, promedio condicional, esperanza total, ley de esperanzas iteradas, promedio ponderado, paradoja de Simpson, law of iterated expectations]
 preguntas: ["¿Por qué el promedio general no es el promedio de los promedios?", "¿Qué pasa si entrevisté de más en un distrito?"]
 respuesta: "Es el promedio calculado solo con un grupo. Si juntas los de todos los grupos con su peso, vuelves al total."
-formula: 'E(Y)=\sum_g P(G=g)\,E(Y\mid G=g)'
+formula: |
+  $$\n{1}{E(Y)}=\sum_g \n{2}{P(G=g)}\,\n{3}{E(Y\mid G=g)}$$
+  1 arriba | el promedio de todos
+  2 abajo | qué parte de la gente está en el grupo
+  3 arriba | el promedio de ese grupo
 figura: promedios-peso
 apuesta:
   p: "Un aula de 30 alumnos promedia 14 y otra de 10 promedia 18. ¿Cuál es el promedio de los 40?"
@@ -15,6 +19,14 @@ confunde:
   - [peso-idea, "Aquí el peso es de un grupo entero. Allí, de cada persona."]
 ---
 ## Notación
+La barra se lee "dado". A la derecha va lo que ya sabes:
+:::anota
+$$E(\n{1}{Y}\mid\n{2}{G=\text{abajo}})=\n{3}{3}$$
+1 arriba | lo que gasta la casa que salga
+2 abajo | si te dicen que salió del barrio de abajo
+3 arriba | el promedio de 2 y 4
+:::
+
 En la última columna, el pueblo de cuatro casas se divide en dos barrios: abajo A y B, que gastan 2 y 4; arriba C y D, que gastan 6 y 8. Sorteas una sola casa.
 - $Y$ | **Lo que mides.** | el gasto de la casa que salga
 - $G$ | **El grupo al que pertenece.** También es aleatorio: depende de quién salió. | abajo o arriba
@@ -24,7 +36,11 @@ En la última columna, el pueblo de cuatro casas se divide en dos barrios: abajo
 
 ## Definición y supuestos
 Se calcula como cualquier esperanza, pero con probabilidades condicionales:
-$$E(Y\mid G=g)=\sum_yy\,P(Y=y\mid G=g)$$
+:::anota
+$$E(Y\mid G=g)=\sum_y\n{1}{y\,}{\n{2}{P(Y=y\mid G=g)}}$$
+1 arriba | cada gasto posible
+2 abajo | qué tan seguido sale en ese grupo
+:::
 Se supone que cada unidad está en un solo grupo, que entre todos los grupos cubren a la población y que ninguno está vacío.
 
 La diferencia entre las dos últimas filas de la notación importa. Con la $g$ minúscula ya elegiste un grupo y tienes un número. Con la $G$ mayúscula todavía no sabes cuál tocó.
@@ -35,17 +51,34 @@ $$E(Y\mid\text{arriba})=\tfrac12(6+8)=7$$
 
 ## Teorema
 ### a. Esperanza total
-$$E\bigl[E(Y\mid G)\bigr]=E(Y)$$
+:::anota
+$$E\bigl[\n{1}{E(Y\mid G)}\bigr]=\n{2}{E(Y)}$$
+1 arriba | el promedio del grupo que toque
+2 abajo | el de todos, sin grupos
+:::
 ### b. Lo que depende del grupo sale
-$$E\bigl[h(G)\,Y\mid G\bigr]=h(G)\,E(Y\mid G)$$
+:::anota
+$$E\bigl[\n{1}{h(G)}\,Y\mid G\bigr]=\n{2}{h(G)}\,E(Y\mid G)$$
+1 arriba | algo que solo depende del grupo
+2 abajo | dentro del grupo no cambia: sale
+:::
 ### c. Lo que sobra no tiene que ver con el grupo
-$$\operatorname{Cov}\bigl(Y-E(Y\mid G),\,h(G)\bigr)=0$$
+:::anota
+$$\operatorname{Cov}\bigl(\n{1}{Y-E(Y\mid G)},\,\n{2}{h(G)}\bigr)=0$$
+1 arriba | cuánto te apartas de los tuyos
+2 abajo | lo que depende del grupo
+:::
 
 ## Demostración
 ### 1. Promediar los promedios
 $E(Y\mid G)$ vale $E(Y\mid G=g)$ con probabilidad $P(G=g)$. Su esperanza es, entonces, la suma con pesos de la figura:
-$$\begin{aligned}E\bigl[E(Y\mid G)\bigr]&=\sum_gP(G=g)\sum_yy\,P(Y=y\mid G=g)\\[6pt]&=\sum_yy\sum_gP(Y=y,\,G=g)\\[6pt]&=\sum_yy\,P(Y=y)=E(Y)\end{aligned}$$
-En la segunda línea se cambió el orden de las sumas y se usó la regla del producto. En la tercera, la probabilidad total. **Queda probado (a).**
+:::anota
+$$\begin{aligned}&E\bigl[E(Y\mid G)\bigr]\\[4pt]&\quad=\sum_gP(G=g)\\[4pt]&\qquad\cdot\n{1}{\sum_yy\,P(Y=y\mid G=g)}\\[16pt]&\quad=\sum_yy\n{2}{\sum_gP(Y=y,\,G=g)}\\[16pt]&\quad=\sum_yy\,\n{3}{P(Y=y)}=E(Y)\end{aligned}$$
+1 derecha | el promedio de un grupo
+2 derecha | juntas a los de todos los grupos
+3 derecha | ya no importa de qué grupo eran
+:::
+**Queda probado (a).**
 :::usa condicional
 La regla del producto y la probabilidad total.
 :::
@@ -54,7 +87,11 @@ $$\tfrac12\cdot3+\tfrac12\cdot7=5$$
 :::
 ### 2. Dentro de un grupo, lo del grupo es constante
 Si ya sabes que $G=g$, entonces $h(G)$ vale $h(g)$, un número fijo. Sale de la esperanza:
-$$E\bigl[h(G)Y\mid G=g\bigr]=h(g)\,E(Y\mid G=g)$$
+:::anota
+$$E\bigl[\n{1}{h(G)}Y\mid G=g\bigr]=\n{2}{h(g)}\,E(Y\mid G=g)$$
+1 arriba | ya sabes el grupo
+2 abajo | así que es un número y sale
+:::
 Vale para todo $g$. **Queda probado (b).**
 :::usa esperanza
 Una constante sale de la esperanza.
@@ -64,7 +101,11 @@ Con $h=1$ abajo y $h=10$ arriba, dentro de arriba queda $10\cdot7=70$.
 :::
 ### 3. Lo que sobra
 Llama $R=Y-E(Y\mid G)$ a la distancia de cada unidad al promedio de su grupo. Dentro de cada grupo promedia cero, así que $E(R)=0$ por (a). Y con (b):
-$$E\bigl[h(G)R\bigr]=E\bigl[h(G)\,E(R\mid G)\bigr]=0$$
+:::anota
+$$E\bigl[h(G)\n{1}{R}\bigr]=E\bigl[h(G)\,\n{2}{E(R\mid G)}\bigr]=0$$
+1 arriba | lo que sobra de cada quien
+2 abajo | cero: lo de más y lo de menos se cancelan
+:::
 La covarianza es $E[h(G)R]-E[h(G)]E(R)=0$. **Queda probado (c).** Al quitarle a cada quien el promedio de su grupo, ya no queda nada que el grupo pueda explicar.
 :::usa covarianza
 La covarianza es $E(XY)-E(X)E(Y)$.
@@ -77,9 +118,17 @@ $R$ vale $-1,1,-1$ y $1$. En cada barrio suma cero.
 Los cuatro distritos de La Ciudad tienen el mismo tamaño y promedian 12.5, 17.1, 25.2 y 31.7 soles. Un equipo entrevista a 40, 40, 10 y 10 hogares porque los dos últimos quedan lejos. ¿Qué promedio espera, si no pondera?
 
 **La ciudad:** cada distrito pesa un cuarto.
-$$\tfrac14(12.5+17.1+25.2+31.7)\approx21.6$$
+:::anota
+$$\n{1}{\tfrac14}(12.5+17.1+25.2+31.7)\approx\n{2}{21.6}$$
+1 arriba | cada distrito pesa igual
+2 abajo | soles
+:::
 **La muestra:** los pesos son 0.4, 0.4, 0.1 y 0.1.
-$$0.4\cdot12.5+0.4\cdot17.1+0.1\cdot25.2+0.1\cdot31.7\approx17.5$$
+:::anota
+$$\n{1}{0.4\cdot12.5+0.4\cdot17.1}+\n{2}{0.1\cdot25.2+0.1\cdot31.7}\approx17.5$$
+1 arriba | 80 de las 100 entrevistas, donde se gasta poco
+2 abajo | solo 20, donde se gasta más
+:::
 Se queda corto por 4 soles. No es mala suerte: está así desde el reparto, y con diez veces más entrevistas seguiría igual.
 :::nota Cómo se arregla
 Promedia dentro de cada distrito y júntalos con los pesos de la población. Es lo que hacen los [[estratos|estratos]].
@@ -101,7 +150,11 @@ Intercambiaste los pesos: el 0.3 es de la zona rural.
 $50=0.3\cdot36+0.7\cdot u$.
 :::
 :::solución
-$u=(50-10.8)/0.7=56$.
+:::anota
+$$u=\frac{50-\n{1}{0.3\cdot36}}{\n{2}{0.7}}=56$$
+1 arriba | lo que aporta la zona rural
+2 abajo | la parte de hogares urbanos
+:::
 :::
 ### Sube en cada sede y baja en total
 En cada una de las dos sedes de un instituto, la nota promedio subió este año. El promedio del instituto bajó. ¿Puede ser?
@@ -136,7 +189,13 @@ Sumaste. Son 3.4 personas de 12 soles cada una.
 Condiciona al número de personas: si $M=m$, el gasto esperado es $12m$.
 :::
 :::solución
-Sea $T$ el gasto de la vivienda. $E(T\mid M)=12M$, y por (a), $E(T)=12\,E(M)=40.8$. Si el gasto por persona dependiera del tamaño del hogar, la cuenta ya no valdría.
+Sea $T$ el gasto de la vivienda. Por (a):
+:::anota
+$$E(T)=E\bigl[\n{1}{12\,M}\bigr]=12\cdot\n{2}{3.4}=40.8$$
+1 arriba | el gasto esperado, si viven $M$ personas
+2 abajo | personas por vivienda, en promedio
+:::
+Si el gasto por persona dependiera del tamaño del hogar, la cuenta ya no valdría.
 :::
 
 ## Cuándo no vale
@@ -152,7 +211,10 @@ sum(prop.table(table(barrio)) * m)    # 5
 ```
 
 ## Para el informe
-"El promedio general pondera a cada distrito según sus hogares. Dentro de los distritos, el gasto va de 12.5 a 31.7 soles."
+:::anota
+"El promedio general {1:pondera a cada distrito según sus hogares}. Dentro de los distritos, el gasto va de 12.5 a 31.7 soles."
+1 arriba | avisa que no es el promedio de los promedios
+:::
 
 ## De vuelta a Lohr
 - @lohr(A.4): esperanza condicional.

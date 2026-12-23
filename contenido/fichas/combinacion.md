@@ -4,7 +4,12 @@ simbolos: [au+bv]
 alias: [combinación lineal, espacio generado, span, subespacio, espacio de columnas, column space, coeficientes, predicciones posibles, plano]
 preguntas: ["¿Qué es una combinación lineal?", "¿Qué predicciones puedo armar con mis variables?"]
 respuesta: "Estirar varias flechas y sumarlas. Todo lo que alcanzas así con las columnas de tu base son las predicciones posibles de una regresión."
-formula: 'a\,\mathbf u+b\,\mathbf v'
+formula: |
+  $$\n{1}{a}\,\n{2}{\mathbf u}+\n{3}{b}\,\n{4}{\mathbf v}$$
+  1 arriba | cuánto de la primera
+  2 abajo | la primera flecha
+  3 arriba | cuánto de la segunda
+  4 abajo | la segunda flecha
 figura: combinacion
 calculadora: combinacion
 apuesta:
@@ -15,6 +20,12 @@ confunde:
   - [rango, "Allá se pregunta si alguna flecha sobra. Aquí, adónde llegas con las que tienes."]
 ---
 ## Notación
+:::anota
+$$D=\n{1}{u_1v_2}-\n{2}{v_1u_2}$$
+1 arriba | el primero de una por el segundo de la otra
+2 abajo | al revés; si dan igual, apuntan a lo mismo
+:::
+
 - $\mathbf u,\ \mathbf v$ | **Las flechas** con las que cuentas. | $(2,1)$ y $(-1,1)$
 - $a,\ b$ | **Cuánto usas de cada una.** Pueden ser negativos o fracciones. | $1$ y $1.5$
 - $\mathbf p$ | **El punto** al que quieres llegar. | $(0.5,\,2.5)$
@@ -27,7 +38,12 @@ $$a\,\mathbf u+b\,\mathbf v$$
 Todas ellas juntas son el **espacio que generan**. Con más flechas es igual: $a\mathbf u+b\mathbf v+c\mathbf w+\cdots$
 
 **En una regresión,** la recta $a+bx$ da una predicción por persona. Todas las predicciones juntas son una sola flecha:
-$$\hat{\mathbf y}=a\,\mathbf 1+b\,\mathbf x$$
+:::anota
+$$\n{1}{\hat{\mathbf y}}=\n{2}{a}\,\mathbf 1+\n{3}{b}\,\mathbf x$$
+1 arriba | todas las predicciones, en una flecha
+2 abajo | donde empieza la recta
+3 arriba | cuánto sube por unidad de $x$
+:::
 Ajustar una recta es elegir una combinación de dos columnas.
 
 ## Teorema
@@ -35,13 +51,22 @@ Ajustar una recta es elegir una combinación de dos columnas.
 Si sumas dos combinaciones, o multiplicas una por un número, sale otra combinación de las mismas flechas. Además, el cero siempre está.
 ### b. Dos direcciones llenan la hoja
 Si $D=u_1v_2-v_1u_2\ne0$, cada punto $\mathbf p$ se alcanza **con una sola receta**:
-$$a=\frac{p_1v_2-v_1p_2}{D},\qquad b=\frac{u_1p_2-p_1u_2}{D}$$
+:::anota
+$$a=\frac{\n{1}{p_1v_2-v_1p_2}}{\n{2}{D}}$$
+1 arriba | la cuenta de $D$, con $\mathbf p$ en lugar de $\mathbf u$
+2 abajo | si fuera cero, no se podría dividir
+:::
+$$b=\frac{u_1p_2-p_1u_2}{D}$$
 ### c. Una sola dirección no alcanza
 Si $\mathbf v=k\,\mathbf u$, todas las combinaciones caen en la recta de $\mathbf u$.
 
 ## Demostración
 ### 1. Sumar y multiplicar
-$$(a\mathbf u+b\mathbf v)+(c\mathbf u+d\mathbf v)=(a+c)\mathbf u+(b+d)\mathbf v$$
+:::anota
+$$(a\mathbf u+b\mathbf v)+(c\mathbf u+d\mathbf v)=\n{1}{(a+c)}\mathbf u+\n{2}{(b+d)}\mathbf v$$
+1 arriba | otra cantidad de $\mathbf u$
+2 abajo | otra cantidad de $\mathbf v$
+:::
 $$k(a\mathbf u+b\mathbf v)=(ka)\mathbf u+(kb)\mathbf v$$
 Las dos tienen la misma forma. Con $a=b=0$ sale el cero. **Queda probado (a).**
 :::usa dos-maneras
@@ -49,10 +74,23 @@ Las sumas de flechas van persona por persona, así que se reordenan como número
 :::
 ### 2. Escribir las dos condiciones
 Llegar a $\mathbf p$ pide dos igualdades, una por coordenada:
-$$au_1+bv_1=p_1,\qquad au_2+bv_2=p_2$$
+:::anota
+$$\begin{aligned}&\n{1}{au_1+bv_1=p_1}\\&\n{2}{au_2+bv_2=p_2}\end{aligned}$$
+1 arriba | lo que avanza hacia la derecha
+2 abajo | lo que avanza hacia arriba
+:::
 ### 3. Eliminar una incógnita
-Multiplica la primera por $v_2$, la segunda por $v_1$, y resta. Los términos con $b$ se cancelan:
-$$a\,(u_1v_2-v_1u_2)=p_1v_2-v_1p_2$$
+Multiplica la primera por $v_2$, la segunda por $v_1$, y resta:
+:::anota
+$$\begin{aligned}au_1v_2+\n{1}{bv_1v_2}&=p_1v_2\\au_2v_1+\n{2}{bv_2v_1}&=p_2v_1\end{aligned}$$
+1 arriba | son iguales
+2 abajo | al restar, desaparecen
+:::
+Queda:
+:::anota
+$$a\,(\n{1}{u_1v_2-v_1u_2})=p_1v_2-v_1p_2$$
+1 abajo | esto es $D$
+:::
 Para dejar solo $b$: la segunda por $u_1$ menos la primera por $u_2$ da $bD=u_1p_2-p_1u_2$.
 ### 4. Despejar
 Como $D\ne0$, se puede dividir, y cada incógnita queda con un solo valor. Al reemplazarlos se cumplen las dos igualdades. **Queda probado (b).**
@@ -60,8 +98,11 @@ Como $D\ne0$, se puede dividir, y cada incógnita queda con un solo valor. Al re
 $D=2\cdot1-(-1)\cdot1=3$. Para $(0.5,2.5)$: $a=(0.5+2.5)/3=1$ y $b=(5-0.5)/3=1.5$.
 :::
 ### 5. Cuando apuntan a lo mismo
-$$a\mathbf u+bk\,\mathbf u=(a+bk)\,\mathbf u$$
-Es siempre un múltiplo de $\mathbf u$. **Queda probado (c).**
+:::anota
+$$a\mathbf u+bk\,\mathbf u=\n{1}{(a+bk)}\,\mathbf u$$
+1 arriba | un solo número: sigues en la recta de $\mathbf u$
+:::
+**Queda probado (c).**
 :::nota Y las recetas se multiplican
 En ese caso hay infinitos pares $(a,b)$ que llegan al mismo punto. Es lo que pasa en R cuando aparece un NA.
 :::
@@ -69,12 +110,24 @@ En ese caso hay infinitos pares $(a,b)$ que llegan al mismo punto. Es lo que pas
 ## Un ejemplo resuelto
 Tres hogares tienen 1, 2 y 3 personas. ¿Qué predicciones de gasto puede dar una recta?
 
-$$a\,(1,1,1)+b\,(1,2,3)=(a+b,\ a+2b,\ a+3b)$$
+:::anota
+$$a\,(1,1,1)+b\,(1,2,3)=(\n{1}{a+b},\ \n{2}{a+2b},\ \n{3}{a+3b})$$
+1 arriba | hogar de 1 persona
+2 abajo | hogar de 2
+3 arriba | hogar de 3
+:::
 
 - Con $a=2$ y $b=3$: $(5,8,11)$.
 - Con $a=8$ y $b=0$: $(8,8,8)$.
 
-**¿Puede dar (6, 6, 12)?** Los tres números deben subir de manera pareja: el del medio es el promedio de los extremos. En símbolos, $p_1-2p_2+p_3=0$. Aquí $6-12+12=6$. No se puede.
+**¿Puede dar (6, 6, 12)?** Los tres números deben subir de manera pareja: el del medio es el promedio de los extremos. En símbolos, $p_1-2p_2+p_3=0$. Aquí no se puede:
+:::anota
+$$\n{1}{6}-2\cdot\n{2}{6}+\n{1}{12}=\n{3}{6}$$
+1 arriba | el primero y el último
+2 abajo | el del medio, dos veces
+3 arriba | tendría que dar 0
+:::
+
 
 Las predicciones posibles forman un **plano** dentro de un espacio de tres dimensiones. Si el gasto real cae fuera, hay que buscar el punto del plano más cercano. De eso trata la [[proyeccion|proyección]].
 
@@ -94,7 +147,12 @@ Esa es la primera coordenada.
 $3\cdot1-2\cdot4$.
 :::
 :::solución
-$3-8=-5$.
+:::anota
+$$3\,(2,\n{1}{1})-2\,(1,\n{2}{4})=(4,\n{3}{-5})$$
+1 arriba | 3 por 1
+2 abajo | 2 por 4, que se resta
+3 arriba | la segunda coordenada
+:::
 :::
 ### Encontrar la receta
 $\mathbf u=(1,1)$ y $\mathbf v=(1,-1)$. ¿Cuánto de $\mathbf u$ hace falta para llegar a $(10,4)$?
@@ -108,7 +166,13 @@ Eso es lo que hace falta de $\mathbf v$.
 Suma las dos ecuaciones: $2a=14$.
 :::
 :::solución
-$a+b=10$ y $a-b=4$. Entonces $a=7$ y $b=3$.
+:::anota
+$$\begin{aligned}&a+\n{1}{b}=10\\&a-\n{2}{b}=4\end{aligned}$$
+1 arriba | aquí la $b$ suma
+2 abajo | aquí resta: al sumar las dos, se va
+:::
+
+Queda $2a=14$. Entonces $a=7$ y $b=3$.
 :::
 ### ¿Salió de una recta?
 Los hogares tienen 1, 2 y 3 personas. Alguien dice que su recta predijo 5, 8 y 12. ¿Es posible?

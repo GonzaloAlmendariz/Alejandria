@@ -4,7 +4,10 @@ simbolos: [TWFE, "ATT(g,t)"]
 alias: [entrada escalonada, adopción escalonada, staggered, comparaciones prohibidas, forbidden comparisons, goodman bacon, callaway sant'anna, sun abraham, pesos negativos, twfe, implementación por etapas, borusyak]
 preguntas: ["El programa llegó en años distintos, ¿puedo usar efectos fijos?", "¿Por qué la regresión da cero si todos los efectos son positivos?"]
 respuesta: "Quien ya recibió el programa no sirve para saber qué le habría pasado a quien recién lo recibe. La regresión habitual los compara igual."
-formula: '\hat\beta=\tfrac12\,\text{permitida}+\tfrac12\,\text{prohibida}'
+formula: |
+  $$\hat\beta=\tfrac12\,\n{1}{\text{permitida}}+\tfrac12\,\n{2}{\text{prohibida}}$$
+  1 arriba | contra quien todavía no recibe
+  2 abajo | contra quien ya recibió
 figura: prohibidas
 calculadora: prohibidas
 apuesta:
@@ -23,6 +26,13 @@ Dos manzanas y tres años. Sin programa, las dos irían 10, 11, 12.
 | Temprana | 10 | **13** | **18** |
 | Tardía | 10 | 11 | **14** |
 
+:::anota
+$$\n{1}{E}_{\n{2}{3}}=\n{3}{18}$$
+1 arriba | la manzana temprana
+2 abajo | en el año 3
+3 arriba | en negrita: ya tiene programa
+:::
+
 - $E_t,\;L_t$ | **Los promedios de la temprana y de la tardía** en el año $t$. |
 - $D_{gt}$ | **Vale 1 si el grupo $g$ ya tiene programa en $t$.** Arriba, en negrita. |
 - $a,\;b$ | **El efecto en la temprana,** en su primer y segundo año. | $2$ y $6$
@@ -30,7 +40,14 @@ Dos manzanas y tres años. Sin programa, las dos irían 10, 11, 12.
 - $\hat\beta$ | **El coeficiente de la regresión habitual,** con efectos fijos de grupo y de año. | $0$
 
 ## Definición y supuestos
-La **regresión habitual** es $y_{gt}=\alpha_g+\delta_t+\beta D_{gt}+e_{gt}$.
+La **regresión habitual** es:
+:::anota
+$$y_{gt}=\n{1}{\alpha_g}+\n{2}{\delta_t}+\n{3}{\beta}\,\n{4}{D_{gt}}+e_{gt}$$
+1 arriba | lo propio de cada manzana
+2 abajo | lo de cada año
+3 arriba | un solo efecto, igual siempre
+4 abajo | 1 si ya tiene programa
+:::
 
 Se supone que las tendencias sin programa son paralelas y que nadie se anticipa. Lo que **no** se supone es que el efecto sea siempre el mismo.
 
@@ -39,36 +56,60 @@ Se supone que las tendencias sin programa son paralelas y que nadie se anticipa.
 
 ## Teorema
 ### a. Lo que hace la regresión
-$$\begin{aligned}\hat\beta&=\tfrac12\underbrace{\bigl[(E_2-E_1)-(L_2-L_1)\bigr]}_{\text{permitida}}\\&\quad+\tfrac12\underbrace{\bigl[(L_3-L_2)-(E_3-E_2)\bigr]}_{\text{prohibida}}\end{aligned}$$
+:::anota
+$$\begin{aligned}\hat\beta&=\tfrac12\n{1}{\bigl[(E_2-E_1)-(L_2-L_1)\bigr]}\\[4pt]&\quad+\tfrac12\n{2}{\bigl[(L_3-L_2)-(E_3-E_2)\bigr]}\end{aligned}$$
+1 arriba | permitida: la tardía todavía no recibe
+2 abajo | prohibida: la temprana ya recibió
+:::
 ### b. Lo que estima
 La permitida da $a$. La prohibida da $c-(b-a)$. Entonces
-$$\hat\beta=a+\frac{c-b}2$$
+:::anota
+$$\hat\beta=\n{1}{a}+\n{2}{\frac{c-b}2}$$
+1 arriba | el efecto del primer año
+2 abajo | si $b$ creció mucho, esto resta
+:::
 ### c. Cuándo acierta
 Si el efecto no cambia con el tiempo ni entre grupos, $a=b=c$, y $\hat\beta$ es ese efecto.
 
 ## Demostración
 ### 1. Lo que sobra de $D$
 Por la ficha de residuos, $\hat\beta=\sum\tilde Dy/\sum\tilde D^2$, donde $\tilde D$ es $D$ sin lo que explican el grupo y el año. Con una tabla completa, eso es
-$$\tilde D_{gt}=D_{gt}-\bar D_g-\bar D_t+\bar D$$
+:::anota
+$$\tilde D_{gt}=\n{1}{D_{gt}}-\n{2}{\bar D_g}-\n{3}{\bar D_t}+\n{4}{\bar D}$$
+1 arriba | si tiene programa
+2 abajo | el promedio de su fila
+3 arriba | el de su columna
+4 abajo | el general, que se restó dos veces
+:::
 Las filas de $D$ son $0,1,1$ y $0,0,1$. Sus promedios son $\tfrac23$ y $\tfrac13$; los de cada año, $0,\tfrac12,1$; el general, $\tfrac12$.
-$$\begin{aligned}\text{temprana:}\;&-\tfrac16,\;\tfrac13,\;-\tfrac16\\\text{tardía:}\;&\tfrac16,\;-\tfrac13,\;\tfrac16\end{aligned}$$
+:::anota
+$$\begin{aligned}\text{temprana:}\;&-\tfrac16,\;\tfrac13,\;\n{1}{-\tfrac16}\\[6pt]\text{tardía:}\;&\tfrac16,\;-\tfrac13,\;\tfrac16\end{aligned}$$
+1 derecha | año 3: tiene programa y pesa en contra
+:::
+Mientras mejor le va a la temprana en el año 3, más baja $\hat\beta$.
 :::usa residuos
 Controlar es usar solo lo que sobra de la variable.
 :::
-:::nota Mira el año 3 de la temprana
-Tiene programa y su peso es **negativo**. Mientras mejor le va, más baja $\hat\beta$.
-:::
 ### 2. Hacer la cuenta
 $\sum\tilde D^2=4\cdot\tfrac1{36}+2\cdot\tfrac19=\tfrac13$. Multiplica por 3:
-$$\hat\beta=\tfrac12\bigl(-E_1+2E_2-E_3+L_1-2L_2+L_3\bigr)$$
-Reparte $2E_2$ y $2L_2$ entre los dos corchetes. **Queda probado (a).**
+:::anota
+$$\hat\beta=\tfrac12\bigl(-E_1+\n{1}{2E_2}-E_3+L_1-\n{1}{2L_2}+L_3\bigr)$$
+1 arriba | uno para cada corchete
+:::
+**Queda probado (a).**
 :::cuenta Con la tabla
 $\tfrac12(-10+26-18+10-22+14)=0$.
 :::
 ### 3. Qué ve cada comparación
 Llama $s_2,s_3$ a los cambios sin programa, iguales en las dos.
 - Permitida: $(s_2+a)-s_2=a$.
-- Prohibida: la tardía cambia $s_3+c$. La temprana, $s_3+(b-a)$, porque su efecto pasa de $a$ a $b$. La resta es $c-(b-a)$.
+- Prohibida: el efecto de la temprana pasa de $a$ a $b$, y ese cambio también se resta.
+
+:::anota
+$$\n{1}{(s_3+c)}-\n{2}{(s_3+b-a)}=c-(b-a)$$
+1 arriba | la tardía, que recién recibe
+2 abajo | la temprana, cuyo efecto sigue creciendo
+:::
 
 Promedia: $\tfrac12\bigl(a+c-b+a\bigr)=a+\tfrac{c-b}2$. **Queda probado (b).** Con $a=b=c$ queda $a$. **Queda probado (c).**
 :::usa did
@@ -83,6 +124,13 @@ Cada corchete es una doble resta.
 | Temprana, año 2 | $(13-10)-(11-10)$ | 2 |
 | Temprana, año 3 | $(18-10)-(12-10)$ | 6 |
 | Tardía, año 3 | $(14-11)-(12-11)$ | 2 |
+
+La segunda fila, por partes:
+:::anota
+$$\n{1}{(18-10)}-\n{2}{(12-10)}=6$$
+1 arriba | la temprana, desde antes de recibir
+2 abajo | la que nunca recibe, en ese tiempo
+:::
 
 El promedio es 3.33. La regresión habitual, con esas mismas tres manzanas, da 2.
 
@@ -108,7 +156,12 @@ Esa es la comparación prohibida. Falta promediarla con la permitida.
 $a+\tfrac{c-b}2$.
 :::
 :::solución
-$1+\tfrac{3-4}2=0.5$.
+:::anota
+$$\n{1}{1}+\frac{\n{2}{3}-\n{3}{4}}{2}=0.5$$
+1 abajo | la temprana, primer año
+2 arriba | la tardía
+3 arriba | la temprana, segundo año
+:::
 :::
 ### Hacerla negativa
 La temprana tiene efecto 2 en su primer año y la tardía también. ¿Qué efecto debe tener la temprana en su segundo año para que la regresión dé −2?
@@ -178,7 +231,11 @@ aggte(m, type = "dynamic")
 ```
 
 ## Para el informe
-"El programa entró por etapas entre 2005 y 2007. Se estimó un efecto por cohorte y año, con distritos que aún no lo recibían como comparación, y se promedió por años desde la entrada."
+:::anota
+"El programa entró {1:por etapas} entre 2005 y 2007. Se estimó un efecto por cohorte y año, con distritos que aún no lo recibían como comparación, y se promedió {2:por años desde la entrada}."
+1 arriba | en fechas distintas: por eso no va la regresión habitual
+2 abajo | tú eliges cómo promediar, y lo dices
+:::
 
 ## Dónde leerlo
 - La sección 5 de la <a href="https://arxiv.org/pdf/2503.13323v3" target="_blank" rel="noreferrer">guía de Baker y otros</a> trata la entrada por etapas.

@@ -4,7 +4,12 @@ simbolos: ["τ̂", RCT]
 alias: [asignación aleatoria, aleatorización, experimento, ensayo aleatorizado, grupo de control, estimador de Neyman, randomized controlled trial, diferencia de medias]
 preguntas: ["¿Por qué sortear quién recibe el programa?", "Los grupos salieron distintos, ¿falló el sorteo?", "¿Cómo calculo el error de una diferencia?"]
 respuesta: "Con un sorteo, la diferencia entre los grupos acierta en promedio. Un sorteo suelto puede fallar, y el error estándar dice cuánto."
-formula: '\hat\tau=\bar y_1-\bar y_0\qquad\widehat V(\hat\tau)=\frac{s_1^2}{n_1}+\frac{s_0^2}{n_0}'
+formula: |
+  $$\n{1}{\hat\tau}=\n{2}{\bar y_1-\bar y_0}\qquad\widehat V(\hat\tau)=\n{3}{\frac{s_1^2}{n_1}}+\n{4}{\frac{s_0^2}{n_0}}$$
+  1 arriba | el efecto estimado: por eso el sombrero
+  2 abajo | promedio con programa menos promedio sin él
+  3 arriba | lo que duda un promedio
+  4 abajo | más lo que duda el otro
 figura: seis-sorteos
 apuesta:
   p: "Hiciste bien el sorteo y el grupo con programa salió con bastantes más mujeres. ¿Qué pasó?"
@@ -15,6 +20,14 @@ confunde:
   - [error-estandar, "Es la misma teoría: una parte de la población, sacada al azar. Ahora se restan dos promedios."]
 ---
 ## Notación
+El numerito de abajo dice de qué grupo hablas:
+:::anota
+$$\n{1}{\hat\tau}=\bar y_{\n{2}{1}}-\bar y_{\n{3}{0}}$$
+1 arriba | la letra tau, para el efecto; el sombrero dice "estimado"
+2 abajo | los que recibieron
+3 arriba | los que no
+:::
+
 - $N,\;n_1,\;n_0$ | **Unidades en total, con programa y sin él.** | $4,\;2$ y $2$
 - $T_i$ | **La indicadora del sorteo.** Vale 1 si a $i$ le tocó el programa. | si salen A y D: 1, 0, 0, 1
 - $\bar y_1,\;\bar y_0$ | **Los promedios que ves** en cada grupo. | con A y D: $6.5$ y $5$
@@ -35,16 +48,32 @@ No hace falta que los efectos sean iguales, ni que los datos tengan forma de cam
 
 ## Teorema
 ### a. Es insesgada
-$$E(\hat\tau)=\tau$$
+:::anota
+$$\n{1}{E(\hat\tau)}=\n{2}{\tau}$$
+1 arriba | el promedio de todos los sorteos posibles
+2 abajo | el efecto verdadero
+:::
 ### b. Su varianza
-$$V(\hat\tau)=\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}-\frac{S_\tau^2}N$$
+:::anota
+$$V(\hat\tau)=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}}-\n{2}{\frac{S_\tau^2}N}$$
+1 arriba | la duda de cada promedio, sumadas
+2 abajo | cuánto cambia el efecto entre personas: no se ve
+:::
 ### c. La cuenta usual no se queda corta
-$$E\Bigl[\frac{s_1^2}{n_1}+\frac{s_0^2}{n_0}\Bigr]=V(\hat\tau)+\frac{S_\tau^2}N$$
+:::anota
+$$E\Bigl[\n{1}{\frac{s_1^2}{n_1}+\frac{s_0^2}{n_0}}\Bigr]=V(\hat\tau)+\n{2}{\frac{S_\tau^2}N}$$
+1 arriba | la cuenta que haces con tus datos
+2 abajo | lo que sale de más
+:::
 
 ## Demostración
 ### 1. Dos muestras de una misma población
 El grupo con programa es una muestra aleatoria simple de los $Y_i(1)$. El de control lo es de los $Y_i(0)$. Por el capítulo 1, cada promedio es insesgado:
-$$E(\hat\tau)=\bar Y(1)-\bar Y(0)=\tau$$
+:::anota
+$$E(\hat\tau)=\n{1}{\bar Y(1)}-\n{2}{\bar Y(0)}=\tau$$
+1 arriba | el promedio del grupo con programa apunta aquí
+2 abajo | el del control, aquí
+:::
 **Queda probado (a).** No se usó nada sobre cómo son las personas. El sorteo hizo todo el trabajo.
 :::usa error-estandar
 La media de una muestra aleatoria simple es insesgada.
@@ -54,7 +83,11 @@ Las seis diferencias son −1.5, 0, 1.5, 1.5, 3 y 4.5. Promedian 1.5.
 :::
 ### 2. Convertir una resta en un promedio
 Los dos promedios vienen del mismo sorteo, así que no son independientes. Conviene juntarlos. Usa que $1-T_i$ marca al control:
-$$\begin{aligned}\hat\tau&=\frac1{n_1}\sum_{i=1}^{N}T_iY_i(1)-\frac1{n_0}\sum_{i=1}^{N}(1-T_i)Y_i(0)\\[6pt]&=\frac1{n_1}\sum_{i=1}^{N}T_i\,u_i-\frac1{n_0}\sum_{i=1}^{N}Y_i(0)\end{aligned}$$
+:::anota
+$$\begin{aligned}\hat\tau&=\frac1{n_1}\sum_{i=1}^{N}T_iY_i(1)-\frac1{n_0}\sum_{i=1}^{N}{\n{1}{(1-T_i)}}Y_i(0)\\[16pt]&=\frac1{n_1}\sum_{i=1}^{N}{\n{2}{T_i\,u_i}}-\frac1{n_0}\sum_{i=1}^{N}Y_i(0)\end{aligned}$$
+1 derecha | vale 1 en el control
+2 derecha | todo el azar queda en una sola suma
+:::
 con $u_i=Y_i(1)+\frac{n_1}{n_0}Y_i(0)$. El último término es fijo. Lo único que varía es el promedio de una muestra aleatoria simple de los $u_i$.
 :::usa contrafactual
 Qué resultado se observa en cada unidad.
@@ -63,9 +96,19 @@ Qué resultado se observa en cada unidad.
 Con $n_1=n_0$, $u_i$ es 7, 10, 13 y 16.
 :::
 ### 3. Usar la varianza de siempre
-$$V(\hat\tau)=\Bigl(1-\frac{n_1}N\Bigr)\frac{S_u^2}{n_1}=\frac{n_0}{N\,n_1}\,S_u^2$$
+:::anota
+$$V(\hat\tau)=\Bigl(\n{1}{1-\frac{n_1}N}\Bigr)\n{2}{\frac{S_u^2}{n_1}}=\n{3}{\frac{n_0}{N\,n_1}}\,S_u^2$$
+1 arriba | la corrección por no repetir
+2 abajo | la varianza de un promedio, la de siempre
+3 arriba | lo mismo, porque $N-n_1$ es $n_0$
+:::
 Falta $S_u^2$. Es la varianza de una suma:
-$$S_u^2=S_1^2+\Bigl(\frac{n_1}{n_0}\Bigr)^2S_0^2+2\,\frac{n_1}{n_0}\,S_{10}$$
+:::anota
+$$S_u^2=\n{1}{S_1^2}+\Bigl(\frac{n_1}{n_0}\Bigr)^2\n{2}{S_0^2}+2\,\frac{n_1}{n_0}\,\n{3}{S_{10}}$$
+1 arriba | con programa
+2 abajo | sin programa
+3 arriba | cómo van juntos: no se puede estimar
+:::
 donde $S_{10}$ es la covarianza entre $Y(1)$ y $Y(0)$.
 :::usa fpc
 La varianza de la media de una muestra sin reemplazo.
@@ -75,8 +118,12 @@ $S_u^2=15$ y $V(\hat\tau)=\tfrac12\cdot\tfrac{15}2=3.75$.
 :::
 ### 4. Cambiar la covarianza por los efectos
 Como $\tau_i=Y_i(1)-Y_i(0)$, la varianza de una resta da $2S_{10}=S_1^2+S_0^2-S_\tau^2$. Al ponerlo y juntar lo que acompaña a cada una:
-$$\begin{aligned}V(\hat\tau)&=S_1^2\Bigl[\frac{n_0}{Nn_1}+\frac1N\Bigr]\\[4pt]&\quad+S_0^2\Bigl[\frac{n_1}{Nn_0}+\frac1N\Bigr]-\frac{S_\tau^2}N\end{aligned}$$
-El primer corchete es $\frac{n_0+n_1}{Nn_1}=\frac1{n_1}$, y el segundo, $\frac1{n_0}$. **Queda probado (b).**
+:::anota
+$$\begin{aligned}V(\hat\tau)&=S_1^2\Bigl[\n{1}{\frac{n_0}{Nn_1}+\frac1N}\Bigr]\\[16pt]&\quad+S_0^2\Bigl[\n{2}{\frac{n_1}{Nn_0}+\frac1N}\Bigr]-\frac{S_\tau^2}N\end{aligned}$$
+1 derecha | se junta en $\frac1{n_1}$
+2 derecha | y este en $\frac1{n_0}$
+:::
+Los dos se juntan porque $n_0+n_1=N$. **Queda probado (b).**
 :::usa covarianza
 La varianza de una suma y la de una resta.
 :::
@@ -100,8 +147,18 @@ Se sortean 400 hogares: 200 reciben una visita y 200 no. Tres meses después, lo
 **La diferencia:** $46-50=-4$ soles.
 
 **Su error estándar:**
-$$\sqrt{\frac{180}{200}+\frac{220}{200}}=\sqrt2\approx1.41$$
-**El intervalo del 95 %:** $-4\pm1.96\cdot1.41$, de $-6.8$ a $-1.2$ soles.
+:::anota
+$$\sqrt{\n{1}{\frac{180}{200}}+\n{2}{\frac{220}{200}}}=\sqrt2\approx1.41$$
+1 arriba | los visitados
+2 abajo | los demás: las dudas se suman
+:::
+**El intervalo del 95 %:**
+:::anota
+$$\n{1}{-4}\pm\n{2}{1.96\cdot1.41}\;\Rightarrow\;\n{3}{(-6.8,\;-1.2)}$$
+1 arriba | gastan 4 soles menos
+2 abajo | unos 2.8 a cada lado
+3 arriba | no llega a cero
+:::
 
 La visita bajó el gasto. Cuánto, con esta muestra, solo se sabe a grandes rasgos: entre 1 y 7 soles.
 :::nota Sin corrección
@@ -127,7 +184,11 @@ Restaste las varianzas. Al restar dos promedios la incertidumbre se acumula.
 Suma $s^2/n$ de cada grupo.
 :::
 :::solución
-$\sqrt{25/100+36/400}=\sqrt{0.34}\approx0.583$.
+:::anota
+$$\sqrt{\n{1}{\frac{25}{100}}+\n{2}{\frac{36}{400}}}=0.583$$
+1 arriba | 0.25: pocos, así que dudan más
+2 abajo | 0.09: cuatro veces más gente
+:::
 :::
 ### Cómo repartir 400
 Las dos varianzas son iguales. ¿Qué reparto de 400 personas da el error más chico?
@@ -148,7 +209,11 @@ Demuestra que, con $n_1+n_0=N$ fijo y varianzas iguales, $\tfrac1{n_1}+\tfrac1{n
 Súmalas y mira qué queda en el denominador.
 :::
 :::solución
-$$\frac1{n_1}+\frac1{n_0}=\frac N{n_1n_0}$$
+:::anota
+$$\frac1{n_1}+\frac1{n_0}=\frac {\n{1}{N}}{\n{2}{n_1n_0}}$$
+1 arriba | fijo: es toda la gente que tienes
+2 abajo | el producto es máximo mitad y mitad
+:::
 Es mínima cuando el producto es máximo. Con $n_1=\tfrac N2+d$ y $n_0=\tfrac N2-d$, el producto es $\tfrac{N^2}4-d^2$, que es máximo con $d=0$.
 :::
 ### El mismo efecto para todos
@@ -171,7 +236,12 @@ Esa es la del sorteo sin parejas. Aquí A y B no pueden salir juntas.
 Solo pueden salir AC, AD, BC y BD.
 :::
 :::solución
-Las diferencias son 0, 1.5, 1.5 y 3. Su promedio es 1.5 y su varianza, $(2.25+0+0+2.25)/4=1.125$.
+Las diferencias son 0, 1.5, 1.5 y 3, y promedian 1.5.
+:::anota
+$$\frac{\n{1}{2.25}+\n{2}{0+0}+2.25}4=1.125$$
+1 arriba | el que da 0 falla por 1.5; al cuadrado
+2 arriba | dos sorteos aciertan justo
+:::
 :::
 
 ## Cuándo no vale
@@ -190,7 +260,11 @@ ee <- sqrt(v1 / n1 + v0 / n0)               # 1.414214
 ```
 
 ## Para el informe
-"Se asignó por sorteo a 200 hogares a la visita y a 200 al control. La visita redujo el gasto en 4 soles (error estándar 1.4; IC 95 %: 1.2 a 6.8)."
+:::anota
+"Se asignó {1:por sorteo} a 200 hogares a la visita y a 200 al control. La visita redujo el gasto en 4 soles (error estándar 1.4; {2:IC 95 %: 1.2 a 6.8})."
+1 arriba | lo que te deja hablar de causa
+2 abajo | cuánto pudo ser
+:::
 
 ## Dónde leerlo
 - La evaluación de impacto en la práctica, capítulo 4.

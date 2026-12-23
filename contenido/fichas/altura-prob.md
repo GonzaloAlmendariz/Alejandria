@@ -16,7 +16,7 @@ apuesta:
   o: ["Cero", "0.05", "0.50"]
   x: "Un tramo sin ancho no tiene área. Si anotas 30, duró entre 29.5 y 30.5, y eso sí tiene probabilidad: 0.05."
 confunde:
-  - [densidad, "Esa ficha pasa de la densidad a la acumulada. Aquí solo se aprende a leer la altura."]
+  - [densidad, "**\"Una densidad no puede pasar de 1, porque es una probabilidad.\"** Es falso. La altura es probabilidad por unidad: la misma densidad vale 0.05 por minuto y 3 por hora. Lo que no pasa de 1 es el área. La otra ficha pasa de la densidad a la acumulada."]
 ---
 ## Notación
 - $X$ | **Un número que depende del azar** y puede tener decimales. | cuánto dura una entrevista
@@ -65,6 +65,8 @@ $$f_Y(y)=\n{1}{\frac1c}\,f\Bigl(\n{2}{\frac yc}\Bigr)$$
 Lo que se angosta crece, y el área no cambia.
 
 ## Demostración
+**El plan.** La probabilidad de un tramo es su área, y las tres partes miran tramos cada vez más cortos. En (a) el ancho llega a cero y el área también. En (b) el área se parece a la de un rectángulo. En (c) ese rectángulo cambia de unidad: el área se conserva, así que la altura compensa lo que cambió el ancho.
+
 ### 1. Tramo cada vez más angosto
 Si $f$ no pasa de $M$ cerca de $x$, el área sobre un tramo de ancho $h$ no pasa de $Mh$. La probabilidad del punto es menor que eso para cualquier $h$, por chico que sea. Solo puede ser cero. **Queda probado (a).**
 ### 2. Aproximación con un rectángulo

@@ -4,7 +4,12 @@ simbolos: [C, c, B, b, UPM, PSU]
 alias: [conglomerado, muestreo por conglomerados, cluster, clusters, muestreo por grupos, unidad primaria de muestreo, primary sampling unit, por manzanas, por aulas, segmento]
 preguntas: ["¿Cuánto cambia el error si encuesto manzanas enteras?", "¿Conviene ir a pocas manzanas con muchas encuestas?"]
 respuesta: "Sorteas grupos y encuestas dentro de los que salieron. Es más barato de recorrer y casi siempre menos preciso, porque los vecinos se parecen."
-formula: 'V(\bar y_{\text{cong}})=\Bigl(1-\frac cC\Bigr)\frac{S_b^2}c'
+formula: |
+  $$\n{1}{V(\bar y_{\text{cong}})}=\n{2}{\Bigl(1-\frac cC\Bigr)}\frac{\n{3}{S_b^2}}{\n{4}{c}}$$
+  1 abajo | cuánto se mueve el promedio de un sorteo a otro
+  2 arriba | se achica si visitas casi todas las manzanas
+  3 arriba | qué tan distintas son las manzanas entre sí
+  4 abajo | cuántas manzanas visitas, no cuántos hogares
 figura: conglomerados
 confunde:
   - [estratos, "En los estratos visitas todos los grupos. Aquí visitas algunos, y lo que cuenta es cuáles te tocan."]
@@ -13,8 +18,19 @@ confunde:
 Sorteas $c$ manzanas entre las $C$ que hay y encuestas a los $B$ hogares de cada una. Si todas miden lo mismo, el promedio de tu muestra es el promedio de los promedios de manzana.
 
 Ese es el truco para calcular el error: **olvida los hogares y trabaja con manzanas.** Tienes una muestra simple de $c$ números, uno por manzana. La fórmula del capítulo 1 vale tal cual, con la varianza entre manzanas:
-$$V(\bar y_{\text{cong}})=\Bigl(1-\frac cC\Bigr)\frac{S_b^2}c,\qquad S_b^2=\frac1{C-1}\sum_{g=1}^C(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2$$
-Mira qué hay en el denominador: el número de manzanas. Cien hogares en 4 manzanas dan cuatro datos independientes, no cien.
+:::anota
+$$S_b^2=\n{1}{\frac1{C-1}}\n{2}{\sum_{g=1}^C}(\n{3}{\bar y_{\mathcal Ug}}-\n{4}{\bar y_{\mathcal U}})^2$$
+1 abajo | al final repartes entre las manzanas menos una
+2 arriba | recorre las manzanas, de la 1 a la última
+3 abajo | el promedio de la manzana $g$
+4 arriba | el de toda la ciudad
+lee | la varianza de siempre, pero cada dato es el promedio de una manzana entera.
+:::
+Cien hogares en 4 manzanas dan cuatro datos independientes, no cien:
+:::anota
+$$V(\bar y_{\text{cong}})=\Bigl(1-\frac{4}{36}\Bigr)\frac{S_b^2}{\n{1}{4}}$$
+1 abajo | si fueran cien hogares sueltos, aquí iría un 100
+:::
 
 **Las mismas manzanas pueden ayudar o estorbar.** Si son parejas por dentro y distintas entre sí, son excelentes estratos y malos conglomerados. Lo ideal para un conglomerado es lo contrario: que cada uno sea una ciudad en miniatura.
 
@@ -27,7 +43,14 @@ En la Ciudad hay 36 manzanas de 25 hogares, con vecinos muy parecidos.
 | Sin mirarlas: muestra simple | 108 | 0.81 |
 | Como conglomerados: 4 completas | 100 | 3.80 |
 
-La última sale de $S_b^2=64.87$: $\sqrt{(1-\tfrac4{36})\cdot64.87/4}=3.80$.
+La última sale así:
+:::anota
+$$\sqrt{\n{1}{\Bigl(1-\frac4{36}\Bigr)}\cdot\frac{\n{2}{64.87}}{\n{3}{4}}}=\n{4}{3.80}$$
+1 abajo | no viste 32 de las 36
+2 arriba | $S_b^2$: qué tan distintas son las manzanas
+3 abajo | las que visitaste
+4 arriba | soles de error
+:::
 
 ## Problemas
 ### Seis colegios
@@ -45,7 +68,12 @@ Falta la raíz.
 $(1-\tfrac6{60})\cdot\tfrac{90}6$.
 :::
 :::solución
-$0.9\cdot15=13.5$ y $\sqrt{13.5}\approx3.67$.
+:::anota
+$$\sqrt{\n{1}{\Bigl(1-\frac6{60}\Bigr)}\cdot\frac{\n{2}{90}}{\n{3}{6}}}=\sqrt{0.9\cdot15}\approx3.67$$
+1 abajo | te faltó visitar a 54 de 60
+2 arriba | la varianza entre colegios
+3 abajo | colegios, no alumnos
+:::
 :::
 ### Con el mismo trabajo de campo
 Puedes hacer 600 encuestas. ¿Qué plan da menos error, si los vecinos se parecen?
@@ -66,6 +94,12 @@ La primera. Cuesta más pasajes, y ese equilibrio está en [[cuantos-manzana|cu�
 - **Si no encuestas a todos los del grupo,** se agrega el error de la segunda etapa: [[dos-etapas|dos etapas]].
 - **La fórmula simple con tus cien hogares** da un error mucho menor que el real. En la Ciudad, el intervalo "del 95 %" hecho así atrapa el valor real unas 31 de cada 100 veces.
 
+:::anota
+$$\frac{s^2}{\n{1}{100}}\quad\text{en vez de}\quad\frac{s_b^2}{\n{2}{4}}$$
+1 abajo | lo que hace un programa si no le dices nada
+2 abajo | lo que de verdad sorteaste
+:::
+
 ## En R
 ```r
 library(survey)
@@ -75,7 +109,11 @@ svymean(~gasto, d)
 ```
 
 ## Para el informe
-"Muestreo por conglomerados: se sortearon 60 manzanas y se entrevistó a 10 hogares en cada una."
+:::anota
+"Muestreo por conglomerados: se sortearon {1:60 manzanas} y se entrevistó a {2:10 hogares en cada una}."
+1 arriba | este número manda en el error
+2 abajo | son 600 entrevistas, pero no 600 datos sueltos
+:::
 
 ## Dónde leerlo
 @lohr(5.1) y @lohr(5.2), donde los conglomerados son del mismo tamaño y se encuestan completos.

@@ -18,8 +18,8 @@ apuesta:
   o: [A unas 16, A unas 1600, A casi 10 000]
   x: "El error es $0.005\\cdot\\sqrt{2499}\\cdot50\\approx12.5$ puntos. Con 16 personas sorteadas, el error estándar es ese mismo."
 confunde:
+  - [error-estandar, "**\"Con diez mil respuestas, el error es mínimo.\"** Es falso si no hubo sorteo. El error depende de cuánto se relaciona participar con lo que preguntas, y crece con el tamaño de la población. Con un sorteo, ese tamaño casi no importa."]
   - [no-responde, "Es la misma covarianza, contada desde otro lado. Aquí no hubo sorteo al comienzo."]
-  - [error-estandar, "Con un sorteo, el tamaño de la población casi no importa. Sin sorteo, el error crece con él."]
 ---
 ## Notación
 En las cuatro casas, solo C y D contestan por su cuenta. Gastan 6 y 8.
@@ -68,6 +68,8 @@ $$n_{\text{ef}}\approx\n{1}{\frac f{1-f}}\cdot\n{2}{\frac1{\rho^2}}$$
 :::
 
 ## Demostración
+**El plan.** Participar es una variable que vale 1 o 0. Con ella, la diferencia entre quienes contestaron y todos se escribe como una covarianza, y la covarianza, como una correlación por dos desviaciones. De ahí sale (a). Las otras dos partes comparan ese error con el de un sorteo.
+
 ### 1. Covarianza con la participación
 Multiplicar por $R_i$ borra a quienes no participan. Por eso el promedio de $R_iy_i$ en la población es $\tfrac1N\sum_{\mathcal R}y_i=f\,\bar y_{\mathcal R}$.
 :::anota

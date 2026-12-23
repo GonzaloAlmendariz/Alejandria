@@ -186,9 +186,9 @@ export function compilaFicha(archivo, temario) {
   return f;
 }
 
-/** Lo que necesitan el índice, el buscador y las vistas breves, sin la teoría. */
+/** Lo que necesitan el índice, el buscador y las vistas breves. La teoría y la fórmula viajan con cada ficha. */
 export function resumen(f) {
-  const { secciones, apuesta, confunde, ...r } = f;
+  const { secciones, apuesta, confunde, formula: _, ...r } = f;
   return { ...r, escrita: true, partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
 }
 

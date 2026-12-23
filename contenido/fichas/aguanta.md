@@ -4,7 +4,11 @@ simbolos: [M]
 alias: [análisis de sensibilidad, sensitivity analysis, honestdid, rambachan roth, valor de quiebre, breakdown, robustez, qué tan robusto es, desviación de tendencias paralelas]
 preguntas: ["¿Qué tan torcidas tendrían que ir las tendencias para borrar mi resultado?", "¿Cómo muestro que mi resultado es robusto?"]
 respuesta: "En vez de afirmar que el supuesto se cumple, di cuánto tendría que fallar para que tu conclusión cambie."
-formula: '\hat\theta\pm(1.96\,\text{EE}+M\,\delta)'
+formula: |
+  $$\n{1}{\hat\theta}\pm(\n{2}{1.96\,\text{EE}}+\n{3}{M\,\delta})$$
+  1 arriba | tu resultado
+  2 abajo | la duda por haber tomado una muestra
+  3 arriba | la duda sobre el supuesto
 figura: aguanta
 calculadora: aguanta
 confunde:
@@ -18,7 +22,13 @@ Una regla de medida natural está en los años previos. Busca el mayor salto que
 Supón que la tendencia se torció, después del programa, a lo más $M$ veces ese salto. Entonces el efecto está entre $\hat\theta-M\delta$ y $\hat\theta+M\delta$, y a eso se le suma el error de muestreo.
 
 **El valor de quiebre** es el $M$ con el que el intervalo toca el cero:
-$$M^*=\frac{|\hat\theta|-1.96\,\text{EE}}\delta$$
+:::anota
+$$M^*=\frac{\n{1}{|\hat\theta|}-\n{2}{1.96\,\text{EE}}}{\n{3}{\delta}}$$
+1 arriba | qué tan lejos del cero está
+2 arriba | lo que se lleva el azar
+3 abajo | el peor salto de antes del programa
+lee | cuántas veces cabe el peor salto en lo que queda del efecto.
+:::
 
 - Con $M^*=2$, la tendencia tendría que torcerse el doble de lo peor que se vio antes. Aguanta bien.
 - Con $M^*=0.3$, basta un tercio de lo que ya pasó una vez. Es frágil.
@@ -30,7 +40,14 @@ El efecto un año después es de 5 puntos, con error estándar de 1. En los año
 
 - **Sin torcerse** ($M=0$): $5\pm1.96$, de 3.0 a 7.0.
 - **Igual a lo peor de antes** ($M=1$): $5\pm3.96$, de 1.0 a 9.0. Todavía es positivo.
-- **Quiebre:** $M^*=\dfrac{5-1.96}2=1.52$.
+- **Quiebre:** en $M^*$, el intervalo toca el cero.
+
+:::anota
+$$M^*=\frac{\n{1}{5-1.96}}{\n{2}{2}}=\n{3}{1.52}$$
+1 arriba | el efecto, sin lo que se lleva el azar
+2 abajo | el mayor salto previo
+3 arriba | las veces que aguanta
+:::
 
 "El resultado se sostiene mientras la tendencia no se desvíe más de una vez y media lo máximo que se desvió antes."
 
@@ -51,7 +68,11 @@ Falta descontar el error de muestreo.
 $3.5-1.96\cdot0.8$.
 :::
 :::solución
-$(3.5-1.568)/2.5=0.77$.
+:::anota
+$$\frac{3.5-\n{1}{1.568}}{\n{2}{2.5}}=0.77$$
+1 arriba | 1.96 por 0.8
+2 abajo | el mayor salto previo
+:::
 :::
 ### ¿A cuál le crees más?
 El estudio A da 8 puntos con quiebre de 0.4. El B, 3 puntos con quiebre de 2. ¿Qué concluyes?
@@ -81,7 +102,11 @@ library(HonestDiD)                     # la versión completa
 ```
 
 ## Para el informe
-"El resultado se mantiene si, después del programa, las tendencias se desviaron hasta 1.5 veces la mayor desviación observada en los años previos."
+:::anota
+"El resultado se mantiene con desvíos de hasta {1:1.5 veces} el mayor que se observó en {2:los años previos al programa}."
+1 arriba | el valor de quiebre
+2 abajo | 2 puntos, en este caso
+:::
 
 ## Dónde leerlo
 La <a href="https://arxiv.org/pdf/2503.13323v3" target="_blank" rel="noreferrer">guía de Baker y otros</a> resume el método de Rambachan y Roth. El caso de <a href="https://bettercarenetwork.org/sites/default/files/2026-01/peru_cash_transfer_punishment.pdf" target="_blank" rel="noreferrer">Juntos</a> lo aplica.

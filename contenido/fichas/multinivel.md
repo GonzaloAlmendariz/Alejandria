@@ -18,7 +18,7 @@ apuesta:
   o: ["Probablemente la de 25", "Son iguales", "La de 5, porque es más fácil enseñar a pocos"]
   x: "Con 5 alumnos, 80 puede deberse al azar. Con una correlación intraclase de 0.10, se estiman en 67 y en 75."
 confunde:
-  - [agrupados, "Para un coeficiente bastan los errores agrupados. El multinivel sirve cuando te importan los grupos."]
+  - [agrupados, "**\"Si los datos vienen en grupos, hace falta un modelo multinivel.\"** Es falso. Para un coeficiente bastan los errores agrupados. El multinivel sirve cuando importa el resultado de cada grupo."]
   - [combinar, "Es la misma mezcla de dos estimaciones. Aquí la segunda es el promedio de las demás aulas."]
 ---
 ## Notación
@@ -69,6 +69,8 @@ $$\text{ECM}=\n{1}{\lambda_g}\;\n{2}{\frac{\sigma^2}{n_g}}$$
 Si $n_g$ crece, $\lambda_g\to1$: cada aula se estima solo con sus datos. Si $\tau^2=0$, $\lambda_g=0$: todas son iguales.
 
 ## Demostración
+**El plan.** Hay dos estimaciones de cada aula: el promedio de sus alumnos, con mucho azar, y el promedio general, que ignora lo particular del aula. Se escribe el error de una mezcla de las dos y se busca el peso que lo hace menor. Después ese peso se escribe con la correlación intraclase.
+
 ### 1. Componentes del error
 $\bar y_g=\theta_g+\bar\varepsilon_g$, con $V(\bar\varepsilon_g)=\sigma^2/n_g$. El error de la mezcla es
 $$\begin{aligned}&\lambda\bar y_g+(1-\lambda)\mu-\theta_g\\[6pt]&\quad=\lambda\bar\varepsilon_g-(1-\lambda)(\theta_g-\mu)\end{aligned}$$

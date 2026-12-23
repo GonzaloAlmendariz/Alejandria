@@ -16,7 +16,7 @@ apuesta:
   o: ["Sumando ritmo por tiempo, en tramos cortos", "Multiplicando 12 por 4", "Con el ritmo del final"]
   x: "Cada tramo tiene su ritmo. Con 12 por 4 dirías 48 y fueron 32."
 confunde:
-  - [altura, "Allá se pasa de cuánto hay a qué tan rápido cambia. Aquí, de la velocidad a cuánto se juntó."]
+  - [altura, "**\"Con tramos muy finos, la suma ya es exacta.\"** Es falso en general. Se acerca al valor exacto, y la cota del error baja a la mitad al duplicar los tramos. La otra ficha pasa de cuánto hay a qué tan rápido cambia. Esta, de la velocidad a cuánto se juntó."]
 ---
 ## Notación
 - $f(x)$ | **El ritmo o la altura** en cada punto. | encuestas por hora
@@ -67,6 +67,8 @@ $$\n{1}{\Bigl|S_n-\int_a^bf\Bigr|}\le\frac{\n{2}{M}(b-a)^2}{\n{3}{2n}}$$
 $$\int(uf+vg)\,dx=u\int f\,dx+v\int g\,dx$$
 
 ## Demostración
+**El plan.** La suma $S_n$ tiene cada vez más sumandos, y no se puede hacer hasta el final. Se compara, tramo por tramo, con los cambios de $F$, que al sumarse se cancelan casi todos. Lo que falla en cada tramo es tan chico que el total de fallas también se va a cero.
+
 ### 1. Error en un tramo
 Cerca de $x_{i-1}$, $F$ se parece a su recta, y la pendiente de esa recta es $f(x_{i-1})$. En un paso de ancho $\Delta x$, lo que falla no pasa de $\tfrac12M\Delta x^2$:
 :::anota

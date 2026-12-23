@@ -17,7 +17,7 @@ apuesta:
   o: [Solo el azar del sorteo, Todos los errores posibles, El sorteo y la falta de respuesta]
   x: "Quien no estaba en la lista, quien no abrió y quien entendió otra cosa no aparecen en la fórmula."
 confunde:
-  - [sesgo-varianza, "Aquella cuenta parte el error en dos tipos. Este mapa lo parte por el lugar donde nace."]
+  - [sesgo-varianza, "**\"El ±3 cubre todos los errores de la encuesta.\"** Es falso: solo cubre el azar del sorteo. La lista, la falta de respuesta y la pregunta agregan los suyos. La otra ficha separa el error en dos tipos, y este mapa, por el lugar donde nace."]
 ---
 ## Notación
 Una encuesta estima qué parte de los adultos trabaja. El valor real es 60 %.
@@ -75,6 +75,8 @@ $$V(\bar y)=\n{1}{\frac{\sigma^2}n}\,[1+\n{2}{(m-1)}\;\n{3}{\rho_e}]$$
 :::
 
 ## Demostración
+**El plan.** Hay cinco errores y solo se ve el resultado final. Se ponen en fila, de modo que cada uno empiece donde terminó el anterior, y al sumarlos casi todo se cancela. Con esa suma, el error cuadrático medio y el efecto del encuestador salen de reglas que ya conoces.
+
 ### 1. Los pasos intermedios se cancelan
 Cada paso empieza donde terminó el anterior. Mira los dos primeros:
 :::anota

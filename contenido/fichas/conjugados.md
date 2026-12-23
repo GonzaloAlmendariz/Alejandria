@@ -12,7 +12,7 @@ formula: |
   4 abajo | noes nuevos
 figura: conjugados
 confunde:
-  - [intervalo, "Uno de confianza describe el método: acierta 95 de cada 100 veces. Uno creíble describe el valor, si aceptas lo que supusiste."]
+  - [intervalo, "**\"Un intervalo de confianza de 95 % contiene el valor real con probabilidad de 95 %.\"** Es falso una vez calculado: acertó o no acertó. El 95 % describe el método, que acierta 95 de cada 100 veces. Uno creíble sí describe el valor, si aceptas lo que supusiste."]
 ---
 ## La idea
 El teorema de Bayes, para un valor que puede ser cualquiera entre 0 y 1:
@@ -36,6 +36,8 @@ Su promedio es $\dfrac a{a+b}$, como si ya hubieras visto $a$ síes y $b$ noes. 
 Se llama **conjugada** porque antes y después tienen la misma forma. Solo cambian los números.
 
 ## Demostración
+**El plan.** El producto de dos funciones puede no tener una forma conocida. Aquí las dos son potencias de $p$ y de $1-p$, así que los exponentes se suman y queda otra beta. La segunda parte reescribe su promedio para ver cuánto pesa cada fuente.
+
 ### Suma de encuestas
 Viste $k$ síes de $n$:
 :::anota

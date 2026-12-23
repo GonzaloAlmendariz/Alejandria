@@ -13,7 +13,7 @@ formula: |
 figura: modo
 calculadora: deff
 confunde:
-  - [deff, "La cuenta es la misma. Allá el parecido viene del barrio y aquí, de quien pregunta."]
+  - [deff, "**\"Una entrevista más aporta lo mismo, la haga quien la haga.\"** Es falso. Las respuestas que recoge una misma persona se parecen, y repetir encuestador aporta menos. La cuenta es la del efecto de diseño, con quien pregunta en lugar del barrio."]
 ---
 ## La idea
 **El encuestador.** Uno repregunta y otro no. Con uno la gente se siente en confianza y con otro, incómoda. Las respuestas que recoge una misma persona se parecen un poco entre sí, y esa correlación $\rho_e$ actúa igual que la de los vecinos. Una revisión cita promedios de 0.031 en encuestas cara a cara y 0.009 por teléfono, con estudios bastante por encima.

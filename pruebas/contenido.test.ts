@@ -22,6 +22,12 @@ describe("temario", () => {
   });
 });
 
+it("los 20 capítulos abren con párrafos que presentan el tema", () => {
+  const breves = capitulos.filter((c) => (c.texto?.match(/<p>/g) ?? []).length < 2).map((c) => c.n);
+  expect(capitulos.length).toBe(20);
+  expect(breves).toEqual([]);
+});
+
 it("no queda ninguna marca del formato a la vista", () => {
   for (const f of fichas) {
     expect(JSON.stringify(f).includes(":::"), f.id).toBe(false);
