@@ -1,5 +1,5 @@
-import { media, num, suma } from "../comun/numeros";
-import { apunta, C, circ, filete, lin, rec, txt } from "./kit";
+import { azar, media, num, suma } from "../comun/numeros";
+import { apunta, C, circ, filete, flechita, lin, rec, txt } from "./kit";
 
 /** Bocetos: dibujos quietos que enseñan de dónde sale una fórmula. Reciben el ancho y los datos. */
 const lienzo = (w: number, h: number, rotulo: string, d: string) => `<svg class="lienzo" viewBox="0 0 ${w} ${h}" role="img" aria-label="${rotulo}">${d}</svg>`;
@@ -67,4 +67,31 @@ const enFila = (w: number, m: number[]) => {
   return lienzo(w, a + h + 84, "Cuatro aulas en fila, cada una tan larga como sus alumnos. Un punto al azar cae más seguido en la más larga.", d);
 };
 
-export const bocetos: Record<string, (w: number, datos: number[]) => string> = { cuadrados, calles, residuos, companeros, fila: enFila };
+/** Cada manzana, con todos sus hogares, queda resumida en un número. */
+const resumidas = (w: number, z: number[]) => {
+  const corta = w < 560, W = Math.min(w, 620), cel = W / z.length, a = Math.min(corta ? 46 : 64, cel - 14), y0 = 62, q = azar(4), m = media(z);
+  let d = "";
+  z.forEach((v, i) => {
+    const x = i * cel + (cel - a) / 2;
+    d += rec(x, y0, a, a, "none", 'stroke="currentColor" stroke-width="2"');
+    for (let k = 0; k < 10; k++) d += circ(x + a * (0.16 + 0.17 * (k % 5) + 0.03 * (q() - 0.5)), y0 + a * (k < 5 ? 0.34 : 0.68) + 4 * (q() - 0.5), corta ? 2.6 : 3.6, "currentColor");
+    d += flechita([x + a / 2, y0 + a + 6], [x + a / 2, y0 + a + 34], 0.05) + rec(x + a / 2 - 19, y0 + a + 40, 38, 30, "var(--marcador)") + txt(x + a / 2, y0 + a + 62, num(v), { a: "middle", t: 20, w: 600, color: "currentColor", lectura: true });
+  });
+  d += apunta([4, 18], [cel / 2, y0 - 5], corta ? ["una manzana, diez hogares"] : ["una manzana con sus diez hogares"], { a: "start" });
+  const b = y0 + a + 74;
+  d += apunta([W / 2, b + 50], [W / 2, b + 4], [`de aquí en adelante solo existen estos ${z.length} números:`, `su promedio es ${num(m)}`].flatMap((l) => (corta && l.length > 40 ? ["de aquí en adelante solo", `existen estos ${z.length} números:`] : [l])), { debajo: true });
+  return lienzo(w, b + (corta ? 100 : 80), "Cinco manzanas de diez hogares. Cada una queda resumida en un solo número.", d);
+};
+
+/** Dos grupos dentro de cada aula: suben y bajan juntos, y la brecha no cambia. */
+const pares = (w: number, q: number[]) => {
+  const corta = w < 560, W = Math.min(w, 620), n = q.length / 2, x0 = 10, cel = (W - x0 * 2) / n, base = 268, Y = (v: number) => base - 14 - v * 2.1, alto = q.filter((_, i) => i % 2 === 0).indexOf(Math.max(...q)), bajo = q.filter((_, i) => i % 2 === 0).indexOf(Math.min(...q.filter((_, i) => i % 2 === 0)));
+  let d = lin([0, base], [W, base], "currentColor");
+  for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * cel, a = Y(q[2 * i]), b = Y(q[2 * i + 1]); d += rec(x - 9, a, 18, b - a, "var(--marcador)") + circ(x, a, 8, C.muestra, 'stroke="currentColor" stroke-width="2"') + circ(x, b, 8, C.poblacion, filete) + txt(x, base + 22, `aula ${i + 1}`, { a: "middle", t: 14, color: "currentColor" }); }
+  const X = (i: number) => x0 + (i + 0.5) * cel;
+  d += apunta([W - 4, 18], [X(alto) + 12, Y(q[2 * alto]) - 6], corta ? ["aula entusiasta:", "suben los dos"] : ["aula entusiasta: suben los dos"], { a: "end", curva: -0.1 }) + apunta([Math.max(corta ? 62 : 130, X(bajo)), 60], [X(bajo), Y(q[2 * bajo]) - 12], corta ? ["aula apática:", "bajan los dos"] : ["aula apática: bajan los dos"]);
+  d += apunta([(X(1) + X(2)) / 2, base + 66], [X(2) - 13, Y((q[4] + q[5]) / 2)], [`la distancia es siempre ${num(q[0] - q[1])}: esa no baila`], { debajo: true, curva: 0.1 });
+  return lienzo(w, base + 84, "Cinco aulas. En cada una, el punto negro son las mujeres y el blanco los varones. Suben y bajan juntos, y la distancia entre los dos no cambia.", d);
+};
+
+export const bocetos: Record<string, (w: number, datos: number[]) => string> = { cuadrados, calles, residuos, companeros, fila: enFila, resumidas, pares };

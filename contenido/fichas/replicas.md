@@ -4,7 +4,12 @@ simbolos: [JK1, BRR]
 alias: [réplica, jackknife, navaja, pesos replicados, replicate weights, BRR, repetidas balanceadas, fay, medias muestras, bootstrap de rao-wu, bootstrap para encuestas, JKn]
 preguntas: ["¿Qué hago con los pesos replicados que trae mi base?", "¿Cómo saco el error de una mediana o un índice raro?", "¿Qué es el jackknife?"]
 respuesta: "Calculas tu resultado muchas veces, quitando o repitiendo unidades primarias, y mides cuánto se mueve. Sirve para cualquier estimador que sepas calcular."
-formula: '\widehat V_{\text{JK}}=\frac{c-1}c\sum_{g=1}^c\bigl(\hat\theta_{(g)}-\hat\theta\bigr)^2'
+formula: |
+  $$\widehat V_{\text{JK}}=\n{1}{\frac{c-1}c}\n{2}{\sum_{g=1}^c}\bigl(\n{3}{\hat\theta_{(g)}}-\n{4}{\hat\theta}\bigr)^2$$
+  1 abajo | casi 1: los movimientos se suman, no se promedian
+  2 arriba | quitas una manzana cada vez
+  3 abajo | tu resultado sin la manzana $g$
+  4 arriba | tu resultado con todas
 figura: replicas
 apuesta:
   p: "Quitas una de tus 20 manzanas y el promedio casi no se mueve. ¿El error estándar es así de chico?"
@@ -15,6 +20,13 @@ confunde:
 ---
 ## Notación
 Se sortearon $c=4$ aulas de 20, 30, 20 y 30 alumnos, y dijeron que sí 14, 15, 8 y 23.
+:::anota
+$$\n{1}{\hat\theta}_{\n{2}{(3)}}=\frac{\n{3}{14+15+23}}{\n{4}{20+30+30}}=0.65$$
+1 arriba | theta con sombrero: cualquier resultado que calculas
+2 abajo | el paréntesis dice cuál falta: el aula 3
+3 arriba | los síes de las otras
+4 abajo | los alumnos de las otras
+:::
 - $\hat\theta$ | **Tu resultado con toda la muestra.** | $60/100=0.60$
 - $\hat\theta_{(g)}$ | **El resultado sin la unidad primaria $g$.** | $0.575,\ 0.643,\ 0.650,\ 0.529$
 - $z_g$ | **Lo que estima cada UPM,** como en [[ultimo|conglomerado último]]. |
@@ -23,7 +35,15 @@ Se sortearon $c=4$ aulas de 20, 30, 20 y 30 alumnos, y dijeron que sí 14, 15, 8
 - $\delta_h=\pm1$ | **Cuál de las dos UPM del estrato $h$** entra en una media muestra. |
 
 ## Definición y supuestos
-Una **réplica** es tu mismo cálculo con otros pesos. Hay tres recetas conocidas:
+Una **réplica** es tu mismo cálculo con otros pesos. Con cuatro aulas, los pesos de la réplica sin la primera son
+:::anota
+$$\n{1}{0},\quad\n{2}{\tfrac43,\;\tfrac43,\;\tfrac43}$$
+1 arriba | la que se va
+2 abajo | tres hacen el trabajo de cuatro
+lee | quita un aula, agranda las demás para que ocupen su lugar y vuelve a calcular.
+:::
+
+Hay tres recetas conocidas:
 - **Jackknife:** se quita una UPM y las demás se agrandan por $\tfrac c{c-1}$.
 - **Medias muestras:** con dos UPM por estrato, en cada estrato se queda una sola, con el doble de peso.
 - **Bootstrap de encuestas:** se sortean con reposición $c-1$ de las $c$ UPM.
@@ -32,36 +52,83 @@ El teorema trata un promedio de $z_g$, donde se puede comparar con la fórmula c
 
 ## Teorema
 ### a. Jackknife
-Si $\hat\theta=\bar z$, entonces $\widehat V_{\text{JK}}=\dfrac{s_z^2}c$.
+Si $\hat\theta=\bar z$, entonces
+:::anota
+$$\n{1}{\widehat V_{\text{JK}}}=\n{2}{\frac{s_z^2}c}$$
+1 arriba | quitando de a una
+2 abajo | la fórmula del conglomerado último
+:::
 ### b. Medias muestras
-Si $\hat\theta=\sum_h\bar z_h$, el promedio de $(\hat\theta_r-\hat\theta)^2$ sobre las $2^H$ medias muestras es $\displaystyle\sum_h\frac{s_{zh}^2}2$.
+Si $\hat\theta=\sum_h\bar z_h$, al recorrer las $2^H$ medias muestras
+:::anota
+$$\n{1}{\frac1{2^H}\sum_r(\hat\theta_r-\hat\theta)^2}=\n{2}{\sum_h\frac{s_{zh}^2}2}$$
+1 arriba | aquí sí se promedia
+2 abajo | la fórmula de siempre, con dos UPM por estrato
+:::
 ### c. Bootstrap
-Al promediar $m=c-1$ UPM sorteadas con reposición de las $c$, la varianza del remuestreo es $\dfrac{s_z^2}c$.
+Al promediar $m=c-1$ UPM sorteadas con reposición de las $c$, la varianza del remuestreo es
+:::anota
+$$V_{\text{boot}}=\n{1}{\frac{s_z^2}c}$$
+1 abajo | otra vez la misma: por eso se saca una menos
+:::
 
 ## Demostración
 ### 1. Cuánto se mueve al quitar una
-Sin la UPM $g$, el promedio de las demás es $\hat\theta_{(g)}=\dfrac{c\bar z-z_g}{c-1}$. Réstale $\bar z$:
-$$\hat\theta_{(g)}-\bar z=\frac{\bar z-z_g}{c-1}$$
-Cada movimiento es el desvío de la UPM que quitaste, achicado $c-1$ veces.
+Sin la UPM $g$, el promedio de las demás es
+:::anota
+$$\hat\theta_{(g)}=\frac{\n{1}{c\,\bar z}-\n{2}{z_g}}{\n{3}{c-1}}$$
+1 arriba | el total de todas
+2 arriba | menos la que quitas
+3 abajo | entre las que quedan
+:::
+
+Réstale $\bar z$:
+:::anota
+$$\hat\theta_{(g)}-\bar z=\frac{\n{1}{\bar z-z_g}}{\n{2}{c-1}}$$
+1 arriba | qué tan rara era la que quitaste
+2 abajo | achicado: las otras $c-1$ amortiguan
+:::
 :::cuenta Con 18, 25, 21, 30 y 26
 Sin la primera, el promedio pasa de 24 a 25.5. El desvío era −6 y $6/4=1.5$.
 :::
 ### 2. Agrandarlo de vuelta
-Eleva al cuadrado y suma: $\sum_g(\hat\theta_{(g)}-\bar z)^2=\dfrac{(c-1)s_z^2}{(c-1)^2}=\dfrac{s_z^2}{c-1}$. Multiplica por $\tfrac{c-1}c$. **Queda probado (a).**
+Eleva al cuadrado y suma:
+:::anota
+$$\sum_g(\hat\theta_{(g)}-\bar z)^2=\frac{\n{1}{(c-1)\,s_z^2}}{\n{2}{(c-1)^2}}=\n{3}{\frac{s_z^2}{c-1}}$$
+1 arriba | la suma de los desvíos al cuadrado
+2 abajo | lo que se achicó, al cuadrado
+3 arriba | por $\tfrac{c-1}c$ queda $\tfrac{s_z^2}c$
+:::
+**Queda probado (a).**
 :::usa ultimo
 $s_z^2/c$ es el estimador del conglomerado último.
 :::
 ### 3. Medias muestras: un estrato
-Con dos UPM, quedarse con una mueve el promedio en $\pm d_h$, con $d_h=\tfrac{z_{h1}-z_{h2}}2$. Y $d_h^2=\tfrac{s_{zh}^2}2$, porque la varianza muestral de dos números es la mitad de su diferencia al cuadrado.
+Con dos UPM, quedarse con una mueve el promedio en $\pm d_h$:
+:::anota
+$$d_h=\n{1}{\frac{z_{h1}-z_{h2}}2}\qquad d_h^2=\n{2}{\frac{s_{zh}^2}2}$$
+1 arriba | el promedio está justo a la mitad entre las dos
+2 abajo | la varianza de dos números es su diferencia al cuadrado, entre 2
+:::
 ### 4. Todos los estratos a la vez
-$\hat\theta_r-\hat\theta=\sum_h\delta_hd_h$. Al cuadrado:
-$$\sum_hd_h^2+\sum_{h\ne k}\delta_h\delta_k\,d_hd_k$$
-Entre las $2^H$ combinaciones, $\delta_h\delta_k$ vale 1 la mitad de las veces y −1 la otra mitad. Los productos se cancelan y queda $\sum_hd_h^2$. **Queda probado (b).**
+Los movimientos se suman: $\hat\theta_r-\hat\theta=\sum_h\delta_hd_h$. Al cuadrado:
+:::anota
+$$(\hat\theta_r-\hat\theta)^2=\n{1}{\sum_hd_h^2}+\n{2}{\sum_{h\ne k}\delta_h\delta_k\,d_hd_k}$$
+1 arriba | igual en todas las medias muestras
+2 abajo | la mitad de las veces suma y la otra resta: se cancela
+:::
+Queda $\sum_hd_h^2$. **Queda probado (b).**
 :::nota Balanceadas
 No hacen falta las $2^H$. Basta un grupo de medias muestras donde cada producto $\delta_h\delta_k$ sume cero. Por eso se llaman repetidas balanceadas.
 :::
 ### 5. Bootstrap con una menos
-Las $c$ UPM son ahora la población. Su varianza, entre $c$, es $\tfrac{c-1}cs_z^2$. El promedio de $m$ extracciones con reposición tiene esa varianza entre $m$. Con $m=c-1$ queda $s_z^2/c$. **Queda probado (c).** Con $m=c$ faltaría el factor $\tfrac{c-1}c$.
+Las $c$ UPM son ahora la población, y de ahí sacas $m$ con reposición:
+:::anota
+$$V_{\text{boot}}=\frac{\n{1}{\tfrac{c-1}c\,s_z^2}}{\n{2}{m}}=\frac{s_z^2}c$$
+1 arriba | su varianza, dividiendo entre $c$ porque ahora son todas
+2 abajo | con $m=c-1$ se cancela
+:::
+**Queda probado (c).** Con $m=c$ faltaría el factor $\tfrac{c-1}c$.
 :::usa boot-no
 Es el arreglo para el bootstrap que sale angosto.
 :::
@@ -76,7 +143,14 @@ El porcentaje de las cuatro aulas es una [[razon|razón]]: 60 síes entre 100 al
 | 3 | 52 de 80 | 0.650 | 0.050 |
 | 4 | 37 de 70 | 0.529 | −0.071 |
 
-Los cuadrados suman 0.0101. Por $\tfrac34$ da 0.0075, y el error estándar es **0.087**. La fórmula por linealización, del capítulo 17, da 0.085. Como cien alumnos sueltos habría dado 0.049.
+:::anota
+$$\sqrt{\n{1}{\tfrac34}\cdot\n{2}{0.0101}}=\n{3}{0.087}$$
+1 arriba | cuatro aulas: tres cuartos
+2 abajo | los cuatro movimientos, al cuadrado y sumados
+3 arriba | 8.7 puntos de error estándar
+:::
+
+La fórmula por linealización, del capítulo 17, da 0.085. Como cien alumnos sueltos habría dado 0.049.
 
 :::nota Si tu base ya trae pesos replicados
 No necesitas saber estratos ni UPM. ERCE 2019, por ejemplo, entrega 100 pesos con la variante de Fay. El manual de la base dice la receta y las constantes: cópialas, no las adivines.
@@ -98,7 +172,12 @@ Dividiste entre 15. Quedan 14.
 $(15\cdot40-68)/14$.
 :::
 :::solución
-$532/14=38$.
+:::anota
+$$\frac{\n{1}{15\cdot40}-\n{2}{68}}{\n{3}{14}}=\frac{532}{14}=38$$
+1 arriba | el total de las quince
+2 arriba | menos la que quitas
+3 abajo | quedan catorce
+:::
 :::
 ### Ocho réplicas
 Un jackknife con 8 UPM da movimientos cuyos cuadrados suman 0.0032. ¿Cuál es el error estándar?
@@ -115,7 +194,10 @@ Esa es la varianza. Falta la raíz.
 $\tfrac78\cdot0.0032$.
 :::
 :::solución
-$\sqrt{0.0028}\approx0.053$.
+:::anota
+$$\sqrt{\n{1}{\tfrac78}\cdot0.0032}=\sqrt{0.0028}\approx0.053$$
+1 arriba | ocho UPM: siete octavos, casi todo
+:::
 :::
 ### Pesos con la variante de Fay
 Una base trae $R=100$ réplicas de Fay con $k=0.5$. La fórmula es $\widehat V=\dfrac1{R(1-k)^2}\sum_r(\hat\theta_r-\hat\theta)^2$. La suma da 36. ¿Cuál es el error estándar?
@@ -132,7 +214,11 @@ Falta la raíz.
 $100\cdot0.25=25$.
 :::
 :::solución
-$\sqrt{36/25}=1.2$.
+:::anota
+$$\sqrt{\frac{36}{\n{1}{100}\cdot\n{2}{0.25}}}=1.2$$
+1 abajo | las réplicas: aquí sí se promedia
+2 abajo | los pesos se movieron la mitad; al cuadrado, un cuarto
+:::
 :::
 ### ¿Cuál usarías?
 Quieres el error de la mediana del ingreso en una encuesta por manzanas. ¿Qué receta conviene?
@@ -161,6 +247,12 @@ $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$ y $(-1,-1,1)$. $\delta_1\delta_2$ vale $1,-1
 - **Con pocas UPM,** las réplicas tampoco inventan información. Los grados de libertad son los mismos.
 - **Las réplicas deben rehacer todo el proceso.** Si calibraste, cada réplica se vuelve a calibrar. Las bases oficiales suelen traerlo hecho.
 
+:::anota
+$$\text{mediana de }\{10,\,12,\,\n{1}{20},\,\n{2}{31},\,35\}$$
+1 arriba | es esta, y casi nada la mueve
+2 abajo | hasta que de golpe salta a esta
+:::
+
 ## En R
 ```r
 library(survey)
@@ -176,7 +268,10 @@ sqrt(3/4 * sum((r - 0.6)^2))     # 0.087
 ```
 
 ## Para el informe
-"Los errores estándar se calcularon con jackknife, eliminando una unidad primaria a la vez."
+:::anota
+"Los errores estándar se calcularon con jackknife, eliminando {1:una unidad primaria} a la vez."
+1 abajo | un colegio o una manzana entera, nunca una persona
+:::
 
 ## Dónde leerlo
 @lohr(9.2) presenta los grupos aleatorios. @lohr(9.3) reúne medias muestras, jackknife, bootstrap y el uso de pesos replicados.
