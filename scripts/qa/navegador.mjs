@@ -43,6 +43,7 @@ async function mide(p) {
     // Retícula: toda sección empieza y termina en las mismas dos líneas.
     const borde = Math.max(20, ancho * 0.05, ancho / 2 - 608);
     for (const e of document.querySelectorAll("main .ancho, .cab > div > :first-child")) { const c = e.getBoundingClientRect(); if (c.width && Math.abs(c.left - borde) > 1.5) fuera.push(`empieza en ${Math.round(c.left)} y el borde común está en ${Math.round(borde)}: ${e.textContent.slice(0, 30)}`); if (c.width && e.matches(".ancho") && Math.abs(ancho - c.right - borde) > 1.5) fuera.push(`termina fuera del borde común: ${e.textContent.slice(0, 30)}`); }
+    for (const d of document.querySelectorAll(".nota dt")) { const c = d.getBoundingClientRect(); if (c.width) for (const k of d.querySelectorAll(".katex")) { const s = k.getBoundingClientRect(); if (s.right > c.right + 1) fuera.push(`un símbolo de Notación se sale ${Math.round(s.right - c.right)}px: ${k.textContent.slice(0, 30)}`); } }
     for (const h of document.querySelectorAll(".katex-error")) fuera.push(`fórmula rota: ${h.textContent}`);
     return fuera;
   });
