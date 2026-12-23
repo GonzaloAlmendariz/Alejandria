@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { anota, copia, elige, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
+import { anota, elige, enIpad, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
 import { avanceDe, dia, paraHoy, type Evento } from "../avance/eventos";
 import { CAPITULOS, cargas, edicionLohr, fichas, guias, parteDe, porId } from "../catalogo";
 import { Boton, Copiable, Html, ve } from "../comun/piezas";
 import { Calculadora } from "./Calculadora";
+import { EnElIpad, sacaCopia } from "./Ipad";
 import type { Ficha } from "../tipos";
 import { seMuestra } from "../ejercicios/variantes";
 import { ConVariantes, UnProblema } from "./Problemas";
@@ -50,11 +51,12 @@ export function Ajustes() {
   const cambia = (t: string) => { ponTema(t); if (t === "sistema") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; try { localStorage.setItem("alejandria-tema", t); } catch { /* sin almacenamiento */ } window.dispatchEvent(new Event("tema")); };
   const sinHallar = [...new Set(a.eventos.flatMap((e) => (e.tipo === "busqueda" ? [e.texto] : [])))];
   return <div className="banda"><div className="ancho ajustes"><h1>Ajustes</h1>
-    <section><h2>Dónde vive tu avance</h2>{a.enCarpeta ? <><p className="leer">Tus respuestas y notas se guardan en esta carpeta y en el navegador. Si borras los datos del navegador, la app las lee de la carpeta.</p><p style={{ marginTop: 12 }}><code>{a.carpeta}</code></p></> : <p className="leer">Ahora mismo solo está en este navegador. Abre Alejandría como app para guardarlo también en una carpeta tuya, o descarga una copia.</p>}
-      <p className="menor" style={{ marginTop: 12 }}>{a.eventos.length} registros. {a.pendientes ? `${a.pendientes} por copiar a la carpeta.` : ""} {a.problema}</p>
+    <section><h2>Dónde vive tu avance</h2>{enIpad ? <p className="leer">Tus respuestas y notas se guardan en este iPad y se copian a la carpeta de tu Mac.</p> : a.enCarpeta ? <><p className="leer">Tus respuestas y notas se guardan en esta carpeta y en el navegador. Si borras los datos del navegador, la app las lee de la carpeta.</p><p style={{ marginTop: 12 }}><code>{a.carpeta}</code></p></> : <p className="leer">Ahora mismo solo está en este navegador. Abre Alejandría como app para guardarlo también en una carpeta tuya, o descarga una copia.</p>}
+      <p className="menor" style={{ marginTop: 12 }}>{a.eventos.length} registros. {a.pendientes ? `${a.pendientes} por copiar a la carpeta.` : ""} {enIpad ? "" : a.problema}</p>
       <div className="fila">{puedeElegir && <><Boton onClick={() => void muestra()}>Abrir la carpeta</Boton><Boton onClick={() => void elige()}>Elegir otra carpeta</Boton></>}
-        <Boton onClick={() => { const u = URL.createObjectURL(new Blob([copia()], { type: "application/x-ndjson" })), l = document.createElement("a"); l.href = u; l.download = `avance-alejandria-${new Date().toISOString().slice(0, 10)}.jsonl`; l.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }}>Descargar una copia</Boton>
+        <Boton onClick={() => void sacaCopia()}>Descargar una copia</Boton>
         <label className="b dos" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.querySelector("input")!.click(); } }}>Traer una copia<input type="file" hidden accept=".jsonl" onChange={async (e) => { const f = e.target.files?.[0]; if (f) { const n = await trae(await f.text()); pon(n ? `Se sumaron ${n} registros.` : "No había nada nuevo en ese archivo."); } e.target.value = ""; }} /></label></div><p className="aviso" aria-live="polite">{dicho}</p></section>
+    <EnElIpad />
     <section><h2>Luz</h2><div className="fila" role="group" aria-label="Tema">{([["sistema", "Como el sistema"], ["light", "De día"], ["dark", "De noche"]] as const).map(([k, t]) => <Boton key={k} aria-pressed={tema === k} onClick={() => cambia(k)}>{t}</Boton>)}</div></section>
     <section><h2>Tu Lohr</h2><p className="leer">Las secciones y páginas citadas son de la {edicionLohr}.ª edición. Si la tuya es otra, los números se cambian en un solo archivo, <code>contenido/lohr.yml</code>.</p></section>
     <section><h2>Cómo está hecha</h2><p className="leer">Qué quiere decir cada color, cuándo hay flechas y cómo se escribe.</p><div className="fila"><Boton onClick={() => ve("/diseno")}>Ver la guía de diseño</Boton></div></section>
