@@ -4,7 +4,7 @@ simbolos: []
 alias: [sesgo de selección, autoselección, selección, confusión, grupos no comparables, self-selection]
 preguntas: ["¿El programa funcionó o ya eran mejores alumnos?", "Los que participaron están peor, ¿entonces no sirve?"]
 respuesta: "Es la distancia que ya había entre quienes entraron al programa y quienes no, y que se confunde con el efecto."
-formula: '\underbrace{\text{lo que ves}}_{\text{diferencia}}=\underbrace{\tau_T}_{\text{efecto}}+\underbrace{E[Y(0)\mid T=1]-E[Y(0)\mid T=0]}_{\text{sesgo}}'
+formula: '\begin{aligned}\underbrace{\text{lo que ves}}_{\text{diferencia}}&=\underbrace{\tau_T}_{\text{efecto}}\\&\quad+\underbrace{E[Y(0)\mid T=1]-E[Y(0)\mid T=0]}_{\text{sesgo}}\end{aligned}'
 figura: sesgo
 ejercicios: [c04-sesgo-14]
 apuesta:
@@ -37,7 +37,7 @@ Si reciben A y B, sin programa ellas gastarían 3 y las otras 7. El sesgo es $-4
 ### a. Efecto en quienes recibieron
 $$\begin{aligned}&E[Y\mid T=1]-E[Y\mid T=0]\\&\quad=\tau_T+\text{sesgo}\end{aligned}$$
 ### b. Efecto en todos
-$$\text{lo que ves}=\tau+\text{sesgo}+(1-p)(\tau_T-\tau_C)$$
+$$\begin{aligned}\text{lo que ves}&=\tau+\text{sesgo}\\&\quad+(1-p)(\tau_T-\tau_C)\end{aligned}$$
 ### c. Cuándo desaparece
 Si $T$ es independiente de $Y(0)$ y de $Y(1)$, lo que ves es $\tau$.
 
