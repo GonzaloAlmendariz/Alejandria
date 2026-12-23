@@ -1,0 +1,80 @@
+---
+en: domain estimation, subpopulations
+simbolos: ["dᵢ"]
+alias: [subpoblación, subpoblaciones, dominio, dominios, subgrupo, filtrar la base, subset, analizar solo a mujeres, domain, subpop]
+preguntas: ["¿Puedo filtrar la base y quedarme solo con las mujeres?", "¿Por qué usar subset sobre el diseño y no sobre los datos?"]
+respuesta: "No borres a los demás. Un colegio sin nadie del subgrupo también es información: podría haberte salido con muchos."
+formula: 'z_g=\sum_{i\in g}w_i\,d_i\,y_i,\qquad d_i=\begin{cases}1&\text{está en el subgrupo}\\0&\text{no está}\end{cases}'
+figura: subgrupos
+confunde:
+  - [estratos, "En un estrato fijaste cuántas entrevistas hacer. En un subgrupo, ese número salió del azar."]
+---
+## La idea
+Quieres el total de horas de trabajo de los adolescentes. Sorteaste 5 manzanas y en 2 no vive ninguno. ¿Las borras?
+
+El error mide cuánto habría cambiado tu resultado con otras manzanas. Que algunas aporten mucho y otras nada es justamente lo que lo hace cambiar. Si las borras, las que quedan se parecen más entre sí y el error sale chico.
+
+**El arreglo.** Deja a todos en la base y crea una variable que vale $y$ si la persona está en el subgrupo y 0 si no. El total del subgrupo es el total de esa variable, así que valen las fórmulas del [[ultimo|conglomerado último]], con todas las manzanas y también con sus ceros.
+
+**Para un promedio** se usa la [[razon|razón]] entre el total de $d_iy_i$ y el total de $d_i$: el número de personas del subgrupo también lo decidió el azar. Ahí una manzana sin nadie aporta cero a la varianza, pero sigue contando en $c$ y en los grados de libertad.
+
+## Un ejemplo resuelto
+Cinco manzanas, en un solo estrato. Sus aportes al total estimado, ya con pesos, son 40, 0, 60, 0 y 50. El total es 150.
+
+**Con las cinco.** El promedio por manzana es 30, y los cuadrados de los desvíos suman $100+900+900+900+400=3200$:
+$$\widehat V=\frac54\cdot3200=4000,\qquad\text{error}=63.2$$
+
+**Si borras las vacías.** Quedan 40, 60 y 50. $\widehat V=\tfrac32\cdot200=300$, y el error sale 17.3. El total es el mismo y el error, casi cuatro veces más chico de lo debido.
+
+## Problemas
+### Cuatro centros de salud
+Cuatro centros aportan 30, 0, 30 y 0 al total estimado de casos de una enfermedad. ¿Cuál es el error estándar del total?
+:::respuesta 34.64 0.05
+Correcto, con los ceros adentro.
+:::
+:::si 0
+Eso sale al borrar los centros sin casos: quedan dos iguales y parece que no hubiera error.
+:::
+:::si 30
+Falta el factor $\tfrac c{c-1}$, que aquí es $\tfrac43$.
+:::
+:::pista
+$\tfrac43\sum(z_g-15)^2$.
+:::
+:::solución
+$\tfrac43\cdot900=1200$ y $\sqrt{1200}\approx34.6$.
+:::
+### El orden de las órdenes
+¿Qué haces para analizar solo a las mujeres?
+:::opciones
+- Declaras el diseño con toda la base y después tomas el subgrupo :: Correcto. Así el programa sabe cuántos conglomerados había.
+- Filtras la base y después declaras el diseño :: Los conglomerados sin mujeres desaparecen, y los estratos pueden quedar con uno solo.
+- Pones peso cero a los hombres y borras las filas con peso cero :: Lo primero sirve. Lo segundo lo arruina.
+:::
+:::pista
+¿En qué momento se cuenta cuántos conglomerados hay?
+:::
+:::solución
+La primera.
+:::
+
+## Cuándo no vale
+- **Si todos los conglomerados tienen gente del subgrupo,** filtrar antes da casi lo mismo. Con mujeres y hombres rara vez se nota. Con un grupo poco común, sí.
+- **Si el subgrupo es un estrato completo,** no hay problema: el diseño ya lo trata aparte.
+- **Con muy pocos casos** la cuenta sale bien hecha y aun así no sirve: [[publicable|cuándo un dato se publica]].
+
+## En R
+```r
+library(survey)
+d <- svydesign(ids = ~upm, strata = ~estrato, weights = ~peso,
+               data = base, nest = TRUE)
+svymean(~ingreso, subset(d, sexo == "mujer"))    # bien
+
+# mal: subset(base, sexo == "mujer") y después svydesign()
+```
+
+## Para el informe
+"Las estimaciones por subgrupo conservan todos los estratos y conglomerados de la muestra."
+
+## Dónde leerlo
+@lohr(4.2) trata los dominios como una razón.

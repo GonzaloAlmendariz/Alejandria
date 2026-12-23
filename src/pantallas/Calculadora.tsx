@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { cuantil, fijo, lee, Phi } from "../comun/numeros";
+import { cuantil, fijo, lee, media, Phi, S2, tCuantil } from "../comun/numeros";
 
 type Campo = [clave: string, rotulo: string, inicial: string];
-type Cuenta = { campos: Campo[]; hace: (x: Record<string, number>) => { valor: string; dice: string } | string };
+/** En los campos de `listas` se escriben varios números; llegan en el segundo argumento. */
+type Cuenta = { campos: Campo[]; listas?: string[]; hace: (x: Record<string, number>, listas: Record<string, number[]>) => { valor: string; dice: string } | string };
 const num = (x: number) => (Math.abs(x) >= 100 ? fijo(x, 1) : Math.abs(x) < 0.1 && x !== 0 ? fijo(x, 4) : fijo(x, 2));
 const fpc = (n: number, N: number) => (Number.isFinite(N) && N > 0 ? 1 - n / N : 1);
 
@@ -47,6 +48,11 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (g > 1) return "Ese grupo es tan grande que su probabilidad pasa de 1: entra seguro, y se sortea entre los demás.";
     return { valor: num(t * r / (c * m * b)), dice: `Es el peso de cada persona elegida. El grupo sale con probabilidad ${num(g)} y, si sale, la persona con ${num(b / r)}. Juntas dan ${fijo((g * b) / r, 4)}.` };
   } },
+  ultimo: { campos: [["z", "Estimación de cada unidad primaria", "18, 25, 21, 30, 26"]], listas: ["z"], hace: (_, { z }) => {
+    if (z.length < 2 || z.some((v) => !Number.isFinite(v))) return "Escribe al menos dos números, separados por comas y con punto decimal.";
+    const e = Math.sqrt(S2(z) / z.length), m = media(z), q = tCuantil(0.975, z.length - 1);
+    return { valor: num(e), dice: `Es el error estándar. La estimación es ${num(m)}. Con ${z.length - 1} grados de libertad el corte es ${fijo(q, 2)}, y el intervalo al 95 % va de ${num(m - q * e)} a ${num(m + q * e)}.` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);
@@ -77,10 +83,10 @@ export const CUENTAS: Record<string, Cuenta> = {
 
 export function Calculadora({ cual }: { cual: string }) {
   const c = CUENTAS[cual], [x, pon] = useState(() => Object.fromEntries(c.campos.map(([k, , v]) => [k, v])));
-  const v = Object.fromEntries(Object.entries(x).map(([k, t]) => [k, t.trim() ? lee(t) : NaN])), malo = c.campos.find(([k]) => x[k].trim() && !Number.isFinite(v[k])), falta = c.campos.find(([k]) => !x[k].trim() && k !== "N" && k !== "m" && k !== "t");
-  const r = malo ? `"${x[malo[0]]}" no es un número.` : falta ? `Falta: ${falta[1]}.` : c.hace(v);
+  const v = Object.fromEntries(Object.entries(x).map(([k, t]) => [k, t.trim() ? lee(t) : NaN])), es = (k: string) => c.listas?.includes(k), malo = c.campos.find(([k]) => !es(k) && x[k].trim() && !Number.isFinite(v[k])), falta = c.campos.find(([k]) => !x[k].trim() && k !== "N" && k !== "m" && k !== "t");
+  const r = malo ? `"${x[malo[0]]}" no es un número.` : falta ? `Falta: ${falta[1]}.` : c.hace(v, Object.fromEntries((c.listas ?? []).map((k) => [k, x[k].split(/[;,\s]+/).filter(Boolean).map(Number)])));
   return <section className="calc" aria-label="Calculadora"><h3>Con tus números</h3>
-    <div className="campos">{c.campos.map(([k, r]) => <label key={k}>{r}<input value={x[k]} inputMode="decimal" autoComplete="off" placeholder={k === "N" ? "enorme" : ""} onChange={(e) => pon({ ...x, [k]: e.target.value })} /></label>)}</div>
+    <div className="campos">{c.campos.map(([k, r]) => <label key={k}>{r}<input value={x[k]} inputMode={es(k) ? "text" : "decimal"} autoComplete="off" placeholder={k === "N" ? "enorme" : ""} onChange={(e) => pon({ ...x, [k]: e.target.value })} /></label>)}</div>
     <div aria-live="polite">{typeof r === "string" ? <p className="aviso" style={{ marginTop: 16 }}>{r}</p> : <><div className="dato">{r.valor}</div><p className="aviso">{r.dice}</p></>}</div>
   </section>;
 }
