@@ -8,7 +8,7 @@ const punteado = 'stroke-dasharray="7 6"', borde = `stroke="${C.tinta}" stroke-w
 export const ultimo: Figura = (c) => {
   let bien = true, sem = 1;
   const y = PARADAS.mezclados, t7 = tCuantil(0.975, 7);
-  elige(c.raiz, [["si", "Un número por manzana"], ["no", "Como 80 hogares sueltos"]], "si", (v) => { bien = v === "si"; pinta(); }, "Cómo se calcula el error");
+  elige(c.raiz, [["si", "Un número por manzana"], ["no", "Como 80 hogares independientes"]], "si", (v) => { bien = v === "si"; pinta(); }, "Cálculo del error");
   const s = svg(c.raiz, "Sesenta intervalos y el promedio real"), nota = dice(c.raiz);
   boton(fila(c.raiz), "Otras sesenta encuestas", () => { sem++; pinta(); }, true);
   const encuesta = (r: Azar) => { const z = sortea(MANZANAS, 8, r).map((m) => sortea(m, 10, r).map((k) => y[k])), a = z.map(media), m = media(a), d = bien ? t7 * Math.sqrt(S2(a) / 8) : 1.96 * Math.sqrt(S2(z.flat()) / 80); return [m - d, m + d] as const; };
@@ -17,8 +17,8 @@ export const ultimo: Figura = (c) => {
   const pinta = () => {
     const r = azar(sem * 13), v = [...Array(60)].map(() => encuesta(r)), mil = largas(String(bien), () => { const q = azar(5); return [...Array(1500)].filter(() => falla(encuesta(q))).length / 15; }), W = s.ancho(), G = 52, H = 60 * 5 + 40 + G, X = (x: number) => ((x - 6) / 32) * W, k0 = v.findIndex(falla), i0 = v[Math.max(0, k0)], izq = i0[1] < MU, ancha = v[0];
     s.pon(W, H, real([X(MU), G - 6], [X(MU), H - 34], 3) + v.map((i, k) => lin([Math.max(2, X(i[0])), G + 5 + k * 5], [Math.min(W - 2, X(i[1])), G + 5 + k * 5], falla(i) ? C.muestra : C.estimacion, falla(i) ? 4 : 2.4)).join("") + lin([0, H - 30], [W, H - 30]) + [10, 20, 30].map((x) => txt(X(x), H - 8, x, { a: "middle" })).join("")
-      + (k0 < 0 ? "" : apunta([izq ? 4 : W - 4, 16], [izq ? Math.max(8, X(i0[0]) - 6) : Math.min(W - 8, X(i0[1]) + 6), G + 5 + k0 * 5], W < 560 ? ["esta falló"] : ["esta encuesta falló: no toca el valor real"], { a: izq ? "start" : "end", curva: izq ? 0.12 : -0.12 })) + apunta([k0 < 0 || !izq ? 4 : W - 4, 16], [X(k0 < 0 || !izq ? ancha[0] : ancha[1]), G + 1], W < 560 ? ["una encuesta"] : ["cada línea, una encuesta"], { a: k0 < 0 || !izq ? "start" : "end", curva: k0 < 0 || !izq ? 0.05 : -0.05 }));
-    nota.textContent = `Cada línea es una encuesta de 8 manzanas y 10 hogares en cada una. En negro, las que no tocan el valor real: ${v.filter(falla).length} de 60. Repetido 1500 veces falla el ${fijo(mil, 0)} %, y debería fallar cerca del 5 %. ${bien ? "Con un número por manzana, el intervalo es más ancho y cumple lo que promete." : "La cuenta cree que cada hogar es una noticia nueva. Los intervalos salen angostos y fallan de más."}`;
+      + (k0 < 0 ? "" : apunta([izq ? 4 : W - 4, 16], [izq ? Math.max(8, X(i0[0]) - 6) : Math.min(W - 8, X(i0[1]) + 6), G + 5 + k0 * 5], W < 560 ? ["esta falló"] : ["esta encuesta falló: no contiene el valor real"], { a: izq ? "start" : "end", curva: izq ? 0.12 : -0.12 })) + apunta([k0 < 0 || !izq ? 4 : W - 4, 16], [X(k0 < 0 || !izq ? ancha[0] : ancha[1]), G + 1], W < 560 ? ["una encuesta"] : ["cada línea, una encuesta"], { a: k0 < 0 || !izq ? "start" : "end", curva: k0 < 0 || !izq ? 0.05 : -0.05 }));
+    nota.textContent = `Cada línea es una encuesta de 8 manzanas y 10 hogares en cada una. En negro, las que no contienen el valor real: ${v.filter(falla).length} de 60. Repetido 1500 veces falla el ${fijo(mil, 0)} %, y debería fallar cerca del 5 %. ${bien ? "Con un número por manzana, el intervalo es más ancho y cubre el 95 % anunciado." : "El cálculo trata a cada hogar como información independiente. Los intervalos resultan demasiado angostos y fallan más de lo anunciado."}`;
   };
   c.dibuja(pinta);
 };
@@ -36,7 +36,7 @@ export const replicas: Figura = (c) => {
     s.pon(W, H, aulas + lin([20, y], [W - 20, y]) + marcas + lin([X(th), y - 80], [X(th), y + 8], C.tinta, 3) + [0.5, 0.55, 0.6, 0.65].map((p) => txt(X(p), y + 26, `${Math.round(p * 100)} %`, { a: "middle" })).join("") + txt(X(th), y + 50, "con todas", { a: "middle", w: 600 })
       + (sin ? apunta([X(rep[sin - 1]) > W / 2 ? W - 4 : 4, y - 104], [(X(th) + X(rep[sin - 1])) / 2, y - 26 - (sin - 1) * 16], W < 560 ? ["lo que se movió"] : ["lo que se movió al quitarla"], { a: X(rep[sin - 1]) > W / 2 ? "end" : "start", curva: X(rep[sin - 1]) > W / 2 ? -0.1 : 0.1 }) : apunta([4, y - 104], [X(rep[3]) + 10, y - 76], W < 560 ? ["sin el aula 4, baja"] : ["sin el aula 4, que decía mucho que sí, baja"], { a: "start" }) + apunta([W - 4, y - 104], [X(rep[2]) - 8, y - 59], W < 560 ? ["sin el aula 3, sube"] : ["sin el aula 3, sube"], { a: "end" })));
     const g = sin - 1;
-    nota.textContent = sin ? `Sin el aula ${sin} quedan ${60 - si[g]} síes de ${100 - m[g]}: ${fijo(rep[g] * 100, 1)} %. El resultado se mueve ${fijo((rep[g] - th) * 100, 1)} puntos.` : `Los cuatro movimientos, al cuadrado, suman ${fijo(suma(rep.map((p) => (p - th) ** 2)), 4)}. Por 3/4 y con raíz, el error estándar es ${fijo(100 * Math.sqrt(0.75 * suma(rep.map((p) => (p - th) ** 2))), 1)} puntos. Como cien alumnos sueltos habría salido 4.9.`;
+    nota.textContent = sin ? `Sin el aula ${sin} quedan ${60 - si[g]} síes de ${100 - m[g]}: ${fijo(rep[g] * 100, 1)} %. El resultado se mueve ${fijo((rep[g] - th) * 100, 1)} puntos.` : `Los cuatro movimientos, al cuadrado, suman ${fijo(suma(rep.map((p) => (p - th) ** 2)), 4)}. Por 3/4 y con raíz, el error estándar es ${fijo(100 * Math.sqrt(0.75 * suma(rep.map((p) => (p - th) ** 2))), 1)} puntos. Con cien alumnos independientes habría sido 4.9.`;
   };
   c.dibuja(pinta);
 };
@@ -53,8 +53,8 @@ export const raoScott: Figura = (c) => {
     const aula = (i: number) => { const x = (i % 5) * w + 4, y = y0 + Math.floor(i / 5) * (alto + 12); return [...Array(20).keys()].map((k) => { const f = Math.floor(k / 5), q = k % 5, on = sexo ? (f < 2 ? k < M[i] : k - 10 < S[i] - M[i]) : k < S[i]; return rec(x + q * u, y + f * u + (sexo && f > 1 ? 6 : 0), u - 2, u - 2, on ? C.muestra : C.poblacion); }).join("") + txt(x, y + 4 * u + 24, sexo ? `${M[i]} y ${S[i] - M[i]}` : `${S[i]}`, { t: 14, w: 600 }); };
     const X = (q: number) => 12 + (Math.log10(q / 0.002) / Math.log10(500)) * (W - 24), marca = (q: number, y: number, t: string) => circ(X(q), yb + 60, 8, t[0] === "c" ? C.poblacion : C.estimacion, filete) + txt(X(q), y, `${t}: ${fijo(q, 3)}`, { a: X(q) < 80 ? "start" : X(q) > W - 90 ? "end" : "middle", w: 600 });
     s.pon(W, H, txt(4, 16, sexo ? "En cada aula: mujeres arriba, varones abajo" : "Arriba, mañana; abajo, noche", { w: 600 }) + S.map((_, i) => aula(i)).join("") + lin([0, yb + 60], [W, yb + 60]) + lin([X(0.05), yb + 44], [X(0.05), yb + 76], C.tinta, 3, punteado) + txt(X(0.05), yb + 36 - 24, "0.05", { a: "middle" }) + marca(0.0047, yb + 38, "común") + marca(p, yb + 96, "corregida") + txt(0, H - 6, "valor p, en escala que se estira cerca de cero", { t: 14 })
-      + (W < 560 ? apunta([W / 2, yb + 146], [X(p), yb + 104], [p < 0.05 ? "la diferencia se sostiene" : "ya no convence"], { debajo: true }) : apunta([W - 4, yb + 146], [X(p) + 10, yb + 104], [p < 0.05 ? "sigue a la izquierda del corte: se sostiene" : "pasó el corte: puede ser de las aulas"], { a: "end", debajo: true, curva: 0.1 })));
-    nota.textContent = `La tabla es la misma: 60 de 100 contra 40 de 100, y la chi cuadrado común da 8.00. ${sexo ? "Dentro de cada aula se comparan mujeres con varones, y lo propio del aula se cancela." : "Son cinco aulas contra cinco, y entre aulas de un mismo turno hay de 8 a 16 síes."} Divisor: ${fijo(d, 2)}. Corregida: ${fijo(F, 2)}, con valor p de ${fijo(p, 3)}. ${p < 0.05 ? "La diferencia se sostiene." : "La diferencia puede ser de las aulas y no del turno."}`;
+      + (W < 560 ? apunta([W / 2, yb + 146], [X(p), yb + 104], [p < 0.05 ? "la diferencia se sostiene" : "ya no es significativa"], { debajo: true }) : apunta([W - 4, yb + 146], [X(p) + 10, yb + 104], [p < 0.05 ? "sigue a la izquierda del corte: se sostiene" : "pasó el corte: puede deberse a las aulas"], { a: "end", debajo: true, curva: 0.1 })));
+    nota.textContent = `La tabla es la misma: 60 de 100 contra 40 de 100, y la chi cuadrado común da 8.00. ${sexo ? "Dentro de cada aula se comparan mujeres con varones, y lo propio del aula se cancela." : "Son cinco aulas contra cinco, y entre aulas de un mismo turno hay de 8 a 16 síes."} Divisor: ${fijo(d, 2)}. Corregida: ${fijo(F, 2)}, con valor p de ${fijo(p, 3)}. ${p < 0.05 ? "La diferencia se sostiene." : "La diferencia puede deberse a las aulas y no al turno."}`;
   };
   c.dibuja(pinta);
 };
@@ -63,7 +63,7 @@ export const raoScott: Figura = (c) => {
 export const falsasAlarmas: Figura = (c) => {
   let rho = 0.1, por = "turno", sem = 1;
   elige(c.raiz, [["turno", "Comparar por turno"], ["sexo", "Comparar por sexo"]], por, (v) => { por = v; pinta(); });
-  const s = svg(c.raiz, "Cien encuestas; en negro, las que ven una diferencia que no existe"), nota = dice(c.raiz);
+  const s = svg(c.raiz, "Cien encuestas; en negro, las que detectan una diferencia que no existe"), nota = dice(c.raiz);
   mando(c.raiz, { rotulo: "Parecido entre compañeros", min: 0, max: 0.3, paso: 0.01, valor: rho, formato: (v) => fijo(v, 2), alMover: (v) => { rho = v; pinta(); } });
   boton(fila(c.raiz), "Otras cien encuestas", () => { sem++; pinta(); }, true);
   const corteF = (gl: number) => tCuantil(0.975, gl) ** 2, F18 = corteF(18), F19 = corteF(19);
@@ -126,7 +126,7 @@ export const fichaTecnica: Figura = (c) => {
     ["Ponderación", "Por región, sexo y edad", "Hace calzar esos tres totales. No corrige lo que no está en la lista, como la educación o las ganas de contestar."],
   ];
   const guia = svg(c.raiz, "Toca cada renglón de la ficha"), caja = fila(c.raiz), nota = dice(c.raiz, "6.5em");
-  c.dibuja(() => { const W = guia.ancho(); guia.pon(W, 62, apunta([4, 18], [Math.min(W * 0.35, 190), 60], [W < 560 ? "toca un renglón" : "toca un renglón y mira qué esconde"], { a: "start", curva: 0.1 })); });
+  c.dibuja(() => { const W = guia.ancho(); guia.pon(W, 62, apunta([4, 18], [Math.min(W * 0.35, 190), 60], [W < 560 ? "toca un renglón" : "toca un renglón para ver su detalle"], { a: "start", curva: 0.1 })); });
   L.forEach(([t, d, x], i) => { const b = boton(caja, `${t}: ${d}`, () => { caja.querySelectorAll("button").forEach((q) => q.setAttribute("aria-pressed", String(q === b))); nota.textContent = x; }); b.style.width = "100%"; b.style.textAlign = "left"; b.style.justifyContent = "flex-start"; b.setAttribute("aria-pressed", String(i === 4)); });
   nota.textContent = L[4][2];
 };

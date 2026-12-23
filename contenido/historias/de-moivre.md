@@ -1,18 +1,18 @@
 ---
-titulo: "Siete páginas para los amigos"
+titulo: "La curva normal de De Moivre"
 anio: 1733
 lugar: Londres
 capitulos: [18]
 fichas: [pedacitos, limite-central]
-linea: 'La campana nació para ahorrarse una suma larguísima.'
+linea: 'De Moivre usó la curva normal en 1733 para aproximar una suma de 61 términos.'
 ---
-Si lanzas una moneda 3 600 veces, ¿qué tan probable es que salgan entre 1 770 y 1 830 caras? Hay que sumar 61 términos con números descomunales. El 12 de noviembre de 1733 Abraham de Moivre repartió entre unos amigos siete páginas con un atajo: reemplazar las barras por una curva y medir el área debajo. Le dio 0.6827. Le faltaba una constante, y se la dio James Stirling: tenía que ver con el círculo.
+La probabilidad de obtener entre 1 770 y 1 830 caras en 3 600 lanzamientos de una moneda es una suma de 61 términos con números enormes. El 12 de noviembre de 1733 Abraham de Moivre repartió entre unos amigos siete páginas con un método más corto: reemplazar las barras por una curva y medir el área debajo. Le dio 0.6827. Le faltaba una constante, y se la dio James Stirling: tenía que ver con el círculo.
 
-## Qué te queda
-Una integral es una suma que ya no tienes que hacer.
+## Idea principal
+Una integral reemplaza una suma muy larga por el área bajo una curva.
 
-## Lo que no se sabe
-Leí el texto en una transcripción moderna, no en la edición de 1733.
+## Información sin confirmar
+El texto se consultó en una transcripción moderna y no en la edición de 1733.
 
 ## Fuentes
 - [Texto de De Moivre](https://www.york.ac.uk/depts/maths/histstat/demoivre.htm)

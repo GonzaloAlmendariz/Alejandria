@@ -1,34 +1,34 @@
 ---
 orden: 4
-titulo: "¿A quién le toca?"
+titulo: Reparto de un programa
 capitulo: 3
 fichas: [sesgo-seleccion, sorteo]
-linea: "Un programa sube el gasto 3 soles a quien lo recibe. Tú decides a quién dárselo, y después mides."
+linea: "Un programa aumenta el gasto de cada hogar en 3 soles. La diferencia medida depende de quién lo recibe."
 apuesta:
-  p: "¿Qué diferencia vas a encontrar entre quienes lo recibieron y quienes no? Si crees que saldrá en contra, escribe un número negativo."
+  p: "¿Qué diferencia habrá entre quienes lo recibieron y quienes no? Si crees que gastarán menos, escribe un número negativo."
   unidad: soles
   min: -100
   rangos: []
 ---
-Hay cupo para 450 de los 900 hogares. A cada uno que entra, el programa le sube el gasto en 3 soles exactos. Eso lo sabes tú, pero quien evalúa no lo sabe.
+Hay cupo para 450 de los 900 hogares. El programa aumenta el gasto de cada hogar que entra en 3 soles exactos. Quien lo evalúa no conoce ese dato.
 
-Elige cómo repartirlo. Después restas: el promedio de los que entraron menos el promedio de los que no.
+Elige cómo repartirlo. El resultado es el promedio de los que entraron menos el promedio de los que no.
 
 ## Después
-Lo que ves es el efecto más la diferencia que ya había. El programa bien dirigido a los pobres parece un desastre. El que llegó a los acomodados parece un éxito. En los dos el efecto fue de 3 soles.
+La diferencia observada es el efecto más la diferencia que ya había. El programa dirigido a los pobres parece perjudicial. El que llegó a los acomodados parece un éxito. En los dos el efecto fue de 3 soles.
 
-Entrevistar a más gente no lo arregla: aquí mediste a los 900. Lo que lo arregla es sortear. El sorteo no garantiza grupos iguales esta vez; hace que la diferencia de partida sea cero en promedio. Está en [[sesgo-seleccion|sesgo de selección]] y en [[sorteo|por qué funciona el sorteo]].
+Entrevistar a más hogares no lo corrige: aquí se midieron los 900. Lo corrige el sorteo, que hace que la diferencia de partida sea cero en promedio, aunque en un sorteo concreto los grupos no sean iguales. Está en [[sesgo-seleccion|sesgo de selección]] y en [[sorteo|por qué funciona el sorteo]].
 
 Sortear manzanas también es justo, pero cuesta más de cuatro veces en precisión, porque los vecinos se parecen.
 
-## Se nota que lo aprendiste cuando
-Alguien dice "los beneficiarios están peor" y tu primera pregunta es cómo entraron.
+## Señal de aprendizaje
+Ante la frase "los beneficiarios están peor", preguntas primero cómo entraron al programa.
 
 ## Gemelo
-### Cuánto aportó
+### Aporte del programa
 Los del programa terminaron en 40 y los demás en 55. Antes de empezar, los del programa ya estaban 18 por debajo. ¿Cuánto aportó el programa, si sin él la distancia seguía igual?
 :::respuesta 3
-Sí. Y dijiste qué estás suponiendo: que la distancia de 18 no iba a cambiar sola. Es la puerta a [[did|diferencias en diferencias]].
+Sí. El cálculo supone que la distancia de 18 no habría cambiado sin el programa. Es la idea de [[did|diferencias en diferencias]].
 :::
 :::si -15
 Esa es la resta final. Falta descontar lo que ya había.

@@ -1,18 +1,18 @@
 ---
-titulo: "El libro que nadie leyó"
+titulo: "El libro de Cournot"
 anio: 1838
 lugar: París
 capitulos: [17]
 fichas: [derivada]
-linea: 'Cournot llevó las derivadas a la economía y lo ignoraron casi toda su vida.'
+linea: 'Cournot usó derivadas en economía en 1838, y el libro pasó casi inadvertido durante décadas.'
 ---
-En 1838 Augustin Cournot publicó un libro que trataba la riqueza con funciones y derivadas. En el prólogo ya se defendía: los teóricos de prestigio estaban en contra de usar matemática en economía política, y él solo pedía conocer los primeros principios del cálculo. No buscaba sacar cifras, sino relaciones entre cantidades. El libro pasó casi inadvertido. La economía matemática lo recuperó cuando él ya estaba viejo y casi ciego.
+En 1838 Augustin Cournot publicó un libro que trataba la riqueza con funciones y derivadas. En el prólogo ya se defendía: los teóricos de prestigio estaban en contra de usar matemática en economía política, y él solo pedía conocer los primeros principios del cálculo. Buscaba relaciones entre cantidades y no cifras. El libro pasó casi inadvertido. La economía matemática lo recuperó cuando él ya estaba viejo y casi ciego.
 
-## Qué te queda
-La derivada responde qué pasa si cambias algo un poco, aunque no tengas los números.
+## Idea principal
+La derivada indica qué ocurre cuando algo cambia un poco, aunque no se conozcan las cifras.
 
-## Lo que no se sabe
-No pude leer el cuerpo del libro, solo el prólogo. El ejemplo de los manantiales que suele citarse queda por comprobar.
+## Información sin confirmar
+Para esta historia solo se consultó el prólogo del libro. El ejemplo de los manantiales que suele citarse queda por comprobar.
 
 ## Fuentes
 - [Prólogo](https://mathshistory.st-andrews.ac.uk/Extras/Cournot_1838_book)

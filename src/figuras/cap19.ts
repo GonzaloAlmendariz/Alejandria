@@ -22,7 +22,7 @@ export const propios: Figura = (c) => {
     const ang = Math.atan2(q[1], q[0]), dif = Math.abs(((ang - a + 3 * Math.PI) % (2 * Math.PI)) - Math.PI), igual = dif < 0.012, X = (d: number) => 30 + (d / 180) * (W - 46), Y = (z: number) => H - 24 - (z / 9.5) * 62, var_ = (d: number) => 5 + k * Math.sin((2 * d * Math.PI) / 180);
     const N = conNotas(W, H, lin(P(-7, 0), P(7, 0), C.tinta, 1.2) + lin(P(0, -6), P(0, 6), C.tinta, 1.2) + Z.map((z) => circ(...P(...L(...z)), 4, C.muestra, 'opacity=".38"')).join("") + lin(P(-v[0] * 6, -v[1] * 6), P(v[0] * 6, v[1] * 6), C.estimacion, 2, CORTADA) + flecha(P(0, 0), P(q[0] * 0.6, q[1] * 0.6), igual ? C.real : C.tinta, 6) + flecha(P(0, 0), P(v[0] * 2.6, v[1] * 2.6), C.estimacion, 6) + txt(P(6.2, 0)[0], P(6.2, 0)[1] - 6, "Congreso", { a: "end", t: 14, halo: "var(--escena)" }) + txt(P(0, 0)[0] + 8, h - 18, "Poder Judicial", { t: 14, halo: "var(--escena)" }) + rec(0, h, W, H - h, "var(--escena)") + quebrada([...Array(61)].map((_, i) => [X(i * 3), Y(var_(i * 3))] as P2), C.tinta, 4) + lin([X(0), H - 24], [X(180), H - 24], C.tinta, 1.6) + circ(X(t), Y(va), 7, C.estimacion, 'stroke="#fff" stroke-width="2"') + [0, 45, 90, 135, 180].map((d) => txt(X(d), H - 6, `${d}°`, { a: d === 180 ? "end" : "middle", t: 14 })).join("") + txt(k < 0 ? X(0) : X(180), h + 16, "varianza en cada dirección", { t: 14, a: k < 0 ? "start" : "end" }), { arriba: igual ? [{ q: P(q[0] * 0.6, q[1] * 0.6), t: "sale en la misma recta: solo se estira" }] : [{ q: P(v[0] * 2.6, v[1] * 2.6), t: "azul: la dirección que eliges" }, { q: P(q[0] * 0.6, q[1] * 0.6), t: "negra: adónde la manda la matriz" }] });
     s.pon(W, N.H, N.s);
-    nota.textContent = `A ${t}° la varianza es ${num(va)}. La matriz manda la aguja a ${((grados(ang) % 360) + 360) % 360}°. ${igual ? (k === 0 ? "Sin covarianza no desvía ninguna flecha: todas las direcciones dan 5." : `Sale por la misma recta, estirada ${num(va)} veces: es una dirección propia.`) : "La desvió."}`;
+    nota.textContent = `A ${t}° la varianza es ${num(va)}. La matriz lleva la aguja a ${((grados(ang) % 360) + 360) % 360}°. ${igual ? (k === 0 ? "Sin covarianza no desvía ninguna flecha: todas las direcciones dan 5." : `Sale por la misma recta, estirada ${num(va)} veces: es una dirección propia.`) : "La desvió."}`;
   };
   c.dibuja(pinta);
 };
@@ -49,7 +49,7 @@ export const componentes: Figura = (c) => {
       return s + letras + encima(W, [{ q: pta(0), t: m === 1 ? "cada hogar cae en esta línea" : "por aquí la nube es más larga" }, m > 1 && { q: pta(1), t: m === 2 ? "la segunda, en ángulo recto" : "de costado queda poco que ver" }]);
     });
     const T = l.reduce((a, b) => a + b, 0), q = l.slice(0, m).reduce((a, b) => a + b, 0) / T;
-    nota.textContent = `Valores propios: ${l.map((x) => num(x)).join(", ")}. ${m === 3 ? `La línea roja es la primera dirección: junta ${fijo((100 * l[0]) / T, 0)} % de la varianza.` : `${m === 2 ? "Los hogares cayeron en un plano" : "Cada hogar quedó en un solo número"} y se conserva ${fijo(100 * q, 0)} % de la varianza.`}${ro === 0 ? " Sin correlación, ninguna dirección es mejor: la que se dibuja es una cualquiera." : ""}`;
+    nota.textContent = `Valores propios: ${l.map((x) => num(x)).join(", ")}. ${m === 3 ? `La línea roja es la primera dirección: junta ${fijo((100 * l[0]) / T, 0)} % de la varianza.` : `${m === 2 ? "Los hogares cayeron en un plano" : "Cada hogar quedó en un solo número"} y se conserva ${fijo(100 * q, 0)} % de la varianza.`}${ro === 0 ? " Sin correlación, ninguna dirección es mejor: la dibujada es una entre muchas." : ""}`;
   };
   pinta();
 };
@@ -86,7 +86,7 @@ export const raoDentro: Figura = (c) => {
     const k = (base - 24) / 4600, teo = [...Array(81)].map((_, i) => { const x = (i / 80) * 20; return [(x / 20) * W, base - 20000 * 0.5 * Math.exp(-x / 2) * 0.5 * k] as P2; }).filter((p) => p[1] > 6);
     const b2 = 9.25, alt = base - Math.min(base - 4, B[18] * k), N = conNotas(W, H, B.slice(0, n).map((v, i) => rec(i * w + 0.5, base - Math.min(base - 4, v * k), w - 1, Math.min(base - 4, v * k), (i + 0.5) * 0.5 > 5.991 ? C.estimacion : C.muestra)).join("") + quebrada(teo, "#fff", 4) + lin([x5, 20], [x5, base], C.tinta, 2.5, CORTADA) + txt(x5 + 8, 32, "corte de siempre: 5.99", { t: 14 }) + lin([0, base], [W, base], C.tinta, 2) + [0, 5, 10, 15, 20].map((v) => txt((v / 20) * W, base + 20, v, { a: v === 0 ? "start" : v === 20 ? "end" : "middle", t: 14 })).join(""), { arriba: [{ q: teo[Math.min(teo.length - 1, 3)], x: 90, t: "blanca: lo que la prueba supone" }, { q: [(b2 / 20) * W, alt], x: W - 70, curva: -0.3, t: "azul: falsas alarmas" }] });
     s.pon(W, N.H, N.s);
-    nota.textContent = `Sin ninguna relación real, ${fijo(100 * fuera, 1)} de cada 100 encuestas pasan el corte. Deberían ser 5. La línea blanca es lo que la prueba supone. ${cor ? (Math.abs(a - b) < 0.3 ? "Con efectos parecidos, dividir entre el promedio lo arregla." : "Al dividir entre el promedio casi se arregla: queda la diferencia de forma.") : `El promedio de los efectos es ${f2((a + b) / 2)}.`}`;
+    nota.textContent = `Sin ninguna relación real, ${fijo(100 * fuera, 1)} de cada 100 encuestas pasan el corte. Deberían ser 5. La línea blanca es lo que la prueba supone. ${cor ? (Math.abs(a - b) < 0.3 ? "Con efectos parecidos, dividir entre el promedio lo corrige." : "Al dividir entre el promedio casi se corrige: queda la diferencia de forma.") : `El promedio de los efectos es ${f2((a + b) / 2)}.`}`;
   };
   c.dibuja(pinta);
 };
@@ -111,7 +111,7 @@ export const svd: Figura = (c) => {
     const rehecho = fotos(String(k), () => foto(pes.map((p) => img[0].map((_, j) => { let t = 0; for (let m = 0; m < k; m++) t += p[m] * v[m][j]; return t; })))), H = z + 118, w = Math.min(2 * z + 16, W) / 14, base = z + 100;
     const D = conNotas(W, H, cas(original, 0) + cas(rehecho, z + 16) + txt(0, z + 20, "original", { t: 14 }) + txt(z + 16, z + 20, `con ${k} ${k === 1 ? "capa" : "capas"}`, { t: 14 }) + d.slice(0, 14).map((x, i) => rec(i * w + 2, base - Math.max(1.5, (x / d[0]) * 66), w - 4, Math.max(1.5, (x / d[0]) * 66), i < k ? C.estimacion : "#fff", i < k ? "" : filete)).join("") + lin([0, base], [14 * w, base], C.tinta, 2), { arriba: [{ q: [z / 2, 0], t: "el faro completo" }, { q: [z * 1.5 + 16, 0], t: k === 1 ? "una sola capa: puras rayas" : k < 5 ? "ya se reconoce con pocas capas" : "casi no se nota lo que falta" }], abajo: [{ q: [(k / 2) * w, base], t: "las capas que guardas" }, k < 13 && { q: [((k + 14) / 2) * w, base], t: "las que botas pesan poco" }] });
     s.pon(W, D.H, D.s);
-    nota.textContent = `Guardas ${k * (2 * N + 1)} números en vez de 784, y conservas ${fijo((100 * l.slice(0, k).reduce((a, b) => a + b, 0)) / tot, 1)} % de la suma de cuadrados. Las barras son los valores singulares: los primeros llevan casi todo.`;
+    nota.textContent = `Guardas ${k * (2 * N + 1)} números en vez de 784, y conservas ${fijo((100 * l.slice(0, k).reduce((a, b) => a + b, 0)) / tot, 1)} % de la suma de cuadrados. Las barras son los valores singulares: los primeros concentran casi toda la suma.`;
   };
   c.dibuja(pinta);
 };

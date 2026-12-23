@@ -96,7 +96,7 @@ try {
     for (let k = 0; k < 10; k++) { const op = p.locator("[data-modo=estudiar] .opciones button:not([disabled])"); if (k === 0 && (await op.count())) await op.first().click(); await mide(p); const s = p.locator("[data-modo=estudiar] .b:not(.dos)", { hasText: "Seguir:" }); if (!(await s.count())) break; await s.click(); }
   });
   for (const c of capitulos.filter((c) => !solo || solo === `cap${String(c.n).padStart(2, "0")}`)) trabajos.push(async (p) => { await abre(p, `/capitulo/${c.n}`, `[data-capitulo="${c.n}"]`); await mueve(p); await mide(p);
-    await p.getByText("Empezar la mezcla").click(); await p.waitForSelector("#mezcla .pro > li"); await mide(p);
+    await p.getByText("Empezar los problemas").click(); await p.waitForSelector("#mezcla .pro > li"); await mide(p);
     if (!/^Problema 1 de [3-6]$/.test(await p.locator("#mezcla p.menor").first().innerText())) falla(p.donde, "la mezcla salió corta");
   });
   if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });

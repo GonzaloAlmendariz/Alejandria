@@ -44,7 +44,7 @@ function creaServidor({ raiz, almacen, acceso, alGuardar = () => {} }) {
     if (esApi) {
       const intenta = (f) => { try { contesta(200, { ok: true, ...f() }); } catch (e) { contesta(400, { ok: false, mensaje: e.message }); } };
       if (pedido.method === "GET") return intenta(() => almacen().leer());
-      if (pedido.method !== "POST") return contesta(405, { ok: false, mensaje: "No se puede." });
+      if (pedido.method !== "POST") return contesta(405, { ok: false, mensaje: "Operación no permitida." });
       const trozos = [];
       let largo = 0;
       pedido.on("data", (t) => { largo += t.length; if (largo > MAX_CUERPO) pedido.destroy(); else trozos.push(t); });
@@ -52,7 +52,7 @@ function creaServidor({ raiz, almacen, acceso, alGuardar = () => {} }) {
       return undefined;
     }
 
-    if (pedido.method !== "GET" && pedido.method !== "HEAD") return contesta(405, { ok: false, mensaje: "No se puede." });
+    if (pedido.method !== "GET" && pedido.method !== "HEAD") return contesta(405, { ok: false, mensaje: "Operación no permitida." });
     const archivo = path.resolve(base, `.${ruta === "/" ? "/index.html" : ruta}`);
     if (!archivo.startsWith(base + path.sep)) return contesta(404, { ok: false, mensaje: "No existe." });
     fs.readFile(archivo, (e, datos) => (e ? contesta(404, { ok: false, mensaje: "No existe." }) : manda(200, datos, TIPOS[path.extname(archivo)] ?? "application/octet-stream", { "Cache-Control": "no-cache" })));
@@ -68,7 +68,7 @@ const entorno = () => ({ ...process.env, TAILSCALE_BE_CLI: "1" });
 function pregunta(programa, args) {
   return new Promise((listo, falla) => execFile(programa, args, { env: entorno(), timeout: 15_000, maxBuffer: 20_000_000 }, (e, salida, error) => {
     if (e) return falla(new Error((error || e.message).trim()));
-    try { return listo(JSON.parse(salida || "{}")); } catch { return falla(new Error("Tailscale contestó algo que no se entiende.")); }
+    try { return listo(JSON.parse(salida || "{}")); } catch { return falla(new Error("Tailscale dio una respuesta que la app no reconoce.")); }
   }));
 }
 

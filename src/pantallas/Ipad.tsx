@@ -9,7 +9,7 @@ const registros = (n: number) => (n === 1 ? "1 registro" : `${n} registros`);
 export function AvisoGuardado() {
   const a = useAvance(), app = useSinInternet();
   if (a.fragil && a.pendientes) return <p className="aviso-guardado" role="status">{enIpad ? "Este iPad" : "Este navegador"} no pudo guardar {registros(a.pendientes)}. No cierres la app hasta que se copien a la carpeta.</p>;
-  if (!enIpad) return a.problema ? <p className="aviso-guardado" role="status">Tu avance está a salvo en este navegador, pero no se pudo copiar a la carpeta. {a.problema}</p> : null;
+  if (!enIpad) return a.problema ? <p className="aviso-guardado" role="status">El avance está guardado en este navegador, pero no se pudo copiar a la carpeta. {a.problema}</p> : null;
   if (app === "nueva") return <p className="aviso-guardado" role="status">Hay una versión nueva de Alejandría. <Boton onClick={pasaALaNueva}>Actualizar</Boton></p>;
   return a.problema && a.pendientes ? <p className="aviso-guardado" role="status">{registros(a.pendientes)} en este iPad, por copiar a la Mac. {a.problema}</p> : null;
 }
@@ -27,15 +27,15 @@ export async function sacaCopia() {
 
 export const EnElIpad = () => (enIpad ? <DesdeElIpad /> : ipad ? <DesdeLaMac de={ipad} /> : null);
 
-const SIN = { no: "Este navegador no puede guardar la app para usarla sin internet.", bajando: "Guardando la app en el iPad. No la cierres todavía.", listo: "Lista para usar sin internet.", nueva: "Lista para usar sin internet. Hay una versión nueva.", fallo: "Todavía no se guardó para usar sin internet. Vuelve a abrirla con la Mac encendida." };
+const SIN = { no: "Este navegador no puede guardar la app para usarla sin internet.", bajando: "Guardando la app en el iPad. No la cierres hasta que termine.", listo: "Lista para usar sin internet.", nueva: "Lista para usar sin internet. Hay una versión nueva.", fallo: "Todavía no se guardó para usar sin internet. Vuelve a abrirla con la Mac encendida." };
 
 function DesdeElIpad() {
   const a = useAvance(), app = useSinInternet(), [va, pon] = useState(false);
   const instalada = matchMedia("(display-mode: standalone)").matches;
-  return <section><h2>Este iPad y tu Mac</h2>
-    <p className="leer">{a.enCarpeta ? (a.pendientes ? `Copiando ${registros(a.pendientes)} a la Mac.` : "Los dos equipos tienen el mismo avance.") : `${a.problema || "Buscando la Mac."} Puedes seguir estudiando: lo que hagas aquí se copia cuando los dos estén conectados y Alejandría esté abierta en la Mac.`}</p>
+  return <section><h2>Sincronización con la Mac</h2>
+    <p className="leer">{a.enCarpeta ? (a.pendientes ? `Copiando ${registros(a.pendientes)} a la Mac.` : "Los dos equipos tienen el mismo avance.") : `${a.problema || "Buscando la Mac."} Lo que hagas en el iPad se copiará cuando los dos equipos estén conectados y Alejandría esté abierta en la Mac.`}</p>
     <p className="leer" style={{ marginTop: 12 }}>{SIN[app]}</p>
-    {!instalada && <p className="leer" style={{ marginTop: 12 }}>Agrégala a la pantalla de inicio desde el menú Compartir de Safari. Así Safari no borra lo guardado.</p>}
+    {!instalada && <p className="leer" style={{ marginTop: 12 }}>Agrega la app a la pantalla de inicio desde el menú Compartir de Safari, para que Safari no borre lo guardado.</p>}
     <div className="fila"><Boton disabled={va} onClick={() => { pon(true); void alDia().finally(() => pon(false)); }}>{va ? "Copiando" : "Copiar ahora"}</Boton></div>
   </section>;
 }
@@ -46,15 +46,15 @@ function DesdeLaMac({ de }: { de: NonNullable<typeof ipad> }) {
   useEffect(() => { if (!va) return; const r = setInterval(() => void de.estado().then(pon), 1000); return () => clearInterval(r); }, [va, de]);
   const haz = async (f: () => Promise<EstadoIpad>) => { ponVa(true); ponFallo(""); const r = await f(); if (!r.ok) ponFallo(r.mensaje ?? "No se pudo."); pon(await de.estado()); ponVa(false); };
   if (!e) return null;
-  return <section><h2>En el iPad</h2>
+  return <section><h2>Acceso desde el iPad</h2>
     {e.activo ? <>
-      <p className="leer">Abre esta dirección en Safari del iPad, con Tailscale conectado, y agrégala a la pantalla de inicio. Después funciona también sin internet.</p>
+      <p className="leer">Abre esta dirección en Safari del iPad, con Tailscale conectado, y agrégala a la pantalla de inicio. Después la app funciona también sin internet.</p>
       <p style={{ marginTop: 12 }}><code>{e.direccion}</code></p>
       <Copiable rotulo="Copiar la dirección" texto={e.direccion!} />
-      <p className="menor" style={{ marginTop: 12 }}>Solo entra la cuenta {e.dueno}. Alejandría tiene que estar abierta en la Mac para que el avance se junte.</p>
-    </> : <p className="leer">Usa Alejandría en el iPad con el mismo avance, por una red privada entre tus equipos. No se publica en internet. Necesita Tailscale, gratis, en la Mac y en el iPad.</p>}
+      <p className="menor" style={{ marginTop: 12 }}>Solo entra la cuenta {e.dueno}. Alejandría tiene que estar abierta en la Mac para que el avance se sincronice.</p>
+    </> : <p className="leer">Permite usar Alejandría en el iPad con el mismo avance, por una red privada entre los dos equipos. La app no se publica en internet. Hace falta instalar Tailscale, que es gratuito, en la Mac y en el iPad.</p>}
     {!e.hay && !e.activo && <p className="leer" style={{ marginTop: 12 }}>Falta Tailscale en esta Mac. <a href="https://tailscale.com/download" target="_blank" rel="noreferrer">Descargarlo</a></p>}
-    <div className="fila">{(!e.activo || e.problema) && <Boton disabled={va || !e.hay} onClick={() => void haz(de.activar)}>{va ? "Activando" : e.activo ? "Volver a activar" : "Activar el acceso"}</Boton>}{e.activo && <Boton disabled={va} onClick={() => void haz(de.apagar)}>Apagar el acceso</Boton>}</div>
+    <div className="fila">{(!e.activo || e.problema) && <Boton disabled={va || !e.hay} onClick={() => void haz(de.activar)}>{va ? "Activando" : e.activo ? "Volver a activar" : "Activar"}</Boton>}{e.activo && <Boton disabled={va} onClick={() => void haz(de.apagar)}>Desactivar</Boton>}</div>
     <p className="aviso" aria-live="polite">{va && e.activando === "permiso" ? "Se abrió una página de Tailscale en tu navegador. Da el permiso ahí y vuelve aquí." : fallo || e.problema}</p>
   </section>;
 }
