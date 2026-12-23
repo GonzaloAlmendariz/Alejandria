@@ -16,7 +16,7 @@ apuesta:
   o: ["Queda igual", "Se duplica", "Baja a la mitad"]
   x: "Mira qué parte del total tiene cada uno, y eso no cambia. Aunque la distancia en soles se duplicó."
 confunde:
-  - [varianzas, "La varianza mide distancias en soles. El Gini mide partes del total: no depende de la moneda."]
+  - [varianzas, "**\"Si el Gini no cambia, la distancia en soles tampoco.\"** Es falso. Si todos duplican su ingreso, el Gini queda igual y las distancias en soles se duplican. La varianza sí cambia, porque depende de la moneda."]
 ---
 ## Notación
 - $p$ | **Parte de la población,** empezando por los más pobres. | $0.5$
@@ -69,6 +69,8 @@ La diferencia promedio entre dos personas al azar, dividida entre dos promedios.
 Multiplicar todos los ingresos no cambia $G$. Darle $c$ soles a cada uno lo baja a $G\cdot\dfrac{\bar x}{\bar x+c}$.
 
 ## Demostración
+**El plan.** El paso 1 da la forma de la curva. Después hay que unir dos cosas que no se parecen: el Gini se define con un área, y la fórmula habla de diferencias entre personas. En las dos se cuenta cuántas veces aparece cada ingreso, y sale lo mismo. Con esa fórmula, (c) es una cuenta corta.
+
 ### 1. Pendiente de la curva
 La derivada de una integral respecto de su final es lo que está adentro: $L'(p)=q(p)/\mu$. Los percentiles suben, así que la pendiente también. Una curva que va de 0 a 1 y se hace cada vez más empinada queda por debajo de la recta que une sus extremos. **Queda probado (a).**
 :::usa pedacitos

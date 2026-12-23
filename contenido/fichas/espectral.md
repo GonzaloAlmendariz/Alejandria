@@ -11,7 +11,7 @@ formula: |
   3 arriba | la última capa, en ángulo recto con las demás
 figura: espectral
 confunde:
-  - [svd, "La SVD hace lo mismo con cualquier matriz, aunque no sea simétrica ni cuadrada."]
+  - [svd, "**\"Cualquier matriz tiene ejes en ángulo recto.\"** Es falso. Tiene que ser simétrica. Con las demás se usa la SVD, que da unos ejes para las filas y otros para las columnas."]
 ---
 ## La idea
 Toda matriz simétrica se puede leer en tres pasos, de derecha a izquierda:
@@ -35,6 +35,8 @@ $$S^{-1}=Q\n{1}{\Lambda^{-1}}Q'\qquad S^{1/2}=Q\n{2}{\Lambda^{1/2}}Q'$$
 - $\mathbf a'S\mathbf a\ge0$ siempre, si ningún valor es negativo. Es lo que pasa con las covarianzas, porque ninguna varianza es negativa.
 
 ## Demostración
+**El plan.** Con $k$ variables ya no conviene resolver una ecuación, como en el caso de 2 por 2. Se busca la flecha donde $\mathbf u'S\mathbf u$ es mayor y se prueba que es propia, porque en un máximo la derivada es cero. Después se repite la búsqueda entre las flechas perpendiculares a ella, hasta terminar.
+
 ### Primera dirección propia
 Busca el mayor valor de $\mathbf u'S\mathbf u$ entre las flechas de largo 1. Ese máximo existe, porque la función es continua y el conjunto es cerrado y acotado. Llama $\mathbf v_1$ a la flecha que lo alcanza y $\lambda_1$ al valor.
 

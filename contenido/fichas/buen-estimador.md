@@ -11,7 +11,7 @@ formula: |
   3 arriba | cuánto falla en promedio, al cuadrado
 figura: buen-estimador
 confunde:
-  - [sesgo-varianza, "Allá se mide un estimador con una muestra fija. Aquí también se mira qué pasa cuando la muestra crece."]
+  - [sesgo-varianza, "**\"Si es insesgado, es el mejor.\"** Es falso. Puede variar tanto que falle más que otro con un poco de sesgo. En la otra ficha la muestra es fija. Aquí también se mira qué pasa cuando crece."]
 ---
 ## La idea
 Cuatro preguntas para cualquier estimador:
@@ -37,6 +37,8 @@ $$\text{ECM}(\hat\theta)=\n{1}{\text{sesgo}^2}+\n{2}{V(\hat\theta)}$$
 Con datos de colas muy largas pasa al revés: la mediana varía menos.
 
 ## Demostración
+**El plan.** Hay que acotar cada cuánto se falla por más de $\varepsilon$ sin conocer la distribución. Cada falla grande aporta al menos $\varepsilon^2$ al error cuadrático medio. Si ese promedio es chico, las fallas grandes tienen que ser pocas.
+
 ### Error cuadrático medio y consistencia
 Llama $D=(\hat\theta-\theta)^2$. Cada vez que fallas en más de $\varepsilon$, $D$ es mayor que $\varepsilon^2$. En las demás, $D$ no es negativo. Entonces el promedio de $D$ no puede bajar de
 :::anota

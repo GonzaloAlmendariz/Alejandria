@@ -12,7 +12,7 @@ formula: |
   4 abajo | la probabilidad de caer en esa parte
 figura: esperanza-cont
 confunde:
-  - [esperanza, "Es la misma idea. Allá los valores se pueden contar, y aquí llenan un tramo."]
+  - [esperanza, "**\"El promedio divide a la gente en dos mitades.\"** Es falso. Eso lo hace la mediana. El promedio es el punto de equilibrio, y unos pocos ingresos muy altos lo corren. En la otra ficha los valores se pueden contar. Aquí llenan un tramo."]
 ---
 ## La idea
 Corta en tramos finos. Cada uno tiene probabilidad $f(x)\,dx$. Multiplica cada valor por su probabilidad y suma. Para la varianza, el "valor" es la distancia al centro, al cuadrado:
@@ -34,6 +34,8 @@ $$E(X)=\n{1}{\frac{a+b}2}\qquad V(X)=\frac{\n{2}{(b-a)^2}}{\n{3}{12}}$$
 :::
 
 ## Demostración
+**El plan.** Las dos integrales se simplifican antes de calcular. En la uniforme se mide desde el centro, y así el promedio es cero. En la fórmula corta se abre el cuadrado y se reconoce cada parte: una es el promedio y otra, el área total.
+
 ### Varianza de una uniforme
 Mide desde el centro y llama $w=b-a$. La densidad es $1/w$ entre $-w/2$ y $w/2$. El promedio es 0, por simetría. Entonces
 :::anota

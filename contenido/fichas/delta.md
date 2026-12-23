@@ -16,7 +16,7 @@ apuesta:
   o: ["0.04", "0.69", "2"]
   x: "La pendiente del logaritmo en 50 es 1/50. Es un error relativo de 4 %."
 confunde:
-  - [replicas, "Las réplicas sacan el mismo error repitiendo el cálculo muchas veces, sin derivar nada."]
+  - [replicas, "**\"El error estándar del logaritmo es el logaritmo del error estándar.\"** Es falso. Se multiplica por la pendiente: con un promedio de 50 y un error de 2, da 0.04. El logaritmo de 2 es 0.69. Las réplicas estiman el mismo error repitiendo el cálculo, sin derivar."]
 ---
 ## Notación
 - $\hat\theta$ | **Un estimador** cuyo error conoces. | $\hat p=0.30$
@@ -64,6 +64,8 @@ $$V(\hat R)\approx\frac{\n{1}{V(\bar e)}}{\n{2}{\mu_x^2}},\qquad\n{3}{e_i}=\n{4}
 :::
 
 ## Demostración
+**El plan.** Se conoce la varianza de $\hat\theta$, pero $g$ es una curva y las reglas de la varianza valen para rectas. Cerca del valor real, la curva se cambia por su recta tangente y las reglas se pueden usar. Un cociente es el mismo caso, con dos estimadores.
+
 ### 1. Aproximación lineal
 :::anota
 $$g(\hat\theta)\approx\n{1}{g(\theta)}+\n{2}{g'(\theta)}(\n{3}{\hat\theta-\theta})$$

@@ -11,7 +11,7 @@ formula: |
   3 abajo | todo lo que los datos informan sobre $\theta$
 figura: cramer
 confunde:
-  - [curvatura, "Allá la cota es una aproximación al error del máximo verosímil. Aquí es un límite exacto, para cualquier insesgado."]
+  - [curvatura, "**\"Con un método mejor, la varianza se puede bajar cuanto se quiera.\"** Es falso para un estimador insesgado: la información de los datos pone un piso. En la otra ficha ese valor aproxima el error del máximo verosímil. Aquí es un límite exacto."]
 ---
 ## La idea
 Los datos traen una cantidad limitada de información. Un mal estimador aprovecha solo una parte, y ninguno puede usar más de la que hay.
@@ -25,6 +25,8 @@ $$V(\hat p)\ge\frac{\n{1}{p(1-p)}}{\n{2}{n}}$$
 El que llega al piso es **eficiente**. El promedio llega con datos normales, y $k/n$ llega con síes y noes. El máximo verosímil se acerca al piso cuando la muestra crece.
 
 ## Demostración
+**El plan.** Hay que probar algo de todos los estimadores insesgados a la vez. Lo que comparten es que su promedio es $\theta$. Al derivar esa igualdad sale que su covarianza con el puntaje es 1. Como una correlación no pasa de 1, su varianza no puede bajar de cierto valor.
+
 ### Covarianza entre el estimador y el puntaje
 Que sea insesgado quiere decir $\sum\hat\theta(\mathbf y)\,f(\mathbf y\mid\theta)=\theta$ para todo $\theta$, sumando sobre todas las muestras posibles. Deriva los dos lados. $\hat\theta(\mathbf y)$ no depende de $\theta$, y $f'=U\,f$:
 :::anota

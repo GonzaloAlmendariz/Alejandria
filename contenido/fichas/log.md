@@ -13,7 +13,7 @@ formula: |
 figura: logaritmo
 calculadora: log
 confunde:
-  - [si-no, "Allá el logaritmo es de los momios, no de la respuesta. No se lee en porcentaje de y."]
+  - [si-no, "**\"Un coeficiente de 0.50 sobre ln(y) es un aumento de 50 %.\"** Es falso. Es de 65 %, porque $e^{0.50}=1.65$. La lectura directa solo vale con coeficientes chicos. En la logística, el logaritmo es de los momios y no se lee en porcentaje de y."]
 ---
 ## La idea
 $\ln y$ es el número al que hay que elevar $e\approx2.718$ para obtener $y$. Es útil por una propiedad:

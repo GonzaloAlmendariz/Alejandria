@@ -17,7 +17,7 @@ apuesta:
   o: ["Casi una recta", "La misma curva, más grande", "Escalones"]
   x: "Mientras más te acercas, menos se nota que dobla. Por eso basta una pendiente para describirla ahí."
 confunde:
-  - [siguiente, "La derivada no es el cambio al avanzar una unidad. Es una aproximación, casi siempre buena."]
+  - [siguiente, "**\"La derivada es lo que cambia la curva al avanzar una unidad.\"** Es falso, aunque suele parecerse. Es la pendiente en un solo punto, y al avanzar la curva dobla."]
 ---
 ## Notación
 - $f$ | **La curva.** | margen de error según $n$
@@ -63,6 +63,8 @@ $$\n{1}{f(x+h)}=\n{2}{f(x)}+\n{3}{f'(x)\,h}+\n{4}{r(h)}$$
 Lo que sobra es mucho menor que el paso: $r(h)/h$ se acerca a cero. Ninguna otra recta cumple eso.
 
 ## Demostración
+**El plan.** En un solo punto no hay tramo, y no se puede dividir entre cero. Por eso se toma un tramo de ancho $h$, se simplifica hasta cancelar la $h$ de abajo y solo entonces se achica. Las cuatro derivadas siguen ese camino. El paso 5 mide cuánto falla la recta tangente.
+
 ### 1. Derivada del cuadrado
 :::anota
 $$\begin{aligned}\frac{(x+h)^2-x^2}h&=\frac{\n{1}{2xh+h^2}}h\\[16pt]&=\n{2}{2x+h}\\[16pt]&\to\n{3}{2x}\end{aligned}$$

@@ -93,4 +93,6 @@ cerca(doble(h, 0, 1), 1)
 cerca(integra(lambda y: y * y, 0, 1) / .5, 2 / 3), cerca(integra(lambda y: y * (1 + y), 0, 1) / 1.5, 5 / 9)
 cerca(sqrt(1 - .36), .8)
 comprueba("conjunta", doble(h, 0, .5), sqrt(1 - .64))
+# errores comunes, en "Se confunde con"
+cerca(.05 * 60, 3), dice("altura-prob", "0.05 por minuto y 3 por hora")
 print("Capítulo 18: integrales, densidades y Gini, sin diferencias.")

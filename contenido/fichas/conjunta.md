@@ -11,7 +11,7 @@ formula: |
   3 abajo | el área del corte, para que quede en 1
 figura: conjunta
 confunde:
-  - [parcial, "Allá se corta una superficie para ver una pendiente. Aquí se corta para ver una distribución."]
+  - [parcial, "**\"Si se conoce cada variable por separado, se conocen las dos juntas.\"** Es falso. Falta saber cómo se combinan: con las mismas marginales puede haber una correlación positiva, negativa o ninguna. La otra ficha corta una superficie para ver una pendiente. Esta, para ver una distribución."]
 ---
 ## La idea
 Con una variable, la probabilidad es un área. Con dos, es un **volumen** debajo de un cerro de volumen 1.

@@ -11,7 +11,7 @@ formula: |
   3 arriba | cuánto subes si caminas al norte
 figura: gradiente
 confunde:
-  - [parcial, "Una derivada parcial mira una dirección. El gradiente las junta y sirve para cualquiera."]
+  - [parcial, "**\"El gradiente apunta a la cima.\"** Es falso. Apunta hacia donde más se sube desde ese punto, y el camino a la cima puede doblar. Una derivada parcial mira una sola dirección. El gradiente las junta."]
 ---
 ## La idea
 En un mapa de cerros, cada **curva de nivel** une los puntos de igual altura. Donde están juntas, la subida es empinada. Donde están separadas, el terreno es casi plano.

@@ -16,7 +16,7 @@ apuesta:
   o: ["Una relación negativa, que en la población no existe", "Ninguna relación", "Una relación positiva"]
   x: "Quien contestó sin tener interés, casi seguro confiaba. Al mirar solo a quienes contestaron, tener una cosa hace menos probable la otra."
 confunde:
-  - [omitida, "Allá falta una causa común y hay que agregarla. Aquí sobra una consecuencia y hay que sacarla."]
+  - [omitida, "**\"Mientras más controles, mejor.\"** Es falso. Si la variable es consecuencia de x, agregarla quita una parte del efecto o inventa una relación. Una variable omitida es causa de las dos, y esa sí se agrega."]
   - [no-responde, "Es la misma falta de respuesta. Allá mueve un promedio, y aquí, una relación."]
 ---
 ## Notación
@@ -63,6 +63,8 @@ $$\text{RM}_{\text{sel}}=\text{RM}\cdot\frac{\n{1}{p_{11}\,p_{00}}}{\n{2}{p_{10}
 Si $w$ no guarda relación con $x$, controlarla no cambia el coeficiente de $x$.
 
 ## Demostración
+**El plan.** Son tres casos: una variable en el camino, una consecuencia común y una variable que solo mueve $y$. El primero y el último usan la cuenta de la [[omitida|variable omitida]], con otro significado. El del medio se prueba contando cuántas personas quedan en cada casilla de una tabla.
+
 ### 1. Variable en el camino
 La igualdad es la misma de la variable omitida, con $m$ en lugar de $z$. **Queda probado (a).** Cambia el sentido. Cuando $z$ era causa de $x$, $\hat\gamma\hat\delta$ sobraba. Ahora $m$ es consecuencia de $x$, y $\hat\gamma\hat\delta$ es una parte legítima de lo que $x$ hace.
 :::usa omitida

@@ -11,7 +11,7 @@ formula: |
   3 arriba | plano en las dos direcciones: estás en el fondo
 figura: dos-mandos
 confunde:
-  - [proyeccion, "Es la misma respuesta por otro camino. Allá sale de un ángulo recto, y aquí de dos pendientes iguales a cero."]
+  - [proyeccion, "**\"Se busca el mejor intercepto, se deja fijo y después se busca la pendiente.\"** Es falso. Al cambiar b también cambia el mejor a, y las dos derivadas tienen que ser cero a la vez. La proyección llega a la misma recta con un ángulo recto."]
 ---
 ## La idea
 La recta $a+bx$ tiene dos números que elegir, el intercepto $a$ y la pendiente $b$. Para cada par $(a,b)$ hay una suma de errores al cuadrado:

@@ -15,7 +15,7 @@ apuesta:
   o: [Ahora compara hogares del mismo distrito, La primera estaba mal calculada, Los estudios perdieron importancia]
   x: "Son dos preguntas distintas y las dos cuentas están bien."
 confunde:
-  - [recta, "La regresión simple usa toda la variación de x. La múltiple, solo la que las otras no explican."]
+  - [recta, "**\"El coeficiente sin controles estaba mal calculado.\"** Es falso. Las dos cuentas están bien y responden preguntas distintas. La simple usa toda la variación de x. La múltiple, solo la que las otras variables no explican."]
   - [entre-dentro, "Controlar por el grupo es quedarse con lo de dentro."]
 ---
 ## Notación
@@ -65,6 +65,8 @@ $$\n{1}{\sum\tilde x_i^2}=\n{2}{(1-R^2_{x\mid z})}\sum(x_i-\bar x)^2$$
 :::
 
 ## Demostración
+**El plan.** La regresión larga calcula todos los coeficientes a la vez, y cuesta ver qué hace cada uno. La idea es multiplicar por $\tilde x$, la parte de $x$ que los controles no explican: todo lo demás se anula y queda $\hat\beta$. Los pasos 1 y 2 prueban que se anula, y los dos últimos aplican el resultado.
+
 ### 1. Residuos de cualquier regresión
 Cambia un coeficiente en $t$. Los residuos pasan de $e_i$ a $e_i-tw_i$, donde $w$ es su variable (o puros unos, si es el intercepto). La suma pasa a
 :::anota

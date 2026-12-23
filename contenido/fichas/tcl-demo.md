@@ -12,7 +12,7 @@ formula: |
   4 abajo | la campana, con centro 0 y desviación 1
 figura: tcl-demo
 confunde:
-  - [limite-central, "Allá está para qué sirve y cuándo falla. Aquí, por qué es cierto."]
+  - [limite-central, "**\"Con muchos datos, los datos se vuelven normales.\"** Es falso. Los ingresos siguen igual de asimétricos. Lo que se acerca a una normal es el promedio de la muestra. En la otra ficha está para qué sirve. En esta, por qué es cierto."]
 ---
 ## La idea
 **Teorema.** $X_1,\dots,X_n$ son independientes, con la misma distribución, promedio $\mu$ y varianza $\sigma^2$ finita. Entonces, para cualquier $z$,
@@ -28,6 +28,8 @@ Esta demostración pide un poco más: que $E|X|^3$ también sea finito. Es ciert
 La demostración se apoya en que una suma de normales independientes ya es normal, sin aproximar nada. Si se pueden cambiar los datos por normales casi sin que se note, la suma tenía que ser casi normal.
 
 ## Demostración
+**El plan.** La suma de los datos se compara con una suma de normales, que ya se conoce. Los datos se cambian uno por uno y se acota cuánto mueve cada cambio. Son $n$ cambios, y cada uno mueve como máximo un número fijo entre $n\sqrt n$. El total se va a cero.
+
 ### Estandarización
 Estandariza, para que cada $X_i$ tenga promedio 0 y varianza 1. Toma $Z_1,\dots,Z_n$ normales estándar, independientes de todo. Hay que comparar
 :::anota

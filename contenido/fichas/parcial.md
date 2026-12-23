@@ -15,7 +15,7 @@ apuesta:
   o: ["Un año más de estudios, a la misma edad", "Un año más de estudios, en general", "Lo que gana alguien sin estudios"]
   x: "Se movió una variable y la otra quedó quieta. En la práctica, quien estudia un año más también es un año mayor."
 confunde:
-  - [interaccion, "Una interacción hace que la derivada parcial cambie según el valor de la otra variable."]
+  - [interaccion, "**\"El coeficiente dice cuánto cambia $y$ siempre que $x$ sube uno.\"** Es falso si las otras variables se mueven con $x$. Dice cuánto cambia $y$ con las demás quietas. Si hay una interacción, además depende del valor de la otra variable."]
 ---
 ## Notación
 - $f(x,z)$ | **La altura** depende de dos variables: es una superficie. | ingreso según estudios y edad
@@ -69,6 +69,8 @@ $$\frac{\partial f}{\partial x}=\n{1}{\beta_1}+\n{2}{\beta_3}\,\n{3}{z}$$
 :::
 
 ## Demostración
+**El plan.** Las dos variables se mueven a la vez y no se sabe cuánto aportó cada una. Se mueven por turnos, primero una y después la otra, y cada paso se aproxima con la derivada de una sola variable. (b) divide ese resultado entre el avance. (c) deja quieta a $z$ y deriva.
+
 ### 1. Una variable por paso
 Suma y resta $f(x,z+\Delta z)$:
 :::anota

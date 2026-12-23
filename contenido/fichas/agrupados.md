@@ -18,7 +18,7 @@ apuesta:
   o: [El 42 % de las veces, El 5 %, El 10 %]
   x: "La varianza verdadera es 5.8 veces la que calcula el programa. Parece que tienes 1000 datos y tienes 172."
 confunde:
-  - [robusto, "El robusto admite que cada caso tenga su dispersión. El agrupado admite, además, que los del mismo grupo se parezcan."]
+  - [robusto, "**\"Con 40 aulas de 25 alumnos hay 1000 datos.\"** Es falso si el programa se dio por aula. Los compañeros se parecen, y la comparación es entre 40 aulas. El robusto solo admite dispersiones distintas. El agrupado admite también ese parecido."]
   - [deff, "Es el mismo efecto de diseño, con un factor más: cuánto se parece x dentro del grupo."]
 ---
 ## Notación
@@ -62,6 +62,8 @@ $$V(b)=\n{1}{\frac{\sigma^2}{\sum u_i^2}}\,\bigl[1+(B-1)\n{2}{\rho_x\rho}\bigr]$
 Si $x$ es igual en todo el grupo, $\rho_x=1$. Si cada grupo tiene el mismo promedio de $x$, $\rho_x=-\tfrac1{B-1}$ y el factor es $1-\rho$.
 
 ## Demostración
+**El plan.** Los compañeros de un aula se parecen, y por eso no se pueden sumar las varianzas alumno por alumno. Se suma primero dentro de cada aula, porque las aulas sí son independientes entre sí. Después se abre la varianza de un aula y se ve cuánto agrega el parecido. Los dos casos de (c) son los extremos de esa cuenta.
+
 ### 1. Suma por grupo
 $b-\beta=\sum u_i\varepsilon_i/\sum u_i^2$. Ordena la suma de arriba por grupos:
 :::anota
