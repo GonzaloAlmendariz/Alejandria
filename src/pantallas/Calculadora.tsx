@@ -74,6 +74,11 @@ export const CUENTAS: Record<string, Cuenta> = {
     const a = (k * r) / (1 + (k - 1) * r);
     return { valor: fijo(a, 2), dice: `Es la fiabilidad del promedio, igual al alfa de Cronbach si las preguntas son paralelas. Lo más que puede correlacionar con el concepto es ${fijo(Math.sqrt(a), 2)}.${m > 0 && m < 1 ? ` Para llegar a ${m} hacen falta ${Math.ceil((m * (1 - r)) / (r * (1 - m)) - 1e-9)} preguntas así.` : ""}` };
   } },
+  "mal-elegidos": { campos: [["n", "Respuestas", "10000"], ["p", "Población", "25000000"], ["r", "Relación entre participar y opinar", "0.005"]], hace: ({ n, p, r }) => {
+    if (!(n > 0 && p > n && Math.abs(r) <= 1)) return "Las respuestas deben ser menos que la población, y la relación va de −1 a 1.";
+    const f = n / p, e = Math.abs(r) * Math.sqrt((1 - f) / f) * 50;
+    return { valor: r ? fijo(f / (1 - f) / (r * r), 0) : fijo(n, 0), dice: `Son las personas sorteadas que darían un error parecido. En un porcentaje cercano a 50, el error es de ${e > 50 ? "más de 50" : num(e)} puntos. El margen de la fórmula diría ±${num(98 / Math.sqrt(n))}.` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);
