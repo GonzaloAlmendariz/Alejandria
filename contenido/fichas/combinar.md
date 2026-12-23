@@ -106,7 +106,7 @@ $$(v+q)\n{1}{\Bigl(\lambda-\frac v{v+q}\Bigr)^2}+\n{2}{\frac{vq}{v+q}}$$
 
 **Queda probado (a).**
 :::cuenta Con los números de arriba
-$q=0.25+16=16.25$. $\lambda^*=6.25/22.5=0.28$, y el error total típico pasa de 2.50 a 2.12.
+$q=0.25+16=16.25$. $\lambda^*=6.25/22.5=0.28$, y la raíz del ECM pasa de 2.50 a 2.12.
 :::
 :::nota El sesgo pone el límite
 Si $b$ es grande, $\lambda^*$ se va a cero, y diez millones de respuestas no lo cambian.

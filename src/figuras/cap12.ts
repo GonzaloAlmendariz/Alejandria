@@ -125,7 +125,7 @@ export const areas: Figura = (c) => {
   let a = 4;
   const D = [[30, 3, 38], [50, 8, 38], [22, 5, 27], [61, 9, 45], [44, 2, 47], [18, 7, 33]];
   const s = svg(c.raiz, "Seis distritos con su estimación directa, la del modelo y la mezcla"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Error típico del modelo", min: 0.5, max: 12, paso: 0.5, valor: a, formato: (v) => num(v, 1), alMover: (v) => { a = v; pinta(); } });
+  mando(g, { rotulo: "Cuánto falla el modelo, en puntos", min: 0.5, max: 12, paso: 0.5, valor: a, formato: (v) => num(v, 1), alMover: (v) => { a = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), h = 40, H = D.length * h + 34, X = (v: number) => 24 + (v / 82) * (W - 34);
     s.pon(W, H, D.map(([y, e, m], k) => { const q = 22 + k * h, ga = (a * a) / (a * a + e * e), t = ga * y + (1 - ga) * m; return txt(0, q + 5, k + 1, { w: 600 }) + lin([X(Math.max(0, y - 1.96 * e)), q], [X(Math.min(82, y + 1.96 * e)), q], C.tinta, 2) + circ(X(y), q, 6, C.muestra) + rec(X(m) - 6, q - 6, 12, 12, "#fff", filete) + (Math.abs(t - y) > 2.5 ? flecha([X(y), q - 13], [X(t), q - 13], C.estimacion, 3) : "") + circ(X(t), q, 7, C.estimacion, 'stroke="#fff" stroke-width="2"'); }).join("") + lin([24, H - 26], [W, H - 26]) + [0, 40, 80].map((v) => txt(X(v), H - 6, `${v} %`, { a: "middle" })).join("")

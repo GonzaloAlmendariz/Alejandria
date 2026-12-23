@@ -47,7 +47,7 @@ export const cuotas: Figura = (c) => {
 /** Error de la mezcla según el peso del panel. */
 export const combinar: Figura = (c) => {
   let l = 0.96, b = 4;
-  const s = svg(c.raiz, "Error total típico según el peso del panel"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  const s = svg(c.raiz, "Error total según el peso del panel"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   const ml = mando(g, { rotulo: "Peso del panel", min: 0, max: 1, paso: 0.01, valor: l, formato: (v) => fijo(v, 2), alMover: (v) => { l = v; pinta(); } });
   mando(g, { rotulo: "Sesgo del panel, en puntos", min: 0, max: 8, paso: 0.5, valor: b, formato: (v) => num(v, 1), alMover: (v) => { b = v; pinta(); } });
   const mejor = () => 6.25 / (6.25 + 0.25 + b * b);
@@ -55,7 +55,7 @@ export const combinar: Figura = (c) => {
   const pinta = () => {
     const f = (x: number) => Math.sqrt((1 - x) ** 2 * 6.25 + x * x * (0.25 + b * b)), W = s.ancho(), H = 240, pie = H - 30, my = Math.max(3, f(1)) * 1.08, X = (x: number) => 10 + x * (W - 20), Y = (v: number) => pie - (v / my) * (pie - 34);
     const me = mejor(), fy = Y(f(me)), abajo = pie - fy > 64, tx = Math.max(100, Math.min(W - 100, X(me) + 50));
-    s.pon(W, H + 40, baja(40, lin([X(0), Y(2.5)], [X(1), Y(2.5)], C.tinta, 1.5, 'stroke-dasharray="7 6"') + quebrada([...Array(101).keys()].map((k) => [X(k / 100), Y(f(k / 100))] as P2), C.estimacion, 5) + circ(X(l), Y(f(l)), 9, C.muestra, 'stroke="#fff" stroke-width="2"') + lin([0, pie], [W, pie]) + txt(X(0), H - 8, "solo la sorteada") + txt(X(1), H - 8, "solo el panel", { a: "end" }) + txt(0, 18, "error total típico", { w: 600 })
+    s.pon(W, H + 40, baja(40, lin([X(0), Y(2.5)], [X(1), Y(2.5)], C.tinta, 1.5, 'stroke-dasharray="7 6"') + quebrada([...Array(101).keys()].map((k) => [X(k / 100), Y(f(k / 100))] as P2), C.estimacion, 5) + circ(X(l), Y(f(l)), 9, C.muestra, 'stroke="#fff" stroke-width="2"') + lin([0, pie], [W, pie]) + txt(X(0), H - 8, "solo la sorteada") + txt(X(1), H - 8, "solo el panel", { a: "end" }) + txt(0, 18, "error total (raíz del ECM)", { w: 600 })
       + apunta([tx, abajo ? pie - 12 : fy - 62], [X(me), fy + (abajo ? 9 : -9)], ["aquí se equivoca menos"], { debajo: abajo }))
       + (me < 0.7 ? apunta([W - 2, 16], [X(0.96), Y(f(0.96)) + 26], ["juntar todo sin más"], { a: "end" }) : ""));
     nota.textContent = `400 sorteados, con error estándar de 2.5, y un panel de 10 000 con error de 0.5. Dándole al panel ${Math.round(l * 100)} % del peso, el error total es ${fijo(f(l), 2)}. El mejor peso es ${fijo(mejor(), 2)} y da ${fijo(f(mejor()), 2)}. ${Math.abs(l - 0.96) < 0.011 ? "Juntar las dos bases y promediar equivale a este peso." : f(l) > 2.5 ? "Es peor que usar solo la muestra sorteada." : "Es mejor que usar solo la muestra sorteada."}`;

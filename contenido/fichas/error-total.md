@@ -116,10 +116,10 @@ $$\sqrt{(\n{1}{3}+\n{2}{2})^2+\n{3}{1.5^2}}=\n{4}{5.22}$$
 1 arriba | falta de respuesta
 2 abajo | medición: empuja al mismo lado, así que se suma
 3 arriba | el azar del sorteo
-4 abajo | puntos de error típico
+4 abajo | la raíz del ECM, en puntos
 :::
 
-| Mejora | Error total típico |
+| Mejora | Raíz del ECM |
 |---|---|
 | Duplicar la muestra | 5.11 |
 | Volver a tocar la puerta y bajar ese sesgo a 1 | 3.35 |
@@ -148,7 +148,7 @@ $$\frac{\n{1}{1200}}{1+\n{2}{59}\cdot\n{3}{0.03}}=\frac{1200}{2.77}\approx433$$
 :::
 :::
 ### Errores que se tapan
-Los sesgos son $+4$ por no respuesta y $-3$ por medición, con error estándar de 1. Arreglas por completo la medición. ¿Cuál es ahora el error total típico?
+Los sesgos son $+4$ por no respuesta y $-3$ por medición, con error estándar de 1. Arreglas por completo la medición. ¿Cuál es ahora la raíz del ECM?
 :::respuesta 4.12 0.03
 Correcto. Antes era 1.41: mejoraste una parte y empeoró el total.
 :::

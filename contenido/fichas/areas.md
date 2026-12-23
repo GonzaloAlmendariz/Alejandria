@@ -22,7 +22,7 @@ Tu encuesta nacional tiene 1200 casos y te piden resultados por distrito. En alg
 
 Tienes dos cosas:
 - **El estimador directo** $\hat y_d$: lo que dicen esas pocas personas. No tiene sesgo y su error, $v_d$, es enorme.
-- **Una predicción** $m_d$: de un modelo que usa datos que hay para todos los distritos, como el censo o registros. Se equivoca en cada uno con error típico $\sqrt a$, y no salta.
+- **Una predicción** $m_d$: de un modelo que usa datos que hay para todos los distritos, como el censo o registros. Se equivoca en cada uno por unos $\sqrt a$ puntos, y no salta.
 
 La mejor mezcla ya la conoces de [[combinar|combinar dos fuentes]] y del [[multinivel|multinivel]]:
 :::anota
@@ -34,7 +34,7 @@ $$\gamma_d=\frac{\n{1}{a}}{a+\n{2}{v_d}}$$
 Con muchas encuestas, $v_d$ es chico y manda el distrito. Sin ninguna, manda el modelo. El error cuadrático de la mezcla es $\gamma_dv_d$, menor que el de las dos fuentes por separado.
 
 ## Un ejemplo resuelto
-El modelo predice 38 % de hogares sin desagüe para dos distritos parecidos, con error típico de 4 puntos.
+El modelo predice 38 % de hogares sin desagüe para dos distritos parecidos, y falla por unos 4 puntos.
 
 | Distrito | Directo | Su error | $\gamma$ | Estimado | Error |
 |---|---|---|---|---|---|

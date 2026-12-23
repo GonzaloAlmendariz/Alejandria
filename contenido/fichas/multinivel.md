@@ -164,7 +164,7 @@ $n\,\text{ICC}=1-\text{ICC}$.
 $\lambda=\tfrac12$ cuando $n\cdot0.1=0.9$. En general, $n=(1-\text{ICC})/\text{ICC}$.
 :::
 ### El error que queda
-$\sigma^2/n_g=16$ y $\lambda=0.6$. ¿Cuál es el error típico de la estimación encogida, en puntos?
+$\sigma^2/n_g=16$ y $\lambda=0.6$. ¿Cuál es la raíz del ECM de la estimación encogida, en puntos?
 :::respuesta 3.098 0.01
 Correcto. El del promedio crudo era 4.
 :::

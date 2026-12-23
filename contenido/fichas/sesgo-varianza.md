@@ -13,7 +13,7 @@ formula: |
 figura: triangulo-ecm
 calculadora: sesgo-varianza
 apuesta:
-  p: "Una pregunta mal redactada infla el resultado en 5 puntos. Pasas de 600 a 2400 encuestas. ¿Cuánto mejora tu error total típico?"
+  p: "Una pregunta mal redactada infla el resultado en 5 puntos. Pasas de 600 a 2400 encuestas. ¿Cuánto mejora tu error total?"
   o: [Unas 3 décimas de punto, Se reduce a la mitad, Se reduce a la cuarta parte]
   x: "El error estándar sí baja a la mitad, de 2.04 a 1.02. Pero manda el sesgo: el total pasa de 5.40 a 5.10."
 confunde:
@@ -130,13 +130,13 @@ Ese $k$ depende de $\theta$, que no conoces. Pero abre la puerta: las [[areas|á
 ## Un ejemplo resuelto
 Un porcentaje real de 50 y una pregunta que infla 5 puntos.
 
-| Encuestas | Error estándar | Error total típico | El intervalo atrapa |
+| Encuestas | Error estándar | Raíz del ECM | El intervalo atrapa |
 |---|---|---|---|
 | 600 | 2.04 | 5.40 | 31 % |
 | 1200 | 1.44 | 5.20 | 7 % |
 | 2400 | 1.02 | 5.10 | 0.2 % |
 
-El error total típico es la raíz del ECM. Con 600 encuestas:
+El error total se lee en puntos con la raíz del ECM. Con 600 encuestas:
 :::anota
 $$\sqrt{\n{1}{2.04^2}+\n{2}{5^2}}=\n{3}{5.40}$$
 1 arriba | el azar: 4.2
@@ -148,7 +148,7 @@ $$\sqrt{\n{1}{2.04^2}+\n{2}{5^2}}=\n{3}{5.40}$$
 
 ## Problemas
 ### Dos encuestas
-La A tiene sesgo de 1 punto y error estándar de 3. La B, sesgo de 2 y error de 2. ¿Cuál es el error total típico de la mejor de las dos?
+La A tiene sesgo de 1 punto y error estándar de 3. La B, sesgo de 2 y error de 2. ¿Cuál es la raíz del ECM de la mejor de las dos?
 :::respuesta 2.83 0.02
 Correcto: es la B, aunque su sesgo sea mayor.
 :::
@@ -183,7 +183,7 @@ $\dfrac{16}{16+4}$.
 80 %.
 :::
 ### Sin tocar el sesgo
-Un sesgo de 3 puntos no se puede corregir. Hoy el error estándar es 4. ¿Hasta cuánto puede bajar, como mínimo, el error total típico si aumentas la muestra sin límite?
+Un sesgo de 3 puntos no se puede corregir. Hoy el error estándar es 4. ¿Hasta cuánto puede bajar, como mínimo, la raíz del ECM si aumentas la muestra sin límite?
 :::respuesta 3
 Correcto. Ese es el piso.
 :::
