@@ -1,0 +1,167 @@
+---
+en: optimization, first-order condition
+simbolos: ["f'(x) = 0"]
+alias: [mínimo, máximo, óptimo, optimización, optimizar, condición de primer orden, segunda derivada, punto crítico, función convexa, convexidad, mejor resumen]
+preguntas: ["¿Cómo se encuentra un mínimo?", "¿Por qué el promedio es el mejor resumen?"]
+respuesta: "En el fondo de una curva suave la pendiente es cero: a un lado baja y al otro sube. Se iguala la derivada a cero."
+formula: "f'(x^*)=0"
+figura: minimo
+calculadora: minimo
+ejercicios: [c07-minimo-18]
+apuesta:
+  p: "Cuatro casas gastan 2, 4, 6 y 8. Las resumes con un número y pagas el cuadrado de cada error. ¿Cuál eliges?"
+  o: ["5", "4", "6"]
+  x: "El promedio. Con 5 pagas 20. Con 4 o con 6, 24."
+confunde:
+  - [optimo-manzana, "Es un caso con costos de campo. Aquí está la regla general y cuándo falla."]
+---
+## Notación
+- $f(x)$ | **Lo que quieres achicar.** | la suma de errores al cuadrado
+- $x^*$ | **Donde está lo menor.** | 5
+- $f'(x)$ | **La pendiente.** | $0$ en $x^*$
+- $f''(x)$ | **La segunda derivada:** cómo cambia la pendiente. | 8
+- $c$ | En el ejemplo: **el número con que resumes** los datos. |
+
+## Definición y supuestos
+$x^*$ es un **mínimo** de $f$ si $f(x^*)\le f(x)$ para todo $x$ permitido. Con $\ge$, es un máximo.
+
+Está **adentro** si te puedes mover un poco a los dos lados. Está en el **borde** si es el último valor permitido.
+
+Se usa un hecho sin demostrarlo aquí: si la derivada es positiva en todo un tramo, la función sube en ese tramo, y si es negativa, baja.
+
+## Teorema
+### a. En el fondo, pendiente cero
+Si $x^*$ es un mínimo de adentro y ahí hay derivada, $f'(x^*)=0$.
+### b. Cuándo basta con eso
+Si $f''\ge0$ en todas partes y $f'(x^*)=0$, entonces $x^*$ es el mínimo de toda la función.
+### c. El mejor resumen
+$\sum(x_i-c)^2$ es mínima en $c=\bar x$.
+
+## Demostración
+### 1. Si no es cero, se puede bajar
+Supón $f'(x^*)>0$. Cerca de $x^*$ la curva se parece a una recta que sube, así que un paso pequeño a la izquierda la baja. Si $f'(x^*)<0$, se baja hacia la derecha. En los dos casos había algo menor. **Queda probado (a).**
+:::usa derivada
+Lo que sobra respecto de la recta es mucho menor que el paso.
+:::
+### 2. Si la pendiente solo crece
+Con $f''\ge0$, la pendiente $f'$ nunca baja. Vale 0 en $x^*$, así que es negativa o cero antes, y positiva o cero después. La función baja hasta $x^*$ y luego sube. **Queda probado (b).**
+:::nota La forma de un tazón
+Una función así se llama convexa. Tiene un solo fondo, aunque puede ser plano.
+:::
+### 3. Derivar la suma de cuadrados
+Con la cadena, la derivada de $(x_i-c)^2$ respecto de $c$ es $-2(x_i-c)$. En total:
+$$-2\sum(x_i-c)=0\ \Rightarrow\ \sum x_i=nc\ \Rightarrow\ c=\bar x$$
+La segunda derivada es $2n$, siempre positiva. Por (b), es el mínimo. **Queda probado (c).**
+:::usa reglas
+La cadena: el dos baja, y la derivada de adentro es $-1$.
+:::
+:::cuenta En las cuatro casas
+En $c=3$, la pendiente es $-2(20-12)=-16$: conviene subir. En $c=6$, es 8: conviene bajar.
+:::
+
+## Un ejemplo resuelto
+Casas que gastan 2, 4, 6 y 8.
+
+| $c$ | 3 | 5 | 6 | 8 |
+|---|---|---|---|---|
+| Suma de cuadrados | 36 | 20 | 24 | 56 |
+| Pendiente | −16 | 0 | 8 | 24 |
+
+Se puede comprobar sin derivar: para cualquier $c$, la suma vale $20+4(c-5)^2$. Lo que se agrega nunca es negativo.
+
+**Lo que explica del capítulo 1.** Tu promedio es el número que hace más chica esa suma en tu muestra. Medida desde el promedio real, siempre sale igual o más grande. Por eso se divide entre $n-1$.
+
+**El margen de la ficha técnica** usa $p=0.5$ porque ahí $p(1-p)$ es máximo: su derivada es $1-2p$. Con 600 casos el margen es de 4.0 puntos. Si la proporción fuera de 30 %, sería de 3.7, y si fuera de 10 %, de 2.4.
+
+## Problemas
+### ¿Hacia dónde?
+Casas que gastan 3, 7, 8 y 10. ¿Cuánto vale la pendiente en $c=5$?
+:::respuesta -16
+Correcto. Es negativa: conviene ir a la derecha, hasta 7.
+:::
+:::si 16
+Cuida el signo: es $-2\sum(x_i-c)$.
+:::
+:::si -8
+Falta el 2.
+:::
+:::pista
+Los desvíos desde 5 son $-2,2,3,5$.
+:::
+:::solución
+$-2\cdot8=-16$.
+:::
+### Una parábola
+$f(x)=x^2-6x+20$. ¿Dónde está el mínimo?
+:::respuesta 3
+Correcto. Ahí vale 11.
+:::
+:::si 11
+Ese es el valor mínimo. Se pregunta dónde está.
+:::
+:::pista
+$2x-6=0$.
+:::
+:::solución
+$x=3$.
+:::
+### Lo que falló el promedio
+Tu muestra fue 2 y 4. El promedio real es 5. ¿Cuánto más suman los cuadrados medidos desde 5 que desde tu promedio?
+:::respuesta 8
+Correcto. Es $n$ por el cuadrado de lo que falló: $2\cdot2^2$.
+:::
+:::si 10
+Esa es la suma desde 5. Réstale la de tu promedio.
+:::
+:::pista
+Desde 3: $1+1$. Desde 5: $9+1$.
+:::
+:::solución
+$10-2=8$.
+:::
+### Sin elevar al cuadrado
+Con las casas 2, 4, 6 y 8, ahora pagas el error sin elevarlo al cuadrado. ¿Qué número conviene?
+:::opciones
+- Cualquiera entre 4 y 6 :: Correcto. En ese tramo, lo que ahorras en unas lo pagas en otras. Ahí está la mediana.
+- Solo el 5 :: Funciona, pero 4.3 paga lo mismo: 8.
+- El 6 :: También funciona, y no es el único.
+:::
+:::pista
+Suma los errores con 4, con 5 y con 6.
+:::
+:::solución
+Siempre 8. La curva es plana entre 4 y 6, con esquinas: por eso la derivada no la encuentra sola.
+:::
+### En el borde
+Solo puedes elegir entre 6 y 10 para resumir las casas 2, 4, 6 y 8 con error al cuadrado. ¿Cuál es el mejor, y cuánto vale ahí la pendiente?
+:::pista
+Entre 6 y 10, ¿la función sube o baja?
+:::
+:::solución
+El mejor es 6, y la pendiente vale 8. No es cero, porque el mínimo quedó en el borde: querrías ir a la izquierda y no te dejan.
+:::
+
+## Cuándo no vale
+- **Pendiente cero no asegura un mínimo.** También la hay en una cima y en un descanso, como $x^3$ en cero.
+- **En las esquinas y en los bordes** el mínimo puede no tener pendiente cero.
+- **Con varios valles,** la derivada encuentra uno y no avisa que hay otro más hondo.
+
+## En R
+```r
+x <- c(2, 4, 6, 8)
+f <- function(c) sum((x - c)^2)
+optimize(f, c(0, 14))$minimum     # 5
+mean(x)                           # 5
+
+g <- function(c) sum(abs(x - c))
+sapply(c(4, 5, 6), g)             # 8, 8, 8
+```
+
+## Dónde leerlo
+- <a href="https://math.libretexts.org/Bookshelves/Calculus/Active_Calculus_(Boelkins_et_al.)" target="_blank" rel="noreferrer">Active Calculus</a>, en inglés, la parte de optimización.
+- MIT, curso 18.01SC, unidad 2.
+
+## Explícalo sin mirar
+1. Por qué en el fondo la pendiente es cero.
+1. Qué agrega la segunda derivada.
+1. Qué número resume mejor si pagas el cuadrado, y cuál si pagas el error sin elevar.

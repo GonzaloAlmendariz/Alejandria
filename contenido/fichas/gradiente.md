@@ -1,0 +1,89 @@
+---
+en: gradient, level curves
+simbolos: ["∇f"]
+alias: [gradiente, curvas de nivel, mapa de curvas, contour plot, gradient, dirección de mayor subida, nabla]
+preguntas: ["¿Qué es el gradiente?", "¿Cómo se lee un mapa de curvas?"]
+respuesta: "La flecha que junta todas las derivadas parciales. Apunta hacia donde más se sube, y cruza las curvas de nivel en ángulo recto."
+formula: '\nabla f=\Bigl(\frac{\partial f}{\partial x},\ \frac{\partial f}{\partial z}\Bigr)'
+figura: gradiente
+confunde:
+  - [parcial, "Una derivada parcial mira una dirección. El gradiente las junta y sirve para cualquiera."]
+---
+## La idea
+En un mapa de cerros, cada **curva de nivel** une los puntos de igual altura. Curvas juntas, subida empinada. Curvas separadas, terreno casi plano.
+
+El **gradiente** es una flecha dibujada sobre el mapa, con las dos derivadas parciales como coordenadas. Si avanzas un paso chico $\mathbf d$, la altura cambia en
+$$\nabla f\cdot\mathbf d=\lVert\nabla f\rVert\,\lVert\mathbf d\rVert\cos\theta$$
+De ahí salen tres cosas:
+- **Se sube más** cuando $\cos\theta=1$: caminando en la dirección del gradiente.
+- **No se sube ni se baja** cuando $\cos\theta=0$. Es la curva de nivel, y por eso el gradiente la cruza en ángulo recto.
+- **En una cima o en un fondo** el gradiente es cero: ninguna dirección mejora.
+
+**Para qué se usa.** Los programas que ajustan una logística o un modelo multinivel caminan siguiendo el gradiente, paso a paso, hasta que casi se hace cero. Cuando avisan que "no convergió", es que no llegaron.
+
+## Un ejemplo resuelto
+$f(x,z)=x^2+3z^2$ en el punto $(3,1)$.
+
+1. **Parciales:** $2x=6$ y $6z=6$. El gradiente es $(6,6)$.
+1. **Más subida:** en diagonal, con pendiente $\lVert(6,6)\rVert=8.49$.
+1. **Sin subir:** hacia $(1,-1)$, porque $6-6=0$.
+1. **Un paso de $(0.1,\,0)$:** sube cerca de 0.6. El cambio exacto es $0.61$.
+
+## Problemas
+### Calcular
+$f(x,z)=xz$ en $(4,3)$. ¿Cuál es la primera coordenada del gradiente?
+:::respuesta 3
+Correcto. El gradiente es $(3,4)$.
+:::
+:::si 4
+Esa es la segunda: la derivada respecto de $z$ es $x$.
+:::
+:::pista
+Con $z$ quieta, $xz$ es una recta en $x$.
+:::
+:::solución
+$\partial f/\partial x=z=3$.
+:::
+### La mayor pendiente
+En ese mismo punto, ¿cuánto se sube por unidad de avance en la mejor dirección?
+:::respuesta 5
+Correcto.
+:::
+:::si 7
+Es el largo de la flecha, no la suma.
+:::
+:::pista
+$\sqrt{9+16}$.
+:::
+:::solución
+5.
+:::
+### Caminar sin subir
+El gradiente es $(2,-1)$. ¿Qué dirección no cambia la altura?
+:::opciones
+- (1, 2) :: Correcto. 2 − 2 = 0.
+- (2, −1) :: Esa es la de mayor subida.
+- (−2, 1) :: Esa es la de mayor bajada.
+:::
+:::pista
+Busca un producto punto igual a cero.
+:::
+:::solución
+$(1,2)$.
+:::
+
+## Cuándo no vale
+- **Es local.** Seguir el gradiente lleva a la cima más cercana, que puede no ser la más alta.
+- **Depende de las unidades** de cada eje. Por eso los programas suelen estandarizar antes.
+- **Gradiente cero puede ser un paso de montaña:** se sube hacia un lado y se baja hacia el otro.
+
+## En R
+```r
+library(numDeriv)
+f <- function(v) v[1]^2 + 3 * v[2]^2
+grad(f, c(3, 1))                       # 6 y 6
+optim(c(3, 1), f, method = "BFGS")$par # cerca de 0 y 0
+```
+
+## Dónde leerlo
+<a href="https://math.libretexts.org/Bookshelves/Calculus/Active_Calculus_(Boelkins_et_al.)" target="_blank" rel="noreferrer">Active Calculus</a>, en inglés, el capítulo 10.

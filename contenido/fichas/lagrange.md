@@ -1,0 +1,185 @@
+---
+en: Lagrange multipliers, constrained optimization, optimal allocation
+simbolos: [λ]
+alias: [multiplicadores de lagrange, lagrange, optimización con restricciones, reparto óptimo con costos, afijación óptima, precio sombra, presupuesto, neyman con costos, shadow price]
+preguntas: ["¿Qué son los multiplicadores de Lagrange?", "¿Cómo reparto la muestra si cada zona cuesta distinto?"]
+respuesta: "Repartiste bien un presupuesto cuando el último sol rinde lo mismo en todas partes. Si en una zona rindiera más, convendría moverlo ahí."
+formula: 'n_h\propto\frac{N_hS_h}{\sqrt{c_h}}'
+figura: lagrange
+calculadora: lagrange
+apuesta:
+  p: "Periferia es el doble de importante por su dispersión, pero entrevistar ahí cuesta cuatro veces más. ¿Cuántas entrevistas le tocan frente a Centro?"
+  o: ["Las mismas", "El doble", "La mitad"]
+  x: "Merece el doble y se divide entre la raíz de 4, que es 2. Se cancelan."
+confunde:
+  - [reparto, "Allá todas las entrevistas cuestan lo mismo. Aquí se demuestra también con costos distintos."]
+---
+## Notación
+- $W_h=N_h/N$ | **Peso de la zona.** | $\tfrac23$ Centro, $\tfrac13$ Periferia
+- $S_h$ | **Desviación** adentro. | 4 y 16
+- $c_h$ | **Costo de una entrevista.** | 10 y 40 soles
+- $n_h$ | **Entrevistas:** lo que se decide. | 60 y 60
+- $B$ | **Presupuesto.** | 3000
+- $\lambda$ | **El multiplicador:** cuánto baja la varianza con un sol más. | 0.0002
+
+## Definición y supuestos
+Quieres la menor varianza del promedio, sin pasarte del presupuesto:
+$$\min\ V=\sum_h\frac{W_h^2S_h^2}{n_h}\quad\text{con}\quad\sum_hc_hn_h=B$$
+$V$ no incluye la corrección por población finita. Esa corrección resta una constante, y el mejor reparto es el mismo.
+
+El **lagrangiano** junta las dos cosas, y se le iguala todo el gradiente a cero:
+$$L=V+\lambda\Bigl(\sum_hc_hn_h-B\Bigr)$$
+
+Supuestos: las $S_h$ se conocen por un piloto o una encuesta anterior, y los $n_h$ no pasan de $N_h$.
+
+## Teorema
+### a. Condición de óptimo
+En el mejor reparto con $n_h>0$, la mejora por sol es la misma en todas las zonas:
+$$\frac{W_h^2S_h^2}{n_h^2\,c_h}=\lambda$$
+### b. El reparto
+$$n_h=B\cdot\frac{W_hS_h/\sqrt{c_h}}{\sum_kW_kS_k\sqrt{c_k}}$$
+y ninguno con el mismo presupuesto da menos varianza.
+### c. Qué es λ
+$$V_{\min}=\frac{K^2}B,\qquad\lambda=\frac{K^2}{B^2}$$
+con $K=\sum_hW_hS_h\sqrt{c_h}$.
+
+## Demostración
+### 1. Mover un sol
+Quita un sol de la zona 1 y ponlo en la 2. Son $1/c_1$ entrevistas menos y $1/c_2$ más. Si la derivada de $V$ por sol no es igual en las dos, uno de los dos traslados baja la varianza. En el óptimo no puede haber mejora, así que son iguales. La derivada de $W_h^2S_h^2/n_h$ respecto de $n_h$ es $-W_h^2S_h^2/n_h^2$, y por sol se divide entre $c_h$. **Queda probado (a).**
+:::usa minimo
+Si hubiera pendiente en alguna dirección permitida, no sería el mínimo.
+:::
+:::nota Con gradientes
+Es lo mismo que decir que el gradiente de $V$ y el del costo están en la misma recta. En el mapa, la recta del presupuesto toca una curva de nivel sin cruzarla.
+:::
+### 2. Despejar
+De (a), $n_h=\dfrac{W_hS_h}{\sqrt{\lambda c_h}}$. Mételo en el presupuesto:
+$$\sum_hc_h\frac{W_hS_h}{\sqrt{\lambda c_h}}=\frac K{\sqrt\lambda}=B\ \Rightarrow\ \sqrt\lambda=\frac KB$$
+Reemplaza $\sqrt\lambda$ y sale la fórmula de $n_h$.
+:::cuenta En el ejemplo
+$K=2.667\sqrt{10}+5.333\sqrt{40}=42.16$. Centro: $3000\cdot(2.667/3.162)/42.16=60$.
+:::
+### 3. Que nadie lo mejore
+La condición encuentra un candidato. Para saber que es el mejor, toma cualquier reparto que cueste $B$. Por la desigualdad de Cauchy-Schwarz,
+$$V\cdot B=\sum_h\Bigl(\frac{W_hS_h}{\sqrt{n_h}}\Bigr)^2\sum_h\bigl(\sqrt{c_hn_h}\bigr)^2\ \ge\ \Bigl(\sum_hW_hS_h\sqrt{c_h}\Bigr)^2=K^2$$
+Entonces $V\ge K^2/B$, y el reparto de (b) lo alcanza. **Queda probado (b).**
+:::usa punto
+Un producto punto no pasa del producto de los largos, porque el coseno no pasa de 1.
+:::
+### 4. El precio de la precisión
+La derivada de $K^2/B$ respecto de $B$ es $-K^2/B^2=-\lambda$. Un sol más baja la varianza en $\lambda$. **Queda probado (c).**
+
+## Un ejemplo resuelto
+Centro tiene 600 hogares parejos, con desviación de 4. Periferia tiene 300 muy distintos entre sí, con desviación de 16. La varianza es $7.11/n_1+28.44/n_2$.
+
+**Si todas cuestan lo mismo,** con 90 entrevistas:
+
+| Centro y Periferia | Varianza | Error estándar, con corrección |
+|---|---|---|
+| 60 y 30, proporcional | 1.067 | 0.98 |
+| 45 y 45 | 0.790 | 0.83 |
+| **30 y 60, óptimo** | **0.711** | **0.78** |
+
+**Si cuestan 10 y 40,** con 3000 soles:
+
+| Centro y Periferia | Varianza |
+|---|---|
+| 100 y 50 | 0.640 |
+| **60 y 60, óptimo** | **0.593** |
+| 33.3 y 66.7 | 0.640 |
+
+$\lambda=0.0001975$. Con 100 soles más predice que la varianza baja 0.0198. La baja exacta es 0.0191.
+
+## Problemas
+### Repartir
+Dos zonas de igual tamaño. La primera tiene desviación de 10 y costo de 25. La segunda, desviación de 30 y costo de 100. ¿Cuántas entrevistas le tocan a la segunda por cada una de la primera?
+:::respuesta 1.5
+Correcto.
+:::
+:::si 3
+Falta el costo: se divide entre su raíz.
+:::
+:::si 0.75
+Dividiste entre el costo. Es entre su raíz.
+:::
+:::pista
+$(30/10)$ contra $(10/5)$.
+:::
+:::solución
+$3/2=1.5$.
+:::
+### La siguiente entrevista
+En el ejemplo de costos iguales, estás en 60 y 30. ¿Cuánto baja la varianza, según la derivada, con una entrevista más en Periferia?
+:::respuesta 0.0316
+Correcto. En Centro bajaría 0.002. Por eso conviene mover entrevistas.
+:::
+:::si 0.002
+Esa es la de Centro.
+:::
+:::pista
+$28.44/30^2$.
+:::
+:::solución
+$28.44/900=0.0316$.
+:::
+### Más presupuesto
+En el ejemplo de costos distintos, el presupuesto pasa de 3000 a 6000. ¿Cuántas entrevistas le tocan a Centro?
+:::respuesta 120
+Correcto. Las proporciones no cambian.
+:::
+:::si 60
+Se duplica todo.
+:::
+:::pista
+$n_h$ es proporcional a $B$.
+:::
+:::solución
+120 y 120.
+:::
+### ¿Cuánto vale un sol?
+Con 6000 soles, ¿qué le pasa a $\lambda$?
+:::opciones
+- Baja a la cuarta parte :: Correcto. Va con 1/B². Cada sol adicional rinde menos.
+- Se duplica :: Al revés: con más dinero, el siguiente sol ayuda menos.
+- Queda igual :: Eso pasaría si la precisión subiera en línea recta.
+:::
+:::pista
+$\lambda=K^2/B^2$.
+:::
+:::solución
+0.0000494.
+:::
+### Si te equivocas en las desviaciones
+Creías que la desviación de Periferia era 12 y repartiste 36 y 54 con costos iguales. En realidad era 16. ¿Qué tan grave es?
+:::pista
+Calcula $7.11/36+28.44/54$ y compáralo con 0.711.
+:::
+:::solución
+$0.198+0.527=0.724$, menos de 2 % más. Como en todo mínimo suave, un error chico cuesta poco. Pero en una población muy desigual, donde te equivocas por 5 veces, sí cuesta.
+:::
+
+## Cuándo no vale
+- **La condición da candidatos.** Aquí se demostró aparte que es el mínimo. En otros problemas hay que revisarlo.
+- **Si pide más hogares de los que hay,** se toman todos en esa zona y el resto se reparte de nuevo.
+- **Sirve para una variable.** El reparto óptimo para ingresos puede ser malo para voto.
+- **Los números se redondean,** y hay que volver a sumar el costo.
+
+## En R
+```r
+N <- c(600, 300); S <- c(4, 16); costo <- c(10, 40); B <- 3000
+r <- N * S / sqrt(costo)
+n <- B * r / sum(r * costo)
+n                                  # 60 60
+sum((N / sum(N) * S)^2 / n)        # 0.593
+```
+
+## Para el informe
+"La muestra se repartió en proporción al tamaño y a la dispersión de cada zona, y en proporción inversa a la raíz del costo por entrevista. Con el mismo presupuesto, la varianza es 7 % menor que con el reparto de 100 y 50."
+
+## De vuelta a Lohr
+@lohr(3.4) presenta el reparto óptimo con costos. La demostración de aquí es la que falta para leerlo con confianza.
+
+## Explícalo sin mirar
+1. Qué tiene que ser igual en todas las zonas.
+1. Por qué el costo entra con su raíz.
+1. Qué mide λ, y por qué baja con más presupuesto.

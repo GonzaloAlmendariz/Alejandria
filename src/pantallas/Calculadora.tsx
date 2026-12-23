@@ -188,6 +188,41 @@ export const CUENTAS: Record<string, Cuenta> = {
     const V = Math.max(0, a * a * v + b * b * w + 2 * a * b * c);
     return { valor: num(V), dice: `Es la varianza. El error estándar es ${num(Math.sqrt(V))}. Sin la covarianza dirías ${num(a * a * v + b * b * w)}.` };
   } },
+  altura: { campos: [["a", "Altura al empezar", "60"], ["b", "Altura al terminar", "42"], ["t", "Cuánto avanzaste", "6"]], hace: ({ a, b, t }) => (!t ? "El avance no puede ser cero." : { valor: num((b - a) / t), dice: `Es la pendiente, por cada unidad de avance.${a !== b ? ` Si sigue igual, en ${num(Math.abs(t))} unidades más llegas a ${num(b + (b - a))}.` : ""}` }) },
+  derivada: { campos: [["n", "Encuestas", "400"], ["p", "Proporción, en %", "50"]], hace: ({ n, p }) => {
+    if (!(n > 0 && p > 0 && p < 100)) return "Hacen falta encuestas, y una proporción entre 0 y 100.";
+    const k = Z * Math.sqrt(p * (100 - p));
+    return { valor: num((-50 * k) / n ** 1.5), dice: `Son los puntos de margen que cambian por cada 100 encuestas, según la pendiente en ${num(n)}. El margen ahí es de ${num(k / Math.sqrt(n))} puntos.` };
+  } },
+  siguiente: { campos: [["s", "Desviación", "9"], ["n", "Entrevistas que tienes", "400"], ["m", "Entrevistas que agregas", "100"], ["c", "Costo de cada una", "50"]], hace: ({ s, n, m, c }) => {
+    if (!(s > 0 && n > 0 && m > 0)) return "La desviación y las entrevistas deben ser mayores que cero.";
+    const a = s / Math.sqrt(n), b = s / Math.sqrt(n + m);
+    return { valor: num(a - b), dice: `Es lo que baja el error estándar: de ${num(a)} a ${num(b)}, un ${fijo(100 * (1 - b / a), 1)} % menos.${c > 0 ? ` Te cuesta ${num(c * m)}.` : ""}` };
+  } },
+  minimo: { campos: [["x", "Tus datos", "2, 4, 6, 8"], ["c", "Tu resumen", "6"]], listas: ["x"], hace: ({ c }, { x }) => {
+    if (!x.length || x.some((v) => !Number.isFinite(v)) || !Number.isFinite(c)) return "Escribe los datos separados por comas y con punto decimal, y un resumen.";
+    const m = media(x), S = (k: number) => x.reduce((a, v) => a + (v - k) ** 2, 0), d = -2 * x.reduce((a, v) => a + v - c, 0);
+    return { valor: num(S(c)), dice: `Es la suma de cuadrados, con pendiente ${num(d)}. Lo menor posible es ${num(S(m))}, en el promedio, ${num(m)}.` };
+  } },
+  "optimo-manzana": { campos: [["a", "Llegar a una manzana", "90"], ["b", "Hacer una encuesta", "10"], ["r", "Correlación, ρ", "0.10"], ["m", "Encuestas que harías", "15"]], hace: ({ a, b, r, m }) => {
+    if (!(a > 0 && b > 0 && r > 0 && r < 1 && m >= 1)) return "Los costos deben ser mayores que cero, la correlación entre 0 y 1, y al menos una encuesta.";
+    const g = (x: number) => ((a + b * x) * (1 + (x - 1) * r)) / x, o = Math.max(1, Math.sqrt((a / b) * ((1 - r) / r)));
+    return { valor: num(o), dice: `Es lo mejor por manzana, a ${num(g(o))} por encuesta efectiva. Con ${num(m)} pagarías ${num(g(m))}, un ${fijo(100 * (g(m) / g(o) - 1), 1)} % más.` };
+  } },
+  parcial: { campos: [["b", "Coeficiente de x", "80"], ["k", "Interacción", "1.5"], ["z", "Valor de la otra variable", "40"]], hace: ({ b, k, z }) => ({ valor: num(b + k * z), dice: `Es el efecto de una unidad más de x cuando la otra vale ${num(z)}.${k && -b / k > 0 ? ` Sería cero en ${num(-b / k)}: revisa si tus datos llegan ahí.` : ""}` }) },
+  lagrange: { campos: [["a", "Hogares en la zona 1", "600"], ["s", "Su desviación", "4"], ["c", "Costo por entrevista", "10"], ["b", "Hogares en la zona 2", "300"], ["t", "Su desviación", "16"], ["d", "Costo por entrevista", "40"], ["p", "Presupuesto", "3000"]], hace: ({ a, s, c, b, t, d, p }) => {
+    if (!(Math.min(a, s, c, b, t, d, p) > 0)) return "Todo debe ser mayor que cero.";
+    const K = a * s * Math.sqrt(c) + b * t * Math.sqrt(d), n = (p * a * s) / Math.sqrt(c) / K, m = (p * b * t) / Math.sqrt(d) / K;
+    if (n > a || m > b) return `Pide más hogares de los que hay en la zona ${n > a ? 1 : 2}. Tómalos todos ahí y reparte el resto en la otra.`;
+    return { valor: `${num(n)} y ${num(m)}`, dice: `Antes de redondear. La varianza del promedio sería ${num((K / (a + b)) ** 2 / p)}, sin corrección, y mil más de presupuesto la dejaría en ${num((K / (a + b)) ** 2 / (p + 1000))}.` };
+  } },
+  taylor: { campos: [["f", "Altura en el punto", "0.1"], ["d", "Pendiente", "-0.0005"], ["s", "Segunda derivada", "0.0000075"], ["h", "Cuánto te alejas", "21"]], hace: ({ f, d, s, h }) => ({ valor: fijo(f + d * h + (s * h * h) / 2, 4), dice: `Es la parábola. La recta sola da ${fijo(f + d * h, 4)}, y la diferencia es ${fijo((s * h * h) / 2, 4)}.` }) },
+  delta: { campos: [["y", "Totales de arriba, uno por grupo", "14, 15, 8, 23"], ["x", "Totales de abajo", "20, 30, 20, 30"]], listas: ["x", "y"], hace: (_, { x, y }) => {
+    if (x.length !== y.length || x.length < 2 || [...x, ...y].some((v) => !Number.isFinite(v))) return "Escribe la misma cantidad de números en las dos listas, separados por comas.";
+    const m = media(x); if (!m) return "Lo de abajo no puede promediar cero.";
+    const R = media(y) / m, e = Math.sqrt(S2(y.map((v, i) => v - R * x[i])) / x.length) / Math.abs(m);
+    return { valor: num(e), dice: `Es el error estándar de la razón, que vale ${num(R)}. Supone que los grupos se eligieron al azar, con la misma probabilidad y desde una población grande.` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);

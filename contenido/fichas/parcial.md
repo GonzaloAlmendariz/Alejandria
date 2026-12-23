@@ -1,0 +1,165 @@
+---
+en: partial derivative, holding other variables constant
+simbolos: ["∂f/∂x"]
+alias: [derivada parcial, partial derivative, manteniendo constante lo demás, ceteris paribus, derivada cruzada, derivada total, efecto parcial, lo demás constante]
+preguntas: ["¿Qué significa manteniendo constante lo demás?", "¿Qué es una derivada parcial?"]
+respuesta: "La pendiente cuando mueves una sola variable y dejas quietas las otras. Es lo que dice un coeficiente de regresión con controles."
+formula: '\frac{\partial f}{\partial x}'
+figura: parcial
+calculadora: parcial
+apuesta:
+  p: "Ingreso = 500 + 80 × estudios + 20 × edad. ¿Qué dice el 80?"
+  o: ["Un año más de estudios, a la misma edad", "Un año más de estudios, en general", "Lo que gana alguien sin estudios"]
+  x: "Se movió una variable y la otra quedó quieta. En la vida real, quien estudia un año más también es un año mayor."
+confunde:
+  - [interaccion, "Una interacción hace que la derivada parcial cambie según el valor de la otra variable."]
+---
+## Notación
+- $f(x,z)$ | **La altura** depende de dos variables: es una superficie. | ingreso según estudios y edad
+- $\dfrac{\partial f}{\partial x}$ | **Derivada parcial:** la pendiente al mover $x$ con $z$ quieta. Se lee "de efe, de equis". | 80
+- $\dfrac{df}{dx}$ | **Derivada total:** la pendiente si $z$ se mueve junto con $x$. |
+- $\dfrac{\partial^2f}{\partial z\,\partial x}$ | **Derivada cruzada:** cuánto cambia la pendiente en $x$ al mover $z$. |
+
+## Definición y supuestos
+$$\frac{\partial f}{\partial x}=\lim_{h\to0}\frac{f(x+h,\,z)-f(x,\,z)}h$$
+Se calcula como una derivada común, y $z$ se trata como un número fijo.
+
+En una superficie es un corte: pasas un cuchillo recto en la dirección de $x$, y miras la pendiente de la curva que queda.
+
+Se supone que las derivadas parciales existen y no saltan.
+
+## Teorema
+### a. Mover las dos un poco
+Si $f$ cambia en $\Delta f$,
+$$\Delta f\approx\frac{\partial f}{\partial x}\Delta x+\frac{\partial f}{\partial z}\Delta z$$
+### b. Cuando una arrastra a la otra
+Si $z$ cambia con $x$,
+$$\frac{df}{dx}=\frac{\partial f}{\partial x}+\frac{\partial f}{\partial z}\cdot\frac{dz}{dx}$$
+### c. Con una interacción
+Si $f=\beta_0+\beta_1x+\beta_2z+\beta_3xz$, entonces $\dfrac{\partial f}{\partial x}=\beta_1+\beta_3z$, y la derivada cruzada es $\beta_3$.
+
+## Demostración
+### 1. Un paso cada vez
+Suma y resta $f(x,z+\Delta z)$:
+$$\underbrace{f(x+\Delta x,z+\Delta z)-f(x,z+\Delta z)}_{\text{se mueve solo }x}+\underbrace{f(x,z+\Delta z)-f(x,z)}_{\text{se mueve solo }z}$$
+### 2. Cada paso con su recta
+Cada parte tiene una sola variable en movimiento, así que se aproxima con su derivada por el paso. La primera se mide en $z+\Delta z$ y no en $z$, pero como las derivadas no saltan, la diferencia se pierde al achicar los pasos. **Queda probado (a).**
+:::usa derivada
+Cerca de un punto, una curva es casi una recta.
+:::
+### 3. Dividir entre el avance
+Si $z$ depende de $x$, divide (a) entre $\Delta x$ y achica: $\Delta z/\Delta x\to dz/dx$. **Queda probado (b).**
+:::nota Es el sesgo por variable omitida
+La regresión corta da la derivada total, y la larga, la parcial. La diferencia es lo que explica $z$ por cuánto se mueve $z$ con $x$.
+:::
+:::usa omitida
+Ahí se demuestra la misma fórmula con regresiones.
+:::
+### 4. La interacción
+Con $z$ fija, $\beta_0+\beta_2z$ es constante y lo demás es $(\beta_1+\beta_3z)\,x$. Su pendiente es $\beta_1+\beta_3z$. Al derivar esto respecto de $z$ queda $\beta_3$. **Queda probado (c).**
+
+## Un ejemplo resuelto
+$$\text{ingreso}=500+80\,\text{estudios}+20\,\text{edad}$$
+
+**A la misma edad,** un año más de estudios suma 80 soles.
+
+**Entre las personas de tu base,** quienes tienen un año más de estudios son en promedio 2 años **menores**, porque las generaciones jóvenes estudiaron más. Entonces la comparación simple da
+$$80+20\cdot(-2)=40$$
+Ninguno de los dos números está mal. Responden preguntas distintas.
+
+**Con interacción.** Si $\text{ingreso}=500+80\,\text{estudios}+20\,\text{edad}+1.5\,\text{estudios}\times\text{edad}$, un año de estudios suma $80+1.5\cdot20=110$ a los 20 años, y $80+1.5\cdot40=140$ a los 40.
+
+## Problemas
+### Derivar una con la otra quieta
+$f(x,z)=x^2z+3z$. ¿Cuánto vale $\partial f/\partial x$ en $x=2$, $z=5$?
+:::respuesta 20
+Correcto. El $3z$ no tiene $x$, así que no cuenta.
+:::
+:::si 23
+El $3z$ es constante cuando se mueve $x$.
+:::
+:::si 7
+Esa es la derivada respecto de $z$: $x^2+3$.
+:::
+:::pista
+$2xz$.
+:::
+:::solución
+$2\cdot2\cdot5=20$.
+:::
+### Derivada total
+$\partial f/\partial x=3$, $\partial f/\partial z=-2$, y $z$ sube 4 por cada unidad de $x$. ¿Cuánto cambia $f$ por unidad de $x$?
+:::respuesta -5
+Correcto. El signo se da vuelta: es la paradoja de Simpson con derivadas.
+:::
+:::si 3
+Eso es con $z$ quieta.
+:::
+:::si 11
+El segundo efecto es negativo.
+:::
+:::pista
+$3+(-2)\cdot4$.
+:::
+:::solución
+$-5$.
+:::
+### Leer una interacción
+El efecto de un programa es $6-0.5\times\text{(hijos)}$. ¿Con cuántos hijos el efecto es cero?
+:::respuesta 12
+Correcto. Dentro de los datos, casi nadie llega a eso: el efecto es positivo para todos.
+:::
+:::si 3
+Despeja: $6=0.5\times$ hijos.
+:::
+:::pista
+$6/0.5$.
+:::
+:::solución
+12.
+:::
+### ¿Cuál querías?
+Quieres saber si conviene financiar un año más de estudios a jóvenes de 18 años. ¿Qué número te sirve?
+:::opciones
+- El parcial, a la misma edad :: Correcto. La política mueve los estudios y no la edad. Aun así, falta que sea causal.
+- El total, sin controlar :: Ese mezcla el efecto de pertenecer a generaciones distintas.
+- El promedio de los dos :: No responde ninguna pregunta.
+:::
+:::pista
+¿Qué cambia la política y qué deja igual?
+:::
+:::solución
+El parcial.
+:::
+### Lo que no se puede dejar quieto
+Un modelo tiene edad y edad al cuadrado. ¿Tiene sentido leer el coeficiente de edad "manteniendo constante la edad al cuadrado"?
+:::pista
+¿Puedes mover una sin la otra?
+:::
+:::solución
+No. Las dos se mueven juntas. El efecto de un año más es la derivada total: $\beta_1+2\beta_2\,\text{edad}$. Por eso se informa a edades concretas, o con un gráfico.
+:::
+
+## Cuándo no vale
+- **"Manteniendo constante" es una cuenta, no un experimento.** Nadie dejó quieta la edad de nadie.
+- **Puede pedir lo imposible,** como más hijos con el mismo tamaño de hogar.
+- **Con pasos grandes,** la aproximación (a) se equivoca si hay curvas o interacciones.
+
+## En R
+```r
+f <- expression(x^2 * z + 3 * z)
+eval(D(f, "x"), list(x = 2, z = 5))      # 20
+
+m <- lm(ingreso ~ estudios * edad, base)
+library(marginaleffects)
+slopes(m, variables = "estudios", newdata = datagrid(edad = c(20, 40)))
+```
+
+## Dónde leerlo
+- <a href="https://math.libretexts.org/Bookshelves/Calculus/Active_Calculus_(Boelkins_et_al.)" target="_blank" rel="noreferrer">Active Calculus</a>, en inglés, el capítulo 10.
+- @lohr(11.4), sobre cómo leer coeficientes en encuestas.
+
+## Explícalo sin mirar
+1. Qué se deja quieto y qué se mueve.
+1. Por qué la regresión corta y la larga dan números distintos.
+1. Qué le hace una interacción a la derivada parcial.
