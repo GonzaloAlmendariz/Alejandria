@@ -23,7 +23,7 @@ Dos situaciones llevan a la misma cuenta.
 **Conoces el total de otra cosa.** Quieres el agua que consume una provincia y sabes cuántos habitantes tiene. Mides en tu muestra los litros por habitante, $\hat B$, y multiplicas por la población conocida.
 
 **Por qué funciona.** Si todas las familias consumieran lo mismo, las comunidades caerían en la recta. El error sale de cuánto se apartan. Estas cuatro se apartan más que las del ejemplo, para que se note:
-:::boceto residuos 10 28 20 32 30 70 40 70
+:::boceto origen 10 28 20 32 30 70 40 70
 
 Escribe el error del cociente con $B=t_y/t_x$, el valor real:
 :::anota

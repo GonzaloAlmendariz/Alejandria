@@ -3,26 +3,46 @@ en: Cramér-Rao lower bound
 simbolos: ["1/I(θ)"]
 alias: [cota de cramér-rao, cramer rao, cota inferior, varianza mínima, estimador de varianza mínima, umvue, lower bound]
 preguntas: ["¿Existe un estimador que no se pueda mejorar?"]
-respuesta: "Hay un piso para la varianza. Ningún estimador insesgado baja de uno entre la información que traen los datos."
-formula: 'V(\hat\theta)\ge\frac1{I(\theta)}'
+respuesta: "La varianza tiene un mínimo posible. Ningún estimador insesgado baja de uno entre la información que traen los datos."
+formula: |
+  $$\n{1}{V(\hat\theta)}\ \n{2}{\ge}\ \frac1{\n{3}{I(\theta)}}$$
+  1 arriba | lo que varía tu estimación
+  2 abajo | nunca baja de aquí
+  3 abajo | todo lo que los datos informan sobre $\theta$
 figura: cramer
 confunde:
   - [curvatura, "Allá la cota es una aproximación al error del máximo verosímil. Aquí es un límite exacto, para cualquier insesgado."]
 ---
 ## La idea
-Los datos traen una cantidad limitada de información. Puedes desperdiciarla con una mala receta. No puedes inventar más.
+Los datos traen una cantidad limitada de información. Un mal estimador aprovecha solo una parte, y ninguno puede usar más de la que hay.
 
-**Cota de Cramér-Rao.** Si $\hat\theta$ es insesgado y se cumplen los supuestos de la ficha de [[curvatura]], entonces
-$$V(\hat\theta)\ge\frac1{I(\theta)}$$
+**Cota de Cramér-Rao.** Vale si $\hat\theta$ es insesgado y se cumplen los supuestos de la ficha de [[curvatura]]. Con síes y noes, el piso es:
+:::anota
+$$V(\hat p)\ge\frac{\n{1}{p(1-p)}}{\n{2}{n}}$$
+1 arriba | qué tan dividida está la gente
+2 abajo | cuántos entrevistaste
+:::
 El que llega al piso es **eficiente**. El promedio llega con datos normales, y $k/n$ llega con síes y noes. El máximo verosímil se acerca al piso cuando la muestra crece.
 
 ## Demostración
-### El estimador y el puntaje van juntos
+### Covarianza entre el estimador y el puntaje
 Que sea insesgado quiere decir $\sum\hat\theta(\mathbf y)\,f(\mathbf y\mid\theta)=\theta$ para todo $\theta$, sumando sobre todas las muestras posibles. Deriva los dos lados. $\hat\theta(\mathbf y)$ no depende de $\theta$, y $f'=U\,f$:
-$$\sum\hat\theta(\mathbf y)\,U(\mathbf y)\,f(\mathbf y\mid\theta)=1\ \Rightarrow\ E(\hat\theta\,U)=1$$
+:::anota
+$$\sum\n{1}{\hat\theta(\mathbf y)}\,\n{2}{U(\mathbf y)}\,\n{3}{f(\mathbf y\mid\theta)}=\n{4}{1}$$
+1 arriba | lo que estimas con esa muestra
+2 abajo | la pendiente del cerro con esa muestra
+3 arriba | cada cuánto sale esa muestra
+4 abajo | la derivada de $\theta$
+:::
+Valor por probabilidad, sumado, es una esperanza: $E(\hat\theta\,U)=1$.
+
 Como $E(U)=0$, eso es $\operatorname{Cov}(\hat\theta,U)=1$.
-### Una correlación no pasa de 1
-$$1=\operatorname{Cov}(\hat\theta,U)^2\le V(\hat\theta)\,V(U)=V(\hat\theta)\,I(\theta)$$
+### Cota de la correlación
+:::anota
+$$\n{1}{1}=\operatorname{Cov}(\hat\theta,U)^2\le V(\hat\theta)\,\n{2}{V(U)}=V(\hat\theta)\,\n{2}{I(\theta)}$$
+1 arriba | lo que acabas de probar, al cuadrado
+2 abajo | la varianza de la pendiente es la información
+:::
 Divide entre $I(\theta)$. **Queda probado.**
 :::usa covarianza
 El cuadrado de una covarianza no pasa del producto de las varianzas.
@@ -39,7 +59,7 @@ Si las densidades son continuas, las sumas son integrales y nada más cambia.
 **Un caso donde no se aplica.** Los folios de una encuesta van de 0 a $\theta$, todos igual de probables. Si estimas $\theta$ con el mayor que viste, multiplicado por $\tfrac{n+1}n$, no hay sesgo y la varianza es $\dfrac{\theta^2}{n(n+2)}$. Baja como $1/n^2$, mucho más rápido que cualquier piso de la forma $1/(n\,i)$. El teorema no vale porque el tramo posible depende de $\theta$.
 
 ## Problemas
-### El piso
+### Varianza mínima
 Datos normales con desviación de 6 y 144 casos. ¿Cuál es la menor varianza de un estimador insesgado del promedio?
 :::respuesta 0.25
 Correcto.
@@ -51,9 +71,13 @@ Ese es el error estándar.
 $I=144/36=4$.
 :::
 :::solución
-$1/4$.
+:::anota
+$$\frac1{\n{1}{144}/\n{2}{36}}=\frac14$$
+1 abajo | las personas
+2 abajo | la varianza de cada una: $6^2$
 :::
-### ¿Cuánto desperdicia?
+:::
+### Información aprovechada
 El piso es 2 y tu estimador insesgado tiene varianza de 2.5. ¿Qué porcentaje de la información aprovecha?
 :::respuesta 80
 Correcto.
@@ -67,7 +91,7 @@ $2/2.5$.
 :::solución
 80 %.
 :::
-### ¿Se rompió la cota?
+### Varianza menor que la cota
 Un estimador tiene varianza menor que $1/I$. ¿Qué pudo pasar?
 :::opciones
 - Tiene sesgo :: Correcto. Encoger hacia un valor baja la varianza a cambio de sesgo. Es lo que hace un modelo multinivel.

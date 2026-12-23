@@ -4,41 +4,71 @@ simbolos: ["QΛQ'"]
 alias: [teorema espectral, matriz simétrica, diagonalizar, diagonalización, descomposición espectral, spectral theorem, spectral decomposition, elipse]
 preguntas: ["¿Por qué los componentes siempre salen perpendiculares?"]
 respuesta: "Una matriz simétrica solo estira o encoge en direcciones perpendiculares entre sí. Por eso una nube de datos siempre tiene ejes en ángulo recto."
-formula: "S=\\lambda_1\\mathbf v_1\\mathbf v_1'+\\dots+\\lambda_k\\mathbf v_k\\mathbf v_k'"
+formula: |
+  $$S=\n{1}{\lambda_1}\n{2}{\mathbf v_1\mathbf v_1'}+\dots+\n{3}{\lambda_k\mathbf v_k\mathbf v_k'}$$
+  1 arriba | cuánto pesa la primera dirección
+  2 abajo | una capa hecha con una sola flecha
+  3 arriba | la última capa, en ángulo recto con las demás
 figura: espectral
 confunde:
   - [svd, "La SVD hace lo mismo con cualquier matriz, aunque no sea simétrica ni cuadrada."]
 ---
 ## La idea
-Toda matriz simétrica se puede leer en tres pasos: **gira, estira por los ejes, gira de vuelta**.
-$$S=Q\Lambda Q'$$
+Toda matriz simétrica se puede leer en tres pasos, de derecha a izquierda:
+:::anota
+$$S=\n{1}{Q}\,\n{2}{\Lambda}\,\n{3}{Q'}$$
+1 arriba | 3. gira de vuelta
+2 abajo | 2. estira por los ejes
+3 arriba | 1. gira hasta alinear los ejes
+:::
 $Q$ tiene las direcciones propias en sus columnas y $\Lambda$, los valores propios en la diagonal. Como $Q$ es un giro, $Q'Q=I$.
 
 **Teorema espectral.** Si $S$ es simétrica de $k$ por $k$, tiene $k$ direcciones propias perpendiculares entre sí, con valores propios reales.
 
 Con esto, muchas cuentas se vuelven simples:
-- $S^{-1}=Q\Lambda^{-1}Q'$: invierte cada valor.
-- $S^{1/2}=Q\Lambda^{1/2}Q'$: saca la raíz de cada uno.
+:::anota
+$$S^{-1}=Q\n{1}{\Lambda^{-1}}Q'\qquad S^{1/2}=Q\n{2}{\Lambda^{1/2}}Q'$$
+1 arriba | uno entre cada valor propio
+2 abajo | la raíz de cada valor propio
+:::
+
 - $\mathbf a'S\mathbf a\ge0$ siempre, si ningún valor es negativo. Es lo que pasa con las covarianzas, porque ninguna varianza es negativa.
 
 ## Demostración
-### Encontrar la primera
-Busca el mayor valor de $\mathbf u'S\mathbf u$ entre las flechas de largo 1. Ese máximo existe, porque la función no da saltos y el conjunto es cerrado y acotado. Llama $\mathbf v_1$ a la flecha que lo alcanza y $\lambda_1$ al valor.
+### Primera dirección propia
+Busca el mayor valor de $\mathbf u'S\mathbf u$ entre las flechas de largo 1. Ese máximo existe, porque la función es continua y el conjunto es cerrado y acotado. Llama $\mathbf v_1$ a la flecha que lo alcanza y $\lambda_1$ al valor.
 
-Muévete un poco desde $\mathbf v_1$ hacia una $\mathbf w$ perpendicular de largo 1: $\mathbf u=\cos t\,\mathbf v_1+\operatorname{sen}t\,\mathbf w$. La derivada en $t=0$ es $2\,\mathbf w'S\mathbf v_1$, y en un máximo vale cero. Entonces $S\mathbf v_1$ es perpendicular a toda $\mathbf w$ perpendicular a $\mathbf v_1$. Solo puede estar en la recta de $\mathbf v_1$: $S\mathbf v_1=\lambda_1\mathbf v_1$.
+Muévete un poco desde $\mathbf v_1$ hacia una $\mathbf w$ perpendicular de largo 1:
+:::anota
+$$\mathbf u=\n{1}{\cos t}\,\mathbf v_1+\n{2}{\operatorname{sen}t}\,\mathbf w$$
+1 arriba | al empezar vale 1: estás en $\mathbf v_1$
+2 abajo | al empezar vale 0, y crece al girar
+:::
+La derivada en $t=0$ es $2\,\mathbf w'S\mathbf v_1$, y en un máximo vale cero. Entonces $S\mathbf v_1$ es perpendicular a toda $\mathbf w$ perpendicular a $\mathbf v_1$. Solo puede estar en la recta de $\mathbf v_1$: $S\mathbf v_1=\lambda_1\mathbf v_1$.
 :::usa minimo
 En un máximo de adentro, la pendiente es cero.
 :::
-### Repetir con lo que queda
-Si $\mathbf w\perp\mathbf v_1$, entonces $S\mathbf w\cdot\mathbf v_1=\mathbf w\cdot S\mathbf v_1=\lambda_1\mathbf w\cdot\mathbf v_1=0$. $S$ no saca a nadie del espacio perpendicular a $\mathbf v_1$. Ahí adentro repite el primer paso, con una dimensión menos, hasta terminar. **Queda probado.**
+### Direcciones siguientes
+Si $\mathbf w$ es perpendicular a $\mathbf v_1$:
+:::anota
+$$S\mathbf w\cdot\mathbf v_1=\mathbf w\cdot\n{1}{S\mathbf v_1}=\lambda_1\,\n{2}{\mathbf w\cdot\mathbf v_1}=0$$
+1 arriba | $S$ pasa al otro lado porque es simétrica
+2 abajo | ángulo recto: cero
+:::
+$S$ no saca ninguna flecha del espacio perpendicular a $\mathbf v_1$. Ahí adentro repite el primer paso, con una dimensión menos, hasta terminar. **Queda probado.**
 
 ## Un ejemplo resuelto
 $S=\bigl(\begin{smallmatrix}5&3\\3&5\end{smallmatrix}\bigr)$, con $\mathbf v_1=\tfrac{1}{\sqrt2}(1,1)$, $\lambda_1=8$, $\mathbf v_2=\tfrac1{\sqrt2}(1,-1)$, $\lambda_2=2$.
-$$8\cdot\begin{pmatrix}0.5&0.5\\0.5&0.5\end{pmatrix}+2\cdot\begin{pmatrix}0.5&-0.5\\-0.5&0.5\end{pmatrix}=\begin{pmatrix}5&3\\3&5\end{pmatrix}$$
+:::anota
+$$\n{1}{8}\cdot\begin{pmatrix}0.5&0.5\\0.5&0.5\end{pmatrix}+\n{2}{2}\cdot\begin{pmatrix}0.5&-0.5\\-0.5&0.5\end{pmatrix}=\begin{pmatrix}\n{3}{5}&3\\3&5\end{pmatrix}$$
+1 arriba | la capa de la suma pesa más
+2 abajo | la capa de la diferencia
+3 arriba | $8\cdot0.5+2\cdot0.5$
+:::
 **La raíz de $S$,** con $\sqrt8=2.83$ y $\sqrt2=1.41$, es $\bigl(\begin{smallmatrix}2.12&0.71\\0.71&2.12\end{smallmatrix}\bigr)$. Multiplicada por sí misma da $S$.
 
 ## Problemas
-### La inversa por este camino
+### Valores propios de la inversa
 ¿Cuál es el valor propio más grande de $S^{-1}$ en el ejemplo?
 :::respuesta 0.5
 Correcto. Es el de la dirección que menos varía.
@@ -52,7 +82,7 @@ Los valores se invierten.
 :::solución
 $1/2$.
 :::
-### Elevar al cuadrado
+### Traza del cuadrado
 ¿Cuál es la traza de $S^2$?
 :::respuesta 68
 Correcto.
@@ -64,13 +94,17 @@ Primero se eleva cada valor y después se suma.
 $8^2+2^2$.
 :::
 :::solución
-$64+4=68$.
+:::anota
+$$\n{1}{8^2}+\n{2}{2^2}=68$$
+1 arriba | estirar 8 veces, dos veces seguidas
+2 abajo | estirar 2 veces, dos veces seguidas
 :::
-### ¿Es una matriz de covarianzas?
+:::
+### Matriz con un valor propio negativo
 Una matriz simétrica tiene valores propios 6, 1 y $-0.5$. ¿Puede ser de covarianzas?
 :::opciones
 - No :: Correcto. En la tercera dirección la varianza sería negativa.
-- Sí, porque es simétrica :: Hace falta, pero no alcanza.
+- Sí, porque es simétrica :: Es necesario, pero no suficiente.
 - Sí, si la traza es positiva :: Cada dirección tiene que cumplir por separado.
 :::
 :::pista

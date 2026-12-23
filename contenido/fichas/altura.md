@@ -4,7 +4,11 @@ simbolos: ["Δy/Δx"]
 alias: [pendiente, tasa de cambio, ritmo de cambio, slope, rate of change, puntos por mes, velocidad de cambio, altura de una curva]
 preguntas: ["¿Qué es la pendiente?", "¿Cuál es la diferencia entre el nivel y el ritmo de cambio?"]
 respuesta: "La altura dice cuánto hay. La pendiente dice cuánto cambia por cada unidad que avanzas, y siempre lleva dos unidades: puntos por mes, soles por año."
-formula: '\text{pendiente}=\frac{f(b)-f(a)}{b-a}'
+formula: |
+  $$\n{1}{m}=\frac{\n{2}{f(b)-f(a)}}{\n{3}{b-a}}$$
+  1 arriba | la pendiente: cuánto cambia por cada paso
+  2 arriba | cuánto subió o bajó, del comienzo al final
+  3 abajo | cuánto avanzaste: meses, años, encuestas
 figura: altura
 calculadora: altura
 apuesta:
@@ -21,54 +25,113 @@ confunde:
 - $\Delta y$ | **Lo que cambió la altura** en ese avance. | $-3$ puntos
 - $m$ | **La pendiente:** $\Delta y/\Delta x$. | $-3$ puntos por mes
 
+La $f$ con paréntesis se lee como una pregunta:
+:::anota
+$$\n{1}{f}(\n{2}{3})=\n{3}{51}$$
+1 arriba | la aprobación del alcalde
+2 abajo | en el mes 3
+3 arriba | es de 51 %
+:::
+
 ## Definición y supuestos
-La **pendiente** entre $a$ y $b$ es
-$$m=\frac{f(b)-f(a)}{b-a}$$
+La **pendiente** entre $a$ y $b$ es la altura del final menos la del comienzo, repartida entre lo que avanzaste:
+:::anota
+$$m=\frac{\n{1}{f(b)}-\n{2}{f(a)}}{\n{3}{b-a}}=\frac{51-60}{3-0}=\n{4}{-3}$$
+1 arriba | dónde terminó: 51 % en el mes 3
+2 arriba | dónde empezó: 60 %
+3 abajo | tres meses
+4 arriba | pierde 3 puntos cada mes
+lee | lo que cambió la altura, repartido entre los pasos que diste.
+:::
+
 Es positiva si sube y negativa si baja. Sus unidades son las de $f$ entre las de $x$: sin ellas no se puede leer.
 
 La altura y la pendiente son dos preguntas distintas. Se puede estar alto y bajando.
 
 ## Teorema
-### a. Una recta tiene una sola pendiente
-Si $f(x)=c+mx$, la pendiente vale $m$ en cualquier tramo.
-### b. Con las pendientes se recupera la altura
-$$f(\text{final})=f(\text{inicio})+\sum_k m_k\,\Delta x_k$$
-### c. La pendiente total es un promedio
+### a. Pendiente de una recta
+:::anota
+$$f(x)=\n{1}{c}+\n{2}{m}\,\n{3}{x}$$
+1 arriba | donde empieza
+2 abajo | lo que suma cada paso, siempre lo mismo
+3 arriba | cuántos pasos van
+:::
+La pendiente vale $m$ en cualquier tramo.
+### b. Altura a partir de las pendientes
+:::anota
+$$f(x_K)=\n{1}{f(x_0)}+\n{2}{\sum_k}\;\n{3}{m_k}\,\n{4}{\Delta x_k}$$
+1 arriba | la altura del comienzo
+2 abajo | suma, tramo por tramo
+3 arriba | el ritmo de ese tramo
+4 abajo | cuánto duró
+:::
+### c. Pendiente total como promedio
 La de todo el recorrido es el promedio de las de cada tramo, pesadas por su ancho.
 
 ## Demostración
-### 1. En una recta
-$$\frac{(c+mb)-(c+ma)}{b-a}=\frac{m(b-a)}{b-a}=m$$
+### 1. Pendiente entre dos puntos
+:::anota
+$$\frac{(\n{1}{c}+mb)-(\n{1}{c}+ma)}{b-a}=\frac{m\,\n{2}{(b-a)}}{\n{2}{b-a}}=\n{3}{m}$$
+1 arriba | el punto de partida entra y sale: se cancela
+2 abajo | lo mismo arriba y abajo: se va
+3 arriba | no quedó ni $a$ ni $b$
+:::
 **Queda probado (a).**
-### 2. Sumar los cambios
-En cada tramo, $m_k\Delta x_k=f(x_k)-f(x_{k-1})$. Al sumarlos, cada altura del medio aparece una vez sumando y otra restando:
-$$\bigl(f(x_1)-f(x_0)\bigr)+\bigl(f(x_2)-f(x_1)\bigr)+\dots=f(x_K)-f(x_0)$$
+### 2. Suma de los cambios
+En cada tramo, $m_k\Delta x_k=f(x_k)-f(x_{k-1})$. Al sumarlos:
+:::anota
+$$\bigl(\n{1}{f(x_1)}-f(x_0)\bigr)+\bigl(f(x_2)-\n{1}{f(x_1)}\bigr)+\dots=\n{2}{f(x_K)}-\n{3}{f(x_0)}$$
+1 arriba | la misma altura, una vez suma y otra resta
+2 arriba | la última altura
+3 abajo | la primera
+:::
 **Queda probado (b).**
 :::usa sumatorias
 Una suma en la que lo del medio se cancela.
 :::
 :::cuenta Tres tramos
-Empieza en 40. Dos meses a $+5$, uno a $-4$ y tres a $+1$: $40+10-4+3=49$.
+Empieza en 40. Dos meses a $+5$, uno a $-4$ y tres a $+1$:
+:::anota
+$$40+\n{1}{10}-\n{2}{4}+\n{3}{3}=49$$
+1 arriba | 2 meses por 5
+2 abajo | un mes de bajada
+3 arriba | 3 meses por 1
 :::
-### 3. Dividir entre el ancho total
-$$\frac{f(x_K)-f(x_0)}{\sum\Delta x_k}=\frac{\sum m_k\Delta x_k}{\sum\Delta x_k}$$
-Es un promedio con pesos $\Delta x_k$. **Queda probado (c).**
-:::nota Se va a repetir
+:::
+### 3. División entre el ancho total
+:::anota
+$$\frac{f(x_K)-f(x_0)}{\sum\Delta x_k}=\frac{\n{1}{\sum m_k\Delta x_k}}{\n{2}{\sum\Delta x_k}}$$
+1 arriba | cada ritmo, contado tantas veces como duró
+2 abajo | todo el tiempo que pasó
+:::
+**Queda probado (c).**
+:::nota Relación con la integral
 Sumar pendiente por ancho es la idea de la integral, en el capítulo 18.
 :::
 
 ## Un ejemplo resuelto
 **Dos alcaldes.** A tiene 60 % y pierde 3 puntos por mes. B tiene 30 % y gana 2.
 - Alturas después de $t$ meses: $60-3t$ y $30+2t$.
-- Se igualan cuando $30=5t$: en 6 meses, los dos con 42 %.
-- En el mes 3, A todavía está más alto (51 contra 36) y va peor.
+- Se igualan cuando la ventaja se acaba:
+:::anota
+$$\n{1}{30}=\n{2}{5}\,t\qquad t=\n{3}{6}$$
+1 arriba | la ventaja de A al empezar
+2 abajo | cada mes A pierde 3 y B gana 2
+3 arriba | meses; los dos quedan en 42 %
+:::
+- En el mes 3, A todavía está más alto (51 contra 36) pero sigue bajando.
 
 **El margen de error.** Con 400 encuestas es de 4.9 puntos y con 900, de 3.3.
-$$\frac{3.3-4.9}{900-400}=-0.0032\ \text{puntos por encuesta}$$
+:::anota
+$$\frac{\n{1}{3.3-4.9}}{\n{2}{900-400}}=\n{3}{-0.0032}$$
+1 arriba | el margen bajó 1.6 puntos
+2 abajo | con 500 encuestas más
+3 arriba | puntos por cada encuesta; baja, por eso el menos
+:::
 Son 0.32 puntos menos por cada 100 encuestas, **en promedio**. Las primeras cien de ese tramo ayudaron más que las últimas.
 
 ## Problemas
-### Calcular
+### Pendiente de la anemia infantil
 En una región, la anemia infantil fue de 26 % el primer año, 27.5 % el segundo y 29 % el tercero. ¿Cuál fue la pendiente entre el primero y el tercero, en puntos por año?
 :::respuesta 1.5
 Correcto.
@@ -82,7 +145,7 @@ $(29-26)/2$.
 :::solución
 1.5 puntos por año.
 :::
-### Recuperar la altura
+### Altura final
 Una aprobación empieza en 50. Baja 4 puntos por mes durante 3 meses y luego sube 2 por mes durante 5. ¿En cuánto termina?
 :::respuesta 48
 Correcto.
@@ -96,7 +159,7 @@ $50-12+10$.
 :::solución
 48.
 :::
-### Un promedio con pesos
+### Pendiente de ocho meses
 En ese mismo caso, ¿cuál fue la pendiente de los 8 meses?
 :::respuesta -0.25
 Correcto.
@@ -108,9 +171,14 @@ Promediaste $-4$ y $2$ sin mirar cuánto duró cada una.
 De 50 a 48 en 8 meses.
 :::
 :::solución
-$-2/8=-0.25$ puntos por mes.
+:::anota
+$$\frac{\n{1}{48-50}}{\n{2}{8}}=-0.25$$
+1 arriba | del comienzo al final perdió 2 puntos
+2 abajo | 3 meses de bajada y 5 de subida
 :::
-### ¿Quién va mejor?
+Bajó 0.25 puntos por mes.
+:::
+### Inflación y precios
 Un titular dice: "La inflación bajó de 8 % a 6 %". ¿Qué pasó con los precios?
 :::opciones
 - Siguieron subiendo, más despacio :: Correcto. La inflación ya es una pendiente. Bajó la pendiente, no la altura.
@@ -123,7 +191,7 @@ Un titular dice: "La inflación bajó de 8 % a 6 %". ¿Qué pasó con los precio
 :::solución
 Siguieron subiendo.
 :::
-### Sin las unidades
+### Unidades de una pendiente
 Un informe dice: "La pendiente es 0.04". ¿Qué le preguntarías?
 :::pista
 ¿De qué, y por cada cuánto?
@@ -134,7 +202,7 @@ Las dos unidades. 0.04 puntos por encuesta, 0.04 soles por año y 0.04 de propor
 
 ## Cuándo no vale
 - **La pendiente de un tramo no dice qué pasó adentro.** Pudo subir y bajar.
-- **Seguir la recta más allá de los datos** es apostar a que nada cambia. La aprobación del ejemplo llegaría a cero en 20 meses.
+- **Seguir la recta más allá de los datos** supone que nada cambia. La aprobación del ejemplo llegaría a cero en 20 meses.
 - **En una encuesta,** las dos alturas tienen error. La pendiente entre ellas también, y suele ser grande.
 
 ## En R

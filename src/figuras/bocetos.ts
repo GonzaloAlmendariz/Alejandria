@@ -1,5 +1,5 @@
 import { azar, media, num, suma } from "../comun/numeros";
-import { apunta, C, circ, filete, flechita, lin, rec, txt } from "./kit";
+import { apunta, C, circ, filete, flecha, flechita, lin, rec, txt, type P2 } from "./kit";
 
 /** Bocetos: dibujos quietos que enseñan de dónde sale una fórmula. Reciben el ancho y los datos. */
 const lienzo = (w: number, h: number, rotulo: string, d: string) => `<svg class="lienzo" viewBox="0 0 ${w} ${h}" role="img" aria-label="${rotulo}">${d}</svg>`;
@@ -33,7 +33,7 @@ const calles = (w: number, y: number[]) => {
 };
 
 /** Puntos y la recta que sale del origen: cuánto se sale cada uno. */
-const residuos = (w: number, q: number[]) => {
+const origen = (w: number, q: number[]) => {
   const xs = q.filter((_, i) => i % 2 === 0), ys = q.filter((_, i) => i % 2), B = suma(ys) / suma(xs), corta = w < 560, W = Math.min(w, 560), H = 330, mx = Math.max(...xs) * 1.12, my = Math.max(B * mx, ...ys), X = (v: number) => 14 + (v / mx) * (W - 28), Y = (v: number) => H - 34 - (v / my) * (H - 60);
   let d = lin([X(0), Y(0)], [X(mx), Y(0)], "currentColor") + lin([X(0), Y(0)], [X(0), Y(my)], "currentColor") + lin([X(0), Y(0)], [X(mx), Y(B * mx)], "currentColor", 3);
   xs.forEach((x, i) => { d += lin([X(x), Y(ys[i])], [X(x), Y(B * x)], "var(--marcador)", 10) + lin([X(x), Y(ys[i])], [X(x), Y(B * x)], "currentColor", 1.6, 'stroke-dasharray="3 4"') + circ(X(x), Y(ys[i]), 7, C.muestra, 'stroke="currentColor" stroke-width="2"'); });
@@ -50,7 +50,7 @@ const companeros = (w: number, [b, rho]: number[]) => {
   let d = rec(x0, y0, L, L, C.muestra, filete) + txt(x0 + L / 2, y0 + L / 2 + 8, "1", { a: "middle", t: 26, lectura: true, color: "#fff" }) + txt((x0 + L + x1) / 2, y0 + L / 2 + 8, "+", { a: "middle", t: 26, color: "currentColor", lectura: true });
   for (let i = 0; i < b - 1; i++) d += rec(x1 + (i % col) * (l + 6), y0 + Math.floor(i / col) * (l + 6), l, l, "var(--marcador)", 'stroke="currentColor" stroke-width="2"');
   const xf = x1 + col * (l + 6);
-  d += apunta([corta ? 2 : x0 - 20, 18], [x0 + L / 2, y0 - 6], corta ? ["ella sola"] : ["lo que varía ella sola"], { a: "start" }) + apunta([corta ? w - 2 : xf - 60, 18], [x1 + 2.5 * (l + 6), y0 - 6], [corta ? `${b - 1} vecinos, ${num(rho)}` : `sus ${b - 1} compañeros: cada uno agrega ${num(rho)}`], { a: corta ? "end" : "middle" });
+  d += apunta([corta ? 2 : x0 - 20, 18], [x0 + L / 2, y0 - 6], corta ? ["ella sola"] : ["lo que varía ella sola"], { a: "start" }) + apunta([corta ? w - 2 : Math.min(w - 4, xf + 110), 18], [x1 + 2.5 * (l + 6), y0 - 6], [corta ? `${b - 1} vecinos, ${num(rho)}` : `${b - 1} compañeros: cada uno agrega ${num(rho)}`], { a: "end" });
   const base = y0 + H0;
   d += apunta([corta ? w / 2 : (x0 + xf) / 2, base + 62], [x1 + (l + 6) * 1.5, base + 8], [`área total: 1 + ${b - 1} × ${num(rho)} = ${num(total)}`, "eso es el efecto de diseño"], { debajo: true });
   return lienzo(w, base + 92, "Un cuadrado grande que vale uno y muchos chicos, uno por compañero. El área de todos es el efecto de diseño.", d);
@@ -118,4 +118,35 @@ const reparte = (w: number, L: number[]) => {
   return lienzo(w, b + (corta ? 84 : 64), "Tres personas como barras iguales. La de quien está en dos aulas se parte en dos.", d);
 };
 
-export const bocetos: Record<string, (w: number, datos: number[]) => string> = { cuadrados, calles, residuos, companeros, fila: enFila, resumidas, pares, puertas, reparte };
+/** Cada residuo es el lado de un cuadrado. La recta de mínimos cuadrados es la que deja menos área. Los x son 1, 2, 3… */
+const residuos = (w: number, y: number[]) => {
+  const x = y.map((_, i) => i + 1), mx = media(x), my = media(y), b = suma(x.map((v, i) => (v - mx) * y[i])) / suma(x.map((v) => (v - mx) ** 2)), a = my - b * mx, corta = w < 560;
+  const u = 40, paso = Math.min(150, (w - 100) / y.length), x0 = (w - paso * (y.length - 1)) / 2 - (corta ? 14 : 20), base = 66 + Math.max(...y) * u, X = (v: number) => x0 + (v - 1) * paso, Y = (v: number) => base - v * u, r = y.map((v, i) => v - a - b * x[i]);
+  let d = y.map((v, i) => { const l = Math.abs(r[i]) * u; return rec(X(x[i]), Math.min(Y(v), Y(v - r[i])), l, l, "var(--marcador)", 'stroke="currentColor" stroke-width="2"') + txt(X(x[i]) + l / 2 + (l < 60 ? 8 : 0), l < 60 ? Y(v) - 9 : (Y(v) + Y(v - r[i])) / 2 + 6, num(r[i] ** 2), { a: "middle", t: 18, w: 600, color: "currentColor", lectura: true }); }).join("");
+  d += lin([X(0.55), base], [X(y.length + 0.6), base], "currentColor") + lin([X(0.55), Y(a + 0.55 * b)], [X(y.length + 0.4), Y(a + (y.length + 0.4) * b)], "currentColor", 3);
+  d += y.map((v, i) => circ(X(x[i]), Y(v), 8, C.poblacion, filete) + txt(X(x[i]), base + 26, x[i], { a: "middle", t: 18, color: "currentColor", lectura: true })).join("");
+  const k = r.indexOf(Math.min(...r)), n = y.length - 1;
+  d += apunta([X(x[k]) + (corta ? 20 : 60), base - 44], [X(x[k]) + 11, Y(y[k]) + 5], corta ? [`gasta ${num(y[k])}; la`, `recta dice ${num(y[k] - r[k])}`] : [`gasta ${num(y[k])} y la recta dice ${num(y[k] - r[k])}:`, `el lado mide ${num(-r[k])}`], { a: "start", debajo: true, curva: -0.14 });
+  d += apunta([corta ? 4 : X(1) - 60, 40], [X(1) - 3, Y(y[0]) - 12], corta ? ["un hogar"] : ["cada punto es un hogar"], { a: "start" });
+  d += txt(X(n / 2 + 1), base + 54, "personas que trabajan", { a: "middle", t: 15, color: "currentColor" });
+  return lienzo(w, base + 64, "Tres hogares y su recta. La distancia de cada punto a la recta es el lado de un cuadrado.", d);
+};
+
+/** Quién mueve a quién: 1, causa común; 2, en el camino; 3, consecuencia común. */
+const caminos = (w: number, cuales: number[]) => {
+  const casos = [
+    { t: "Causa común", v: ["estudios", "gasto", "distrito"], f: [[2, 0], [2, 1], [0, 1]], n: ["mueve a los dos:", "se controla"] },
+    { t: "En el camino", v: ["estudios", "salario", "ocupación"], f: [[0, 2], [2, 1], [0, 1]], n: ["es parte del efecto:", "no se controla"] },
+    { t: "Consecuencia común", v: ["interés", "confianza", "contestar"], f: [[0, 2], [1, 2]], n: ["los dos la mueven:", "no se controla"] },
+  ];
+  const col = w >= 190 * cuales.length ? cuales.length : 1, a = Math.min(330, w / col), aw = a < 260 ? 84 : 100, t = a < 260 ? 15 : 16, alto = 262, m = (w - a * col) / 2;
+  const d = cuales.map((q, i) => {
+    const c = casos[q - 1], ox = m + (i % col) * a, oy = Math.floor(i / col) * alto, cx = ox + a / 2, s = Math.min(107, a / 2 - aw / 2 - 5), P: P2[] = [[cx - s, oy + 218], [cx + s, oy + 218], [cx, oy + 122]], ah = 34;
+    // La flecha sale y llega al borde de cada rótulo.
+    const une = ([de, a2]: number[]) => { const p = P[de], r = P[a2], dx = r[0] - p[0], dy = r[1] - p[1], k = Math.min((aw / 2 + 5) / Math.abs(dx || 1e-9), (ah / 2 + 5) / Math.abs(dy || 1e-9)); return flecha([p[0] + dx * k, p[1] + dy * k], [r[0] - dx * k, r[1] - dy * k], "currentColor", 2.6); };
+    return txt(cx, oy + 22, c.t, { a: "middle", t: a < 260 ? 18 : 19, w: 600, color: "currentColor", lectura: true }) + c.f.map(une).join("") + P.map((p, k) => rec(p[0] - aw / 2, p[1] - ah / 2, aw, ah, k === 2 ? "var(--marcador)" : C.poblacion, 'stroke="currentColor" stroke-width="2"') + txt(p[0], p[1] + 5, c.v[k], { a: "middle", t, color: k === 2 ? "currentColor" : C.tinta })).join("") + apunta([cx, oy + 52], [cx + 34, oy + 102], c.n, { a: "middle", curva: -0.3 });
+  }).join("");
+  return lienzo(w, Math.ceil(cuales.length / col) * alto, `${cuales.map((q) => { const c = casos[q - 1]; return `${c.t}: ${c.f.map(([x, y]) => `${c.v[x]} mueve a ${c.v[y]}`).join(", ")}`; }).join(". ")}.`, d);
+};
+
+export const bocetos: Record<string, (w: number, datos: number[]) => string> = { cuadrados, residuos, caminos, calles, origen, companeros, fila: enFila, resumidas, pares, puertas, reparte };

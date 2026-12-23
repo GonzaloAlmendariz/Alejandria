@@ -3,8 +3,13 @@ en: Taylor approximation
 simbolos: ["½ f''(x) h²"]
 alias: [taylor, serie de taylor, polinomio de taylor, aproximación lineal, aproximación de segundo orden, linealizar, linealización, recta y parábola, resto de taylor]
 preguntas: ["¿Qué es una aproximación de Taylor?", "¿Cuánto me equivoco si cambio una curva por una recta?"]
-respuesta: "Cambiar una curva por una recta, o por una parábola, que la imita cerca de un punto. La recta usa la pendiente y la parábola agrega cuánto dobla."
-formula: "f(x+h)\\approx f(x)+f'(x)h+\\tfrac12f''(x)h^2"
+respuesta: "Cambiar una curva por una recta, o por una parábola, que se le parece cerca de un punto. La recta usa la pendiente y la parábola agrega cuánto dobla."
+formula: |
+  $$\n{1}{f(x+h)}\approx\n{2}{f(x)}+\n{3}{f'(x)\,h}+\n{4}{\tfrac12f''(x)\,h^2}$$
+  1 abajo | la altura un poco más allá
+  2 arriba | la altura que ya conoces
+  3 abajo | sigues derecho, con la pendiente de aquí
+  4 arriba | corriges por lo que dobla la curva
 figura: taylor
 calculadora: taylor
 apuesta:
@@ -15,45 +20,79 @@ confunde:
   - [log, "Leer un coeficiente de 0.08 como 8 % es usar la recta de Taylor de la exponencial."]
 ---
 ## Notación
-- $x$ | **El punto conocido,** donde la imitación es exacta. | 100
+- $x$ | **El punto conocido,** donde la aproximación es exacta. | 100
 - $h$ | **Cuánto te alejas.** | 21
 - $f'(x)$ | **La pendiente** ahí. | $-0.0005$
 - $f''(x)$ | **Cuánto dobla.** Positiva si se abre hacia arriba. | $0.0000075$
-- $R$ | **El resto:** lo que falla la imitación. |
+- $R$ | **El resto:** el error de la aproximación. |
 
 ## Definición y supuestos
-La **recta de Taylor** y la **parábola de Taylor** de $f$ en $x$ son
-$$T_1(h)=f(x)+f'(x)\,h$$
-$$T_2(h)=f(x)+f'(x)\,h+\tfrac12f''(x)\,h^2$$
+Conoces la curva en un punto y quieres aproximarla cerca. La **recta de Taylor** sigue derecho:
+:::anota
+$$T_1(h)=\n{1}{f(x)}+\n{2}{f'(x)}\,\n{3}{h}$$
+1 arriba | donde estás: 0.1
+2 abajo | lo que cambia por paso: $-0.0005$
+3 arriba | cuántos pasos das: 21
+:::
+La **parábola de Taylor** agrega la curva:
+:::anota
+$$T_2(h)=T_1(h)+\n{1}{\tfrac12f''(x)}\,\n{2}{h^2}$$
+1 arriba | cuánto dobla la curva
+2 abajo | cerca casi no cuenta; lejos, mucho
+:::
 Hace falta que $f$ tenga esas derivadas cerca de $x$.
 
 ## Teorema
-### a. La parábola que más se parece
+### a. Parábola de Taylor
 $T_2$ es la única parábola con la misma altura, la misma pendiente y la misma segunda derivada que $f$ en $x$.
-### b. Cuánto falla la recta
+### b. Cota del error de la recta
 Si $|f''|\le M$ entre $x$ y $x+h$,
-$$|f(x+h)-T_1(h)|\le\tfrac12M\,h^2$$
-### c. De qué lado falla
+:::anota
+$$\n{1}{|f(x+h)-T_1(h)|}\le\tfrac12\n{2}{M}\,\n{3}{h^2}$$
+1 abajo | lo que falla la recta, sin importar hacia qué lado
+2 arriba | lo más que llega a doblar en ese tramo
+3 abajo | al doble de lejos, cuatro veces más falla
+lee | el error de la recta no pasa de la mitad de lo que dobla, por la distancia al cuadrado.
+:::
+### c. Signo del error
 Si $f''\ge0$, la curva queda arriba de la recta. Si $f''\le0$, abajo.
 
 ## Demostración
-### 1. Buscar los tres números
-Una parábola es $A+Bh+Ch^2$. En $h=0$ vale $A$, su pendiente es $B$ y su segunda derivada es $2C$. Para que coincidan con las de $f$ hace falta $A=f(x)$, $B=f'(x)$ y $C=\tfrac12f''(x)$. De ahí sale el un medio. **Queda probado (a).**
-### 2. Encerrar la diferencia
-Toma $h>0$ y define $d(t)=f(x+t)-T_1(t)-\tfrac12Mt^2$. En $t=0$ valen cero $d$ y también su pendiente, $d'(t)=f'(x+t)-f'(x)-Mt$.
+### 1. Coeficientes de la parábola
+:::anota
+$$\n{1}{A}+\n{2}{B}h+\n{3}{C}h^2$$
+1 arriba | la altura en $h=0$
+2 abajo | la pendiente en $h=0$
+3 arriba | al derivar dos veces queda $2C$
+:::
+Para que coincidan con las de $f$ hace falta $A=f(x)$, $B=f'(x)$ y $C=\tfrac12f''(x)$. De ahí sale el un medio. **Queda probado (a).**
+### 2. Cota superior
+Toma $h>0$ y define
+:::anota
+$$d(t)=\n{1}{f(x+t)-T_1(t)}-\n{2}{\tfrac12Mt^2}$$
+1 arriba | lo que falla la recta
+2 abajo | lo que le permites fallar
+:::
+Hay que ver que nunca pasa de cero. En $t=0$ valen cero $d$ y también su pendiente, $d'(t)=f'(x+t)-f'(x)-Mt$.
 Su segunda derivada es $f''(x+t)-M\le0$. Entonces $d'$ no sube: empieza en 0 y queda en 0 o menos. Entonces $d$ tampoco sube: $d(h)\le0$. Es decir,
 $$f(x+h)-T_1(h)\le\tfrac12Mh^2$$
 :::usa minimo
 Si la derivada es negativa o cero en un tramo, la función no sube en ese tramo.
 :::
-### 3. Del otro lado
+### 3. Cota inferior
 Con $d(t)=f(x+t)-T_1(t)+\tfrac12Mt^2$ sale igual, con los signos al revés, y da $\ge-\tfrac12Mh^2$. Si $h<0$, se camina hacia la izquierda con la misma idea. **Queda probado (b).**
 :::cuenta De 100 a 121
-Lo mayor de $f''$ en el tramo es 0.0000075, en 100. La cota: $\tfrac12\cdot0.0000075\cdot441=0.00165$. La falla real es $0.0909-0.0895=0.0014$. Cabe.
+Lo mayor de $f''$ en el tramo es 0.0000075, en 100. La cota:
+:::anota
+$$\tfrac12\cdot\n{1}{0.0000075}\cdot\n{2}{441}$$
+1 arriba | lo que dobla en 100
+2 abajo | 21 al cuadrado
 :::
-### 4. El lado
+Son 0.00165, lo más que puede fallar. El error real es $0.0909-0.0895=0.0014$, menor que la cota.
+:::
+### 4. Signo de la diferencia
 Si $f''\ge0$, usa el paso 3 con $M=0$: $f(x+h)-T_1(h)\ge0$. Si $f''\le0$, el paso 2 con $M=0$. **Queda probado (c).**
-:::nota Al doble de lejos, cuatro veces más falla
+:::nota Crecimiento del error con la distancia
 El error de la recta crece con $h^2$. El de la parábola, con $h^3$, que cerca es mucho menor.
 :::
 
@@ -61,9 +100,14 @@ El error de la recta crece con $h^2$. El de la parábola, con $h^3$, que cerca e
 $f(n)=1/\sqrt n$, alrededor de $n=100$. Las derivadas son $-\tfrac12n^{-3/2}$ y $\tfrac34n^{-5/2}$.
 
 1. **En 100:** altura 0.1, pendiente $-0.0005$, segunda derivada $0.0000075$.
-1. **Recta en 121:** $0.1-0.0005\cdot21=0.0895$.
-1. **Parábola:** $0.0895+\tfrac12\cdot0.0000075\cdot441=0.0912$.
-1. **Exacto:** $1/11=0.0909$.
+1. **En 121,** 21 pasos más allá:
+
+:::anota
+$$\n{1}{0.1-0.0005\cdot21}+\n{2}{\tfrac12\cdot0.0000075\cdot441}=\n{3}{0.0912}$$
+1 arriba | la recta sola da 0.0895
+2 abajo | la parábola agrega 0.0017
+3 arriba | lo exacto es $1/11=0.0909$
+:::
 
 **Tres rectas que ya usaste:**
 
@@ -74,7 +118,7 @@ $f(n)=1/\sqrt n$, alrededor de $n=100$. Las derivadas son $-\tfrac12n^{-3/2}$ y 
 | $1/(1+h)\approx1-h$ | 0 | $1/1.02=0.980$ |
 
 ## Problemas
-### Con la recta
+### Raíz de 104 con la recta
 $\sqrt{100}=10$. ¿Cuánto da la recta para $\sqrt{104}$?
 :::respuesta 10.2
 Correcto. El valor exacto es 10.198.
@@ -88,7 +132,7 @@ $10+4/20$.
 :::solución
 10.2. Queda arriba, porque la raíz dobla hacia abajo.
 :::
-### Agregar la parábola
+### Exponencial con la parábola
 Con $e^h\approx1+h+\tfrac12h^2$, ¿cuánto da $e^{0.4}$?
 :::respuesta 1.48
 Correcto. El exacto es 1.492. La recta diría 1.40.
@@ -105,8 +149,8 @@ $1+0.4+0.08$.
 :::solución
 1.48.
 :::
-### Cuánto puede fallar
-Entre 0 y 0.2, la segunda derivada de una función no pasa de 3. ¿Cuánto puede fallar la recta, a lo más, en 0.2?
+### Cota del error
+Entre 0 y 0.2, la segunda derivada de una función no pasa de 3. ¿Cuánto puede fallar la recta, como máximo, en 0.2?
 :::respuesta 0.06
 Correcto.
 :::
@@ -114,12 +158,16 @@ Correcto.
 Falta el un medio.
 :::
 :::pista
-$\tfrac12\cdot3\cdot0.04$.
+$\tfrac12M h^2$.
 :::
 :::solución
-0.06.
+:::anota
+$$\tfrac12\cdot\n{1}{3}\cdot\n{2}{0.04}=0.06$$
+1 arriba | lo más que dobla
+2 abajo | 0.2 al cuadrado
 :::
-### ¿De qué lado?
+:::
+### Signo del error en el logaritmo
 Usas la recta de $\ln x$ en 1 para aproximar $\ln1.3$. ¿Te pasas o te quedas corto?
 :::opciones
 - Me paso :: Correcto. El logaritmo dobla hacia abajo: la recta queda encima. Da 0.3, y es 0.262.
@@ -132,7 +180,7 @@ La segunda derivada de $\ln x$ es $-1/x^2$.
 :::solución
 Te pasas.
 :::
-### ¿Hasta dónde vale?
+### Lectura de un coeficiente de 0.40
 Una regresión con el logaritmo del ingreso da un coeficiente de 0.40, y el informe dice "40 % más". ¿Qué le corregirías?
 :::pista
 Compara $1+h$ con $e^h$ cuando $h$ es 0.40.
@@ -142,9 +190,9 @@ $e^{0.40}=1.492$: es 49 % más. La recta sirve cerca de cero. Hasta 0.10, la dif
 :::
 
 ## Cuándo no vale
-- **Lejos del punto** puede ser absurda. La recta de $1/\sqrt n$ en 100 da cero en 300 y negativa después.
+- **Lejos del punto** puede dar valores imposibles. La recta de $1/\sqrt n$ en 100 da cero en 300 y negativa después.
 - **Donde no hay derivada,** no hay recta que sirva.
-- **Si la pendiente es cero,** la recta no dice nada y manda la parábola. Pasa en el fondo de un valle.
+- **Si la pendiente es cero,** la recta no aporta información y hace falta la parábola. Pasa en el fondo de un valle.
 
 ## En R
 ```r

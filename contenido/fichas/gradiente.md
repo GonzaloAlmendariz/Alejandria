@@ -4,16 +4,26 @@ simbolos: ["∇f"]
 alias: [gradiente, curvas de nivel, mapa de curvas, contour plot, gradient, dirección de mayor subida, nabla]
 preguntas: ["¿Qué es el gradiente?", "¿Cómo se lee un mapa de curvas?"]
 respuesta: "La flecha que junta todas las derivadas parciales. Apunta hacia donde más se sube, y cruza las curvas de nivel en ángulo recto."
-formula: '\nabla f=\Bigl(\frac{\partial f}{\partial x},\ \frac{\partial f}{\partial z}\Bigr)'
+formula: |
+  $$\n{1}{\nabla f}=\Bigl(\n{2}{\frac{\partial f}{\partial x}},\ \n{3}{\frac{\partial f}{\partial z}}\Bigr)$$
+  1 arriba | la flecha; el triángulo se lee "nabla"
+  2 abajo | cuánto subes si caminas al este
+  3 arriba | cuánto subes si caminas al norte
 figura: gradiente
 confunde:
   - [parcial, "Una derivada parcial mira una dirección. El gradiente las junta y sirve para cualquiera."]
 ---
 ## La idea
-En un mapa de cerros, cada **curva de nivel** une los puntos de igual altura. Curvas juntas, subida empinada. Curvas separadas, terreno casi plano.
+En un mapa de cerros, cada **curva de nivel** une los puntos de igual altura. Donde están juntas, la subida es empinada. Donde están separadas, el terreno es casi plano.
 
 El **gradiente** es una flecha dibujada sobre el mapa, con las dos derivadas parciales como coordenadas. Si avanzas un paso chico $\mathbf d$, la altura cambia en
-$$\nabla f\cdot\mathbf d=\lVert\nabla f\rVert\,\lVert\mathbf d\rVert\cos\theta$$
+:::anota
+$$\nabla f\cdot\n{1}{\mathbf d}=\n{2}{\lVert\nabla f\rVert}\,\n{3}{\lVert\mathbf d\rVert}\,\n{4}{\cos\theta}$$
+1 arriba | hacia dónde caminas
+2 abajo | qué tan empinado es el cerro; las barras miden el largo
+3 arriba | qué tan largo es tu paso
+4 abajo | 1 si vas con la flecha, 0 si la cruzas
+:::
 De ahí salen tres cosas:
 - **Se sube más** cuando $\cos\theta=1$: caminando en la dirección del gradiente.
 - **No se sube ni se baja** cuando $\cos\theta=0$. Es la curva de nivel, y por eso el gradiente la cruza en ángulo recto.
@@ -24,13 +34,18 @@ De ahí salen tres cosas:
 ## Un ejemplo resuelto
 $f(x,z)=x^2+3z^2$ en el punto $(3,1)$.
 
-1. **Parciales:** $2x=6$ y $6z=6$. El gradiente es $(6,6)$.
+:::anota
+$$\nabla f=(\n{1}{2x},\ \n{2}{6z})=(6,\ 6)$$
+1 arriba | con $x=3$; $3z^2$ no se mueve
+2 abajo | con $z=1$; $x^2$ no se mueve
+:::
+
 1. **Más subida:** en diagonal, con pendiente $\lVert(6,6)\rVert=8.49$.
 1. **Sin subir:** hacia $(1,-1)$, porque $6-6=0$.
 1. **Un paso de $(0.1,\,0)$:** sube cerca de 0.6. El cambio exacto es $0.61$.
 
 ## Problemas
-### Calcular
+### Cálculo del gradiente
 $f(x,z)=xz$ en $(4,3)$. ¿Cuál es la primera coordenada del gradiente?
 :::respuesta 3
 Correcto. El gradiente es $(3,4)$.
@@ -53,12 +68,16 @@ Correcto.
 Es el largo de la flecha, no la suma.
 :::
 :::pista
-$\sqrt{9+16}$.
+Es el largo de la flecha $(3,4)$.
 :::
 :::solución
-5.
+:::anota
+$$\sqrt{\n{1}{3^2}+\n{2}{4^2}}=5$$
+1 arriba | lo que avanza hacia el este
+2 abajo | lo que avanza hacia el norte
 :::
-### Caminar sin subir
+:::
+### Dirección sin cambio de altura
 El gradiente es $(2,-1)$. ¿Qué dirección no cambia la altura?
 :::opciones
 - (1, 2) :: Correcto. 2 − 2 = 0.

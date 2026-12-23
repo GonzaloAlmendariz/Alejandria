@@ -3,8 +3,12 @@ en: Neyman-Pearson lemma, most powerful test
 simbolos: ["L(θ₁)/L(θ₀)"]
 alias: [lema de neyman-pearson, neyman pearson, prueba más potente, most powerful test, región de rechazo, mejor prueba]
 preguntas: ["¿Cuál es la mejor prueba posible?", "¿Por qué se rechaza en las colas?"]
-respuesta: "La que rechaza donde los datos se explican mucho mejor con la otra hipótesis. Con las mismas falsas alarmas, ninguna detecta más."
-formula: '\frac{L(\theta_1)}{L(\theta_0)}\ge k'
+respuesta: "La que rechaza cuando la otra hipótesis explica mucho mejor los datos. Con las mismas falsas alarmas, ninguna detecta más."
+formula: |
+  $$\frac{\n{1}{L(\theta_1)}}{\n{2}{L(\theta_0)}}\ge\n{3}{k}$$
+  1 arriba | qué tan bien explica los datos la otra hipótesis
+  2 abajo | qué tan bien los explica la primera
+  3 arriba | el corte: desde aquí rechazas
 figura: np
 confunde:
   - [poder, "Allá se calcula cuánto detecta una prueba. Aquí se elige la que más detecta."]
@@ -14,7 +18,15 @@ Hay dos explicaciones, $\theta_0$ y $\theta_1$. Tienes que decidir con qué resu
 - **cuesta** su probabilidad según $\theta_0$: falsas alarmas,
 - **rinde** su probabilidad según $\theta_1$: poder.
 
-Tienes un presupuesto de falsas alarmas, por ejemplo 5 %. Como en cualquier compra, conviene empezar por lo que más rinde por cada unidad que cuesta. Esa relación es la **razón de verosimilitud**.
+Tienes un presupuesto de falsas alarmas, por ejemplo 5 %. Conviene empezar por los resultados que más rinden por cada unidad que cuestan. Esa relación es la **razón de verosimilitud**.
+
+Con 9 síes de 10, si la primera hipótesis es 50 % y la otra, 70 %:
+:::anota
+$$\frac{\n{1}{0.121}}{\n{2}{0.010}}\approx\n{3}{12.4}$$
+1 arriba | cada cuánto sale con 70 %: lo que rinde
+2 abajo | cada cuánto sale con 50 %: lo que cuesta
+3 arriba | veces más creíble con 70 %
+:::
 
 **Lema de Neyman y Pearson.** Rechazar cuando $L(\theta_1)/L(\theta_0)\ge k$ da más poder que cualquier otra regla con las mismas falsas alarmas, o menos.
 
@@ -24,12 +36,19 @@ Llama $A$ a la zona del lema y $B$ a otra cualquiera, que no tenga más falsas a
 - **Solo en $B$:** ahí $f_1<k\,f_0$. Al sumar, $P_1(\text{solo }B)\le k\,P_0(\text{solo }B)$.
 
 Como $B$ no tiene más falsas alarmas, $P_0(\text{solo }B)\le P_0(\text{solo }A)$. Entonces
-$$P_1(\text{solo }B)\le k\,P_0(\text{solo }B)\le k\,P_0(\text{solo }A)\le P_1(\text{solo }A)$$
+:::anota
+$$\n{1}{P_1(\text{solo }B)}\le k\,\n{2}{P_0(\text{solo }B)}\le k\,\n{3}{P_0(\text{solo }A)}\le\n{4}{P_1(\text{solo }A)}$$
+1 arriba | lo que detecta $B$ por su cuenta
+2 abajo | lo que le cuesta
+3 arriba | lo que le cuesta a $A$, que gasta igual o más
+4 abajo | lo que detecta $A$ por su cuenta
+lee | con el mismo gasto en falsas alarmas, $A$ detecta igual o más.
+:::
 Al devolver lo que comparten, el poder de $A$ es igual o mayor. **Queda probado.**
 :::usa poder
 El poder es la probabilidad de rechazar cuando la otra hipótesis es cierta.
 :::
-:::nota Es la misma idea del presupuesto
+:::nota Relación con el reparto de la muestra
 Repartir bien es gastar primero donde cada unidad rinde más. Pasa con el reparto de una muestra y con el de las falsas alarmas.
 :::
 
@@ -47,10 +66,17 @@ La razón crece con los síes. Por eso se rechaza de arriba hacia abajo.
 - **Con 8 o más:** falsas alarmas de 5.5 % y poder de 38 %.
 - **Con 2 o menos:** las mismas falsas alarmas y un poder de 0.2 %.
 
-Con 10 personas, ni la mejor prueba detecta mucho. El lema dice cuál es la mejor, no que sea buena.
+:::anota
+$$\n{1}{0.028}+\n{2}{0.121}+\n{3}{0.233}=0.38$$
+1 arriba | 10 síes
+2 abajo | 9 síes
+3 arriba | 8 síes: la suma es el poder
+:::
+
+Con 10 personas, ni la mejor prueba detecta mucho. El lema dice cuál es la mejor, aunque su poder sea bajo.
 
 ## Problemas
-### Elegir mejor
+### Poder con 9 o 10 síes
 Con el mismo ejemplo, rechazas solo con 9 o 10 síes. ¿Cuál es el poder?
 :::respuesta 0.149
 Correcto. Las falsas alarmas bajan a 1.1 %.
@@ -64,7 +90,7 @@ $0.121+0.028$.
 :::solución
 0.149.
 :::
-### Cuál va primero
+### Rendimiento de un resultado
 Un resultado tiene probabilidad de 0.02 según la primera hipótesis y de 0.10 según la otra. ¿Cuánto rinde por unidad?
 :::respuesta 5
 Correcto.
@@ -73,13 +99,17 @@ Correcto.
 Es una división, no una resta.
 :::
 :::pista
-$0.10/0.02$.
+Lo que rinde entre lo que cuesta.
 :::
 :::solución
-5.
+:::anota
+$$\frac{\n{1}{0.10}}{\n{2}{0.02}}=5$$
+1 arriba | poder que ganas
+2 abajo | falsas alarmas que gastas
 :::
-### ¿Una cola o dos?
-La otra hipótesis ya no es 70 %, sino "distinto de 50 %". ¿Hay una prueba que sea la mejor contra todo?
+:::
+### Una cola o dos colas
+La otra hipótesis pasa de 70 % a "distinto de 50 %". ¿Hay una prueba que sea la mejor contra todo?
 :::opciones
 - No :: Correcto. Contra 70 % conviene la cola de arriba, y contra 30 %, la de abajo. Repartir en las dos colas es un acuerdo razonable.
 - Sí, la de dos colas :: Pierde poder contra 70 % frente a la de una cola.

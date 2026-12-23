@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { expect, it } from "vitest";
 
-const raiz = path.resolve(import.meta.dirname, ".."), css = fs.readFileSync(path.join(raiz, "src/estilos/app.css"), "utf8"), vars = fs.readFileSync(path.join(raiz, "src/estilos/variables.css"), "utf8");
+const raiz = path.resolve(import.meta.dirname, ".."), css = ["app", "maqueta"].map((n) => fs.readFileSync(path.join(raiz, `src/estilos/${n}.css`), "utf8")).join("\n"), vars = fs.readFileSync(path.join(raiz, "src/estilos/variables.css"), "utf8");
 const luz = (h: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const contraste = (a: string, b: string) => { const [x, y] = [luz(a), luz(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const valor = (n: string, noche: boolean) => { const b = vars.slice(vars.indexOf("[data-theme=dark]")), busca = (t: string) => t.match(new RegExp(`--${n}:(#[0-9a-f]{6})`))?.[1]; return (noche ? busca(b) : undefined) ?? busca(vars)!; };

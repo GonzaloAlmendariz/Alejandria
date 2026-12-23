@@ -4,19 +4,36 @@ simbolos: [ln, log, e]
 alias: [logaritmo, logaritmo natural, exponencial, elasticidad, log-log, semilogarítmica, cambio porcentual, puntos logarítmicos, ln del ingreso, media geométrica, transformación logarítmica]
 preguntas: ["¿Cómo leo un coeficiente si y está en logaritmo?", "¿Por qué se usa el logaritmo del ingreso?"]
 respuesta: "El logaritmo convierte multiplicar en sumar. Un coeficiente chico sobre ln(y) se lee como un cambio en porcentaje."
-formula: '\%\Delta y=100\,(e^{\,b}-1)\approx100\,b'
+formula: |
+  $$\%\Delta y=100\,(\n{1}{e^{\,b}}-\n{2}{1})\approx\n{3}{100\,b}$$
+  1 arriba | por cuánto se multiplica $y$
+  2 abajo | quitas lo que ya tenías
+  3 arriba | la aproximación, si $b$ es chico
+  lee | el porcentaje de cambio es lo que se multiplica, menos uno, por cien.
 figura: logaritmo
 calculadora: log
 confunde:
   - [si-no, "Allá el logaritmo es de los momios, no de la respuesta. No se lee en porcentaje de y."]
 ---
 ## La idea
-$\ln y$ es el número al que hay que elevar $e\approx2.718$ para obtener $y$. Lo que lo hace útil es una sola propiedad:
-$$\ln(ab)=\ln a+\ln b$$
+$\ln y$ es el número al que hay que elevar $e\approx2.718$ para obtener $y$. Es útil por una propiedad:
 
-Pasar de 1000 a 1100 y de 5000 a 5500 son dos subidas del 10 %. En soles son 100 y 500. En logaritmos son lo mismo: $\ln1.1=0.095$ en los dos casos. **El logaritmo mide distancias en proporción.** Con ingresos suele ser lo que interesa, y además recoge la cola larga de los más ricos.
+:::anota
+$$\ln(\n{1}{ab})=\n{2}{\ln a+\ln b}$$
+1 arriba | multiplicar adentro
+2 abajo | es sumar afuera
+:::
 
-**De dónde sale la lectura.** Si $\ln y=a+bx$, al subir $x$ en 1 el logaritmo sube $b$. Entonces $y$ se multiplica por $e^b$, y el cambio en porcentaje es exactamente $100(e^b-1)$. Con $b$ chico, $e^b\approx1+b$, y basta leer $100b$.
+:::anota
+$$\n{1}{\ln\frac{1100}{1000}}=\n{2}{\ln\frac{5500}{5000}}=\n{3}{0.095}$$
+1 arriba | 100 soles más
+2 abajo | 500 soles más
+3 arriba | el mismo paso: 10 % en los dos casos
+:::
+
+**El logaritmo mide distancias en proporción.** Con ingresos suele ser lo que interesa, y además reduce el peso de los ingresos muy altos.
+
+**Lectura del coeficiente.** Si $\ln y=a+bx$, al subir $x$ en 1 el logaritmo sube $b$. Entonces $y$ se multiplica por $e^b$, y el cambio en porcentaje es exactamente $100(e^b-1)$. Con $b$ chico, $e^b\approx1+b$, y basta leer $100b$.
 
 | Modelo | $x$ sube... | $y$ cambia... |
 |---|---|---|
@@ -29,17 +46,24 @@ Pasar de 1000 a 1100 y de 5000 a 5500 son dos subidas del 10 %. En soles son 100
 En una regresión del logaritmo del ingreso, tener empleo formal lleva un coeficiente de 0.40 y un año más de estudios, 0.08.
 
 - **Estudios:** $e^{0.08}-1=8.3\,\%$. Leer "8 %" está bien.
-- **Empleo formal:** $e^{0.40}-1=49\,\%$. Leer "40 %" ya no.
+- **Empleo formal:** leer "40 %" es un error. Es 49 %.
 - **Al revés,** perder el empleo formal: $e^{-0.40}-1=-33\,\%$. No es simétrico, porque el porcentaje se toma sobre otra base.
 
+:::anota
+$$\n{1}{e^{0.40}}-1=1.49-\n{2}{1}=\n{3}{49\,\%}$$
+1 arriba | con empleo formal, el ingreso se multiplica por esto
+2 abajo | el ingreso que ya había
+3 arriba | lo que se agrega
+:::
+
 ## Problemas
-### Un coeficiente grande
+### Lectura de un coeficiente grande
 El coeficiente sobre $\ln y$ es 0.70. ¿De cuántos por ciento es el cambio?
 :::respuesta 101.4 0.5
 Correcto. Se duplica.
 :::
 :::si 70
-Con coeficientes así de grandes, la lectura directa falla.
+Con coeficientes así de grandes, la lectura directa ya no sirve.
 :::
 :::si 201.4
 Eso es $e^b$ en porcentaje. Falta restar 1.
@@ -50,7 +74,7 @@ $100(e^{0.7}-1)$.
 :::solución
 $e^{0.7}=2.014$, o sea, 101 % más.
 :::
-### Elasticidad
+### Elasticidad del gasto en comida
 En una regresión de $\ln$(gasto en comida) con $\ln$(ingreso), el coeficiente es 0.6. Si el ingreso sube 10 %, ¿cuánto sube el gasto en comida, en porcentaje?
 :::respuesta 5.9 0.12
 Correcto. El gasto en comida crece menos que el ingreso.
@@ -65,12 +89,18 @@ Los dos están en logaritmo: el 0.6 se aplica al 10 %.
 Aproximado, $0.6\cdot10$. Exacto, $1.1^{0.6}$.
 :::
 :::solución
-$1.1^{0.6}=1.0589$: 5.9 %.
+:::anota
+$$\n{1}{1.1}^{\n{2}{0.6}}=1.0589$$
+1 abajo | el ingreso sube 10 %
+2 arriba | la elasticidad
+:::
+
+Sube 5.9 %.
 :::
 
 ## Cuándo no vale
-- **No hay logaritmo de cero.** Sumar 1 antes de tomarlo parece inocente, y el coeficiente termina dependiendo de si mides en soles o en miles.
-- **Habla del centro en proporción.** El promedio de los logaritmos da la media geométrica, que es menor que la media. Dos grupos pueden tener el mismo ingreso medio y distinto promedio de logaritmos.
+- **No hay logaritmo de cero.** Si sumas 1 antes de tomarlo, el coeficiente pasa a depender de si mides en soles o en miles.
+- **Resume el centro con la media geométrica.** El promedio de los logaritmos lleva a esa media, que es menor que la aritmética. Dos grupos pueden tener el mismo ingreso medio y distinto promedio de logaritmos.
 - **"Puntos" y "por ciento" siguen siendo distintos.** Si $y$ ya es un porcentaje, no hace falta logaritmo para hablar de puntos.
 
 ## En R
@@ -82,7 +112,11 @@ lm(log(ingreso) ~ estudios + formal, base)
 ```
 
 ## Para el informe
-"Tener empleo formal se asocia con un ingreso 49 % mayor (coeficiente de 0.40 sobre el logaritmo del ingreso)."
+:::anota
+"Tener empleo formal se asocia con {1:un ingreso 49 % mayor} ({2:coeficiente de 0.40} sobre el logaritmo del ingreso)."
+1 arriba | ya pasado a porcentaje
+2 abajo | para quien quiera rehacer la cuenta
+:::
 
 ## Dónde leerlo
 @lohr(11.5) usa el logaritmo de otra manera, con respuestas de sí o no.

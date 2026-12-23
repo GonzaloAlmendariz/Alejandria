@@ -3,8 +3,13 @@ en: respondent-driven sampling
 simbolos: [RDS, "dᵢ"]
 alias: [bola de nieve, muestreo por referidos, RDS, respondent driven sampling, snowball, poblaciones ocultas, población difícil, cupones, semillas, migrantes, población escondida]
 preguntas: ["¿Cómo encuesto a una población sin lista?", "¿La bola de nieve sirve para estimar porcentajes?"]
-respuesta: "Cada entrevistado trae a otros. Los que conocen a más gente aparecen de más, y se corrige pesando por el inverso de sus contactos."
-formula: '\hat p=\frac{\sum_i y_i/d_i}{\sum_i 1/d_i}'
+respuesta: "Cada entrevistado trae a otros. Quienes conocen a más gente aparecen de más, y se corrige ponderando por el inverso de sus contactos."
+formula: |
+  $$\hat p=\frac{\sum_i \n{1}{y_i}/\n{2}{d_i}}{\n{3}{\sum_i 1/d_i}}$$
+  1 arriba | 1 si dice que sí, 0 si no
+  2 arriba | sus contactos: quien tiene muchos pesa poco
+  3 abajo | la suma de todos los pesos
+  lee | de todo el peso, qué parte dijo que sí. Quien conoce a mucha gente pesa menos.
 figura: referidos
 confunde:
   - [varias-aulas, "La corrección es la misma. Allá el número de cursos se conoce y las aulas se sortean. Aquí nada de eso está asegurado."]
@@ -14,11 +19,11 @@ No hay lista de trabajadores del hogar, de migrantes recientes ni de personas qu
 
 Si la cadena camina al azar por la red durante mucho tiempo, la probabilidad de pasar por alguien es proporcional a sus contactos $d_i$. Por eso se pondera por $1/d_i$: el estimador es el mismo que cuando alguien está en [[varias-aulas|varias aulas]].
 
-**Lo que hay que creer** es mucho más que en un sorteo:
+**Los supuestos** son muchos más que en un sorteo:
 1. Que la red está conectada, y se puede llegar de cualquiera a cualquiera.
 1. Que cada quien reparte los cupones al azar entre sus contactos.
 1. Que la gente sabe cuántos contactos tiene.
-1. Que las cadenas son bastante largas para olvidar las semillas.
+1. Que las cadenas son bastante largas para que ya no importe quiénes fueron las semillas.
 
 **Y la varianza es grande.** Quienes se refieren entre sí se parecen, como los vecinos de una manzana. En dos redes reales, el efecto de diseño típico fue 5.9 y 11, y los intervalos del 95 % atraparon el valor real entre 42 y 72 % de las veces.
 
@@ -26,16 +31,22 @@ Si la cadena camina al azar por la red durante mucho tiempo, la probabilidad de 
 Cinco personas tienen 2, 5, 10, 20 y 3 contactos. Dicen que sí la primera, la segunda y la quinta.
 
 - **Sin ponderar:** 3 de 5, 60 %.
-- **Con $1/d_i$:** los pesos son 0.5, 0.2, 0.1, 0.05 y 0.333. $\dfrac{1.033}{1.183}=87\,\%$.
+- **Con $1/d_i$:** los que tienen pocos contactos pesan más.
 
-Los dos muy conectados contaban de más.
+:::anota
+$$\frac{\n{1}{0.5+0.2+0.333}}{\n{2}{0.5+0.2+0.1+0.05+0.333}}=\frac{1.033}{1.183}=87\,\%$$
+1 arriba | los tres que dicen sí: 1/2, 1/5 y 1/3
+2 abajo | los cinco; quien tiene 20 contactos pesa 0.05
+:::
 
-:::nota Un caso de Lima
-En 2011 se probó con hombres que tienen sexo con hombres y mujeres trans. Con 24 semillas se llegó a 103 personas, la mitad de las cadenas no pasó de una ola y dos cadenas juntaron el 52 % de los casos. Los autores decidieron no aplicar el estimador.
+Las dos personas con más contactos dijeron que no, y sin ponderar contaban de más.
+
+:::nota Estudio en Lima, 2011
+El método se probó con hombres que tienen sexo con hombres y mujeres trans. Con 24 semillas se llegó a 103 personas, la mitad de las cadenas no pasó de una ola y dos cadenas juntaron el 52 % de los casos. Los autores decidieron no aplicar el estimador.
 :::
 
 ## Problemas
-### Dos grupos
+### Dos grupos con distinto número de contactos
 Entrevistas a 40 personas con 4 contactos cada una y a 60 con 12. Usa el servicio el 50 % de las primeras y el 20 % de las segundas. ¿Qué porcentaje estimas al ponderar por los contactos?
 :::respuesta 40
 Correcto.
@@ -50,15 +61,20 @@ Ponderaste por los contactos y no por su inverso.
 Los pesos suman $40/4=10$ y $60/12=5$.
 :::
 :::solución
-$\dfrac{10\cdot50+5\cdot20}{15}=40$.
+:::anota
+$$\frac{\n{1}{10}\cdot50+\n{2}{5}\cdot20}{\n{3}{15}}=40$$
+1 arriba | 40 personas entre 4 contactos
+2 arriba | 60 personas entre 12 contactos
+3 abajo | todo el peso
 :::
-### ¿Cuántas valen?
+:::
+### Tamaño equivalente
 Tienes 300 entrevistas por referidos y el efecto de diseño es 6. ¿Cuántas personas sorteadas valen?
 :::respuesta 50
 Correcto. El margen de un porcentaje de 50 sería de ±14 puntos.
 :::
 :::si 300
-La cadena trae gente parecida.
+Falta el efecto de diseño: la cadena trae gente parecida.
 :::
 :::pista
 $n/\text{deff}$.
@@ -81,7 +97,11 @@ weighted.mean(y, 1 / d)       # 0.87
 ```
 
 ## Para el informe
-"Se usó muestreo por referidos con 12 semillas y hasta 6 olas. Los porcentajes se ponderaron por el inverso del número de contactos declarado y no deben leerse como una muestra probabilística."
+:::anota
+"Se usó muestreo por referidos con {1:12 semillas y hasta 6 olas}. Los porcentajes se ponderaron por el inverso del número de contactos declarado y {2:no deben leerse como una muestra probabilística}."
+1 arriba | cuánto avanzó la cadena
+2 abajo | avisa que depende de muchos supuestos
+:::
 
 ## Dónde leerlo
 - @lohr(14.1) reúne maneras de llegar a poblaciones poco frecuentes.

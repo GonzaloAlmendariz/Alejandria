@@ -3,31 +3,44 @@ en: quota sampling
 simbolos: []
 alias: [muestreo por cuotas, cuota, quota sampling, cuotas de sexo y edad, muestreo por conveniencia, muestreo no probabilístico, juicio, bola de nieve, representativa por cuotas]
 preguntas: ["¿Las cuotas hacen representativa a una muestra?", "¿Puedo publicar margen de error si usé cuotas?"]
-respuesta: "Las cuotas hacen que calcen los totales que fijaste. Dentro de cada cuota elige el encuestador, y ahí puede entrar todo el sesgo."
+respuesta: "Las cuotas hacen que coincidan los totales que fijaste. Dentro de cada cuota elige el encuestador, y esa elección puede producir sesgo."
 figura: cuotas
 confunde:
   - [estratos, "En un estrato, a las personas las elige el sorteo. En una cuota, las elige quien está en la calle."]
-  - [calibracion, "Calibrar también hace calzar totales. Parte de una muestra sorteada."]
+  - [calibracion, "Calibrar también hace coincidir los totales. Parte de una muestra sorteada."]
 ---
 ## La idea
-"25 mujeres jóvenes, 25 hombres jóvenes, 25 mujeres mayores, 25 hombres mayores." El encuestador sale y llena los casilleros con quien encuentra. Es rápido y barato, y la muestra calza con el censo en sexo y edad.
+"25 mujeres jóvenes, 25 hombres jóvenes, 25 mujeres mayores, 25 hombres mayores." El encuestador sale y llena los casilleros con quien encuentra. Es rápido y barato, y la muestra coincide con el censo en sexo y edad.
 
-El problema está adentro del casillero. Se llena con quien está a la mano, acepta y parece amable. Si eso se relaciona con lo que preguntas, hay sesgo, y no se ve: los totales salen perfectos. Es la misma fórmula de la [[no-responde|no respuesta ajustada por celdas]]. Una cuota equivale a suponer que, en cada casillero, da igual a quién encuentres.
+El problema está en quién llena cada casillero: quien está a la mano, acepta y parece amable. Si eso se relaciona con lo que preguntas, hay sesgo, y no se nota, porque los totales coinciden. Es la misma fórmula de la [[no-responde|no respuesta ajustada por celdas]]. Una cuota equivale a suponer que, en cada casillero, no importa a quién encuentres.
 
-**Lo que se pierde es la probabilidad.** No sabes qué posibilidad tenía cada persona, así que el [[peso|peso]] no se puede calcular desde el diseño y el margen de error no tiene de dónde salir.
+**Lo que se pierde es la probabilidad.** No sabes qué posibilidad tenía cada persona, así que el [[peso|peso]] no se puede calcular desde el diseño y el margen de error no tiene sustento.
 
-**No todo es igual de grave.** Muchas encuestas serias sortean manzanas y usan cuotas solo para elegir a la persona dentro de la vivienda. El sorteo de lugares protege de una parte del sesgo. Se debe decir que la última etapa no fue aleatoria.
+**Las cuotas en la última etapa son un caso intermedio.** Muchas encuestas sortean manzanas y usan cuotas solo para elegir a la persona dentro de la vivienda. El sorteo de lugares protege de una parte del sesgo. Se debe decir que la última etapa no fue aleatoria.
 
 ## Un ejemplo resuelto
 En cada casillero, el 60 % de la gente está en casa de día y el 30 % de ellos trabaja. El 40 % está fuera y de ellos trabaja el 80 %.
 
-- **Valor real:** $0.6\cdot30+0.4\cdot80=50\,\%$.
-- **Con visitas de día,** 9 de cada 10 entrevistas son a quienes están en casa: $0.9\cdot30+0.1\cdot80=35\,\%$.
+**El valor real:**
+:::anota
+$$\n{1}{0.6}\cdot\n{2}{30}+\n{3}{0.4}\cdot\n{4}{80}=50\,\%$$
+1 arriba | los que están en casa
+2 abajo | de ellos, cuántos trabajan
+3 arriba | los que están fuera
+4 abajo | de ellos, cuántos trabajan
+:::
+
+**Con visitas de día:**
+:::anota
+$$\n{1}{0.9}\cdot30+\n{2}{0.1}\cdot80=35\,\%$$
+1 arriba | 9 de cada 10 entrevistas
+2 abajo | los de afuera, casi ausentes
+:::
 
 La muestra tiene exactamente las mujeres, los hombres, los jóvenes y los mayores que debía tener. Se equivoca en 15 puntos.
 
 ## Problemas
-### Visitas de noche
+### Visitas también de noche
 Con visitas también de noche, 7 de cada 10 entrevistas son a quienes pasan el día en casa. ¿Qué porcentaje de trabajadores sale?
 :::respuesta 45
 Correcto. Cambiar el horario ayudó más que cualquier cuota.
@@ -39,9 +52,15 @@ Ese es el real. Todavía hay de más de quienes están en casa.
 $0.7\cdot30+0.3\cdot80$.
 :::
 :::solución
-$21+24=45$. Si en el casillero agregas una cuota por situación laboral, llegas a 50, pero necesitas saber cuántos trabajan, que es lo que querías averiguar.
+:::anota
+$$\n{1}{0.7}\cdot30+\n{2}{0.3}\cdot80=45$$
+1 arriba | más cerca del 0.6 real
+2 abajo | más cerca del 0.4 real
 :::
-### ¿Qué frase es correcta?
+
+Si en el casillero agregas una cuota por situación laboral, llegas a 50, pero necesitas saber cuántos trabajan, que es lo que querías averiguar.
+:::
+### Descripción de la muestra
 Tu encuesta sorteó 120 manzanas y eligió a las personas con cuotas de sexo y edad.
 :::opciones
 - "Muestra de manzanas sorteadas con selección final por cuotas" :: Correcto. Dice exactamente qué hubo.
@@ -72,7 +91,11 @@ d <- calibrate(d, ~sexo + edad, totales)
 ```
 
 ## Para el informe
-"La persona entrevistada en cada vivienda se eligió por cuotas de sexo y edad. El margen de error es referencial y supone selección aleatoria en esa etapa."
+:::anota
+"La persona entrevistada en cada vivienda {1:se eligió por cuotas} de sexo y edad. El margen de error es referencial y {2:supone selección aleatoria en esa etapa}."
+1 arriba | dice que la última etapa no fue un sorteo
+2 abajo | y no la hubo: por eso es solo referencial
+:::
 
 ## Dónde leerlo
 @lohr(15.1) describe las cuotas junto a otras muestras sin sorteo.

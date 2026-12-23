@@ -3,8 +3,12 @@ en: marginal change, diminishing returns
 simbolos: ["1/n²"]
 alias: [cambio marginal, costo marginal, rendimiento decreciente, una unidad más, marginal, duplicar la muestra, una encuesta más, diminishing returns]
 preguntas: ["¿Cuánto gano con una encuesta más?", "¿Conviene duplicar la muestra?"]
-respuesta: "Lo que ahorra una entrevista más no es la derivada, pero se le parece mucho. Y cada nueva entrevista ahorra menos que la anterior."
-formula: '\frac1n-\frac1{n+1}=\frac1{n(n+1)}'
+respuesta: "Una entrevista más reduce la varianza casi tanto como indica la derivada. Cada nueva entrevista la reduce menos que la anterior."
+formula: |
+  $$\n{1}{\frac1n}-\n{2}{\frac1{n+1}}=\n{3}{\frac1{n(n+1)}}$$
+  1 arriba | con las entrevistas que tienes
+  2 abajo | con una más
+  3 arriba | lo que baja con esa
 figura: siguiente
 calculadora: siguiente
 apuesta:
@@ -17,40 +21,71 @@ confunde:
 ## Notación
 - $n$ | **Entrevistas** que ya tienes. | 10
 - $V(n)$ | **La varianza del promedio,** $S^2/n$, sin corrección por población finita. |
-- $V(n)-V(n+1)$ | **Lo que ahorra la siguiente.** Es el cambio exacto. |
+- $V(n)-V(n+1)$ | **Lo que baja la varianza con la siguiente.** Es el cambio exacto. |
 - $-V'(n)$ | **Lo que dice la derivada:** $S^2/n^2$. |
 
+:::anota
+$$\n{1}{V}(\n{2}{n})=\frac{\n{3}{S^2}}{\n{4}{n}}$$
+1 arriba | qué tanto se mueve el promedio
+2 abajo | con tantas entrevistas
+3 arriba | qué tan distintas son las personas
+4 abajo | más gente, menos movimiento
+:::
+
 ## Definición y supuestos
-El **cambio marginal** es lo que cambia al agregar una unidad. En economía se calcula con la derivada, y muchas veces se dice que son lo mismo. No lo son: una entrevista más es un paso de tamaño 1, y la derivada habla de pasos que se achican hacia cero.
+El **cambio marginal** es lo que cambia al agregar una unidad. En economía se calcula con la derivada, y muchas veces se tratan como iguales. Hay una diferencia: una entrevista más es un paso de tamaño 1, y la derivada habla de pasos que se achican hacia cero.
 
 Supuestos: muestra simple y grande respecto de lo que se agrega. $S^2$ no cambia con $n$.
 
 ## Teorema
-### a. Lo que de verdad ahorra
-$$V(n)-V(n+1)=\frac{S^2}{n(n+1)}$$
-### b. La derivada exagera, y poco
-$$\frac{S^2}{(n+1)^2}\ <\ \frac{S^2}{n(n+1)}\ <\ \frac{S^2}{n^2}$$
+### a. Reducción exacta de la varianza
+:::anota
+$$\n{1}{V(n)}-\n{2}{V(n+1)}=\frac{S^2}{\n{3}{n(n+1)}}$$
+1 arriba | la varianza de ahora
+2 abajo | la varianza con una entrevista más
+3 abajo | crece casi como $n^2$: cada una ahorra menos
+lee | la siguiente entrevista baja la varianza en la variedad de la gente, dividida entre las que tienes por las que tendrás.
+:::
+### b. Diferencia con la derivada
+:::anota
+$$\n{1}{\frac{S^2}{(n+1)^2}}\ <\ \n{2}{\frac{S^2}{n(n+1)}}\ <\ \n{3}{\frac{S^2}{n^2}}$$
+1 arriba | la derivada al terminar el paso
+2 abajo | la reducción exacta
+3 arriba | la derivada al empezar el paso
+:::
 La derivada dice $\tfrac{n+1}n$ veces lo que ahorra. El error relativo es $1/n$.
-### c. Para bajar el error a la mitad
+### c. Reducción del error a la mitad
 Hay que multiplicar la muestra por 4. Al duplicarla, el error estándar se divide entre $\sqrt2$: baja 29 %.
 
 ## Demostración
-### 1. Restar las fracciones
-$$\frac1n-\frac1{n+1}=\frac{(n+1)-n}{n(n+1)}=\frac1{n(n+1)}$$
+### 1. Resta de fracciones
+:::anota
+$$\frac1n-\frac1{n+1}=\frac{\n{1}{(n+1)-n}}{\n{2}{n(n+1)}}=\frac{\n{3}{1}}{n(n+1)}$$
+1 arriba | multiplicas en cruz
+2 abajo | el mismo denominador para las dos
+3 arriba | las $n$ se cancelan
+:::
 Multiplica por $S^2$. **Queda probado (a).**
 :::cuenta Con 4 y con 100
 De 4 a 5: $0.25-0.20=0.05$. La derivada dice $1/16=0.0625$. De 100 a 101: 0.00009901 contra 0.0001.
 :::
-### 2. Encerrarlo
+### 2. Cotas de la reducción
 Como $n<n+1$, $n\cdot n<n(n+1)<(n+1)(n+1)$. Al invertir, el orden se da vuelta. Los extremos son la derivada en $n$ y en $n+1$, sin el signo. La división entre $\tfrac1{n^2}$ y $\tfrac1{n(n+1)}$ da $\tfrac{n+1}n=1+\tfrac1n$. **Queda probado (b).**
 :::usa derivada
 La derivada de $1/n$ es $-1/n^2$.
 :::
-:::nota Por qué se pasa
+:::nota Origen de la diferencia
 La curva se va aplanando. La derivada usa la pendiente del comienzo del paso, que es la más empinada.
 :::
-### 3. Cambiar de escala
-El error estándar es $S/\sqrt n$. Con $kn$ entrevistas es $S/\sqrt{kn}$, que es el anterior entre $\sqrt k$. Con $k=2$ queda $1/1.414=0.707$ del original. Con $k=4$, la mitad. **Queda probado (c).**
+### 3. Cambio de escala
+El error estándar es $S/\sqrt n$. Con $k$ veces más entrevistas:
+:::anota
+$$\frac S{\sqrt{\n{1}{k}n}}=\n{2}{\frac S{\sqrt n}}\cdot\n{3}{\frac1{\sqrt k}}$$
+1 abajo | cuántas veces agrandas la muestra
+2 arriba | el error que tenías
+3 abajo | en cuánto se queda
+:::
+Con $k=2$ queda $1/1.414=0.707$ del original. Con $k=4$, la mitad. **Queda probado (c).**
 
 ## Un ejemplo resuelto
 La desviación del gasto es de 9 soles. Cada entrevista cuesta 50.
@@ -61,10 +96,10 @@ La desviación del gasto es de 9 soles. Cada entrevista cuesta 50.
 | 400 | 0.45 | 0.05 | 5000 |
 | 900 | 0.30 | 0.015 | 5000 |
 
-Los mismos 5000 soles compran diecisiete veces menos precisión con 900 que con 100. En algún punto conviene gastarlos en otra cosa: volver a buscar a los que no contestaron, o probar mejor el cuestionario.
+Con 900 encuestas, los mismos 5000 soles bajan el error diecisiete veces menos que con 100. En algún punto conviene gastarlos en otra cosa: volver a buscar a los que no contestaron, o probar mejor el cuestionario.
 
 ## Problemas
-### Una más
+### Varianza con la entrevista número 10
 Tienes 9 entrevistas y $S^2=90$. ¿Cuánto baja la varianza del promedio con la número 10?
 :::respuesta 1
 Correcto.
@@ -76,12 +111,16 @@ Eso dice la derivada, $90/81$.
 $90/9-90/10$.
 :::
 :::solución
-$10-9=1$.
+:::anota
+$$\n{1}{\frac{90}9}-\n{2}{\frac{90}{10}}=10-9=1$$
+1 arriba | con nueve entrevistas
+2 abajo | con diez
 :::
-### ¿Cuánto exagera?
+:::
+### Diferencia porcentual con la derivada
 Con $n=50$, ¿en qué porcentaje se pasa la derivada?
 :::respuesta 2
-Correcto. Con muestras de verdad, casi no se nota.
+Correcto. Con muestras del tamaño usual, casi no se nota.
 :::
 :::si 0.02
 En porcentaje.
@@ -92,7 +131,7 @@ $1/n$.
 :::solución
 $1/50=2\,\%$.
 :::
-### Una meta
+### Margen de 4 a 2 puntos
 Con 600 encuestas el margen es de 4 puntos. ¿Cuántas hacen falta para bajarlo a 2?
 :::respuesta 2400
 Correcto.
@@ -106,26 +145,26 @@ A la mitad, el cuádruple.
 :::solución
 $4\cdot600=2400$.
 :::
-### ¿Dónde pones la siguiente?
+### Zona para la siguiente entrevista
 Tienes 10 entrevistas en la costa y 40 en la sierra, dos zonas de igual tamaño e igual desviación. ¿Dónde baja más el error la siguiente?
 :::opciones
 - En la costa :: Correcto. Ahorra según 1/110, contra 1/1640: quince veces más.
-- En la sierra, porque ahí ya hay equipo :: Eso habla del costo. En precisión, la sierra ya rinde poco.
+- En la sierra, porque ahí ya hay equipo :: Eso habla del costo. En precisión, en la sierra una entrevista más ya aporta poco.
 - Da igual :: La curva es mucho más empinada con 10 que con 40.
 :::
 :::pista
-¿Dónde está más empinada la curva?
+¿En qué zona es más empinada la curva?
 :::
 :::solución
 En la costa.
 :::
-### El último sol
-Tu jefe pide agregar 300 encuestas a una de 1500. ¿Qué le muestras?
+### Ampliación de 1500 a 1800
+Te piden agregar 300 encuestas a una de 1500. ¿Qué le muestras?
 :::pista
 Compara el margen antes y después.
 :::
 :::solución
-El margen pasa de $98/\sqrt{1500}=2.53$ a $98/\sqrt{1800}=2.31$ puntos. Son 0.2 puntos por 300 entrevistas. Si la tasa de respuesta es baja, ese dinero rinde más en revisitas, que atacan un sesgo que el margen no muestra.
+El margen pasa de $98/\sqrt{1500}=2.53$ a $98/\sqrt{1800}=2.31$ puntos. Son 0.2 puntos por 300 entrevistas. Si la tasa de respuesta es baja, ese dinero rinde más en revisitas, porque reducen un sesgo que el margen no muestra.
 :::
 
 ## Cuándo no vale
@@ -144,12 +183,17 @@ ee(c(100, 400, 900)) - ee(c(200, 500, 1000))   # 0.26, 0.05, 0.015
 ```
 
 ## Para el informe
-"Agregar 300 entrevistas reduciría el margen de 2.5 a 2.3 puntos. Se recomienda usar esos recursos en segundas visitas."
+:::anota
+"{1:Agregar 300 entrevistas} reduciría el margen {2:de 2.5 a 2.3 puntos}.
+1 arriba | lo que cuesta
+2 abajo | lo que se gana, junto a lo que cuesta
+:::
+Se recomienda usar esos recursos en segundas visitas."
 
 ## Dónde leerlo
 @lohr(2.7) trata el tamaño de la muestra y qué se gana al agrandarla.
 
 ## Explícalo sin mirar
 1. Por qué la derivada no es lo que cambia con una unidad más.
-1. Por qué exagera en esta curva.
+1. Por qué la derivada da un valor mayor en esta curva.
 1. Qué pasa al duplicar la muestra.
