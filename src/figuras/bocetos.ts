@@ -44,4 +44,27 @@ const residuos = (w: number, q: number[]) => {
   return lienzo(w, H, "Cada punto es una comunidad. La recta sale del origen y los trazos cortos son lo que cada una se aparta de ella.", d);
 };
 
-export const bocetos: Record<string, (w: number, datos: number[]) => string> = { cuadrados, calles, residuos };
+/** Efecto de diseño de una persona: ella sola vale 1 y cada compañero agrega su parecido. Todo en áreas. */
+const companeros = (w: number, [b, rho]: number[]) => {
+  const corta = w < 560, L = corta ? 92 : 120, l = L * Math.sqrt(rho), col = corta ? 5 : 7, x0 = corta ? 14 : 60, x1 = x0 + L + (corta ? 44 : 70), y0 = 66, filas = Math.ceil((b - 1) / col), H0 = Math.max(L, filas * (l + 6)), total = 1 + (b - 1) * rho;
+  let d = rec(x0, y0, L, L, C.muestra, filete) + txt(x0 + L / 2, y0 + L / 2 + 8, "1", { a: "middle", t: 26, lectura: true, color: "#fff" }) + txt((x0 + L + x1) / 2, y0 + L / 2 + 8, "+", { a: "middle", t: 26, color: "currentColor", lectura: true });
+  for (let i = 0; i < b - 1; i++) d += rec(x1 + (i % col) * (l + 6), y0 + Math.floor(i / col) * (l + 6), l, l, "var(--marcador)", 'stroke="currentColor" stroke-width="2"');
+  const xf = x1 + col * (l + 6);
+  d += apunta([corta ? 2 : x0 - 20, 18], [x0 + L / 2, y0 - 6], corta ? ["ella sola"] : ["lo que varía ella sola"], { a: "start" }) + apunta([corta ? w - 2 : xf - 60, 18], [x1 + 2.5 * (l + 6), y0 - 6], [corta ? `${b - 1} vecinos, ${num(rho)}` : `sus ${b - 1} compañeros: cada uno agrega ${num(rho)}`], { a: corta ? "end" : "middle" });
+  const base = y0 + H0;
+  d += apunta([corta ? w / 2 : (x0 + xf) / 2, base + 62], [x1 + (l + 6) * 1.5, base + 8], [`área total: 1 + ${b - 1} × ${num(rho)} = ${num(total)}`, "eso es el efecto de diseño"], { debajo: true });
+  return lienzo(w, base + 92, "Un cuadrado grande que vale uno y muchos chicos, uno por compañero. El área de todos es el efecto de diseño.", d);
+};
+
+/** Aulas puestas en fila: un punto al azar cae más seguido en la grande. */
+const enFila = (w: number, m: number[]) => {
+  const corta = w < 560, W = Math.min(w, 640), M = suma(m), a = 74, h = 44, X = (v: number) => 2 + (v / M) * (W - 4);
+  let d = "", x = 0;
+  const k = 1, lugar = m[0] + m[k] * 0.55;
+  m.forEach((v, i) => { d += rec(X(x), a, X(x + v) - X(x), h, i === k ? C.muestra : C.poblacion, filete) + txt((X(x) + X(x + v)) / 2, a + 29, v, { a: "middle", t: 18, w: 600, color: i === k ? "#fff" : C.tinta }); x += v; });
+  d += apunta([X(lugar) + (corta ? 0 : 90), 18], [X(lugar), a - 5], corta ? ["cae aquí: sale la de 30"] : ["el punto cae aquí: sale el aula de 30"]);
+  d += apunta([4, a + h + 54], [X(m[0] * 0.5), a + h + 6], corta ? ["la más larga:", "sale más"] : ["la de 40 es la más larga:", "le caen 40 de cada 100 puntos"], { a: "start", debajo: true }) + apunta([W - 4, a + h + 54], [X(M - m[m.length - 1] * 0.5), a + h + 6], corta ? ["la de 10,", "casi nunca"] : ["a la de 10 le caen", "10 de cada 100"], { a: "end", debajo: true });
+  return lienzo(w, a + h + 84, "Cuatro aulas en fila, cada una tan larga como sus alumnos. Un punto al azar cae más seguido en la más larga.", d);
+};
+
+export const bocetos: Record<string, (w: number, datos: number[]) => string> = { cuadrados, calles, residuos, companeros, fila: enFila };

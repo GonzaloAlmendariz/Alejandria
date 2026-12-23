@@ -169,7 +169,7 @@ export const mismoPeso: Figura = (c) => {
   const pinta = () => {
     ciudad.pon(F[que](azar(7)));
     const r = azar(11), v = [...Array(600)].map(() => media(F[que](r).map((i) => GASTO[i]))), W = s.ancho(), H = 226, lo = 8, hi = 36, X = (x: number) => ((x - lo) / (hi - lo)) * W, ee = { simple: 0.85, distritos: 0.48, salto: 0.6, manzanas: 3.8 }[que]!;
-    s.pon(W, H, `<g transform="translate(0 46)">${montana(v, { w: W, h: H - 46, lo, hi, casillas: Math.round(W / 7), minimo: 60 })}</g>` + lin([0, H - 28], [W, H - 28]) + real([X(MU), 64], [X(MU), H - 28], 3) + apunta([4, 18], [X(MU) - 8, 72], ["el promedio real"], { a: "start" }) + apunta([W - 4, 18], [X(MU + ee * 1.3) + 4, H - 60], W < 560 ? ["lo que se abre", "es el error"] : ["cuánto se abre la montaña:", "eso es el error"], { a: "end", curva: -0.1 }) + [10, 15, 20, 25, 30, 35].map((x) => txt(X(x), H - 8, x, { a: "middle" })).join(""));
+    s.pon(W, H, `<g transform="translate(0 46)">${montana(v, { w: W, h: H - 46, lo, hi, casillas: Math.round(W / 7), minimo: 60 })}</g>` + lin([0, H - 28], [W, H - 28]) + real([X(MU), 64], [X(MU), H - 28], 3) + apunta([4, 18], [X(MU) - 8, 72], ["el promedio real"], { a: "start", curva: 0.08 }) + apunta([W - 4, 18], [X(MU + ee * 1.3) + 4, H - 60], W < 560 ? ["lo que se abre", "es el error"] : ["cuánto se abre la montaña:", "eso es el error"], { a: "end", curva: -0.1 }) + [10, 15, 20, 25, 30, 35].map((x) => txt(X(x), H - 8, x, { a: "middle" })).join(""));
     nota.textContent = `Cada hogar tuvo 1 posibilidad de 9 y pesa 9. El error estándar es ${fijo(ee, 2)}. El peso no sabe cómo elegiste.`;
   };
   c.dibuja(pinta);

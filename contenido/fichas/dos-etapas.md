@@ -4,7 +4,11 @@ simbolos: [PPS, PPT]
 alias: [bietápico, dos etapas, muestreo bietápico, probabilidad proporcional al tamaño, PPT, PPS, proporcional al tamaño, two-stage sampling, multietápico, muestra autoponderada, self-weighting, medida de tamaño]
 preguntas: ["Sorteé aulas según su tamaño, ¿tengo que ponderar?", "¿Cómo sorteo colegios y luego alumnos?", "¿Qué es una muestra autoponderada?"]
 respuesta: "Sorteas grupos dándole más opciones al más grande, y en cada uno eliges el mismo número de personas. Las dos cosas se cancelan y todos pesan igual."
-formula: '\pi_i=\underbrace{\frac{c\,M_g}M}_{\text{grupo}}\cdot\underbrace{\frac b{M_g}}_{\text{persona}}=\frac{cb}M'
+formula: |
+  $$\pi_i=\n{1}{\frac{c\,M_g}M}\cdot\n{2}{\frac b{M_g}}=\n{3}{\frac{cb}M}$$
+  1 arriba | que salga su aula: la grande sale más
+  2 abajo | que salga él: en la grande hay más competencia
+  3 arriba | $M_g$ se fue: todos igual
 figura: dos-etapas
 calculadora: dos-etapas
 apuesta:
@@ -17,6 +21,13 @@ confunde:
 ---
 ## Notación
 Cuatro aulas de 40, 30, 20 y 10 alumnos. Se elige una, y en ella a 5 alumnos.
+:::anota
+$$\n{1}{p}_{\n{2}{g}}=\frac{\n{3}{M_g}}{\n{4}{M}}$$
+1 arriba | probabilidad de que salga
+2 abajo | qué aula
+3 arriba | los alumnos de esa aula
+4 abajo | los de todas
+:::
 - $M_g$ | **El tamaño del grupo $g$.** | $40,30,20,10$
 - $M=\sum_gM_g$ | **El total de personas.** | $100$
 - $c,\;b$ | **Grupos que eliges y personas en cada uno.** | $1$ y $5$
@@ -27,6 +38,9 @@ Cuatro aulas de 40, 30, 20 y 10 alumnos. Se elige una, y en ella a 5 alumnos.
 - $\bar y$ | **El promedio de todas tus encuestas.** |
 
 ## Definición y supuestos
+Pon a los 100 alumnos en fila, aula por aula, y señala un punto al azar. El aula donde cae es la que sale:
+:::boceto fila 40 30 20 10
+
 **Dos etapas:** primero se sortean grupos y después personas dentro de los que salieron. **Proporcional al tamaño:** la probabilidad de un grupo es proporcional a $M_g$.
 
 Para (b) y (c) se supone que:
@@ -38,46 +52,78 @@ En la práctica se sortea sin reposición. Si visitas pocos grupos de muchos, la
 
 ## Teorema
 ### a. Todos pesan igual
-$$\pi_i=\frac{c\,M_g}M\cdot\frac b{M_g}=\frac{cb}M$$
+:::anota
+$$\pi_i=\frac{c\,\n{1}{M_g}}M\cdot\frac b{\n{2}{M_g}}=\frac{cb}M$$
+1 arriba | un aula del doble sale el doble
+2 abajo | y adentro te toca la mitad
+:::
 ### b. El promedio simple es insesgado
-$$E(\bar y)=\bar y_{\mathcal U}$$
+:::anota
+$$E(\n{1}{\bar y})=\n{2}{\bar y_{\mathcal U}}$$
+1 arriba | el promedio de tus encuestas, sin pesos
+2 abajo | el de todos los alumnos
+:::
 ### c. Las dos fuentes de error
-$$V(\bar y)=\frac1c\Bigl[V_1+V_2\Bigr]$$
+:::anota
+$$V(\bar y)=\n{1}{\frac1c}\Bigl[\n{2}{V_1}+\n{3}{V_2}\Bigr]$$
+1 arriba | más aulas bajan todo
+2 abajo | qué aulas te tocaron
+3 arriba | qué alumnos te tocaron adentro
+:::
 $V_1=\sum_gp_g(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2$ viene de qué grupos salen, y $V_2=\sum_gp_g\bigl(1-\tfrac b{M_g}\bigr)\tfrac{S_g^2}b$, de qué personas.
 
 ## Demostración
 ### 1. El tamaño se cancela
-En $c$ extracciones, el número esperado de veces que sale el grupo es $cM_g/M$. Si sale, cada persona entra con $b/M_g$. Al multiplicar, $M_g$ se va. **Queda probado (a).** Sin reposición es la probabilidad de inclusión, si ningún $cM_g/M$ pasa de 1.
+En $c$ extracciones, el número esperado de veces que sale el grupo es $cM_g/M$. Si sale, cada persona entra con $b/M_g$. Al multiplicar, $M_g$ se va:
+:::anota
+$$\n{1}{\frac{40}{100}\cdot\frac5{40}}=0.05=\n{2}{\frac{10}{100}\cdot\frac5{10}}$$
+1 arriba | aula de 40: sale mucho, pero elige a 5 de 40
+2 abajo | aula de 10: sale poco, pero elige a la mitad
+:::
+**Queda probado (a).** Sin reposición es la probabilidad de inclusión, si ningún $cM_g/M$ pasa de 1.
 :::usa inclusion
 Dos etapas: se multiplican las probabilidades.
 :::
-:::cuenta Con las cuatro aulas
-$\tfrac{40}{100}\cdot\tfrac5{40}=0.05$ y $\tfrac{10}{100}\cdot\tfrac5{10}=0.05$.
-:::
+
 ### 2. Una sola extracción
 Sea $G$ el grupo que sale. Dentro de él tienes una muestra simple, así que $E(\bar y_G\mid G=g)=\bar y_{\mathcal Ug}$. Promedia sobre los grupos con sus probabilidades:
-$$E(\bar y_G)=\sum_g\frac{M_g}M\,\bar y_{\mathcal Ug}=\bar y_{\mathcal U}$$
+:::anota
+$$E(\bar y_G)=\sum_g\n{1}{\frac{M_g}M}\,\n{2}{\bar y_{\mathcal Ug}}=\n{3}{\bar y_{\mathcal U}}$$
+1 arriba | qué tan seguido sale el aula: según sus alumnos
+2 abajo | lo que esperas si sale esa
+3 arriba | cada aula pesa lo que mide
+:::
 $\bar y$ es el promedio de $c$ extracciones con esa misma esperanza. **Queda probado (b).**
 :::usa promedio-grupo
 El promedio de los promedios condicionales, con sus pesos, es el promedio total.
 :::
 ### 3. Partir la varianza
 La varianza de $\bar y_G$ es la de los promedios condicionales más el promedio de las varianzas condicionales:
-$$V(\bar y_G)=\underbrace{\sum_gp_g(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2}_{\text{qué grupo}}+\underbrace{\sum_gp_g\Bigl(1-\frac b{M_g}\Bigr)\frac{S_g^2}b}_{\text{qué personas}}$$
+:::anota
+$$V(\bar y_G)=\n{1}{\sum_gp_g(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2}+\n{2}{\sum_gp_g\Bigl(1-\frac b{M_g}\Bigr)\frac{S_g^2}b}$$
+1 arriba | $V_1$, qué aula sale: aquí no hay ninguna $b$
+2 abajo | $V_2$, qué alumnos salen: baja si encuestas a más en cada aula
+:::
 :::usa entre-dentro
 $V(Y)=V[E(Y\mid G)]+E[V(Y\mid G)]$.
 :::
 ### 4. Promediar extracciones
 Las $c$ extracciones son independientes y tienen la misma varianza. La de su promedio es esa entre $c$. **Queda probado (c).**
 :::nota Qué se puede bajar
-$b$ solo aparece en el segundo sumando. Encuestar a más personas por grupo no toca el primero. Para bajar todo hacen falta más grupos.
+Encuestar a más personas por grupo no toca el primer sumando. Para bajar todo hacen falta más grupos.
 :::
 
 ## Un ejemplo resuelto
 **El error que más importa.** En las aulas de 40, 30, 20 y 10 dicen que sí el 40, 50, 60 y 70 %. El valor real es 50 %.
 
 Sorteas según tamaño y encuestas al aula completa. Al juntar a todos los alumnos de muchas repeticiones, el aula $g$ aporta en proporción a $p_gM_g$, es decir, a $M_g^2$:
-$$\frac{1600\cdot40+900\cdot50+400\cdot60+100\cdot70}{1600+900+400+100}=\frac{140\,000}{3000}\approx46.7\,\%$$
+:::anota
+$$\frac{\n{1}{1600}\cdot\n{2}{40}+900\cdot50+400\cdot60+\n{3}{100}\cdot70}{1600+900+400+100}\approx\n{4}{46.7}\,\%$$
+1 arriba | 40 por 40: sale más y trae más
+2 abajo | el 40 % que dice que sí en esa aula
+3 arriba | 10 por 10: casi no cuenta
+4 abajo | el real es 50
+:::
 Las aulas grandes, que aquí opinan peor, pesan de más.
 
 **Dos arreglos.** Usa los pesos, que son proporcionales a $1/M_g$. O promedia los porcentajes de las aulas sin mirar cuántos alumnos trajeron: es lo mismo.
@@ -98,7 +144,13 @@ Esa es la de salir dentro de su aula, 5/20. Falta la probabilidad del aula.
 $2\cdot\tfrac{20}{100}\cdot\tfrac5{20}$.
 :::
 :::solución
-$0.40\cdot0.25=0.10$. Su peso es 10.
+:::anota
+$$\n{1}{2}\cdot\n{2}{\frac{20}{100}}\cdot\n{3}{\frac5{20}}=0.10$$
+1 arriba | dos aulas
+2 abajo | que salga la suya
+3 arriba | que salga él adentro
+:::
+Su peso es 10.
 :::
 ### El registro estaba viejo
 La lista decía 40 alumnos y al llegar hay 32. Sorteaste 10 aulas de una población de 2000 alumnos según la lista, y eliges 8 en esta aula. ¿Cuánto pesa cada uno?
@@ -112,7 +164,12 @@ Usaste el tamaño de la lista en las dos etapas. Dentro del aula cuentan los 32 
 El aula salió con el dato viejo. Los alumnos salen con el real.
 :::
 :::solución
-$\pi=\dfrac{10\cdot40}{2000}\cdot\dfrac8{32}=0.2\cdot0.25=0.05$. El peso es 20.
+:::anota
+$$\pi=\frac{10\cdot\n{1}{40}}{2000}\cdot\frac8{\n{2}{32}}=0.2\cdot0.25=0.05$$
+1 arriba | el de la lista: con ese se sorteó
+2 abajo | los que encontraste: entre esos elegiste
+:::
+El peso es 20.
 :::
 ### ¿Cuál no necesita pesos?
 ¿Cuál de estos diseños puede analizarse sin ponderar?
@@ -142,7 +199,12 @@ Ese es el valor con 10 aulas.
 $(40+60)/20$.
 :::
 :::solución
-$100/20=5$. Duplicar alumnos en vez de aulas cuesta las mismas encuestas y deja la varianza cerca de 7.
+:::anota
+$$\n{1}{\frac{40+60}{20}}=5\qquad\n{2}{\frac{40+60/2}{10}}=7$$
+1 arriba | el doble de aulas: baja todo
+2 abajo | el doble de alumnos: solo baja el 60
+:::
+Duplicar alumnos en vez de aulas cuesta las mismas encuestas y deja la varianza cerca de 7.
 :::
 ### Promediar promedios
 Demuestra que, con aulas sorteadas según tamaño y encuestadas completas, la media ponderada con pesos proporcionales a $1/M_g$ es el promedio simple de los promedios de aula.
@@ -158,6 +220,12 @@ $\sum_{g}\sum_{i\in g}\tfrac1{M_g}y_i=\sum_g\bar y_g$, porque la suma de los $M_
 - **Si la medida de tamaño es vieja,** los pesos dejan de ser iguales y hay que calcularlos.
 - **Todos pesan igual, pero no es una muestra simple.** El error sigue siendo el de los conglomerados.
 
+:::anota
+$$\frac{c\,M_g}M=\frac{10\cdot\n{1}{300}}{2000}=\n{2}{1.5}$$
+1 arriba | un grupo enorme
+2 abajo | no hay probabilidades mayores que 1: entra seguro
+:::
+
 ## En R
 ```r
 M <- c(40, 30, 20, 10); p <- c(40, 50, 60, 70)
@@ -169,7 +237,11 @@ d <- svydesign(ids = ~aula, strata = ~facultad, weights = ~peso, data = base)
 ```
 
 ## Para el informe
-"Muestra bietápica: aulas con probabilidad proporcional al número de matriculados y diez alumnos por aula con sorteo simple. La muestra es autoponderada."
+:::anota
+"Muestra bietápica: aulas con {1:probabilidad proporcional al número de matriculados} y diez alumnos por aula con sorteo simple. La muestra es {2:autoponderada}."
+1 arriba | el aula del doble sale el doble
+2 abajo | todos pesan igual: no hace falta ponderar
+:::
 
 ## Dónde leerlo
 @lohr(5.3) trata las dos etapas con grupos sorteados por igual. @lohr(6.2) y @lohr(6.3), las probabilidades proporcionales al tamaño.

@@ -4,7 +4,12 @@ simbolos: [deff, deft, EDIS, "n_ef"]
 alias: [efecto de diseño, efecto del diseño, DEFF, DEFT, EDIS, tamaño efectivo, design effect, moulton]
 preguntas: ["¿Cuántas encuestas valen las mías?", "¿Por qué el margen de la ficha técnica puede estar mal?", "¿Cómo uso el EDIS de la ENDES?"]
 respuesta: "Es cuántas veces cambia la varianza por elegir la muestra como la elegiste, en vez de sortearla simple con la misma cantidad de entrevistas."
-formula: '\text{deff}=1+(b-1)\,\text{ICC}'
+formula: |
+  $$\n{1}{\text{deff}}=\n{2}{1}+\n{3}{(b-1)}\,\n{4}{\text{ICC}}$$
+  1 arriba | por cuánto se multiplica la varianza
+  2 abajo | tú, contigo mismo
+  3 arriba | los vecinos tuyos que también entrevistaron
+  4 abajo | cuánto se parece cada uno a ti
 figura: cuantas-valen
 calculadora: deff
 ejercicios: [c02-deff-12]
@@ -17,6 +22,14 @@ confunde:
   - [desiguales, "Es solo la parte que viene de los pesos."]
 ---
 ## Notación
+Las cuatro casas en dos manzanas, como en la ficha de [[icc|correlación intraclase]]. Visitas una manzana.
+:::anota
+$$\n{1}{n}=\n{2}{c}\,\n{3}{b}$$
+1 arriba | todas tus entrevistas
+2 abajo | cuántas manzanas visitas
+3 arriba | cuántas haces en cada una
+:::
+
 - $c,\;b$ | **Grupos que visitas y entrevistas en cada uno.** $n=cb$. | $1$ y $2$
 - $C,\;B$ | **Grupos que hay y tamaño de cada uno.** $N=CB$. | $2$ y $2$
 - $\rho$ | **La ICC,** la correlación entre dos del mismo grupo. | $0.6$
@@ -25,7 +38,12 @@ confunde:
 - $n_{\text{ef}}=n/\text{deff}$ | **Muestra efectiva.** | $0.83$
 
 ## Definición y supuestos
-$$\text{deff}=\frac{V(\text{estimador con tu diseño})}{V(\text{estimador con muestra simple del mismo tamaño})}$$
+:::anota
+$$\text{deff}=\frac{\n{1}{V(\text{estimador con tu diseño})}}{\n{2}{V(\text{estimador con muestra simple del mismo tamaño})}}$$
+1 arriba | cuánto se mueve tu resultado
+2 abajo | cuánto se movería sorteando persona por persona
+lee | cuántas veces más varía tu encuesta que una sorteada simple con la misma cantidad de gente.
+:::
 Puede ser menor que 1: con estratos por distrito, en la Ciudad es 0.32.
 
 Para la fórmula corta de (b) se supone que:
@@ -36,24 +54,45 @@ Para la fórmula corta de (b) se supone que:
 
 ## Teorema
 ### a. Manzanas completas, sin aproximar
-$$\text{deff}=\frac{N-1}{N-B}\,[1+(B-1)\rho]$$
+:::anota
+$$\text{deff}=\n{1}{\frac{N-1}{N-B}}\,[1+\n{2}{(B-1)\rho}]$$
+1 arriba | casi 1 si hay muchas manzanas
+2 abajo | el parecido con todos los vecinos
+:::
 ### b. Una muestra en cada manzana
-$$\text{deff}=1+(b-1)\rho$$
+:::anota
+$$\text{deff}=1+\n{1}{(b-1)}\,\n{2}{\rho}$$
+1 arriba | solo los vecinos que entrevistas
+2 abajo | la ICC: cuánto se parecen
+:::
 ### c. Lo que vale tu muestra
-$$n_{\text{ef}}=\frac{cb}{1+(b-1)\rho}<\frac c\rho$$
+:::anota
+$$\n{1}{n_{\text{ef}}}=\frac{cb}{1+(b-1)\rho}<\n{2}{\frac c\rho}$$
+1 abajo | cuántas entrevistas sueltas valen las tuyas
+2 arriba | el techo: aquí ya no está $b$
+:::
 La desigualdad vale si $0<\rho<1$. Por más que alargues cada punto, no pasas de $c/\rho$.
 
 ## Demostración
 ### 1. Las dos varianzas, con manzanas completas
 Con $c$ manzanas de $C$, la fracción que visitas es la misma que con $cB$ hogares de $CB$: $f=c/C$. Entonces
-$$V_{\text{cong}}=(1-f)\frac{S_b^2}c,\qquad V_{\text{simple}}=(1-f)\frac{S^2}{cB}$$
+:::anota
+$$V_{\text{cong}}=\n{1}{(1-f)}\frac{S_b^2}{\n{2}{c}},\qquad V_{\text{simple}}=(1-f)\frac{S^2}{\n{3}{cB}}$$
+1 arriba | es la misma en las dos: se cancela
+2 abajo | manzanas visitadas
+3 abajo | hogares visitados
+:::
 y el cociente es $\text{deff}=B\,S_b^2/S^2$.
 :::usa conglomerados
 Con manzanas completas se trabaja con un número por manzana.
 :::
 ### 2. Meter la correlación
-$S_b^2=\dfrac{\text{SC}_{\text{entre}}}{B(C-1)}$ y $S^2=\dfrac{\text{SC}_{\text{total}}}{N-1}$. Al dividir,
-$$\text{deff}=\frac{N-1}{C-1}\cdot\frac{\text{SC}_{\text{entre}}}{\text{SC}_{\text{total}}}=\frac{N-1}{C-1}\cdot\frac{1+(B-1)\rho}B$$
+$S_b^2=\dfrac{\text{SC}_{\text{entre}}}{B(C-1)}$ y $S^2=\dfrac{\text{SC}_{\text{total}}}{N-1}$. Al dividir, la $B$ de adelante se cancela con la de $S_b^2$:
+:::anota
+$$\text{deff}=\frac{N-1}{C-1}\cdot\n{1}{\frac{\text{SC}_{\text{entre}}}{\text{SC}_{\text{total}}}}=\frac{N-1}{C-1}\cdot\n{2}{\frac{1+(B-1)\rho}B}$$
+1 arriba | la parte que es diferencia entre manzanas
+2 abajo | lo mismo, escrito con la ICC
+:::
 Y $B(C-1)=N-B$. **Queda probado (a).** Si hay muchas manzanas, el primer factor es casi 1.
 :::usa icc
 La parte (c) de esa ficha.
@@ -62,9 +101,17 @@ La parte (c) de esa ficha.
 $\tfrac32\cdot[1+0.6]=2.4$. Con una manzana, los promedios posibles son 3 y 7: varianza 4. Con dos casas al azar era $\tfrac53$. Y $4\div\tfrac53=2.4$.
 :::
 ### 3. Una muestra en cada manzana
-El promedio es la suma de $n=cb$ datos entre $n$. La varianza de una suma junta las varianzas y las covarianzas de todas las parejas. Cada dato tiene varianza $\sigma^2$. Con cada uno de sus $b-1$ compañeros, la covarianza es $\rho\sigma^2$; con los demás, cero:
-$$V(\bar y)=\frac1{n^2}\bigl[n\sigma^2+n(b-1)\rho\sigma^2\bigr]=\frac{\sigma^2}n\,[1+(b-1)\rho]$$
-La simple es $\sigma^2/n$. **Queda probado (b).**
+La varianza de una suma junta lo que varía cada dato y lo que varía junto con los demás. Dibujado para una persona, con 20 entrevistas por manzana y un parecido de 0.10:
+:::boceto companeros 20 0.1
+
+En símbolos, para los $n=cb$ datos:
+:::anota
+$$\begin{aligned}V(\bar y)&=\frac1{n^2}\bigl[\n{1}{n\sigma^2}+\n{2}{n(b-1)\rho\sigma^2}\bigr]\\[18pt]&=\n{3}{\frac{\sigma^2}n}\,[1+(b-1)\rho]\end{aligned}$$
+1 arriba | cada persona, por sí sola
+2 derecha | cada persona con sus $b-1$ compañeros; con los demás, cero
+3 abajo | sacas esto de los dos: es la varianza simple
+:::
+**Queda probado (b).**
 :::usa covarianza
 La varianza de una suma incluye dos veces la covarianza de cada pareja, una por cada orden.
 :::
@@ -72,7 +119,14 @@ La varianza de una suma incluye dos veces la covarianza de cada pareja, una por 
 Cada persona aporta 1 de su propia varianza y $\rho$ por cada compañero. Con 19 compañeros, un $\rho$ de 0.10 ya pesa 1.9.
 :::
 ### 4. El techo
-$n_{\text{ef}}=n/\text{deff}=cb/(1+(b-1)\rho)$. Compara con $c/\rho$ multiplicando en cruz: hay que ver que $b\rho<1-\rho+b\rho$. Eso es $\rho<1$, que se cumple. **Queda probado (c).**
+Compara $\tfrac{cb}{1+(b-1)\rho}$ con $\tfrac c\rho$ multiplicando en cruz:
+:::anota
+$$\n{1}{b\rho}<1-\rho+\n{2}{b\rho}\;\Rightarrow\;\n{3}{\rho<1}$$
+1 arriba | está a los dos lados
+2 abajo | se quita
+3 arriba | siempre se cumple, salvo vecinos idénticos
+:::
+**Queda probado (c).**
 :::cuenta Un punto larguísimo
 Con 60 puntos y $\rho=0.10$, ni con mil entrevistas en cada uno pasas de valer 600.
 :::
@@ -86,7 +140,15 @@ Las mismas 1200 entrevistas, con $\rho=0.10$ y un porcentaje cercano al 50 %:
 | 120 puntos de 10 | 1.9 | 632 | ±3.9 |
 | 60 puntos de 20 | 2.9 | 414 | ±4.8 |
 
-Una ficha técnica que informa ±2.8 en el tercer caso promete más de lo que tiene.
+La última fila, paso por paso:
+:::anota
+$$1+\n{1}{19}\cdot0.10=2.9\qquad\frac{1200}{2.9}\approx\n{2}{414}\qquad\frac{\n{3}{98}}{\sqrt{414}}\approx4.8$$
+1 arriba | los otros 19 de su punto
+2 abajo | las entrevistas que de verdad valen
+3 arriba | 1.96 por 50, en puntos
+:::
+
+Una ficha técnica que informa ±2.8 en ese caso promete más de lo que tiene.
 :::nota Cuidado con el EDIS
 La ENDES publica un "efecto del diseño (EDIS)" que es un cociente de **errores estándar**, o sea el deft. Para la muestra efectiva hay que elevarlo al cuadrado. En la zona urbana de 2016, anemia en niños tiene 13 664 casos y EDIS de 1.399: valen $13\,664/1.399^2\approx6981$, no 9767.
 :::
@@ -107,7 +169,11 @@ Eso es $10\cdot0.20$. Son 9 compañeros, y falta sumar el 1 de la propia varianz
 ¿Cuántos compañeros tiene cada persona?
 :::
 :::solución
-$1+(10-1)\cdot0.20=2.8$.
+:::anota
+$$1+\n{1}{(10-1)}\cdot\n{2}{0.20}=2.8$$
+1 arriba | sus compañeros, sin contarse
+2 abajo | lo que se parece a cada uno
+:::
 :::
 ### Lee una tabla ajena
 Una tabla publica un efecto de diseño de 2 y aclara que compara errores estándar. ¿Cuántas entrevistas simples valen 1000 casos?
@@ -124,7 +190,11 @@ Dividiste entre la raíz de 2. Va al revés: hay que elevar al cuadrado.
 Es un deft.
 :::
 :::solución
-$\text{deff}=2^2=4$ y $1000/4=250$.
+:::anota
+$$\text{deff}=\n{1}{2^2}=4\qquad\frac{1000}{\n{2}{4}}=250$$
+1 arriba | de errores estándar a varianzas: al cuadrado
+2 abajo | la muestra se divide entre el de varianzas
+:::
 :::
 ### Escuelas
 En rendimiento escolar, la ICC es 0.40. Encuestas a 50 colegios. ¿Cuántos alumnos efectivos ganas al pasar de 10 a 20 alumnos por colegio?
@@ -138,7 +208,13 @@ Esas son las encuestas nuevas, no lo que valen.
 Calcula $n_{\text{ef}}$ en los dos casos.
 :::
 :::solución
-$500/4.6\approx108.7$ y $1000/8.6\approx116.3$. La diferencia es 7.6. El techo es $50/0.40=125$.
+:::anota
+$$\frac{500}{\n{1}{4.6}}\approx108.7\qquad\frac{1000}{\n{2}{8.6}}\approx116.3\qquad\frac{50}{0.40}=\n{3}{125}$$
+1 abajo | $1+9\cdot0.40$
+2 abajo | $1+19\cdot0.40$: casi el doble, como la muestra
+3 arriba | el techo, por más alumnos que agregues
+:::
+La diferencia es 7.6.
 :::
 ### ¿De quién es el efecto?
 Una colega dice: "mi encuesta tiene un efecto de diseño de 1.5". ¿Qué le falta decir?
@@ -167,6 +243,11 @@ $\rho=(2.9-1)/19=0.10$. Con 8 por punto, $1+7\cdot0.10=1.7$. El efecto de diseñ
 - **Si visitas una parte grande de los grupos,** exagera. En la Ciudad solo hay 36 manzanas.
 - **No se aplica a diferencias dentro del grupo.** Al comparar hombres y mujeres de los mismos barrios, el efecto de diseño puede ser menor que 1: [[rao-scott|Rao-Scott]].
 
+:::anota
+$$V(\bar y_{H}-\bar y_{M})=V(\bar y_H)+V(\bar y_M)-\n{1}{2\operatorname{Cov}(\bar y_H,\bar y_M)}$$
+1 abajo | viven en los mismos barrios: lo que comparten se resta
+:::
+
 ## En R
 ```r
 deff_plan <- function(b, icc) 1 + (b - 1) * icc
@@ -178,7 +259,11 @@ c(deff = deff(r), deft = sqrt(deff(r)))
 ```
 
 ## Para el informe
-"El efecto de diseño de esta estimación es 1.9, por lo que las 1200 entrevistas equivalen a 632 de una muestra aleatoria simple. El margen de error es de ±3.9 puntos."
+:::anota
+"El efecto de diseño {1:de esta estimación} es 1.9, por lo que las 1200 entrevistas {2:equivalen a 632} de una muestra aleatoria simple. El margen de error es de ±3.9 puntos."
+1 arriba | de esta, no de la encuesta: cada variable tiene el suyo
+2 abajo | 1200 entre 1.9
+:::
 
 ## Dónde leerlo
 @lohr(7.4) lo define y reúne ejemplos. @lohr(5.2) deduce la versión con conglomerados completos.
