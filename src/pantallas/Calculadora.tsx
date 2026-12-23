@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { propios } from "../comun/algebra";
 import { cuantil, fijo, lee, media, Phi, S2, Sxy, tCuantil } from "../comun/numeros";
 
 type Campo = [clave: string, rotulo: string, inicial: string];
@@ -242,6 +243,17 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (x.length < 2 || x.some((v) => !Number.isFinite(v) || v < 0) || !x.some((v) => v > 0)) return "Escribe al menos dos ingresos, sin negativos, separados por comas.";
     const o = [...x].sort((a, b) => a - b), T = o.reduce((a, v) => a + v, 0), n = o.length, G = o.reduce((a, v, i) => a + v * (2 * i + 1 - n), 0) / (n * T), k = Math.floor(n / 2);
     return { valor: fijo(G, 3), dice: `Los ${k} de menos ingreso, de ${n}, tienen ${fijo((100 * o.slice(0, k).reduce((a, v) => a + v, 0)) / T, 1)} % del total. Con muestras chicas se corrige por n/(n − 1): ${fijo((G * n) / (n - 1), 3)}.` };
+  } },
+  propios: { campos: [["a", "Varianza de la primera", "5"], ["d", "Varianza de la segunda", "5"], ["b", "Covarianza", "3"]], hace: ({ a, d, b }) => {
+    if (![a, d, b].every(Number.isFinite)) return "Escribe los tres números.";
+    const { l, v } = propios([[a, b], [b, d]]), T = l[0] + l[1], g = Math.round((Math.atan2(v[0][1], v[0][0]) * 180) / Math.PI);
+    return { valor: `${num(l[0])} y ${num(l[1])}`, dice: `${Math.abs(l[0] - l[1]) < 1e-9 ? "Son iguales: ninguna dirección gana." : `La primera dirección está a ${(g + 180) % 180} grados.`}${l[1] >= -1e-9 && T > 0 ? ` Junta ${fijo((100 * l[0]) / T, 1)} % de la varianza.` : " Uno es negativo: no puede ser una matriz de covarianzas."}` };
+  } },
+  componentes: { campos: [["a", "Correlación entre 1 y 2", "0.6"], ["b", "Entre 1 y 3", "0.3"], ["c", "Entre 2 y 3", "0.3"]], hace: ({ a, b, c }) => {
+    if (![a, b, c].every((x) => x >= -1 && x <= 1)) return "Las correlaciones van de −1 a 1.";
+    const { l, v } = propios([[1, a, b], [a, 1, c], [b, c, 1]]);
+    if (l[2] < -1e-9) return "Esas tres correlaciones no pueden darse a la vez.";
+    return { valor: `${fijo((100 * l[0]) / 3, 0)} %`, dice: `Es la varianza que junta el primer componente. Valores propios: ${l.map((x) => num(x)).join(", ")}. Pesos del índice: ${v[0].map((x) => fijo(x, 2)).join(", ")}.` };
   } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";

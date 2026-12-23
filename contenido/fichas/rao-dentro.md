@@ -1,0 +1,92 @@
+---
+en: Rao-Scott correction, generalized design effects
+simbolos: ["δⱼ"]
+alias: [rao scott por dentro, efectos de diseño generalizados, suma de chi cuadrado, combinación de chi cuadrado, corrección de primer orden, corrección de segundo orden, satterthwaite]
+preguntas: ["¿Por qué la chi cuadrado normal falla en una encuesta con manzanas?"]
+respuesta: "En una tabla grande, el diseño no infla todo por igual. Hay un efecto de diseño por dirección, y son valores propios. Rao-Scott divide entre su promedio."
+formula: 'X^2\approx\delta_1Z_1^2+\dots+\delta_qZ_q^2'
+figura: rao-dentro
+confunde:
+  - [rao-scott, "Allá se ve con dos porcentajes y un solo efecto de diseño. Aquí, con tablas más grandes."]
+---
+## La idea
+La chi cuadrado mide qué tan lejos están las casillas de lo esperado. Con $q$ grados de libertad hay $q$ direcciones en que una tabla se puede alejar.
+
+En una muestra simple, cada dirección tiembla lo mismo: $X^2=Z_1^2+\dots+Z_q^2$, con las $Z$ normales estándar. De ahí sale el corte de siempre.
+
+Con conglomerados, cada dirección tiembla distinto, según cuánto se parecen los vecinos en ella:
+$$X^2\approx\delta_1Z_1^2+\dots+\delta_qZ_q^2$$
+Los $\delta_j$ son los valores propios de la matriz de efectos de diseño.
+
+- **Primer orden:** divide $X^2$ entre $\bar\delta$, el promedio, y usa el corte de siempre. Acierta en el centro, no en la forma.
+- **Segundo orden:** ajusta también los grados de libertad. Es lo que hace `svychisq` por defecto, con una prueba F.
+
+## Demostración
+### Del diseño a una suma de cuadrados
+Junta las desviaciones de la tabla en un vector $\mathbf z$, medido de modo que con muestra simple tendría covarianza $I$. Entonces $X^2=\mathbf z'\mathbf z$. Con el diseño real, su covarianza es otra matriz simétrica, $D$.
+
+Por el teorema espectral, $D$ tiene direcciones perpendiculares $\mathbf v_j$ con valores $\delta_j$. Mide $\mathbf z$ en ellas: $c_j=\mathbf v_j'\mathbf z$. No están correlacionadas, y cada una tiene varianza $\delta_j$. Con muestras grandes son normales, así que $c_j=\sqrt{\delta_j}\,Z_j$, con las $Z_j$ independientes. Girar no cambia el largo:
+$$X^2=\sum c_j^2=\sum\delta_jZ_j^2$$
+**Queda probado.** El promedio de $X^2$ es $\sum\delta_j=q\bar\delta$, porque $E(Z^2)=1$. Al dividir entre $\bar\delta$, el promedio vuelve a ser $q$.
+:::usa espectral
+Una simétrica solo estira, en direcciones perpendiculares.
+:::
+
+## Un ejemplo resuelto
+40 manzanas de 10 personas y tres opciones de voto. Los vecinos se parecen, sobre todo en la primera opción. En una simulación, los efectos de diseño por dirección fueron 2.35 y 1.10.
+
+1. **Corte de siempre,** con 2 grados de libertad: 5.99.
+1. **Falsas alarmas sin corregir:** la probabilidad de que $2.35Z_1^2+1.10Z_2^2$ pase de 5.99 es 17 %, y no 5 %.
+1. **El promedio:** $(2.35+1.10)/2=1.73$.
+1. **Después de dividir:** el corte equivale a 10.3, y la probabilidad baja a 5.5 %.
+
+No queda en 5 % exacto porque las dos direcciones son distintas. Con los $\delta$ iguales, quedaría exacto.
+
+## Problemas
+### El promedio
+Una tabla con 3 grados de libertad tiene efectos de diseño 3, 1.5 y 1.5. El $X^2$ común es 12. ¿Cuánto vale el corregido?
+:::respuesta 6
+Correcto. El corte es 7.81: ya no alcanza.
+:::
+:::si 2
+Se divide entre el promedio, no entre la suma.
+:::
+:::pista
+El promedio es 2.
+:::
+:::solución
+$12/2=6$.
+:::
+### Lo que se espera sin relación
+Con esos mismos efectos de diseño, ¿cuánto vale $X^2$ en promedio si no hay ninguna relación?
+:::respuesta 6
+Correcto. Una muestra simple daría 3.
+:::
+:::si 3
+Eso es sin conglomerados.
+:::
+:::pista
+La suma de los $\delta_j$.
+:::
+:::solución
+$3+1.5+1.5=6$.
+:::
+
+## Cuándo no vale
+- **Los $\delta_j$ se estiman,** y con pocas manzanas se estiman mal.
+- **Si son muy distintos,** el primer orden todavía avisa de más. Usa el segundo.
+- **No arregla casillas vacías** ni esperados muy chicos.
+
+## En R
+```r
+z <- matrix(rnorm(2e5), 2)
+x2 <- 2.35 * z[1, ]^2 + 1.10 * z[2, ]^2
+mean(x2 > qchisq(0.95, 2))           # cerca de 0.17
+mean(x2 / 1.725 > qchisq(0.95, 2))   # cerca de 0.055
+
+library(survey)
+# svychisq(~voto + zona, disenio)    # segundo orden
+```
+
+## De vuelta a Lohr
+@lohr(10.2) presenta las correcciones de primer y segundo orden para tablas.

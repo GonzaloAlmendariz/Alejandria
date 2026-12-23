@@ -1,0 +1,171 @@
+---
+en: principal component analysis, PCA
+simbolos: [PCA, "λ₁/Σλ"]
+alias: [componentes principales, análisis de componentes principales, acp, pca, principal components, índice de riqueza, índice de bienes, índice socioeconómico, wealth index, reducir dimensiones, cargas]
+preguntas: ["¿Cómo se arma un índice de riqueza?", "¿Qué hace un análisis de componentes principales?"]
+respuesta: "Busca la mejor forma de resumir muchas preguntas en un número: la combinación que más diferencia a la gente. Es la primera dirección propia de sus correlaciones."
+formula: '\max_{\lVert\mathbf a\rVert=1}\ \mathbf a^{\prime}S\,\mathbf a=\lambda_1'
+figura: componentes
+calculadora: componentes
+apuesta:
+  p: "Tres preguntas tienen correlación de 0.5 entre todas. ¿Qué parte de la varianza junta un solo número?"
+  o: ["67 %", "50 %", "33 %"]
+  x: "Los valores propios son 2, 0.5 y 0.5. El primero es 2 de 3."
+confunde:
+  - [validez, "Juntar mucha varianza no prueba que el índice mida la riqueza. Eso se argumenta aparte."]
+  - [fiabilidad, "El alfa pregunta si las preguntas van juntas. Aquí se decide cuánto pesa cada una."]
+---
+## Notación
+- $k$ | **Cuántas preguntas** resumes. | 3 bienes del hogar
+- $z_j$ | **La pregunta $j$, estandarizada:** menos su promedio, entre su desviación. |
+- $S$ | **La matriz de correlaciones.** | unos en la diagonal
+- $\mathbf a$ | **Los pesos** de cada pregunta en el índice, con largo 1. | $(0.63,\ 0.63,\ 0.46)$
+- $\mathbf v_j,\ \lambda_j$ | **Direcciones y valores propios** de $S$, de mayor a menor. | $\lambda_1=1.82$
+- $c_1=\mathbf v_1'\mathbf z$ | **El primer componente:** el puntaje de un hogar. | $0.91$
+
+## Definición y supuestos
+El **primer componente principal** es la combinación $\mathbf a'\mathbf z$ con más varianza, entre todas las que tienen $\lVert\mathbf a\rVert=1$. El segundo es la de más varianza entre las perpendiculares al primero, y así sigue.
+
+Sin el límite en el largo no habría máximo: bastaría multiplicar los pesos por mil.
+
+Supuestos: las variables están centradas y, si tienen unidades distintas, estandarizadas. $S$ es simétrica. No se supone nada sobre causas ni sobre qué mide el índice.
+
+## Teorema
+### a. El primero es la primera dirección propia
+$\mathbf a=\mathbf v_1$, y su varianza es $\lambda_1$.
+### b. Los componentes no se repiten
+$$V(c_j)=\lambda_j,\qquad\operatorname{Cov}(c_i,c_j)=0$$
+### c. La varianza se reparte
+$\lambda_1+\dots+\lambda_k$ es la varianza total, que es $k$ si estandarizas. Quedarte con los $m$ primeros deja afuera, en promedio, una distancia al cuadrado de $\lambda_{m+1}+\dots+\lambda_k$ por hogar.
+
+## Demostración
+### 1. Escribir los pesos en las direcciones propias
+Como $S$ es simétrica, tiene $k$ direcciones propias perpendiculares de largo 1. Escribe $\mathbf a=\sum c_j\mathbf v_j$, con $\sum c_j^2=1$. Entonces
+$$V(\mathbf a'\mathbf z)=\mathbf a'S\mathbf a=\sum_j\lambda_jc_j^2\le\lambda_1$$
+con igualdad en $\mathbf a=\mathbf v_1$. Si pides que sea perpendicular a $\mathbf v_1$, entonces $c_1=0$ y el máximo es $\lambda_2$. **Queda probado (a).**
+:::usa espectral
+Ahí se demuestra que esas direcciones existen siempre.
+:::
+### 2. Varianzas y covarianzas
+$$\operatorname{Cov}(c_i,c_j)=\mathbf v_i'S\mathbf v_j=\lambda_j\,\mathbf v_i'\mathbf v_j$$
+Es $\lambda_j$ si $i=j$, y cero si no, porque son perpendiculares. **Queda probado (b).**
+:::usa var-combinacion
+La misma cuenta vale para la covarianza de dos combinaciones.
+:::
+### 3. El total no cambia
+El largo al cuadrado de $\mathbf z$ es $\sum z_j^2$ y también $\sum c_j^2$, porque girar los ejes no cambia los largos. En promedio, el primero da la suma de las varianzas y el segundo, $\sum\lambda_j$.
+### 4. Lo que se pierde
+Al quedarte con $m$ componentes, reemplazas cada hogar por su sombra en ese plano. Lo que falta es $c_{m+1}^2+\dots+c_k^2$, y en promedio, la suma de esos $\lambda$. **Queda probado (c).**
+:::usa proyeccion
+La sombra es el punto del plano más cercano.
+:::
+
+## Un ejemplo resuelto
+Tres bienes: refrigeradora, internet y auto. Los tienen 60 %, 50 % y 20 % de los hogares. Las correlaciones, inventadas:
+$$S=\begin{pmatrix}1&0.6&0.3\\0.6&1&0.3\\0.3&0.3&1\end{pmatrix}$$
+1. **Valores propios:** 1.82, 0.78 y 0.40. Suman 3.
+1. **El primero junta** $1.82/3=61\,\%$.
+1. **Sus pesos:** $0.63$, $0.63$ y $0.46$. El auto pesa menos porque va menos con los otros dos.
+1. **Estandarizar.** Tener refrigeradora es $(1-0.6)/0.490=0.82$, y no tenerla, $-1.22$. Internet: $1$ o $-1$. Auto: $2$ o $-0.5$.
+
+| Hogar | Refrigeradora | Internet | Auto | Puntaje |
+|---|---|---|---|---|
+| 1 | no | no | no | −1.63 |
+| 2 | sí | sí | no | 0.91 |
+| 3 | sí | sí | sí | 2.06 |
+
+Después se ordenan los hogares y se cortan en quintiles. El puntaje no tiene unidades: sirve para ordenar.
+
+## Problemas
+### Cuánto junta
+Los valores propios de cinco preguntas estandarizadas son 2.5, 1, 0.7, 0.5 y 0.3. ¿Qué porcentaje junta el primero?
+:::respuesta 50
+Correcto.
+:::
+:::si 2.5
+Divide entre el total.
+:::
+:::pista
+Suman 5.
+:::
+:::solución
+$2.5/5=50\,\%$.
+:::
+### Todas iguales
+Cuatro preguntas tienen correlación de 0.4 entre todas. El primer valor propio es $1+3\cdot0.4$. ¿Qué porcentaje junta?
+:::respuesta 55
+Correcto. Los pesos son iguales: es casi el promedio simple.
+:::
+:::si 40
+El valor propio es 2.2, y se divide entre 4.
+:::
+:::pista
+$2.2/4$.
+:::
+:::solución
+55 %.
+:::
+### Un puntaje
+Un hogar tiene internet, y no tiene refrigeradora ni auto. Con los pesos del ejemplo, ¿cuál es su puntaje?
+:::respuesta -0.37 0.02
+Correcto.
+:::
+:::si 0.63
+Falta sumar lo que no tiene, que resta.
+:::
+:::pista
+$0.63\cdot(-1.22)+0.63\cdot1+0.46\cdot(-0.5)$.
+:::
+:::solución
+$-0.77+0.63-0.23=-0.37$.
+:::
+### Un bien que tienen casi todos
+El 98 % de los hogares tiene electricidad. ¿Qué haces con esa variable?
+:::opciones
+- Sacarla del índice :: Correcto. Casi no diferencia, y al estandarizarla, no tenerla vale −7 y manda en el puntaje.
+- Darle más peso, porque es importante :: El método pesa lo que diferencia, no lo que importa.
+- Dejarla, no cambia nada :: Estandarizada, un 2 % de hogares queda muy lejos del resto.
+:::
+:::pista
+¿Cuánto vale "no tener" después de estandarizar?
+:::
+:::solución
+Sacarla. Una guía del Programa Mundial de Alimentos usa como corte los bienes que tiene más de 95 % o menos de 5 %.
+:::
+### El campo queda abajo
+Tu índice incluye agua por tubería, cable e internet. Casi todos los quintiles pobres son rurales. ¿Qué revisarías?
+:::pista
+¿El índice mide riqueza o vivir donde hay redes?
+:::
+:::solución
+El primer componente puede estar midiendo urbanización. Un hogar rural con tierras y ganado queda abajo porque ahí no llegan las redes. Se revisa agregando bienes que diferencien en el campo, calculando el índice por separado en cada zona, o comparándolo con el gasto. Es una pregunta de validez, y la varianza no la responde.
+:::
+
+## Cuándo no vale
+- **Se pensó para variables continuas.** Con bienes de sí o no funciona, pero las correlaciones quedan limitadas. Hay versiones que usan correlaciones policóricas.
+- **Más varianza no es más importancia.** Ordena por cuánto diferencia a la gente.
+- **No compara años ni países** si calculas pesos nuevos en cada uno.
+- **En una encuesta con pesos,** las correlaciones se calculan con ellos.
+
+## En R
+```r
+S <- matrix(c(1, .6, .3, .6, 1, .3, .3, .3, 1), 3)
+eigen(S)$values            # 1.82 0.78 0.40
+
+# con datos: siempre scale. = TRUE si las unidades difieren
+pc <- prcomp(bienes, scale. = TRUE)
+summary(pc)
+base$indice <- pc$x[, 1]   # revisa el signo: que más bienes sea más
+```
+
+## Para el informe
+"El índice de riqueza es el primer componente principal de 14 bienes y servicios, estandarizados. Se excluyeron los que tiene más de 95 % o menos de 5 % de los hogares. Reúne 31 % de la varianza."
+
+## Dónde leerlo
+- <a href="https://researchonline.lshtm.ac.uk/id/eprint/10851" target="_blank" rel="noreferrer">Vyas y Kumaranayake, 2006</a>, en inglés: cómo se arma un índice socioeconómico paso a paso.
+- La <a href="https://docs.wfp.org/api/documents/WFP-0000022418/download" target="_blank" rel="noreferrer">guía del Programa Mundial de Alimentos</a>, en inglés, con los cortes de 95 % y 5 %.
+
+## Explícalo sin mirar
+1. Qué se maximiza, y por qué se fija el largo de los pesos.
+1. Qué quiere decir que un componente junte 61 %.
+1. Qué cosas no te dice ese porcentaje.
