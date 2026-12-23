@@ -73,7 +73,7 @@ $$\operatorname{Cov}\bigl(\n{1}{Y-E(Y\mid G)},\,\n{2}{h(G)}\bigr)=0$$
 ### 1. Promediar los promedios
 $E(Y\mid G)$ vale $E(Y\mid G=g)$ con probabilidad $P(G=g)$. Su esperanza es, entonces, la suma con pesos de la figura:
 :::anota
-$$\begin{aligned}&E\bigl[E(Y\mid G)\bigr]\\[4pt]&\quad=\sum_gP(G=g)\n{1}{\sum_yy\,P(Y=y\mid G=g)}\\[16pt]&\quad=\sum_yy\n{2}{\sum_gP(Y=y,\,G=g)}\\[16pt]&\quad=\sum_yy\,\n{3}{P(Y=y)}=E(Y)\end{aligned}$$
+$$\begin{aligned}&E\bigl[E(Y\mid G)\bigr]\\[4pt]&\quad=\sum_gP(G=g)\\[4pt]&\qquad\cdot\n{1}{\sum_yy\,P(Y=y\mid G=g)}\\[16pt]&\quad=\sum_yy\n{2}{\sum_gP(Y=y,\,G=g)}\\[16pt]&\quad=\sum_yy\,\n{3}{P(Y=y)}=E(Y)\end{aligned}$$
 1 derecha | el promedio de un grupo
 2 derecha | juntas a los de todos los grupos
 3 derecha | ya no importa de qué grupo eran

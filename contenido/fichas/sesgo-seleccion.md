@@ -70,7 +70,7 @@ Si $T$ es independiente de $Y(0)$ y de $Y(1)$, lo que ves es $\tau$.
 ### 1. Sumar y restar lo que falta
 En quienes recibieron, $Y=Y(1)$. En los demás, $Y=Y(0)$. Suma y resta $E[Y(0)\mid T=1]$:
 :::anota
-$$\begin{aligned}&E[Y(1)\mid T=1]-E[Y(0)\mid T=0]\\[4pt]&\quad=E[Y(1)\mid T=1]\n{1}{-E[Y(0)\mid T=1]}\\[16pt]&\qquad\n{2}{+E[Y(0)\mid T=1]}-E[Y(0)\mid T=0]\end{aligned}$$
+$$\begin{aligned}&E[Y(1)\mid T=1]-E[Y(0)\mid T=0]\\[4pt]&\quad=E[Y(1)\mid T=1]\n{1}{-E[Y(0)\mid T=1]}\\[16pt]&\quad\n{2}{+E[Y(0)\mid T=1]}-E[Y(0)\mid T=0]\end{aligned}$$
 1 derecha | se resta aquí
 2 derecha | y se vuelve a sumar aquí: no cambia nada
 :::

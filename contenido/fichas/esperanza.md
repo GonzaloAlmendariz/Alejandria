@@ -102,7 +102,7 @@ A y D da 5, y B y C también. En la definición aparecen juntas como $5\cdot\tfr
 :::
 ### 2. Partir la suma
 :::anota
-$$\begin{aligned}E(aX+bY)&=\sum_{\mathcal S}\bigl[\n{1}{aX(\mathcal S)+bY(\mathcal S)}\bigr]P(\mathcal S)\\[16pt]&=\n{2}{a\sum_{\mathcal S}X(\mathcal S)P(\mathcal S)}\\[4pt]&\quad+b\sum_{\mathcal S}Y(\mathcal S)P(\mathcal S)\\[16pt]&=a\n{3}{E(X)}+bE(Y)\end{aligned}$$
+$$\begin{aligned}&E(aX+bY)\\[4pt]&\quad=\sum_{\mathcal S}\bigl[\n{1}{aX(\mathcal S)+bY(\mathcal S)}\bigr]P(\mathcal S)\\[16pt]&\quad=\n{2}{a\sum_{\mathcal S}X(\mathcal S)P(\mathcal S)}\\[4pt]&\qquad+b\sum_{\mathcal S}Y(\mathcal S)P(\mathcal S)\\[16pt]&\quad=a\n{3}{E(X)}+bE(Y)\end{aligned}$$
 1 derecha | lo que vale la combinación en esa muestra
 2 derecha | $a$ es igual en todas las muestras: sale
 3 derecha | la suma del renglón de arriba
