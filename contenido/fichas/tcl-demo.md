@@ -1,0 +1,110 @@
+---
+en: proof of the central limit theorem, Lindeberg swapping
+simbolos: [TCL]
+alias: [demostración del teorema central del límite, demostración del límite central, prueba del tcl, lindeberg, método de reemplazo, berry esseen, condiciones del límite central]
+preguntas: ["¿Por qué funciona el teorema central del límite?"]
+respuesta: "Se cambian los datos, uno por uno, por números normales con igual promedio y varianza. Cada cambio casi no se nota, y la suma de todos tampoco."
+formula: '\frac{\bar X_n-\mu}{\sigma/\sqrt n}\ \to\ N(0,\,1)'
+figura: tcl-demo
+confunde:
+  - [limite-central, "Allá está para qué sirve y cuándo falla. Aquí, por qué es cierto."]
+---
+## La idea
+**Teorema.** $X_1,\dots,X_n$ son independientes, con la misma distribución, promedio $\mu$ y varianza $\sigma^2$ finita. Entonces, para cualquier $z$,
+$$P\Bigl(\frac{\bar X_n-\mu}{\sigma/\sqrt n}\le z\Bigr)\to\Phi(z)$$
+
+Esta demostración pide un poco más: que $E|X|^3$ también sea finito. Es cierto en toda población real, porque nadie tiene un ingreso infinito.
+
+El truco es que una suma de normales independientes ya es normal, sin aproximar nada. Si se pueden cambiar los datos por normales casi sin que se note, la suma tenía que ser casi normal.
+
+## Demostración
+### Preparar
+Estandariza, para que cada $X_i$ tenga promedio 0 y varianza 1. Toma $Z_1,\dots,Z_n$ normales estándar, independientes de todo. Hay que comparar
+$$S=\frac{X_1+\dots+X_n}{\sqrt n}\qquad\text{y}\qquad Z=\frac{Z_1+\dots+Z_n}{\sqrt n}$$
+$Z$ es exactamente normal estándar. Para comparar, usa una función suave $g$ con $|g'''|\le M$, y mira $E\,g(S)$ contra $E\,g(Z)$.
+### Cambiar uno
+Llama $R$ a la suma de los demás, ya dividida entre $\sqrt n$. $R$ no depende de $X_1$ ni de $Z_1$. Por Taylor, con un término más,
+$$g\Bigl(R+\frac{X_1}{\sqrt n}\Bigr)=g(R)+g'(R)\frac{X_1}{\sqrt n}+g''(R)\frac{X_1^2}{2n}+\text{resto}$$
+y el resto no pasa de $\dfrac{M|X_1|^3}{6\,n\sqrt n}$. Con $Z_1$ es igual.
+:::usa taylor
+Con tres derivadas, el resto de la parábola crece con el cubo del paso.
+:::
+Toma esperanzas y resta. Como $X_1$ y $Z_1$ tienen el mismo promedio y la misma varianza, y son independientes de $R$, los tres primeros términos **se cancelan**. Solo quedan los restos:
+$$\bigl|E\,g(\text{con }X_1)-E\,g(\text{con }Z_1)\bigr|\le\frac{M\,(E|X|^3+E|Z|^3)}{6\,n\sqrt n}$$
+### Cambiar todos
+Son $n$ cambios, y cada uno mueve eso a lo más:
+$$|E\,g(S)-E\,g(Z)|\le\frac{M\,(E|X|^3+E|Z|^3)}{6\sqrt n}\to0$$
+### De funciones suaves a probabilidades
+"$S\le z$" vale 1 o 0: es un escalón, y no es suave. Encierra el escalón entre dos rampas suaves, una que baja un poco antes de $z$ y otra que baja un poco después, en un ancho $h$. $P(S\le z)$ queda entre los promedios de las dos rampas. Para cada rampa ya se probó que $S$ y $Z$ dan lo mismo al crecer $n$. Y con $Z$, las dos rampas difieren a lo más en la probabilidad de caer en ese borde, que no pasa de $2h\cdot0.4$. Como $h$ es tan chico como quieras, los límites coinciden. **Queda probado.**
+
+## Un ejemplo resuelto
+Monedas: $X=1$ o $-1$, con igual probabilidad. El promedio es 0 y la varianza, 1. Usa $g=\cos$, con $M=1$.
+
+| $n$ | $E\cos(S)$ | $E\cos(Z)$ | Diferencia | Cota |
+|---|---|---|---|---|
+| 1 | 0.5403 | 0.6065 | 0.0662 | 0.433 |
+| 4 | 0.5931 | 0.6065 | 0.0134 | 0.216 |
+| 100 | 0.6060 | 0.6065 | 0.0005 | 0.043 |
+
+La cota es holgada. Aquí la diferencia baja más rápido porque la moneda es simétrica.
+
+## Problemas
+### ¿Cuánto baja la cota?
+Pasas de 100 a 400 datos. ¿Entre cuánto se divide la cota?
+:::respuesta 2
+Correcto. Va con la raíz.
+:::
+:::si 4
+Hay $\sqrt n$ en el denominador.
+:::
+:::pista
+$\sqrt{400/100}$.
+:::
+:::solución
+2.
+:::
+### Una variable rara
+$X$ vale 1 con probabilidad 0.1 y 0 con 0.9. Estandarizada, su $E|X|^3$ es $\dfrac{0.9^2+0.1^2}{\sqrt{0.09}}$. ¿Cuánto vale?
+:::respuesta 2.733
+Correcto. Con 0.5 sería 1: por eso las proporciones extremas necesitan muestras más grandes.
+:::
+:::si 0.82
+Falta dividir entre la raíz de $p(1-p)$.
+:::
+:::pista
+$0.82/0.3$.
+:::
+:::solución
+2.733.
+:::
+### ¿Qué falla con manzanas?
+¿Qué paso de la demostración se rompe si los datos son vecinos parecidos?
+:::opciones
+- X₁ ya no es independiente del resto :: Correcto. Los términos no se cancelan. Se arregla tomando cada manzana como un solo dato: hacen falta muchas manzanas.
+- La varianza deja de ser finita :: Sigue siendo finita.
+- La suma de normales deja de ser normal :: Eso siempre vale.
+:::
+:::pista
+¿Dónde se usó la independencia?
+:::
+:::solución
+La independencia.
+:::
+
+## Cuándo no vale
+- **Con varianza infinita** no hay teorema. Una ley de Pareto con $\alpha<2$ no lo cumple.
+- **Sorteo sin reemplazo:** los datos no son independientes. Hay una versión para poblaciones finitas, con sus propias condiciones, que aquí no se demuestra.
+- **Dice hacia dónde va, no cuándo llega.** Con datos muy sesgados puede tardar miles de casos.
+
+## En R
+```r
+n <- 100
+cos(1 / sqrt(n))^n          # 0.6060, exacto para monedas
+exp(-1/2)                   # 0.6065, con la normal
+
+s <- replicate(1e4, sum(rexp(50) - 1) / sqrt(50))
+mean(s <= 1.645)            # cerca de 0.95
+```
+
+## Dónde leerlo
+@lohr(2.5) usa el teorema para armar intervalos en poblaciones finitas.

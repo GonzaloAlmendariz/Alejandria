@@ -255,6 +255,17 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (l[2] < -1e-9) return "Esas tres correlaciones no pueden darse a la vez.";
     return { valor: `${fijo((100 * l[0]) / 3, 0)} %`, dice: `Es la varianza que junta el primer componente. Valores propios: ${l.map((x) => num(x)).join(", ")}. Pesos del índice: ${v[0].map((x) => fijo(x, 2)).join(", ")}.` };
   } },
+  "maximo-curva": { campos: [["k", "Síes", "7"], ["n", "Encuestas", "10"], ["p", "Otro valor, en %", "50"]], hace: ({ k, n, p }) => {
+    if (!(n > 0 && k >= 0 && k <= n && p > 0 && p < 100)) return "Los síes van de 0 a las encuestas, y el otro valor, entre 0 y 100.";
+    const q = p / 100, h = k / n, l = (x: number) => (k ? k * Math.log(x) : 0) + (n - k ? (n - k) * Math.log(1 - x) : 0), r = l(h) - l(q);
+    return { valor: `${num(100 * h)} %`, dice: `Es la cumbre${k === 0 || k === n ? ", y está en el borde: en la escala del logit no existe" : ""}. Explica lo que viste ${r > 13 ? "más de 400 000" : num(Math.exp(r))} veces mejor que ${num(p)} %. Ahí la pendiente vale ${num(k / q - (n - k) / (1 - q))}.` };
+  } },
+  curvatura: { campos: [["k", "Síes", "60"], ["n", "Encuestas", "100"]], hace: ({ k, n }) => {
+    if (!(n > 0 && k >= 0 && k <= n)) return "Los síes van de 0 a las encuestas.";
+    if (k === 0 || k === n) return "La cumbre está en el borde y la parábola no sirve. Usa el intervalo de Wilson o el de razón de verosimilitud.";
+    const p = k / n, J = n / (p * (1 - p)), l = (x: number) => k * Math.log(x / p) + (n - k) * Math.log((1 - x) / (1 - p)), busca = (a: number, b: number) => { for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (l(m) < -Z * Z / 2) a = m; else b = m; } return (a + b) / 2; };
+    return { valor: fijo(1 / Math.sqrt(J), 4), dice: `Es el error estándar: uno entre la raíz de ${num(J)}. Por razón de verosimilitud, el intervalo al 95 % va de ${fijo(100 * busca(0, p), 1)} a ${fijo(100 * busca(1, p), 1)} %. Con la parábola, de ${fijo(100 * (p - Z / Math.sqrt(J)), 1)} a ${fijo(100 * (p + Z / Math.sqrt(J)), 1)} %.` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);

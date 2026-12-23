@@ -1,0 +1,97 @@
+---
+en: Cramér-Rao lower bound
+simbolos: ["1/I(θ)"]
+alias: [cota de cramér-rao, cramer rao, cota inferior, varianza mínima, estimador de varianza mínima, umvue, lower bound]
+preguntas: ["¿Existe un estimador que no se pueda mejorar?"]
+respuesta: "Hay un piso para la varianza. Ningún estimador insesgado baja de uno entre la información que traen los datos."
+formula: 'V(\hat\theta)\ge\frac1{I(\theta)}'
+figura: cramer
+confunde:
+  - [curvatura, "Allá la cota es una aproximación al error del máximo verosímil. Aquí es un límite exacto, para cualquier insesgado."]
+---
+## La idea
+Los datos traen una cantidad limitada de información. Puedes desperdiciarla con una mala receta. No puedes inventar más.
+
+**Cota de Cramér-Rao.** Si $\hat\theta$ es insesgado y se cumplen los supuestos de la ficha de [[curvatura]], entonces
+$$V(\hat\theta)\ge\frac1{I(\theta)}$$
+El que llega al piso es **eficiente**. El promedio llega con datos normales, y $k/n$ llega con síes y noes. El máximo verosímil se acerca al piso cuando la muestra crece.
+
+## Demostración
+### El estimador y el puntaje van juntos
+Que sea insesgado quiere decir $\sum\hat\theta(\mathbf y)\,f(\mathbf y\mid\theta)=\theta$ para todo $\theta$, sumando sobre todas las muestras posibles. Deriva los dos lados. $\hat\theta(\mathbf y)$ no depende de $\theta$, y $f'=U\,f$:
+$$\sum\hat\theta(\mathbf y)\,U(\mathbf y)\,f(\mathbf y\mid\theta)=1\ \Rightarrow\ E(\hat\theta\,U)=1$$
+Como $E(U)=0$, eso es $\operatorname{Cov}(\hat\theta,U)=1$.
+### Una correlación no pasa de 1
+$$1=\operatorname{Cov}(\hat\theta,U)^2\le V(\hat\theta)\,V(U)=V(\hat\theta)\,I(\theta)$$
+Divide entre $I(\theta)$. **Queda probado.**
+:::usa covarianza
+El cuadrado de una covarianza no pasa del producto de las varianzas.
+:::
+:::usa curvatura
+La varianza del puntaje es la información.
+:::
+
+Si las densidades son continuas, las sumas son integrales y nada más cambia.
+
+## Un ejemplo resuelto
+**Síes y noes.** $I(p)=\dfrac n{p(1-p)}$. El piso es $\dfrac{p(1-p)}n$, que es justo la varianza de $k/n$. No hay insesgado mejor.
+
+**Un caso donde no se aplica.** Los folios de una encuesta van de 0 a $\theta$, todos igual de probables. Si estimas $\theta$ con el mayor que viste, multiplicado por $\tfrac{n+1}n$, no hay sesgo y la varianza es $\dfrac{\theta^2}{n(n+2)}$. Baja como $1/n^2$, mucho más rápido que cualquier piso de la forma $1/(n\,i)$. El teorema no vale porque el tramo posible depende de $\theta$.
+
+## Problemas
+### El piso
+Datos normales con desviación de 6 y 144 casos. ¿Cuál es la menor varianza de un estimador insesgado del promedio?
+:::respuesta 0.25
+Correcto.
+:::
+:::si 0.5
+Ese es el error estándar.
+:::
+:::pista
+$I=144/36=4$.
+:::
+:::solución
+$1/4$.
+:::
+### ¿Cuánto desperdicia?
+El piso es 2 y tu estimador insesgado tiene varianza de 2.5. ¿Qué porcentaje de la información aprovecha?
+:::respuesta 80
+Correcto.
+:::
+:::si 125
+Es el piso entre la varianza.
+:::
+:::pista
+$2/2.5$.
+:::
+:::solución
+80 %.
+:::
+### ¿Se rompió la cota?
+Un estimador tiene varianza menor que $1/I$. ¿Qué pudo pasar?
+:::opciones
+- Tiene sesgo :: Correcto. Encoger hacia un valor baja la varianza a cambio de sesgo. Es lo que hace un modelo multinivel.
+- La muestra es muy grande :: La cota baja junto con la varianza.
+- Es un estimador mejor que todos :: Entre los insesgados no puede.
+:::
+:::pista
+¿Qué supone el teorema sobre el estimador?
+:::
+:::solución
+Tiene sesgo.
+:::
+
+## Cuándo no vale
+- **Solo habla de insesgados.** Con un poco de sesgo se puede fallar menos en total.
+- **El piso puede no alcanzarse** con una muestra finita.
+- **Cambia con el diseño.** En una encuesta con conglomerados, la información no es la suma de la de cada persona.
+
+## En R
+```r
+p <- 0.3; n <- 200
+p * (1 - p) / n                                   # el piso: 0.00105
+var(rbinom(1e5, n, p) / n)                        # casi lo mismo
+```
+
+## Dónde leerlo
+<a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials" target="_blank" rel="noreferrer">MIT, curso 18.05</a>, en inglés, la clase 10, para la verosimilitud en que se apoya. La demostración está completa aquí.

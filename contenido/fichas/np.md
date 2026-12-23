@@ -1,0 +1,110 @@
+---
+en: Neyman-Pearson lemma, most powerful test
+simbolos: ["L(θ₁)/L(θ₀)"]
+alias: [lema de neyman-pearson, neyman pearson, prueba más potente, most powerful test, región de rechazo, mejor prueba]
+preguntas: ["¿Cuál es la mejor prueba posible?", "¿Por qué se rechaza en las colas?"]
+respuesta: "La que rechaza donde los datos se explican mucho mejor con la otra hipótesis. Con las mismas falsas alarmas, ninguna detecta más."
+formula: '\frac{L(\theta_1)}{L(\theta_0)}\ge k'
+figura: np
+confunde:
+  - [poder, "Allá se calcula cuánto detecta una prueba. Aquí se elige la que más detecta."]
+---
+## La idea
+Hay dos explicaciones, $\theta_0$ y $\theta_1$. Tienes que decidir con qué resultados rechazas la primera. Cada resultado que agregas a la zona de rechazo:
+- **cuesta** su probabilidad según $\theta_0$: falsas alarmas,
+- **rinde** su probabilidad según $\theta_1$: poder.
+
+Tienes un presupuesto de falsas alarmas, por ejemplo 5 %. Como en cualquier compra, conviene empezar por lo que más rinde por cada unidad que cuesta. Esa relación es la **razón de verosimilitud**.
+
+**Lema de Neyman y Pearson.** Rechazar cuando $L(\theta_1)/L(\theta_0)\ge k$ da más poder que cualquier otra regla con las mismas falsas alarmas, o menos.
+
+## Demostración
+Llama $A$ a la zona del lema y $B$ a otra cualquiera, que no tenga más falsas alarmas. Quita lo que comparten. Queda:
+- **Solo en $A$:** ahí cada resultado cumple $f_1\ge k\,f_0$. Al sumar, $P_1(\text{solo }A)\ge k\,P_0(\text{solo }A)$.
+- **Solo en $B$:** ahí $f_1<k\,f_0$. Al sumar, $P_1(\text{solo }B)\le k\,P_0(\text{solo }B)$.
+
+Como $B$ no tiene más falsas alarmas, $P_0(\text{solo }B)\le P_0(\text{solo }A)$. Entonces
+$$P_1(\text{solo }B)\le k\,P_0(\text{solo }B)\le k\,P_0(\text{solo }A)\le P_1(\text{solo }A)$$
+Al devolver lo que comparten, el poder de $A$ es igual o mayor. **Queda probado.**
+:::usa poder
+El poder es la probabilidad de rechazar cuando la otra hipótesis es cierta.
+:::
+:::nota Es la misma idea del presupuesto
+Repartir bien es gastar primero donde cada unidad rinde más. Pasa con el reparto de una muestra y con el de las falsas alarmas.
+:::
+
+## Un ejemplo resuelto
+Entrevistas a 10 personas. La hipótesis es que 50 % conoce un programa. La otra, que es 70 %. ¿Con cuántos síes rechazas?
+
+| Síes | Según 50 % | Según 70 % | Rinde por unidad |
+|---|---|---|---|
+| 10 | 0.001 | 0.028 | 28.9 |
+| 9 | 0.010 | 0.121 | 12.4 |
+| 8 | 0.044 | 0.233 | 5.3 |
+| 7 | 0.117 | 0.267 | 2.3 |
+
+La razón crece con los síes. Por eso se rechaza de arriba hacia abajo.
+- **Con 8 o más:** falsas alarmas de 5.5 % y poder de 38 %.
+- **Con 2 o menos:** las mismas falsas alarmas y un poder de 0.2 %.
+
+Con 10 personas, ni la mejor prueba detecta mucho. El lema dice cuál es la mejor, no que sea buena.
+
+## Problemas
+### Elegir mejor
+Con el mismo ejemplo, rechazas solo con 9 o 10 síes. ¿Cuál es el poder?
+:::respuesta 0.149
+Correcto. Las falsas alarmas bajan a 1.1 %.
+:::
+:::si 0.011
+Esas son las falsas alarmas.
+:::
+:::pista
+$0.121+0.028$.
+:::
+:::solución
+0.149.
+:::
+### Cuál va primero
+Un resultado tiene probabilidad de 0.02 según la primera hipótesis y de 0.10 según la otra. ¿Cuánto rinde por unidad?
+:::respuesta 5
+Correcto.
+:::
+:::si 0.08
+Es una división, no una resta.
+:::
+:::pista
+$0.10/0.02$.
+:::
+:::solución
+5.
+:::
+### ¿Una cola o dos?
+La otra hipótesis ya no es 70 %, sino "distinto de 50 %". ¿Hay una prueba que sea la mejor contra todo?
+:::opciones
+- No :: Correcto. Contra 70 % conviene la cola de arriba, y contra 30 %, la de abajo. Repartir en las dos colas es un acuerdo razonable.
+- Sí, la de dos colas :: Pierde poder contra 70 % frente a la de una cola.
+- Sí, la de una cola :: Contra 30 % casi no detecta nada.
+:::
+:::pista
+Compara el poder contra 70 % y contra 30 %.
+:::
+:::solución
+No hay.
+:::
+
+## Cuándo no vale
+- **Compara dos valores concretos.** Se extiende a "mayor que" cuando la misma cola sirve para todos, como aquí.
+- **Con resultados que se cuentan,** las falsas alarmas no caen justo en 5 %.
+- **La mejor prueba de una mala muestra** sigue heredando su sesgo.
+
+## En R
+```r
+k <- 0:10
+razon <- dbinom(k, 10, 0.7) / dbinom(k, 10, 0.5)
+round(razon, 2)                                  # crece con k
+sum(dbinom(8:10, 10, 0.5))                       # 0.055
+sum(dbinom(8:10, 10, 0.7))                       # 0.383
+```
+
+## Dónde leerlo
+<a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials" target="_blank" rel="noreferrer">MIT, curso 18.05</a>, en inglés, las clases de pruebas de hipótesis.
