@@ -44,7 +44,7 @@ code{font:15px/1.5 var(--codigo)}
 .leer a{color:inherit;text-underline-offset:3px}
 .escena .termino{background:rgba(255,255,255,.5)}
 
-.cab{position:sticky;top:0;z-index:20;background:var(--papel);border-bottom:1px solid var(--linea)}
+.cab{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);z-index:20;background:var(--papel);border-bottom:1px solid var(--linea)}
 .cab>div{display:flex;align-items:center;gap:20px;height:68px;padding:0 max(2.5vw,16px)}
 .marca{display:flex;align-items:center;gap:12px;font:500 24px/1 var(--lectura);min-height:44px}
 .marca svg{width:32px;height:32px}

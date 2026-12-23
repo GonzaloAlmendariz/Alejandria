@@ -33,6 +33,7 @@ Quien lee no conoce la notación matemática. Cada sección de una ficha con una
 - `contenido/lohr.yml`: todas las citas. Gonzalo no recuerda qué edición tiene, así que se cita la 3.ª. Para otra, se cambia solo ese archivo.
 - `src/figuras/capNN.ts`: las figuras de cada capítulo, con las piezas de `kit.ts`.
 - `src/laboratorio/`: las dinámicas. `cuentas.ts` tiene las simulaciones sin pantalla, `banco.ts` la figura común y `juegos.ts` cada dinámica. El valor real no se dibuja antes de la apuesta.
+- `electron/ipad.cjs`: el acceso desde el iPad por Tailscale. Escucha solo en 127.0.0.1 y atiende solo a la cuenta dueña; nunca se usa Funnel. `scripts/sw.js` guarda la app para abrirla sin internet.
 - `src/avance/` y `electron/avance.cjs`: el avance. `src/buscador/`: la búsqueda.
 - `verificacion/capNN.py`: rehace con fracciones los teoremas, ejemplos y respuestas de cada capítulo. `guias.py`, `historias.py` y `laboratorio.py` hacen lo mismo con lo demás.
 
@@ -43,5 +44,6 @@ npm run cuentas         # Python 3, sin paquetes
 npm run qa:navegador    # Chromium: toca todo, en escritorio y teléfono, de día y de noche
 npm run qa:avance       # que el avance vuelva después de borrar el navegador
 npm run qa:escritorio   # lo mismo en la ventana de Electron
+npm run qa:ipad         # Mac y iPad simulados a la vez: sin internet, cortes y unión del avance
 ```
-Las tres de `qa:` necesitan Playwright instalado aparte. Di siempre qué probaste y qué no.
+Las cuatro de `qa:` necesitan Playwright instalado aparte. Di siempre qué probaste y qué no.
