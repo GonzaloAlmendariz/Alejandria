@@ -22,6 +22,14 @@ describe("temario", () => {
   });
 });
 
+it("no queda ninguna marca del formato a la vista", () => {
+  for (const f of fichas) {
+    expect(JSON.stringify(f).includes(":::"), f.id).toBe(false);
+    for (const p of f.secciones.flatMap((s) => s.problemas ?? [])) expect(p.titulo, f.id).not.toMatch(/[$*[\]]/);
+  }
+  for (const c of capitulos) expect(JSON.stringify(c).includes(":::"), `capítulo ${c.n}`).toBe(false);
+});
+
 describe.each(fichas.map((f) => [f.id, f] as const))("%s", (_, f) => {
   const tipos = f.secciones.map((s) => s.tipo), ps = f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [];
   it("dice en qué consiste, en pocas palabras", () => {

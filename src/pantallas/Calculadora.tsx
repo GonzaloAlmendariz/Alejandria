@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { cuantil, fijo, lee, media, Phi, S2, tCuantil } from "../comun/numeros";
+import { cuantil, fijo, lee, media, Phi, S2, Sxy, tCuantil } from "../comun/numeros";
 
 type Campo = [clave: string, rotulo: string, inicial: string];
 /** En los campos de `listas` se escriben varios números; llegan en el segundo argumento. */
@@ -79,6 +79,22 @@ export const CUENTAS: Record<string, Cuenta> = {
     const f = n / p, e = Math.abs(r) * Math.sqrt((1 - f) / f) * 50;
     return { valor: r ? fijo(f / (1 - f) / (r * r), 0) : fijo(n, 0), dice: `Son las personas sorteadas que darían un error parecido. En un porcentaje cercano a 50, el error es de ${e > 50 ? "más de 50" : num(e)} puntos. El margen de la fórmula diría ±${num(98 / Math.sqrt(n))}.` };
   } },
+  recta: { campos: [["x", "Valores de x", "1 2 3"], ["y", "Valores de y", "4 3 8"]], listas: ["x", "y"], hace: (_, { x, y }) => {
+    if (x.length < 2 || x.length !== y.length) return "Escribe la misma cantidad de valores en las dos listas.";
+    if (S2(x) === 0) return "Todos los x son iguales: no hay pendiente.";
+    const b = Sxy(x, y) / S2(x), a = media(y) - b * media(x);
+    return { valor: num(b), dice: `Es la pendiente. La recta es ${num(a)} ${b < 0 ? "−" : "+"} ${num(Math.abs(b))}x${S2(y) > 0 ? `, y recoge el ${fijo((100 * Sxy(x, y) ** 2) / S2(x) / S2(y), 1)} % de la variación de y` : ""}.` };
+  } },
+  omitida: { campos: [["b", "Coeficiente con todo incluido", "1.1"], ["g", "Efecto de lo que falta", "4"], ["d", "Cuánto cambia eso cuando x sube en 1", "0.2"]], hace: ({ b, g, d }) => {
+    const s = g * d;
+    return { valor: num(b + s), dice: `Es lo que saldría sin esa variable. Se cuelan ${num(s)}: ${s === 0 ? "no hay sesgo." : `el coeficiente sale ${s > 0 ? "más alto" : "más bajo"} de lo que debía.`}` };
+  } },
+  robusto: { campos: [["n", "Casos del grupo 1", "50"], ["s", "Su desviación", "200"], ["m", "Casos del grupo 2", "450"], ["t", "Su desviación", "80"]], hace: ({ n, s, m, t }) => {
+    if (!(n > 1 && m > 1 && s >= 0 && t >= 0 && s + t > 0)) return "Cada grupo necesita al menos dos casos y alguna dispersión.";
+    const r = Math.sqrt(s ** 2 / n + t ** 2 / m), c = Math.sqrt((((n - 1) * s ** 2 + (m - 1) * t ** 2) / (n + m - 2)) * (1 / n + 1 / m));
+    return { valor: num(r), dice: `Es el error robusto de la diferencia (HC2). El común diría ${num(c)}: ${Math.abs(c / r - 1) < 0.02 ? "casi lo mismo." : c < r ? "se queda corto." : "exagera."}` };
+  } },
+  log: { campos: [["b", "Coeficiente sobre ln(y)", "0.40"]], hace: ({ b }) => Math.abs(b) > 20 ? "Ese coeficiente es demasiado grande para leerlo así." : { valor: `${fijo(100 * (Math.exp(b) - 1), 1)} %`, dice: `Es el cambio en y cuando x sube en 1. La lectura rápida diría ${fijo(100 * b, 1)} %.` } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);

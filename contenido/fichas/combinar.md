@@ -125,7 +125,7 @@ Reemplaza en la fórmula.
 :::solución
 $0+\tfrac1n\sum(y_i-0)=\bar y$. No perdiste nada.
 :::
-### Si la muestra no mide $y$
+### Si la muestra no trae la respuesta
 Tu muestra sorteada mide $x$ pero no preguntó $y$. Solo el panel la tiene. Entonces la estimación es el promedio de $m(x_i)$ en la muestra sorteada. ¿Qué cambió?
 :::opciones
 - Ahora todo depende de que la regla del panel valga para los demás :: Correcto. Ya no hay con qué corregir.

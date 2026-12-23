@@ -1,5 +1,5 @@
 import datos from "./ciudad.json";
-import { media, S2 } from "../comun/numeros";
+import { azar, media, normal, S2 } from "../comun/numeros";
 import { boton, C, el, fila, type Caja } from "./kit";
 
 /* La Ciudad: 900 hogares, 36 manzanas de 25, 4 distritos de 9 manzanas. Los gastos están congelados en ciudad.json. */
@@ -13,6 +13,8 @@ export const distrito = (k: number) => Math.floor(k / 450) * 2 + Math.floor((k %
 export const manzana = (k: number) => Math.floor(k / 150) * 6 + Math.floor((k % 30) / 5);
 export const DISTRITOS = [0, 1, 2, 3].map((d) => TODOS.filter((k) => distrito(k) === d));
 export const MANZANAS = [...Array(36).keys()].map((m) => TODOS.filter((k) => manzana(k) === m));
+/** Años de estudio de quien sostiene el hogar. Dependen del distrito y, dentro de él, del gasto. */
+export const ESTUDIOS = (() => { const r = azar(88), m = DISTRITOS.map((d) => media(d.map((k) => GASTO[k]))); return GASTO.map((g, k) => Math.max(0, Math.min(18, Math.round(6.2 + 2.2 * distrito(k) + 0.3 * (g - m[distrito(k)]) + 2.2 * normal(r))))); })();
 
 type Camara = { y: number; p: number };
 const VISTAS: [string, Camara][] = [["Esquina", { y: 0.62, p: 0.6 }], ["De frente", { y: 0, p: 0.42 }], ["Desde arriba", { y: 0, p: 1.3 }]];

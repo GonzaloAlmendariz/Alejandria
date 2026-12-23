@@ -1,0 +1,202 @@
+---
+en: linear regression, conditional expectation function, least squares
+simbolos: ["E(Y|X)", b, "R²"]
+alias: [regresión lineal, regresión, mínimos cuadrados, mco, ols, least squares, recta de regresión, pendiente, intercepto, coeficiente de regresión, r cuadrado, residuo, promedio condicional, valor ajustado]
+preguntas: ["¿Qué calcula en realidad una regresión?", "¿De dónde sale la pendiente?"]
+respuesta: "Para cada valor de x hay un promedio de y. La regresión es la recta que pasa lo más cerca posible de esos promedios."
+formula: 'b=\frac{S_{xy}}{S_x^2},\qquad a=\bar y-b\,\bar x'
+figura: escalera
+calculadora: recta
+apuesta:
+  p: "Borras los datos de 900 hogares. Guardas solo el gasto promedio de cada nivel de estudios y cuántos hogares tiene. ¿Puedes recuperar la recta?"
+  o: ["Sí, la misma", Solo una parecida, "No, hacen falta los hogares"]
+  x: "Sale idéntica si cada promedio pesa según su número de hogares."
+confunde:
+  - [covarianza, "La correlación no cambia si inviertes x e y. La pendiente sí."]
+  - [promedio-grupo, "El promedio por grupo puede tener cualquier forma. La recta lo resume en dos números."]
+---
+## Notación
+Tres hogares tienen 1, 2 y 3 personas que trabajan, y gastan 4, 3 y 8.
+- $x_i,\;y_i$ | **Los dos datos de cada caso.** | $1,2,3$ y $4,3,8$
+- $\bar x,\;\bar y$ | **Sus promedios.** | $2$ y $5$
+- $u_i=x_i-\bar x$ | **La distancia de $x$ a su promedio.** Suma cero. | $-1,0,1$
+- $b$ | **La pendiente.** Cuánto cambia $y$ en la recta cuando $x$ sube en 1. | $2$
+- $a$ | **La altura de la recta en $x=0$.** | $1$
+- $\hat y_i=a+bx_i$ | **El valor ajustado.** | $3,5,7$
+- $e_i=y_i-\hat y_i$ | **El residuo.** Lo que la recta no alcanza. | $1,-2,1$
+- $R^2$ | **Qué parte de la variación de $y$ recoge la recta.** | $0.57$
+
+## Definición y supuestos
+La **recta de mínimos cuadrados** es la que hace más chica la suma $\sum e_i^2$ entre todas las rectas posibles.
+
+Solo se supone que $x$ no vale lo mismo en todos los casos. No hace falta que la relación sea recta, ni que los residuos sean normales, ni que $x$ cause $y$. Todo lo que sigue es aritmética de una lista.
+
+## Teorema
+### a. La recta
+$$b=\frac{\sum u_iy_i}{\sum u_i^2}=\frac{S_{xy}}{S_x^2}$$
+$$a=\bar y-b\,\bar x$$
+### b. Los residuos
+$$\sum e_i=0,\qquad\sum e_ix_i=0$$
+### c. Bastan los promedios
+La recta es la misma si reemplazas cada $y_i$ por el promedio de quienes comparten su $x$.
+### d. Cuánto recoge
+$$R^2=1-\frac{\sum e_i^2}{\sum(y_i-\bar y)^2}=r^2$$
+
+## Demostración
+Llama $v_i=y_i-\bar y$. Las $u_i$ y las $v_i$ suman cero.
+### 1. La recta pasa por el centro
+Cualquier recta se puede escribir como $\bar y+c+b\,(x-\bar x)$. Su suma de errores es
+$$\sum(v_i-bu_i-c)^2=\sum(v_i-bu_i)^2+n\,c^2$$
+porque el término cruzado, $-2c\sum(v_i-bu_i)$, es cero. Lo mejor es $c=0$: la recta pasa por $(\bar x,\bar y)$, y eso es $a=\bar y-b\bar x$.
+:::usa sumatorias
+Las distancias al promedio suman cero.
+:::
+### 2. La mejor pendiente
+Abre el cuadrado y completa:
+$$\begin{aligned}\sum(v_i-bu_i)^2&=\sum v_i^2-2b\sum u_iv_i+b^2\sum u_i^2\\[6pt]&=\sum u_i^2\Bigl(b-\frac{\sum u_iv_i}{\sum u_i^2}\Bigr)^2\\[6pt]&\quad+\sum v_i^2-\frac{\bigl(\sum u_iv_i\bigr)^2}{\sum u_i^2}\end{aligned}$$
+Lo único que depende de $b$ es un cuadrado. Vale cero en $b=\sum u_iv_i/\sum u_i^2$. Además $\sum u_iv_i=\sum u_iy_i$, porque $\bar y\sum u_i=0$. **Queda probado (a).**
+:::cuenta Tres hogares
+$\sum u_iv_i=(-1)(-1)+0+(1)(3)=4$ y $\sum u_i^2=2$. $b=2$ y $a=5-2\cdot2=1$.
+:::
+### 3. Lo que sobra
+$e_i=v_i-bu_i$ suma cero. Y
+$$\sum e_iu_i=\sum u_iv_i-b\sum u_i^2=0$$
+Como $x_i=\bar x+u_i$, también $\sum e_ix_i=0$. **Queda probado (b).** Lo que sobra no guarda ninguna relación recta con $x$.
+:::cuenta Tres hogares
+$1-2+1=0$ y $1\cdot1-2\cdot2+1\cdot3=0$.
+:::
+### 4. Borrar los hogares
+Toma un grupo $g$ de $n_g$ casos con el mismo $x_g$ y promedio $\bar y_g$. Para cualquier recta,
+$$\begin{aligned}&\sum_{i\in g}(y_i-a-bx_g)^2\\[6pt]&\quad=\sum_{i\in g}(y_i-\bar y_g)^2+n_g(\bar y_g-a-bx_g)^2\end{aligned}$$
+El primer sumando no depende de la recta. Hacer mínimo el total es hacer mínima la suma de los segundos, que solo usa promedios y tamaños. **Queda probado (c).**
+:::usa entre-dentro
+La misma partición: dentro del grupo y entre grupos.
+:::
+### 5. El R cuadrado
+El último renglón del paso 2 dice que $\sum e_i^2=\sum v_i^2-\dfrac{(\sum u_iv_i)^2}{\sum u_i^2}$. Divide entre $\sum v_i^2$:
+$$\frac{\sum e_i^2}{\sum v_i^2}=1-\frac{(\sum u_iv_i)^2}{\sum u_i^2\sum v_i^2}=1-r^2$$
+**Queda probado (d).**
+:::usa covarianza
+$r$ es la covarianza entre las dos desviaciones.
+:::
+
+## Un ejemplo resuelto
+Una encuesta da el gasto diario promedio por años de estudio.
+
+| Años | Hogares | Gasto promedio |
+|---|---|---|
+| 6 | 20 | 14 |
+| 11 | 50 | 20 |
+| 16 | 30 | 30 |
+
+**Los centros.** $\bar x=\tfrac{120+550+480}{100}=11.5$ y $\bar y=\tfrac{280+1000+900}{100}=21.8$.
+
+**Las sumas,** con cada fila repetida según sus hogares:
+- $\sum u^2=20\cdot30.25+50\cdot0.25+30\cdot20.25=1225$
+- $\sum uv=20(-5.5)(-7.8)+50(-0.5)(-1.8)+30(4.5)(8.2)=2010$
+
+**La recta.** $b=2010/1225=1.64$ y $a=21.8-1.64\cdot11.5=2.93$. Cada año más de estudios viene con 1.64 soles más.
+
+**Lo que esconde.** De 6 a 11 años sube 1.2 por año, y de 11 a 16 sube 2. La recta da un número intermedio. Antes de reportarla, mira la tabla.
+
+## Problemas
+### Tres grupos iguales
+Tres grupos del mismo tamaño, con $x=0,1,2$, promedian 10, 12 y 20. ¿Cuál es la pendiente?
+:::respuesta 5
+Correcto. Con tres valores parejos, el del medio no influye.
+:::
+:::si 2
+Ese es solo el primer tramo.
+:::
+:::si 10
+Es el cambio total. Falta dividir entre los 2 pasos.
+:::
+:::pista
+$u=-1,0,1$.
+:::
+:::solución
+$\dfrac{-10+0+20}{1+0+1}=5$.
+:::
+### El intercepto
+$\bar x=12$, $\bar y=30$ y $b=1.5$. ¿Cuánto vale $a$?
+:::respuesta 12
+Correcto.
+:::
+:::si 48
+Se resta $b\bar x$.
+:::
+:::si 18
+Eso es $b\bar x$. Falta restarlo de 30.
+:::
+:::pista
+La recta pasa por los dos promedios.
+:::
+:::solución
+$30-1.5\cdot12=12$.
+:::
+### Del revés
+En los tres hogares, $\sum u_iv_i=4$, $\sum u_i^2=2$ y $\sum v_i^2=14$. ¿Qué pendiente sale si predices $x$ a partir de $y$?
+:::respuesta 0.2857
+Correcto. No es $1/2$. El producto de las dos pendientes es $R^2$.
+:::
+:::si 0.5
+Darle la vuelta a la recta no da la otra recta.
+:::
+:::si 2
+Esa predice $y$ con $x$.
+:::
+:::pista
+Cambian los papeles: divide entre la variación de $y$.
+:::
+:::solución
+$4/14=0.286$. Y $2\cdot0.286=0.571=R^2$.
+:::
+### Una U perfecta
+Los promedios forman una U simétrica y los grupos pesan igual. ¿Qué sale?
+:::opciones
+- Pendiente cero, aunque la relación sea fuerte :: Correcto. La recta solo ve la parte recta.
+- Pendiente grande, porque hay relación :: Lo que baja a la izquierda cancela lo que sube a la derecha.
+- No se puede calcular :: Se puede. Solo hace falta que $x$ varíe.
+:::
+:::pista
+Suma $u_iy_i$ con $x=-1,0,1$ e $y=4,0,4$.
+:::
+:::solución
+$-4+0+4=0$. Un $R^2$ de cero no dice que no haya relación.
+:::
+### El centro siempre está
+Demuestra que si $x_i=\bar x$ para una persona, su valor no influye en la pendiente.
+:::pista
+¿Cuánto vale su $u_i$?
+:::
+:::solución
+$b=\sum u_iy_i/\sum u_i^2$, y para esa persona $u_i=0$ arriba y abajo. Mover su $y$ sube o baja la recta entera, sin girarla. Quienes están en los extremos de $x$ son quienes más la giran.
+:::
+
+## Cuándo no vale
+- **La cuenta siempre vale. La interpretación no.** Que $b=1.64$ no dice que estudiar un año más haga gastar 1.64.
+- **Si la relación es curva,** la recta es la mejor aproximación para los $x$ que tienes. Con otra mezcla de $x$, sale otra pendiente.
+- **Fuera de los datos** no hay promedio que seguir. No uses la recta para $x=25$ si nadie pasa de 18.
+
+## En R
+```r
+x <- c(1, 2, 3); y <- c(4, 3, 8)
+coef(lm(y ~ x))                          # 1 2
+cov(x, y) / var(x)                       # 2
+
+g <- data.frame(x = c(6, 11, 16), y = c(14, 20, 30), n = c(20, 50, 30))
+coef(lm(y ~ x, g, weights = n))          # 2.93 1.64
+```
+
+## Para el informe
+"Cada año adicional de estudios se asocia con 1.64 soles más de gasto diario. La relación es descriptiva y no implica un efecto de estudiar."
+
+## De vuelta a Lohr
+- @lohr(4.2) usa esta recta para mejorar un estimador, con la población como referencia.
+- @lohr(11.1) la repasa antes de hacerla con una encuesta compleja.
+
+## Explícalo sin mirar
+1. Qué se promedia en cada escalón y qué hace la recta con eso.
+1. Por qué los residuos suman cero.
+1. Por qué la recta de $y$ con $x$ no es la de $x$ con $y$ dada vuelta.
+1. Qué mirarías antes de resumir una tabla en una pendiente.
