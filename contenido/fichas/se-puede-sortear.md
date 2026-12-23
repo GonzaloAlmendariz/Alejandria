@@ -9,7 +9,14 @@ confunde:
   - [sorteo, "Esa ficha explica por qué funciona. Esta, cuándo corresponde hacerlo."]
 ---
 ## La idea
-Si hay 200 vacantes y 500 personas que cumplen los requisitos, alguien se va a quedar fuera. Un sorteo público da a todas la misma oportunidad, y muchas veces es más justo que "el primero que llegue" o que un funcionario decida.
+Hay 200 vacantes y 500 personas que cumplen los requisitos.
+:::anota
+$$\frac{\n{1}{200}}{\n{2}{500}}=\n{3}{0.4}$$
+1 arriba | los lugares que hay
+2 abajo | la gente que cumple los requisitos
+3 arriba | la misma oportunidad para cada una
+:::
+Un sorteo público muchas veces es más justo que "el primero que llegue" o que un funcionario decida.
 
 Lo que no se justifica es quitarle a alguien algo que ya le correspondía para tener con quién comparar.
 
@@ -37,7 +44,12 @@ Descuenta a los que ya lo tienen.
 ¿Cuáles todavía no lo recibieron?
 :::
 :::solución
-$120-40=80$. Al final del segundo año quedan 40, y al final del tercero, ninguno. Los efectos a largo plazo no se pueden medir así.
+:::anota
+$$\n{1}{120}-\n{2}{40}=80$$
+1 arriba | todos los colegios
+2 abajo | los que ya empezaron
+:::
+Al final del segundo año quedan 40, y al final del tercero, ninguno. Los efectos a largo plazo no se pueden medir así.
 :::
 ### ¿Cuál se puede sortear?
 ¿En cuál de estos casos un sorteo es razonable?

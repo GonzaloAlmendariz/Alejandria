@@ -4,7 +4,12 @@ simbolos: ["1 − β", "α", "β"]
 alias: [potencia, poder estadístico, error tipo 1, error tipo I, error tipo 2, error tipo II, falso positivo, falso negativo, falsa alarma, exageración, error tipo M, power, winner's curse, crisis de replicación]
 preguntas: ["¿Mi estudio podía detectar algo?", "¿Qué probabilidad tengo de encontrar el efecto?", "¿Por qué los estudios chicos encuentran efectos enormes?"]
 respuesta: "Es la probabilidad de detectar un efecto que sí existe. Con poco poder se te escapa, y si lo encuentras, sale exagerado."
-formula: '1-\beta\approx\Phi\!\left(\frac{\delta}{\operatorname{SE}}-1.96\right)'
+formula: |
+  $$\n{1}{1-\beta}\approx\n{2}{\Phi}\!\left(\n{3}{\frac{\delta}{\operatorname{SE}}}-\n{4}{1.96}\right)$$
+  1 arriba | el poder: qué tan seguido lo detectas
+  2 abajo | qué parte de la campana queda a la izquierda
+  3 arriba | el efecto, en errores estándar
+  4 abajo | el corte que hay que pasar
 figura: poder
 calculadora: poder
 apuesta:
@@ -16,7 +21,13 @@ confunde:
   - [emd, "Es la misma cuenta despejando otra cosa: allí fijas el poder y buscas el efecto."]
 ---
 ## Notación
-Comparas dos grupos iguales, con y sin programa. La última columna usa la Ciudad con 40 hogares por grupo y un programa que da 3 soles.
+Comparas dos grupos iguales, con y sin programa. La última columna usa la Ciudad con 40 hogares por grupo y un programa que da 3 soles. El error estándar sale así:
+:::anota
+$$\n{1}{9}\,\sqrt{\frac{\n{2}{2}}{\n{3}{40}}}=2.01$$
+1 abajo | cuánto varía el gasto
+2 arriba | dos grupos: uno con programa y otro sin él
+3 abajo | hogares en cada grupo
+:::
 - $\delta$ | **El efecto real.** Se lee "delta". | $3$ soles
 - $\hat\delta$ | **El efecto que estimas:** la diferencia de promedios. | cambia en cada estudio
 - $\operatorname{SE}$ | **El error estándar de la diferencia.** | $9\sqrt{2/40}=2.01$
@@ -37,15 +48,27 @@ Se supone que:
 ## Teorema
 ### a. El poder
 Con $k=\delta/\operatorname{SE}$,
-$$1-\beta=\Phi(k-z_{\alpha/2})+\Phi(-k-z_{\alpha/2})$$
+:::anota
+$$\begin{aligned}1-\beta=\,&\n{1}{\Phi(k-z_{\alpha/2})}\\[4pt]&+\n{2}{\Phi(-k-z_{\alpha/2})}\end{aligned}$$
+1 arriba | los que pasan el corte por el lado correcto
+2 abajo | los que lo pasan por el lado contrario
+:::
 Si $\delta$ es positivo, el segundo sumando casi siempre es despreciable.
 ### b. Lo que hace falta
 Para tener poder $1-\beta$, sin contar ese segundo sumando,
-$$\delta=(z_{\alpha/2}+z_\beta)\operatorname{SE}$$
+:::anota
+$$\delta=(\n{1}{z_{\alpha/2}}+\n{2}{z_\beta})\operatorname{SE}$$
+1 arriba | 1.96: para llegar al corte
+2 abajo | 0.84: para pasarlo 80 de cada 100 veces
+:::
 Con 5 % y 80 %, $\delta=2.8\operatorname{SE}$.
 ### c. Cuánta gente
 Con $n$ por grupo y desviación $S$ en los dos,
-$$n=\frac{2(z_{\alpha/2}+z_\beta)^2S^2}{\delta^2}$$
+:::anota
+$$n=\frac{2(z_{\alpha/2}+z_\beta)^2\n{1}{S^2}}{\n{2}{\delta^2}}$$
+1 arriba | si la gente varía más, hacen falta más hogares
+2 abajo | con la mitad de efecto, cuatro veces más hogares
+:::
 ### d. La exageración
 Todo efecto que pasa el corte mide más de $1.96\operatorname{SE}$. Si $\delta$ es menor que eso, todos los que se anuncian están exagerados o tienen el signo al revés.
 
@@ -62,13 +85,23 @@ $\Phi(-0.47)+\Phi(-3.45)=0.319+0.0003\approx0.32$. Dos de cada tres estudios no 
 :::
 ### 3. Despejar el efecto
 Pides $\Phi(k-z_{\alpha/2})=1-\beta$. El valor que deja $1-\beta$ a la izquierda es $z_\beta$. Entonces $k-z_{\alpha/2}=z_\beta$, y como $k=\delta/\operatorname{SE}$,
-$$\delta=(z_{\alpha/2}+z_\beta)\operatorname{SE}$$
+:::anota
+$$\n{1}{\frac{\delta}{\operatorname{SE}}}=\n{2}{z_{\alpha/2}+z_\beta}\;\Rightarrow\;\delta=(z_{\alpha/2}+z_\beta)\operatorname{SE}$$
+1 arriba | cuántos errores mide el efecto
+2 abajo | cuántos tiene que medir: 1.96 + 0.84 = 2.8
+:::
 **Queda probado (b).**
 :::nota El 2.8
 $1.96+0.84=2.80$. El efecto tiene que medir casi tres errores estándar. Con 1.96 justos el poder es 50 %: la mitad de la campana queda de cada lado del corte.
 :::
 ### 4. Despejar la gente
-Con $n$ por grupo, las dos varianzas se suman: $\operatorname{SE}^2=S^2/n+S^2/n=2S^2/n$. Eleva (b) al cuadrado, reemplaza y despeja $n$. **Queda probado (c).**
+Con $n$ por grupo, las dos varianzas se suman:
+:::anota
+$$\operatorname{SE}^2=\n{1}{\frac{S^2}n}+\n{2}{\frac{S^2}n}=\frac{2S^2}n$$
+1 arriba | el grupo con programa
+2 abajo | el grupo sin él
+:::
+Eleva (b) al cuadrado, reemplaza y despeja $n$. **Queda probado (c).**
 :::usa sorteo
 El error estándar de una diferencia entre dos grupos sorteados.
 :::
@@ -87,7 +120,13 @@ Un lado son las encuestas y el otro, el efecto. Gíralo. Lo azul es la zona dond
 ## Un ejemplo resuelto
 **De cada 100 anuncios, ¿cuántos son ciertos?** Se evalúan 1000 programas y 100 sirven de verdad.
 
-Con poder de 80 %: de los 100 que sirven se detectan 80. De los 900 que no sirven, 5 % da falsa alarma: 45. Se anuncian 125 y 45 son falsos, el 36 %.
+Con poder de 80 %: de los 100 que sirven se detectan 80. De los 900 que no sirven, 5 % da falsa alarma: 45. De lo anunciado, esto es falso:
+:::anota
+$$\frac{\n{1}{45}}{\n{2}{80}+\n{3}{45}}=0.36$$
+1 arriba | falsas alarmas
+2 abajo | programas que sí sirven
+3 abajo | otra vez las falsas alarmas
+:::
 
 Con poder de 20 %: se detectan 20 y las falsas alarmas siguen siendo 45. De 65 anuncios, 69 % son falsos.
 
@@ -112,7 +151,12 @@ Ese es β, lo que se te escapa.
 ¿Cuántos errores estándar mide el efecto? ¿Cuánto pasa del corte?
 :::
 :::solución
-$k=5/2=2.5$ y $\Phi(0.54)\approx0.705$.
+:::anota
+$$\Phi\Bigl(\n{1}{\frac52}-\n{2}{1.96}\Bigr)=\Phi(\n{3}{0.54})\approx0.705$$
+1 arriba | el efecto, en errores estándar
+2 abajo | el corte
+3 arriba | lo que sobra después del corte
+:::
 :::
 ### La mitad del efecto
 Para ver un efecto de 6 soles necesitas 36 hogares por grupo. ¿Cuántos por grupo para ver uno de 3?
@@ -126,7 +170,11 @@ El efecto está al cuadrado.
 En la fórmula de $n$, $\delta$ está abajo y al cuadrado.
 :::
 :::solución
-$36\cdot2^2=144$.
+:::anota
+$$\n{1}{36}\cdot\n{2}{2^2}=144$$
+1 arriba | los que ya hacían falta
+2 abajo | el efecto es la mitad, y va al cuadrado
+:::
 :::
 ### Los que no se anunciaron
 Un estudio con poder de 35 % no encuentra un efecto significativo. ¿Qué puedes decir?
@@ -156,7 +204,12 @@ Esos son los ciertos.
 Cuenta por separado: ciertas detectadas y falsas alarmas.
 :::
 :::solución
-Ciertas detectadas: $50\cdot0.6=30$. Falsas alarmas: $450\cdot0.05=22.5$. $22.5/52.5\approx42.9$ %.
+Ciertas detectadas: $50\cdot0.6=30$. Falsas alarmas: $450\cdot0.05=22.5$.
+:::anota
+$$\frac{\n{1}{22.5}}{\n{2}{30+22.5}}\approx0.429$$
+1 arriba | los anuncios falsos
+2 abajo | todos los anuncios
+:::
 :::
 ### El poder con lo que salió
 Un estudio obtiene $p=0.05$ exacto. Alguien calcula después el poder con el efecto observado. Muestra que siempre da cerca de 50 % y explica por qué no agrega nada.

@@ -4,7 +4,10 @@ simbolos: [L, "ℓ", "L(p)"]
 alias: [likelihood, función de verosimilitud, máxima verosimilitud, estimador de máxima verosimilitud, maximum likelihood, MLE, EMV, log-verosimilitud, razón de verosimilitud, likelihood ratio, captura y recaptura]
 preguntas: ["¿Qué valor explica mejor mis datos?", "¿De dónde sale el estimador?", "¿Qué es la verosimilitud?"]
 respuesta: "Los datos ya están fijos. La verosimilitud compara qué tan bien los explica cada valor posible de la población."
-formula: 'L(p)=p^k(1-p)^{n-k}'
+formula: |
+  $$L(p)=\n{1}{p^k}{\n{2}{(1-p)^{n-k}}}$$
+  1 arriba | $p$ una vez por cada sí
+  2 abajo | $1-p$ una vez por cada no
 figura: verosimilitud
 apuesta:
   p: "Siete de diez hogares dicen que sí. ¿Cuánto mejor explica eso un 70 % real que un 50 %?"
@@ -15,7 +18,12 @@ confunde:
   - [valor-p, "El valor p mira un solo valor y también cuenta resultados que no viste. La verosimilitud compara valores usando solo lo que viste."]
 ---
 ## Notación
-En las cuatro casas pregunta si gastan más de 5 soles: A y B dicen que no; C y D, que sí. Supón que no sabes la proporción.
+En las cuatro casas pregunta si gastan más de 5 soles: A y B dicen que no; C y D, que sí. Supón que no sabes la proporción y prueba con la mitad.
+:::anota
+$$L(0.5)=\n{1}{0.5\cdot0.5}\cdot\n{2}{0.5\cdot0.5}=\tfrac1{16}$$
+1 arriba | los dos que dicen sí
+2 abajo | los dos que dicen no
+:::
 - $p$ | **La proporción en la población.** No la conoces. |
 - $n$ | **Cuántos preguntaste.** | $4$
 - $k$ | **Cuántos dijeron que sí.** Ya está fijo. | $2$
@@ -25,7 +33,11 @@ En las cuatro casas pregunta si gastan más de 5 soles: A y B dicen que no; C y 
 
 ## Definición y supuestos
 Es la misma cuenta de una probabilidad, leída al revés. En una probabilidad fijas $p$ y preguntas por los datos. Aquí fijas los datos y mueves $p$:
-$$L(p)=P(\text{lo que viste}\mid p)$$
+:::anota
+$$L(p)=P(\n{1}{\text{lo que viste}}\mid \n{2}{p})$$
+1 arriba | fijo: ya ocurrió
+2 abajo | lo que mueves para comparar
+:::
 La **razón de verosimilitud** entre dos valores, $L(p_1)/L(p_2)$, dice cuántas veces mejor explica el primero lo que viste.
 
 Se supone que:
@@ -35,7 +47,11 @@ Se supone que:
 ## Teorema
 ### a. La cumbre
 Si $0<k<n$, $L(p)$ tiene un solo máximo:
-$$\hat p=\frac kn$$
+:::anota
+$$\hat p=\frac{{\n{1}{k}}}{\n{2}{n}}$$
+1 arriba | los que dijeron que sí
+2 abajo | a cuántos preguntaste
+:::
 ### b. Las constantes no importan
 Multiplicar $L$ por un número que no depende de $p$ no cambia la cumbre ni las razones.
 ### c. La evidencia se multiplica
@@ -44,7 +60,11 @@ Con $m$ veces más datos y la misma proporción, la razón entre dos valores se 
 ## Demostración
 ### 1. Escribir la probabilidad
 Cada sí tiene probabilidad $p$ y cada no, $1-p$. Como son independientes, se multiplican: $p$ aparece $k$ veces y $1-p$, $n-k$ veces.
-$$L(p)=p^k(1-p)^{n-k}$$
+:::anota
+$$L(p)=\n{1}{p^k}{\n{2}{(1-p)^{n-k}}}$$
+1 arriba | los que dijeron que sí
+2 abajo | los que dijeron que no
+:::
 :::usa independencia
 La probabilidad de que pasen varias cosas independientes es el producto.
 :::
@@ -53,16 +73,29 @@ $L(0.5)=0.5^2\cdot0.5^2=0.0625$ y $L(0.25)=0.25^2\cdot0.75^2\approx0.035$.
 :::
 ### 2. Una desigualdad que se ve
 El logaritmo nunca pasa de la recta que lo toca en 1:
-$$\ln x\le x-1$$
+:::anota
+$$\n{1}{\ln x}\le \n{2}{x-1}$$
+1 arriba | la curva
+2 abajo | la recta que la toca en 1
+:::
 Solo hay igualdad en $x=1$. Los dos valen 0 ahí, y en cualquier otro punto el logaritmo queda debajo. La prueba con derivadas está en el capítulo 17.
 :::nota Por qué se usa
 Permite encontrar la cumbre sin derivar.
 :::
 ### 3. Comparar cualquier p con k/n
 Llama $\hat p=k/n$ y compara por logaritmos. Aplica la desigualdad a cada parte:
-$$\ln\frac{L(p)}{L(\hat p)}=k\ln\frac p{\hat p}+(n-k)\ln\frac{1-p}{1-\hat p}\le k\Bigl(\frac p{\hat p}-1\Bigr)+(n-k)\Bigl(\frac{1-p}{1-\hat p}-1\Bigr)$$
+:::anota
+$$\begin{aligned}\ln\frac{L(p)}{L(\hat p)}&=\n{1}{k\ln\frac p{\hat p}}+\n{2}{(n-k)\ln\frac{1-p}{1-\hat p}}\\[6pt]&\le k\Bigl(\n{3}{\frac p{\hat p}-1}\Bigr)+(n-k)\Bigl(\frac{1-p}{1-\hat p}-1\Bigr)\end{aligned}$$
+1 arriba | los que dijeron que sí
+2 arriba | los que dijeron que no
+3 abajo | la recta, en lugar del logaritmo
+:::
 Como $k/\hat p=n$ y $(n-k)/(1-\hat p)=n$, el lado derecho es
-$$np-k+n(1-p)-(n-k)=0$$
+:::anota
+$$\n{1}{np-k}+\n{2}{n(1-p)-(n-k)}=0$$
+1 arriba | lo que dejan los que dijeron sí
+2 abajo | lo mismo, con el signo cambiado
+:::
 El logaritmo de la razón no pasa de 0, así que $L(p)\le L(\hat p)$. Hay igualdad solo si $p=\hat p$. **Queda probado (a).**
 :::cuenta En las cuatro casas
 $\ln(0.035/0.0625)\approx-0.58$, menor que 0.
@@ -74,7 +107,11 @@ Si solo sabes que hubo $k$ síes y no en qué orden, aparece $\binom nk$ adelant
 :::
 ### 5. Más datos, misma proporción
 Con $mk$ síes de $mn$,
-$$p^{mk}(1-p)^{mn-mk}=\bigl[p^k(1-p)^{n-k}\bigr]^m=L(p)^m$$
+:::anota
+$$p^{mk}(1-p)^{mn-mk}=\bigl[\n{1}{p^k(1-p)^{n-k}}\bigr]^m=\n{2}{L(p)^m}$$
+1 abajo | los datos de antes
+2 arriba | los mismos, contados $m$ veces
+:::
 La razón también queda elevada a la $m$. **Queda probado (c).** Por eso el cerro se angosta alrededor de la misma cumbre.
 :::cuenta De 10 a 100 hogares
 La razón entre 70 y 50 % con 7 de 10 es $2.277$. Con 70 de 100 es $2.277^{10}\approx3740$.
@@ -84,7 +121,12 @@ La razón entre 70 y 50 % con 7 de 10 es $2.277$. Con 70 de 100 es $2.277^{10}\a
 **¿Cuántas personas venden en un mercado?** Un día marcas a 10. Otro día cuentas a 20, y 4 estaban marcadas. Llama $N$ al total.
 
 Si $N$ fuera 30, un tercio estaría marcado y esperarías casi 7 de 20. Si fuera 200, esperarías 1. La verosimilitud de cada $N$ es la probabilidad de ver 4 marcados:
-$$L(N)=\frac{\binom{10}4\binom{N-10}{16}}{\binom N{20}}$$
+:::anota
+$$L(N)=\frac{{\n{1}{\binom{10}4}}{\n{2}{\binom{N-10}{16}}}}{\n{3}{\binom N{20}}}$$
+1 arriba | maneras de ver 4 de los 10 marcados
+2 arriba | y 16 de los que no
+3 abajo | maneras de contar 20 personas
+:::
 Al calcularla para todos los $N$, la cumbre está en 49 y 50, empatados. Tiene sentido: con 50, la quinta parte está marcada, y 4 de 20 es la quinta parte.
 
 La curva baja muy lento hacia la derecha. Con el corte usual del 95 %, son razonables todos los valores entre 31 y 127. Decir "hay 50 vendedores" sin mostrar eso engaña.
@@ -108,7 +150,11 @@ Olvidaste el que dijo que no: falta multiplicar por 0.2 arriba y por 0.5 abajo.
 $0.8^4\cdot0.2$ contra $0.5^5$.
 :::
 :::solución
-$0.08192/0.03125\approx2.62$.
+:::anota
+$$\frac{\n{1}{0.8^4\cdot0.2}}{\n{2}{0.5^5}}\approx2.62$$
+1 arriba | cuatro que sí y uno que no, con 80 %
+2 abajo | lo mismo, con 50 %
+:::
 :::
 ### Todos dicen que sí
 Preguntas a tres hogares y los tres dicen que sí. ¿Cuánto vale $L(0.5)$?
@@ -122,7 +168,11 @@ Sumaste. Que pasen los tres es un producto.
 $p^3(1-p)^0$.
 :::
 :::solución
-$0.5^3=0.125$. Aquí $k=n$ y la cumbre está en el borde.
+:::anota
+$$\n{1}{0.5\cdot0.5\cdot0.5}=0.125$$
+1 arriba | uno por cada hogar
+:::
+Aquí $k=n$ y la cumbre está en el borde.
 :::
 ### Más hogares
 La razón entre 70 y 50 % con 7 de 10 es 2.277. ¿Cuánto vale con 28 de 40?
@@ -136,7 +186,11 @@ Multiplicaste por 4. La evidencia independiente se multiplica entre sí: se elev
 Son cuatro grupos de datos iguales.
 :::
 :::solución
-$2.277^4\approx26.9$.
+:::anota
+$$\n{1}{2.277\cdot2.277}\cdot\n{2}{2.277\cdot2.277}\approx26.9$$
+1 arriba | los primeros 20 hogares
+2 abajo | los otros 20
+:::
 :::
 ### ¿Qué dice la curva?
 Con 7 de 10, la cumbre está en 70 %. ¿Qué puedes afirmar?

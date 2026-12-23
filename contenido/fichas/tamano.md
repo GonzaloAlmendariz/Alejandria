@@ -4,7 +4,12 @@ simbolos: ["n₀", e, d]
 alias: [tamaño muestral, cálculo de muestra, muestra para comparar, cuántos por grupo, muestra por región, muestra efectiva, effective sample size, sample size determination, dominios]
 preguntas: ["¿Cuántas encuestas necesito para comparar hombres y mujeres?", "¿Cuántas encuestas por región?", "¿Cuántos casos por grupo?", "¿Cuántas casas tengo que visitar?"]
 respuesta: "Se decide hacia atrás: dices qué error aguantas o qué diferencia te importa, y de ahí sale cuánta gente entrevistar."
-formula: 'n=\frac{z^2\,p(1-p)}{e^2}\times\text{deff}'
+formula: |
+  $$n=\frac{{\n{1}{z^2}}\,\n{2}{p(1-p)}}{\n{3}{e^2}}\times\n{4}{\text{deff}}$$
+  1 arriba | 1.96 al cuadrado, si quieres 95 %
+  2 arriba | qué tan repartidas están las respuestas
+  3 abajo | el margen que aguantas
+  4 abajo | el recargo por ir por manzanas
 figura: tamano
 calculadora: tamano
 ejercicios: [c03-muestra-10]
@@ -17,6 +22,13 @@ confunde:
   - [poder, "Allí fijas la gente y calculas qué tan seguido detectas. Aquí fijas eso y calculas la gente."]
 ---
 ## Notación
+Un margen de 3 puntos se escribe así:
+:::anota
+$$\n{1}{0.40}\pm\n{2}{0.03}$$
+1 arriba | el 40 % que estimas
+2 abajo | $e$: 3 puntos a cada lado
+:::
+
 - $e$ | **El margen que aguantas,** a cada lado. En proporción: 3 puntos son 0.03. |
 - $d$ | **La diferencia más chica que te importa.** Es la que cambiaría tu decisión. |
 - $z$ | **El valor de la confianza.** 1.96 para 95 %. |
@@ -27,8 +39,15 @@ confunde:
 
 ## Definición y supuestos
 El tamaño de la muestra es el menor $n$ que cumple lo que pides:
-- **Estimar:** que $z\cdot\operatorname{SE}$ no pase de $e$.
+- **Estimar:** que el margen no pase del que aguantas.
 - **Comparar:** que un efecto real de tamaño $d$ se detecte con el poder que pides.
+
+Para estimar, la condición es esta:
+:::anota
+$$\n{1}{z\cdot\operatorname{SE}}\le\n{2}{e}$$
+1 arriba | el margen que tendrías
+2 abajo | el que aguantas
+:::
 
 Se supone que:
 1. La muestra se sortea.
@@ -37,10 +56,19 @@ Se supone que:
 
 ## Teorema
 ### a. Estimar en una población con final
-$$n=\frac{n_0}{1+n_0/N},\qquad n_0=\Bigl(\frac{zS}e\Bigr)^2$$
+:::anota
+$$\begin{aligned}n_0&=\Bigl(\frac{{\n{1}{zS}}}{e}\Bigr)^2\\[6pt]n&=\frac{n_0}{1+\n{2}{n_0/N}}\end{aligned}$$
+1 arriba | la confianza por lo que varía la gente
+2 abajo | el descuento, si la población es chica
+:::
 ### b. Comparar dos porcentajes
 $n$ por grupo, si cada uno es una muestra independiente:
-$$n=\frac{(z+z_\beta)^2\,(V_1+V_2)}{d^2}$$
+:::anota
+$$n=\frac{{\n{1}{(z+z_\beta)^2}}\,(\n{2}{V_1+V_2})}{\n{3}{d^2}}$$
+1 arriba | 7.85 con 95 % y 80 %
+2 arriba | lo que varían los dos grupos
+3 abajo | la diferencia que te importa
+:::
 con $V_1=p_1(1-p_1)$ y $V_2=p_2(1-p_2)$.
 ### c. Mitad y mitad
 Con un total fijo y la misma varianza en los dos grupos, la diferencia tiene su menor error cuando los grupos son iguales.
@@ -50,9 +78,17 @@ El margen de la diferencia entre dos mitades es el doble del margen del total, s
 ## Demostración
 ### 1. Del margen a la gente
 El margen es $z$ veces el error estándar. Al cuadrado,
-$$e^2=z^2\Bigl(1-\frac nN\Bigr)\frac{S^2}n=z^2S^2\Bigl(\frac1n-\frac1N\Bigr)$$
+:::anota
+$$e^2=z^2\Bigl(\n{1}{1-\frac nN}\Bigr)\n{2}{\frac{S^2}n}=z^2S^2\Bigl(\frac1n-\frac1N\Bigr)$$
+1 arriba | la parte que no entrevistas
+2 abajo | la varianza de un promedio
+:::
 Divide entre $z^2S^2$. A la izquierda queda $e^2/(z^2S^2)=1/n_0$, así que
-$$\frac1n=\frac1{n_0}+\frac1N$$
+:::anota
+$$\frac1n=\n{1}{\frac1{n_0}}+\n{2}{\frac1N}$$
+1 arriba | lo que pide el margen
+2 abajo | crece cuando la población es chica
+:::
 Junta las fracciones y dale la vuelta: $n=\dfrac{n_0}{1+n_0/N}$. **Queda probado (a).**
 :::usa error-estandar
 La varianza de un promedio en una población con final.
@@ -62,7 +98,11 @@ Con $S=10$ y margen de 2 soles, $n_0=(1.96\cdot10/2)^2=96.04$ y $n=96.04/1.1067=
 :::
 ### 2. La diferencia que se detecta
 Del capítulo sobre poder, el efecto tiene que medir $(z+z_\beta)$ errores estándar: $d=(z+z_\beta)\operatorname{SE}$. En dos muestras independientes de $n$ personas,
-$$\operatorname{SE}^2=\frac{p_1(1-p_1)}n+\frac{p_2(1-p_2)}n$$
+:::anota
+$$\operatorname{SE}^2=\n{1}{\frac{p_1(1-p_1)}n}+\n{2}{\frac{p_2(1-p_2)}n}$$
+1 arriba | un grupo
+2 abajo | el otro
+:::
 Eleva $d$ al cuadrado, reemplaza y despeja $n$. **Queda probado (b).**
 :::usa poder
 El 2.8 de esa ficha es $z+z_\beta$.
@@ -72,14 +112,23 @@ $2.8^2\approx7.85$ y la suma de varianzas no pasa de 0.5. Sale $n\approx4/d^2$ p
 :::
 ### 3. Por qué mitad y mitad
 Con $n_1+n_2=n$, la varianza de la diferencia es
-$$S^2\Bigl(\frac1{n_1}+\frac1{n_2}\Bigr)=S^2\,\frac{n}{n_1n_2}$$
+:::anota
+$$S^2\Bigl(\n{1}{\frac1{n_1}+\frac1{n_2}}\Bigr)=S^2\,\frac{n}{\n{2}{n_1n_2}}$$
+1 arriba | un grupo chico pesa mucho aquí
+2 abajo | si este producto crece, el error baja
+:::
 Escribe $n_1=\tfrac n2+h$ y $n_2=\tfrac n2-h$. El producto es $\tfrac{n^2}4-h^2$, que es máximo cuando $h=0$. Con el producto máximo, la varianza es mínima. **Queda probado (c).**
 :::cuenta Cuánto cuesta desviarse
 Con 80 y 20 el producto es 0.16 en vez de 0.25: la varianza sube 56 %. Con 60 y 40 sube solo 4 %.
 :::
 ### 4. El doble de margen
 La varianza del total es $S^2/n$. Con dos mitades de $n/2$, la de la diferencia es
-$$\frac{S^2}{n/2}+\frac{S^2}{n/2}=\frac{4S^2}n$$
+:::anota
+$$\n{1}{\frac{S^2}{n/2}}+\n{2}{\frac{S^2}{n/2}}=\frac{{\n{3}{4}}S^2}n$$
+1 arriba | una mitad
+2 abajo | la otra
+3 arriba | cuatro veces la varianza del total
+:::
 Cuatro veces la varianza es el doble del error estándar, y del margen. **Queda probado (d).** Para volver al margen del total hay que multiplicar $n$ por 4.
 :::usa covarianza
 Las varianzas se suman, también al restar.
@@ -89,7 +138,12 @@ Las varianzas se suman, también al restar.
 Quieres saber si el apoyo a una obra es distinto entre hombres y mujeres. Una diferencia menor a 5 puntos no cambiaría nada. Esperas 40 y 45 %, con 95 % de confianza y 80 % de poder.
 
 **Por grupo, con sorteo simple:**
-$$n=\frac{2.8016^2\,(0.40\cdot0.60+0.45\cdot0.55)}{0.05^2}=1530.5\;\Rightarrow\;1531$$
+:::anota
+$$n=\frac{{\n{1}{2.8016^2}}\,(\n{2}{0.40\cdot0.60+0.45\cdot0.55})}{\n{3}{0.05^2}}=1530.5\;\Rightarrow\;1531$$
+1 arriba | 95 % de confianza y 80 % de poder
+2 arriba | lo que varían los dos grupos
+3 abajo | 5 puntos, al cuadrado
+:::
 **Con efecto de diseño.** Vas por manzanas y una encuesta parecida tuvo deff de 1.5: $1530.5\cdot1.5=2295.8$. Son 2296 por grupo y 4592 en total.
 
 **Visitas.** Si responde el 70 %, hay que sortear $4592/0.70=6560$ casas.
@@ -115,7 +169,12 @@ Usaste 8 puntos. El margen va a cada lado.
 $1.96^2\cdot0.2\cdot0.8/0.04^2$.
 :::
 :::solución
-$3.8416\cdot0.16/0.0016=384.16$, que se redondea a 385.
+:::anota
+$$\frac{1.96^2\cdot\n{1}{0.2\cdot0.8}}{\n{2}{0.04^2}}=384.16$$
+1 arriba | los que dicen sí por los que dicen no
+2 abajo | 4 puntos, al cuadrado
+:::
+Se redondea a 385.
 :::
 ### Entrevistas que valen menos
 Haces 1200 entrevistas, 10 por manzana, y el efecto de diseño es 1.45. ¿Cuál es el margen, en puntos, para un porcentaje cercano al 50 %?
@@ -132,7 +191,11 @@ Multiplicaste el margen por 1.45. El efecto de diseño multiplica la varianza; e
 ¿A cuántas entrevistas de un sorteo simple equivalen?
 :::
 :::solución
-$1200/1.45\approx828$ y $98/\sqrt{828}\approx3.41$ puntos.
+:::anota
+$$\frac{\n{1}{98}}{\sqrt{\n{2}{828}}}\approx3.41$$
+1 arriba | 1.96 por 50, en puntos
+2 abajo | las que valen: 1200 entre 1.45
+:::
 :::
 ### Resultados por región
 Repartes 1200 encuestas por igual en cuatro regiones, con sorteo simple. ¿Qué margen, en puntos, tiene cada región?
@@ -149,7 +212,11 @@ El margen no se multiplica por 4, sino por la raíz de 4.
 ¿Cuántas encuestas tiene cada región?
 :::
 :::solución
-$98/\sqrt{300}\approx5.66$ puntos.
+:::anota
+$$\frac{\n{1}{98}}{\sqrt{\n{2}{300}}}\approx5.66$$
+1 arriba | 1.96 por 50, en puntos
+2 abajo | las de una región: 1200 entre 4
+:::
 :::
 ### Grupos desiguales
 Tu total es de 1000 y comparas a un grupo de 100 con otro de 900. ¿Por cuánto se multiplica la varianza de la diferencia, comparada con 500 y 500?
@@ -163,7 +230,12 @@ Esa es la razón entre los errores estándar.
 La varianza depende de $n/(n_1n_2)$.
 :::
 :::solución
-$\dfrac{500\cdot500}{100\cdot900}\approx2.78$. El grupo de 900 casi no ayuda: manda el más chico.
+:::anota
+$$\frac{\n{1}{500\cdot500}}{\n{2}{100\cdot900}}\approx2.78$$
+1 arriba | mitad y mitad
+2 abajo | como quedó tu muestra
+:::
+El grupo de 900 casi no ayuda: manda el más chico.
 :::
 ### Uno nunca alcanza
 Muestra que, por grande que sea la población, la muestra del teorema (a) nunca pasa de $n_0$, y que si $N$ es igual a $n_0$ basta con entrevistar a la mitad.

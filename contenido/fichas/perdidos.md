@@ -20,11 +20,26 @@ Perder al 10 % de cada lado al azar cuesta un poco de precisión. Perder al 5 % 
 ## Un ejemplo resuelto
 Se sortean 100 personas para un curso y 100 para el control. Al final encuentras a 80 y a 90. Trabajan 48 y 45.
 
-**Con los que quedan:** $48/80-45/90=60-50=10$ puntos.
+**Con los que quedan:**
+:::anota
+$$\n{1}{\frac{48}{80}}-\n{2}{\frac{45}{90}}=10\text{ puntos}$$
+1 arriba | trabaja el 60 % de los del curso que encontraste
+2 abajo | y el 50 % del control
+:::
 
 **El peor caso:** los 20 perdidos del curso no trabajan y los 10 del control sí:
-$$\frac{48}{100}-\frac{45+10}{100}=-7\text{ puntos}$$
-**El mejor:** $\dfrac{48+20}{100}-\dfrac{45}{100}=23$ puntos.
+:::anota
+$$\frac{{\n{1}{48}}}{\n{3}{100}}-\frac{45\n{2}{+10}}{100}=-7\text{ puntos}$$
+1 arriba | los 20 perdidos cuentan como que no trabajan
+2 arriba | los 10 perdidos del control, como que sí
+3 abajo | se divide entre todos los sorteados, no entre los encontrados
+:::
+**El mejor,** con todo al revés:
+:::anota
+$$\frac{48\n{1}{+20}}{100}-\frac{\n{2}{45}}{100}=23\text{ puntos}$$
+1 arriba | ahora los perdidos del curso trabajan
+2 arriba | y los del control no
+:::
 
 Entre −7 y 23. Con estas pérdidas no se puede asegurar ni siquiera que ayudó, aunque el 10 se vea bien.
 
@@ -44,7 +59,11 @@ Ese es el mejor caso.
 Los 20 perdidos con programa no terminaron. Los 10 sin él, sí.
 :::
 :::solución
-$\tfrac{90}{200}-\tfrac{76+10}{200}=45-43=2$ puntos.
+:::anota
+$$\frac{90}{\n{1}{200}}-\frac{76\n{2}{+10}}{200}=2\text{ puntos}$$
+1 abajo | todos los que se sortearon
+2 arriba | los perdidos sin programa, que terminan
+:::
 :::
 ### La misma cantidad de cada lado
 Se fue el 15 % de cada grupo. ¿Ya no hay problema?
@@ -65,7 +84,11 @@ Que los porcentajes coincidan es buena señal, y no alcanza. Compara a los que s
 - **Ponderar por lo que mediste al inicio** ayuda solo si eso explica por qué se fueron.
 
 ## Para el informe
-"Se volvió a encuestar al 80 % del grupo con programa y al 90 % del control. En el peor caso, el efecto sería de −7 puntos."
+:::anota
+"Se volvió a encuestar al {1:80 % del grupo con programa y al 90 % del control}. En el {2:peor caso}, el efecto sería de −7 puntos."
+1 arriba | los dos por separado
+2 abajo | hasta dónde puede caer
+:::
 
 ## Dónde leerlo
 La evaluación de impacto en la práctica, capítulo 9, sobre el desgaste de la muestra.

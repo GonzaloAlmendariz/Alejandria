@@ -123,4 +123,15 @@ assert math.ceil(z**2 * 0.25 / 0.05**2) == 385
 
 comprueba("peso-idea", F(2400, 60) * 78, F(50 * 10 + 50 * 14 + 200 * 6, 300))
 comprueba("poblacion")
+# Los números de las notas a mano.
+from math import factorial, sqrt as raiz
+cuatro = [F(v) for v in (2, 4, 6, 8)]
+parejas = [media([cuatro[i] for i in s]) for s in muestras(4, 2)]
+assert parejas == [3, 4, 5, 5, 6, 7] and media(parejas) == 5 and factorial(4) == 24
+assert media([F(0), F(2)]) == 1 and round(raiz(media([F(0), F(4)])), 2) == 1.41 and F(999, 1000) == 1 - F(1, 1000)
+assert round(raiz(1 - 120 / 300), 3) == 0.775 and round(15 / raiz(120), 2) == 1.37 and round(raiz(0.6) * 15 / raiz(120), 2) == 1.06
+assert 300 * F(1, 20) + 50 * F(1, 5) == 25 and F(1, 20) * 200 == 10 and F(1, 5) * 200 == 40 and F(1, 10) * 15 + F(1, 2) * 6 == F(9, 2)
+assert F(9 + 1 + 1 + 1 + 16, 4) == 7 and (1 - F(2, 5)) * F(7, 2) == F(21, 10) and F(2, 5) * F(1, 4) == F(1, 10)
+assert F(1, 3) * F(2**2 + 7**2 + 5**2, 2) == 13 and F(10 * 4 + 90 * F(2, 5), 100) == F(76, 100) and 9 + 4 - 2 * 3 == 7
+assert 1 - F(150, 1200) == F(7, 8) and round(0.875 * 36 / 150, 2) == 0.21 and round(raiz(0.21), 3) == 0.458 and round(2.576 / 1.96, 3) == 1.314
 print("Capítulo 1: teoremas, ejemplos y problemas, sin diferencias.")

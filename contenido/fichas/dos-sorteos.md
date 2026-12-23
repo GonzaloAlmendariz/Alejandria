@@ -4,7 +4,10 @@ simbolos: []
 alias: [validez interna, validez externa, muestreo aleatorio y asignación aleatoria, random sampling, random assignment, internal validity, external validity]
 preguntas: ["¿Es lo mismo una muestra al azar que un experimento?", "¿Para quién vale el resultado de mi estudio?"]
 respuesta: "Un sorteo decide a quién estudias y otro quién recibe el programa. El primero permite hablar de todos; el segundo, de causas."
-formula: 'V(\hat\tau)=\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}-\frac{S_\tau^2}N'
+formula: |
+  $$V(\hat\tau)=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}}-\n{2}{\frac{S_\tau^2}N}$$
+  1 arriba | la duda de los dos promedios
+  2 abajo | casi cero, si la población es enorme
 figura: dos-sorteos
 apuesta:
   p: "Sorteas 1000 personas de todo el país y ves que quienes hacen deporte duermen mejor. ¿Qué puedes afirmar?"
@@ -15,6 +18,13 @@ confunde:
   - [sorteado, "Esa trata solo del primero."]
 ---
 ## Notación
+Cada sorteo tiene su propia etiqueta de 0 y 1:
+:::anota
+$$\n{1}{Z_i}=1\qquad\n{2}{T_i}=1$$
+1 arriba | la persona $i$ entró al estudio
+2 abajo | y ahí le tocó el programa
+:::
+
 - $N$ | **La población de la que quieres hablar.** | $4$ casas
 - $n$ | **Las unidades del estudio.** $n=n_1+n_0$. | por ejemplo, $3$
 - $Z_i$ | **Primer sorteo:** 1 si $i$ entra al estudio. | sale en 3 de cada 4
@@ -36,11 +46,23 @@ Para el teorema se supone que los dos son aleatorios simples, uno después del o
 
 ## Teorema
 ### a. Solo el segundo sorteo
-$$E(\hat\tau\mid\mathcal S)=\tau_{\mathcal S}$$
+:::anota
+$$E(\hat\tau\n{1}{\mid\mathcal S})=\n{2}{\tau_{\mathcal S}}$$
+1 arriba | con la muestra ya elegida
+2 abajo | el efecto en esa gente, no en todos
+:::
 ### b. Los dos
-$$E(\hat\tau)=\tau$$
+:::anota
+$$\n{1}{E(\hat\tau)}=\n{2}{\tau}$$
+1 arriba | ahora también se promedia sobre quiénes entran
+2 abajo | el efecto en toda la población
+:::
 ### c. La varianza con los dos
-$$V(\hat\tau)=\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}-\frac{S_\tau^2}N$$
+:::anota
+$$V(\hat\tau)=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}}-\frac{S_\tau^2}{\n{2}{N}}$$
+1 arriba | se achica con más gente en cada grupo
+2 abajo | toda la población, no solo el estudio
+:::
 Aquí $S_1^2$, $S_0^2$ y $S_\tau^2$ son de la población entera.
 
 ## Demostración
@@ -54,7 +76,11 @@ Si entran A, B y C, el promedio de $\hat\tau$ sobre los sorteos es $\tfrac{3+2+1
 :::
 ### 2. Promediar sobre las muestras
 $\tau_{\mathcal S}$ es la media de los $\tau_i$ en una muestra aleatoria simple. Por eso
-$$E(\hat\tau)=E\bigl[E(\hat\tau\mid\mathcal S)\bigr]=E(\tau_{\mathcal S})=\tau$$
+:::anota
+$$E(\hat\tau)=E\bigl[\n{1}{E(\hat\tau\mid\mathcal S)}\bigr]=E(\n{2}{\tau_{\mathcal S}})=\tau$$
+1 arriba | primero, con la muestra fija
+2 abajo | después, promedias sobre las muestras
+:::
 **Queda probado (b).** El primer sorteo es el que permite pasar de $\tau_{\mathcal S}$ a $\tau$.
 :::usa promedio-grupo
 La esperanza total, con la muestra como grupo.
@@ -63,11 +89,23 @@ La esperanza total, con la muestra como grupo.
 Los cuatro estudios posibles dan $2$, $\tfrac53$, $\tfrac43$ y $1$. Promedian $1.5$.
 :::
 ### 3. Partir la varianza
-$$V(\hat\tau)=V\bigl[E(\hat\tau\mid\mathcal S)\bigr]+E\bigl[V(\hat\tau\mid\mathcal S)\bigr]$$
+:::anota
+$$V(\hat\tau)=\n{1}{V\bigl[E(\hat\tau\mid\mathcal S)\bigr]}+\n{2}{E\bigl[V(\hat\tau\mid\mathcal S)\bigr]}$$
+1 arriba | quiénes entraron: el primer sorteo
+2 abajo | quiénes recibieron: el segundo
+:::
 La primera parte es la varianza de una media muestral:
-$$V(\tau_{\mathcal S})=\Bigl(1-\frac nN\Bigr)\frac{S_\tau^2}n=\frac{S_\tau^2}n-\frac{S_\tau^2}N$$
+:::anota
+$$V(\tau_{\mathcal S})=\Bigl(\n{1}{1-\frac nN}\Bigr)\n{2}{\frac{S_\tau^2}n}=\frac{S_\tau^2}n-\frac{S_\tau^2}N$$
+1 arriba | la parte que no entró al estudio
+2 abajo | la varianza de un promedio de efectos
+:::
 La segunda es el promedio de la varianza del sorteo dentro del estudio. Como las varianzas de una muestra aleatoria simple son insesgadas, sus $s^2$ se vuelven $S^2$ al promediar:
-$$E\bigl[V(\hat\tau\mid\mathcal S)\bigr]=\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}-\frac{S_\tau^2}n$$
+:::anota
+$$E\bigl[V(\hat\tau\mid\mathcal S)\bigr]=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}}{\n{2}{-\frac{S_\tau^2}n}}$$
+1 arriba | lo de la ficha del sorteo
+2 abajo | se cancela con el de arriba
+:::
 Al sumar, los $S_\tau^2/n$ se cancelan. **Queda probado (c).**
 
 Si la población es enorme, el último término desaparece y la cuenta usual, $s_1^2/n_1+s_0^2/n_0$, es insesgada para la varianza. Lo que en un experimento suelto era prudencia de más, aquí es justo lo necesario.
@@ -113,7 +151,12 @@ Ese es el efecto promedio en el estudio. Usa los pesos del país.
 Es un promedio por grupo, con otros pesos.
 :::
 :::solución
-$0.5\cdot5+0.5\cdot1=3$. Supone que lo único que cambia entre el estudio y el país es esa mezcla.
+:::anota
+$$\n{1}{0.5}\cdot\n{2}{5}+0.5\cdot1=3$$
+1 arriba | la parte de ciudad en el país, no en el estudio
+2 abajo | el efecto en la ciudad
+:::
+Supone que lo único que cambia entre el estudio y el país es esa mezcla.
 :::
 ### La parte que aporta cada sorteo
 Un estudio toma $n=100$ unidades de una población enorme, 50 en cada grupo. $S_1^2=S_0^2=25$ y $S_\tau^2=4$. ¿Qué parte de $V(\hat\tau)$ se debe a qué unidades entraron al estudio?
@@ -130,7 +173,11 @@ Esa es la parte del segundo sorteo.
 Con $N$ enorme, la varianza de $\tau_{\mathcal S}$ es $S_\tau^2/n$.
 :::
 :::solución
-El total es $\tfrac{25}{50}+\tfrac{25}{50}=1$ y la parte del primer sorteo, $\tfrac4{100}=0.04$.
+:::anota
+$$\frac{\n{1}{4/100}}{\n{2}{25/50+25/50}}=0.04$$
+1 arriba | la suerte de quiénes entraron
+2 abajo | todo lo que puede variar
+:::
 :::
 ### Cuando no hay primer sorteo
 Demuestra que el error de usar el estudio para hablar de la población, $E(\hat\tau\mid\mathcal S)-\tau$, vale cero si todas las unidades tienen el mismo efecto.
@@ -154,7 +201,11 @@ mean(apply(est, 2, function(s) mean(tau[s])))   # 1.5
 ```
 
 ## Para el informe
-"La asignación fue aleatoria entre 300 inscritos. Los resultados describen el efecto en personas que se inscriben por su cuenta, y no necesariamente en el resto."
+:::anota
+"La asignación fue {1:aleatoria entre 300 inscritos}. Los resultados describen el efecto en personas que se inscriben por su cuenta, y {2:no necesariamente en el resto}."
+1 arriba | el segundo sorteo
+2 abajo | lo que falta: el primero
+:::
 
 ## Dónde leerlo
 - La evaluación de impacto en la práctica, capítulo 4, sobre validez interna y externa.

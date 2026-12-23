@@ -4,7 +4,12 @@ simbolos: [SE, EE, "SE(ȳ)", "σ/√n"]
 alias: [error típico, error estándar de la media, desviación estándar del estimador, error muestral, error de muestreo]
 preguntas: ["¿Cuánto se puede equivocar mi promedio?", "¿Qué tan preciso es mi resultado?", "¿Qué tan confiable es el promedio de mi encuesta?"]
 respuesta: Es cuánto suele alejarse el promedio de tu muestra del promedio de todos.
-formula: '\operatorname{SE}(\bar y)=\sqrt{\Bigl(1-\frac nN\Bigr)\frac{s^2}{n}}'
+formula: |
+  $$\n{1}{\operatorname{SE}(\bar y)}=\sqrt{\Bigl(\n{2}{1-\frac nN}\Bigr)\frac{{\n{3}{s^2}}}{\n{4}{n}}}$$
+  1 arriba | cuánto suele fallar tu promedio
+  2 abajo | la parte que no entrevistaste
+  3 arriba | qué tan distintos son los hogares
+  4 abajo | a cuántos entrevistaste
 figura: ciudad-error
 calculadora: error-estandar
 ejercicios: [c01-esperanza-01, c01-ee-03]
@@ -17,6 +22,14 @@ confunde:
   - [cuanta-gente, "El margen de error es unas dos veces el error estándar, con 95 % de confianza."]
 ---
 ## Notación
+Todo lo que sigue se arma con estas dos marcas:
+:::anota
+$$\n{1}{\operatorname{SE}}(\n{2}{\bar y})=\sqrt{\n{3}{\widehat V}(\bar y)}$$
+1 arriba | error estándar, por sus siglas en inglés
+2 abajo | la raya quiere decir promedio
+3 arriba | el sombrero: calculado con tus datos
+:::
+
 Una regla rápida: $N$ y $S^2$ son de la población; $n$ y $s^2$, de tu muestra. La última columna usa el pueblo de cuatro casas del capítulo, con gastos de 2, 4, 6 y 8 soles.
 - $\mathcal U$ | **La población.** El conjunto de todas las unidades, numeradas de 1 a $N$. | $\{A,B,C,D\}$
 - $N$ | **Tamaño de la población.** | $4$
@@ -38,7 +51,11 @@ Elige una muestra. Las casas que salen se ponen negras y su $Z$ pasa a 1. Los ga
 ## Definición y supuestos
 **Muestra aleatoria simple.** Se eligen $n$ unidades distintas de las $N$, de modo que cada conjunto posible de $n$ unidades tenga la misma probabilidad de salir:
 
-$$P(\mathcal S)=\frac{1}{\binom Nn}$$
+:::anota
+$$\n{1}{P(\mathcal S)}=\frac{1}{\n{2}{\binom Nn}}$$
+1 arriba | la probabilidad de que salga justo ese grupo
+2 abajo | cuántos grupos distintos hay
+:::
 
 No basta con que cada unidad tenga la misma probabilidad. Si sorteas manzanas enteras del mismo tamaño, cada hogar entra con igual probabilidad, pero la mayoría de los conjuntos de $n$ hogares no puede salir nunca.
 
@@ -51,9 +68,7 @@ La demostración usa tres supuestos:
 No hace falta que los datos tengan forma de campana. Tampoco que las extracciones sean independientes, y de hecho no lo son: si sale una casa, las demás tienen menos lugar.
 
 :::nota El símbolo $\binom Nn$
-Cuántos conjuntos de $n$ se pueden formar con $N$.
-
-$$\binom Nn=\frac{N!}{n!\,(N-n)!}$$
+Se lee "N sobre n" y no es una división. Es cuántos conjuntos de $n$ se pueden formar con $N$: [[contar-muestras|contar muestras]].
 :::
 
 :::casas 
@@ -64,22 +79,36 @@ $$\binom42=6,\quad P(\mathcal S)=\tfrac16$$
 En una muestra aleatoria simple de $n$ unidades tomada de una población de $N$:
 
 ### a. La media es insesgada
-$$E(\bar y)=\bar y_{\mathcal U}$$
+:::anota
+$$\n{1}{E(\bar y)}=\n{2}{\bar y_{\mathcal U}}$$
+1 arriba | el promedio de todas las muestras posibles
+2 abajo | el de todas las casas
+:::
 
 ### b. Su varianza
-$$V(\bar y)=\Bigl(1-\frac nN\Bigr)\frac{S^2}{n}$$
+:::anota
+$$V(\bar y)=\Bigl(\n{1}{1-\frac nN}\Bigr)\n{2}{\frac{S^2}{n}}$$
+1 arriba | la parte que no visitaste
+2 abajo | la variedad de las casas, repartida entre las visitadas
+:::
 
 ### c. $s^2$ es insesgada, si $n\ge2$
-$$E(s^2)=S^2$$
+:::anota
+$$E(\n{1}{s^2})=\n{2}{S^2}$$
+1 arriba | la de tu muestra: a veces de más, a veces de menos
+2 abajo | la de todas, que es donde cae en promedio
+:::
 
 ### Lo que usas en una encuesta
 De (b) y (c) sale lo que usas en una encuesta. Como no conoces $S^2$, pones $s^2$ en su lugar, y el estimador de la varianza también es insesgado:
 
-$$\widehat V(\bar y)=\Bigl(1-\frac nN\Bigr)\frac{s^2}{n}$$
+:::anota
+$$\n{1}{\widehat V(\bar y)}=\Bigl(1-\frac nN\Bigr)\frac{{\n{2}{s^2}}}{n}$$
+1 arriba | el sombrero: es una estimación
+2 abajo | minúscula: la de tus datos, porque la otra no la conoces
+:::
 
-Su raíz es el **error estándar** que se informa:
-
-$$\operatorname{SE}(\bar y)=\sqrt{\Bigl(1-\frac nN\Bigr)\frac{s^2}{n}}$$
+Su raíz es el **error estándar** que se informa. La raíz lo devuelve a soles, que es en lo que está el promedio.
 
 El factor $1-n/N$ se llama corrección por población finita, <i lang="en">finite population correction</i> o fpc.
 :::nota En La Ciudad
@@ -94,9 +123,14 @@ Que $\widehat V$ sea insesgado no hace insesgada a su raíz. El SE queda un poco
 El plan es escribir $\bar y$ con las indicadoras. Así toda la dificultad pasa a unas variables que solo valen 0 o 1. Al lado de cada paso está la regla que usa, la ficha que la explica y la misma cuenta con las cuatro casas.
 
 ### 1. Escribir la media con las indicadoras
-$$\bar y=\frac1n\sum_{i\in\mathcal S}y_i=\frac1n\sum_{i=1}^{N}Z_i\,y_i$$
+:::anota
+$$\bar y=\frac1n\n{1}{\sum_{i\in\mathcal S}}y_i=\frac1n\n{2}{\sum_{i=1}^{N}}{\n{3}{Z_i}}\,y_i$$
+1 arriba | solo las que salieron
+2 abajo | todas, hayan salido o no
+3 arriba | 1 si salió, 0 si no: borra a las demás
+:::
 
-La primera suma cambia de muestra en muestra. La segunda recorre siempre a toda la población, y los $Z_i=0$ borran a quienes no salieron. Ahora lo aleatorio está en $Z_i$, y cada $y_i$ es una constante.
+Ahora lo aleatorio está en $Z_i$, y cada $y_i$ es una constante.
 
 :::usa sorteado
 Qué es fijo y qué es aleatorio.
@@ -111,7 +145,12 @@ $$\tfrac12(2+8)=5$$
 ### 2. La esperanza de una indicadora
 $Z_i$ vale 1 cuando la unidad $i$ sale. Los conjuntos que contienen a $i$ se arman eligiendo las otras $n-1$ unidades entre las $N-1$ restantes:
 
-$$E(Z_i)=P(Z_i=1)=\frac{\binom{N-1}{n-1}}{\binom Nn}=\frac nN$$
+:::anota
+$$\n{1}{E(Z_i)}=P(Z_i=1)=\frac{{\n{2}{\binom{N-1}{n-1}}}}{\n{3}{\binom Nn}}=\frac nN$$
+1 arriba | el promedio de una etiqueta de 0 y 1
+2 arriba | las muestras donde está esta casa
+3 abajo | todas las muestras
+:::
 
 :::usa esperanza
 La esperanza de una variable que vale 0 o 1 es la probabilidad de que valga 1.
@@ -124,9 +163,14 @@ $$E(Z_A)=\tfrac36=\tfrac24$$
 :::
 
 ### 3. La media es insesgada
-$$\begin{aligned}E(\bar y)&=\frac1n\sum_{i=1}^{N}E(Z_i)\,y_i\\[6pt]&=\frac1n\sum_{i=1}^{N}\frac nN\,y_i\\[6pt]&=\frac1N\sum_{i=1}^{N}y_i=\bar y_{\mathcal U}\end{aligned}$$
+:::anota
+$$\begin{aligned}E(\bar y)&=\frac1n\sum_{i=1}^{N}{\n{1}{E(Z_i)\,y_i}}\\[16pt]&=\frac1n\sum_{i=1}^{N}{\n{2}{\frac nN}}\,y_i\\[16pt]&=\n{3}{\frac1N}\sum_{i=1}^{N}y_i=\bar y_{\mathcal U}\end{aligned}$$
+1 derecha | la $y_i$ no es azar: sale de la $E$
+2 derecha | lo del paso 2
+3 derecha | las $n$ se fueron: es el promedio de todas
+:::
 
-En la primera línea, la esperanza entra en la suma y los $y_i$ salen por ser constantes. En la segunda se pone el resultado del paso 2. En la tercera, las $n$ se cancelan. **Queda probado (a).**
+**Queda probado (a).**
 
 :::usa esperanza
 La esperanza de una suma es la suma de las esperanzas, sean o no independientes.
@@ -141,7 +185,12 @@ $$\tfrac12\cdot\tfrac12(2+4+6+8)=5$$
 ### 4. La varianza de una indicadora
 Como $0^2=0$ y $1^2=1$, elevar al cuadrado no cambia nada: $Z_i^2=Z_i$. Entonces:
 
-$$\begin{aligned}V(Z_i)&=E(Z_i^2)-[E(Z_i)]^2\\[6pt]&=\frac nN-\Bigl(\frac nN\Bigr)^2\\[6pt]&=\frac nN\Bigl(1-\frac nN\Bigr)\end{aligned}$$
+:::anota
+$$\begin{aligned}V(Z_i)&=\n{1}{E(Z_i^2)}-[E(Z_i)]^2\\[16pt]&=\frac nN-\n{2}{\Bigl(\frac nN\Bigr)^2}\\[16pt]&=\n{3}{\frac nN\Bigl(1-\frac nN\Bigr)}\end{aligned}$$
+1 derecha | igual a $E(Z_i)$: elevar no cambia un 0 ni un 1
+2 derecha | la misma probabilidad, al cuadrado
+3 derecha | salir, por no salir
+:::
 
 :::usa varianzas
 $$V(X)=E(X^2)-[E(X)]^2$$
@@ -152,15 +201,25 @@ $$V(Z_A)=\tfrac12\cdot\tfrac12=\tfrac14$$
 :::
 
 ### 5. La covarianza entre dos indicadoras
-Toma dos unidades distintas, $i\ne j$. El producto $Z_iZ_j$ vale 1 solo si salen las dos. La primera sale con probabilidad $n/N$ y, si ya salió, a la otra le quedan $n-1$ lugares entre $N-1$ unidades:
+Toma dos unidades distintas, $i\ne j$. El producto $Z_iZ_j$ vale 1 solo si salen las dos:
 
-$$E(Z_iZ_j)=\frac nN\cdot\frac{n-1}{N-1}$$
+:::anota
+$$E(Z_iZ_j)=\n{1}{\frac nN}\cdot\n{2}{\frac{n-1}{N-1}}$$
+1 arriba | sale la primera
+2 abajo | sale la otra: queda un lugar menos y una casa menos
+:::
 
 Se resta el producto de las esperanzas y se ordena:
 
-$$\begin{aligned}\operatorname{Cov}(Z_i,Z_j)&=\frac nN\cdot\frac{n-1}{N-1}-\Bigl(\frac nN\Bigr)^2\\[6pt]&=\frac nN\cdot\frac{N(n-1)-n(N-1)}{N(N-1)}\\[6pt]&=\frac nN\cdot\frac{-(N-n)}{N(N-1)}\\[6pt]&=-\frac1{N-1}\cdot\frac nN\Bigl(1-\frac nN\Bigr)\end{aligned}$$
+:::anota
+$$\begin{aligned}\operatorname{Cov}(Z_i,Z_j)&=\frac nN\cdot\frac{n-1}{N-1}-\n{1}{\Bigl(\frac nN\Bigr)^2}\\[16pt]&=\frac nN\cdot\frac{{\n{2}{N(n-1)-n(N-1)}}}{N(N-1)}\\[16pt]&=\frac nN\cdot\frac{{\n{3}{-(N-n)}}}{N(N-1)}\\[16pt]&=\n{4}{-\frac1{N-1}}\cdot\frac nN\Bigl(1-\frac nN\Bigr)\end{aligned}$$
+1 derecha | lo que saldría si no se influyeran
+2 derecha | las dos fracciones, con el mismo denominador
+3 derecha | $Nn$ se cancela con $nN$
+4 derecha | negativa: si una sale, la otra tiene menos lugar
+:::
 
-Es negativa: si una unidad sale, a la otra le queda menos lugar. Por eso, en el paso que sigue, las parejas entran restando.
+Por eso, en el paso que sigue, las parejas entran restando.
 
 :::usa covarianza
 $$\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$$
@@ -177,13 +236,22 @@ $$-\tfrac13\cdot\tfrac12\cdot\tfrac12=-\tfrac1{12}$$
 :::
 
 ### 6. La varianza de la suma
-La constante $1/n$ sale al cuadrado. Como los $Z_i$ no son independientes, hay que contar también las parejas:
+Como los $Z_i$ no son independientes, hay que contar también las parejas:
 
-$$\begin{aligned}V(\bar y)&=\frac1{n^2}\,V\Bigl(\sum_{i=1}^{N}Z_iy_i\Bigr)\\[6pt]&=\frac1{n^2}\Bigl[\,\sum_{i=1}^{N}y_i^2\,V(Z_i)\\[6pt]&\qquad+\sum_{i=1}^{N}\sum_{j\ne i}y_iy_j\operatorname{Cov}(Z_i,Z_j)\Bigr]\end{aligned}$$
+:::anota
+$$\begin{aligned}V(\bar y)&=\n{1}{\frac1{n^2}}\,V\Bigl(\sum_{i=1}^{N}Z_iy_i\Bigr)\\[16pt]&=\frac1{n^2}\Bigl[\,\sum_{i=1}^{N}{\n{2}{y_i^2\,V(Z_i)}}\\[16pt]&\qquad+\sum_{i=1}^{N}\sum_{j\ne i}{\n{3}{y_iy_j\operatorname{Cov}(Z_i,Z_j)}}\Bigr]\end{aligned}$$
+1 derecha | dividir entre $n$ sale al cuadrado
+2 derecha | cada casa por su cuenta
+3 derecha | cada pareja, en los dos órdenes
+:::
 
 Se ponen los resultados de los pasos 4 y 5 y se saca el factor común:
 
-$$\begin{aligned}V(\bar y)&=\frac1{n^2}\cdot\frac nN\Bigl(1-\frac nN\Bigr)\\[6pt]&\quad\times\Bigl[\,\sum_{i=1}^{N}y_i^2-\frac1{N-1}\sum_{i=1}^{N}\sum_{j\ne i}y_iy_j\Bigr]\end{aligned}$$
+:::anota
+$$\begin{aligned}V(\bar y)&=\frac1{n^2}\cdot\n{1}{\frac nN\Bigl(1-\frac nN\Bigr)}\\[16pt]&\quad\times\Bigl[\,\sum_{i=1}^{N}y_i^2\n{2}{-\frac1{N-1}}\sum_{i=1}^{N}\sum_{j\ne i}y_iy_j\Bigr]\end{aligned}$$
+1 derecha | estaba en la varianza y en la covarianza
+2 derecha | lo que sobró de la covarianza
+:::
 
 :::usa covarianza
 La varianza de una suma lleva las varianzas y todas las covarianzas.
@@ -204,11 +272,20 @@ $$120-\tfrac13\cdot280=\tfrac{80}3$$
 ### 7. Reconocer a $S^2$ en el corchete
 La suma de todos los productos de parejas es el cuadrado de la suma, menos los cuadrados:
 
-$$\begin{aligned}\sum_{i=1}^{N}\sum_{j\ne i}y_iy_j&=\Bigl(\sum_{i=1}^{N}y_i\Bigr)^2-\sum_{i=1}^{N}y_i^2\\[6pt]&=N^2\bar y_{\mathcal U}^2-\sum_{i=1}^{N}y_i^2\end{aligned}$$
+:::anota
+$$\begin{aligned}\sum_{i=1}^{N}\sum_{j\ne i}y_iy_j&=\n{1}{\Bigl(\sum_{i=1}^{N}y_i\Bigr)^2}-\sum_{i=1}^{N}y_i^2\\[16pt]&=\n{2}{N^2\bar y_{\mathcal U}^2}-\sum_{i=1}^{N}y_i^2\end{aligned}$$
+1 derecha | todas con todas
+2 derecha | el total es $N$ veces el promedio
+:::
 
 Al ponerla en el corchete y juntar las sumas de cuadrados:
 
-$$\begin{aligned}[\;\cdots]&=\frac{1}{N-1}\Bigl[N\sum_{i=1}^{N}y_i^2-N^2\bar y_{\mathcal U}^2\Bigr]\\[6pt]&=\frac{N}{N-1}\Bigl[\,\sum_{i=1}^{N}y_i^2-N\bar y_{\mathcal U}^2\Bigr]\\[6pt]&=N\,S^2\end{aligned}$$
+:::anota
+$$\begin{aligned}[\;\cdots]&=\frac{1}{N-1}\Bigl[\n{1}{N\sum_{i=1}^{N}y_i^2}-N^2\bar y_{\mathcal U}^2\Bigr]\\[16pt]&=\n{2}{\frac{N}{N-1}}\Bigl[\,\sum_{i=1}^{N}y_i^2-N\bar y_{\mathcal U}^2\Bigr]\\[16pt]&=N\,\n{3}{S^2}\end{aligned}$$
+1 derecha | había una entera y otra dividida entre $N-1$
+2 derecha | sale una $N$ de los dos términos
+3 derecha | el corchete, entre $N-1$, es la varianza
+:::
 
 :::usa varianzas
 La otra forma de escribir $S^2$, que sale al abrir el cuadrado de su definición:
@@ -223,9 +300,13 @@ Es el mismo número del paso 6.
 :::
 
 ### 8. Cancelar
-$$\begin{aligned}V(\bar y)&=\frac1{n^2}\cdot\frac nN\Bigl(1-\frac nN\Bigr)\cdot N\,S^2\\[6pt]&=\Bigl(1-\frac nN\Bigr)\frac{S^2}{n}\end{aligned}$$
+:::anota
+$$\begin{aligned}V(\bar y)&=\frac1{n^2}\cdot\frac nN\Bigl(1-\frac nN\Bigr)\cdot \n{1}{N\,S^2}\\[16pt]&=\Bigl(1-\frac nN\Bigr)\n{2}{\frac{S^2}{n}}\end{aligned}$$
+1 derecha | el corchete del paso 7
+2 derecha | queda una sola $n$ y ninguna $N$ suelta
+:::
 
-Se van una $n$ y las dos $N$. **Queda probado (b).**
+**Queda probado (b).**
 
 Mira de dónde salió cada parte. El factor $1-n/N$ viene de las indicadoras: está en su varianza y en su covarianza. El $N-1$ de la covarianza se fue con el de $S^2$. Por eso conviene definir $S^2$ dividiendo entre $N-1$: la fórmula queda limpia.
 
@@ -240,15 +321,28 @@ $$\Bigl(1-\tfrac24\Bigr)\cdot\frac{20/3}{2}=\tfrac53$$
 ### 9. La varianza de la muestra es insesgada
 Las distancias se miden desde $\bar y$. Conviene pasarlas a $\bar y_{\mathcal U}$, que es fija. Al abrir el cuadrado queda:
 
-$$\begin{aligned}&\sum_{i\in\mathcal S}(y_i-\bar y)^2\\[6pt]&\quad=\sum_{i\in\mathcal S}(y_i-\bar y_{\mathcal U})^2-n(\bar y-\bar y_{\mathcal U})^2\end{aligned}$$
+:::anota
+$$\begin{aligned}&\sum_{i\in\mathcal S}(y_i-\bar y)^2\\[16pt]&\quad=\sum_{i\in\mathcal S}{\n{1}{(y_i-\bar y_{\mathcal U})^2}}-\n{2}{n(\bar y-\bar y_{\mathcal U})^2}\end{aligned}$$
+1 derecha | ahora se mide desde un punto quieto
+2 derecha | lo que se movió tu promedio
+:::
 
 Esperanza del primer término, otra vez con indicadoras:
 
-$$\begin{aligned}&E\Bigl[\,\sum_{i=1}^{N}Z_i(y_i-\bar y_{\mathcal U})^2\Bigr]\\[6pt]&\quad=\frac nN\sum_{i=1}^{N}(y_i-\bar y_{\mathcal U})^2\\[6pt]&\quad=\frac nN(N-1)S^2\end{aligned}$$
+:::anota
+$$\begin{aligned}&E\Bigl[\,\sum_{i=1}^{N}{\n{1}{Z_i}}(y_i-\bar y_{\mathcal U})^2\Bigr]\\[16pt]&\quad=\n{2}{\frac nN}\sum_{i=1}^{N}(y_i-\bar y_{\mathcal U})^2\\[16pt]&\quad=\frac nN\n{3}{(N-1)S^2}\end{aligned}$$
+1 derecha | lo único al azar
+2 derecha | su esperanza, la del paso 2
+3 derecha | es $S^2$ antes de dividir
+:::
 
 La del segundo es $n$ veces la varianza de $\bar y$, que ya conoces por (a) y (b):
 
-$$\begin{aligned}n\,E\bigl[(\bar y-\bar y_{\mathcal U})^2\bigr]&=n\,V(\bar y)\\[6pt]&=\Bigl(1-\frac nN\Bigr)S^2\end{aligned}$$
+:::anota
+$$\begin{aligned}n\,\n{1}{E\bigl[(\bar y-\bar y_{\mathcal U})^2\bigr]}&=n\,V(\bar y)\\[16pt]&=\n{2}{\Bigl(1-\frac nN\Bigr)S^2}\end{aligned}$$
+1 derecha | esto es la varianza del promedio
+2 derecha | la fórmula (b), sin la $n$ de abajo
+:::
 
 Se restan:
 
@@ -301,15 +395,28 @@ Una universidad ficticia tiene 1200 estudiantes. Sorteas 150 y les preguntas cu�
 
 **La corrección.**
 
-$$1-\frac nN=1-\frac{150}{1200}=0.875$$
+:::anota
+$$1-\frac nN=1-\n{1}{\frac{150}{1200}}=\n{2}{0.875}$$
+1 arriba | la parte que entrevistaste
+2 abajo | la parte de donde viene la duda
+:::
 
 **La varianza estimada y su raíz.**
 
-$$\begin{aligned}\widehat V(\bar y)&=0.875\cdot\frac{36}{150}=0.21\\[4pt]\operatorname{SE}(\bar y)&=\sqrt{0.21}\approx0.458\end{aligned}$$
+:::anota
+$$\begin{aligned}\widehat V(\bar y)&=0.875\cdot\n{1}{\frac{36}{150}}=0.21\\[4pt]\operatorname{SE}(\bar y)&=\sqrt{0.21}\approx\n{2}{0.458}\end{aligned}$$
+1 derecha | la varianza, entre los que entrevistaste
+2 derecha | en horas, como el promedio
+:::
 
 **El intervalo.**
 
-$$14.2\pm1.96\cdot0.458\;\approx\;(13.3,\;15.1)$$
+:::anota
+$$\n{1}{14.2}\pm\n{2}{1.96\cdot0.458}\;\approx\;\n{3}{(13.3,\;15.1)}$$
+1 arriba | lo que encontraste
+2 abajo | casi una hora a cada lado
+3 arriba | el intervalo
+:::
 
 :::nota Qué justifica cada línea
 La varianza estimada viene de (b) y (c). El 1.96 no: supone que la montaña de promedios ya parece una campana, y eso es el teorema central del límite, del capítulo 4.
@@ -354,7 +461,11 @@ Si la primera ya salió, ¿cuántos lugares quedan y entre cuántas unidades?
 :::
 
 :::solución
-$$E(Z_iZ_j)=\frac25\cdot\frac14=\frac1{10}$$
+:::anota
+$$E(Z_iZ_j)=\n{1}{\frac25}\cdot\n{2}{\frac14}=\frac1{10}$$
+1 arriba | sale la primera: 2 lugares para 5
+2 abajo | sale la otra: 1 lugar para 4
+:::
 
 $$\operatorname{Cov}(Z_i,Z_j)=\frac1{10}-\frac4{25}=-\frac3{50}=-0.06$$
 
@@ -393,9 +504,17 @@ La media es 4. Suma los cinco cuadrados de las distancias y divide entre $N-1$.
 :::
 
 :::solución
-$$S^2=\frac{9+1+1+1+16}{4}=7$$
+:::anota
+$$S^2=\frac{{\n{1}{9+1+1+1+16}}}{\n{2}{4}}=7$$
+1 arriba | de cada hogar a 4, al cuadrado
+2 abajo | cinco hogares menos uno
+:::
 
-$$V(\bar y)=\Bigl(1-\frac25\Bigr)\frac72=2.1$$
+:::anota
+$$V(\bar y)=\Bigl(\n{1}{1-\frac25}\Bigr)\n{2}{\frac72}=2.1$$
+1 arriba | tres de cada cinco no se visitan
+2 abajo | la varianza, entre los dos que sorteas
+:::
 
 Las diez medias son 2, 2, 3, 3, 4, 4, 4.5, 5.5, 5.5 y 6.5. Su promedio es 4. Los cuadrados de sus distancias a 4 suman 21, y $21/10=2.1$.
 :::
@@ -428,7 +547,11 @@ Lo único que depende de $N$ es la corrección.
 :::
 
 :::solución
-$$\widehat V(\bar y)=\Bigl(1-\frac{50}{800}\Bigr)\frac{180}{50}=3.375$$
+:::anota
+$$\widehat V(\bar y)=\Bigl(1-\n{1}{\frac{50}{800}}\Bigr)\n{2}{\frac{180}{50}}=3.375$$
+1 arriba | con 80 000 viviendas, esto es casi cero
+2 abajo | esto no cambia
+:::
 
 $$\operatorname{SE}(\bar y)=\sqrt{3.375}\approx1.84$$
 
@@ -466,7 +589,11 @@ Usa la otra forma de $S^2$ del paso 7. Con ceros y unos, ¿cuánto es $y_i^2$?
 :::solución
 Como $y_i^2=y_i$, la suma de los cuadrados es $Np$. Entonces:
 
-$$(N-1)S^2=Np-Np^2=Np(1-p)$$
+:::anota
+$$(N-1)S^2=\n{1}{Np}-\n{2}{Np^2}=Np(1-p)$$
+1 arriba | sumar unos es contarlos
+2 abajo | el promedio es $p$
+:::
 
 Al dividir entre $N-1$ sale lo pedido. En el teorema:
 
@@ -528,7 +655,11 @@ svymean(~y, d)
 ```
 
 ## Para el informe
-"El gasto promedio es de 14.2 soles al día, con un error estándar de 0.46 (muestra aleatoria simple de 150 hogares entre 1200)."
+:::anota
+"El gasto promedio es de 14.2 soles al día, con un {1:error estándar de 0.46} ({2:muestra aleatoria simple de 150 hogares entre 1200})."
+1 arriba | cuánto puede moverse el promedio
+2 abajo | de dónde sale ese error
+:::
 
 Di siempre cómo se eligió la muestra. Un error estándar sin su diseño no se puede interpretar.
 

@@ -4,7 +4,10 @@ simbolos: ["Zᵢ", "π"]
 alias: [variable indicadora, indicadora de inclusión, muestra aleatoria simple, MAS, simple random sample, azar del diseño]
 preguntas: ["¿Qué es aleatorio en una encuesta?", "¿Qué es una muestra aleatoria simple?"]
 respuesta: "En una encuesta, el dato de cada persona es fijo. Lo único que decide el azar es si salió sorteada (1) o no (0)."
-formula: 'Z_i=\begin{cases}1&\text{si } i\in\mathcal S\\0&\text{si no}\end{cases}'
+formula: |
+  $$\n{1}{Z_i}=\n{2}{\begin{cases}1&\text{si } i\in\mathcal S\\0&\text{si no}\end{cases}}$$
+  1 arriba | una etiqueta para la casa número $i$
+  2 abajo | 1 si salió sorteada, 0 si no
 figura: indicadoras
 confunde:
   - [peso-idea, "Que todos tengan la misma probabilidad de salir no basta para una muestra aleatoria simple. También cada conjunto de n personas debe tener la misma."]
@@ -13,10 +16,23 @@ confunde:
 Una casa gasta 8 soles al día, la sorteen o no. Ese 8 no tiene nada de aleatorio. Lo que nadie sabe antes del sorteo es si esa casa va a estar en la muestra.
 
 Para escribirlo, cada unidad lleva una etiqueta $Z_i$ que vale 1 si salió y 0 si no. Con ella, el promedio de la muestra se puede escribir recorriendo a toda la población:
-$$\bar y=\frac1n\sum_{i=1}^{N}Z_i\,y_i$$
-Los ceros borran a quienes no salieron. Parece un rodeo, pero separa lo fijo, $y_i$, de lo aleatorio, $Z_i$. Casi toda la teoría del muestreo se apoya en este truco.
+:::anota
+$$\bar y=\n{1}{\frac1n}{\n{2}{\sum_{i=1}^{N}}}{\n{3}{Z_i\,}}{\n{4}{y_i}}$$
+1 abajo | repartes entre las que visitaste
+2 arriba | recorres todas las casas, salgan o no
+3 abajo | 0 o 1: lo decide el sorteo
+4 arriba | lo que gasta: no depende del sorteo
+lee | suma el gasto de cada casa por su etiqueta y divide entre las que visitaste.
+:::
+Los ceros borran a quienes no salieron. Es un rodeo que deja todo el azar en $Z_i$. Casi toda la teoría del muestreo se apoya en él.
 
-En una **muestra aleatoria simple** cada conjunto de $n$ unidades tiene la misma probabilidad de salir. Entonces cada unidad sale con probabilidad $n/N$, y como $Z_i$ solo vale 0 o 1, su promedio sobre todas las muestras es esa misma probabilidad.
+En una **muestra aleatoria simple** cada conjunto de $n$ unidades tiene la misma probabilidad de salir. Entonces cada unidad sale con la misma probabilidad:
+:::anota
+$$P(\n{1}{Z_i=1})=\frac{\n{2}{n}}{\n{3}{N}}$$
+1 arriba | la casa $i$ salió
+2 arriba | los lugares que hay en la muestra
+3 abajo | las casas que compiten por ellos
+:::
 
 ## Problemas
 ### Con otra pareja
@@ -34,7 +50,12 @@ Dividiste entre 4. Se divide entre las casas de la muestra, que son 2.
 Escribe los cuatro ceros y unos antes de sumar.
 :::
 :::solución
-$\tfrac12(0\cdot2+1\cdot4+1\cdot6+0\cdot8)=5$.
+:::anota
+$$\frac{\n{1}{0\cdot2}+\n{2}{1\cdot4}+1\cdot6+0\cdot8}{\n{3}{2}}=5$$
+1 arriba | A no salió: su gasto se borra
+2 arriba | B sí: entra completo
+3 abajo | visitaste dos casas
+:::
 :::
 ### Igual probabilidad no alcanza
 Un aula tiene 20 filas de 5 alumnos. Sorteas dos filas y entrevistas a los 10. ¿Es una muestra aleatoria simple de 10 alumnos?

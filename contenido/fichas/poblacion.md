@@ -16,6 +16,14 @@ Entrevistar a todos casi nunca se puede. Eliges una **muestra**, calculas su pro
 Entre las dos hay una lista de la que sorteas: el **marco**. Si el marco es un padrón viejo, los hogares nuevos no pueden salir. Tu muestra habla entonces del padrón, no de la ciudad.
 
 ## Notación
+Casi todas las fórmulas de la app se escriben con estas piezas. Una letra puede llevar tres cosas pegadas:
+:::anota
+$$\n{1}{\bar{\phantom{y}}}\mathllap{y}\,\n{2}{{}_{\mathcal U}}=5\qquad \n{3}{\bar y}=3$$
+1 arriba | la raya quiere decir promedio
+2 abajo | de quiénes: $\mathcal U$ son todas las casas
+3 abajo | sin nada debajo, solo las casas que visitaste
+:::
+
 - $\mathcal U,\;N$ | **La población y su tamaño.** | las 4 casas, $N=4$
 - $\mathcal S,\;n$ | **La muestra y su tamaño.** | $\{A,D\}$, $n=2$
 - $\bar y_{\mathcal U}$ | **La media de la población.** Es el parámetro. | $5$
@@ -54,7 +62,11 @@ La población son las personas de la ciudad y el marco solo cubre hogares con te
 - Si sortear depende de una lista incompleta, tus conclusiones llegan solo hasta donde llega la lista.
 
 ## Para el informe
-"La población son los estudiantes matriculados en 2026 en las tres sedes. El marco es el padrón de matrícula de abril."
+:::anota
+"La población son {1:los estudiantes matriculados en 2026 en las tres sedes}. El marco es {2:el padrón de matrícula de abril}."
+1 arriba | de quiénes quieres hablar
+2 abajo | la lista de la que sorteaste
+:::
 
 ## Dónde leerlo
 @lohr(1.3) sobre cobertura y sesgo de selección, y @lohr(2.2) sobre población, muestra y diseño.

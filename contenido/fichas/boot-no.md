@@ -4,7 +4,10 @@ simbolos: [B]
 alias: [bootstrap, remuestreo, resampling, bootstrap percentil, intervalo de percentiles, block bootstrap, cluster bootstrap]
 preguntas: ["¿El bootstrap arregla una muestra chica?", "¿Cómo hago bootstrap con una encuesta por manzanas?", "¿Cuántas repeticiones de bootstrap?"]
 respuesta: "No inventa información. Con pocos datos sale angosto, y si remuestreas distinto de como sorteaste, mide otro error."
-formula: '\operatorname{SE}_{\text{boot}}=\sqrt{\frac{n-1}n}\cdot\frac s{\sqrt n}'
+formula: |
+  $$\operatorname{SE}_{\text{boot}}=\n{1}{\sqrt{\frac{n-1}n}}\cdot\n{2}{\frac s{\sqrt n}}$$
+  1 arriba | siempre menor que 1: encoge el error
+  2 abajo | el error estándar de siempre
 figura: boot-no
 confunde:
   - [replicas, "Allí el bootstrap está adaptado al diseño de la encuesta, con pesos."]
@@ -12,7 +15,13 @@ confunde:
 ## La idea
 El bootstrap trata a tu muestra como si fuera la población: saca de ella muestras nuevas, con reposición, y mira cuánto cambia el resultado. Funciona muy bien cuando la muestra es grande y se parece a la población. Falla en cuatro casos.
 
-**Con pocos datos sale angosto.** Al sortear de tus $n$ datos, la varianza que manda es la de esa población chica, que divide entre $n$ y no entre $n-1$. Por eso el error queda multiplicado por $\sqrt{(n-1)/n}$. Con 8 casos falta un 6 %.
+**Con pocos datos sale angosto.** Al sortear de tus $n$ datos, la varianza que manda es la de esa población chica, que divide entre $n$ y no entre $n-1$. Por eso el error queda multiplicado por $\sqrt{(n-1)/n}$. Con 8 casos:
+:::anota
+$$\sqrt{\frac{\n{1}{7}}{\n{2}{8}}}\approx\n{3}{0.94}$$
+1 arriba | uno menos
+2 abajo | tus casos
+3 arriba | falta un 6 %
+:::
 
 **Se centra en tu resultado, no en el valor real.** Repetirlo 100 000 veces quita el ruido del propio bootstrap, pero no te acerca a la verdad.
 
@@ -23,8 +32,15 @@ El bootstrap trata a tu muestra como si fuera la población: saca de ella muestr
 ## Un ejemplo resuelto
 Una encuesta de 30 manzanas con 10 hogares cada una, y correlación de 0.10 entre vecinos. En unidades de $S$:
 - **Remuestrear hogares** da cerca de $1/\sqrt{300}=0.058$.
-- **El error real** es $\sqrt{(1+9\cdot0.10)/300}=0.080$.
+- **El error real** es 0.080.
 - **Remuestrear manzanas** da cerca de 0.078.
+
+El error real lleva un recargo por los vecinos:
+:::anota
+$$\sqrt{\frac{1+\n{1}{9\cdot0.10}}{\n{2}{300}}}=0.080$$
+1 arriba | nueve vecinos, cada uno un poco parecido
+2 abajo | hogares en total
+:::
 
 El primero se queda corto en 27 %. La fórmula del error real se demuestra en [[deff|efecto de diseño]].
 
@@ -41,7 +57,11 @@ Esa es la razón entre varianzas. Falta la raíz.
 $\sqrt{(n-1)/n}$.
 :::
 :::solución
-$\sqrt{4/5}\approx0.894$.
+:::anota
+$$\sqrt{\frac{\n{1}{4}}{\n{2}{5}}}\approx0.894$$
+1 arriba | uno menos
+2 abajo | tus casos
+:::
 :::
 ### ¿Qué remuestreas?
 Encuestaste a todos los alumnos de 40 aulas elegidas al azar. ¿Cómo haces el bootstrap?

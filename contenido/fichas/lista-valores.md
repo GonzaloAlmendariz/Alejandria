@@ -4,7 +4,11 @@ simbolos: ["θ₀", "z"]
 alias: [inversión de la prueba, dualidad, valores compatibles, confidence interval inversion, test duality, wilson, intervalo de wilson, intervalos que se cruzan, intervalos superpuestos, "prop.test"]
 preguntas: ["¿Qué relación hay entre el intervalo y el valor p?", "Los intervalos se cruzan, ¿no hay diferencia?", "¿Por qué R me da otro intervalo?"]
 respuesta: "Prueba todos los valores posibles y quédate con los que tus datos no descartan. Esa lista es el intervalo de confianza."
-formula: '\{\theta_0:\;|\hat\theta-\theta_0|\le1.96\operatorname{SE}\}=\hat\theta\pm1.96\operatorname{SE}'
+formula: |
+  $$\{\theta_0:\;\n{1}{|\hat\theta-\theta_0|}\le\n{2}{1.96\operatorname{SE}}\}=\n{3}{\hat\theta\pm1.96\operatorname{SE}}$$
+  1 arriba | qué tan lejos queda un valor de lo que viste
+  2 abajo | hasta aquí no lo descartas
+  3 arriba | la misma lista, escrita como intervalo
 figura: lista-valores
 apuesta:
   p: "En tu encuesta, 52 % dice que sí, y el intervalo va de 48 a 56. ¿Qué dicen los datos sobre 50 % y sobre 54 %?"
@@ -15,7 +19,13 @@ confunde:
   - [conjugados, "Un intervalo bayesiano dice qué valores son probables. Este dice cuáles no se contradicen con los datos."]
 ---
 ## Notación
-Sorteas dos de las cuatro casas y salen A y C, que gastan 2 y 6.
+Sorteas dos de las cuatro casas y salen A y C, que gastan 2 y 6. ¿Puede ser 7 el promedio de las cuatro?
+:::anota
+$$\frac{\n{1}{4-7}}{\n{2}{1.29}}=\n{3}{-2.32}$$
+1 arriba | tu promedio menos el que supones
+2 abajo | tu error estándar
+3 arriba | más de dos errores de distancia: es raro
+:::
 - $\theta$ | **El valor real** que buscas. Se lee "zeta" o "teta". | la media, $5$
 - $\hat\theta$ | **Tu estimación.** | $4$
 - $\operatorname{SE}$ | **Su error estándar.** | $1.29$
@@ -25,7 +35,11 @@ Sorteas dos de las cuatro casas y salen A y C, que gastan 2 y 6.
 
 ## Definición y supuestos
 **Prueba de $\theta_0$.** Calcula
-$$z(\theta_0)=\frac{\hat\theta-\theta_0}{\operatorname{SE}}$$
+:::anota
+$$z(\theta_0)=\frac{{\n{1}{\hat\theta-\theta_0}}}{\n{2}{\operatorname{SE}}}$$
+1 arriba | lo que viste menos lo que supones
+2 abajo | cuánto suele moverse una estimación
+:::
 y descarta $\theta_0$ si $|z(\theta_0)|>z_{\alpha/2}$. El valor p es $2\,\Phi(-|z(\theta_0)|)$, donde $\Phi$ es el área de la campana a la izquierda.
 
 **Intervalo.** Es el conjunto de los $\theta_0$ que no descartas.
@@ -36,9 +50,17 @@ Se supone que:
 
 ## Teorema
 ### a. La lista es el intervalo
-$$|z(\theta_0)|\le z_{\alpha/2}\iff\theta_0\in\hat\theta\pm z_{\alpha/2}\operatorname{SE}$$
+:::anota
+$$\begin{aligned}&\n{1}{|z(\theta_0)|\le z_{\alpha/2}}\\[4pt]&\iff\n{2}{\theta_0\in\hat\theta\pm z_{\alpha/2}\operatorname{SE}}\end{aligned}$$
+1 arriba | no lo descartas
+2 abajo | está dentro del intervalo
+:::
 ### b. Atrapa lo que promete
-$$P(\theta\in\text{intervalo})=1-\alpha$$
+:::anota
+$$P(\n{1}{\theta\in\text{intervalo}})=\n{2}{1-\alpha}$$
+1 arriba | el intervalo atrapa el valor real
+2 abajo | 95 de cada 100 veces, si el corte es 0.05
+:::
 ### c. Dos intervalos que apenas se tocan
 Con dos estimaciones independientes y el mismo error, si los intervalos del 95 % se tocan en un punto, la diferencia tiene $p\approx0.006$.
 
@@ -50,26 +72,46 @@ $4\pm1.96\cdot1.29$ va de $1.47$ a $6.53$. El 7 queda fuera y su $z$, $-2.32$, p
 :::
 ### 2. El valor real es uno de los que pruebas
 El intervalo deja fuera a $\theta$ solo cuando la prueba de $\theta_0=\theta$ descarta. En ese caso descartas algo cierto, y eso pasa con probabilidad $\alpha$, porque $z(\theta)$ sigue la campana y el corte se eligió así:
-$$P(\theta\notin\text{intervalo})=P(|z(\theta)|>z_{\alpha/2})=\alpha$$
+:::anota
+$$P(\n{1}{\theta\notin\text{intervalo}})=P(\n{2}{|z(\theta)|>z_{\alpha/2}})=\alpha$$
+1 arriba | se te escapa el valor real
+2 abajo | descartaste algo cierto
+:::
 **Queda probado (b).**
 :::usa valor-p
 Es la falsa alarma: rechazar cuando lo que supones es verdad.
 :::
 ### 3. El error de una diferencia
 Si dos estimaciones son independientes y tienen el mismo $\operatorname{SE}$, la varianza de su diferencia es la suma de las dos:
-$$\operatorname{SE}(\hat\theta_1-\hat\theta_2)=\sqrt{\operatorname{SE}^2+\operatorname{SE}^2}=\sqrt2\operatorname{SE}$$
+:::anota
+$$\operatorname{SE}(\hat\theta_1-\hat\theta_2)=\sqrt{\n{1}{\operatorname{SE}^2+\operatorname{SE}^2}}=\n{2}{\sqrt2\operatorname{SE}}$$
+1 arriba | las varianzas se suman, también al restar
+2 abajo | 1.41 veces el error, no el doble
+:::
 :::usa covarianza
 Al restar independientes, las varianzas se suman.
 :::
 ### 4. Cuando se tocan
 Los intervalos se tocan cuando la distancia entre las estimaciones es $2\cdot1.96\operatorname{SE}$. Medida en errores de la diferencia,
-$$z=\frac{2\cdot1.96\operatorname{SE}}{\sqrt2\operatorname{SE}}=1.96\sqrt2\approx2.77$$
+:::anota
+$$z=\frac{{\n{1}{2\cdot1.96\operatorname{SE}}}}{\n{2}{\sqrt2\operatorname{SE}}}=1.96\sqrt2\approx\n{3}{2.77}$$
+1 arriba | la distancia cuando apenas se tocan
+2 abajo | el error de la resta
+3 arriba | muy por encima de 1.96
+:::
 y $2\,\Phi(-2.77)\approx0.0056$. **Queda probado (c).** Que dos intervalos se crucen un poco no quiere decir que no haya diferencia.
 
 ## Un ejemplo resuelto
 En una encuesta de 600 personas, 312 dicen que sí: 52 %. El error estándar es $\sqrt{0.52\cdot0.48/600}\approx0.0204$.
 
-**¿Hay mayoría?** Prueba $\theta_0=50$ %: $z=0.02/0.0204\approx0.98$ y $p\approx0.33$. No lo descartas.
+**¿Hay mayoría?** Prueba con 50 %.
+:::anota
+$$z=\frac{\n{1}{0.52-0.50}}{\n{2}{0.0204}}\approx\n{3}{0.98}$$
+1 arriba | lo que viste menos lo que supones
+2 abajo | el error estándar
+3 arriba | no llega a 1.96
+:::
+Su valor p es 0.33. No lo descartas.
 
 **Toda la lista:** de 48.0 a 56.0 %. El 54 % tiene también $p\approx0.33$, porque está igual de lejos de 52 que el 50. Los datos no descartan un empate y tampoco una ventaja de 8 puntos.
 :::nota Por qué R da otra cosa
@@ -89,7 +131,13 @@ Falta dividir entre el error estándar.
 ¿Cuántos errores de 1.5 caben en la distancia?
 :::
 :::solución
-$(52-48)/1.5\approx2.67$, mayor que 1.96. El 48 no está en el intervalo, que va de 49.1 a 54.9.
+:::anota
+$$\frac{\n{1}{52-48}}{\n{2}{1.5}}\approx\n{3}{2.67}$$
+1 arriba | los soles de distancia
+2 abajo | lo que mide un error
+3 arriba | pasa de 1.96
+:::
+El 48 no está en el intervalo, que va de 49.1 a 54.9.
 :::
 ### Del intervalo al error
 Un informe da solo el intervalo del 95 % de una diferencia: de 1.2 a 8.0. ¿Cuánto vale el error estándar?
@@ -106,7 +154,11 @@ Ese es el margen. Falta dividir entre 1.96.
 La mitad del ancho son 1.96 errores estándar.
 :::
 :::solución
-$(8.0-1.2)/2=3.4$ y $3.4/1.96\approx1.735$.
+:::anota
+$$\frac{\n{1}{(8.0-1.2)/2}}{\n{2}{1.96}}\approx1.735$$
+1 arriba | medio ancho: el margen, 3.4
+2 abajo | los errores que caben en el margen
+:::
 :::
 ### Se cruzan
 Dos regiones, con encuestas independientes: 40 ± 5 y 47 ± 5 puntos, con 95 %. Los intervalos se cruzan entre 42 y 45. ¿Hay una diferencia al 5 %?
@@ -119,7 +171,14 @@ Dos regiones, con encuestas independientes: 40 ± 5 y 47 ± 5 puntos, con 95 %. 
 ¿Cuánto es $\sqrt{5^2+5^2}$?
 :::
 :::solución
-El margen de la diferencia es $\sqrt{25+25}\approx7.07$. El intervalo de la diferencia va de $-0.07$ a $14.07$: toca el cero por muy poco.
+El margen de la diferencia es:
+:::anota
+$$\sqrt{\n{1}{5^2}+\n{2}{5^2}}\approx\n{3}{7.07}$$
+1 arriba | el margen de una región
+2 abajo | el de la otra
+3 arriba | menos que 5 + 5
+:::
+El intervalo de la diferencia va de $-0.07$ a $14.07$: toca el cero por muy poco.
 :::
 ### Más estricto
 Sin cambiar los datos, pasas de $\alpha=0.05$ a $\alpha=0.01$. ¿Qué le pasa a la lista de valores no descartados?

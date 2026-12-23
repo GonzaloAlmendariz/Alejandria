@@ -4,7 +4,11 @@ simbolos: ["Cov(X,Y)", Cov, "S_xy", "ρ", r]
 alias: [correlación, coeficiente de correlación, coeficiente de Pearson, correlation, varianza de una suma, variables que se mueven juntas]
 preguntas: ["¿Dos cosas suben y bajan juntas?", "¿Qué pasa con la varianza cuando sumo dos variables?"]
 respuesta: Mide si dos variables se mueven juntas. Es positiva si suben a la vez, negativa si una sube cuando la otra baja.
-formula: '\operatorname{Cov}(X,Y)=E\bigl[(X-E(X))(Y-E(Y))\bigr]'
+formula: |
+  $$\operatorname{Cov}(X,Y)=\n{1}{E}\bigl[(\n{2}{X-E(X)})(\n{3}{Y-E(Y)})\bigr]$$
+  1 abajo | el promedio de los productos
+  2 arriba | cuánto se aleja $X$ de su centro
+  3 abajo | cuánto se aleja $Y$ del suyo
 figura: nube
 calculadora: covarianza
 apuesta:
@@ -16,13 +20,27 @@ confunde:
   - [varianzas, "La varianza es la covarianza de una variable consigo misma."]
 ---
 ## Notación
+:::anota
+$$\operatorname{Cov}(\n{1}{X},\n{2}{Y})=\n{3}{-}\tfrac1{12}$$
+1 arriba | una cosa: si sale la casa A
+2 abajo | la otra: si sale la casa B
+3 arriba | van al revés: si sale una, la otra tiene menos lugar
+:::
+
 - $X,\;Y$ | **Dos variables aleatorias** medidas en el mismo sorteo. | $Z_A$ y $Z_B$
 - $\operatorname{Cov}(X,Y)$ | **La covarianza.** Sus unidades son las de $X$ por las de $Y$. | $-\tfrac1{12}$
 - $S_{xy}$ | **La covarianza en una población,** con dos datos por unidad. $$S_{xy}=\frac1{N-1}\sum_{i=1}^{N}(x_i-\bar x_{\mathcal U})(y_i-\bar y_{\mathcal U})$$ | para una lista
 - $\operatorname{Corr}(X,Y)$ | **La correlación,** también $\rho$ o $r$. No tiene unidades y va de −1 a 1. $$\frac{\operatorname{Cov}(X,Y)}{\sqrt{V(X)\,V(Y)}}$$ | $-\tfrac13$
 
 ## Definición y supuestos
-Para cada resultado, multiplica la distancia de $X$ a su centro por la de $Y$ al suyo. El producto es positivo si las dos están del mismo lado, y negativo si están en lados opuestos. La covarianza es la esperanza de ese producto.
+Para cada hogar, multiplica la distancia de $X$ a su centro por la de $Y$ al suyo. La covarianza es el promedio de esos productos.
+:::anota
+$$\n{1}{(+3)\cdot(+2)}=6\qquad\n{2}{(-3)\cdot(-2)}=6\qquad\n{3}{(+3)\cdot(-2)}=-6$$
+1 arriba | gana más y gasta más que el promedio
+2 abajo | gana menos y gasta menos: también suma
+3 arriba | gana más pero gasta menos: resta
+:::
+
 
 En la figura, cada producto es el área de un rectángulo. Azul suma y blanco resta.
 
@@ -32,17 +50,33 @@ Se supone que:
 
 ## Teorema
 ### a. La forma corta
-$$\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$$
+:::anota
+$$\begin{aligned}\operatorname{Cov}(X,Y)=\,&\n{1}{E(XY)}\\&-\n{2}{E(X)E(Y)}\end{aligned}$$
+1 arriba | primero multiplicas, después promedias
+2 abajo | primero promedias, después multiplicas
+:::
 ### b. La varianza de una suma
-$$\begin{aligned}V(aX+bY)&=a^2V(X)+b^2V(Y)\\&\quad+2ab\operatorname{Cov}(X,Y)\end{aligned}$$
+:::anota
+$$\begin{aligned}&\n{1}{V(aX+bY)}=\\[4pt]&\quad a^2V(X)+b^2V(Y)\\[4pt]&\quad+\n{2}{2ab\operatorname{Cov}(X,Y)}\end{aligned}$$
+1 arriba | cuánto varía la mezcla de las dos
+2 abajo | lo que agrega que se muevan juntas
+:::
 ### c. La correlación no pasa de 1
-$$-1\le\operatorname{Corr}(X,Y)\le1$$
+:::anota
+$$\n{1}{-1}\le\operatorname{Corr}(X,Y)\le\n{2}{1}$$
+1 arriba | una sube justo cuando la otra baja
+2 abajo | suben y bajan a la par, en línea recta
+:::
 
 ## Demostración
 Llama $\mu_X$ y $\mu_Y$ a las dos esperanzas, y $\sigma_X$ y $\sigma_Y$ a las dos desviaciones estándar.
 ### 1. Abrir el producto
-$$\begin{aligned}&E\bigl[(X-\mu_X)(Y-\mu_Y)\bigr]\\[6pt]&\quad=E(XY)-\mu_YE(X)-\mu_XE(Y)+\mu_X\mu_Y\\[6pt]&\quad=E(XY)-\mu_X\mu_Y\end{aligned}$$
-Los dos términos del medio valen $-\mu_X\mu_Y$ cada uno, y el último devuelve uno. **Queda probado (a).** Con $Y=X$ aparece la forma corta de la varianza.
+:::anota
+$$\begin{aligned}&E\bigl[(X-\mu_X)(Y-\mu_Y)\bigr]\\[16pt]&\quad=E(XY)\\[4pt]&\qquad\n{1}{-\mu_YE(X)-\mu_XE(Y)}\\[4pt]&\qquad+\mu_X\mu_Y\\[16pt]&\quad=E(XY)\n{2}{-\mu_X\mu_Y}\end{aligned}$$
+1 derecha | cada uno vale $-\mu_X\mu_Y$
+2 derecha | quitas dos y vuelves a poner uno
+:::
+**Queda probado (a).** Con $Y=X$ aparece la forma corta de la varianza.
 :::usa esperanza
 La esperanza es lineal y las constantes salen.
 :::
@@ -52,9 +86,17 @@ $$\tfrac16-\tfrac12\cdot\tfrac12=-\tfrac1{12}$$
 :::
 ### 2. El cuadrado de una suma
 El centro de $aX+bY$ es $a\mu_X+b\mu_Y$. Llama $U=X-\mu_X$ y $W=Y-\mu_Y$:
-$$\begin{aligned}V(aX+bY)&=E\bigl[(aU+bW)^2\bigr]\\[6pt]&=a^2E(U^2)+b^2E(W^2)+2ab\,E(UW)\end{aligned}$$
+:::anota
+$$\begin{aligned}V(aX+bY)&=E\bigl[(\n{1}{aU+bW})^2\bigr]\\[16pt]&=a^2E(U^2)+b^2E(W^2)\\[4pt]&\quad+2ab\,\n{2}{E(UW)}\end{aligned}$$
+1 derecha | las dos distancias al centro, juntas
+2 derecha | la covarianza
+:::
 Son las dos varianzas y la covarianza. **Queda probado (b).** Con más variables pasa lo mismo: una varianza por cada una y dos covarianzas por cada pareja.
-$$V\Bigl(\sum_{i}X_i\Bigr)=\sum_iV(X_i)+\sum_i\sum_{j\ne i}\operatorname{Cov}(X_i,X_j)$$
+:::anota
+$$V\Bigl(\sum_{i}X_i\Bigr)=\n{1}{\sum_iV(X_i)}+\n{2}{\sum_i\sum_{j\ne i}\operatorname{Cov}(X_i,X_j)}$$
+1 arriba | una varianza por cada variable
+2 abajo | cada pareja, en los dos órdenes
+:::
 :::usa sumatorias
 El cuadrado de una suma lleva los cuadrados y todos los productos cruzados.
 :::
@@ -64,7 +106,12 @@ $$\tfrac14+\tfrac14-\tfrac2{12}=\tfrac13$$
 :::
 ### 3. Una varianza no puede ser negativa
 Aplica (b) con $a=1/\sigma_X$ y $b=\pm1/\sigma_Y$, y llama $\rho$ a la correlación:
-$$0\le V\Bigl(\frac X{\sigma_X}\pm\frac Y{\sigma_Y}\Bigr)=1+1\pm2\rho$$
+:::anota
+$$\n{1}{0\le} V\Bigl(\frac X{\sigma_X}\pm\frac Y{\sigma_Y}\Bigr)=\n{2}{1+1}{\n{3}{\pm2\rho}}$$
+1 arriba | una varianza no baja de cero
+2 abajo | divididas entre su desviación, cada una varía 1
+3 arriba | no puede restar más de 2
+:::
 Con el signo más, $\rho\ge-1$. Con el menos, $\rho\le1$. **Queda probado (c).** Solo se llega a 1 o a −1 cuando esa combinación no varía, es decir, cuando los puntos caen en una recta.
 :::usa varianzas
 Una varianza es el promedio de unos cuadrados, así que nunca es negativa.
@@ -77,11 +124,24 @@ $$\operatorname{Corr}(Z_A,Z_B)=\frac{-1/12}{1/4}=-\tfrac13$$
 Cuatro hogares ganan 2, 4, 6 y 8 y gastan 3, 3, 7 y 7, en miles de soles. ¿Cuánto varía lo que les sobra?
 
 **Las distancias.** Las dos medias son 5. Para el ingreso: $-3,-1,1,3$. Para el gasto: $-2,-2,2,2$.
-$$S_{xy}=\frac{6+2+2+6}3=\frac{16}3\approx5.33$$
+:::anota
+$$S_{xy}=\frac{{\n{1}{6}}\n{3}{+2+2+6}}{\n{2}{3}}=\frac{16}3\approx5.33$$
+1 arriba | gana 3 menos y gasta 2 menos: 6
+2 abajo | cuatro hogares menos uno
+3 arriba | los otros tres, igual
+:::
 **La correlación.** $S_x^2=\tfrac{20}3$ y $S_y^2=\tfrac{16}3$:
-$$r=\frac{16/3}{\sqrt{\tfrac{20}3\cdot\tfrac{16}3}}\approx0.894$$
+:::anota
+$$r=\frac{{\n{1}{16/3}}}{\n{2}{\sqrt{\tfrac{20}3\cdot\tfrac{16}3}}}\approx0.894$$
+1 arriba | la covarianza
+2 abajo | las dos desviaciones, multiplicadas; así se van las unidades
+:::
 **Lo que sobra,** con $a=1$ y $b=-1$:
-$$\tfrac{20}3+\tfrac{16}3-2\cdot\tfrac{16}3=\tfrac43$$
+:::anota
+$$\n{1}{\tfrac{20}3+\tfrac{16}3}-\n{2}{2\cdot\tfrac{16}3}=\tfrac43$$
+1 arriba | lo que varían el ingreso y el gasto
+2 abajo | lo que se cancela por ir juntos
+:::
 Se comprueba directo: sobran $-1,1,-1$ y $1$, con varianza $\tfrac43$.
 :::nota Por qué importa
 Ingreso y gasto varían mucho, y lo que sobra varía poco. Por eso comparar a cada persona consigo misma, antes y después, suele ser más preciso que comparar dos grupos.
@@ -109,7 +169,11 @@ La covarianza entra dos veces.
 En (b), $a=1$ y $b=-1$.
 :::
 :::solución
-$1\cdot9+1\cdot4+2(1)(-1)(3)=7$.
+:::anota
+$$9+\n{1}{4}\n{2}{{}-2\cdot3}=7$$
+1 arriba | se suma: menos uno al cuadrado es uno
+2 abajo | la covarianza entra dos veces y restando
+:::
 :::
 ### La correlación
 Con los mismos datos, ¿cuánto vale la correlación?
@@ -153,7 +217,12 @@ Contaste cada pareja una vez. Son 10 × 9 = 90 covarianzas.
 Hay 10 varianzas y 90 covarianzas, cada una de $0.1\cdot4$. La constante $\tfrac1{10}$ sale al cuadrado.
 :::
 :::solución
-$$\frac{10\cdot4+90\cdot0.4}{100}=\frac{76}{100}=0.76$$
+:::anota
+$$\frac{{\n{1}{10\cdot4}}+\n{2}{90\cdot0.4}}{\n{3}{100}}=\frac{76}{100}=0.76$$
+1 arriba | diez vecinos
+2 arriba | 90 parejas, contadas en los dos órdenes
+3 abajo | dividir entre 10 sale al cuadrado
+:::
 En general queda $\frac{\sigma^2}n[1+(n-1)\rho]$. Ese corchete es el [[deff|efecto de diseño]].
 :::
 ### Cambiar de unidades

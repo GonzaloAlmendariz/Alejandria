@@ -4,7 +4,11 @@ simbolos: [ITT, LATE, CACE]
 alias: [intención de tratar, efecto local promedio, cumplidores, cumplimiento, no todos participan, take-up, compliers, intention to treat, local average treatment effect]
 preguntas: ["Muchos de los que ganaron el sorteo no usaron el programa, ¿qué hago?", "¿Puedo sacar del análisis a los que no participaron?"]
 respuesta: "Si solo algunos aceptan, el efecto de ofrecer es el de recibir, repartido entre todos los que tuvieron la oferta."
-formula: '\underbrace{\text{recibir}}_{\text{LATE}}=\frac{\overbrace{\text{ofrecer}}^{\text{ITT}}}{\text{diferencia en participación}}'
+formula: |
+  $$\n{1}{\text{LATE}}=\frac{{\n{2}{\text{ITT}}}}{\n{3}{\pi_c}}$$
+  1 abajo | lo que ayuda recibirlo
+  2 arriba | lo que ayuda ofrecerlo
+  3 abajo | la parte de la gente a la que la oferta movió
 figura: ofrecido
 apuesta:
   p: "En un sorteo de becas, el 40 % de los ganadores no la usa. Alguien propone sacarlos del análisis porque no recibieron nada. ¿Qué pasa?"
@@ -15,6 +19,13 @@ confunde:
   - [iv, "Es la misma cuenta, cuando lo que empuja a participar no es un sorteo que hiciste tú."]
 ---
 ## Notación
+:::anota
+$$D_{\n{1}{A}}(\n{2}{1})=\n{3}{1}$$
+1 abajo | la casa A
+2 arriba | si se lo ofrecen
+3 abajo | participa; un 0 sería que no
+:::
+
 Las cuatro casas reciben o no una oferta. A y B aceptan si se la ofrecen; C y D, nunca.
 - $Z_i$ | **La oferta,** que se sortea. Vale 1 si a $i$ le tocó. | aquí $Z$ no es la muestra del capítulo 1
 - $D_i(1),\;D_i(0)$ | **Si participa** cuando le ofrecen y cuando no. | A: 1 y 0. C: 0 y 0
@@ -36,11 +47,24 @@ El sorteo garantiza el primero. Los datos muestran el cuarto. El segundo y el te
 
 ## Teorema
 ### a. Efecto de ofrecer
-$$\text{ITT}=\pi_c\cdot\text{LATE}$$
+:::anota
+$$\n{1}{\text{ITT}}=\n{2}{\pi_c}\cdot\n{3}{\text{LATE}}$$
+1 arriba | el efecto de ofrecer, en todos
+2 abajo | los que aceptan
+3 arriba | el efecto de recibir, en ellos
+:::
 ### b. Cuántos cumplen
-$$\pi_c=E[D\mid Z=1]-E[D\mid Z=0]$$
+:::anota
+$$\begin{aligned}\pi_c=\,&\n{1}{E[D\mid Z=1]}\\&-\n{2}{E[D\mid Z=0]}\end{aligned}$$
+1 arriba | qué parte participa con oferta
+2 abajo | y qué parte sin ella
+:::
 ### c. Efecto de recibir
-$$\text{LATE}=\frac{E[Y\mid Z=1]-E[Y\mid Z=0]}{E[D\mid Z=1]-E[D\mid Z=0]}$$
+:::anota
+$$\begin{aligned}&\text{LATE}=\\&\;\frac{{\n{1}{E[Y\mid Z=1]-E[Y\mid Z=0]}}}{\n{2}{E[D\mid Z=1]-E[D\mid Z=0]}}\end{aligned}$$
+1 arriba | cuánto cambió el resultado
+2 abajo | cuánta gente se movió
+:::
 
 ## Demostración
 ### 1. El efecto de ofrecer, tipo por tipo
@@ -49,7 +73,11 @@ Como la oferta se sorteó, la diferencia entre los dos grupos es, en promedio, e
 - **Cumplidores:** la oferta los lleva de no participar a participar. Su efecto es el de recibir.
 - **Los que hacen lo contrario:** no hay.
 
-$$\text{ITT}=\pi_c\cdot\text{LATE}+(1-\pi_c)\cdot0$$
+:::anota
+$$\text{ITT}=\n{1}{\pi_c\cdot\text{LATE}}+\n{2}{(1-\pi_c)\cdot0}$$
+1 arriba | a estos la oferta los cambia
+2 abajo | a los demás no les hace nada
+:::
 **Queda probado (a).**
 :::usa promedio-grupo
 El promedio de todos es la suma de los promedios por tipo, con sus pesos.
@@ -78,7 +106,12 @@ En 2013 se sortearon distritos para recibir las visitas a familias de Cuna Más.
 **El efecto de ofrecer** es 0.079. Responde qué se logra al llevar el servicio a un distrito, con toda la gente que no se inscribirá.
 
 **El efecto de recibir:**
-$$0.079\div0.64\approx0.123$$
+:::anota
+$$\n{1}{0.079}\div\n{2}{0.64}\approx\n{3}{0.123}$$
+1 arriba | lo que logra ofrecerlo
+2 abajo | de cada 100 niños, participaron 64
+3 arriba | lo que logra en quien participa
+:::
 El informe reporta 0.122. La diferencia es de redondeo y de los controles que usa.
 :::nota Cuál reportar
 Los dos. Quien decide si financiar el servicio no puede obligar a nadie a usarlo, así que necesita el primero. Quien quiere saber si las visitas sirven necesita el segundo.
@@ -100,7 +133,12 @@ Multiplicaste. El efecto de recibir es más grande que el de ofrecer.
 ¿A qué parte de la gente movió la oferta?
 :::
 :::solución
-$1.8/(0.70-0.10)=3$.
+:::anota
+$$\frac{\n{1}{1.8}}{\n{2}{0.70}-\n{3}{0.10}}=3$$
+1 arriba | soles, por ofrecer el curso
+2 abajo | lo tomaron con oferta
+3 abajo | lo habrían tomado igual
+:::
 :::
 ### Tres maneras de comparar
 Acepta la oferta sobre todo la gente más pobre. ¿Cuál comparación respeta el sorteo?
@@ -127,7 +165,11 @@ El efecto se parte en dos, pero entra al cuadrado.
 $1/0.5^2$.
 :::
 :::solución
-$1/(\tfrac12)^2=4$.
+:::anota
+$$\frac{1}{\n{1}{(\tfrac12)}^{\n{2}{2}}}=4$$
+1 abajo | el efecto se parte en dos
+2 arriba | y la muestra crece con el cuadrado
+:::
 :::
 ### Cuando nadie más puede entrar
 Supón que sin oferta nadie participa. Demuestra que el LATE es entonces el efecto promedio en quienes participaron.
@@ -152,7 +194,11 @@ c(ofrecer = ofrecer, recibir = ofrecer / (p1 - p0))   # 1.8 y 3
 ```
 
 ## Para el informe
-"Ofrecer el programa aumentó el gasto en 1.8 soles. Participó el 60 %, lo que equivale a 3 soles por hogar participante."
+:::anota
+"Ofrecer el programa aumentó el gasto en {1:1.8 soles}. Participó el 60 %, lo que equivale a {2:3 soles por hogar participante}."
+1 arriba | en todos los que tuvieron la oferta
+2 abajo | solo en los que la usaron
+:::
 
 ## Dónde leerlo
 - La evaluación de impacto en la práctica, capítulo 5.

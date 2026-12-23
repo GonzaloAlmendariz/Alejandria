@@ -4,7 +4,10 @@ simbolos: ["P(A∩B)=P(A)P(B)"]
 alias: [sucesos independientes, independencia estadística, eventos independientes, dependientes, mutuamente excluyentes, sucesos incompatibles]
 preguntas: ["¿Una cosa tiene que ver con la otra?", "¿Puedo multiplicar las probabilidades?"]
 respuesta: Dos cosas son independientes si saber una no cambia la probabilidad de la otra.
-formula: 'P(A\cap B)=P(A)\,P(B)'
+formula: |
+  $$\n{1}{P(A\cap B)}=\n{2}{P(A)\,P(B)}$$
+  1 arriba | que pasen las dos
+  2 abajo | una por la otra, sin preguntar nada más
 figura: cuadro
 confunde:
   - [condicional, "Condicionar es una cuenta que siempre puedes hacer. La independencia es el caso en que esa cuenta no cambia nada."]
@@ -12,17 +15,30 @@ confunde:
 ---
 ## La idea
 Lanzas una moneda y sorteas un hogar. Saber que salió cara no te dice nada sobre el hogar. Eso es independencia:
-$$P(A\mid B)=P(A)$$
+:::anota
+$$\n{1}{P(A\mid B)}=\n{2}{P(A)}$$
+1 arriba | la probabilidad del hogar, sabiendo que salió cara
+2 abajo | la misma, sin saberlo
+:::
 Al multiplicar por $P(B)$ aparece la forma que más se usa, la del recuadro de arriba. Tiene una ventaja: trata igual a $A$ y a $B$, así que si una es independiente de la otra, también vale al revés.
 
 **Solo si son independientes puedes multiplicar las probabilidades sueltas.** Si no, la segunda tiene que ser condicional: $P(B)\,P(A\mid B)$.
 
-En La Ciudad, el 29 % de los hogares gasta menos de 16 soles. En el distrito 1 es el 70 %. Saber el distrito cambia la probabilidad, así que gasto y distrito no son independientes.
+En La Ciudad, gasto y distrito no son independientes:
+:::anota
+$$\n{1}{0.70}\ne\n{2}{0.29}$$
+1 arriba | los que gastan poco, en el distrito 1
+2 abajo | los que gastan poco, en toda la ciudad
+:::
 
 **Que no puedan ocurrir juntas no es independencia.** Un hogar no puede vivir en el distrito 1 y en el 4. Si sabes que vive en el 1, la probabilidad del 4 cae de 25 % a cero. Es la dependencia más fuerte que hay.
 
 Para **variables**, la condición tiene que cumplirse para todos sus valores. Entonces $E(XY)=E(X)E(Y)$ y la covarianza es cero:
-$$\begin{aligned}E(XY)&=\sum_x\sum_yxy\,P(X=x)P(Y=y)\\[6pt]&=\sum_xx\,P(X=x)\sum_yy\,P(Y=y)\end{aligned}$$
+:::anota
+$$\begin{aligned}E(XY)&=\sum_x\sum_yxy\,\n{1}{P(X=x)P(Y=y)}\\[16pt]&=\sum_xx\,P(X=x)\n{2}{\sum_yy\,P(Y=y)}\end{aligned}$$
+1 derecha | se puede multiplicar porque son independientes
+2 derecha | no lleva $x$: cada suma va por su lado
+:::
 
 ## Problemas
 ### Tres llamadas
@@ -43,7 +59,12 @@ Esa es la de que no contesten nunca. Falta restarla de 1.
 Es más fácil calcular lo contrario: que no contesten ninguna.
 :::
 :::solución
-$1-0.6^3=1-0.216=0.784$. En la práctica quien no contesta la primera suele ser de los que nunca contestan, así que la cifra real será menor.
+:::anota
+$$1-\n{1}{0.6}^{\n{2}{3}}=0.784$$
+1 abajo | que no contesten una llamada
+2 arriba | tres veces seguidas
+:::
+En la práctica quien no contesta la primera suele ser de los que nunca contestan, así que la cifra real será menor.
 :::
 ### ¿Son independientes?
 Sacas dos hogares de una lista de 10, sin devolver el primero. ¿Son independientes "el primero vive en el centro" y "el segundo vive en el centro"?
