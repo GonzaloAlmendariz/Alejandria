@@ -73,7 +73,7 @@ function Mesa({ d, vuelta, otra }: { d: Dinamica; vuelta: number; otra: () => vo
   const multa = d.id === "multa", bien = fase && real !== null && (o ? fase.apuesta === real : d.id === "sube-baja" ? Math.abs(fase.apuesta - real) <= 1 : cerca(fase.apuesta, real));
   const mensaje = fase && real !== null && !bien ? d.apuesta.rangos.find((x) => fase.apuesta >= x.de && fase.apuesta <= x.a)?.dice : undefined;
   return <article data-dinamica={d.id}>
-    <div className="banda" style={{ paddingBottom: 40 }}><div className="ancho"><p className="migas"><a href="#/laboratorio">Laboratorio</a><a href={`#/capitulo/${d.capitulo}`}>Capítulo {d.capitulo}: {CAPITULOS[d.capitulo - 1].titulo}</a></p><h1>{d.titulo}</h1><div style={{ marginTop: 20 }}><Html html={d.html} /></div></div></div>
+    <div className="banda" style={{ paddingBottom: 40 }}><div className="ancho"><p className="migas"><a href="#/laboratorio">Laboratorio</a><a href={`#/capitulo/${d.capitulo}`}>Capítulo {d.capitulo}: {CAPITULOS[d.capitulo - 1].titulo}</a></p><h1>{d.titulo}</h1><div className="intro" style={{ marginTop: 20 }}><Html html={d.html} /></div></div></div>
     <section className="escena" id="mesa"><div className="banda"><div className="ancho">
       <div className="figura" ref={ref} />
       <div className="apuesta" aria-live="polite">{fase ? <p className="rotulo">Apostaste: {valor(d, fase.apuesta)}. {SEGURIDAD.find(([k]) => k === fase.seguridad)![1]}.</p> : <>

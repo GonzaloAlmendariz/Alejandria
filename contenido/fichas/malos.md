@@ -13,7 +13,7 @@ formula: |
 figura: puerta
 apuesta:
   p: "En una población, el interés en la política y la confianza no tienen ninguna relación. Contestan más quienes tienen interés y quienes confían. Entre los que contestaron, ¿qué se ve?"
-  o: ["Una relación negativa, que nadie tiene", "Ninguna relación", "Una relación positiva"]
+  o: ["Una relación negativa, que en la población no existe", "Ninguna relación", "Una relación positiva"]
   x: "Quien contestó sin tener interés, casi seguro confiaba. Al mirar solo a quienes contestaron, tener una cosa hace menos probable la otra."
 confunde:
   - [omitida, "Allá falta una causa común y hay que agregarla. Aquí sobra una consecuencia y hay que sacarla."]
@@ -41,7 +41,7 @@ Un **mal control** es una variable que, al agregarla, aleja al coeficiente de lo
 En (a) se supone que las dos relaciones son rectas, con mínimos cuadrados. En (b), que $x$ e $y$ son de sí o no, y que ningún $p_{jk}$ es cero.
 
 ## Teorema
-### a. Una variable en el camino
+### a. Control de una variable en el camino
 Si $y=\hat\alpha+\hat\beta x+\hat\gamma m+e$, y $\hat\delta$ es la pendiente de $m$ sobre $x$, entonces
 
 :::anota
@@ -50,7 +50,7 @@ $$b_{\text{total}}=\n{1}{\hat\beta}+\n{2}{\hat\gamma\hat\delta}$$
 2 abajo | lo que borras, y era parte del efecto
 :::
 
-### b. Una consecuencia de las dos
+### b. Selección por una consecuencia común
 Entre los seleccionados,
 
 :::anota
@@ -59,19 +59,19 @@ $$\text{RM}_{\text{sel}}=\text{RM}\cdot\frac{\n{1}{p_{11}\,p_{00}}}{\n{2}{p_{10}
 2 abajo | entran los que tienen solo una
 :::
 
-### c. Una que solo mueve $y$
+### c. Control de una variable que solo mueve $y$
 Si $w$ no guarda relación con $x$, controlarla no cambia el coeficiente de $x$.
 
 ## Demostración
-### 1. El camino
+### 1. Variable en el camino
 La igualdad es la misma de la variable omitida, con $m$ en lugar de $z$. **Queda probado (a).** Cambia el sentido. Cuando $z$ era causa de $x$, $\hat\gamma\hat\delta$ sobraba. Ahora $m$ es consecuencia de $x$, y $\hat\gamma\hat\delta$ es una parte legítima de lo que $x$ hace.
 :::usa omitida
 Corta es larga más $\hat\gamma\hat\delta$.
 :::
-:::nota La aritmética no distingue
+:::nota Mismo cálculo, distinto sentido
 Los mismos números sirven para las dos historias. Lo que decide es el orden en que ocurren las cosas.
 :::
-### 2. Contar a los seleccionados
+### 2. Conteo de los seleccionados
 De los $N_{jk}$ de cada casilla quedan, en promedio, $N_{jk}p_{jk}$. La razón de momios con esas cantidades es
 
 :::anota
@@ -84,9 +84,9 @@ $$\frac{\n{1}{N_{11}p_{11}}\cdot N_{00}p_{00}}{N_{10}p_{10}\cdot N_{01}p_{01}}=\
 :::cuenta Quienes contestan
 $p_{00}=0.2$, $p_{01}=p_{10}=0.6$, $p_{11}=0.8$. Factor: $\dfrac{0.16}{0.36}=0.44$. De no haber relación se pasa a una negativa.
 :::
-### 3. Cuándo no estorba
+### 3. Selección sin sesgo
 El factor vale 1 si $p_{11}p_{00}=p_{10}p_{01}$. Ocurre cuando $p_{jk}$ es un número que depende de $x$ por otro que depende de $y$. En particular, **si la selección depende solo de $x$, no hay sesgo en la relación**.
-### 4. La que solo mueve $y$
+### 4. Variable que solo mueve $y$
 Si $w$ no se relaciona con $x$, su $\hat\delta$ es cero. **Queda probado (c).** Suele convenir ponerla, porque achica el residuo y el error estándar.
 :::usa residuos
 Un control sin relación con $x$ deja $\tilde x$ igual.
@@ -109,7 +109,7 @@ $$\n{1}{\frac{60}{80}}=75\,\%\qquad\n{2}{\frac{80}{140}}=57\,\%$$
 2 abajo | con interés: quedaron 140 y confían 80
 :::
 
-**Una diferencia de 18 puntos que no existe.** Las tasas son inventadas, pero el mecanismo es real: analizar a "quienes contestaron", "quienes siguen en el programa" o "quienes tienen empleo" es un control que nadie decidió poner.
+**La diferencia de 18 puntos no existe en la población.** Las tasas son inventadas, pero el mecanismo es real: analizar a "quienes contestaron", "quienes siguen en el programa" o "quienes tienen empleo" es un control que nadie decidió poner.
 
 :::cuenta Con la fórmula
 Momios de 3 entre los no interesados y de $80/60=1.33$ entre los interesados. $1.33/3=0.44$.
@@ -121,7 +121,7 @@ Quieres saber cuánto sube el salario por estudiar un año más, por cualquier v
 :::opciones
 - No, es una de las vías :: Correcto. Estudiar cambia el salario, entre otras cosas, porque cambia el trabajo que consigues.
 - Sí, porque influye en el salario :: Que influya en $y$ no basta. También es resultado de $x$.
-- Sí, siempre que mejore el $R^2$ :: El $R^2$ no sabe qué viene primero.
+- Sí, siempre que mejore el $R^2$ :: El $R^2$ no dice qué viene primero.
 :::
 :::pista
 ¿La ocupación viene antes o después de estudiar?
@@ -129,7 +129,7 @@ Quieres saber cuánto sube el salario por estudiar un año más, por cualquier v
 :::solución
 La primera. Si la pregunta fuera "entre personas con la misma ocupación", sería otra pregunta.
 :::
-### El efecto que se borra
+### Control de un mediador
 Una capacitación sube la nota en 10 puntos. Lo hace sobre todo porque los docentes preparan mejor las clases: el índice de preparación sube 0.4, y cada unidad de ese índice sube la nota 20 puntos. ¿Qué coeficiente queda si controlas el índice?
 :::respuesta 2
 Correcto. Quedaría "la capacitación casi no sirve".
@@ -151,10 +151,10 @@ $$\n{1}{10}=\n{2}{\hat\beta}+\n{3}{20\cdot0.4}$$
 3 arriba | lo que pasa por preparar mejor las clases: 8
 :::
 :::
-### La selección inocente
+### Selección según el sexo
 Contesta el 30 % de los hombres y el 60 % de las mujeres, sin importar lo que opinen. Comparas la opinión de hombres y mujeres. ¿Qué factor multiplica la razón de momios?
 :::respuesta 1
-Correcto. La comparación se salva. El promedio general, no.
+Correcto. La comparación no tiene sesgo. El promedio general sí.
 :::
 :::si 2
 Escribe las cuatro probabilidades: $0.6\cdot0.3$ arriba y también abajo.
@@ -169,7 +169,7 @@ $$\frac{\n{1}{0.6\cdot0.3}}{\n{2}{0.6\cdot0.3}}=1$$
 2 abajo | mujer que opina que no, hombre que opina que sí
 :::
 :::
-### Solo quienes terminaron
+### Análisis de quienes terminaron
 Un programa de 12 semanas se sorteó. Abandonó el 40 % del grupo tratado y el 10 % del de control. Comparas solo a quienes terminaron. ¿Qué problema hay?
 :::opciones
 - Terminar es consecuencia del programa y, quizá, del resultado :: Correcto. El sorteo ya no protege la comparación.
@@ -182,7 +182,7 @@ Un programa de 12 semanas se sorteó. Abandonó el 40 % del grupo tratado y el 1
 :::solución
 La primera. Es la razón para analizar a todos los sorteados.
 :::
-### Medido antes
+### Variable medida antes
 "Si se midió antes que $x$, controlarlo no hace daño." Busca un contraejemplo.
 :::pista
 Una variable previa puede ser consecuencia común de otras dos que no mediste.

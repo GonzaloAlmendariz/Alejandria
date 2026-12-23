@@ -25,10 +25,10 @@ $$P\Bigl(\n{1}{\frac{\bar X_n-\mu}{\sigma/\sqrt n}}\le\n{2}{z}\Bigr)\to\n{3}{\Ph
 
 Esta demostración pide un poco más: que $E|X|^3$ también sea finito. Es cierto en toda población real, porque nadie tiene un ingreso infinito.
 
-El truco es que una suma de normales independientes ya es normal, sin aproximar nada. Si se pueden cambiar los datos por normales casi sin que se note, la suma tenía que ser casi normal.
+La demostración se apoya en que una suma de normales independientes ya es normal, sin aproximar nada. Si se pueden cambiar los datos por normales casi sin que se note, la suma tenía que ser casi normal.
 
 ## Demostración
-### Preparar
+### Estandarización
 Estandariza, para que cada $X_i$ tenga promedio 0 y varianza 1. Toma $Z_1,\dots,Z_n$ normales estándar, independientes de todo. Hay que comparar
 :::anota
 $$S=\frac{\n{1}{X_1+\dots+X_n}}{\sqrt n}\qquad Z=\frac{\n{2}{Z_1+\dots+Z_n}}{\n{3}{\sqrt n}}$$
@@ -37,12 +37,12 @@ $$S=\frac{\n{1}{X_1+\dots+X_n}}{\sqrt n}\qquad Z=\frac{\n{2}{Z_1+\dots+Z_n}}{\n{
 3 abajo | para que la varianza siga en 1
 :::
 $Z$ es exactamente normal estándar. Para comparar, usa una función suave $g$ con $|g'''|\le M$, y mira $E\,g(S)$ contra $E\,g(Z)$.
-### Cambiar uno
+### Reemplazo de un dato
 Llama $R$ a la suma de los demás, ya dividida entre $\sqrt n$. $R$ no depende de $X_1$ ni de $Z_1$. Por Taylor, con un término más,
 :::anota
 $$g\Bigl(\n{1}{R}+\n{2}{\frac{X_1}{\sqrt n}}\Bigr)=g(R)+g'(R)\n{3}{\frac{X_1}{\sqrt n}}+g''(R)\n{4}{\frac{X_1^2}{2n}}+\text{resto}$$
 1 arriba | todos los demás
-2 abajo | un solo dato: con $n$ grande, un pasito
+2 abajo | un solo dato: con $n$ grande, un paso chico
 3 arriba | en promedio es 0, igual que con $Z_1$
 4 abajo | en promedio es $1/(2n)$, igual que con $Z_1$
 :::
@@ -57,8 +57,8 @@ $$\n{1}{\bigl|E\,g(\text{con }X_1)-E\,g(\text{con }Z_1)\bigr|}\le\frac{M\,\n{2}{
 2 arriba | un número fijo: no crece con $n$
 3 abajo | con 100 datos, ya es 6000
 :::
-### Cambiar todos
-Son $n$ cambios, y cada uno mueve eso a lo más:
+### Reemplazo de todos los datos
+Son $n$ cambios, y cada uno mueve eso como máximo:
 $$|E\,g(S)-E\,g(Z)|\le\frac{M\,(E|X|^3+E|Z|^3)}{6\sqrt n}$$
 La $n$ del denominador se fue con los $n$ cambios:
 :::anota
@@ -67,8 +67,8 @@ $$\n{1}{n}\cdot\frac1{\n{2}{n\sqrt n}}=\frac1{\n{3}{\sqrt n}}$$
 2 abajo | lo que se nota cada uno
 3 abajo | crece: la diferencia se achica hasta cero
 :::
-### De funciones suaves a probabilidades
-"$S\le z$" vale 1 o 0: es un escalón, y no es suave. Encierra el escalón entre dos rampas suaves, una que baja un poco antes de $z$ y otra que baja un poco después, en un ancho $h$. $P(S\le z)$ queda entre los promedios de las dos rampas. Para cada rampa ya se probó que $S$ y $Z$ dan lo mismo al crecer $n$. Y con $Z$, las dos rampas difieren a lo más en la probabilidad de caer en ese borde, que no pasa de $2h\cdot0.4$. Como $h$ es tan chico como quieras, los límites coinciden. **Queda probado.**
+### Paso a probabilidades
+"$S\le z$" vale 1 o 0: es un escalón, y no es suave. Encierra el escalón entre dos rampas suaves, una que baja un poco antes de $z$ y otra que baja un poco después, en un ancho $h$. $P(S\le z)$ queda entre los promedios de las dos rampas. Para cada rampa ya se probó que $S$ y $Z$ dan lo mismo al crecer $n$. Y con $Z$, las dos rampas difieren como máximo en la probabilidad de caer en ese borde, que no pasa de $2h\cdot0.4$. Como $h$ es tan chico como quieras, los límites coinciden. **Queda probado.**
 
 ## Un ejemplo resuelto
 Monedas: $X=1$ o $-1$, con igual probabilidad. El promedio es 0 y la varianza, 1. Usa $g=\cos$, con $M=1$.
@@ -82,7 +82,7 @@ Monedas: $X=1$ o $-1$, con igual probabilidad. El promedio es 0 y la varianza, 1
 La cota es holgada. Aquí la diferencia baja más rápido porque la moneda es simétrica.
 
 ## Problemas
-### ¿Cuánto baja la cota?
+### Cota con 400 datos
 Pasas de 100 a 400 datos. ¿Entre cuánto se divide la cota?
 :::respuesta 2
 Correcto. Va con la raíz.
@@ -96,7 +96,7 @@ $\sqrt{400/100}$.
 :::solución
 2.
 :::
-### Una variable rara
+### Variable con proporción de 0.1
 $X$ vale 1 con probabilidad 0.1 y 0 con 0.9. Estandarizada, su $E|X|^3$ es $\dfrac{0.9^2+0.1^2}{\sqrt{0.09}}$. ¿Cuánto vale?
 :::respuesta 2.733
 Correcto. Con 0.5 sería 1: por eso las proporciones extremas necesitan muestras más grandes.
@@ -115,7 +115,7 @@ $$\frac{\n{1}{0.81}+\n{2}{0.01}}{\n{3}{0.3}}=2.733$$
 3 abajo | la desviación, raíz de $0.1\cdot0.9$
 :::
 :::
-### ¿Qué falla con manzanas?
+### Independencia y conglomerados
 ¿Qué paso de la demostración se rompe si los datos son vecinos parecidos?
 :::opciones
 - X₁ ya no es independiente del resto :: Correcto. Los términos no se cancelan. Se arregla tomando cada manzana como un solo dato: hacen falta muchas manzanas.
@@ -132,7 +132,7 @@ La independencia.
 ## Cuándo no vale
 - **Con varianza infinita** no hay teorema. Una ley de Pareto con $\alpha<2$ no lo cumple.
 - **Sorteo sin reemplazo:** los datos no son independientes. Hay una versión para poblaciones finitas, con sus propias condiciones, que aquí no se demuestra.
-- **Dice hacia dónde va, no cuándo llega.** Con datos muy sesgados puede tardar miles de casos.
+- **No dice qué tamaño basta.** Con datos muy asimétricos pueden hacer falta miles de casos.
 
 ## En R
 ```r
