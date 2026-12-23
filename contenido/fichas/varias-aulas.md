@@ -4,7 +4,13 @@ simbolos: ["Lᵢ"]
 alias: [multiplicidad, muestreo indirecto, indirect sampling, weight share method, método del peso compartido, un alumno en varios cursos, encuesta en aulas, varias aulas, duplicados en el marco, alumnos matriculados en varios cursos]
 preguntas: ["Un alumno lleva seis cursos y puede caer por seis aulas, ¿cómo lo peso?", "¿Qué pregunta debo agregar si encuesto en aulas?"]
 respuesta: "Quien está en más aulas tiene más puertas para entrar a tu muestra. Divide su peso entre el número de aulas donde pudo salir."
-formula: '\hat t=\sum_{g\in\mathcal S}\frac1{\pi_g}\sum_{i\in g}\frac{y_i}{L_i}'
+formula: |
+  $$\hat t=\n{1}{\sum_{g\in\mathcal S}}\n{2}{\frac1{\pi_g}}\sum_{i\in g}\frac{\n{3}{y_i}}{\n{4}{L_i}}$$
+  1 abajo | recorre las aulas que salieron
+  2 arriba | el peso del aula
+  3 arriba | lo que contestó cada alumno
+  4 abajo | en cuántas aulas pudo salir
+  lee | cada alumno se reparte entre sus aulas, y cada aula pesa según su sorteo.
 figura: varias-aulas
 apuesta:
   p: "Sorteas clases y encuestas a todos los presentes. Quienes llevan más cursos están más satisfechos. ¿Hacia dónde se va tu porcentaje de satisfechos?"
@@ -23,6 +29,15 @@ Dos aulas y tres alumnos. Ana lleva las dos; Beto, la 1, y Carla, la 2. Tienen 6
 - $z_g=\sum_{i\in g}y_i/L_i$ | **Lo que aporta el aula,** con cada persona repartida. | $5$ y $7$
 - $\bar L$ | **El promedio de aulas por persona.** | $\tfrac43$
 
+:::boceto reparte 2 1 1
+
+:::anota
+$$z_1=\frac{\n{1}{6}}{\n{2}{2}}+\frac{\n{3}{2}}1=5$$
+1 arriba | los años de Ana
+2 abajo | va por mitades: está en dos aulas
+3 arriba | Beto entra completo
+:::
+
 ## Definición y supuestos
 Hay un **marco** de aulas, y una **población** de personas. Cada persona está en una o más aulas. Se sortean aulas y se encuesta a todas las personas de las que salieron.
 
@@ -35,20 +50,40 @@ Si alguien aparece por dos aulas de la muestra, se cuenta en las dos.
 
 ## Teorema
 ### a. Repartir el peso
-$$E\Bigl(\sum_{g\in\mathcal S}\frac{z_g}{\pi_g}\Bigr)=t$$
+:::anota
+$$\n{1}{E}\Bigl(\sum_{g\in\mathcal S}\frac{\n{2}{z_g}}{\pi_g}\Bigr)=\n{3}{t}$$
+1 abajo | en promedio, si repites el sorteo
+2 arriba | el aula, con sus alumnos ya repartidos
+3 abajo | el total real: cada persona una vez
+:::
 ### b. Qué pasa si no repartes
 Con aulas de igual probabilidad, el promedio de todos los cuestionarios tiende a
-$$\frac{\sum_iL_iy_i}{\sum_iL_i}=\bar y_{\mathcal U}+\frac{\operatorname{Cov}(L,y)}{\bar L}$$
+:::anota
+$$\frac{\sum_i\n{1}{L_i}y_i}{\sum_iL_i}=\n{2}{\bar y_{\mathcal U}}+\n{3}{\frac{\operatorname{Cov}(L,y)}{\bar L}}$$
+1 arriba | quien lleva seis cursos cuenta seis veces
+2 abajo | el promedio real
+3 arriba | lo que te desvías
+:::
 
 ## Demostración
 ### 1. Sumar por aulas es sumar por personas
 Suma $z_g$ sobre **todas** las aulas del marco. La persona $i$ aparece en $L_i$ de ellas, y en cada una aporta $y_i/L_i$. En total aporta $y_i$:
-$$\sum_gz_g=\sum_i\underbrace{L_i\cdot\frac{y_i}{L_i}}_{y_i}=t$$
+:::anota
+$$\sum_gz_g=\sum_i\n{1}{L_i}\cdot\n{2}{\frac{y_i}{L_i}}=\sum_iy_i=t$$
+1 arriba | las veces que aparece la persona
+2 abajo | lo que pone cada vez; se cancela
+:::
 :::cuenta Con las dos aulas
 Aula 1: $\tfrac62+2=5$. Aula 2: $\tfrac62+4=7$. Suman 12.
 :::
 ### 2. Las aulas se sortearon bien
-$\sum_{\mathcal S}z_g/\pi_g$ es el estimador que ya conoces, aplicado a las aulas. Su esperanza es $\sum_gz_g=t$. **Queda probado (a).**
+Es el estimador que ya conoces, aplicado a las aulas:
+:::anota
+$$E\Bigl(\sum_{g\in\mathcal S}\frac{z_g}{\pi_g}\Bigr)=\sum_g\n{1}{\pi_g}\,\frac{z_g}{\n{2}{\pi_g}}=\sum_gz_g=t$$
+1 arriba | qué tan seguido sale el aula
+2 abajo | lo que pesa cuando sale; se cancelan
+:::
+**Queda probado (a).**
 :::usa horvitz
 Cada unidad sorteada, entre su probabilidad.
 :::
@@ -56,7 +91,13 @@ Cada unidad sorteada, entre su probabilidad.
 Calcularla sería difícil: habría que saber qué aulas pueden salir juntas. Repartir el peso lo evita.
 :::
 ### 3. Sin repartir
-Si todas las aulas tienen la misma probabilidad, cada persona aparece en promedio un número de veces proporcional a $L_i$. Los cuestionarios se acercan a $\sum L_iy_i/\sum L_i$. Es la misma fórmula de la no respuesta, con $L_i$ donde estaba $\varphi_i$. **Queda probado (b).**
+Si todas las aulas tienen la misma probabilidad, cada persona aparece en promedio un número de veces proporcional a $L_i$. Es la cuenta de la no respuesta con otra letra:
+:::anota
+$$\frac{\sum\n{1}{\varphi_i}\,y_i}{\sum\varphi_i}\;\longrightarrow\;\frac{\sum\n{2}{L_i}\,y_i}{\sum L_i}$$
+1 arriba | allá, qué tanto abre la puerta
+2 arriba | acá, cuántas puertas tiene
+:::
+**Queda probado (b).**
 :::usa no-responde
 Sesgo igual a covarianza entre promedio.
 :::
@@ -64,10 +105,21 @@ Sesgo igual a covarianza entre promedio.
 ## Un ejemplo resuelto
 Mil alumnos. 600 llevan seis cursos y 400 llevan tres. Están satisfechos el 70 % de los primeros y el 40 % de los segundos. El valor real es 58 %.
 
-**Sin repartir.** Hay $3600+1200=4800$ asientos ocupados. El 75 % son de alumnos de seis cursos, que son el 60 %. Tiendes a $0.75\cdot70+0.25\cdot40=62.5\,\%$.
+**Sin repartir.** Hay $3600+1200=4800$ asientos ocupados.
+:::anota
+$$\n{1}{\frac{3600}{4800}}\cdot70+\n{2}{\frac{1200}{4800}}\cdot40=\n{3}{62.5\,\%}$$
+1 arriba | seis cursos: 75 % de los asientos, 60 % de la gente
+2 abajo | tres cursos: 25 % y 40 %
+3 arriba | 4.5 puntos de más
+:::
 
 **Repartiendo.** Cada cuestionario pesa $\tfrac16$ o $\tfrac13$:
-$$\frac{3600\cdot\frac16\cdot70+1200\cdot\frac13\cdot40}{3600\cdot\frac16+1200\cdot\frac13}=\frac{42\,000+16\,000}{600+400}=58\,\%$$
+:::anota
+$$\frac{\n{1}{3600\cdot\frac16}\cdot70+\n{2}{1200\cdot\frac13}\cdot40}{\n{3}{600+400}}=58\,\%$$
+1 arriba | 600 personas, ya sin repetir
+2 arriba | 400 personas
+3 abajo | mil alumnos otra vez
+:::
 
 :::nota La pregunta que falta en el cuestionario
 "¿Cuántos cursos llevas este ciclo?" O pídelo al registro. Cuenta solo los cursos que estaban en tu lista de aulas.
@@ -89,7 +141,11 @@ Multiplicaste. Tiene más puertas de entrada, así que pesa menos.
 $\dfrac1{\pi_g}\cdot\dfrac1{L_i}$.
 :::
 :::solución
-$20/5=4$.
+:::anota
+$$\n{1}{20}\cdot\n{2}{\frac15}=4$$
+1 arriba | lo que pesa el aula
+2 abajo | tiene cinco puertas: un quinto en cada una
+:::
 :::
 ### Cuánto se desvía
 La mitad de los alumnos lleva 2 cursos y la otra mitad, 6. Trabajan 30 y 10 horas por semana. El promedio real es 20. ¿A cuánto tiende el promedio de los cuestionarios sin repartir?
@@ -106,7 +162,12 @@ Pesaste al revés: aparece más quien lleva más cursos.
 $\dfrac{2\cdot30+6\cdot10}{2+6}$.
 :::
 :::solución
-$120/8=15$.
+:::anota
+$$\frac{\n{1}{2\cdot30}+\n{2}{6\cdot10}}{\n{3}{2+6}}=15$$
+1 arriba | el que más trabaja sale dos veces
+2 arriba | el que menos trabaja, seis
+3 abajo | ocho cuestionarios por cada dos alumnos
+:::
 :::
 ### El que sale dos veces
 Un alumno está en dos de las aulas sorteadas y contesta el mismo cuestionario en la primera. En la segunda ya no lo llena. ¿Qué haces?
@@ -140,7 +201,13 @@ En una encuesta que parte de una lista de teléfonos, un hogar puede tener varia
 Las líneas hacen el papel de las aulas.
 :::
 :::solución
-El marco son las líneas y la población, los hogares. $L_i$ es el número de líneas del hogar, y su peso es $500/3\approx166.7$. Hay que preguntar cuántas líneas tiene, sin contar las que no están en la lista.
+El marco son las líneas y la población, los hogares. $L_i$ es el número de líneas del hogar.
+:::anota
+$$\frac{\n{1}{500}}{\n{2}{3}}\approx166.7$$
+1 arriba | el peso de cada línea
+2 abajo | tres líneas, tres formas de salir
+:::
+Hay que preguntar cuántas líneas tiene, sin contar las que no están en la lista.
 :::
 
 ## Cuándo no vale
@@ -159,7 +226,11 @@ weighted.mean(si, n / L)     # 58
 ```
 
 ## Para el informe
-"Como un estudiante puede estar matriculado en varios cursos, su peso se dividió entre el número de cursos en que pudo ser seleccionado."
+:::anota
+"Como un estudiante puede estar matriculado en varios cursos, su peso {1:se dividió} entre el número de cursos {2:en que pudo ser seleccionado}."
+1 abajo | para que nadie cuente dos veces
+2 abajo | solo los que estaban en tu lista
+:::
 
 ## Dónde leerlo
 Deville y Lavallée desarrollan el muestreo indirecto. Hay una explicación corta de <a href="https://www150.statcan.gc.ca/n1/pub/12-001-x/2013001/article/11829/section2-eng.htm" target="_blank" rel="noreferrer">Statistics Canada</a>. @lohr(6.4) da el estimador que se usa en el segundo paso.

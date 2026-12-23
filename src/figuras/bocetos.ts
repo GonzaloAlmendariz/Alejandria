@@ -94,4 +94,28 @@ const pares = (w: number, q: number[]) => {
   return lienzo(w, base + 84, "Cinco aulas. En cada una, el punto negro son las mujeres y el blanco los varones. Suben y bajan juntos, y la distancia entre los dos no cambia.", d);
 };
 
-export const bocetos: Record<string, (w: number, datos: number[]) => string> = { cuadrados, calles, residuos, companeros, fila: enFila, resumidas, pares };
+/** Casas con la puerta más o menos abierta: el ancho negro es qué tan seguido contestan. */
+const puertas = (w: number, q: number[]) => {
+  const corta = w < 560, W = Math.min(w, 620), n = q.length / 2, cel = W / n, a = Math.min(76, cel - 18), y0 = 92, h = 104, X = (i: number) => i * cel + cel / 2, ult = n - 1;
+  let d = "";
+  for (let i = 0; i < n; i++) {
+    const x = X(i) - a / 2, y = q[2 * i], f = q[2 * i + 1];
+    d += lin([x - 6, y0], [X(i), y0 - 26], "currentColor", 2) + lin([X(i), y0 - 26], [x + a + 6, y0], "currentColor", 2) + rec(x, y0, a, h, C.poblacion, filete) + rec(x, y0, a * f, h, C.muestra) + txt(X(i), y0 + h + 24, `gasta ${num(y)}`, { a: "middle", color: "currentColor" }) + txt(X(i), y0 + h + 46, `abre ${num(f)}`, { a: "middle", t: 14, color: "currentColor" });
+  }
+  d += apunta([4, 18], [X(0) - 8, y0 - 26], corta ? ["gasta poco: casi", "siempre abre"] : ["gasta poco y casi siempre abre"], { a: "start" }) + apunta([W - 4, 18], [X(ult) + 8, y0 - 26], corta ? ["gasta más:", "casi nunca"] : ["gasta más y casi nunca abre"], { a: "end" });
+  d += apunta([W / 2, y0 + h + 92], [X(1) + a * 0.1, y0 + h + 54], corta ? ["lo negro es lo que", "llega a tu tabla"] : ["lo negro es lo que llega a tu tabla: más de las casas que gastan poco"], { debajo: true });
+  return lienzo(w, y0 + h + (corta ? 124 : 104), "Cuatro casas. Mientras más gastan, menos se abre la puerta.", d);
+};
+
+/** Cada persona es una barra igual de larga, partida entre las aulas donde está. */
+const reparte = (w: number, L: number[]) => {
+  const corta = w < 560, W = Math.min(w, 560), nombres = ["Ana", "Beto", "Carla"], x0 = 62, l = W - x0 - 4, y0 = 56, alto = 34, paso = 48, aulas = [["aula 1", "aula 2"], ["aula 1"], ["aula 2"]];
+  let d = "";
+  L.forEach((k, i) => { const y = y0 + i * paso; d += txt(0, y + 23, nombres[i], { w: 600, color: "currentColor" }); for (let j = 0; j < k; j++) d += rec(x0 + (j * l) / k, y, l / k, alto, aulas[i][j] === "aula 1" ? C.muestra : C.poblacion, filete) + txt(x0 + ((j + 0.5) * l) / k, y + 23, aulas[i][j], { a: "middle", color: aulas[i][j] === "aula 1" ? "#fff" : C.tinta }); });
+  const b = y0 + L.length * paso - (paso - alto);
+  d += apunta([W - 4, 18], [x0 + l * 0.6, y0 - 5], corta ? ["media Ana en cada aula"] : ["está en dos aulas: media Ana en cada una"], { a: "end" });
+  d += apunta([W / 2, b + 52], [x0 + l * 0.3, b + 5], corta ? ["las tres barras miden igual:", "cada quien suma 1"] : ["las tres barras miden igual: cada quien suma 1"], { debajo: true });
+  return lienzo(w, b + (corta ? 84 : 64), "Tres personas como barras iguales. La de quien está en dos aulas se parte en dos.", d);
+};
+
+export const bocetos: Record<string, (w: number, datos: number[]) => string> = { cuadrados, calles, residuos, companeros, fila: enFila, resumidas, pares, puertas, reparte };

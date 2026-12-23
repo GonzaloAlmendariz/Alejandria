@@ -90,4 +90,18 @@ comprueba("calibracion", 25, 400 * 5 / 6 + 300 * 5 / 4)
 comprueba("varias-aulas", 4, 15)
 comprueba("recorte", ecm(F(2, 5), 5))
 comprueba("segunda-visita", 27)
+
+# Lo que dicen las notas a mano y los bocetos
+fi, gasto = [F(9, 10), F(7, 10), F(1, 2), F(3, 10)], [F(v) for v in (2, 4, 6, 8)]
+assert sum((a - F(3, 5)) * (b - 5) for a, b in zip(fi, gasto)) / 4 == F(-1, 2)
+assert F(48, 64) * 50 + F(16, 64) * 30 == 45 and F(6, 10) * F(8, 10) * F(1, 2) + F(4, 10) * F(4, 10) * F(3, 10) - F(64, 100) * F(42, 100) == F(192, 10000)
+assert F(8, 10) * 50 + F(2, 10) * 100 == 60
+assert 9 * (1 - F(1, 3)) == 6 and 9 * (1 - F(1, 3) + F(2, 3)) == 12 and 1 - F(6, 10) - F(7, 10) == F(-3, 10)
+g, m, j = 0, -3, 6
+assert (100 * g + 60 * m + 30 * j, 60 * g + 60 * m + 20 * j, 30 * g + 20 * m + 30 * j) == (0, 480 - 540, 390 - 270)
+assert F(6, 2) + 2 == 5 and (3600 // 6, 1200 // 3) == (600, 400)
+v40 = 100 * (F(36, 100) / 90 + F(16, 100) / 10)
+v50 = 100 * (F(25, 100) / 90 + F(25, 100) / 10)
+assert (v40, round(float(v50), 2), round(float(v50 - v40), 2)) == (2, 2.78, 0.78)
+assert v40 + F(1, 4) == F(9, 4) and v40 + 4 == 6 and F(4) / F(1, 4) == 16
 print("Capítulo 8: respuesta, calibración, multiplicidad y recorte, sin diferencias.")
