@@ -5,6 +5,7 @@ declare module "virtual:catalogo" {
   export const guias: Guia[];
   export const historias: Historia[];
   export const dinamicas: Dinamica[];
+  export const diseno: { titulo: string; entrada: string; partes: { titulo: string; html: string }[] };
   export const lohr: { clave: string; tema: string; seccion: string; pagina: number }[];
   export const edicionLohr: number;
   export const cargas: Record<string, () => Promise<{ default: Ficha }>>;

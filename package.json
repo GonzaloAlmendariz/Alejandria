@@ -26,6 +26,8 @@
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource/architects-daughter": "^5.3.1",
+    "@fontsource/patrick-hand": "^5.3.1",
     "js-yaml": "^5.6.1",
     "katex": "^0.19.1",
     "minisearch": "^7.3.0",

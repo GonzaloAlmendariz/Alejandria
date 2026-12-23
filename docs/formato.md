@@ -44,3 +44,47 @@ apuesta:
     - [20, 1000, "Qué confundió quien apostó en este rango."]
 ```
 El cuerpo es el encargo. Después van `## Después` (la explicación), `## Se nota que lo aprendiste cuando` y `## Gemelo`, con un solo problema en el formato de las fichas. La figura se llama igual que el archivo en `JUEGOS`, dentro de `src/laboratorio/juegos.ts`, y sus números se rehacen en `verificacion/laboratorio.py`.
+
+## Notas a mano con flechas
+Las reglas de estilo están en `contenido/diseno.md`. El modelo completo es `contenido/fichas/varianzas.md`. Sirven en cualquier parte del texto: secciones, pasos de una demostración, soluciones, guías y capítulos.
+
+### Una fórmula
+```
+:::anota
+$$S^2=\n{1}{\frac1{N-1}}\;\n{2}{\sum_{i=1}^{N}}(\n{3}{y_i}-\bar y)^2$$
+1 abajo | al final, repartes el total
+2 arriba | suma, desde la casa 1 hasta la última
+3 abajo | lo que gasta la casa número $i$
+lee | la fórmula completa, dicha en voz alta.
+:::
+```
+- `\n{1}{...}` marca una parte. Cada número marcado tiene su nota, y al revés; si no, no compila. El mismo número puede marcar dos partes: la flecha va a la primera.
+- El lugar es `arriba`, `abajo` o `derecha`. `derecha` es para demostraciones con `aligned`: ahí separa los renglones con `\\[16pt]` para que quepan las flechas.
+- `lee` es opcional.
+- Como mucho cinco notas, de doce palabras o menos. Entre notas del mismo lado hace falta sitio: unos 120 píxeles cada una. Si no caben, salen números en vez de flechas.
+- En la cabecera, `formula: |` acepta lo mismo, sin `:::anota`: primero la línea `$$...$$` y debajo las notas.
+
+### Una frase
+```
+:::anota
+"Media 13.0, {1:desviación estándar 3.8} (n = 5)."
+1 arriba | cuánto se diferencian los trabajadores
+:::
+```
+
+### Un boceto
+`:::boceto cuadrados 2 4 6 8`, en una sola línea y sin cierre. El primer dato es el nombre del dibujo en `src/figuras/bocetos.ts` y el resto, sus números. Un boceto nuevo recibe el ancho y los números, y devuelve el SVG. No se mueve.
+
+### En las figuras
+`apunta([x, y], [x, y], ["primer renglón", "segundo"], { a, curva, debajo })`, de `kit.ts`, escribe la nota y dibuja su flecha. `flechita(desde, hasta, curva)` dibuja solo la flecha. En pantallas angostas usa notas de dos o tres palabras.
+
+### Qué revisar en una ficha
+1. La fórmula de la cabecera, con sus partes señaladas.
+2. La figura, con dos o tres flechas que digan qué mirar.
+3. Notación: un símbolo que confunda (sombreros, rayas, subíndices), señalado por partes.
+4. Definición, teorema y cada paso de la demostración donde algo desaparece o cambia de forma.
+5. Una cuenta con números, para ver de dónde sale cada uno.
+6. Ejemplo, una solución, "Cuándo no vale" y "Para el informe", si llevan fórmula o cifras.
+7. El texto alrededor: borra lo que la nota ya dice, y lo que serviría para cualquier otro tema.
+
+Para mirarla: `node scripts/qa/navegador.mjs --solo=<ficha> --fotos=<carpeta>`, después de `npm run build`. La prueba falla si dos notas se pisan o se salen.

@@ -1,6 +1,6 @@
-import { capitulos, cargas, dinamicas, edicionLohr, fichas, guias, historias, lohr } from "virtual:catalogo";
+import { capitulos, cargas, dinamicas, diseno, edicionLohr, fichas, guias, historias, lohr } from "virtual:catalogo";
 
-export { capitulos, cargas, dinamicas, edicionLohr, fichas, guias, historias, lohr };
+export { capitulos, cargas, dinamicas, diseno, edicionLohr, fichas, guias, historias, lohr };
 export const porId = new Map(fichas.map((f) => [f.id, f]));
 export const CAPITULOS = ["La media de la muestra", "Dentro de un grupo", "Contrafactual y experimentos", "Pruebas, tamaño y poder", "Pesos y estratos", "Conglomerados y etapas", "El error en una muestra compleja", "Quién falta", "La pregunta también falla", "Muestras sin sorteo", "Regresión: describir y controlar", "Regresión con encuestas", "Diferencias en diferencias y panel", "Cuando nadie sorteó el programa", "Vectores y matrices", "Proyección y sistemas", "Derivadas, óptimos y aproximaciones", "Integrales y densidades", "Valores propios e índices", "Inferencia formal"]
   .map((titulo, i) => ({ n: i + 1, titulo, estante: i + 1 > 17, fichas: fichas.filter((f) => f.cap === i + 1), pagina: capitulos.find((c) => c.n === i + 1) }));

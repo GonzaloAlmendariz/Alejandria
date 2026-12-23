@@ -14,6 +14,9 @@
   /* 3. Escena: el sitio donde algo se mueve */
   --escena:#f3be3e; --escena-tinta:#15171b; --escena-boton:#ffffff;
 
+  /* 3b. Marcador: subraya la parte de una fórmula a la que apunta una flecha */
+  --marcador:#fae3a4;
+
   /* 4. Datos: significan lo mismo en toda figura de estadística, muestreo e impacto */
   --dato-poblacion:#ffffff;   /* siempre con filete de tinta */
   --dato-muestra:#15171b;
@@ -31,6 +34,7 @@
   /* Letra */
   --lectura:'Newsreader Variable',Georgia,'Times New Roman',serif;
   --interfaz:'Schibsted Grotesk Variable',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mano:'Numeros a Mano','Architects Daughter','Schibsted Grotesk Variable',cursive;   /* solo notas y flechas */
   --codigo:ui-monospace,Menlo,Consolas,monospace;
   /* tamaño/interlínea; cada dos pasos se duplica (razón √2 desde 20) */
   --t-nota:400 14px/20px var(--interfaz);
@@ -60,7 +64,7 @@
   --papel:#14161a; --papel-2:#2a2f37; --tinta:#f2f1ed; --tinta-2:#a9afb8;
   --linea:#3a4049; --linea-control:#7a828e;
   --azul-texto:#86aef0; --rojo-texto:#ff8f7a;
-  --escena:#dba72f; --dato-real:#a62616; --eje-1:#a62616; /* la escena baja de luz; el rojo la acompaña */
+  --marcador:#5a4716; --escena:#dba72f; --dato-real:#a62616; --eje-1:#a62616; /* la escena baja de luz; el rojo la acompaña */
   --parte-estadistica:#2a5cae; --parte-muestreo:#262b33; --parte-impacto:#1a3a75; --parte-matematica:#d03f2a;
 }
 @media (max-width:640px){:root{

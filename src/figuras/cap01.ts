@@ -1,6 +1,6 @@
 import { azar, combina, cuantil, fijo, media, num, S2, sortea, Sxy, type Azar } from "../comun/numeros";
 import { ciudad3d, EE, GASTO, MU, N, S2C, SC, TODOS } from "./ciudad3d";
-import { anima, arrastra, boton, C, circ, dice, el, elige, fila, filete, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura } from "./kit";
+import { anima, apunta, arrastra, boton, C, circ, dice, el, elige, fila, filete, flechita, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura } from "./kit";
 
 const CASAS = [2, 4, 6, 8], PARES = combina([0, 1, 2, 3], 2), LETRAS = "ABCD";
 const nombres = (p: number[]) => p.map((i) => LETRAS[i]).join(" y ");
@@ -163,9 +163,12 @@ export const cuatroVarianzas: Figura = (c) => {
   boton(fila(c.raiz), "Sortear otra muestra", saca, true);
   const pinta = () => {
     const f = 1 - n / N, v: [string, number, string, string][] = [["S²", S2C, C.poblacion, "población"], ["s²", S2(x), C.muestra, "tu muestra"], ["V(ȳ)", (f * S2C) / n, C.poblacion, "del promedio"], ["V̂(ȳ)", (f * S2(x)) / n, C.estimacion, "la estimada"]];
-    const W = s.ancho(), cel = W / 4, u = (cel - 14) / Math.sqrt(S2C * 1.9), H = 60 + Math.sqrt(S2C * 1.9) * u + 40, b = H - 62;
-    s.pon(W, H, v.map(([a, q, col, t], k) => { const l = Math.min(cel - 8, Math.sqrt(q) * u); return rec(k * cel + 2, b - l, l, l, col, filete) + txt(k * cel + 2, b + 24, `${a} = ${num(q, 1)}`, { t: 17, lectura: true, w: 600 }) + txt(k * cel + 2, b + 46, t, { t: 14 }); }).join("") + lin([0, b], [W, b]));
-    nota.textContent = `Con ${n} hogares. S² es fija; s² cambia con cada sorteo y anda alrededor de S². V(ȳ) es mucho más chica porque habla de promedios, no de hogares.`;
+    const W = s.ancho(), corta = W < 560, cel = W / 4, u = (cel - 14) / Math.sqrt(S2C * 1.9), H = 60 + Math.sqrt(S2C * 1.9) * u + (corta ? 110 : 96), b = H - 62;
+    const cima = (k: number) => b - Math.min(cel - 8, Math.sqrt(v[k][1]) * u);
+    s.pon(W, H, v.map(([a, q, col, t], k) => { const l = Math.min(cel - 8, Math.sqrt(q) * u); return rec(k * cel + 2, b - l, l, l, col, filete) + txt(k * cel + 2, b + 24, `${a} = ${num(q, 1)}`, { t: 17, lectura: true, w: 600 }) + txt(k * cel + 2, b + 46, t, { t: 14 }); }).join("") + lin([0, b], [W, b])
+      + apunta([2, 20], [Math.min(cel * 0.45, 60), cima(0) - 6], corta ? ["no se", "mueve"] : ["todas las casas:", "no se mueve"], { a: "start" }) + apunta([cel + (corta ? 4 : cel * 0.3), corta ? 72 : 20], [cel * 1.5, cima(1) - 6], corta ? ["cambia"] : ["las que visitaste:", "cambia al sortear"], { a: "start", curva: -0.1 })
+      + apunta([cel * 2.95, corta ? 20 : b - cel * 0.72], [cel * 2.3, cima(2) - 6], corta ? ["los promedios se", "parecen entre sí"] : ["los promedios se parecen", "más que las casas"], { curva: 0.2 }) + (corta ? "" : flechita([cel * 3.1, b - cel * 0.72 + 28], [cel * 3 + Math.sqrt(v[3][1]) * u * 0.6, cima(3) - 6], -0.2)));
+    nota.textContent = `El área de cada cuadrado es una varianza. Con ${n} hogares, los dos de la derecha son ${num(n / f, 0)} veces más chicos que los de la izquierda. Mueve el mando y míralos encogerse.`;
   };
   c.dibuja(pinta);
 };

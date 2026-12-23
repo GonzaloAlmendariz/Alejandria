@@ -9,7 +9,7 @@ import { load as yaml } from "js-yaml";
 const md = new MarkdownIt({ html: true, typographer: false });
 
 export function formula(tex, bloque) {
-  return katex.renderToString(tex.trim(), { displayMode: bloque, throwOnError: true, strict: "error", output: "htmlAndMathml" });
+  return katex.renderToString(tex.trim(), { displayMode: bloque, throwOnError: true, strict: (c) => (c === "htmlExtension" ? "ignore" : "error"), trust: ({ command }) => command === "\\htmlData", macros: { "\\n": "\\htmlData{n=#1}{#2}" }, output: "htmlAndMathml" });
 }
 
 const escapa = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -23,19 +23,39 @@ function cita(clave) {
   return `Lohr, sección ${c.seccion} (página ${c.pagina})`;
 }
 
+const LUGARES = ["arriba", "abajo", "derecha"];
+/** Fórmula o frase con notas y flechas. Cada parte marcada tiene su nota, y cada nota su parte. */
+function anotada(dentro) {
+  const lineas = dentro.trim().split("\n"), notas = [], cuerpo = [];
+  let lee = "";
+  for (const l of lineas) {
+    const m = l.match(/^(\d) (\w+) \| (.+)$/), x = l.match(/^lee \| (.+)$/);
+    if (m) { if (!LUGARES.includes(m[2])) throw new Error(`:::anota: "${m[2]}" no es un lugar`); notas.push({ n: m[1], lado: m[2], html: texto(m[3], true) }); } else if (x) lee = texto(x[1], true); else cuerpo.push(l);
+  }
+  const t = cuerpo.join("\n").trim(), ec = t.startsWith("$$") ? formula(t.replace(/^\$\$|\$\$$/g, ""), true) : `<p>${texto(t.replace(/\{(\d):([^}]+)\}/g, "@@@$1@$2@@@"), true).replace(/@@@(\d)@(.+?)@@@/g, '<span data-n="$1">$2</span>')}</p>`;
+  const hay = [...new Set([...ec.matchAll(/data-n="(\d)"/g)].map((m) => m[1]))].sort().join(), piden = notas.map((n) => n.n).sort().join();
+  if (hay !== piden || !hay) throw new Error(`:::anota: las partes marcadas son ${hay || "ninguna"} y las notas ${piden || "ninguna"}`);
+  return `<nota-formula><div class="anota-ec">${ec}</div><ol class="anota-notas">${notas.map((n) => `<li data-nota="${n.n}" data-lado="${n.lado}">${n.html}</li>`).join("")}</ol>${lee ? `<p class="anota-lee"><span>Se lee:</span> ${lee}</p>` : ""}</nota-formula>`;
+}
+/** Las fórmulas anotadas y los bocetos viajan en una sola línea, para poder ir dentro de cualquier otro bloque. */
+const recoge = (cuerpo) => cuerpo
+  .replace(/^:::anota[ ]*\n([\s\S]*?)^:::[ ]*$/gm, (_, d) => `{{anota ${Buffer.from(d).toString("base64")}}}`)
+  .replace(/^:::boceto (\S+) ?(.*)$/gm, (_, c, d) => `{{boceto ${Buffer.from(`${c}|${d.trim()}`).toString("base64")}}}`);
+
 /** Markdown con $…$, $$…$$ y [[ficha|texto]]. */
 export function texto(fuente, enLinea = false) {
   const guardado = [];
   const guarda = (html) => `@@${guardado.push(html) - 1}@@`;
   let t = fuente
+    .replace(/\{\{(anota|boceto) (\S+?)\}\}/g, (_, k, b) => { const d = Buffer.from(b, "base64").toString("utf8"); if (k === "anota") return `\n\n${guarda(anotada(d))}\n\n`; const [c, con] = d.split("|"); return `\n\n${guarda(`<nota-boceto data-cual="${c}" data-con="${con}"></nota-boceto>`)}\n\n`; })
     .replace(/@lohr\(([^)]+)\)/g, (_, c) => cita(c))
-    .replace(/```(\w*)\n([\s\S]*?)```/g, (_, l, c) => `\n\n${guarda(`<pre class="codigo" data-lenguaje="${l}"><code>${escapa(c.trimEnd())}</code></pre>`)}\n\n`)
+    .replace(/```(\w*)\n([\s\S]*?)```/g, (_, l, c) => `\n\n${guarda(`<pre class="codigo" data-lenguaje="${l}"><code>${escapa(c.trimEnd()).replace(/#(?![0-9]+;) .*$/gm, (x) => `<i>${x}</i>`)}</code></pre>`)}\n\n`)
     .replace(/`([^`]+)`/g, (_, c) => guarda(`<code>${escapa(c)}</code>`))
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, x) => `\n\n${guarda(`<div class="ec" tabindex="0" role="group" aria-label="Fórmula">${formula(x, true)}</div>`)}\n\n`)
     .replace(/\$([^$]+?)\$/g, (_, x) => guarda(formula(x, false)))
     .replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_, id, n) => guarda(`<span role="button" tabindex="0" class="termino" data-termino="${id}">${escapa(n ?? id)}</span>`));
   t = enLinea ? md.renderInline(t.trim()) : md.render(t);
-  t = t.replace(/<p>@@(\d+)@@<\/p>/g, (_, i) => (/^<(div|pre)/.test(guardado[i]) ? guardado[i] : `<p>${guardado[i]}</p>`));
+  t = t.replace(/<p>@@(\d+)@@<\/p>/g, (_, i) => (/^<(div|pre|nota)/.test(guardado[i]) ? guardado[i] : `<p>${guardado[i]}</p>`));
   // El porcentaje y el "− 1" no se separan de su número al partir la línea.
   t = t.replace(/(\d) %/g, "$1\u00a0%").replace(/ − (?=\d)/g, "\u00a0−\u00a0");
   while (/@@\d+@@/.test(t)) t = t.replace(/@@(\d+)@@/g, (_, i) => guardado[i]);
@@ -47,7 +67,7 @@ function cabecera(archivo) {
   const m = crudo.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!m) throw new Error(`${archivo}: falta la cabecera`);
   try {
-    return [yaml(m[1]) ?? {}, m[2]];
+    return [yaml(m[1]) ?? {}, recoge(m[2])];
   } catch (e) {
     throw new Error(`${archivo}: ${e.message}`);
   }
@@ -128,7 +148,7 @@ export function compilaFicha(archivo, temario) {
   const f = {
     ...base, en: c.en ?? "", simbolos: (c.simbolos ?? []).map(String), alias: (c.alias ?? []).map(String), preguntas: c.preguntas ?? [],
     borrador: Boolean(c.borrador), falta: c.falta ?? "", respuesta: texto(c.respuesta ?? "", true), respuestaLlana: c.respuesta ?? "",
-    formula: c.formula ? formula(c.formula, true) : "", figura: c.figura ?? "", calculadora: c.calculadora ?? "",
+    formula: c.formula ? (c.formula.includes("$$") ? anotada(c.formula) : formula(c.formula, true)) : "", figura: c.figura ?? "", calculadora: c.calculadora ?? "",
     apuesta: c.apuesta ? { p: texto(c.apuesta.p, true), o: c.apuesta.o.map((o) => texto(o, true)), x: texto(c.apuesta.x, true) } : null,
     confunde: (c.confunde ?? []).map(([con, dice]) => ({ con, dice: texto(dice, true) })), ejercicios: c.ejercicios ?? [], lohr: [...new Set([...cuerpo.matchAll(/@lohr\(([^)]+)\)/g)].map((m) => m[1]))], secciones: [],
   };
@@ -227,6 +247,12 @@ export function compilaDinamica(archivo) {
   };
 }
 
+/** La guía de diseño: el mismo archivo sirve de documento y de pantalla. */
+export function compilaDiseno(archivo) {
+  const [c, cuerpo] = cabecera(archivo);
+  return { titulo: c.titulo, entrada: c.entrada, partes: corta(cuerpo, "##")[1].map(([titulo, d]) => ({ titulo, html: texto(d) })) };
+}
+
 const lista = (raiz, carpeta) => {
   const d = path.join(raiz, "contenido", carpeta);
   return fs.existsSync(d) ? fs.readdirSync(d).filter((a) => a.endsWith(".md")).sort().map((a) => path.join(d, a)) : [];
@@ -235,7 +261,7 @@ const lista = (raiz, carpeta) => {
 export function todo(raiz) {
   const temario = leeTemario(raiz);
   const fichas = lista(raiz, "fichas").map((a) => compilaFicha(a, temario));
-  return { temario, fichas, capitulos: lista(raiz, "capitulos").map(compilaCapitulo), guias: lista(raiz, "guias").map(compilaGuia).sort((a, b) => a.orden - b.orden), historias: lista(raiz, "historias").map(compilaHistoria).sort((a, b) => a.anio - b.anio), dinamicas: lista(raiz, "laboratorio").map(compilaDinamica).sort((a, b) => a.orden - b.orden) };
+  return { temario, fichas, capitulos: lista(raiz, "capitulos").map(compilaCapitulo), guias: lista(raiz, "guias").map(compilaGuia).sort((a, b) => a.orden - b.orden), historias: lista(raiz, "historias").map(compilaHistoria).sort((a, b) => a.anio - b.anio), dinamicas: lista(raiz, "laboratorio").map(compilaDinamica).sort((a, b) => a.orden - b.orden), diseno: compilaDiseno(path.join(raiz, "contenido/diseno.md")) };
 }
 
 /** Complemento de Vite: "virtual:catalogo" y cada ficha por separado, para que la app abra rápido. */
@@ -252,7 +278,7 @@ export function complementoContenido(raiz) {
         const t = todo(raiz), hechas = new Map(t.fichas.map((f) => [f.id, f]));
         const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, en: "", simbolos: [], alias: [], preguntas: [], respuesta: "", respuestaLlana: "", partes: [], problemas: [], ejercicios: [] }));
         const cargas = t.fichas.map((f) => `${JSON.stringify(f.id)}:()=>import(${JSON.stringify("virtual:ficha/" + f.id)})`).join(",");
-        return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const dinamicas=${JSON.stringify(t.dinamicas)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
+        return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const dinamicas=${JSON.stringify(t.dinamicas)};export const diseno=${JSON.stringify(t.diseno)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
       }
       if (id.startsWith(FI)) return `export default ${JSON.stringify(compilaFicha(path.join(raiz, "contenido/fichas", id.slice(FI.length) + ".md"), leeTemario(raiz)))}`;
     },
