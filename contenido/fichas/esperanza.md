@@ -4,7 +4,12 @@ simbolos: ["E[X]", "E(X)", "μ", E]
 alias: [valor esperado, esperanza matemática, insesgado, estimador insesgado, unbiased, linealidad]
 preguntas: ["¿A qué promedio llegaría si repito muchas veces?", "¿Qué quiere decir que un estimador es insesgado?"]
 respuesta: Es el promedio de todos los resultados posibles, dando a cada uno el peso de su probabilidad.
-formula: 'E(X)=\sum_{x}x\,P(X=x)'
+formula: |
+  $$\n{1}{E(X)}=\n{2}{\sum_{x}}{\n{3}{x\,}}{\n{4}{P(X=x)}}$$
+  1 arriba | a dónde llegas en promedio
+  2 abajo | recorre todo lo que puede salir
+  3 arriba | un resultado
+  4 abajo | qué tan seguido sale
 figura: casas-muestras
 apuesta:
   p: "En el pueblo de cuatro casas haces las seis muestras posibles de dos y promedias los seis promedios. ¿Qué sale?"
@@ -15,6 +20,15 @@ confunde:
   - [limite-central, "Insesgado habla de todas las muestras posibles del mismo tamaño. Los grandes números hablan de una sola muestra que crece."]
 ---
 ## Notación
+La mayúscula es el número que todavía no sale. La minúscula, uno de los que pueden salir.
+:::anota
+$$P(\n{1}{\bar y}=\n{2}{5})=\n{3}{\tfrac26}$$
+1 arriba | el promedio de la pareja que salga
+2 abajo | un resultado posible
+3 arriba | dos de las seis parejas dan 5
+lee | la probabilidad de que el promedio salga 5 es dos sextos.
+:::
+
 - $X$ | **Una variable aleatoria.** Un número que depende del azar. | el promedio $\bar y$ de la pareja que salga
 - $x$ | **Un valor posible de $X$.** | $3,4,5,6$ o $7$
 - $P(X=x)$ | **La probabilidad de ese valor.** Todas suman 1. | $P(\bar y=5)=\tfrac26$
@@ -24,10 +38,21 @@ confunde:
 
 ## Definición y supuestos
 Si $X$ puede tomar los valores $x_1,x_2,\dots$, su esperanza es
-$$E(X)=\sum_{x}x\,P(X=x)$$
-Es un promedio con pesos. Si todos los resultados pesan igual, es el promedio de siempre.
+:::anota
+$$E(X)=\n{1}{\sum_{x}}{\n{2}{x\,}}{\n{3}{P(X=x)}}$$
+1 abajo | suma, resultado por resultado
+2 arriba | lo que sale
+3 abajo | su peso: lo frecuente cuenta más
+lee | multiplica cada resultado por su probabilidad y suma.
+:::
+Si todos los resultados pesan igual, es el promedio de siempre.
 
-Un estimador es **insesgado** cuando su esperanza es justo lo que quieres saber. La diferencia $E(\bar y)-\bar y_{\mathcal U}$ es su **sesgo**.
+Un estimador es **insesgado** cuando su esperanza es justo lo que quieres saber. Si no, la diferencia es su **sesgo**:
+:::anota
+$$\n{1}{E(\bar y)}-\n{2}{\bar y_{\mathcal U}}$$
+1 arriba | a dónde llega tu método, en promedio
+2 abajo | el valor real
+:::
 
 Lo que sigue supone que:
 1. Hay una cantidad finita de resultados. Es lo que pasa al sortear en una población real.
@@ -41,16 +66,33 @@ $$\begin{aligned}E(\bar y)&=3\cdot\tfrac16+4\cdot\tfrac16+5\cdot\tfrac26\\&\quad
 ## Teorema
 Para dos variables aleatorias $X$ e $Y$ y dos constantes $a$ y $b$:
 ### a. La esperanza es lineal
-$$E(aX+bY)=aE(X)+bE(Y)$$
+:::anota
+$$E(\n{1}{aX+bY})=\n{2}{a}E(X)+bE(Y)$$
+1 abajo | dos cosas al azar, combinadas
+2 arriba | un número fijo: sale tal cual
+:::
 ### b. Una indicadora
-$$E(Z)=P(Z=1)$$
+:::anota
+$$\n{1}{E(Z)}=\n{2}{P(Z=1)}$$
+1 arriba | el promedio de unos y ceros
+2 abajo | la parte de unos
+:::
 ### c. La media de una muestra aleatoria simple
-$$E(\bar y)=\bar y_{\mathcal U}$$
+:::anota
+$$\n{1}{E(\bar y)}=\n{2}{\bar y_{\mathcal U}}$$
+1 arriba | el promedio de todas las muestras posibles
+2 abajo | el promedio de todas las casas
+:::
 
 ## Demostración
 La idea es volver al sorteo. Cada muestra posible $\mathcal S$ tiene una probabilidad $P(\mathcal S)$, y una vez que sale, $X$ e $Y$ toman valores concretos, $X(\mathcal S)$ e $Y(\mathcal S)$.
 ### 1. Sumar sobre las muestras y no sobre los valores
-$$E(X)=\sum_{\mathcal S}X(\mathcal S)\,P(\mathcal S)$$
+:::anota
+$$E(X)=\n{1}{\sum_{\mathcal S}}{\n{2}{X(\mathcal S)}}\,\n{3}{P(\mathcal S)}$$
+1 abajo | ahora recorre muestras, no resultados
+2 arriba | lo que da esa muestra
+3 abajo | la probabilidad de que salga
+:::
 Si varias muestras dan el mismo $x$, sus probabilidades se juntan en $P(X=x)$. Agrupar los términos no cambia la suma.
 :::usa contar-muestras
 Qué muestras existen y cuánto pesa cada una.
@@ -59,8 +101,13 @@ Qué muestras existen y cuánto pesa cada una.
 A y D da 5, y B y C también. En la definición aparecen juntas como $5\cdot\tfrac26$; aquí, como $5\cdot\tfrac16+5\cdot\tfrac16$.
 :::
 ### 2. Partir la suma
-$$\begin{aligned}E(aX+bY)&=\sum_{\mathcal S}\bigl[aX(\mathcal S)+bY(\mathcal S)\bigr]P(\mathcal S)\\[6pt]&=a\sum_{\mathcal S}X(\mathcal S)P(\mathcal S)+b\sum_{\mathcal S}Y(\mathcal S)P(\mathcal S)\\[6pt]&=aE(X)+bE(Y)\end{aligned}$$
-Las constantes salen y la suma se separa. En ningún momento hizo falta saber si $X$ e $Y$ se influyen. **Queda probado (a).** Con más de dos variables se repite el argumento.
+:::anota
+$$\begin{aligned}E(aX+bY)&=\sum_{\mathcal S}\bigl[\n{1}{aX(\mathcal S)+bY(\mathcal S)}\bigr]P(\mathcal S)\\[16pt]&=\n{2}{a\sum_{\mathcal S}X(\mathcal S)P(\mathcal S)}\\[4pt]&\quad+b\sum_{\mathcal S}Y(\mathcal S)P(\mathcal S)\\[16pt]&=a\n{3}{E(X)}+bE(Y)\end{aligned}$$
+1 derecha | lo que vale la combinación en esa muestra
+2 derecha | $a$ es igual en todas las muestras: sale
+3 derecha | la suma del renglón de arriba
+:::
+En ningún momento hizo falta saber si $X$ e $Y$ se influyen. **Queda probado (a).** Con más de dos variables se repite el argumento.
 :::usa sumatorias
 Una constante sale de la suma y una suma de sumas se puede partir.
 :::
@@ -69,14 +116,23 @@ Sean $X=Z_A$ e $Y=Z_B$. Su suma vale 2 en una pareja, 1 en cuatro y 0 en una:
 $$\tfrac16(2+4+0)=1=\tfrac12+\tfrac12$$
 :::
 ### 3. Una variable que vale 0 o 1
-$$E(Z)=1\cdot P(Z=1)+0\cdot P(Z=0)=P(Z=1)$$
+:::anota
+$$E(Z)=\n{1}{1\cdot P(Z=1)}+\n{2}{0\cdot P(Z=0)}=P(Z=1)$$
+1 arriba | las veces que sale
+2 abajo | las que no, multiplicadas por cero
+:::
 **Queda probado (b).** Por eso una probabilidad se puede tratar como un promedio de ceros y unos.
 :::casas
 La casa A está en 3 de las 6 parejas: $E(Z_A)=\tfrac36$.
 :::
 ### 4. El promedio de la muestra
 Escribe $\bar y$ con las indicadoras. Cada $y_i$ es una constante, así que entra (a), y para $E(Z_i)$ entra (b):
-$$\begin{aligned}E(\bar y)&=E\Bigl(\frac1n\sum_{i=1}^{N}Z_iy_i\Bigr)\\[6pt]&=\frac1n\sum_{i=1}^{N}y_i\,E(Z_i)\\[6pt]&=\frac1n\sum_{i=1}^{N}y_i\cdot\frac nN=\bar y_{\mathcal U}\end{aligned}$$
+:::anota
+$$\begin{aligned}E(\bar y)&=E\Bigl(\n{1}{\frac1n\sum_{i=1}^{N}Z_iy_i}\Bigr)\\[16pt]&=\frac1n\sum_{i=1}^{N}y_i\,\n{2}{E(Z_i)}\\[16pt]&=\frac1n\sum_{i=1}^{N}y_i\cdot\n{3}{\frac nN}=\bar y_{\mathcal U}\end{aligned}$$
+1 derecha | el promedio, escrito con etiquetas 0 o 1
+2 derecha | lo único que cambia con el sorteo
+3 derecha | la probabilidad de salir; las $n$ se cancelan
+:::
 **Queda probado (c).** El sorteo solo entró por $P(Z_i=1)=n/N$. Cualquier diseño que dé a todos esa misma probabilidad tiene una media insesgada.
 :::usa sorteado
 La media escrita con indicadoras y la probabilidad de salir, n/N.
@@ -89,7 +145,13 @@ $$\tfrac12\cdot\tfrac12(2+4+6+8)=5$$
 Un sorteo municipal reparte vales entre 200 inscritos: 10 vales de 300 soles y 40 de 50 soles. Te inscribes. ¿Cuánto esperas recibir?
 
 **Los valores y sus probabilidades.** 300 con probabilidad $10/200=0.05$; 50 con $40/200=0.2$; 0 con $0.75$.
-$$E(X)=300\cdot0.05+50\cdot0.2+0\cdot0.75=25$$
+:::anota
+$$E(X)=\n{1}{300\cdot0.05}+\n{2}{50\cdot0.2}+\n{3}{0\cdot0.75}=\n{4}{25}$$
+1 arriba | 10 de los 200 ganan 300
+2 abajo | 40 de los 200 ganan 50
+3 arriba | los demás, nada
+4 abajo | soles por inscrito
+:::
 **El mismo resultado por otro camino.** Se reparten $10\cdot300+40\cdot50=5000$ soles entre 200 personas: 25 por persona. La esperanza es el promedio de la población de inscritos.
 :::nota Lo que no dice
 Nadie recibe 25 soles. La esperanza no es el resultado más probable, que aquí es 0. Es el promedio de todos los resultados.
@@ -111,7 +173,11 @@ Te falta sumar los otros cinco números: 0.1 × (1 + 2 + 3 + 4 + 5).
 Multiplica cada número por su probabilidad y suma los seis productos.
 :::
 :::solución
-$0.1(1+2+3+4+5)+0.5\cdot6=1.5+3=4.5$.
+:::anota
+$$\n{1}{0.1}\,(1+2+3+4+5)+\n{2}{0.5\cdot6}=4.5$$
+1 abajo | los cinco primeros pesan igual
+2 arriba | el 6 pesa cinco veces más
+:::
 :::
 ### Con dependencia y todo
 En una muestra aleatoria simple de 30 entre 120 personas, ¿cuál es la esperanza de $Z_1+Z_2+Z_3$?
@@ -149,7 +215,12 @@ Un colega propone estimar la media con $\hat m=\sum_{i=1}^{n}c_iY_i$, donde las 
 Aplica la linealidad y exige que el resultado sea $\bar y_{\mathcal U}$ sea cual sea ese número.
 :::
 :::solución
-$$E(\hat m)=\sum_{i=1}^{n}c_iE(Y_i)=\bar y_{\mathcal U}\sum_{i=1}^{n}c_i$$
+:::anota
+$$E(\n{1}{\hat m})=\n{3}{\sum_{i=1}^{n}c_i}\n{2}{E(Y_i)}=\bar y_{\mathcal U}\sum_{i=1}^{n}c_i$$
+1 arriba | el sombrero: calculado con tus datos
+2 abajo | cada dato apunta al promedio real
+3 arriba | tiene que valer 1
+:::
 Es igual a $\bar y_{\mathcal U}$ para cualquier población solo si $\sum c_i=1$. La media usa $c_i=1/n$, pero no es la única. Quedarse con el primer dato, $c_1=1$, también es insesgado. Lo que distingue a la media es que varía menos.
 :::
 ### El producto no se parte
@@ -162,7 +233,12 @@ Con $X=Z_A$ e $Y=Z_B$, el producto vale 1 solo si salen las dos: $E(Z_AZ_B)=\tfr
 :::
 
 ## Cuándo no vale
-- **La esperanza de una raíz no es la raíz de la esperanza.** Por eso $s^2$ es insesgada y $s$ no. Lo mismo pasa con cocientes y logaritmos.
+- **La esperanza de una raíz no es la raíz de la esperanza.** Por eso $s^2$ es insesgada y $s$ no. Lo mismo pasa con cocientes y logaritmos. Con un azar que da 0 o 4, mitad y mitad:
+:::anota
+$$\n{1}{E(\sqrt X)}=1\qquad\n{2}{\sqrt{E(X)}}=1.41$$
+1 arriba | raíz de cada uno, 0 y 2, y promedias
+2 abajo | promedias, 2, y sacas la raíz
+:::
 - **Insesgado no quiere decir preciso.** Quedarse con el primer entrevistado es insesgado y casi inútil.
 - **Una esperanza no es una predicción para un caso.** Es un promedio sobre muchos.
 
@@ -175,7 +251,11 @@ mean(medias) == mean(y)       # TRUE
 ```
 
 ## Para el informe
-"La media muestral es un estimador insesgado bajo el diseño usado, una muestra aleatoria simple sin reemplazo."
+:::anota
+"La media muestral es un {1:estimador insesgado} bajo el diseño usado, una {2:muestra aleatoria simple sin reemplazo}."
+1 arriba | no se inclina hacia un lado
+2 abajo | por qué puedes decirlo: así se sorteó
+:::
 
 ## De vuelta a Lohr
 - @lohr(A.2): variables aleatorias, esperanza y sus propiedades.

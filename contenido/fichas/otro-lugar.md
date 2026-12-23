@@ -4,7 +4,10 @@ simbolos: []
 alias: [validez externa, generalizar, escalar un programa, transportar un resultado, external validity, scaling up]
 preguntas: ["Funcionó en otro país, ¿funcionará aquí?", "¿Puedo llevar el piloto a todo el país?"]
 respuesta: "Un efecto medido en un lugar puede cambiar en otro por cuatro motivos: la gente, el programa, lo que se mide y el contexto."
-formula: '\tau_{\text{nuevo}}=\sum_gP_{\text{nuevo}}(G=g)\,\tau_g'
+formula: |
+  $$\tau_{\text{nuevo}}=\sum_g\n{1}{P_{\text{nuevo}}(G=g)}\,\n{2}{\tau_g}$$
+  1 arriba | cuánta gente de ese grupo hay allá
+  2 abajo | el efecto que mediste en ese grupo
 figura: otro-lugar
 confunde:
   - [dos-sorteos, "Esa ficha dice qué garantiza cada sorteo. Esta, qué revisar cuando no tienes ninguna garantía."]
@@ -17,7 +20,13 @@ Un buen experimento dice qué pasó ahí. Para llevarlo a otro sitio hay que pre
 1. **Lo que se mide.** Vocabulario a los seis meses no es lo mismo que notas a los tres años.
 1. **El contexto.** Un subsidio al transporte rinde poco donde no pasan buses.
 
-Solo la primera se puede arreglar con una cuenta, la de arriba. Tomas el efecto en cada grupo y lo pesas con la mezcla del lugar nuevo. Supone que dentro de cada grupo el efecto viaja sin cambios.
+Solo la primera se puede arreglar con una cuenta, la de arriba. Si a los pobres les suma 6 soles y a los demás 1, en un lugar con 20 % de pobres queda:
+:::anota
+$$\n{1}{0.2}\cdot\n{2}{6}+0.8\cdot1=2$$
+1 arriba | los pobres que hay en el lugar nuevo
+2 abajo | lo que les sumó en el estudio
+:::
+Supone que dentro de cada grupo el efecto viaja sin cambios.
 
 **Un caso.** Tres estudios midieron en el Perú si la multa por no votar mueve la participación. El que avisó a la gente cuánto había bajado la multa encontró un cambio varias veces mayor que los dos que miraron qué pasó cuando cambió la ley. La pregunta era la misma. La diferencia es que muchos no se enteran de que la ley cambió.
 

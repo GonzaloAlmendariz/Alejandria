@@ -4,7 +4,10 @@ simbolos: [SUTVA]
 alias: [efectos indirectos, externalidades, contaminación del control, spillover effects, interferencia]
 preguntas: ["¿Qué pasa si el grupo de control también se beneficia?"]
 respuesta: "Pasa cuando el programa también cambia a quienes no lo recibieron. Entonces el control ya no muestra cómo sería estar sin él."
-formula: '\text{lo que ves}=\text{efecto directo}-\text{derrame}'
+formula: |
+  $$\text{lo que ves}=\n{1}{\text{efecto directo}}-\n{2}{\text{derrame}}$$
+  1 arriba | lo que gana quien lo recibe
+  2 abajo | lo que también ganó el vecino
 figura: derrames
 confunde:
   - [ofrecido, "Allí alguien del control consigue el programa. Aquí no lo recibe y aun así le cambia algo."]
@@ -12,8 +15,13 @@ confunde:
 ## La idea
 Vacunas a la mitad de un barrio. La otra mitad se enferma menos, porque hay menos contagio. Si comparas las dos mitades, el programa parece chico: el control también mejoró.
 
-Con programa, alguien está en $Y(0)$ más el efecto directo $d$. Un vecino sin programa está en $Y(0)$ más el derrame $q$. Con un sorteo dentro del barrio, lo que ves en promedio es
-$$\bigl[Y(0)+d\bigr]-\bigl[Y(0)+q\bigr]=d-q$$
+Llama $d$ al efecto directo y $q$ al derrame. Con un sorteo dentro del barrio, lo que ves en promedio es
+:::anota
+$$\bigl[\n{1}{Y(0)+d}\bigr]-\bigl[\n{2}{Y(0)+q}\bigr]=\n{3}{d-q}$$
+1 arriba | tú, con el programa
+2 abajo | tu vecino, al que también le llegó algo
+3 arriba | lo que queda al restar
+:::
 Si el derrame es bueno, te quedas corto. Si es malo, exageras: un curso que le consigue el puesto a uno quitándoselo a otro se ve el doble de bueno de lo que es.
 
 **Qué hacer.** Sortea grupos lo bastante separados para que no se influyan, como barrios enteros. O haz dos sorteos: primero en qué barrios hay programa y después qué hogares lo reciben. Así, comparando a los vecinos sin programa con los barrios donde no hubo nada, mides también el derrame.
@@ -34,7 +42,12 @@ Ese es el efecto directo completo.
 ¿Quiénes cambiaron sin recibir nada?
 :::
 :::solución
-Los vecinos pasaron de 20 a 22. El efecto en quienes lo recibieron es $26-20=6$, y comparar dentro del pueblo habría dado solo 4.
+:::anota
+$$\n{1}{22}-\n{2}{20}=2$$
+1 arriba | los vecinos, que no recibieron nada
+2 abajo | un pueblo donde no hubo nada
+:::
+El efecto en quienes lo recibieron es $26-20=6$, y comparar dentro del pueblo habría dado solo 4.
 :::
 ### ¿Hacia dónde?
 Un curso ayuda a conseguir empleo, pero las vacantes de la ciudad son las mismas. Comparas a quienes lo tomaron con quienes no. ¿Qué pasa?

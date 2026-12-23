@@ -4,19 +4,37 @@ simbolos: [FWER, FDR]
 alias: [comparaciones múltiples, bonferroni, benjamini, hochberg, tasa de falsos descubrimientos, false discovery rate, p-hacking, pescar resultados, muchos cruces, "p.adjust", multiple testing]
 preguntas: ["Hice muchos cruces y algunos salieron significativos, ¿son de verdad?", "¿Tengo que corregir los valores p?"]
 respuesta: "Con 20 cruces sin ninguna diferencia real, casi dos de cada tres veces algo sale significativo. Si pruebas mucho, exige más."
-formula: 'P(\text{alguna falsa alarma})=1-(1-\alpha)^m'
+formula: |
+  $$P(\text{alguna falsa alarma})=1-(\n{1}{1-\alpha})^{\n{2}{m}}$$
+  1 arriba | que una prueba no suene
+  2 abajo | cuántas pruebas hiciste
+  lee | la probabilidad de que suene alguna es 1 menos la de que callen todas.
 figura: muchas
 confunde:
   - [valor-p, "El 5 % de falsas alarmas vale para una prueba elegida antes. Aquí hay muchas, o la elegiste al verlas."]
 ---
 ## La idea
-Cada prueba da una falsa alarma 5 de cada 100 veces. Si haces $m$ pruebas independientes y no hay nada que encontrar, la probabilidad de que todas callen es $0.95^m$. Con 20 cruces es 36 %, así que el 64 % de las veces algo suena.
+Cada prueba da una falsa alarma 5 de cada 100 veces. Si haces $m$ pruebas independientes y no hay nada que encontrar, la probabilidad de que todas callen es $0.95^m$. Con 20 cruces:
+:::anota
+$$1-\n{1}{0.95^{20}}\approx1-\n{2}{0.36}=\n{3}{0.64}$$
+1 arriba | 0.95 por sí mismo, 20 veces
+2 abajo | que callen los veinte
+3 arriba | que suene alguno
+:::
 
 **Dos maneras de corregir.**
 
 **Bonferroni** cuida que no haya ni una falsa alarma: usa $\alpha/m$ como corte. La prueba es una línea. La probabilidad de que suene alguna no pasa de la suma de las probabilidades de cada una: $m\cdot\alpha/m=\alpha$. Vale aunque los cruces no sean independientes.
 
-**Benjamini-Hochberg** acepta algunas, y cuida qué parte de tus anuncios son falsos. Ordena los valores p de menor a mayor. Busca el último que cumpla $p_{(i)}\le\alpha\,i/m$ y anuncia ese y todos los anteriores. En promedio, no más del 5 % de lo anunciado será falso, si las pruebas son independientes. Aquí se enuncia sin demostrar.
+**Benjamini-Hochberg** acepta algunas, y cuida qué parte de tus anuncios son falsos. Ordena los valores p de menor a mayor. Busca el último que cumpla esto:
+:::anota
+$$\n{1}{p_{(i)}}\le\n{2}{\alpha}\cdot\frac{\n{3}{i}}{\n{4}{m}}$$
+1 arriba | el valor p del puesto $i$
+2 abajo | 0.05
+3 arriba | su puesto en la fila
+4 abajo | cuántas pruebas hiciste
+:::
+Anuncia ese y todos los anteriores. En promedio, no más del 5 % de lo anunciado será falso, si las pruebas son independientes. Aquí se enuncia sin demostrar.
 
 **No hace falta pescar para caer.** Basta con que la comparación que reportas dependa de lo que viste en los datos.
 
@@ -25,6 +43,13 @@ Cinco cruces, con valores p de 0.001, 0.012, 0.021, 0.045 y 0.30.
 - **Sin corregir** pasan cuatro.
 - **Bonferroni** pide menos de $0.05/5=0.01$: pasa uno.
 - **Benjamini-Hochberg** compara con 0.01, 0.02, 0.03, 0.04 y 0.05. El tercero cumple, $0.021\le0.03$, y el cuarto no. Pasan tres.
+
+El corte del tercero sale de su puesto:
+:::anota
+$$0.05\cdot\frac{\n{1}{3}}{\n{2}{5}}=0.03$$
+1 arriba | es el tercero de la fila
+2 abajo | son cinco cruces
+:::
 
 ## Problemas
 ### Diez cruces
@@ -42,7 +67,11 @@ Esa es la probabilidad de que no salga ninguno.
 Empieza por la probabilidad de que los diez callen.
 :::
 :::solución
-$1-0.95^{10}\approx0.401$.
+:::anota
+$$1-\n{1}{0.95^{10}}\approx\n{2}{0.401}$$
+1 abajo | que los diez callen
+2 arriba | que suene alguno
+:::
 :::
 ### Cuántos pasan
 Cuatro valores p: 0.004, 0.020, 0.030 y 0.200. ¿Cuántos pasan con Benjamini-Hochberg al 5 %?

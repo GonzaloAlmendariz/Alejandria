@@ -4,7 +4,11 @@ simbolos: []
 alias: [sesgo de selección, autoselección, selección, confusión, grupos no comparables, self-selection]
 preguntas: ["¿El programa funcionó o ya eran mejores alumnos?", "Los que participaron están peor, ¿entonces no sirve?"]
 respuesta: "Es la distancia que ya había entre quienes entraron al programa y quienes no, y que se confunde con el efecto."
-formula: '\underbrace{\text{lo que ves}}_{\text{diferencia}}=\underbrace{\tau_T}_{\text{efecto}}+\underbrace{E[Y(0)\mid T=1]-E[Y(0)\mid T=0]}_{\text{sesgo}}'
+formula: |
+  $$\n{1}{\text{lo que ves}}=\n{2}{\tau_T}+\n{3}{\text{sesgo}}$$
+  1 arriba | la diferencia entre los dos grupos
+  2 abajo | lo que hizo el programa
+  3 arriba | la distancia que ya tenían
 figura: sesgo
 ejercicios: [c04-sesgo-14]
 apuesta:
@@ -16,6 +20,15 @@ confunde:
   - [no-responde, "En una encuesta también hay selección: quién contesta. La cuenta se parece y el problema es otro."]
 ---
 ## Notación
+Todos los símbolos de esta ficha se leen por partes, de izquierda a derecha:
+:::anota
+$$\n{1}{E}[\n{2}{Y(0)}\mid\n{3}{T=1}]$$
+1 arriba | el promedio
+2 abajo | de lo que tendrían sin el programa
+3 arriba | entre quienes sí lo recibieron
+lee | cuánto tendrían, en promedio, los que recibieron el programa si no lo hubieran recibido.
+:::
+
 - $E[Y\mid T=1]$ | **Lo que se ve en quienes recibieron.** | A y B: $5.5$
 - $E[Y\mid T=0]$ | **Lo que se ve en los demás.** | C y D: $7$
 - $E[Y(0)\mid T=1]$ | **Lo que habrían tenido los que recibieron, sin el programa.** No se ve. | $3$
@@ -25,7 +38,11 @@ confunde:
 
 ## Definición y supuestos
 El **sesgo de selección** es la diferencia entre los dos grupos en un mundo donde nadie recibió el programa:
-$$E[Y(0)\mid T=1]-E[Y(0)\mid T=0]$$
+:::anota
+$$\n{1}{E[Y(0)\mid T=1]}-\n{2}{E[Y(0)\mid T=0]}$$
+1 arriba | los que entraron, si no hubieran entrado
+2 abajo | los que no entraron, tal como están
+:::
 Aparece porque alguien decidió quién entraba: la persona, un funcionario o una regla. Si esa decisión tiene que ver con el resultado, los grupos ya eran distintos.
 
 Lo que sigue no supone nada sobre cómo se eligió. Vale siempre, y por eso sirve para ver qué falta.
@@ -35,16 +52,28 @@ Si reciben A y B, sin programa ellas gastarían 3 y las otras 7. El sesgo es $-4
 
 ## Teorema
 ### a. Efecto en quienes recibieron
-$$\begin{aligned}&E[Y\mid T=1]-E[Y\mid T=0]\\&\quad=\tau_T+\text{sesgo}\end{aligned}$$
+:::anota
+$$\begin{aligned}&\n{1}{E[Y\mid T=1]-E[Y\mid T=0]}\\&\quad=\tau_T+\n{2}{\text{sesgo}}\end{aligned}$$
+1 arriba | lo que ves: un grupo menos el otro
+2 abajo | lo que ya los separaba
+:::
 ### b. Efecto en todos
-$$\text{lo que ves}=\tau+\text{sesgo}+(1-p)(\tau_T-\tau_C)$$
+:::anota
+$$\begin{aligned}&\text{lo que ves}=\tau+\n{1}{\text{sesgo}}\\[4pt]&\quad+\n{2}{(1-p)(\tau_T-\tau_C)}\end{aligned}$$
+1 arriba | ya eran distintos
+2 abajo | les sirve más a los que entraron
+:::
 ### c. Cuándo desaparece
 Si $T$ es independiente de $Y(0)$ y de $Y(1)$, lo que ves es $\tau$.
 
 ## Demostración
 ### 1. Sumar y restar lo que falta
 En quienes recibieron, $Y=Y(1)$. En los demás, $Y=Y(0)$. Suma y resta $E[Y(0)\mid T=1]$:
-$$\begin{aligned}&E[Y(1)\mid T=1]-E[Y(0)\mid T=0]\\[6pt]&\quad=E[Y(1)\mid T=1]-E[Y(0)\mid T=1]\\[4pt]&\qquad+E[Y(0)\mid T=1]-E[Y(0)\mid T=0]\end{aligned}$$
+:::anota
+$$\begin{aligned}&E[Y(1)\mid T=1]-E[Y(0)\mid T=0]\\[4pt]&\quad=E[Y(1)\mid T=1]\n{1}{-E[Y(0)\mid T=1]}\\[16pt]&\qquad\n{2}{+E[Y(0)\mid T=1]}-E[Y(0)\mid T=0]\end{aligned}$$
+1 derecha | se resta aquí
+2 derecha | y se vuelve a sumar aquí: no cambia nada
+:::
 La primera línea del resultado es $\tau_T$ y la segunda, el sesgo. **Queda probado (a).** El número que se sumó y se restó es justo el contrafactual.
 :::usa contrafactual
 Qué se observa en cada grupo.
@@ -54,7 +83,11 @@ $$5.5-7=2.5+(-4)=-1.5$$
 :::
 ### 2. Pasar al efecto en todos
 Como $\tau=p\,\tau_T+(1-p)\,\tau_C$, el efecto en quienes recibieron se puede escribir así:
-$$\tau_T=\tau+(1-p)(\tau_T-\tau_C)$$
+:::anota
+$$\tau_T=\n{1}{\tau}+(1-p)(\n{2}{\tau_T-\tau_C})$$
+1 arriba | el efecto en todos
+2 abajo | cuánto más les sirve a los que entraron
+:::
 Se pone en (a). **Queda probado (b).** Hay dos maneras de equivocarse sobre el efecto en todos: que los grupos fueran distintos desde antes, o que el programa le sirva más a quienes entraron.
 :::usa promedio-grupo
 Un promedio partido en dos grupos.
@@ -88,11 +121,13 @@ En la primera fila el programa ayudó a las dos y parece que las perjudicó. En 
 ## Un ejemplo resuelto
 Una capacitación laboral atrae a gente con más ganas de trabajar. Sin ella, el 50 % de los inscritos tendría empleo, contra el 40 % de los no inscritos. Un año después trabaja el 58 % de los inscritos y el 40 % de los demás.
 
-**Lo que ves:** $58-40=18$ puntos.
-
-**El efecto en los inscritos:** $58-50=8$ puntos.
-
-**El sesgo:** $50-40=10$ puntos. Más de la mitad de la diferencia ya estaba ahí.
+:::anota
+$$\n{1}{58-40}=\n{2}{(58-50)}+\n{3}{(50-40)}$$
+1 arriba | lo que ves: 18 puntos
+2 abajo | el efecto en los inscritos: 8
+3 arriba | el sesgo: 10
+:::
+Más de la mitad de la diferencia ya estaba ahí.
 
 :::nota El dato que no tendrías
 En la vida real nadie te da el 50 %. Todo el trabajo de una evaluación consiste en encontrar una forma creíble de reemplazarlo.
@@ -114,7 +149,11 @@ Esa es la diferencia completa.
 Compara a los dos grupos en un mundo sin beca.
 :::
 :::solución
-$15.5-12=3.5$.
+:::anota
+$$\n{1}{15.5}-\n{2}{12}=3.5$$
+1 arriba | los becados, sin beca
+2 abajo | los demás, que tampoco la tuvieron
+:::
 :::
 ### Hacia dónde se tuerce
 Un comedor popular se instala en las zonas con más hambre. Comparas la desnutrición de esas zonas con la de las demás. ¿Hacia dónde te equivocas?
@@ -136,7 +175,11 @@ Aplica (c) dentro de cada nivel y después la esperanza total.
 :::
 :::solución
 Sea $X$ el nivel. Por (c), dentro de $X=x$ la diferencia que ves es $\tau(x)=E[Y(1)-Y(0)\mid X=x]$. Entonces
-$$\sum_xP(X=x)\,\tau(x)=E\bigl[E(Y(1)-Y(0)\mid X)\bigr]=\tau$$
+:::anota
+$$\sum_x\n{1}{P(X=x)}\,\n{2}{\tau(x)}=E\bigl[E(Y(1)-Y(0)\mid X)\bigr]=\tau$$
+1 arriba | qué parte de la gente tiene ese ingreso
+2 abajo | la diferencia entre gente de igual ingreso
+:::
 Hace falta que en cada nivel haya gente con programa y gente sin él. Y todo depende de la primera frase del enunciado, que los datos no pueden confirmar: siempre puede faltar una variable.
 :::
 ### Un efecto igual para todos no basta
@@ -154,7 +197,12 @@ Ese es solo el sesgo.
 Sin programa gastan 2, 4, 6 y 8.
 :::
 :::solución
-A y B pasan a 4 y 6, que promedian 5. C y D promedian 7. La diferencia es $-2=2-4$.
+:::anota
+$$\n{1}{5}-\n{2}{7}=-2$$
+1 arriba | A y B pasan a 4 y 6
+2 abajo | C y D siguen en 6 y 8
+:::
+Ese $-2$ es el efecto, 2, menos los 4 que ya los separaban.
 :::
 
 ## Cuándo no vale
@@ -173,7 +221,10 @@ mean(y0[t == 1]) - mean(y0[t == 0])   # -4, el sesgo
 ```
 
 ## Para el informe
-"Los participantes eran más pobres que los no participantes antes del programa. La diferencia simple entre ambos no se interpreta como su efecto."
+:::anota
+"{1:Los participantes eran más pobres} que los no participantes antes del programa. La diferencia simple entre ambos no se interpreta como su efecto."
+1 arriba | la distancia que ya había, dicha primero
+:::
 
 ## Dónde leerlo
 - La evaluación de impacto en la práctica, capítulo 3, sobre las comparaciones que engañan.

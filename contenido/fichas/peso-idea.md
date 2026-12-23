@@ -4,19 +4,42 @@ simbolos: [w, "wᵢ", "1/π"]
 alias: [peso, ponderación, factor de expansión, pesos muestrales, ponderador, weights, total estimado]
 preguntas: ["¿Tengo que ponderar mi base?", "¿Cuántas personas representa cada encuestado?"]
 respuesta: Es a cuántas unidades de la población representa cada persona de tu muestra.
-formula: 'w_i=\frac1{\pi_i}'
+formula: |
+  $$\n{1}{w_i}=\frac1{\n{2}{\pi_i}}$$
+  1 arriba | por cuántas casas habla la casa $i$
+  2 abajo | la probabilidad que tenía de salir
 figura: peso-idea
 calculadora: peso
 ---
 ## La idea
-Sorteas 8 casas de 40. Cada una sale con probabilidad $\pi=8/40=1/5$. Entonces cada casa visitada habla por 5: por ella y por otras 4 que no visitaste. Ese 5 es su **peso**, y es el inverso de su probabilidad de salir.
+Sorteas 8 casas de 40. Cada casa visitada habla por 5, por ella y por otras 4 que no visitaste. Ese 5 es su **peso**.
+:::anota
+$$\n{1}{\pi}=\frac8{40}=\frac15\qquad w=\n{2}{\frac1{1/5}}=5$$
+1 arriba | aquí $\pi$ es una probabilidad, no 3.14
+2 abajo | le das la vuelta: una de cada cinco, vale por cinco
+:::
 
 Con los pesos puedes estimar un total. Multiplica cada dato por su peso y suma:
-$$\hat t=\sum_{i\in\mathcal S}w_i\,y_i$$
+:::anota
+$$\n{1}{\hat t}=\n{2}{\sum_{i\in\mathcal S}}{\n{3}{w_i\,}}{\n{4}{y_i}}$$
+1 arriba | el total; el sombrero avisa que es estimado
+2 abajo | solo las casas visitadas
+3 arriba | por cuántas habla
+4 abajo | lo que gasta
+:::
 Si todos pesan igual, el promedio de siempre ya es correcto y el peso solo hace falta para los totales. Cuando no todos tuvieron la misma probabilidad, el promedio también los necesita:
-$$\hat{\bar y}=\frac{\sum_{i\in\mathcal S}w_i\,y_i}{\sum_{i\in\mathcal S}w_i}$$
-**Por qué acierta en promedio.** Escribe la suma con las indicadoras. Como $E(Z_i)=\pi_i$, cada $\pi_i$ se cancela con su peso:
-$$E(\hat t)=\sum_{i=1}^{N}\frac1{\pi_i}\,y_i\,E(Z_i)=\sum_{i=1}^{N}y_i$$
+:::anota
+$$\hat{\bar y}=\frac{{\n{1}{\sum_{i\in\mathcal S}w_i\,y_i}}}{\n{2}{\sum_{i\in\mathcal S}w_i}}$$
+1 arriba | el total estimado
+2 abajo | por cuántas casas hablaron entre todas
+:::
+**Por qué acierta en promedio.** Escribe la suma con las etiquetas de 0 y 1 de [[sorteado|sorteado o no]]:
+:::anota
+$$E(\hat t)=\sum_{i=1}^{N}{\n{1}{\frac1{\pi_i}}}\,y_i\,\n{2}{E(Z_i)}=\n{3}{\sum_{i=1}^{N}y_i}$$
+1 arriba | el peso
+2 abajo | es $\pi_i$: se cancela con el peso
+3 arriba | el total verdadero
+:::
 No importa que las probabilidades sean distintas. Solo que ninguna sea cero y que las conozcas.
 
 ## Problemas
@@ -52,7 +75,11 @@ Ese es el total. Divide entre la suma de los pesos.
 Multiplica cada gasto por su peso, suma y divide entre la suma de los pesos.
 :::
 :::solución
-$$\frac{50\cdot10+50\cdot14+200\cdot6}{50+50+200}=\frac{2400}{300}=8$$
+:::anota
+$$\frac{50\cdot10+50\cdot14+\n{1}{200\cdot6}}{\n{2}{50+50+200}}=\frac{2400}{300}=8$$
+1 arriba | el hogar rural habla por 200
+2 abajo | todos los hogares representados
+:::
 :::
 
 ## Cuándo no vale
