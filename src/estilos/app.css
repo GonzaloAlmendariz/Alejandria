@@ -256,5 +256,16 @@ nota-formula.numerada .anota-notas{margin-top:16px}nota-formula.numerada .anota-
 .muestras i{display:block;height:96px;border:var(--filete) solid var(--tinta);margin-bottom:12px}.letras li>p:first-child{font-size:32px;line-height:44px;margin-bottom:8px}
 .mano{font-family:var(--mano)}
 .codigo i{font:400 16px/24px var(--mano)}
-@media print{.cab,.salta,.modo,.escena,.ayudas,.resp,.notas,.fila,.migas,.calc,.copiable .b,#s-uso section:has(.notas){display:none!important}
-body{padding:0;font-size:12pt}.fic,.paso,.cuatro,.sec{display:block}.banda,.fic .txt{padding:12px 0}.teorema,.lamina{color:var(--p-tinta)!important;background:none!important;border:2px solid var(--p-tinta);padding:0 16px}.paso aside{margin-top:12px}.lado,.pro>li,.nota>div{break-inside:avoid}.leer,.paso .leer,.teorema .leer{max-width:none}}
+@media print{.cab,.salta,.modo,.escena,.ayudas,.resp,.notas,.fila,.migas,.calc,.copiable .b,.pro .b:not(.opciones .b),.b:not(.dos),#s-uso section:has(.notas){display:none!important}
+:root{color-scheme:light;--t-lectura:400 16px/25px var(--lectura);--t-entrada:400 21px/28px var(--lectura);--t-h3:500 21px/26px var(--lectura);--t-h2:500 28px/32px var(--lectura);--t-h1:500 40px/44px var(--lectura)}
+body{padding:0;font-size:12pt}/* Safari mide los cortes de pantalla con la ventana y no con la hoja: aquí se dice el orden del papel sin depender de ellos. */
+.fic,.paso,.paso aside,.cuatro,.sec,.tres,.cap-ab .ancho,.lamina .ancho,.item,.item.libro{display:block}.tres>div+div{margin-top:16px}.lado+.lado{margin-top:12px}
+.nota>div{grid-template-columns:96px minmax(0,1fr)}.nota dd:last-child{grid-column:2;color:var(--tinta-2)}.margen{max-width:none;margin-top:12px}.anio{font-size:88px}.cap-ab svg{max-width:480px;margin-top:16px}.item b{display:block}
+.banda,.fic .txt{padding:12px 0}.paso{padding:16px 0}
+.teorema,.lamina,.cap-ab{color:var(--p-tinta)!important;background:none!important}.teorema,.lamina{border:2px solid var(--p-tinta);padding:0 16px}
+.teorema .marca{fill:var(--marcador)!important}.tres>div{border-color:var(--p-tinta)}.teorema .leer ul li::before{background:var(--p-tinta)!important}
+.leer ul li::before,.marca,.anota-num,.anota-notas>li::before,.cap-ab svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.b.dos{border:1px solid var(--linea-control);box-shadow:none!important;background:none;min-height:0;padding:2px 10px;font-size:14px}#s-uso .rotulo+.fila{display:flex!important}
+.termino{background:none;padding:0}.codigo{font-size:14px;line-height:20px;padding:0;background:none;max-width:none}
+.paso aside{margin-top:12px}.lado,.pro>li,.nota>div,.lista>li,.leer li,.lamina,.ec,tr,nota-formula,nota-boceto{break-inside:avoid}h1,h2,h3,h4,.rotulo{break-after:avoid}
+.leer,.paso .leer,.teorema .leer{max-width:none}.leer nota-formula{--t-lectura:400 20px/32px var(--lectura);font:var(--t-lectura)}}

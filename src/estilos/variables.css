@@ -59,14 +59,15 @@
   --curva-entra:cubic-bezier(.2,.7,.2,1);      /* algo que llega */
   --curva-cambia:cubic-bezier(.45,0,.2,1);     /* algo que ya estaba y cambia */
 }
-:root[data-theme=dark]{
+/* En papel siempre se usan los colores de día. */
+@media not print{:root[data-theme=dark]{
   color-scheme:dark;
   --papel:#14161a; --papel-2:#2a2f37; --tinta:#f2f1ed; --tinta-2:#a9afb8;
   --linea:#3a4049; --linea-control:#7a828e;
   --azul-texto:#86aef0; --rojo-texto:#ff8f7a;
   --marcador:#5a4716; --escena:#dba72f; --dato-real:#a62616; --eje-1:#a62616; /* la escena baja de luz; el rojo la acompaña */
   --parte-estadistica:#2a5cae; --parte-muestreo:#262b33; --parte-impacto:#1a3a75; --parte-matematica:#d03f2a;
-}
+}}
 @media (max-width:640px){:root{
   --t-lectura:400 19px/30px var(--lectura); --t-entrada:400 23px/32px var(--lectura);
   --t-h3:500 24px/28px var(--lectura); --t-h2:500 32px/36px var(--lectura);
