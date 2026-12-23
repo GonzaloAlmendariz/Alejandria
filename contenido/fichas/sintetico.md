@@ -170,7 +170,7 @@ $$30\,\n{1}{w}+40\,\n{2}{(1-w)}=34$$
 $40-10w=34$, $w=0.6$.
 :::
 ### El ruido
-$\sigma=2$ y hay cuatro donantes con peso 0.25 cada uno. ¿Cuál es el error típico de la brecha de un año?
+$\sigma=2$ y hay cuatro donantes con peso 0.25 cada uno. ¿Cuál es el error estándar de la brecha de un año?
 :::respuesta 2.236 0.01
 Correcto. Con un solo donante sería 2.83.
 :::

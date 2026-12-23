@@ -53,11 +53,11 @@ Si el efecto cambia de persona a persona hace falta, además, que $Z$ no empuje 
 $$\beta=\frac{\operatorname{Cov}(Z,Y)}{\operatorname{Cov}(Z,D)}$$
 ### b. Con un instrumento de sí o no
 :::anota
-$$\frac\rho\pi=\frac{\n{1}{E[Y\mid Z=1]-E[Y\mid Z=0]}}{\n{2}{E[D\mid Z=1]-E[D\mid Z=0]}}$$
+$$\beta=\frac{\n{1}{E[Y\mid 1]-E[Y\mid 0]}}{\n{2}{E[D\mid 1]-E[D\mid 0]}}=\frac\rho\pi$$
 1 arriba | el resultado, con empujón y sin él
 2 abajo | la participación, con empujón y sin él
 :::
-Ese cociente es $\beta$. Si los efectos varían, ese número es el promedio en los **cumplidores**.
+El 1 y el 0 son los valores de $Z$. Si los efectos varían, ese número es el promedio en los **cumplidores**.
 ### c. Si hay otra puerta
 Si $Z$ cambia $Y$ directamente en $\gamma$, el cociente da:
 :::anota
