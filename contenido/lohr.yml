@@ -2,6 +2,18 @@
 # La clave es la sección de la 3.ª edición. Si la tuya es otra, cambia "edicion" y, a la derecha,
 # la sección y la página que le tocan: los textos no se tocan.
 # Fuente: índice oficial de la 3.ª edición, publicado por la autora (consultado el 2026-12-23).
+# Títulos, para citar sin equivocarse (índice de la autora, resumido):
+#  4: 1 razón, 2 regresión, 3 dominios, 4 posestratificación, 8 ejercicios
+#  5: 1 notación, 2 una etapa, 3 dos etapas, 4 diseñar, 5 sistemático, 8 ejercicios
+#  6: 1 una UPM, 2 una etapa con reposición, 3 dos etapas con reposición, 4 sin reposición y Horvitz-Thompson, 6 demostraciones, 9 ejercicios
+#  7: 2 pesos, 3 cuantiles, 4 efecto de diseño, 8 ejercicios
+#  8: 1 efecto, 3 dos fases, 4 propensión, 5 ajuste de pesos, 6 posestratificación y raking, 7 imputación, 8 tasas de respuesta, 10 ejercicios
+#  9: 1 linealización, 2 grupos aleatorios, 3 réplicas, 5 intervalos, 7 ejercicios
+# 10: 1 ji cuadrado, 2 efecto del diseño, 3 correcciones, 6 ejercicios
+# 11: 1 regresión con muestra simple, 2 con encuestas, 3 comparar medias, 4 interpretar, 5 logística, 6 calibración, 8 ejercicios
+# 14: 1 poblaciones raras, 2 áreas pequeñas
+# 15: 1 tipos de muestra no probabilística, 2 sesgo de selección y ECM, 3 reducir el sesgo, 4 contra muestras con poca respuesta, 6 ejercicios
+# 16: 1 cobertura, 2 no respuesta, 3 medición, 5 calidad total, 7 ejercicios
 edicion: 3
 titulo: "Sampling: Design and Analysis"
 secciones:

@@ -1,0 +1,172 @@
+---
+en: total survey error
+simbolos: [TSE]
+alias: [error total de encuesta, error no muestral, errores no muestrales, error de cobertura, error de medición, error de marco, total survey error, calidad de una encuesta, varianza del encuestador]
+preguntas: ["¿Qué errores tiene una encuesta además del muestreo?", "¿En qué gasto primero para mejorar mi encuesta?"]
+respuesta: "Es la suma de todo lo que separa tu número del valor real: a quién no tenías en la lista, quién salió, quién no contestó y qué entendió."
+formula: '\bar y_{\text{final}}-\theta=\sum_k e_k'
+figura: error-total
+apuesta:
+  p: "Tu encuesta tiene un margen de ±3 puntos. ¿Qué incluye ese margen?"
+  o: [Solo el azar del sorteo, Todos los errores posibles, El sorteo y la falta de respuesta]
+  x: "Quien no estaba en la lista, quien no abrió y quien entendió otra cosa no aparecen en la fórmula."
+confunde:
+  - [sesgo-varianza, "Aquella cuenta parte el error en dos tipos. Este mapa lo parte por el lugar donde nace."]
+---
+## Notación
+Una encuesta estima qué parte de los adultos trabaja. El valor real es 60 %.
+- $\theta$ | **El valor real** en la población que te interesa. | $60$
+- $\theta_1$ | **El valor entre quienes están en tu lista.** | $62$
+- $\hat\theta_2$ | **El valor entre los sorteados,** contesten o no. | $61$
+- $\hat\theta_3$ | **El valor entre quienes contestaron.** | $57$
+- $\hat\theta_4$ | **Lo que contestaron,** en lugar de la verdad. | $54$
+- $\hat\theta_5$ | **El resultado final,** ya ponderado. | $57$
+- $e_k$ | **Cada paso:** la diferencia entre un valor y el anterior. | $2,-1,-4,-3,3$
+- $m,\;\rho_e$ | **Entrevistas por encuestador** y correlación entre las respuestas que recoge uno mismo. |
+
+## Definición y supuestos
+El error de una encuesta nace en cinco lugares:
+
+1. **Cobertura.** La lista no tiene a todos.
+1. **Muestreo.** Salieron unos y no otros.
+1. **No respuesta.** Algunos no contestan.
+1. **Medición.** La pregunta, el encuestador o la memoria cambian la respuesta.
+1. **Ajuste.** Pesar y calibrar corrige, y a veces estropea.
+
+Hay un sexto que no cabe en la resta: que la pregunta mida otra cosa. De eso trata [[validez|la validez]].
+
+Para (b) se supone que los errores de distintos pasos son independientes. Para (c), que cada encuestador hace $m$ entrevistas repartidas al azar, y que las respuestas que recoge tienen correlación $\rho_e$.
+
+## Teorema
+### a. Los errores se suman con signo
+$$\hat\theta_5-\theta=e_1+e_2+e_3+e_4+e_5$$
+### b. Y el error cuadrático medio es
+$$\text{ECM}=\Bigl(\sum_k\operatorname{sesgo}_k\Bigr)^2+\sum_kV(e_k)$$
+### c. Los encuestadores son conglomerados
+$$V(\bar y)=\frac{\sigma^2}n\,[1+(m-1)\rho_e]$$
+
+## Demostración
+### 1. Una suma que se cancela sola
+$e_1=\theta_1-\theta$, $e_2=\hat\theta_2-\theta_1$, y así hasta $e_5=\hat\theta_5-\hat\theta_4$. Al sumar, cada valor intermedio aparece una vez con más y una con menos. Quedan los extremos. **Queda probado (a).**
+:::cuenta En el ejemplo
+$2-1-4-3+3=-3$, y $57-60=-3$.
+:::
+### 2. Sesgo y varianza de la suma
+El sesgo de una suma es la suma de los sesgos. La varianza de una suma de independientes es la suma de las varianzas. Reemplaza en ECM igual a varianza más sesgo al cuadrado. **Queda probado (b).**
+:::usa sesgo-varianza
+$\text{ECM}=V+\operatorname{sesgo}^2$.
+:::
+:::nota Los sesgos se pueden tapar entre sí
+Uno de 4 y otro de −4 dan cero. Si arreglas solo uno, tu resultado empeora. Por eso hay que mirar todos antes de tocar uno.
+:::
+### 3. Los encuestadores
+Dos respuestas recogidas por la misma persona tienen correlación $\rho_e$, por el tono, la manera de repreguntar o lo que inspira. Es la misma situación de los vecinos de una manzana, con $m$ en lugar de $b$. **Queda probado (c).**
+:::usa deff
+$1+(b-1)\rho$ sale de contar las parejas que se parecen.
+:::
+
+## Un ejemplo resuelto
+**¿En qué gasto primero?** Una encuesta tiene, en puntos, un error estándar de 1.5, un sesgo de no respuesta de 3 y uno de medición de 2, los dos hacia arriba.
+$$\sqrt{(3+2)^2+1.5^2}=5.22$$
+
+| Mejora | Error total típico |
+|---|---|
+| Duplicar la muestra | 5.11 |
+| Volver a tocar la puerta y bajar ese sesgo a 1 | 3.35 |
+| Probar la pregunta y bajar ese sesgo a 0.5 | 3.81 |
+
+Con lo que cuesta duplicar la muestra se puede hacer cualquiera de las otras dos, y a veces las dos.
+
+## Problemas
+### Encuestadores
+Veinte encuestadores hacen 60 entrevistas cada uno. La correlación entre las respuestas que recoge un mismo encuestador es 0.03. ¿Cuántas entrevistas valen las 1200?
+:::respuesta 433 2
+Correcto. Con cuarenta encuestadores de 30, valdrían 642.
+:::
+:::si 1164
+No basta con descontar un 3 %. Cada respuesta se parece a otras 59.
+:::
+:::pista
+$1+59\cdot0.03$.
+:::
+:::solución
+$1200/2.77\approx433$.
+:::
+### Errores que se tapan
+Los sesgos son $+4$ por no respuesta y $-3$ por medición, con error estándar de 1. Arreglas por completo la medición. ¿Cuál es ahora el error total típico?
+:::respuesta 4.12 0.03
+Correcto. Antes era 1.41: mejoraste una parte y empeoró el total.
+:::
+:::si 1.41
+Ese es el de antes, cuando los sesgos se tapaban.
+:::
+:::si 5
+Los sesgos se suman con su signo, y la varianza se suma al cuadrado.
+:::
+:::pista
+$\sqrt{4^2+1^2}$.
+:::
+:::solución
+$\sqrt{17}=4.12$. La salida no es dejar la pregunta mala, sino arreglar las dos.
+:::
+### ¿Qué error es?
+La lista de teléfonos no incluye a quienes cambiaron de número este año. ¿Qué error produce?
+:::opciones
+- De cobertura :: Correcto. No tenían ninguna posibilidad de salir.
+- De no respuesta :: Sería si los hubieras llamado y no contestaran.
+- De muestreo :: Ese nace del azar entre quienes sí están en la lista.
+:::
+:::pista
+¿Pudieron salir sorteados?
+:::
+:::solución
+De cobertura.
+:::
+### ¿Y este?
+Preguntas "¿usted y su familia ahorran?" y unos contestan por ellos y otros por el hogar. ¿Qué error es?
+:::opciones
+- De medición, por una pregunta que junta dos cosas :: Correcto. Dos personas en la misma situación contestan distinto.
+- De ajuste :: Los pesos no pueden saber qué entendió cada quien.
+- De cobertura :: Las personas estaban en la lista.
+:::
+:::pista
+¿Está el problema en a quién preguntas o en qué preguntas?
+:::
+:::solución
+De medición. Se arregla con dos preguntas y se descubre con una prueba piloto.
+:::
+### Tu última encuesta
+Haz la lista de los cinco errores para una encuesta en la que trabajaste. Para cada uno, escribe hacia qué lado crees que empuja y qué dato externo lo mostraría.
+:::pista
+Empieza por la lista de donde salió la gente.
+:::
+:::solución
+No hay una respuesta única. Una buena respuesta tiene signo ("empuja hacia arriba, porque...") y una comparación posible: un censo, un registro administrativo, una submuestra con otro cuestionario o un segundo encuestador.
+:::
+
+## Cuándo no vale
+- **La suma con signo es exacta; los tamaños casi nunca se conocen.** El mapa sirve para decidir dónde mirar.
+- **Los errores no siempre son independientes.** Quien cuesta más conseguir suele contestar con menos cuidado.
+- **No dice nada de costo ni de tiempo,** que también son parte de la calidad.
+
+## En R
+```r
+total <- function(sesgos, se) sqrt(sum(sesgos)^2 + sum(se^2))
+total(c(3, 2), 1.5)               # 5.22
+total(c(3, 2), 1.5 / sqrt(2))     # 5.11
+total(c(1, 2), 1.5)               # 3.35
+
+n <- 1200; m <- 60; n / (1 + (m - 1) * 0.03)   # 433
+```
+
+## Para el informe
+"El margen de error publicado corresponde solo al muestreo. En el anexo se describen la cobertura del marco, la tasa de respuesta, la prueba del cuestionario y la supervisión de campo."
+
+## Dónde leerlo
+@lohr(16.1), @lohr(16.2) y @lohr(16.3) recorren cobertura, falta de respuesta y medición. @lohr(16.5) las junta.
+
+## Explícalo sin mirar
+1. Los cinco lugares donde nace el error.
+1. Por qué arreglar un solo error puede empeorar el resultado.
+1. Por qué conviene tener más encuestadores con menos entrevistas.
+1. Qué parte del error publica una ficha técnica.

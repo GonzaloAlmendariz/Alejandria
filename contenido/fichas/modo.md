@@ -1,0 +1,74 @@
+---
+en: mode and interviewer effects
+simbolos: ["ρ"]
+alias: [modo de encuesta, efecto del encuestador, encuestador, encuesta telefónica, encuesta web, presencial, CATI, CAPI, CAWI, autoaplicada, interviewer effect, mode effect, carga por encuestador]
+preguntas: ["¿Puedo comparar una encuesta presencial con una por internet?", "¿Cuántas entrevistas le doy a cada encuestador?"]
+respuesta: "La misma pregunta da respuestas distintas según quién la haga y por qué medio. El encuestador agrega varianza y el modo suele agregar sesgo."
+formula: '\text{deff}_{\text{enc}}=1+(m-1)\,\rho_e'
+figura: modo
+calculadora: deff
+confunde:
+  - [deff, "La cuenta es la misma. Allá el parecido viene del barrio y aquí, de quien pregunta."]
+---
+## La idea
+**El encuestador.** Uno repregunta y otro no. Uno inspira confianza y otro, vergüenza. Las respuestas que recoge una misma persona se parecen un poco entre sí, y esa correlación $\rho_e$ actúa igual que la de los vecinos. Una revisión cita promedios de 0.031 en encuestas cara a cara y 0.009 por teléfono, con estudios bastante por encima.
+
+Parece poco. Pero un encuestador suele hacer muchas más entrevistas que las que se hacen en una manzana, y el efecto crece con $m-1$.
+
+**El modo.** Frente a otra persona, la gente declara menos lo que le da vergüenza y más lo que la hace quedar bien. En una pantalla, elige más las primeras opciones de una lista. Por teléfono, las últimas que oyó. Esas diferencias son sesgos, y no bajan con más casos.
+
+Además, el modo cambia **quién** contesta. Si comparas una encuesta por internet con una presencial, ves las dos cosas juntas. Para separarlas hay que sortear el modo entre personas comparables.
+
+## Un ejemplo resuelto
+Dos mil entrevistas, con 50 encuestadores que hacen 40 cada uno y $\rho_e=0.03$:
+$$1+39\cdot0.03=2.17\qquad\frac{2000}{2.17}\approx922$$
+Con 100 encuestadores que hacen 20, el efecto es 1.57 y valen por 1274. Contratar y capacitar a más gente puede servir más que hacer más encuestas.
+
+## Problemas
+### Por teléfono
+Diez operadores hacen 150 llamadas completas cada uno, con $\rho_e=0.009$. ¿Cuál es el efecto de diseño por operador?
+:::respuesta 2.341 0.01
+Correcto. Una correlación de casi nada, por muchas llamadas.
+:::
+:::si 1.009
+Falta multiplicar por los otros 149.
+:::
+:::pista
+$1+149\cdot0.009$.
+:::
+:::solución
+2.34. Las 1500 llamadas valen por unas 641.
+:::
+### ¿El cambio es real?
+En 2024 preguntaste cara a cara y 8 % dijo que consume alcohol todos los días. En 2026 pasaste a internet y sale 14 %. ¿Qué puedes concluir?
+:::opciones
+- No puedes separar el cambio de consumo del cambio de modo :: Correcto. Además, pueden haber contestado personas distintas.
+- El consumo subió 6 puntos :: Es posible, pero en una pantalla también se confiesa más.
+- La encuesta de 2024 estaba mal hecha :: Las dos tienen sus sesgos. El problema es compararlas.
+:::
+:::pista
+¿Cuántas cosas cambiaron a la vez?
+:::
+:::solución
+La primera. Lo mejor es un año con los dos modos, asignados por sorteo.
+:::
+
+## Cuándo no vale
+- **Si cada encuestador trabaja una sola zona,** no se puede separar su efecto del efecto del barrio.
+- **La correlación cambia con la pregunta.** Es mayor en las abiertas y en las que piden interpretar.
+
+## En R
+```r
+library(lme4)
+m <- lmer(y ~ 1 + (1 | encuestador), data = base)
+v <- as.data.frame(VarCorr(m))$vcov
+v[1] / sum(v)                         # correlación del encuestador
+1 + (40 - 1) * 0.03                   # 2.17
+```
+
+## Para el informe
+"Participaron 50 encuestadores, con un máximo de 40 entrevistas cada uno. Las entrevistas fueron presenciales, y las preguntas sensibles se contestaron en la tableta sin que el encuestador viera la respuesta."
+
+## Dónde leerlo
+- @lohr(16.3) trata medición y encuestadores.
+- La revisión con los promedios citados está en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2805402" target="_blank" rel="noreferrer">PubMed Central</a>, en inglés.

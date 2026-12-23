@@ -81,4 +81,4 @@ margen(1000, 10, 0.08)   # 4.06
 "Muestra probabilística en tres etapas, estratificada por región: 100 manzanas, 10 viviendas por manzana y un adulto sorteado por vivienda. Respondió el 62 % de los elegidos. Margen de ±4.1 puntos para un porcentaje de 50, con el efecto de diseño incluido."
 
 ## Dónde leerlo
-@lohr(7.8) trata qué mirar en una encuesta. La asociación AAPOR publica una lista de lo que toda encuesta debería declarar.
+@lohr(16.5) repasa la calidad de una encuesta como un todo. La asociación AAPOR publica una lista de lo que toda encuesta debería declarar.

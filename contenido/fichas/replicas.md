@@ -179,7 +179,7 @@ sqrt(3/4 * sum((r - 0.6)^2))     # 0.087
 "Los errores estándar se calcularon con jackknife, eliminando una unidad primaria a la vez."
 
 ## Dónde leerlo
-@lohr(9.2) reúne grupos aleatorios, medias muestras, jackknife y bootstrap. @lohr(9.3) los compara.
+@lohr(9.2) presenta los grupos aleatorios. @lohr(9.3) reúne medias muestras, jackknife, bootstrap y el uso de pesos replicados.
 
 ## Explícalo sin mirar
 1. Qué hay que quitar en cada réplica, y por qué no personas.

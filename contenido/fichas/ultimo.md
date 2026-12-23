@@ -182,7 +182,7 @@ sd(z) / sqrt(5)          # 2.07
 "Los errores estándar consideran la estratificación, los pesos y el conglomerado último (60 UPM en 12 estratos, 48 grados de libertad)."
 
 ## Dónde leerlo
-@lohr(6.4) estima el error con unidades primarias sorteadas con reposición. @lohr(9.1) trata la linealización que hace falta para otros estimadores.
+@lohr(6.2) y @lohr(6.3) estiman el error con unidades primarias sorteadas con reposición. @lohr(9.1) trata la linealización que hace falta para otros estimadores.
 
 ## Explícalo sin mirar
 1. Por qué basta un número por UPM.

@@ -64,6 +64,16 @@ export const CUENTAS: Record<string, Cuenta> = {
     }
     return { valor: w.map((v) => fijo(v, 0)).join(", "), dice: `Son los cuatro grupos después del raking, en el mismo orden. Multiplica los pesos por ${[a, b, c, d].map((v, i) => fijo(w[i] / v, 3)).join(", ")}.` };
   } },
+  "sesgo-varianza": { campos: [["n", "Encuestas", "600"], ["p", "Porcentaje", "50"], ["f", "Efecto de diseño", "1"], ["b", "Sesgo, en puntos", "5"]], hace: ({ n, p, f, b }) => {
+    if (!(n > 0 && f > 0 && p > 0 && p < 100)) return "El porcentaje va entre 0 y 100, y lo demás debe ser mayor que cero.";
+    const e = Math.sqrt((f * p * (100 - p)) / n), t = Math.hypot(e, b), k = b / e;
+    return { valor: fijo(t, 2), dice: `Es el error total típico, en puntos. El error estándar es ${fijo(e, 2)}. El ${fijo((100 * b * b) / (t * t), 0)} % del error cuadrático medio viene del sesgo, y el intervalo del 95 % atrapa el valor real el ${fijo(100 * (Phi(1.96 - k) - Phi(-1.96 - k)), 1)} % de las veces.` };
+  } },
+  fiabilidad: { campos: [["r", "Correlación entre preguntas", "0.40"], ["k", "Cuántas preguntas", "4"], ["m", "Fiabilidad que quieres", "0.80"]], hace: ({ r, k, m }) => {
+    if (!(r > 0 && r < 1 && k >= 1)) return "La correlación va entre 0 y 1, y hace falta al menos una pregunta.";
+    const a = (k * r) / (1 + (k - 1) * r);
+    return { valor: fijo(a, 2), dice: `Es la fiabilidad del promedio, igual al alfa de Cronbach si las preguntas son paralelas. Lo más que puede correlacionar con el concepto es ${fijo(Math.sqrt(a), 2)}.${m > 0 && m < 1 ? ` Para llegar a ${m} hacen falta ${Math.ceil((m * (1 - r)) / (r * (1 - m)) - 1e-9)} preguntas así.` : ""}` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);

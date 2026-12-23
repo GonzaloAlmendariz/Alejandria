@@ -80,4 +80,4 @@ sqrt(ecm(c(.5, .4, .2), D = 5))    # 1.67 1.50 1.83
 "Los pesos se limitaron a un máximo de seis veces la mediana y se calibraron de nuevo. El recorte afectó a 14 entrevistas."
 
 ## Dónde leerlo
-@lohr(8.5) discute el ajuste por pesos y sus costos. El error cuadrático medio se demuestra en el capítulo 9.
+@lohr(8.6) cierra con las ventajas y los costos de ajustar pesos. El error cuadrático medio se demuestra en el capítulo 9.

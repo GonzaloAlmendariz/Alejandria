@@ -174,7 +174,7 @@ unique(round(weights(rk), 2))             # 8.67 15.98 6.25 11.51
 "Los pesos se calibraron con raking a los totales de sexo, edad y región del censo. El efecto de diseño por ponderación es 1.11."
 
 ## Dónde leerlo
-@lohr(8.6) trata posestratificación y raking. @lohr(4.3) presenta la regresión, que es el otro lado de la misma cuenta.
+@lohr(8.6) trata posestratificación y raking. @lohr(4.2) presenta la regresión, que es el otro lado de la misma cuenta, y @lohr(4.4), la posestratificación en su caso más simple.
 
 ## Explícalo sin mirar
 1. Qué dos cosas se piden a la vez a los pesos calibrados.

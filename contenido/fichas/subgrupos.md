@@ -77,4 +77,4 @@ svymean(~ingreso, subset(d, sexo == "mujer"))    # bien
 "Las estimaciones por subgrupo conservan todos los estratos y conglomerados de la muestra."
 
 ## Dónde leerlo
-@lohr(4.2) trata los dominios como una razón.
+@lohr(4.3) trata los dominios como una razón.

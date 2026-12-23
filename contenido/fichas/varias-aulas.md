@@ -162,7 +162,7 @@ weighted.mean(si, n / L)     # 58
 "Como un estudiante puede estar matriculado en varios cursos, su peso se dividió entre el número de cursos en que pudo ser seleccionado."
 
 ## Dónde leerlo
-Deville y Lavallée desarrollan el muestreo indirecto. Hay una explicación corta de <a href="https://www150.statcan.gc.ca/n1/pub/12-001-x/2013001/article/11829/section2-eng.htm" target="_blank" rel="noreferrer">Statistics Canada</a>. @lohr(6.6) da el estimador que se usa en el segundo paso.
+Deville y Lavallée desarrollan el muestreo indirecto. Hay una explicación corta de <a href="https://www150.statcan.gc.ca/n1/pub/12-001-x/2013001/article/11829/section2-eng.htm" target="_blank" rel="noreferrer">Statistics Canada</a>. @lohr(6.4) da el estimador que se usa en el segundo paso.
 
 ## Explícalo sin mirar
 1. Quién aparece de más cuando encuestas en aulas.
