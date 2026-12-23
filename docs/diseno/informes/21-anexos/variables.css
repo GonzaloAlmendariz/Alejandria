@@ -1,0 +1,71 @@
+/* Alejandría · variables de diseño v2. Afina la maqueta; conserva sus cinco colores. */
+:root{
+  color-scheme:light;
+  /* 1. Pigmentos: nadie los usa directo en un componente */
+  --p-papel:#ffffff; --p-tinta:#15171b; --p-azul:#1d4a94; --p-azul-hondo:#123062;
+  --p-azul-claro:#9fb2d3; --p-rojo:#cf3a26; --p-rojo-figura:#b02a19; --p-amarillo:#f3be3e;
+
+  /* 2. Superficies y texto */
+  --papel:#ffffff; --papel-2:#e9ecee; --tinta:#15171b; --tinta-2:#545a63;
+  --linea:#cfd3d8;            /* solo separa, nunca delimita un control */
+  --linea-control:#7d8590;    /* borde de botón y campo: 3:1 o más */
+  --azul-texto:#1d4a94; --rojo-texto:#b02a19;   /* letras y trazos sobre papel */
+
+  /* 3. Escena: el sitio donde algo se mueve */
+  --escena:#f3be3e; --escena-tinta:#15171b; --escena-boton:#ffffff;
+
+  /* 4. Datos: significan lo mismo en toda figura de estadística, muestreo e impacto */
+  --dato-poblacion:#ffffff;   /* siempre con filete de tinta */
+  --dato-muestra:#15171b;
+  --dato-estimacion:#1d4a94;
+  --dato-real:#b02a19;        /* siempre con halo blanco y rótulo */
+  --dato-halo:#ffffff;
+
+  /* 5. Ejes: solo en álgebra y cálculo */
+  --eje-1:#b02a19; --eje-2:#1d4a94; --eje-3:#15171b;
+
+  /* 6. Partes del temario: solo en portadas y láminas */
+  --parte-estadistica:#1d4a94; --parte-muestreo:#15171b;
+  --parte-impacto:#123062; --parte-matematica:#cf3a26;
+
+  /* Letra */
+  --lectura:'Newsreader',Georgia,'Times New Roman',serif;
+  --interfaz:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --codigo:ui-monospace,Menlo,Consolas,monospace;
+  /* tamaño/interlínea; cada dos pasos se duplica (razón √2 desde 20) */
+  --t-nota:400 14px/20px var(--interfaz);
+  --t-control:500 16px/24px var(--interfaz);
+  --t-lectura:400 20px/32px var(--lectura);
+  --t-entrada:400 28px/36px var(--lectura);
+  --t-h3:500 28px/32px var(--lectura);
+  --t-h2:500 40px/44px var(--lectura);
+  --t-h1:500 56px/56px var(--lectura);
+  --t-dato:500 80px/80px var(--lectura);
+  --t-cartel:500 112px/104px var(--lectura);
+  --columna:592px;            /* unos 66 caracteres reales */
+
+  /* Espacio: ocho pasos sobre base 8 */
+  --e-1:4px; --e-2:8px; --e-3:16px; --e-4:24px; --e-5:32px; --e-6:48px; --e-7:64px; --e-8:96px;
+  /* Retícula: 12 columnas de 72 con calle de 32 = 1216 */
+  --ancho:1216px; --calle:32px; --margen-lateral:max(20px,5vw);
+  --radio:3px; --filete:2px; --toque:48px;
+
+  /* Movimiento */
+  --m-pulsar:120ms; --m-estado:240ms; --m-figura:1000ms; --m-portada:640ms;
+  --curva-entra:cubic-bezier(.2,.7,.2,1);      /* algo que llega */
+  --curva-cambia:cubic-bezier(.45,0,.2,1);     /* algo que ya estaba y cambia */
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --papel:#14161a; --papel-2:#2a2f37; --tinta:#f2f1ed; --tinta-2:#a9afb8;
+  --linea:#3a4049; --linea-control:#7a828e;
+  --azul-texto:#86aef0; --rojo-texto:#ff8f7a;
+  --escena:#dba72f; --dato-real:#a62616; --eje-1:#a62616; /* la escena baja de luz; el rojo la acompaña */
+  --parte-estadistica:#2a5cae; --parte-muestreo:#262b33; --parte-impacto:#1a3a75; --parte-matematica:#d03f2a;
+}
+@media (max-width:640px){:root{
+  --t-lectura:400 19px/30px var(--lectura); --t-entrada:400 23px/32px var(--lectura);
+  --t-h3:500 24px/28px var(--lectura); --t-h2:500 32px/36px var(--lectura);
+  --t-h1:500 40px/42px var(--lectura); --t-dato:500 64px/64px var(--lectura); --t-cartel:500 64px/62px var(--lectura);
+}}
+@media (prefers-reduced-motion:reduce){:root{--m-pulsar:0ms;--m-estado:0ms;--m-figura:0ms;--m-portada:0ms}}

@@ -1,0 +1,233 @@
+// Convierte los archivos de contenido/ en datos listos para la app.
+// Las fórmulas se dibujan aquí, al construir: la app no carga KaTeX para funcionar.
+import fs from "node:fs";
+import path from "node:path";
+import katex from "katex";
+import MarkdownIt from "markdown-it";
+import { load as yaml } from "js-yaml";
+
+const md = new MarkdownIt({ html: true, typographer: false });
+
+export function formula(tex, bloque) {
+  return katex.renderToString(tex.trim(), { displayMode: bloque, throwOnError: true, strict: "error", output: "htmlAndMathml" });
+}
+
+const escapa = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+const LOHR = yaml(fs.readFileSync(path.join(import.meta.dirname, "../contenido/lohr.yml"), "utf8"));
+export const lohr = LOHR;
+
+function cita(clave) {
+  const c = LOHR.secciones[clave];
+  if (!c) throw new Error(`@lohr(${clave}) no está en contenido/lohr.yml`);
+  return `Lohr, sección ${c.seccion} (página ${c.pagina})`;
+}
+
+/** Markdown con $…$, $$…$$ y [[ficha|texto]]. */
+export function texto(fuente, enLinea = false) {
+  const guardado = [];
+  const guarda = (html) => `@@${guardado.push(html) - 1}@@`;
+  let t = fuente
+    .replace(/@lohr\(([^)]+)\)/g, (_, c) => cita(c))
+    .replace(/```(\w*)\n([\s\S]*?)```/g, (_, l, c) => `\n\n${guarda(`<pre class="codigo" data-lenguaje="${l}"><code>${escapa(c.trimEnd())}</code></pre>`)}\n\n`)
+    .replace(/`([^`]+)`/g, (_, c) => guarda(`<code>${escapa(c)}</code>`))
+    .replace(/\$\$([\s\S]+?)\$\$/g, (_, x) => `\n\n${guarda(`<div class="ec" tabindex="0" role="group" aria-label="Fórmula">${formula(x, true)}</div>`)}\n\n`)
+    .replace(/\$([^$]+?)\$/g, (_, x) => guarda(formula(x, false)))
+    .replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_, id, n) => guarda(`<button type="button" class="termino" data-termino="${id}">${escapa(n ?? id)}</button>`));
+  t = enLinea ? md.renderInline(t.trim()) : md.render(t);
+  t = t.replace(/<p>@@(\d+)@@<\/p>/g, (_, i) => (/^<(div|pre)/.test(guardado[i]) ? guardado[i] : `<p>${guardado[i]}</p>`));
+  // El porcentaje y el "− 1" no se separan de su número al partir la línea.
+  t = t.replace(/(\d) %/g, "$1\u00a0%").replace(/ − (?=\d)/g, "\u00a0−\u00a0");
+  while (/@@\d+@@/.test(t)) t = t.replace(/@@(\d+)@@/g, (_, i) => guardado[i]);
+  return t;
+}
+
+function cabecera(archivo) {
+  const crudo = fs.readFileSync(archivo, "utf8").replace(/\r/g, "");
+  const m = crudo.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) throw new Error(`${archivo}: falta la cabecera`);
+  try {
+    return [yaml(m[1]) ?? {}, m[2]];
+  } catch (e) {
+    throw new Error(`${archivo}: ${e.message}`);
+  }
+}
+
+const corta = (cuerpo, marca) => {
+  const partes = cuerpo.split(new RegExp(`^${marca} `, "m"));
+  return [partes[0].trim(), partes.slice(1).map((p) => {
+    const i = p.indexOf("\n");
+    return i < 0 ? [p.trim(), ""] : [p.slice(0, i).trim(), p.slice(i + 1).trim()];
+  })];
+};
+
+/** Separa los bloques ":::tipo argumento … :::" del texto corrido. */
+function bloques(cuerpo) {
+  const fuera = [];
+  const resto = cuerpo.replace(/^:::([\p{L}-]+)[ ]*(.*)\n([\s\S]*?)^:::[ ]*$/gmu, (_, tipo, arg, dentro) => {
+    fuera.push({ tipo, arg: arg.trim(), dentro: dentro.trim() });
+    return "";
+  });
+  if (/^:::/m.test(resto)) throw new Error(`bloque ::: sin cerrar cerca de "${resto.match(/^:::.*$/m)[0]}"`);
+  return [resto.trim(), fuera];
+}
+
+const LADOS = { usa: "Usa", casas: "En las cuatro casas", nota: "Un detalle", cuenta: "La misma cuenta con números" };
+
+function lados(lista, donde) {
+  return lista.map(({ tipo, arg, dentro }) => {
+    if (!(tipo in LADOS)) throw new Error(`${donde}: bloque desconocido ":::${tipo}"`);
+    return tipo === "usa"
+      ? { tipo, titulo: LADOS.usa, html: texto(dentro), ficha: arg || undefined }
+      : { tipo, titulo: texto(arg || LADOS[tipo], true), html: texto(dentro) };
+  });
+}
+
+function problema([titulo, cuerpo], donde) {
+  const [enunciado, extra] = bloques(cuerpo);
+  const p = { titulo, html: texto(enunciado), errores: [], pistas: [], solucion: "" };
+  for (const { tipo, arg, dentro } of extra) {
+    if (tipo === "respuesta") {
+      const [valor, tol] = arg.split(/\s+/).map(Number);
+      if (!Number.isFinite(valor)) throw new Error(`${donde}: respuesta sin número en "${titulo}"`);
+      p.respuesta = { valor, tol: Number.isFinite(tol) ? tol : Math.max(0.0006, Math.abs(valor) * 0.004), dice: texto(dentro) };
+    } else if (tipo === "si") p.errores.push({ valor: Number(arg), dice: texto(dentro) });
+    else if (tipo === "opciones") {
+      // La primera opción es la correcta; la app las mezcla. Después de " :: " va lo que se contesta.
+      p.opciones = dentro.split("\n").filter(Boolean).map((l) => {
+        const [o, r = ""] = l.replace(/^- /, "").split(" :: ");
+        return { html: texto(o, true), dice: texto(r, true) };
+      });
+    } else if (tipo === "pista") p.pistas.push(texto(dentro));
+    else if (tipo === "solución") p.solucion = texto(dentro);
+    else throw new Error(`${donde}: bloque desconocido ":::${tipo}" en un problema`);
+  }
+  if (!p.solucion) throw new Error(`${donde}: el problema "${titulo}" no tiene solución`);
+  return p;
+}
+
+export function leeTemario(raiz) {
+  return fs.readFileSync(path.join(raiz, "contenido/temario.txt"), "utf8").split("\n").filter((l) => l && !l.startsWith("#")).map((l) => {
+    const [id, cap, clase, titulo, necesita, mejor] = l.split("|");
+    const lista = (x) => (x ? x.split(",").map((s) => s.trim()) : []);
+    return { id, cap: Number(cap), completa: clase === "C", titulo, necesita: lista(necesita), mejor: lista(mejor) };
+  });
+}
+
+const SECCIONES = {
+  "La idea": "idea", "Notación": "notacion", "Definición y supuestos": "supuestos", Teorema: "teorema", "Demostración": "demostracion",
+  "Comprobarlo a mano": "amano", "Un ejemplo resuelto": "ejemplo", Problemas: "problemas", "Cuándo no vale": "novale",
+  "En R": "r", "Para el informe": "informe", "De vuelta a Lohr": "lecturas", "Dónde leerlo": "lecturas", "Explícalo sin mirar": "explica",
+};
+
+export function compilaFicha(archivo, temario) {
+  const id = path.basename(archivo, ".md");
+  const base = temario.find((f) => f.id === id);
+  if (!base) throw new Error(`${id}: no está en temario.txt`);
+  const [c, cuerpo] = cabecera(archivo);
+  const f = {
+    ...base, en: c.en ?? "", simbolos: (c.simbolos ?? []).map(String), alias: (c.alias ?? []).map(String), preguntas: c.preguntas ?? [],
+    borrador: Boolean(c.borrador), falta: c.falta ?? "", respuesta: texto(c.respuesta ?? "", true), respuestaLlana: c.respuesta ?? "",
+    formula: c.formula ? formula(c.formula, true) : "", figura: c.figura ?? "", calculadora: c.calculadora ?? "",
+    apuesta: c.apuesta ? { p: texto(c.apuesta.p, true), o: c.apuesta.o.map((o) => texto(o, true)), x: texto(c.apuesta.x, true) } : null,
+    confunde: (c.confunde ?? []).map(([con, dice]) => ({ con, dice: texto(dice, true) })), ejercicios: c.ejercicios ?? [], secciones: [],
+  };
+  try {
+    const [suelto, partes] = corta(cuerpo, "##");
+    if (suelto) throw new Error("hay texto antes de la primera sección");
+    for (const [titulo, dentro] of partes) {
+      const fig = titulo.match(/^Figura ([a-z0-9-]+) \| (.+)$/);
+      if (fig) { f.secciones.push({ tipo: "figura", titulo: fig[2], figura: fig[1], html: texto(dentro) }); continue; }
+      const tipo = SECCIONES[titulo];
+      if (!tipo) throw new Error(`sección desconocida "${titulo}"`);
+      const s = { tipo, titulo };
+      if (tipo === "notacion") {
+        const lineas = dentro.split("\n");
+        s.html = texto(lineas.filter((l) => !l.startsWith("- ")).join("\n"));
+        s.filas = lineas.filter((l) => l.startsWith("- ")).map((l) => {
+          const x = l.slice(2).split(" | ");
+          if (x.length !== 3) throw new Error(`notación: esperaba tres columnas en "${l}"`);
+          return x.map((y) => texto(y, false).replace(/^<p>([\s\S]*)<\/p>\n?$/, (t, u) => (u.includes("<p>") ? t : u)));
+        });
+      } else if (tipo === "problemas") {
+        const [intro, ps] = corta(dentro, "###");
+        s.html = texto(intro); s.problemas = ps.map((p) => problema(p, id));
+      } else {
+        const [intro, ps] = corta(dentro, "###");
+        const [t, l] = bloques(intro);
+        s.html = texto(t); s.lados = lados(l, id);
+        s.partes = ps.map(([pt, pc]) => { const [a, b] = bloques(pc); return { titulo: texto(pt, true), html: texto(a), lados: lados(b, id) }; });
+      }
+      f.secciones.push(s);
+    }
+  } catch (e) {
+    throw new Error(`${id}: ${e.message}`);
+  }
+  return f;
+}
+
+/** Lo que necesitan el índice, el buscador y las vistas breves, sin la teoría. */
+export function resumen(f) {
+  const { secciones, apuesta, confunde, ...r } = f;
+  return { ...r, escrita: true, partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
+}
+
+export function compilaCapitulo(archivo) {
+  const [c, cuerpo] = cabecera(archivo);
+  const [, partes] = corta(cuerpo, "##");
+  return {
+    n: Number(path.basename(archivo, ".md")), pregunta: c.pregunta, texto: c.texto ? texto(c.texto) : "",
+    entrada: (c.entrada ?? []).map((q) => ({ ficha: q.ficha, p: texto(q.p, true), o: q.o.map((o) => texto(o, true)), x: texto(q.x, true) })),
+    secciones: partes.map(([titulo, dentro]) => {
+      const fig = titulo.match(/^Figura ([a-z0-9-]+) \| (.+)$/);
+      if (fig) return { tipo: "figura", titulo: fig[2], figura: fig[1], html: texto(dentro), margen: [] };
+      const [t, b] = bloques(dentro);
+      return { tipo: "texto", titulo, html: texto(t), margen: b.map((x) => ({ titulo: x.arg, html: texto(x.dentro) })) };
+    }),
+  };
+}
+
+export function compilaGuia(archivo) {
+  const [c, cuerpo] = cabecera(archivo);
+  const [intro, pasos] = corta(cuerpo, "##");
+  return { id: path.basename(archivo, ".md"), titulo: c.titulo, preguntas: c.preguntas ?? [], html: texto(intro), pasos: pasos.map(([titulo, d]) => ({ titulo, html: texto(d) })) };
+}
+
+const lista = (raiz, carpeta) => {
+  const d = path.join(raiz, "contenido", carpeta);
+  return fs.existsSync(d) ? fs.readdirSync(d).filter((a) => a.endsWith(".md")).sort().map((a) => path.join(d, a)) : [];
+};
+
+export function todo(raiz) {
+  const temario = leeTemario(raiz);
+  const fichas = lista(raiz, "fichas").map((a) => compilaFicha(a, temario));
+  return { temario, fichas, capitulos: lista(raiz, "capitulos").map(compilaCapitulo), guias: lista(raiz, "guias").map(compilaGuia) };
+}
+
+/** Complemento de Vite: "virtual:catalogo" y cada ficha por separado, para que la app abra rápido. */
+export function complementoContenido(raiz) {
+  const CAT = "\0virtual:catalogo", FI = "\0virtual:ficha/";
+  return {
+    name: "alejandria-contenido",
+    resolveId(id) {
+      if (id === "virtual:catalogo") return CAT;
+      if (id.startsWith("virtual:ficha/")) return "\0" + id;
+    },
+    load(id) {
+      if (id === CAT) {
+        const t = todo(raiz), hechas = new Map(t.fichas.map((f) => [f.id, f]));
+        const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, en: "", simbolos: [], alias: [], preguntas: [], respuesta: "", respuestaLlana: "", partes: [], problemas: [], ejercicios: [] }));
+        const cargas = t.fichas.map((f) => `${JSON.stringify(f.id)}:()=>import(${JSON.stringify("virtual:ficha/" + f.id)})`).join(",");
+        return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const edicionLohr=${LOHR.edicion};export const cargas={${cargas}};`;
+      }
+      if (id.startsWith(FI)) return `export default ${JSON.stringify(compilaFicha(path.join(raiz, "contenido/fichas", id.slice(FI.length) + ".md"), leeTemario(raiz)))}`;
+    },
+    configureServer(s) { s.watcher.add(path.join(raiz, "contenido")); },
+    handleHotUpdate({ file, server }) {
+      if (!file.includes(`${path.sep}contenido${path.sep}`)) return;
+      server.moduleGraph.invalidateAll();
+      server.ws.send({ type: "full-reload" });
+      return [];
+    },
+  };
+}

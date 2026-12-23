@@ -1,0 +1,134 @@
+/** Piezas para dibujar figuras sin librerías: SVG como texto, mandos y redibujo al cambiar de tamaño. */
+export type Caja = {
+  raiz: HTMLElement;
+  /** Se llama al montar y cada vez que cambia el ancho. */
+  dibuja(f: () => void): void;
+  alSalir(f: () => void): void;
+};
+export type Figura = (c: Caja) => void;
+
+export const C = {
+  tinta: "#15171b", poblacion: "#ffffff", muestra: "#15171b", estimacion: "#1d4a94", real: "var(--dato-real)", escena: "var(--escena)", claro: "#9fb2d3",
+  /** Ejes: solo en álgebra y cálculo. */
+  eje1: "var(--eje-1)", eje2: "#1d4a94", eje3: "#15171b",
+};
+export type P2 = readonly [number, number];
+export const r1 = (x: number) => Math.round(x * 10) / 10;
+export const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export const lin = (p: P2, q: P2, color: string = C.tinta, w = 2.4, extra = "") => `<line x1="${r1(p[0])}" y1="${r1(p[1])}" x2="${r1(q[0])}" y2="${r1(q[1])}" stroke="${color}" stroke-width="${w}" ${extra}/>`;
+export const pol = (p: P2[], relleno: string, extra = "") => `<polygon points="${p.map((a) => `${r1(a[0])},${r1(a[1])}`).join(" ")}" fill="${relleno}" ${extra}/>`;
+export const quebrada = (p: P2[], color: string, w = 4, extra = "") => `<polyline points="${p.map((a) => `${r1(a[0])},${r1(a[1])}`).join(" ")}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${extra}/>`;
+export const rec = (x: number, y: number, w: number, h: number, relleno: string, extra = "") => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(Math.max(0, w))}" height="${r1(Math.max(0, h))}" fill="${relleno}" ${extra}/>`;
+export const circ = (x: number, y: number, r: number, relleno: string, extra = "") => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}" fill="${relleno}" ${extra}/>`;
+export const filete = `stroke="${C.tinta}" stroke-width="2"`;
+type Letra = { a?: "start" | "middle" | "end"; t?: number; w?: number; color?: string; lectura?: boolean; halo?: string };
+export const txt = (x: number, y: number, s: string | number, { a = "start", t = 15, w = 500, color = C.tinta, lectura = false, halo }: Letra = {}) =>
+  `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${a}" font-size="${t}" font-weight="${w}" fill="${color}"${lectura ? ` font-family="var(--lectura)"` : ""}${halo ? ` style="paint-order:stroke;stroke:${halo};stroke-width:5px;stroke-linejoin:round"` : ""}>${s}</text>`;
+/** El valor real: rojo hondo con halo blanco, siempre con rótulo. */
+export const real = (p: P2, q: P2, w = 4) => lin(p, q, "#fff", w + 4) + lin(p, q, C.real, w);
+export function flecha(p: P2, q: P2, color: string, w = 6) {
+  const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy);
+  if (L < 3) return circ(q[0], q[1], w, color);
+  const u = [dx / L, dy / L], h = Math.min(w * 3.1, L * 0.6), a = w * 1.55, m = [q[0] - u[0] * h, q[1] - u[1] * h];
+  return lin(p, [q[0] - u[0] * h * 0.9, q[1] - u[1] * h * 0.9], color, w) + pol([q, [m[0] - u[1] * a, m[1] + u[0] * a], [m[0] + u[1] * a, m[1] - u[0] * a]], color);
+}
+
+export function el<K extends keyof HTMLElementTagNameMap>(etiqueta: K, clase = "", dentro: string | Node[] = "", padre?: HTMLElement) {
+  const e = document.createElement(etiqueta);
+  if (clase) e.className = clase;
+  if (typeof dentro === "string") e.innerHTML = dentro; else e.append(...dentro);
+  padre?.append(e);
+  return e;
+}
+
+/** Lienzo SVG. `pon` recibe el dibujo hecho para el ancho disponible. */
+export function svg(padre: HTMLElement, rotulo: string, clase = "") {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("role", "img");
+  s.setAttribute("aria-label", rotulo);
+  s.setAttribute("class", `lienzo ${clase}`);
+  padre.append(s);
+  return {
+    s, ancho: (min = 280) => Math.max(min, Math.round(padre.clientWidth || 600)),
+    pon(w: number, h: number, dentro: string) { s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.innerHTML = dentro; },
+    rotulo(t: string) { s.setAttribute("aria-label", t); },
+  };
+}
+
+export const fila = (padre: HTMLElement) => el("div", "fila", "", padre);
+export const dice = (padre: HTMLElement, alto = "") => { const p = el("p", "dice", "", padre); p.setAttribute("aria-live", "polite"); if (alto) p.style.minHeight = alto; return p; };
+
+export function boton(padre: HTMLElement, texto: string, alTocar: () => void, principal = false) {
+  const b = el("button", principal ? "b" : "b dos", "", padre);
+  b.type = "button";
+  b.textContent = texto;
+  b.addEventListener("click", alTocar);
+  return b;
+}
+
+/** Botones de los que hay uno elegido. */
+export function elige<T extends string | number>(padre: HTMLElement, opciones: readonly (readonly [T, string])[], valor: T, alCambiar: (v: T) => void, rotulo = "") {
+  const f = fila(padre);
+  f.setAttribute("role", "group");
+  if (rotulo) f.setAttribute("aria-label", rotulo);
+  const bs = opciones.map(([v, t]) => [v, boton(f, t, () => { pinta(v); alCambiar(v); })] as const);
+  const pinta = (x: T) => bs.forEach(([v, b]) => b.setAttribute("aria-pressed", String(v === x)));
+  pinta(valor);
+  return { pinta, f };
+}
+
+let serie = 0;
+export function mando(padre: HTMLElement, o: { rotulo: string; min: number; max: number; paso: number; valor: number; formato?: (v: number) => string; alMover: (v: number) => void }) {
+  const d = el("div", "regla", "", padre), id = `m-${++serie}`;
+  const l = el("label", "", "", d), n = el("span", "", o.rotulo, l), s = el("output", "", "", l), i = el("input", "", "", d);
+  l.htmlFor = id; i.id = id; i.type = "range";
+  i.min = String(o.min); i.max = String(o.max); i.step = String(o.paso); i.value = String(o.valor);
+  const f = o.formato ?? String, pinta = (v: number) => { s.textContent = f(v); i.setAttribute("aria-valuetext", f(v)); };
+  pinta(o.valor);
+  i.addEventListener("input", () => { pinta(Number(i.value)); o.alMover(Number(i.value)); });
+  return { pon(v: number) { i.value = String(v); pinta(v); }, rotulo(t: string) { n.innerHTML = t; }, limite(max: number) { i.max = String(max); }, caja: d };
+}
+
+/** Anima de 0 a 1. Con movimiento reducido salta al final. Devuelve cómo pararlo. */
+export function anima(ms: number, paso: (u: number) => void) {
+  if (quieto()) { paso(1); return () => {}; }
+  let id = 0;
+  const t0 = performance.now();
+  const f = (t: number) => { const u = Math.min(1, Math.max(0, (t - t0) / ms)); paso(u * u * (3 - 2 * u)); if (u < 1) id = requestAnimationFrame(f); };
+  id = requestAnimationFrame(f);
+  return () => cancelAnimationFrame(id);
+}
+
+/** Posición del puntero en unidades del dibujo. */
+export const punto = (s: SVGSVGElement, e: PointerEvent): P2 => {
+  const r = s.getBoundingClientRect(), v = s.viewBox.baseVal;
+  return [((e.clientX - r.left) * v.width) / r.width, ((e.clientY - r.top) * v.height) / r.height];
+};
+
+/** Arrastre de elementos marcados con data-asa, también con flechas del teclado. */
+export function arrastra(s: SVGSVGElement, mueve: (asa: number, p: P2) => void, teclas?: (asa: number, dx: number, dy: number) => void) {
+  let asa = -1;
+  s.addEventListener("touchstart", (e) => { if ((e.target as Element).closest("[data-asa]")) e.preventDefault(); }, { passive: false });
+  s.addEventListener("pointerdown", (e) => { const g = (e.target as Element).closest<SVGElement>("[data-asa]"); if (!g) return; asa = Number(g.dataset.asa); s.setPointerCapture(e.pointerId); e.preventDefault(); });
+  s.addEventListener("pointermove", (e) => { if (asa >= 0) mueve(asa, punto(s, e)); });
+  for (const t of ["pointerup", "pointercancel"] as const) s.addEventListener(t, () => { asa = -1; });
+  s.addEventListener("keydown", (e) => {
+    const g = (e.target as Element).closest<SVGElement>("[data-asa]"), d = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] } as Record<string, number[]>)[e.key];
+    if (!g || !d || !teclas) return;
+    e.preventDefault();
+    const n = Number(g.dataset.asa);
+    teclas(n, d[0], d[1]);
+    s.querySelector<SVGElement>(`[data-asa="${n}"]`)?.focus();
+  });
+}
+
+/** Montaña de resultados: cuenta valores por casillero y los dibuja como barras o puntos. */
+export function montana(v: number[], o: { w: number; h: number; lo: number; hi: number; casillas: number; color?: string; puntos?: boolean; pie?: number; cae?: boolean; minimo?: number }) {
+  const pie = o.pie ?? 28, G: number[] = [], bw = o.w / o.casillas, orden: P2[] = [];
+  let mx = o.minimo ?? 8;
+  for (const x of v) { const b = Math.floor(((Math.min(o.hi - 1e-9, Math.max(o.lo, x)) - o.lo) / (o.hi - o.lo)) * o.casillas); G[b] = (G[b] ?? 0) + 1; mx = Math.max(mx, G[b]); orden.push([b, G[b]]); }
+  const u = (o.h - pie - 26) / mx, color = o.color ?? C.estimacion;
+  if (o.puntos) { const a = Math.min(bw, u); return orden.map(([b, n], i) => circ((b + 0.5) * bw, o.h - pie - a * (n - 0.5), Math.max(1.5, Math.min(bw, Math.max(a, 5)) * 0.44), color, o.cae && i === orden.length - 1 ? 'class="cae"' : "")).join(""); }
+  return G.map((n, b) => rec(b * bw + 0.6, o.h - pie - n * u, bw - 1.2, n * u, color)).join("");
+}

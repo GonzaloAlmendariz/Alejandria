@@ -1,0 +1,5 @@
+import {C} from './conceptos.mjs';import {Q} from './consultas.mjs';import {maqueta,crea} from './buscar.mjs';
+const S={maqueta:maqueta(C),propuesta:crea(C)};const G=[...new Set(Q.map(q=>q[2]))];
+for(const [n,f] of Object.entries(S)){console.log('\n'+n);let a1=0,a3=0,t=0;for(const g of G){const L=Q.filter(q=>q[2]===g);if(g==='ausente')continue;let p1=0,p3=0;for(const [q,ok] of L){const r=f(q);if(ok.includes(r[0]))p1++;if(r.slice(0,3).some(x=>ok.includes(x)))p3++;else if(n==='propuesta')console.log('  FALLA',q,'→',r.slice(0,3).join(', '))}a1+=p1;a3+=p3;t+=L.length;console.log(g.padEnd(10),L.length,'primero',p1,'entre 3',p3)}console.log('total',t,a1,a3)}
+const f=S.propuesta;for(const [q,,g] of Q)if(g==='ausente'){const r=f(q,1);console.log(q,'| seguro:',r.seguro.slice(0,3).map(x=>x.id+':'+x.cob.toFixed(2)).join(' '),'| duda:',r.duda.slice(0,3).map(x=>x.id).join(' '))}
+const t0=performance.now();for(let i=0;i<20;i++)for(const [q] of Q)f(q);console.log('ms por consulta',((performance.now()-t0)/20/Q.length).toFixed(3));

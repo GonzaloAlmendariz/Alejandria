@@ -1,0 +1,19 @@
+export type Lado = { tipo: "usa" | "casas" | "nota" | "cuenta"; titulo: string; html: string; ficha?: string };
+export type Parte = { titulo: string; html: string; lados: Lado[] };
+export type Problema = {
+  titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string }; errores: { valor: number; dice: string }[];
+  opciones?: { html: string; dice: string }[]; pistas: string[]; solucion: string;
+};
+export type TipoSeccion = "idea" | "notacion" | "supuestos" | "teorema" | "demostracion" | "amano" | "ejemplo" | "problemas" | "novale" | "r" | "informe" | "lecturas" | "explica" | "figura";
+export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string };
+export type Base = {
+  id: string; cap: number; completa: boolean; titulo: string; necesita: string[]; mejor: string[]; en: string; simbolos: string[]; alias: string[]; preguntas: string[];
+  borrador?: boolean; falta?: string; respuesta: string; respuestaLlana: string; formula?: string; figura?: string; calculadora?: string; ejercicios: string[];
+};
+export type Resumen = Base & { escrita: boolean; partes: TipoSeccion[]; problemas: string[] };
+export type Ficha = Base & { apuesta: { p: string; o: string[]; x: string } | null; confunde: { con: string; dice: string }[]; secciones: Seccion[] };
+export type Capitulo = {
+  n: number; pregunta: string; texto: string; entrada: { ficha: string; p: string; o: string[]; x: string }[];
+  secciones: ({ tipo: "texto"; titulo: string; html: string; margen: { titulo: string; html: string }[] } | { tipo: "figura"; titulo: string; figura: string; html: string; margen: [] })[];
+};
+export type Guia = { id: string; titulo: string; preguntas: string[]; html: string; pasos: { titulo: string; html: string }[] };

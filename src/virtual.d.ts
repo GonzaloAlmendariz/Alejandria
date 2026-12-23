@@ -1,0 +1,8 @@
+declare module "virtual:catalogo" {
+  import type { Capitulo, Ficha, Guia, Resumen } from "@tipos";
+  export const fichas: Resumen[];
+  export const capitulos: Capitulo[];
+  export const guias: Guia[];
+  export const edicionLohr: number;
+  export const cargas: Record<string, () => Promise<{ default: Ficha }>>;
+}

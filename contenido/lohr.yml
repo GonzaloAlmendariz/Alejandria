@@ -1,0 +1,86 @@
+# Las citas de Lohr viven solo aquí. Los textos escriben @lohr(2.3) y la app pone sección y página.
+# La clave es la sección de la 3.ª edición. Si la tuya es otra, cambia "edicion" y, a la derecha,
+# la sección y la página que le tocan: los textos no se tocan.
+# Fuente: índice oficial de la 3.ª edición, publicado por la autora (consultado el 2026-12-23).
+edicion: 3
+titulo: "Sampling: Design and Analysis"
+secciones:
+  "1.3": { seccion: "1.3", pagina: 6 }
+  "1.4": { seccion: "1.4", pagina: 10 }
+  "1.5": { seccion: "1.5", pagina: 13 }
+  "1.6": { seccion: "1.6", pagina: 17 }
+  "2.2": { seccion: "2.2", pagina: 34 }
+  "2.3": { seccion: "2.3", pagina: 39 }
+  "2.4": { seccion: "2.4", pagina: 44 }
+  "2.5": { seccion: "2.5", pagina: 46 }
+  "2.7": { seccion: "2.7", pagina: 50 }
+  "2.8": { seccion: "2.8", pagina: 55 }
+  "2.9": { seccion: "2.9", pagina: 56 }
+  "2.10": { seccion: "2.10", pagina: 58 }
+  "2.13": { seccion: "2.13", pagina: 66 }
+  "3.1": { seccion: "3.1", pagina: 79 }
+  "3.2": { seccion: "3.2", pagina: 83 }
+  "3.3": { seccion: "3.3", pagina: 87 }
+  "3.4": { seccion: "3.4", pagina: 89 }
+  "3.5": { seccion: "3.5", pagina: 96 }
+  "3.8": { seccion: "3.8", pagina: 101 }
+  "4.1": { seccion: "4.1", pagina: 121 }
+  "4.2": { seccion: "4.2", pagina: 135 }
+  "4.3": { seccion: "4.3", pagina: 139 }
+  "4.4": { seccion: "4.4", pagina: 142 }
+  "4.8": { seccion: "4.8", pagina: 155 }
+  "5.1": { seccion: "5.1", pagina: 171 }
+  "5.2": { seccion: "5.2", pagina: 172 }
+  "5.3": { seccion: "5.3", pagina: 182 }
+  "5.4": { seccion: "5.4", pagina: 192 }
+  "5.6": { seccion: "5.6", pagina: 200 }
+  "5.8": { seccion: "5.8", pagina: 207 }
+  "6.1": { seccion: "6.1", pagina: 221 }
+  "6.2": { seccion: "6.2", pagina: 224 }
+  "6.3": { seccion: "6.3", pagina: 230 }
+  "6.4": { seccion: "6.4", pagina: 233 }
+  "6.6": { seccion: "6.6", pagina: 247 }
+  "6.9": { seccion: "6.9", pagina: 258 }
+  "7.2": { seccion: "7.2", pagina: 276 }
+  "7.4": { seccion: "7.4", pagina: 286 }
+  "7.8": { seccion: "7.8", pagina: 303 }
+  "8.1": { seccion: "8.1", pagina: 312 }
+  "8.3": { seccion: "8.3", pagina: 319 }
+  "8.4": { seccion: "8.4", pagina: 320 }
+  "8.5": { seccion: "8.5", pagina: 323 }
+  "8.6": { seccion: "8.6", pagina: 329 }
+  "8.8": { seccion: "8.8", pagina: 340 }
+  "8.10": { seccion: "8.10", pagina: 348 }
+  "9.1": { seccion: "9.1", pagina: 359 }
+  "9.2": { seccion: "9.2", pagina: 363 }
+  "9.3": { seccion: "9.3", pagina: 367 }
+  "9.5": { seccion: "9.5", pagina: 381 }
+  "9.7": { seccion: "9.7", pagina: 386 }
+  "10.1": { seccion: "10.1", pagina: 395 }
+  "10.2": { seccion: "10.2", pagina: 399 }
+  "10.3": { seccion: "10.3", pagina: 403 }
+  "10.6": { seccion: "10.6", pagina: 412 }
+  "11.1": { seccion: "11.1", pagina: 420 }
+  "11.2": { seccion: "11.2", pagina: 423 }
+  "11.3": { seccion: "11.3", pagina: 433 }
+  "11.4": { seccion: "11.4", pagina: 435 }
+  "11.5": { seccion: "11.5", pagina: 440 }
+  "11.6": { seccion: "11.6", pagina: 442 }
+  "11.8": { seccion: "11.8", pagina: 448 }
+  "14.1": { seccion: "14.1", pagina: 500 }
+  "14.2": { seccion: "14.2", pagina: 506 }
+  "15.1": { seccion: "15.1", pagina: 518 }
+  "15.2": { seccion: "15.2", pagina: 524 }
+  "15.3": { seccion: "15.3", pagina: 531 }
+  "15.4": { seccion: "15.4", pagina: 539 }
+  "15.6": { seccion: "15.6", pagina: 544 }
+  "16.1": { seccion: "16.1", pagina: 559 }
+  "16.2": { seccion: "16.2", pagina: 562 }
+  "16.3": { seccion: "16.3", pagina: 564 }
+  "16.5": { seccion: "16.5", pagina: 571 }
+  "16.7": { seccion: "16.7", pagina: 575 }
+  "A.1": { seccion: "A.1", pagina: 579 }
+  "A.2": { seccion: "A.2", pagina: 582 }
+  "A.3": { seccion: "A.3", pagina: 585 }
+  "A.4": { seccion: "A.4", pagina: 587 }
+  "A.5": { seccion: "A.5", pagina: 591 }

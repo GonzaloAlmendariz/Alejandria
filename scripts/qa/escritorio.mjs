@@ -1,0 +1,23 @@
+// La app de escritorio de verdad: responde, cierra, borra los datos de la ventana, vuelve a abrir y busca lo guardado.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import os from "node:os";
+import path from "node:path";
+import electron from "electron";
+const { _electron } = createRequire(import.meta.url)("playwright");
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-escritorio-")), datos = path.join(tmp, "datos"), carpeta = path.join(tmp, "carpeta");
+const abre = async () => { const a = await _electron.launch({ executablePath: electron, args: [".", ...(process.getuid?.() === 0 ? ["--no-sandbox"] : [])], env: { ...process.env, ALEJANDRIA_DATOS: datos, ALEJANDRIA_CARPETA: carpeta } }); const p = await a.firstWindow(); await p.waitForSelector("main h1"); return [a, p]; };
+let [a, p] = await abre();
+await p.evaluate(() => { location.hash = "/ficha/error-estandar"; });
+await p.locator(".notas textarea").fill("Desde el escritorio"); await p.getByText("Guardar la nota").click(); await p.waitForTimeout(500);
+if (process.argv[2]) await p.screenshot({ path: process.argv[2] });
+await a.close();
+for (const x of fs.readdirSync(datos)) if (x !== "avance") fs.rmSync(path.join(datos, x), { recursive: true, force: true });
+[a, p] = await abre();
+await p.evaluate(() => { location.hash = "/ficha/error-estandar"; });
+await p.getByText("Desde el escritorio").waitFor({ timeout: 8000 });
+assert(fs.readdirSync(carpeta).length === 1);
+await a.close();
+fs.rmSync(tmp, { recursive: true, force: true });
+console.log("Escritorio: la nota volvió después de borrar los datos de la ventana.");

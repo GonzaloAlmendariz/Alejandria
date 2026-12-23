@@ -1,0 +1,43 @@
+# Alejandría
+
+App personal de Gonzalo para aprender estadística, muestreo y evaluación de impacto. El encargo, las decisiones y los informes están en `docs/diseno/`; empieza por `docs/diseno/LEEME-PRIMERO.md`. Si algo de aquí choca con lo que pida Gonzalo, manda lo que pida.
+
+## Reglas que no se negocian
+- **Autoría.** Commits y pull requests a nombre de Gonzalo, sin Claude como autor ni coautor.
+- **La app no se publica en internet.** El repo es público; la app corre en su computadora. Nada de Pages ni de servidores abiertos.
+- **No se suben** libros, su avance, ni bases que no se puedan redistribuir (Latinobarómetro).
+- **Nada copiado de los libros:** ni texto, ni figuras, ni ejercicios. Todo se explica de nuevo y con datos inventados que se declaran como tales. OpenStax no permite usar su contenido con IA generativa.
+- **Todo número se comprueba** con `npm run cuentas`. Una ficha sin comprobar o incompleta lleva `borrador: true` y `falta:`; la app lo muestra.
+- **El avance solo crece.** Nunca se borra ni se reescribe un evento. Lo que se corrige se anula con otro evento.
+- ArtTracker y FlowTracker son solo de lectura desde aquí.
+
+## Escritura
+- Español, tono natural, frases cortas. Primero lo que el lector gana con saberlo, luego el detalle.
+- Decimales con punto. Comillas dobles rectas. Sin emojis, sin punto medio, sin raya.
+- La matemática va entre `$`. Cada símbolo se explica en Notación o donde aparece por primera vez.
+- Una ficha completa (C) lleva notación, supuestos, teorema, demostración por pasos con su regla y su cuenta en las cuatro casas, ejemplo, al menos cuatro problemas, cuándo no vale y la vuelta a Lohr. Una breve (B) lleva la idea, dos problemas y cuándo no vale.
+- Cada respuesta equivocada previsible recibe una explicación de qué pasó, no un "incorrecto".
+
+## Diseño
+- Blanco es la población, negro la muestra, azul lo estimado, rojo hondo el valor real. El amarillo va solo detrás de lo que se mueve. Los ejercicios van en blanco con línea negra arriba.
+- Los colores salen de `src/estilos/variables.css`. Sin degradados, vidrio, brillos ni franjas laterales.
+- Contraste AA de día y de noche. Todo se puede usar con teclado y respeta "reducir movimiento".
+- Las figuras acompañan a la teoría, no la reemplazan. Cada una dice en una frase qué está pasando.
+
+## Dónde está cada cosa
+- `contenido/temario.txt`: las fichas, su capítulo, su clase y qué necesitan. Única fuente del título y del orden.
+- `contenido/fichas/<id>.md`, `contenido/capitulos/NN.md`, `contenido/guias/<id>.md`. El formato está en `docs/formato.md`.
+- `contenido/lohr.yml`: todas las citas. Gonzalo no recuerda qué edición tiene, así que se cita la 3.ª. Para otra, se cambia solo ese archivo.
+- `src/figuras/capNN.ts`: las figuras de cada capítulo, con las piezas de `kit.ts`.
+- `src/avance/` y `electron/avance.cjs`: el avance. `src/buscador/`: la búsqueda.
+- `verificacion/capNN.py`: rehace con fracciones los teoremas, ejemplos y respuestas de cada capítulo.
+
+## Antes de dar algo por hecho
+```
+npm test                # formato, estilo, avance, buscador, contraste
+npm run cuentas         # Python 3, sin paquetes
+npm run qa:navegador    # Chromium: toca todo, en escritorio y teléfono, de día y de noche
+npm run qa:avance       # que el avance vuelva después de borrar el navegador
+npm run qa:escritorio   # lo mismo en la ventana de Electron
+```
+Las tres de `qa:` necesitan Playwright instalado aparte. Di siempre qué probaste y qué no.

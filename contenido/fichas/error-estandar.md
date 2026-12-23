@@ -1,0 +1,551 @@
+---
+en: standard error
+simbolos: [SE, EE, "SE(ȳ)", "σ/√n"]
+alias: [error típico, error estándar de la media, desviación estándar del estimador, error muestral, error de muestreo]
+preguntas: ["¿Cuánto se puede equivocar mi promedio?", "¿Qué tan preciso es mi resultado?", "¿Qué tan confiable es el promedio de mi encuesta?"]
+respuesta: Es cuánto suele alejarse el promedio de tu muestra del promedio de todos.
+formula: '\operatorname{SE}(\bar y)=\sqrt{\Bigl(1-\frac nN\Bigr)\frac{s^2}{n}}'
+figura: ciudad-error
+calculadora: error-estandar
+ejercicios: [c01-esperanza-01, c01-ee-03]
+apuesta:
+  p: "En esta ciudad de 900 hogares pasas de entrevistar a 100 a entrevistar a 400. ¿Qué le pasa al error estándar?"
+  o: [Baja a menos de la mitad, Baja justo a la mitad, Baja a un cuarto]
+  x: "Va de 0.85 a 0.34. La raíz del cuádruple ya lo parte en dos y, además, entrevistaste a casi la mitad de la ciudad, así que queda menos al azar. En una ciudad enorme bajaría justo a la mitad."
+confunde:
+  - [varianzas, "La desviación estándar mide cuánto se diferencian los hogares entre sí. El error estándar mide cuánto se diferencian los promedios de distintas muestras."]
+  - [cuanta-gente, "El margen de error es unas dos veces el error estándar, con 95 % de confianza."]
+---
+## Notación
+Una regla rápida: $N$ y $S^2$ son de la población; $n$ y $s^2$, de tu muestra. La última columna usa el pueblo de cuatro casas del capítulo, con gastos de 2, 4, 6 y 8 soles.
+- $\mathcal U$ | **La población.** El conjunto de todas las unidades, numeradas de 1 a $N$. | $\{A,B,C,D\}$
+- $N$ | **Tamaño de la población.** | $4$
+- $y_i$ | **El valor de la unidad $i$.** Es un número fijo: esa casa gasta eso, la sorteen o no. | $y_A=2,\; y_D=8$
+- $\mathcal S$ | **La muestra.** El conjunto de unidades que salieron. Es lo único que decide el azar. | por ejemplo $\{A,D\}$
+- $n$ | **Tamaño de la muestra.** | $2$
+- $\bar y_{\mathcal U}$ | **La media de la población,** lo que quieres saber. $$\bar y_{\mathcal U}=\frac1N\sum_{i=1}^{N}y_i$$ | $5$
+- $S^2$ | **La varianza de la población.** Su raíz, $S$, es la desviación estándar. $$S^2=\frac{1}{N-1}\sum_{i=1}^{N}(y_i-\bar y_{\mathcal U})^2$$ | $\dfrac{9+1+1+9}{3}=\dfrac{20}{3}$
+- $\bar y$ | **La media de la muestra,** lo que calculas. Suma solo las unidades que están en $\mathcal S$. $$\bar y=\frac1n\sum_{i\in\mathcal S}y_i$$ | con $\{A,D\}$: $5$
+- $s^2$ | **La varianza de la muestra.** Reemplaza a $S^2$ cuando solo tienes tus datos. $$s^2=\frac{1}{n-1}\sum_{i\in\mathcal S}(y_i-\bar y)^2$$ | con $\{A,D\}$: $18$
+- $Z_i$ | **La indicadora de inclusión.** Vale 1 si la unidad $i$ salió en la muestra y 0 si no salió. $$Z_i=\begin{cases}1&\text{si } i\in\mathcal S\\[2pt]0&\text{si no}\end{cases}$$ | con $\{A,D\}$: $Z_A=1,$ $Z_B=0,$ $Z_C=0,$ $Z_D=1$
+- $E,\;V$ $\operatorname{Cov}$ | **Esperanza, varianza y covarianza.** Aquí siempre se toman sobre todas las muestras posibles, no sobre los hogares. | sobre las 6 parejas
+
+Los símbolos son los de la lista de Lohr (3.ª edición). Cuidado con dos eses: $\mathcal S$ es un conjunto de unidades y $S$ es una desviación estándar.
+
+## Figura indicadoras | Las indicadoras, en las cuatro casas
+Elige una muestra. Las casas que salen se ponen negras y su $Z$ pasa a 1. Los gastos no cambian nunca: solo cambian los ceros y los unos.
+
+## Definición y supuestos
+**Muestra aleatoria simple.** Se eligen $n$ unidades distintas de las $N$, de modo que cada conjunto posible de $n$ unidades tenga la misma probabilidad de salir:
+
+$$P(\mathcal S)=\frac{1}{\binom Nn}$$
+
+No basta con que cada unidad tenga la misma probabilidad. Si sorteas manzanas enteras del mismo tamaño, cada hogar entra con igual probabilidad, pero la mayoría de los conjuntos de $n$ hogares no puede salir nunca.
+
+La demostración usa tres supuestos:
+
+1. Los $y_i$ son números fijos. Lo aleatorio es quién sale.
+1. El sorteo es sin reemplazo y $n$ está decidido desde antes.
+1. Todos los sorteados responden y su dato es correcto.
+
+No hace falta que los datos tengan forma de campana. Tampoco que las extracciones sean independientes, y de hecho no lo son: si sale una casa, las demás tienen menos lugar.
+
+:::nota El símbolo $\binom Nn$
+Cuántos conjuntos de $n$ se pueden formar con $N$.
+
+$$\binom Nn=\frac{N!}{n!\,(N-n)!}$$
+:::
+
+:::casas 
+$$\binom42=6,\quad P(\mathcal S)=\tfrac16$$
+:::
+
+## Teorema
+En una muestra aleatoria simple de $n$ unidades tomada de una población de $N$:
+
+### a. La media es insesgada
+$$E(\bar y)=\bar y_{\mathcal U}$$
+
+### b. Su varianza
+$$V(\bar y)=\Bigl(1-\frac nN\Bigr)\frac{S^2}{n}$$
+
+### c. $s^2$ es insesgada, si $n\ge2$
+$$E(s^2)=S^2$$
+
+### Lo que usas en una encuesta
+De (b) y (c) sale lo que usas en una encuesta. Como no conoces $S^2$, pones $s^2$ en su lugar, y el estimador de la varianza también es insesgado:
+
+$$\widehat V(\bar y)=\Bigl(1-\frac nN\Bigr)\frac{s^2}{n}$$
+
+Su raíz es el **error estándar** que se informa:
+
+$$\operatorname{SE}(\bar y)=\sqrt{\Bigl(1-\frac nN\Bigr)\frac{s^2}{n}}$$
+
+El factor $1-n/N$ se llama corrección por población finita, <i lang="en">finite population correction</i> o fpc.
+:::nota En La Ciudad
+Son 900 hogares con varianza 81.4. Con $n=100$: $(1-100/900)\times81.4\div100=0.72$, y su raíz es 0.85. Ahí se usa $S^2$ y no $s^2$ porque en esta ciudad inventada conocemos a todos.
+:::
+
+:::nota Un detalle
+Que $\widehat V$ sea insesgado no hace insesgada a su raíz. El SE queda un poco corto en promedio, y con muestras grandes no se nota.
+:::
+
+## Demostración
+El plan es escribir $\bar y$ con las indicadoras. Así toda la dificultad pasa a unas variables que solo valen 0 o 1. Al lado de cada paso está la regla que usa, la ficha que la explica y la misma cuenta con las cuatro casas.
+
+### 1. Escribir la media con las indicadoras
+$$\bar y=\frac1n\sum_{i\in\mathcal S}y_i=\frac1n\sum_{i=1}^{N}Z_i\,y_i$$
+
+La primera suma cambia de muestra en muestra. La segunda recorre siempre a toda la población, y los $Z_i=0$ borran a quienes no salieron. Ahora lo aleatorio está en $Z_i$, y cada $y_i$ es una constante.
+
+:::usa sorteado
+Qué es fijo y qué es aleatorio.
+:::
+
+:::casas 
+Con $\{A,D\}$:
+
+$$\tfrac12(2+8)=5$$
+:::
+
+### 2. La esperanza de una indicadora
+$Z_i$ vale 1 cuando la unidad $i$ sale. Los conjuntos que contienen a $i$ se arman eligiendo las otras $n-1$ unidades entre las $N-1$ restantes:
+
+$$E(Z_i)=P(Z_i=1)=\frac{\binom{N-1}{n-1}}{\binom Nn}=\frac nN$$
+
+:::usa esperanza
+La esperanza de una variable que vale 0 o 1 es la probabilidad de que valga 1.
+:::
+
+:::casas 
+La casa A está en 3 de las 6 parejas.
+
+$$E(Z_A)=\tfrac36=\tfrac24$$
+:::
+
+### 3. La media es insesgada
+$$\begin{aligned}E(\bar y)&=\frac1n\sum_{i=1}^{N}E(Z_i)\,y_i\\[6pt]&=\frac1n\sum_{i=1}^{N}\frac nN\,y_i\\[6pt]&=\frac1N\sum_{i=1}^{N}y_i=\bar y_{\mathcal U}\end{aligned}$$
+
+En la primera línea, la esperanza entra en la suma y los $y_i$ salen por ser constantes. En la segunda se pone el resultado del paso 2. En la tercera, las $n$ se cancelan. **Queda probado (a).**
+
+:::usa esperanza
+La esperanza de una suma es la suma de las esperanzas, sean o no independientes.
+
+$$E(aX+bY)=aE(X)+bE(Y)$$
+:::
+
+:::casas 
+$$\tfrac12\cdot\tfrac12(2+4+6+8)=5$$
+:::
+
+### 4. La varianza de una indicadora
+Como $0^2=0$ y $1^2=1$, elevar al cuadrado no cambia nada: $Z_i^2=Z_i$. Entonces:
+
+$$\begin{aligned}V(Z_i)&=E(Z_i^2)-[E(Z_i)]^2\\[6pt]&=\frac nN-\Bigl(\frac nN\Bigr)^2\\[6pt]&=\frac nN\Bigl(1-\frac nN\Bigr)\end{aligned}$$
+
+:::usa varianzas
+$$V(X)=E(X^2)-[E(X)]^2$$
+:::
+
+:::casas 
+$$V(Z_A)=\tfrac12\cdot\tfrac12=\tfrac14$$
+:::
+
+### 5. La covarianza entre dos indicadoras
+Toma dos unidades distintas, $i\ne j$. El producto $Z_iZ_j$ vale 1 solo si salen las dos. La primera sale con probabilidad $n/N$ y, si ya salió, a la otra le quedan $n-1$ lugares entre $N-1$ unidades:
+
+$$E(Z_iZ_j)=\frac nN\cdot\frac{n-1}{N-1}$$
+
+Se resta el producto de las esperanzas y se ordena:
+
+$$\begin{aligned}\operatorname{Cov}(Z_i,Z_j)&=\frac nN\cdot\frac{n-1}{N-1}-\Bigl(\frac nN\Bigr)^2\\[6pt]&=\frac nN\cdot\frac{N(n-1)-n(N-1)}{N(N-1)}\\[6pt]&=\frac nN\cdot\frac{-(N-n)}{N(N-1)}\\[6pt]&=-\frac1{N-1}\cdot\frac nN\Bigl(1-\frac nN\Bigr)\end{aligned}$$
+
+Es negativa: si una unidad sale, a la otra le queda menos lugar. Por eso, en el paso que sigue, las parejas entran restando.
+
+:::usa covarianza
+$$\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$$
+:::
+
+:::casas 
+A y B salen juntas en 1 de las 6 parejas.
+
+$$\tfrac16-\tfrac12\cdot\tfrac12=-\tfrac1{12}$$
+
+Con la fórmula:
+
+$$-\tfrac13\cdot\tfrac12\cdot\tfrac12=-\tfrac1{12}$$
+:::
+
+### 6. La varianza de la suma
+La constante $1/n$ sale al cuadrado. Como los $Z_i$ no son independientes, hay que contar también las parejas:
+
+$$\begin{aligned}V(\bar y)&=\frac1{n^2}\,V\Bigl(\sum_{i=1}^{N}Z_iy_i\Bigr)\\[6pt]&=\frac1{n^2}\Bigl[\,\sum_{i=1}^{N}y_i^2\,V(Z_i)\\[6pt]&\qquad+\sum_{i=1}^{N}\sum_{j\ne i}y_iy_j\operatorname{Cov}(Z_i,Z_j)\Bigr]\end{aligned}$$
+
+Se ponen los resultados de los pasos 4 y 5 y se saca el factor común:
+
+$$\begin{aligned}V(\bar y)&=\frac1{n^2}\cdot\frac nN\Bigl(1-\frac nN\Bigr)\\[6pt]&\quad\times\Bigl[\,\sum_{i=1}^{N}y_i^2-\frac1{N-1}\sum_{i=1}^{N}\sum_{j\ne i}y_iy_j\Bigr]\end{aligned}$$
+
+:::usa covarianza
+La varianza de una suma lleva las varianzas y todas las covarianzas.
+
+$$\begin{aligned}V(aX+bY)&=a^2V(X)+b^2V(Y)\\[6pt]&\quad+2ab\operatorname{Cov}(X,Y)\end{aligned}$$
+
+La doble suma cuenta cada pareja dos veces, una por cada orden. Es el 2 de esta regla.
+:::
+
+:::casas 
+Suma de cuadrados: $120$.
+
+Suma de productos de parejas: $280$.
+
+$$120-\tfrac13\cdot280=\tfrac{80}3$$
+:::
+
+### 7. Reconocer a $S^2$ en el corchete
+La suma de todos los productos de parejas es el cuadrado de la suma, menos los cuadrados:
+
+$$\begin{aligned}\sum_{i=1}^{N}\sum_{j\ne i}y_iy_j&=\Bigl(\sum_{i=1}^{N}y_i\Bigr)^2-\sum_{i=1}^{N}y_i^2\\[6pt]&=N^2\bar y_{\mathcal U}^2-\sum_{i=1}^{N}y_i^2\end{aligned}$$
+
+Al ponerla en el corchete y juntar las sumas de cuadrados:
+
+$$\begin{aligned}[\;\cdots]&=\frac{1}{N-1}\Bigl[N\sum_{i=1}^{N}y_i^2-N^2\bar y_{\mathcal U}^2\Bigr]\\[6pt]&=\frac{N}{N-1}\Bigl[\,\sum_{i=1}^{N}y_i^2-N\bar y_{\mathcal U}^2\Bigr]\\[6pt]&=N\,S^2\end{aligned}$$
+
+:::usa varianzas
+La otra forma de escribir $S^2$, que sale al abrir el cuadrado de su definición:
+
+$$(N-1)S^2=\sum_{i=1}^{N}y_i^2-N\bar y_{\mathcal U}^2$$
+:::
+
+:::casas 
+$$N S^2=4\cdot\tfrac{20}3=\tfrac{80}3$$
+
+Es el mismo número del paso 6.
+:::
+
+### 8. Cancelar
+$$\begin{aligned}V(\bar y)&=\frac1{n^2}\cdot\frac nN\Bigl(1-\frac nN\Bigr)\cdot N\,S^2\\[6pt]&=\Bigl(1-\frac nN\Bigr)\frac{S^2}{n}\end{aligned}$$
+
+Se van una $n$ y las dos $N$. **Queda probado (b).**
+
+Mira de dónde salió cada parte. El factor $1-n/N$ viene de las indicadoras: está en su varianza y en su covarianza. El $N-1$ de la covarianza se fue con el de $S^2$. Por eso conviene definir $S^2$ dividiendo entre $N-1$: la fórmula queda limpia.
+
+:::usa fpc
+Solo álgebra.
+:::
+
+:::casas 
+$$\Bigl(1-\tfrac24\Bigr)\cdot\frac{20/3}{2}=\tfrac53$$
+:::
+
+### 9. La varianza de la muestra es insesgada
+Las distancias se miden desde $\bar y$. Conviene pasarlas a $\bar y_{\mathcal U}$, que es fija. Al abrir el cuadrado queda:
+
+$$\begin{aligned}&\sum_{i\in\mathcal S}(y_i-\bar y)^2\\[6pt]&\quad=\sum_{i\in\mathcal S}(y_i-\bar y_{\mathcal U})^2-n(\bar y-\bar y_{\mathcal U})^2\end{aligned}$$
+
+Esperanza del primer término, otra vez con indicadoras:
+
+$$\begin{aligned}&E\Bigl[\,\sum_{i=1}^{N}Z_i(y_i-\bar y_{\mathcal U})^2\Bigr]\\[6pt]&\quad=\frac nN\sum_{i=1}^{N}(y_i-\bar y_{\mathcal U})^2\\[6pt]&\quad=\frac nN(N-1)S^2\end{aligned}$$
+
+La del segundo es $n$ veces la varianza de $\bar y$, que ya conoces por (a) y (b):
+
+$$\begin{aligned}n\,E\bigl[(\bar y-\bar y_{\mathcal U})^2\bigr]&=n\,V(\bar y)\\[6pt]&=\Bigl(1-\frac nN\Bigr)S^2\end{aligned}$$
+
+Se restan:
+
+$$\begin{aligned}&\frac{n(N-1)}{N}S^2-\frac{N-n}{N}S^2\\[6pt]&\quad=\frac{nN-n-N+n}{N}S^2\\[6pt]&\quad=(n-1)S^2\end{aligned}$$
+
+Al dividir entre $n-1$ queda $E(s^2)=S^2$. **Queda probado (c).** Si dividieras entre $n$, en promedio saldría corta, por un factor $(n-1)/n$.
+
+:::usa n-1
+Los resultados (a) y (b).
+:::
+
+:::casas 
+Primer término:
+
+$$\tfrac24\cdot3\cdot\tfrac{20}3=10$$
+
+Segundo:
+
+$$2\cdot\tfrac53=\tfrac{10}3$$
+
+La resta, entre $n-1=1$:
+
+$$10-\tfrac{10}3=\tfrac{20}3=S^2$$
+:::
+
+## Comprobarlo a mano
+Un teorema sobre todas las muestras se puede revisar haciendo todas las muestras. En el pueblo de cuatro casas son seis. Tapa la última fila, calcúlala tú y compara.
+
+
+| Muestra | $\bar y$ | $(\bar y-\bar y_{\mathcal U})^2$ | $s^2$ | $\widehat V(\bar y)$ |
+|:--|--:|--:|--:|--:|
+| A y B | 3 | 4 | 2 | 0.5 |
+| A y C | 4 | 1 | 8 | 2 |
+| A y D | 5 | 0 | 18 | 4.5 |
+| B y C | 5 | 0 | 2 | 0.5 |
+| B y D | 6 | 1 | 8 | 2 |
+| C y D | 7 | 4 | 2 | 0.5 |
+| **Promedio** | 5 | $\tfrac53$ | $\tfrac{20}3$ | $\tfrac53$ |
+
+
+- El promedio de las $\bar y$ es 5, igual a $\bar y_{\mathcal U}$. Es (a).
+- El promedio de $(\bar y-\bar y_{\mathcal U})^2$ es la varianza $V(\bar y)$, y da $5/3$, lo que decía la fórmula. Es (b).
+- El promedio de las $s^2$ es $20/3$, igual a $S^2$. Es (c).
+- La última columna promedia $5/3$, aunque va de 0.5 a 4.5. Con dos casas, cada estimación de la varianza es muy inestable. Insesgado no quiere decir preciso.
+
+## Un ejemplo resuelto
+Una universidad ficticia tiene 1200 estudiantes. Sorteas 150 y les preguntas cuántas horas estudian a la semana. El promedio sale 14.2 y la varianza de la muestra, 36. ¿Cuál es el error estándar y el intervalo al 95 %?
+
+**Primero, los símbolos.** $N=1200$, $n=150$, $\bar y=14.2$, $s^2=36$. No tienes $S^2$, así que usas $\widehat V$.
+
+**La corrección.**
+
+$$1-\frac nN=1-\frac{150}{1200}=0.875$$
+
+**La varianza estimada y su raíz.**
+
+$$\begin{aligned}\widehat V(\bar y)&=0.875\cdot\frac{36}{150}=0.21\\[4pt]\operatorname{SE}(\bar y)&=\sqrt{0.21}\approx0.458\end{aligned}$$
+
+**El intervalo.**
+
+$$14.2\pm1.96\cdot0.458\;\approx\;(13.3,\;15.1)$$
+
+:::nota Qué justifica cada línea
+La varianza estimada viene de (b) y (c). El 1.96 no: supone que la montaña de promedios ya parece una campana, y eso es el teorema central del límite, del capítulo 4.
+:::
+
+:::nota Si olvidas la corrección
+El SE saldría 0.49 en vez de 0.46. Con 150 de 1200 se nota poco. Con 600 de 1200 saldría 1.4 veces más grande de lo debido.
+:::
+
+## Problemas
+Van de menos a más, sin figura. Hazlos en papel antes de abrir la solución.
+
+### Completa el paso que falta
+Una población de $N=5$ y una muestra de $n=2$. Para dos unidades distintas:
+
+$$\begin{aligned}\operatorname{Cov}(Z_i,Z_j)&=E(Z_iZ_j)-E(Z_i)E(Z_j)\\[6pt]&=\;\underline{\phantom{MMMM}}\;-\frac25\cdot\frac25\end{aligned}$$
+
+Completa el espacio y da la covarianza.
+
+:::respuesta -0.06
+Sí, −0.06. El espacio era 2/5 por 1/4, que es 1/10.
+:::
+
+:::si 0.06
+El número es ese, pero revisa el signo: ¿1/10 es más o menos que 4/25?
+:::
+
+:::si 0
+Saldría cero si fueran independientes. Aquí, cuando una sale, a la otra le queda un solo lugar.
+:::
+
+:::si 0.1
+Eso es lo que va en el espacio. Falta restar 4/25.
+:::
+
+:::si 0.24
+Esa es la varianza de una indicadora, no la covarianza.
+:::
+
+:::pista
+Si la primera ya salió, ¿cuántos lugares quedan y entre cuántas unidades?
+:::
+
+:::solución
+$$E(Z_iZ_j)=\frac25\cdot\frac14=\frac1{10}$$
+
+$$\operatorname{Cov}(Z_i,Z_j)=\frac1{10}-\frac4{25}=-\frac3{50}=-0.06$$
+
+Con la fórmula del paso 5: $-\tfrac14\cdot\tfrac25\cdot\tfrac35=-\tfrac{6}{100}$.
+:::
+
+### Una población de cinco
+Cinco hogares tienen 1, 3, 3, 5 y 8 personas. Vas a sortear dos. Calcula $S^2$ y luego $V(\bar y)$ con la fórmula. Después haz la lista de las diez muestras y comprueba que da lo mismo.
+
+:::respuesta 2.1
+Sí, 2.1. Ahora haz las diez muestras.
+:::
+
+:::si 3.5
+Te falta la corrección 1 − 2/5.
+:::
+
+:::si 1.68
+Dividiste entre N al calcular S². Aquí va N − 1.
+:::
+
+:::si 2.8
+Falta la corrección, y S² se divide entre N − 1.
+:::
+
+:::si 7
+Eso es S². Falta pasar a la varianza de la media.
+:::
+
+:::si 1.45
+Esa es la raíz. Te pedí la varianza.
+:::
+
+:::pista
+La media es 4. Suma los cinco cuadrados de las distancias y divide entre $N-1$.
+:::
+
+:::solución
+$$S^2=\frac{9+1+1+1+16}{4}=7$$
+
+$$V(\bar y)=\Bigl(1-\frac25\Bigr)\frac72=2.1$$
+
+Las diez medias son 2, 2, 3, 3, 4, 4, 4.5, 5.5, 5.5 y 6.5. Su promedio es 4. Los cuadrados de sus distancias a 4 suman 21, y $21/10=2.1$.
+:::
+
+### Con una sola muestra
+En un distrito de 800 viviendas sorteas 50. El alquiler promedio, en cientos de soles, es 32 y $s^2=180$. Calcula el error estándar y di qué parte de la respuesta cambiaría si el distrito tuviera 80 000 viviendas.
+
+:::respuesta 1.84
+Sí, 1.84, en cientos de soles.
+:::
+
+:::si 1.9
+Olvidaste la corrección. En este distrito cambia poco, pero cambia.
+:::
+
+:::si 3.375
+Esa es la varianza estimada. Falta la raíz.
+:::
+
+:::si 3.6
+Eso es s² entre n. Falta la corrección y la raíz.
+:::
+
+:::si 13.42
+Esa es la desviación de los alquileres, no la de su promedio.
+:::
+
+:::pista
+Lo único que depende de $N$ es la corrección.
+:::
+
+:::solución
+$$\widehat V(\bar y)=\Bigl(1-\frac{50}{800}\Bigr)\frac{180}{50}=3.375$$
+
+$$\operatorname{SE}(\bar y)=\sqrt{3.375}\approx1.84$$
+
+Con 80 000 viviendas la corrección es casi 1 y el SE sube apenas a 1.90. Lo que manda es $n$, no qué parte de la población entrevistaste.
+:::
+
+### Demuestra la covarianza por otro camino
+La suma $Z_1+Z_2+\cdots+Z_N$ vale siempre $n$. Usa solo eso, y la varianza del paso 4, para llegar a la covarianza del paso 5 sin calcular $E(Z_iZ_j)$.
+
+:::pista
+¿Cuánto vale la varianza de una constante? Ahora escríbela como varianza de una suma.
+:::
+
+:::solución
+Una constante no varía. Hay $N$ varianzas y $N(N-1)$ covarianzas, y por simetría todas las covarianzas son iguales:
+
+$$\begin{aligned}0&=V\Bigl(\sum_{i=1}^{N}Z_i\Bigr)\\[6pt]&=N\,V(Z_i)+N(N-1)\operatorname{Cov}(Z_i,Z_j)\end{aligned}$$
+
+Se despeja:
+
+$$\begin{aligned}\operatorname{Cov}(Z_i,Z_j)&=-\frac{V(Z_i)}{N-1}\\[6pt]&=-\frac1{N-1}\cdot\frac nN\Bigl(1-\frac nN\Bigr)\end{aligned}$$
+:::
+
+### Demuestra el caso de una proporción
+Cada $y_i$ vale 1 si la persona responde que sí y 0 si responde que no. La media de la población es entonces una proporción, $p$. Demuestra que:
+
+$$S^2=\frac{N}{N-1}\,p(1-p)$$
+
+y deduce la varianza de la proporción muestral $\hat p$.
+
+:::pista
+Usa la otra forma de $S^2$ del paso 7. Con ceros y unos, ¿cuánto es $y_i^2$?
+:::
+
+:::solución
+Como $y_i^2=y_i$, la suma de los cuadrados es $Np$. Entonces:
+
+$$(N-1)S^2=Np-Np^2=Np(1-p)$$
+
+Al dividir entre $N-1$ sale lo pedido. En el teorema:
+
+$$\begin{aligned}V(\hat p)&=\Bigl(1-\frac nN\Bigr)\frac1n\cdot\frac{N}{N-1}\,p(1-p)\\[6pt]&=\frac{N-n}{N-1}\cdot\frac{p(1-p)}{n}\end{aligned}$$
+
+Si $N$ es enorme queda $p(1-p)/n$, la fórmula de las fichas técnicas.
+:::
+
+### Reto: dos medias a la vez
+En la misma muestra mides dos cosas por hogar, $x_i$ e $y_i$. Demuestra que:
+
+$$\operatorname{Cov}(\bar x,\bar y)=\Bigl(1-\frac nN\Bigr)\frac{S_{xy}}{n}$$
+
+$$S_{xy}=\frac1{N-1}\sum_{i=1}^{N}(x_i-\bar x_{\mathcal U})(y_i-\bar y_{\mathcal U})$$
+
+:::pista
+Puedes repetir los pasos 6 a 8 con $x_iy_j$. O define $u_i=x_i+y_i$ y aplica a $u$ el teorema que ya probaste.
+:::
+
+:::solución
+El camino corto: sea $u_i=x_i+y_i$, así que $\bar u=\bar x+\bar y$. Al abrir el cuadrado en la definición de varianza:
+
+$$S_u^2=S_x^2+S_y^2+2S_{xy}$$
+
+Por el teorema:
+
+$$V(\bar u)=\Bigl(1-\frac nN\Bigr)\frac{S_x^2+S_y^2+2S_{xy}}{n}$$
+
+Por la regla de la suma:
+
+$$V(\bar u)=V(\bar x)+V(\bar y)+2\operatorname{Cov}(\bar x,\bar y)$$
+
+Se igualan. $V(\bar x)$ y $V(\bar y)$ se cancelan con sus partes, y lo que queda es lo pedido. Este resultado es la base para estudiar una razón, como el gasto por persona.
+:::
+
+## Cuándo no vale
+- **Si sorteaste manzanas, aulas o escuelas enteras.** Los vecinos se parecen y el error real es mayor. Ahí entra el [[deff|efecto de diseño]].
+- **Si los pesos son distintos.** La fórmula cambia: ve [[desiguales|el costo de pesos desiguales]].
+- **Si nadie sorteó.** En un panel de voluntarios la cuenta sale, pero no dice qué tan lejos estás del valor real.
+- **Si muchos no contestaron.** El error estándar no ve ese sesgo: solo mide el azar del sorteo.
+- **Con muestras muy chicas,** el error estándar se calcula igual, pero el 1.96 del intervalo se queda corto. Ve [[t-no-z|por qué t y no z]].
+
+## En R
+```r
+y <- c(12, 9, 15, 20, 14)   # tus datos
+N <- 1200                   # tamaño de la población
+n <- length(y)
+
+ee <- sqrt((1 - n / N) * var(y) / n)
+ee   # 1.8128
+```
+
+El mismo resultado con `survey`, que ya sabe de diseños más complicados:
+
+```r
+library(survey)
+d <- svydesign(ids = ~1, fpc = ~N, data = data.frame(y, N))
+svymean(~y, d)
+```
+
+## Para el informe
+"El gasto promedio es de 14.2 soles al día, con un error estándar de 0.46 (muestra aleatoria simple de 150 hogares entre 1200)."
+
+Di siempre cómo se eligió la muestra. Un error estándar sin su diseño no se puede interpretar.
+
+## De vuelta a Lohr
+Con esto puedes abrir el libro. Esta ficha prepara la lectura y no la reemplaza: ahí están los ejemplos con datos reales, los casos que aquí no aparecen y los ejercicios.
+
+- @lohr(2.2) y @lohr(2.3): el marco del muestreo probabilístico y la muestra aleatoria simple.
+- @lohr(2.9): la teoría de la aleatorización para este diseño. Lleva asterisco porque pide más probabilidad que el resto del capítulo. Compara su demostración con la tuya.
+- @lohr(2.5): los intervalos de confianza.
+- @lohr(2.13): los ejercicios del capítulo.
+
+Si algo del paso 2 o del 5 no te salió, pasa antes por @lohr(A.1) y @lohr(A.2).
+
+## Explícalo sin mirar
+1. Qué es aleatorio y qué es fijo cuando se escribe $\bar y=\frac1n\sum Z_iy_i$.
+1. Por qué (a) no necesita independencia y (b) sí tiene que contar las covarianzas.
+1. Por qué dos indicadoras tienen covarianza negativa.
+1. De dónde sale el factor $1-n/N$ y cuándo se puede olvidar.
+1. Por qué $s^2$ divide entre $n-1$.
+1. La diferencia entre $V(\bar y)$, $\widehat V(\bar y)$ y $\operatorname{SE}(\bar y)$.

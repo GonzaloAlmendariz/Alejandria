@@ -1,0 +1,61 @@
+== Ejercicios con números que cambian
+c01-esperanza-01   8 de 8
+c01-n1-02          7 de 7
+c01-ee-03          60 de 60
+c03-cuadro-08      126 de 126
+c03-bayes-09       8 de 8
+c03-muestra-10     11 de 11
+c02-pesos-11       36 de 36
+c02-deff-12        64 de 64
+c04-sesgo-14       17 de 17
+c05-area-16        30 de 30
+c06-proy-17        5 de 5
+c07-minimo-18      6 de 6
+c08-omitida-19     25 de 25
+c09-did-20         15 de 15
+Fallas: 0 de 418 
+
+== c01-ic-04 (34 %, 31 a 37)
+intervalo: 31 37 
+cobertura del método: 0.952 
+réplicas dentro de un intervalo dado: 0.834  teoría: 0.834 
+ancho con 4n / ancho con n: 0.5   valor p si la real es 40 %: 0.00015 
+
+== c01-tamano-05
+1e+05 EE exacto en puntos: 1.435 
+2.5e+07 EE exacto en puntos: 1.443 
+
+== c01-codigo-06
+solución pasa: TRUE 
+sin-correccion       falla 3 de 4
+entre-n              falla 3 de 4
+correccion-sin-raiz  falla 2 de 4
+
+== c01-boot-07
+órdenes: 5040 | se pueden leer: 2520 | pasan con un juego de datos: 20 | con tres: 3 | y se repiten igual: 2 
+   1 2 3 4 5 6 7  
+   2 1 3 4 5 6 7  
+   2 3 4 5 6 1 7 (la semilla llega tarde) 
+con la línea que sobra, sd = 0 
+
+== c02-salida-13
+> svymean(~gasto, simple)
+       mean     SE
+gasto 23.08 0.2767
+
+> svymean(~gasto, por_manzanas, deff = "replace")
+          mean       SE   DEff
+gasto 23.07950  0.60441 4.7714
+El error estándar pasa de 0.28 a 0.60 soles: 2.2 veces más. El efecto de diseño es 4.8, así que tus 600 entrevistas valen lo que unas 126 por sorteo simple. 
+
+== c04-antes-15
+taller sin efecto; p < 0.001 en 1 de las simulaciones
+
+== c10-metodo-21 (efecto verdadero: 2)
+rd : directa 5 | clave 2.01
+iv : directa 3.07 | clave 2
+dd : directa 5 | antes_despues 3.5 | clave 2
+ma : directa 3.04 | clave 2
+
+== Los nueve ejercicios del plan
+los nueve coinciden

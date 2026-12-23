@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+.qa/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+# El avance de estudio nunca va al repo
+avance*.jsonl
+verificacion/.hechas
+__pycache__/

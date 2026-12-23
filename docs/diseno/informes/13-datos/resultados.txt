@@ -1,0 +1,74 @@
+
+### 0. Contraste con las cifras oficiales
+mesas en el archivo 86488 | electores hábiles 25287954 | votos 8835653 8791696
+
+### 1. Jesús María: la media de la muestra
+N=364 media=73.90 S=10.26
+n=30: EE fórmula 1.794, sin corrección 1.873, 20 000 muestras 1.805
+n=120: EE fórmula 0.767, sin corrección 0.936, 20 000 muestras 0.762
+
+### 2. Conteo rápido: MAS, estratos y locales enteros
+p=50.125  mesas=86253 locales=11870 mesas por local=7.27
+  900 mesas al azar: EE 0.72 puntos; acierta quién ganó 57 de 100
+  900 repartidas por departamento: EE 0.40 puntos; acierta quién ganó 62 de 100
+  900 con Neyman: EE 0.39 puntos; acierta quién ganó 62 de 100
+  124 locales enteros: EE 2.57 puntos; acierta quién ganó 52 de 100
+  simulado azar: 0.71 puntos
+  simulado estratos: 0.39 puntos
+  simulado locales: 2.58 puntos
+si fueran votantes sueltos: 0.117; efecto de diseño 38.2 con 204 votos por mesa; rho 0.183
+  mesas para que el IC95 excluya 50 % (azar): 49,614
+  mesas para que el IC95 excluya 50 % (estratos): 25,409
+correlación intraclase del % entre mesas del mismo local 0.961
+
+### 3. Dos condicionales
+              P(C|dep)  P(dep)  P(dep|C)
+DEPARTAMENTO                            
+LIMA              35.4    35.2      24.8
+PUNO              89.3     4.1       7.3
+CUSCO             83.2     4.2       6.9
+PIURA             39.9     5.5       4.4
+Bayes Puno 7.31
+
+### 4. Dos vueltas, las mismas mesas: proyección y falacia ecológica
+mesas 75712 R2 0.915 ortogonalidad 1e-15
+{'fp': np.float64(-0.2), 'perulibre': np.float64(1.18), 'ap': np.float64(0.89), 'app': np.float64(0.36), 'avpais': np.float64(-0.17), 'dd': np.float64(1.1), 'fa': np.float64(1.19), 'jpp': np.float64(1.18), 'sp': np.float64(0.86), 'morado': np.float64(0.02), 'pnp': np.float64(0.83), 'ppc': np.float64(-0.59), 'pps': np.float64(0.43), 'pp': np.float64(0.79), 'runa': np.float64(1.36), 'rp': np.float64(0.09), 'upp': np.float64(1.19), 'vn': np.float64(0.16), 'blanco o nulo': np.float64(0.44), 'ausente': np.float64(0.07)}
+fuera de 0 a 1: 9 de 20
+
+### 5. Variable omitida
+corta -0.4276 larga -0.1162 | sesgo -0.3114 = -25.002 x 0.01246 = -0.3114
+
+### 6. ENDES 2017: internet en el hogar
+hogares 36595 con peso cero 2496 conglomerados 3175
+sin pesos 18.27 %
+estratos área x región: 28.31 % EE 0.68 deff 7.8 n efectivo 4,393
+sin estratos: 28.31 % EE 0.85 deff 12.1 n efectivo 2,822
+efecto de los pesos (Kish) 3.20; ingenuo EE 0.24
+bootstrap de conglomerados 0.69; jackknife 0.68
+urbano 36.4 %
+rural 1.5 %
+contraste: anemia en mujeres de 15 a 49 años 21.04 % (EE 0.42, n 34096); el INEI publicó 21,0 %
+
+### 7. ENDES 2017: componentes principales de 16 bienes
+primer componente 31.3 % de la varianza; correlación con el índice de bienestar oficial 0.878
+
+### 8. PROGRESA 1997-1998, niños de hogares pobres
+            n  aldeas  matricula
+year t                          
+97   0  11774     185     0.8152
+     1  19148     320     0.8227
+98   0  10423     185     0.8076
+     1  17027     320     0.8465
+antes: 0.75 puntos, EE simple 0.45, por aldea 0.91
+1998: 3.88 puntos, EE simple 0.46, por aldea 1.04
+dif en dif: 3.13 puntos, EE simple 0.65, por aldea 0.65
+
+### 9. Ser Pilo Paga: discontinuidad borrosa
+n 23132
+ventana 5: beca 61.2, matrícula 28.7, cociente 47.0
+ventana 10: beca 62.6, matrícula 25.5, cociente 40.7
+ventana 20: beca 62.0, matrícula 27.6, cociente 44.5
+rdrobust [[0.434, 0.445, 0.445]] [[0.034, 0.034, 0.04]] ventana 9.04
+
+### 10. NSW con sorteo y con la CPS como grupo de comparación
+sorteo 1794 (EE 671); contra CPS -8498

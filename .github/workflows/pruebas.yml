@@ -1,0 +1,26 @@
+# Revisa cada cambio: tipos, contenido, avance, diseño y las cuentas de cada ficha. No publica nada.
+name: Pruebas
+on:
+  pull_request:
+  push:
+permissions:
+  contents: read
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run cuentas
+      - run: npm run build

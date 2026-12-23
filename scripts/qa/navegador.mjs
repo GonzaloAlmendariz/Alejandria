@@ -1,0 +1,86 @@
+// Recorre la app en Chromium: cada ficha escrita, cada capítulo, en escritorio y teléfono, de día y de noche.
+// Toca todos los botones y mandos de cada figura y responde los problemas. Falla si hay un error en consola,
+// si la página se desborda, si una fórmula se sale o si una respuesta correcta no se acepta.
+// Uso: npm run qa:navegador  |  node scripts/qa/navegador.mjs --solo=cap01 (o el id de una ficha)
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import os from "node:os";
+import path from "node:path";
+import { todo } from "../contenido.mjs";
+
+const { chromium } = createRequire(import.meta.url)("playwright");
+const raiz = path.resolve(import.meta.dirname, "../.."), port = 5390, url = `http://127.0.0.1:${port}/`;
+const solo = process.argv.find((a) => a.startsWith("--solo="))?.slice(7), fotos = process.argv.find((a) => a.startsWith("--fotos="))?.slice(8);
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-qa-"));
+const sirve = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview"], { cwd: raiz, env: { ...process.env, PORT: String(port), ALEJANDRIA_CARPETA: path.join(tmp, "c"), ALEJANDRIA_ESPEJO: path.join(tmp, "e") }, stdio: ["ignore", "ignore", "inherit"] });
+const fallas = [], falla = (donde, que) => { fallas.push(`${donde}: ${que}`); console.log(`  FALLA ${donde}: ${que}`); };
+const { fichas, capitulos, guias } = todo(raiz);
+const van = fichas.filter((f) => !solo || f.id === solo || solo === `cap${String(f.cap).padStart(2, "0")}`);
+
+async function pagina(b, op) {
+  const c = await b.newContext({ reducedMotion: "reduce", ...op }), p = await c.newPage();
+  p.setDefaultTimeout(8000);
+  p.donde = "";
+  p.on("console", (m) => { if (m.type() === "error") falla(p.donde, `consola: ${m.text()}`); });
+  p.on("pageerror", (e) => falla(p.donde, `error: ${e.message}`));
+  return p;
+}
+const abre = async (p, ruta, espera) => { p.donde = ruta; await p.goto(`${url}#${ruta}`); await p.waitForSelector(espera); await p.evaluate(() => document.fonts.ready); };
+async function mide(p) {
+  const r = await p.evaluate(() => {
+    const ancho = document.documentElement.clientWidth, fuera = [];
+    if (document.documentElement.scrollWidth > ancho + 1) fuera.push(`se desborda ${document.documentElement.scrollWidth - ancho}px`);
+    for (const e of document.querySelectorAll("main button:not(.termino), main a, main input")) { const c = e.getBoundingClientRect(); if (c.width && c.height && (c.height < 24 || c.width < 24)) fuera.push(`control chico: ${e.textContent.slice(0, 30)} ${Math.round(c.width)}x${Math.round(c.height)}`); }
+    for (const t of document.querySelectorAll(".lienzo text")) { const c = t.getBoundingClientRect(), s = t.ownerSVGElement.getBoundingClientRect(); if (c.width && (c.left < s.left - 6 || c.right > s.right + 6)) fuera.push(`letrero cortado en la figura: ${t.textContent}`); }
+    for (const h of document.querySelectorAll(".katex-error")) fuera.push(`fórmula rota: ${h.textContent}`);
+    return fuera;
+  });
+  r.forEach((x) => falla(p.donde, x));
+}
+async function mueve(p) {
+  for (const f of await p.$$("[data-figura]")) {
+    const nombre = await f.getAttribute("data-figura");
+    await p.waitForFunction((e) => e.childElementCount > 0, f).catch(() => falla(p.donde, `la figura ${nombre} no se dibujó`));
+    for (const m of await f.$$("input[type=range]")) for (const k of ["min", "max", "medio"]) await m.evaluate((e, k) => { e.value = k === "medio" ? (Number(e.min) + Number(e.max)) / 2 : e[k]; e.dispatchEvent(new Event("input", { bubbles: true })); }, k);
+    const n = await f.$$eval("button", (l) => l.length);
+    for (let i = 0; i < n; i++) await f.evaluate((e, i) => e.querySelectorAll("button")[i]?.click(), i);
+    const t = await f.innerText();
+    if (/NaN|undefined|Infinity|∞/.test(t) || (await f.innerHTML()).includes("NaN")) falla(p.donde, `la figura ${nombre} muestra un valor roto`);
+  }
+}
+
+let b;
+try {
+  for (let i = 0; ; i++) { try { await fetch(url); break; } catch { if (i > 80) throw new Error("no abrió el servidor"); await new Promise((s) => setTimeout(s, 100)); } }
+  b = await chromium.launch();
+  const trabajos = van.map((f) => async (p, tel) => {
+    await abre(p, `/ficha/${f.id}`, `[data-ficha="${f.id}"]`);
+    await mueve(p);
+    await mide(p);
+    if (fotos) await p.screenshot({ path: path.join(fotos, `${f.id}-${tel ? "tel" : "esc"}.png`), fullPage: true });
+    if (tel) return;
+    const ps = f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [];
+    for (const [i, x] of ps.entries()) {
+      const li = p.locator("#s-problemas .pro > li").nth(i);
+      if (x.respuesta) { await li.locator("input").fill(String(x.respuesta.valor)); await li.locator("form button").click(); if ((await li.locator(".dicho b").innerText()) !== "Bien") falla(p.donde, `no acepta la respuesta de "${x.titulo}"`); }
+      if (x.opciones) { const h = await li.locator(".opciones button").evaluateAll((l, bien) => { const t = document.createElement("div"); t.innerHTML = bien; const k = l.findIndex((e) => e.innerHTML === t.innerHTML); l[k]?.click(); return k; }, x.opciones[0].html); if (h < 0 || (await li.locator(".dicho b").innerText()) !== "Bien") falla(p.donde, `no acepta la opción correcta de "${x.titulo}"`); }
+      await li.getByText("Ver la solución").click();
+    }
+    await p.locator(".modo button").nth(1).click();
+    for (let k = 0; k < 10; k++) { const op = p.locator("[data-modo=estudiar] .opciones button:not([disabled])"); if (k === 0 && (await op.count())) await op.first().click(); await mide(p); const s = p.locator("[data-modo=estudiar] .b:not(.dos)", { hasText: "Seguir:" }); if (!(await s.count())) break; await s.click(); }
+  });
+  for (const c of capitulos.filter((c) => !solo || solo === `cap${String(c.n).padStart(2, "0")}`)) trabajos.push(async (p) => { await abre(p, `/capitulo/${c.n}`, `[data-capitulo="${c.n}"]`); await mueve(p); await mide(p); });
+  if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", ...guias.map((g) => `/guia/${g.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });
+  const cola = trabajos.flatMap((t) => [[t, false], [t, true]]);
+  await Promise.all([...Array(Math.min(4, os.cpus().length))].map(async () => {
+    const esc = await pagina(b, { viewport: { width: 1440, height: 932 } }), tel = await pagina(b, { viewport: { width: 390, height: 844 }, colorScheme: "dark", hasTouch: true });
+    for (let t; (t = cola.shift()); ) { const p = t[1] ? tel : esc; try { await t[0](p, t[1]); } catch (e) { falla(p.donde, e.message.split("\n")[0]); } }
+  }));
+  console.log(`${van.length} fichas, ${trabajos.length} pantallas por dos aparatos: ${fallas.length ? `${fallas.length} fallas` : "sin fallas"}`);
+} finally {
+  await b?.close();
+  sirve.kill();
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+process.exitCode = fallas.length ? 1 : 0;

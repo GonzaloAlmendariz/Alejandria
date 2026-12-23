@@ -1,0 +1,63 @@
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
+import "@fontsource-variable/schibsted-grotesk/index.css";
+import "katex/dist/katex.min.css";
+import "./estilos/variables.css";
+import "./estilos/app.css";
+import { Component, StrictMode, useEffect, useState, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import { inicia, useAvance } from "./avance/almacen";
+import { Buscador } from "./buscador/Buscador";
+import { CAPITULOS, guias, porId } from "./catalogo";
+import { VistaBreve } from "./comun/piezas";
+import { Capitulo } from "./pantallas/Capitulo";
+import { Ficha } from "./pantallas/Ficha";
+import { Indice } from "./pantallas/Indice";
+import { Portada } from "./pantallas/Portada";
+import { Ajustes, Guia, Repaso } from "./pantallas/Varias";
+
+const oscuro = matchMedia("(prefers-color-scheme: dark)");
+function luz() {
+  let t = "sistema";
+  try { t = localStorage.getItem("alejandria-tema") ?? t; } catch { /* sin almacenamiento */ }
+  const d = document.documentElement.dataset;
+  if (t === "sistema") { if (oscuro.matches) d.theme = "dark"; else delete d.theme; } else d.theme = t;
+}
+luz();
+oscuro.addEventListener("change", luz);
+addEventListener("tema", luz);
+
+const ruta = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+const MENU = [["", "Portada"], ["indice", "Índice"], ["repaso", "Repaso"], ["ajustes", "Ajustes"]] as const;
+
+function App() {
+  const [r, pon] = useState(ruta), [busca, ponBusca] = useState(false), a = useAvance();
+  useEffect(() => { const f = () => { pon(ruta()); scrollTo(0, 0); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => { const escribe = (e.target as Element).matches?.("input,textarea,select"); if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !escribe)) { e.preventDefault(); ponBusca(true); } };
+    addEventListener("keydown", f);
+    return () => removeEventListener("keydown", f);
+  }, []);
+  const [p = "", x = ""] = r;
+  const titulo = p === "ficha" ? porId.get(x)?.titulo : p === "capitulo" ? CAPITULOS[Number(x) - 1]?.titulo : p === "guia" ? guias.find((g) => g.id === x)?.titulo : MENU.find(([k]) => k === p && k)?.[1];
+  useEffect(() => { document.title = titulo ? `${titulo}, Alejandría` : "Alejandría"; }, [titulo]);
+  return <>
+    <header className="cab"><div>
+      <a className="marca" href="#/" style={{ color: "inherit", textDecoration: "none" }}><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="var(--tinta)" /><polygon points="10.2,3.5 19.8,3.5 26.5,10.2 26.5,19.800 19.8,26.5 10.2,26.5 3.5,19.8 3.5,10.2" fill="var(--papel)" /><circle cx="15" cy="15" r="6" fill="var(--tinta)" /></svg>Alejandría</a>
+      <nav className="nav" aria-label="Pantallas">{MENU.map(([k, t]) => <a key={k} href={`#/${k}`} aria-current={p === k ? "page" : undefined}>{t}</a>)}</nav>
+      <button type="button" className="buscar-b" onClick={() => ponBusca(true)}>Buscar <kbd>{/Mac/.test(navigator.userAgent) ? "Cmd K" : "Ctrl K"}</kbd></button>
+    </div></header>
+    <main>{p === "ficha" ? <Ficha id={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={() => ponBusca(true)} />}</main>
+    {a.problema && <p className="aviso-guardado" role="status">Tu avance está a salvo en este navegador, pero no se pudo copiar a la carpeta. {a.problema}</p>}
+    <Buscador abierto={busca} cierra={() => ponBusca(false)} /><VistaBreve />
+  </>;
+}
+
+class Red extends Component<{ children: ReactNode }, { error?: Error }> {
+  override state: { error?: Error } = {};
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  override render() { return this.state.error ? <div className="banda"><h1>Algo falló</h1><p className="leer">Tu avance no se pierde. Vuelve a cargar la página. Detalle: {this.state.error.message}</p></div> : this.props.children; }
+}
+
+void inicia();
+createRoot(document.getElementById("raiz")!).render(<StrictMode><Red><App /></Red></StrictMode>);

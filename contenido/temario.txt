@@ -1,0 +1,151 @@
+# id|cap|C completa, B breve|titulo|necesita|se deduce mejor con (no obliga)
+poblacion|1|B|Población y muestra||
+sumatorias|1|B|Leer una suma||poblacion
+sorteado|1|B|Sorteado o no|poblacion|
+contar-muestras|1|B|Contar muestras|sorteado|
+esperanza|1|C|Esperanza|poblacion,sumatorias|sorteado,contar-muestras
+varianzas|1|C|Cuatro varianzas|esperanza|
+n-1|1|C|Por qué n − 1|varianzas|
+covarianza|1|C|Covarianza|varianzas|
+fpc|1|C|De dónde sale 1 − n/N|sorteado,varianzas,covarianza|
+error-estandar|1|C|Error estándar|varianzas|fpc,n-1
+intervalo|1|B|Intervalo de confianza|error-estandar|
+cuanta-gente|1|B|Cuánta gente para un margen|intervalo|
+peso-idea|1|B|El peso, la idea|sorteado|
+condicional|2|C|Condicional y Bayes||
+independencia|2|B|Independencia|condicional|
+promedio-grupo|2|C|Promedio dentro de un grupo|esperanza,condicional|
+entre-dentro|2|C|Entre grupos y dentro de grupos|varianzas,promedio-grupo|
+contrafactual|3|C|Contrafactual|poblacion|
+sesgo-seleccion|3|C|Sesgo de selección|contrafactual,promedio-grupo|
+sorteo|3|C|Por qué funciona el sorteo|sesgo-seleccion,error-estandar|independencia
+dos-sorteos|3|C|Los dos sorteos|sorteo|peso-idea
+causas|3|C|Dibujar las causas|sesgo-seleccion|
+ofrecido|3|C|Lo ofrecido y lo recibido|sorteo|
+derrames|3|B|Derrames|sorteo|
+perdidos|3|B|Casos perdidos|sorteo|
+otro-lugar|3|B|¿Serviría en otro lugar?|dos-sorteos|
+se-puede-sortear|3|B|¿Se puede sortear esto?|sorteo|
+valor-p|4|C|Valor p, barajando ocho hogares|error-estandar|contrafactual
+lista-valores|4|C|El intervalo como lista de valores|valor-p,intervalo|
+limite-central|4|B|Grandes números y límite central|error-estandar|
+poder|4|C|Dos errores, poder y exageración|valor-p|
+tamano|4|C|Tamaño de muestra|poder,cuanta-gente|deff
+emd|4|B|Efecto mínimo detectable|sorteo,tamano|
+no-es-no|4|B|No significativo no es «no hay»|poder|
+muchas|4|B|Muchas comparaciones|valor-p|
+t-no-z|4|B|Por qué t y no z|intervalo|
+boot-no|4|B|Bootstrap: cuándo no|error-estandar|
+ji|4|B|Chi cuadrado|valor-p|
+verosimilitud|4|C|Verosimilitud, la idea|condicional|
+inclusion|5|C|Probabilidad de inclusión|peso-idea|
+peso|5|C|Peso|inclusion|
+horvitz|5|B|Horvitz-Thompson|peso,esperanza|
+estratos|5|C|Estratos|error-estandar,entre-dentro|
+reparto|5|B|Repartir la muestra|estratos|lagrange
+desiguales|5|B|El costo de pesos desiguales|peso,error-estandar|
+sistematico|5|B|Muestreo sistemático|inclusion|estratos
+razon|5|B|Razón|covarianza,error-estandar|
+conglomerados|6|B|Conglomerados|error-estandar,peso|
+icc|6|C|Correlación intraclase|conglomerados,entre-dentro|
+deff|6|C|Efecto de diseño|icc|
+cuantos-manzana|6|B|Cuántos por manzana|deff|optimo-manzana
+dos-etapas|6|C|Dos etapas y tamaño proporcional|conglomerados,inclusion,horvitz|
+cubo|6|C|Método del cubo|horvitz,estratos|nucleo
+sortear-manzanas|6|B|Sortear un programa por manzanas|emd,deff|
+ultimo|7|C|El conglomerado último|dos-etapas,deff|
+replicas|7|C|Réplicas|ultimo,boot-no|
+rao-scott|7|C|Rao-Scott en aulas|ji,deff|
+subgrupos|7|B|Subgrupos sin borrar casos|ultimo,razon|
+publicable|7|B|Cuándo un dato se publica|ultimo|
+ficha-tecnica|7|B|Leer una ficha técnica|deff,ultimo|
+no-responde|8|C|Cuándo sesga no contestar|peso,promedio-grupo|
+calibracion|8|C|Calibración|no-responde,estratos|lagrange
+varias-aulas|8|C|Un alumno en varias aulas|dos-etapas,peso|
+recorte|8|B|Recortar pesos|calibracion,desiguales|
+segunda-visita|8|B|La segunda visita|no-responde|
+error-total|9|C|El mapa del error total|error-estandar,no-responde|
+sesgo-varianza|9|C|Sesgo contra varianza|esperanza,varianzas|
+fiabilidad|9|C|Fiabilidad|covarianza,entre-dentro|
+validez|9|B|Validez de un índice|fiabilidad|
+modo|9|B|Modo y encuestador|error-total|icc
+sensible|9|B|Preguntas sensibles|sorteo,error-total|
+mal-elegidos|10|C|Muchos datos mal elegidos|covarianza,no-responde,sesgo-varianza|
+combinar|10|C|Combinar con una muestra sorteada|mal-elegidos,calibracion|
+cuotas|10|B|Cuotas|mal-elegidos,estratos|
+referidos|10|B|Redes de referidos|inclusion,mal-elegidos|
+recta|11|C|La regresión como promedio condicional|promedio-grupo,covarianza|
+residuos|11|C|Controlar es comparar residuos|recta|proyeccion
+omitida|11|C|Variable omitida|residuos|causas
+malos|11|C|Malos controles|omitida,causas|
+coeficiente|11|B|Qué coeficiente se puede leer|malos|
+robusto|11|C|Error robusto|recta,error-estandar|
+interaccion|11|B|Interacción|residuos|parcial
+log|11|B|Logaritmo y porcentaje|recta|
+agrupados|12|C|Errores por conglomerado|robusto,deff|ultimo
+pesos-regresion|12|C|Pesos en una regresión|recta,peso|
+si-no|12|C|Sí o no como respuesta|recta,log|
+likert|12|C|Respuestas ordenadas, tipo Likert|si-no|
+multinivel|12|C|Multinivel|agrupados,entre-dentro|
+tabla|12|B|Leer una tabla publicada|agrupados,coeficiente|
+areas|12|B|Áreas pequeñas|multinivel|calibracion
+did|13|C|Dos grupos, dos momentos|sesgo-seleccion,interaccion|
+panel|13|B|Panel y efectos fijos|residuos,entre-dentro|
+paralelas|13|C|Tendencias paralelas|did|
+eventos|13|C|Estudio de eventos|paralelas|
+prohibidas|13|C|Comparaciones prohibidas|panel,eventos|
+sintetico|13|C|Control sintético|paralelas|
+aguanta|13|B|Cuánto aguanta el resultado|eventos|
+metodos|14|C|Qué supone cada método|sorteo,causas|did
+rd|14|C|Regresión discontinua|recta,sorteo|
+filtraciones|14|B|Corte con filtraciones|rd,ofrecido|
+iv|14|C|Variable instrumental|ofrecido,omitida|
+debil|14|B|Instrumento débil|iv|
+emparejar|14|C|Emparejar y ponderar|sorteo,omitida,si-no|
+mita|14|B|La mita como frontera|rd|
+dos-maneras|15|C|Tu base, vista de dos maneras||
+combinacion|15|C|Combinación lineal|dos-maneras|
+matriz|15|C|Matriz como transformación|combinacion|
+producto|15|B|Producto de matrices|matriz|
+determinante|15|B|Determinante|matriz|
+punto|16|C|Producto punto y ángulo|dos-maneras|covarianza
+perpendicular|16|B|Perpendicular|punto|
+proyeccion|16|C|Proyección|perpendicular,combinacion|
+rango|16|C|Independencia y rango|combinacion|determinante
+sistemas|16|C|Sistemas de ecuaciones|matriz|calibracion
+inversa|16|B|Inversa|sistemas,producto|determinante
+nucleo|16|C|Núcleo, o el cubo de las muestras|sistemas|cubo
+var-combinacion|16|C|Varianza de una combinación|producto,covarianza|
+regresion-sombra|16|B|La regresión como sombra|proyeccion,residuos|inversa
+altura|17|C|Altura y pendiente||
+derivada|17|C|La derivada, de cerca|altura|error-estandar
+reglas|17|B|Las reglas que vas a usar|derivada|
+siguiente|17|C|La siguiente entrevista|derivada,error-estandar|
+minimo|17|C|Derivada y mínimo|derivada,varianzas|
+optimo-manzana|17|C|Cuántas encuestas por manzana|minimo,deff|
+parcial|17|C|Derivada parcial|derivada|interaccion
+dos-mandos|17|B|Mínimos cuadrados con dos mandos|parcial,minimo,recta|
+gradiente|17|B|Gradiente y mapa de curvas|parcial|dos-maneras
+lagrange|17|C|Dos zonas y un presupuesto|gradiente,reparto|
+taylor|17|C|Taylor: recta y parábola|derivada,reglas|
+delta|17|C|Método delta y linealización|taylor,razon|parcial
+pedacitos|18|C|Sumar pedacitos|altura|
+altura-prob|18|C|La altura no es la probabilidad|pedacitos|
+densidad|18|C|Densidad y acumulada|altura-prob,derivada|
+gini|18|C|Lorenz y Gini|pedacitos|
+esperanza-cont|18|B|Esperanza y varianza continuas|densidad,esperanza|
+cambio|18|B|Cambio de variable|densidad,reglas|
+conjunta|18|B|Dos variables a la vez|densidad,parcial|
+propios|19|C|Direcciones que no giran|matriz,inversa|determinante
+componentes|19|C|Componentes principales|propios,proyeccion,var-combinacion|validez
+espectral|19|B|Simétricas y teorema espectral|propios,perpendicular|
+rao-dentro|19|B|Rao-Scott por dentro|propios,rao-scott|
+svd|19|B|SVD|espectral,rango|
+maximo-curva|20|C|El máximo de la curva|verosimilitud,minimo|
+curvatura|20|C|La curvatura es el error estándar|maximo-curva,taylor|
+buen-estimador|20|B|Qué hace bueno a un estimador|sesgo-varianza,limite-central|
+cramer|20|B|Cota de Cramér-Rao|curvatura,covarianza,esperanza-cont|
+tres-pruebas|20|B|Tres pruebas sobre una curva|curvatura,valor-p|
+np|20|B|La mejor prueba|maximo-curva,poder|
+tcl-demo|20|B|Límite central, demostrado|limite-central,taylor,esperanza-cont|
+conjugados|20|B|Bayes completo|verosimilitud,densidad|

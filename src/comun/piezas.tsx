@@ -1,0 +1,36 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import portadas from "../figuras/portadas.json";
+import { CAPITULOS, porId } from "../catalogo";
+
+export const Html = ({ html, clase = "leer", como: E = "div" }: { html: string; clase?: string; como?: "div" | "p" | "span" | "dd" | "dt" | "h3" | "h4" | "b" }) => <E className={clase || undefined} dangerouslySetInnerHTML={{ __html: html }} />;
+export const Portada = ({ n }: { n: number }) => <svg viewBox="0 0 400 283" aria-hidden="true" dangerouslySetInnerHTML={{ __html: portadas[n - 1] }} />;
+export const Boton = ({ children, principal, ...r }: { children: ReactNode; principal?: boolean } & React.ButtonHTMLAttributes<HTMLButtonElement>) => <button type="button" {...r} className={`${principal ? "b" : "b dos"} ${r.className ?? ""}`}>{children}</button>;
+
+export function ve(ruta: string) { location.hash = ruta; }
+export const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const baja = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "start" });
+
+/** Al tocar un término dentro de un texto se abre su idea en una frase, sin salir de la página. */
+export function VistaBreve() {
+  const [id, pon] = useState<string | null>(null), ref = useRef<HTMLDialogElement>(null), f = id ? porId.get(id) : undefined;
+  useEffect(() => {
+    const oye = (e: MouseEvent) => { const t = (e.target as Element).closest<HTMLElement>("[data-termino]"); if (t) pon(t.dataset.termino!); };
+    document.addEventListener("click", oye);
+    return () => document.removeEventListener("click", oye);
+  }, []);
+  useEffect(() => { if (f && !ref.current?.open) ref.current?.showModal(); }, [f]);
+  return <dialog ref={ref} onClose={() => pon(null)} onClick={(e) => { if (e.target === ref.current) ref.current.close(); }} aria-label={f?.titulo}>
+    {f && <div className="vista">
+      <p className="menor">Capítulo {f.cap}, {CAPITULOS[f.cap - 1].titulo}</p>
+      <h3>{f.titulo}</h3>
+      {f.escrita ? <Html html={f.respuesta} /> : <p className="leer">Esta ficha todavía no está escrita.</p>}
+      {f.formula && <Html html={f.formula} clase="ec" />}
+      <div className="fila" style={{ marginTop: 16 }}><Boton principal onClick={() => { ref.current?.close(); ve(`/ficha/${f.id}`); }}>Abrir la ficha</Boton><Boton onClick={() => ref.current?.close()}>Seguir leyendo</Boton></div>
+    </div>}
+  </dialog>;
+}
+
+export function Copiable({ texto, rotulo }: { texto: string; rotulo: string }) {
+  const [dicho, pon] = useState("");
+  return <div className="fila" style={{ alignItems: "center", marginTop: 8 }}><Boton onClick={() => navigator.clipboard.writeText(texto).then(() => pon("Copiado."), () => pon("No se pudo copiar. Selecciónalo y cópialo con el teclado."))}>{rotulo}</Boton><span className="menor" aria-live="polite">{dicho}</span></div>;
+}

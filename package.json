@@ -1,0 +1,54 @@
+{
+  "name": "alejandria",
+  "productName": "Alejandría",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "cuentas": "node verificacion/correr.mjs",
+    "desktop:dev": "node scripts/electron-dev.mjs",
+    "desktop:start": "npm run build && electron .",
+    "desktop:smoke": "npm run build && node scripts/electron-smoke.mjs",
+    "desktop:package": "npm run build && electron-forge package",
+    "desktop:make": "npm run build && electron-forge make",
+    "qa:navegador": "npm run build && node scripts/qa/navegador.mjs",
+    "qa:avance": "node scripts/qa/avance.mjs",
+    "qa:escritorio": "npm run build && node scripts/qa/escritorio.mjs"
+  },
+  "config": {
+    "forge": "./forge.config.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "js-yaml": "^5.6.1",
+    "katex": "^0.19.1",
+    "minisearch": "^7.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.11.2",
+    "@electron-forge/maker-zip": "^7.11.2",
+    "@electron-forge/plugin-fuses": "^7.11.2",
+    "@electron/fuses": "^1.8.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^43.1.1",
+    "markdown-it": "^15.2.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "tar": "^7.5.16",
+    "tmp": "^0.2.7"
+  }
+}

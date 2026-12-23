@@ -1,0 +1,189 @@
+---
+en: expected value
+simbolos: ["E[X]", "E(X)", "μ", E]
+alias: [valor esperado, esperanza matemática, insesgado, estimador insesgado, unbiased, linealidad]
+preguntas: ["¿A qué promedio llegaría si repito muchas veces?", "¿Qué quiere decir que un estimador es insesgado?"]
+respuesta: Es el promedio de todos los resultados posibles, dando a cada uno el peso de su probabilidad.
+formula: 'E(X)=\sum_{x}x\,P(X=x)'
+figura: casas-muestras
+apuesta:
+  p: "En el pueblo de cuatro casas haces las seis muestras posibles de dos y promedias los seis promedios. ¿Qué sale?"
+  o: [El promedio verdadero exacto, Algo cercano al verdadero, Depende de cuánto gaste cada casa]
+  x: "Sale exacto, gasten lo que gasten las casas. Una muestra suelta puede fallar, pero las fallas hacia arriba y hacia abajo se compensan."
+confunde:
+  - [varianzas, "La esperanza dice dónde está el centro de los resultados. La varianza, cuánto se separan de él."]
+  - [limite-central, "Insesgado habla de todas las muestras posibles del mismo tamaño. Los grandes números hablan de una sola muestra que crece."]
+---
+## Notación
+- $X$ | **Una variable aleatoria.** Un número que depende del azar. | el promedio $\bar y$ de la pareja que salga
+- $x$ | **Un valor posible de $X$.** | $3,4,5,6$ o $7$
+- $P(X=x)$ | **La probabilidad de ese valor.** Todas suman 1. | $P(\bar y=5)=\tfrac26$
+- $E(X)$ | **La esperanza.** Un número fijo, aunque $X$ no lo sea. | $5$
+- $a,\;b$ | **Constantes.** No dependen del azar. | $\tfrac12$, un gasto $y_i$
+- $Z_i$ | **La indicadora de inclusión.** Vale 1 si la unidad $i$ salió. | $E(Z_A)=\tfrac12$
+
+## Definición y supuestos
+Si $X$ puede tomar los valores $x_1,x_2,\dots$, su esperanza es
+$$E(X)=\sum_{x}x\,P(X=x)$$
+Es un promedio con pesos. Si todos los resultados pesan igual, es el promedio de siempre.
+
+Un estimador es **insesgado** cuando su esperanza es justo lo que quieres saber. La diferencia $E(\bar y)-\bar y_{\mathcal U}$ es su **sesgo**.
+
+Lo que sigue supone que:
+1. Hay una cantidad finita de resultados. Es lo que pasa al sortear en una población real.
+1. Todas las variables se calculan sobre el mismo sorteo.
+
+No hace falta que las variables sean independientes.
+:::casas
+$$\begin{aligned}E(\bar y)&=3\cdot\tfrac16+4\cdot\tfrac16+5\cdot\tfrac26\\&\quad+6\cdot\tfrac16+7\cdot\tfrac16=5\end{aligned}$$
+:::
+
+## Teorema
+Para dos variables aleatorias $X$ e $Y$ y dos constantes $a$ y $b$:
+### a. La esperanza es lineal
+$$E(aX+bY)=aE(X)+bE(Y)$$
+### b. Una indicadora
+$$E(Z)=P(Z=1)$$
+### c. La media de una muestra aleatoria simple
+$$E(\bar y)=\bar y_{\mathcal U}$$
+
+## Demostración
+La idea es volver al sorteo. Cada muestra posible $\mathcal S$ tiene una probabilidad $P(\mathcal S)$, y una vez que sale, $X$ e $Y$ toman valores concretos, $X(\mathcal S)$ e $Y(\mathcal S)$.
+### 1. Sumar sobre las muestras y no sobre los valores
+$$E(X)=\sum_{\mathcal S}X(\mathcal S)\,P(\mathcal S)$$
+Si varias muestras dan el mismo $x$, sus probabilidades se juntan en $P(X=x)$. Agrupar los términos no cambia la suma.
+:::usa contar-muestras
+Qué muestras existen y cuánto pesa cada una.
+:::
+:::casas
+A y D da 5, y B y C también. En la definición aparecen juntas como $5\cdot\tfrac26$; aquí, como $5\cdot\tfrac16+5\cdot\tfrac16$.
+:::
+### 2. Partir la suma
+$$\begin{aligned}E(aX+bY)&=\sum_{\mathcal S}\bigl[aX(\mathcal S)+bY(\mathcal S)\bigr]P(\mathcal S)\\[6pt]&=a\sum_{\mathcal S}X(\mathcal S)P(\mathcal S)+b\sum_{\mathcal S}Y(\mathcal S)P(\mathcal S)\\[6pt]&=aE(X)+bE(Y)\end{aligned}$$
+Las constantes salen y la suma se separa. En ningún momento hizo falta saber si $X$ e $Y$ se influyen. **Queda probado (a).** Con más de dos variables se repite el argumento.
+:::usa sumatorias
+Una constante sale de la suma y una suma de sumas se puede partir.
+:::
+:::casas
+Sean $X=Z_A$ e $Y=Z_B$. Su suma vale 2 en una pareja, 1 en cuatro y 0 en una:
+$$\tfrac16(2+4+0)=1=\tfrac12+\tfrac12$$
+:::
+### 3. Una variable que vale 0 o 1
+$$E(Z)=1\cdot P(Z=1)+0\cdot P(Z=0)=P(Z=1)$$
+**Queda probado (b).** Por eso una probabilidad se puede tratar como un promedio de ceros y unos.
+:::casas
+La casa A está en 3 de las 6 parejas: $E(Z_A)=\tfrac36$.
+:::
+### 4. El promedio de la muestra
+Escribe $\bar y$ con las indicadoras. Cada $y_i$ es una constante, así que entra (a), y para $E(Z_i)$ entra (b):
+$$\begin{aligned}E(\bar y)&=E\Bigl(\frac1n\sum_{i=1}^{N}Z_iy_i\Bigr)\\[6pt]&=\frac1n\sum_{i=1}^{N}y_i\,E(Z_i)\\[6pt]&=\frac1n\sum_{i=1}^{N}y_i\cdot\frac nN=\bar y_{\mathcal U}\end{aligned}$$
+**Queda probado (c).** El sorteo solo entró por $P(Z_i=1)=n/N$. Cualquier diseño que dé a todos esa misma probabilidad tiene una media insesgada.
+:::usa sorteado
+La media escrita con indicadoras y la probabilidad de salir, n/N.
+:::
+:::casas
+$$\tfrac12\cdot\tfrac12(2+4+6+8)=5$$
+:::
+
+## Un ejemplo resuelto
+Un sorteo municipal reparte vales entre 200 inscritos: 10 vales de 300 soles y 40 de 50 soles. Te inscribes. ¿Cuánto esperas recibir?
+
+**Los valores y sus probabilidades.** 300 con probabilidad $10/200=0.05$; 50 con $40/200=0.2$; 0 con $0.75$.
+$$E(X)=300\cdot0.05+50\cdot0.2+0\cdot0.75=25$$
+**El mismo resultado por otro camino.** Se reparten $10\cdot300+40\cdot50=5000$ soles entre 200 personas: 25 por persona. La esperanza es el promedio de la población de inscritos.
+:::nota Lo que no dice
+Nadie recibe 25 soles. La esperanza no es el resultado más probable, que aquí es 0. Es el promedio de todos los resultados.
+:::
+
+## Problemas
+### Un dado cargado
+Un dado muestra el 6 con probabilidad 0.5 y cada uno de los otros números con 0.1. ¿Cuál es su esperanza?
+:::respuesta 4.5
+Correcto.
+:::
+:::si 3.5
+Esa es la de un dado equilibrado. Aquí el 6 pesa más.
+:::
+:::si 3
+Te falta sumar los otros cinco números: 0.1 × (1 + 2 + 3 + 4 + 5).
+:::
+:::pista
+Multiplica cada número por su probabilidad y suma los seis productos.
+:::
+:::solución
+$0.1(1+2+3+4+5)+0.5\cdot6=1.5+3=4.5$.
+:::
+### Con dependencia y todo
+En una muestra aleatoria simple de 30 entre 120 personas, ¿cuál es la esperanza de $Z_1+Z_2+Z_3$?
+:::respuesta 0.75
+Correcto. No importó que las tres dependan entre sí.
+:::
+:::si 0.25
+Esa es la de una sola persona. Aquí se suman tres.
+:::
+:::si 0.015625
+Multiplicaste las tres probabilidades. Eso sería la probabilidad de que salieran las tres, y solo si fueran independientes.
+:::
+:::pista
+Usa (a) con a = b = 1, y después (b).
+:::
+:::solución
+$3\cdot\tfrac{30}{120}=0.75$. La linealidad no pide independencia.
+:::
+### ¿Está sesgado?
+Entrevistas a 100 hogares sorteados y su promedio sale 3 soles por encima del de la ciudad. ¿Qué puedes decir del método?
+:::opciones
+- Nada todavía: el sesgo se mide sobre todas las muestras posibles :: Correcto. Una muestra puede fallar aunque el método sea insesgado.
+- Está sesgado hacia arriba :: Ese es el error de una muestra. El sesgo es el error promedio de todas.
+- Es insesgado, porque 3 soles es poco :: El tamaño de una falla no dice si el método es insesgado.
+:::
+:::pista
+¿Dónde aparece "una muestra" en la definición de esperanza?
+:::
+:::solución
+Con una sola muestra no se puede juzgar el sesgo. Se demuestra con la teoría, como en el paso 4, o se revisa repitiendo muchas veces.
+:::
+### Pesos que suman uno
+Un colega propone estimar la media con $\hat m=\sum_{i=1}^{n}c_iY_i$, donde las $Y_i$ son los $n$ datos en el orden en que salieron, cada uno con $E(Y_i)=\bar y_{\mathcal U}$. ¿Qué deben cumplir las constantes $c_i$ para que $\hat m$ sea insesgado? Demuéstralo.
+:::pista
+Aplica la linealidad y exige que el resultado sea $\bar y_{\mathcal U}$ sea cual sea ese número.
+:::
+:::solución
+$$E(\hat m)=\sum_{i=1}^{n}c_iE(Y_i)=\bar y_{\mathcal U}\sum_{i=1}^{n}c_i$$
+Es igual a $\bar y_{\mathcal U}$ para cualquier población solo si $\sum c_i=1$. La media usa $c_i=1/n$, pero no es la única. Quedarse con el primer dato, $c_1=1$, también es insesgado. Lo que distingue a la media es que varía menos.
+:::
+### El producto no se parte
+Encuentra en las cuatro casas un ejemplo de que $E(XY)$ puede ser distinto de $E(X)E(Y)$.
+:::pista
+Prueba con las indicadoras de dos casas.
+:::
+:::solución
+Con $X=Z_A$ e $Y=Z_B$, el producto vale 1 solo si salen las dos: $E(Z_AZ_B)=\tfrac16$. En cambio, $E(Z_A)E(Z_B)=\tfrac14$. La diferencia, $-\tfrac1{12}$, es la [[covarianza|covarianza]].
+:::
+
+## Cuándo no vale
+- **La esperanza de una raíz no es la raíz de la esperanza.** Por eso $s^2$ es insesgada y $s$ no. Lo mismo pasa con cocientes y logaritmos.
+- **Insesgado no quiere decir preciso.** Quedarse con el primer entrevistado es insesgado y casi inútil.
+- **Una esperanza no es una predicción para un caso.** Es un promedio sobre muchos.
+
+## En R
+```r
+y <- c(2, 4, 6, 8)
+medias <- combn(y, 2, mean)   # los seis promedios
+medias                        # 3 4 5 5 6 7
+mean(medias) == mean(y)       # TRUE
+```
+
+## Para el informe
+"La media muestral es un estimador insesgado bajo el diseño usado, una muestra aleatoria simple sin reemplazo."
+
+## De vuelta a Lohr
+- @lohr(A.2): variables aleatorias, esperanza y sus propiedades.
+- @lohr(2.2): el sesgo de un estimador, con todas las muestras posibles a la vista.
+- @lohr(2.9): la misma demostración del paso 4, en su notación.
+
+## Explícalo sin mirar
+1. Por qué la esperanza de una indicadora es una probabilidad.
+1. Por qué la linealidad no necesita independencia.
+1. Qué diferencia hay entre el error de una muestra y el sesgo de un método.
+1. Qué parte del sorteo usa la demostración de que la media es insesgada.

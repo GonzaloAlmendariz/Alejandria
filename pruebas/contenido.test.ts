@@ -1,0 +1,79 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { BANCO } from "../src/ejercicios/banco.mjs";
+import { seMuestra, variante } from "../src/ejercicios/variantes";
+import { CUENTAS } from "../src/pantallas/Calculadora";
+// @ts-expect-error módulo de construcción sin tipos
+import { todo } from "../scripts/contenido.mjs";
+import type { Capitulo, Ficha } from "../src/tipos";
+
+const raiz = path.resolve(import.meta.dirname, "..");
+const { temario, fichas, capitulos } = todo(raiz) as { temario: { id: string; cap: number; completa: boolean; necesita: string[]; mejor: string[] }[]; fichas: Ficha[]; capitulos: Capitulo[] };
+const ids = new Set(temario.map((t) => t.id)), llano = (h: string) => h.replace(/<annotation[\s\S]*?<\/annotation>/g, "").replace(/<[^>]+>/g, " ");
+const figuras = (cap: number) => { const r = path.join(raiz, `src/figuras/cap${String(cap).padStart(2, "0")}.ts`); return fs.existsSync(r) ? [...fs.readFileSync(r, "utf8").matchAll(/export const (\w+): Figura/g)].map((m) => m[1].replace(/[A-Z]/g, (l) => `-${l.toLowerCase()}`)) : []; };
+
+describe("temario", () => {
+  it("tiene 20 capítulos y ninguna ficha pide algo de más adelante", () => {
+    expect(new Set(temario.map((t) => t.cap)).size).toBe(20);
+    const orden = new Map(temario.map((t, i) => [t.id, i]));
+    for (const t of temario) for (const n of t.necesita) { expect(ids.has(n), `${t.id} pide ${n}`).toBe(true); expect(orden.get(n)!, `${t.id} pide ${n}`).toBeLessThan(orden.get(t.id)!); }
+    for (const t of temario) for (const n of t.mejor) expect(ids.has(n), `${t.id} menciona ${n}`).toBe(true);
+  });
+});
+
+describe.each(fichas.map((f) => [f.id, f] as const))("%s", (_, f) => {
+  const tipos = f.secciones.map((s) => s.tipo), ps = f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [];
+  it("dice en qué consiste, en pocas palabras", () => {
+    expect(f.respuestaLlana.split(/\s+/).length, f.respuestaLlana).toBeLessThanOrEqual(30);
+    expect(f.en && f.preguntas.length).toBeTruthy();
+  });
+  it("tiene todas sus partes, o se declara borrador", () => {
+    if (f.borrador) return expect(f.falta).toBeTruthy();
+    const pide = f.completa ? ["notacion", "supuestos", "teorema", "demostracion", "ejemplo", "problemas", "novale", "lecturas", "explica"] : ["idea", "problemas", "novale", "lecturas"];
+    for (const p of pide) expect(tipos, `falta ${p}`).toContain(p);
+    expect(ps.length).toBeGreaterThanOrEqual(f.completa ? 4 : 2);
+    if (f.completa) { expect(f.figura).toBeTruthy(); expect(f.apuesta).toBeTruthy(); expect(f.secciones.find((s) => s.tipo === "demostracion")!.partes!.length).toBeGreaterThan(1); }
+  });
+  it("sus figuras, calculadora, términos y ejercicios existen", () => {
+    for (const x of [f.figura, ...f.secciones.map((s) => s.figura)].filter(Boolean)) expect(figuras(f.cap)).toContain(x);
+    if (f.calculadora) expect(CUENTAS).toHaveProperty(f.calculadora);
+    for (const [, t] of JSON.stringify(f).matchAll(/data-termino=\\"([^"\\]+)/g)) expect(ids.has(t), `término ${t}`).toBe(true);
+    for (const l of f.secciones.flatMap((s) => [...(s.lados ?? []), ...(s.partes ?? []).flatMap((p) => p.lados)])) if (l.ficha) expect(ids.has(l.ficha), `usa ${l.ficha}`).toBe(true);
+    for (const c of f.confunde) expect(ids.has(c.con)).toBe(true);
+    for (const e of f.ejercicios) expect(BANCO.some((b) => b.id === e), e).toBe(true);
+  });
+  it("cada problema se puede responder y sus errores no chocan con la respuesta", () => {
+    for (const p of ps) {
+      expect(p.solucion).toBeTruthy();
+      if (p.opciones) { expect(p.opciones.length).toBeGreaterThan(1); for (const o of p.opciones) expect(o.dice, `${p.titulo}: opción sin explicación`).toBeTruthy(); }
+      if (p.respuesta) for (const e of p.errores) expect(Math.abs(e.valor - p.respuesta.valor), `${p.titulo}: ${e.valor}`).toBeGreaterThan(p.respuesta.tol);
+    }
+  });
+});
+
+describe("capítulos", () => {
+  it.each(capitulos.map((c) => [c.n, c] as const))("el %i tiene pregunta, prueba de entrada y figuras que existen", (n, c) => {
+    expect(c.pregunta).toBeTruthy();
+    expect(c.entrada.length).toBeGreaterThanOrEqual(4);
+    for (const q of c.entrada) { expect(ids.has(q.ficha), q.ficha).toBe(true); expect(q.o.length).toBeGreaterThanOrEqual(3); expect(q.x).toBeTruthy(); }
+    for (const s of c.secciones) if (s.tipo === "figura") expect(figuras(n)).toContain(s.figura);
+  });
+});
+
+describe("escritura", () => {
+  const archivos = ["contenido/fichas", "contenido/capitulos", "contenido/guias"].flatMap((d) => { const r = path.join(raiz, d); return fs.existsSync(r) ? fs.readdirSync(r).map((a) => path.join(r, a)) : []; });
+  it.each(archivos.map((a) => [path.basename(a), a] as const))("%s respeta el estilo", (_, a) => {
+    const t = fs.readFileSync(a, "utf8").replace(/```[\s\S]*?```/g, "").replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, "");
+    expect(t.match(/\p{Extended_Pictographic}/u)?.[0]).toBeUndefined();
+    expect(t.match(/.{0,30}[·—«»“”].{0,30}/)?.[0]).toBeUndefined();
+    expect(t.match(/\b\d+,\d{1,2}\b(?!\d)/)?.[0], "decimales con punto").toBeUndefined();
+  });
+  it("ningún texto dibujado deja marcas sin convertir", () => { for (const f of fichas) expect(llano(JSON.stringify(f)).match(/@@\d|@lohr|\[\[[a-z]/)?.[0], f.id).toBeUndefined(); });
+});
+
+describe("banco de ejercicios", () => {
+  it.each(BANCO.filter((b) => seMuestra(b.id)).map((b) => b.id))("%s da variantes completas", (id) => {
+    for (let s = 1; s < 30; s++) { const v = variante(id, s); expect(Number.isFinite(v.valor)).toBe(true); expect(v.enunciado + v.plantilla.solucion(v.p, v.c).join(" ")).not.toMatch(/undefined|NaN|\[object/); }
+  });
+});

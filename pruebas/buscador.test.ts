@@ -1,0 +1,22 @@
+import path from "node:path";
+import { expect, it } from "vitest";
+import { creaBuscador } from "../src/buscador/buscar";
+import type { Resumen } from "../src/tipos";
+// @ts-expect-error módulo de construcción sin tipos
+import { resumen, todo } from "../scripts/contenido.mjs";
+
+const { fichas } = todo(path.resolve(import.meta.dirname, "..")) as { fichas: Parameters<typeof resumen>[0][] };
+const busca = creaBuscador(fichas.map(resumen) as Resumen[]), escritas = new Set((fichas as unknown as { id: string }[]).map((f) => f.id));
+
+/** Cómo pregunta una persona, y qué ficha debe salir entre las tres primeras. */
+const CONSULTAS: [string, string[]][] = [
+  ["error estandar", ["error-estandar"]], ["standard error", ["error-estandar"]], ["SE", ["error-estandar"]], ["cuanto se puede equivocar mi promedio", ["error-estandar"]], ["error tipico", ["error-estandar"]],
+  ["varianza", ["varianzas"]], ["variansa", ["varianzas"]], ["S²", ["varianzas"]], ["s2", ["varianzas"]], ["S", ["varianzas"]], ["desviacion tipica", ["varianzas"]], ["desviasion estandar", ["varianzas"]],
+  ["por que n-1", ["n-1"]], ["grados de libertad", ["n-1"]], ["esperanza", ["esperanza"]], ["valor esperado", ["esperanza"]], ["E[X]", ["esperanza"]], ["insesgadez", ["esperanza"]],
+  ["fpc", ["fpc"]], ["1 - n/N", ["fpc"]], ["finite population correction", ["fpc"]], ["mi poblacion es de solo 300 docentes", ["fpc"]], ["ya encueste a casi todos", ["fpc"]],
+  ["intervalo", ["intervalo"]], ["que significa 95% de confianza", ["intervalo"]], ["IC", ["intervalo"]],
+  ["cuantas personas tengo que entrevistar", ["cuanta-gente"]], ["que pongo como margen de error", ["cuanta-gente"]], ["sample size", ["cuanta-gente"]], ["n", ["cuanta-gente"]], ["385", ["cuanta-gente"]],
+  ["factor de expansion", ["peso-idea", "peso"]], ["tengo que ponderar", ["peso-idea", "peso"]], ["correlacion", ["covarianza"]], ["covariance", ["covarianza"]], ["sumatoria", ["sumatorias"]], ["Σ", ["sumatorias"]], ["combinaciones", ["contar-muestras"]], ["muestra aleatoria simple", ["sorteado"]], ["parametro", ["poblacion"]],
+];
+it.each(CONSULTAS.filter(([, ok]) => ok.some((x) => escritas.has(x))))("%s", (q, ok) => { const r = busca(q).slice(0, 3); expect(r.some((x) => ok.includes(x)), `salió ${r.join(", ")}`).toBe(true); });
+it.each(["cadenas de markov", "clima en lima", "zzzz"])("no inventa resultados para %s", (q) => { expect(busca(q).slice(0, 3).length).toBeLessThanOrEqual(1); });
