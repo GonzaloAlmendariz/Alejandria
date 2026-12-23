@@ -1,23 +1,23 @@
 ---
-titulo: "Veintinueve distritos perfectos"
+titulo: "Los 29 distritos de Gini y Galvani"
 anio: 1934
 lugar: Italia y Londres
 capitulos: [5]
 fichas: [reparto, cubo]
-linea: 'Una muestra que calzaba en siete variables falló en todas las demás, y de ahí salió el muestreo que usas.'
+linea: 'Una muestra italiana coincidía con el país en siete variables y se alejaba en las demás. Neyman explicó la causa en 1934.'
 ---
 Italia necesitaba espacio para un nuevo censo y quiso guardar solo una parte del de 1921. Corrado Gini y Luigi Galvani dividieron el país en 214 distritos y eligieron 29 a mano, con cuidado, hasta que sus promedios coincidieran con los nacionales en siete variables.
 
-En esas siete, la muestra era impecable. En las otras, el parecido era muy pobre. Los autores dudaron de que "muestra representativa" significara algo preciso.
+En esas siete, la muestra coincidía casi exactamente. En las otras, el parecido era muy pobre. Los autores dudaron de que "muestra representativa" significara algo preciso.
 
-En 1934 un polaco de cuarenta años, Jerzy Neyman, explicó ante la Royal Statistical Society qué había pasado. Veintinueve distritos enormes son una muestra chica, por más gente que contengan. Y calzar en lo que conoces no garantiza nada sobre lo que no conoces, salvo que se cumplan supuestos que no puedes revisar. Su recomendación: dividir en estratos y sortear dentro de cada uno muchos grupos pequeños. En el mismo artículo presentó los intervalos de confianza.
+En 1934 un polaco de cuarenta años, Jerzy Neyman, explicó ante la Royal Statistical Society qué había pasado. Veintinueve distritos enormes son una muestra chica, por más gente que contengan. Y coincidir en las variables conocidas no garantiza que la muestra coincida en las demás, salvo que se cumplan supuestos que no se pueden comprobar. Su recomendación: dividir en estratos y sortear dentro de cada uno muchos grupos pequeños. En el mismo artículo presentó los intervalos de confianza.
 
-Décadas después, el método del cubo unió las dos ideas: muestras que calzan y que además salen por sorteo.
+Décadas después, el método del cubo unió las dos ideas: muestras equilibradas que además salen por sorteo.
 
-## Qué te queda
-El sorteo te protege de lo que no pensaste en controlar.
+## Idea principal
+El sorteo también equilibra, en promedio, las variables que nadie pensó en controlar.
 
-## Lo que no se sabe
+## Información sin confirmar
 La fuente no nombra las siete variables.
 
 ## Fuentes

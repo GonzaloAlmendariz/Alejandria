@@ -29,26 +29,26 @@ En `verificacion/capNN.py`, `comprueba("id", …)` recibe los valores recalculad
 Cabecera: `orden`, `titulo` y `preguntas` (como las buscaría). El cuerpo son entre tres y cinco pasos con `##`. Un paso puede llevar `:::calculadora <id> campo=valor` con una calculadora ya rellena, y `:::copia` con un texto listo para copiar.
 
 ## Historias, `contenido/historias/<id>.md`
-Cabecera: `titulo`, `anio` (negativo si es antes de Cristo), `cuando` si no basta el año, `lugar`, `capitulos` que cierra, `fichas` y `linea`. Después del relato van tres secciones: `## Qué te queda`, `## Lo que no se sabe` (o `## Lo que está en disputa`) y `## Fuentes`. Sin alguna de ellas no compila.
+Cabecera: `titulo`, `anio` (negativo si es antes de Cristo), `cuando` si no basta el año, `lugar`, `capitulos` que cierra, `fichas` y `linea`. Después del relato van tres secciones: `## Idea principal`, `## Información sin confirmar` (o `## Puntos en disputa`) y `## Fuentes`. Sin alguna de ellas no compila.
 
 ## Laboratorio, `contenido/laboratorio/<id>.md`
 ```
 orden: 1
-titulo: La montaña antes de verla
+titulo: La montaña de promedios
 capitulo: 1
 fichas: [error-estandar]    # la primera recibe la explicación escrita y el gemelo
 linea: "Una frase para la lista."
 apuesta:
-  p: "¿Qué se apuesta?"
+  p: "La pregunta de la apuesta."
   unidad: soles             # o bien `o: [correcta, otra, otra]`
   min: -100                 # si no se pone, no acepta negativos; también hay `max`
   rangos:
     - [20, 1000, "Qué confundió quien apostó en este rango."]
 ```
-El cuerpo es el encargo. Después van `## Después` (la explicación), `## Se nota que lo aprendiste cuando` y `## Gemelo`, con un solo problema en el formato de las fichas. La figura se llama igual que el archivo en `JUEGOS`, dentro de `src/laboratorio/juegos.ts`, y sus números se rehacen en `verificacion/laboratorio.py`.
+El cuerpo es el encargo. Después van `## Después` (la explicación), `## Señal de aprendizaje` y `## Gemelo`, con un solo problema en el formato de las fichas. La figura se llama igual que el archivo en `JUEGOS`, dentro de `src/laboratorio/juegos.ts`, y sus números se rehacen en `verificacion/laboratorio.py`.
 
 ## Capítulos, `contenido/capitulos/NN.md`
-Cabecera: `pregunta` (va bajo el título), `entrada` (la prueba de entrada) y `texto: |`, los párrafos que presentan el tema. Salen antes de la lista de fichas, con el título "De qué trata". Son obligatorios, con dos párrafos o más: una prueba lo revisa. El cuerpo son secciones con `##`.
+Cabecera: `pregunta` (va bajo el título), `entrada` (la prueba de entrada) y `texto: |`, los párrafos que presentan el tema. Salen antes de la lista de fichas, con el título "Presentación". Son obligatorios, con dos párrafos o más: una prueba lo revisa. El cuerpo son secciones con `##`.
 
 ## Notas a mano con flechas
 Las reglas de estilo están en `contenido/diseno.md`. El modelo completo es `contenido/fichas/varianzas.md`. Sirven en cualquier parte del texto: secciones, pasos de una demostración, soluciones, guías y capítulos.

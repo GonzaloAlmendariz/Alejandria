@@ -20,20 +20,20 @@ export const ciudadError: Figura = (c) => {
     m.pon(w, h, real([w / 2, 24], [w / 2, h - 26]) + montana(prom, { w, h, lo, hi, casillas: Math.round(w / 13), puntos: true, cae }) + lin([0, h - 26], [w, h - 26]) + txt(w / 2 + 10, 20, `Real: ${fijo(MU, 1)} soles`, { w: 600, halo: C.escena }) + txt(0, h - 7, fijo(lo, 1)) + txt(w, h - 7, fijo(hi, 1), { a: "end" })
       + (n < N ? apunta([2, 20], [w / 2 - (w * EE(n)) / 12 - 8, h - 92], w < 560 ? ["cada punto,", "una muestra"] : ["cada punto es el promedio", "de una muestra"], { a: "start" }) : ""));
     const u = prom.at(-1)!;
-    nota.textContent = n === N ? "Entrevistaste a todos: el promedio siempre cae en el valor real." : `La última muestra dio ${fijo(u, 1)} soles. Tus ${prom.length} promedios se alejan ${fijo(Math.sqrt(media(prom.map((x) => (x - MU) ** 2))), 2)} en lo típico; la fórmula dice ${fijo(EE(n), 2)}.`;
+    nota.textContent = n === N ? "Se entrevistó a todos: el promedio siempre coincide con el valor real." : `La última muestra dio ${fijo(u, 1)} soles. Los ${prom.length} promedios se alejan del valor real ${fijo(Math.sqrt(media(prom.map((x) => (x - MU) ** 2))), 2)} soles por lo general. La fórmula da ${fijo(EE(n), 2)}.`;
   };
   const meta = () => { const s = new Set(sel); return TODOS.map((k) => (parte === "n" ? (s.has(k) ? GASTO[k] : 0.6) : parte === "N" ? (s.has(k) ? 0.6 : GASTO[k]) : parte === "S" ? Math.abs(GASTO[k] - MU) * 1.5 : GASTO[k])); };
   const pasa = () => { para(); const a = altura, b = meta(); para = anima(600, (u) => { altura = u === 1 ? b : b.map((x, i) => a[i] + (x - a[i]) * u); ciudad.pon(sel, altura); }); };
   const f = fila(c.raiz);
-  boton(f, "Soltar una muestra", () => { saca(1); pinta(true); pasa(); }, true);
-  boton(f, "Soltar 100", () => { saca(100); pinta(); pasa(); });
+  boton(f, "Tomar una muestra", () => { saca(1); pinta(true); pasa(); }, true);
+  boton(f, "Tomar 100", () => { saca(100); pinta(); pasa(); });
   mando(c.raiz, { rotulo: "Hogares por muestra", min: 10, max: 900, paso: 10, valor: n, alMover: (v) => { n = v; prom = []; saca(120); pinta(); altura = meta(); ciudad.pon(sel, altura); lee(); } });
   el("p", "rotulo", "Toca cada parte de la fórmula y mira la ciudad", c.raiz);
   const caja = el("div", "", "", c.raiz), explica = dice(c.raiz, "4.4em");
   const lee = () => {
     caja.innerHTML = "";
     elige(caja, [["N", `1 − ${n}/900`], ["S", `S = ${fijo(SC, 1)}`], ["n", `n = ${n}`], ["", "Nada"]], parte, (v) => { parte = v; pasa(); lee(); caja.querySelector<HTMLElement>("[aria-pressed=true]")?.focus(); });
-    explica.textContent = ({ "": "", n: `Los ${n} hogares que entrevistaste. Mientras más son, más se compensan los raros entre sí, y el error baja con la raíz.`, S: "Cuánto se aleja cada hogar del promedio. Si todos gastaran lo mismo, la ciudad sería plana y bastaría con preguntarle a uno.", N: n === N ? "Ya no queda nadie sin entrevistar. Sin azar, no hay error." : `Los ${N - n} hogares que no entrevistaste. Solo de ellos viene la duda; mientras menos queden, menos error.` } as Record<string, string>)[parte];
+    explica.textContent = ({ "": "", n: `Los ${n} hogares que entrevistaste. Mientras más son, más se compensan los valores extremos, y el error baja con la raíz de n.`, S: "Cuánto se aleja cada hogar del promedio. Si todos gastaran lo mismo, bastaría con entrevistar a uno.", N: n === N ? "Ya no queda nadie sin entrevistar. Sin azar, no hay error." : `Los ${N - n} hogares que no entrevistaste. El error viene solo de ellos. Mientras menos queden, menor es.` } as Record<string, string>)[parte];
   };
   saca(120); altura = meta(); ciudad.pon(sel, altura); lee();
   c.dibuja(() => pinta());
@@ -87,7 +87,7 @@ export const cuadrados: Figura = (c) => {
       + q(fx, fy, m, C.estimacion) + q(fx, fy, re, "none", `stroke="#fff" stroke-width="8"`) + q(fx, fy, re, "none", `stroke="${C.real}" stroke-width="4"`) + txt(fx, fy + 26, `Promedio de las seis: ${num(m)}`, { t: 16 }) + txt(fx, fy + 48, `Real: ${num(re)}`, { t: 16 }) + "</g>"
       + apunta([2, 18], [4 + Math.sqrt(V[0]) * u * 0.6, T + (chico ? 120 : 150) - Math.sqrt(V[0]) * u - 7], chico ? ["una muestra,", "un cuadrado"] : ["cada muestra da", "su propio cuadrado"], { a: "start" })
       + (chico ? apunta([fx + Math.sqrt(re) * u + 44, T + fy - 50], [fx + Math.sqrt(re) * u + 7, T + fy - 16], ["borde rojo: la real,", "con las cuatro casas"], { a: "start", curva: -0.2 }) : apunta([fx, 18], [fx + Math.sqrt(re) * u * 0.7, T + fy - Math.sqrt(Math.max(re, m)) * u - 7], ["borde rojo: la real,", "con las cuatro casas"], { a: "start" })));
-    nota.textContent = quita ? `Con n − 1, el promedio de los seis cuadrados es ${num(m)}: justo el tamaño del real.` : `Con n, el promedio de los seis cuadrados es ${num(m)}. Se queda corto: la real es ${num(re)}.`;
+    nota.textContent = quita ? `Con n − 1, el promedio de los seis cuadrados es ${num(m)}: igual a la varianza real.` : `Con n, el promedio de los seis cuadrados es ${num(m)}. Es menor que la varianza real, ${num(re)}.`;
   };
   c.dibuja(pinta);
 };
@@ -110,8 +110,8 @@ export const redes: Figura = (c) => {
       if (si) ok++; else if (!falla && px > W * 0.2) falla = [px, y(m + e)];
       dib += lin([px, y(m + e)], [px, y(m - e)], si ? C.estimacion : "#fff", Math.max(2, a * (si ? 0.5 : 0.75))) + circ(px, y(m), Math.min(4, a * 0.42), si ? C.estimacion : "#fff", si ? "" : filete);
     }
-    s.pon(W, H + T, `<g transform="translate(0,${T})">${dib}${real([0, y(MU)], [W, y(MU)], 3)}</g>` + txt(4, 18, `Rojo, el real: ${fijo(MU, 1)}`, { w: 600 }) + (falla ? apunta([Math.max(W < 560 ? 230 : 260, Math.min(W - 80, falla[0])), 18], [falla[0], falla[1] + T - 5], ["esta red no lo atrapó"], { curva: 0.06 }) : ""));
-    nota.textContent = `De cien redes, ${ok} atraparon el valor real. Se esperan unas ${conf}. ${conf === 99 ? "Para fallar tan poco, cada red tiene que ser más ancha." : conf === 80 ? "Son redes más angostas, pero fallan más seguido." : "Prueba con más hogares: las redes se angostan y siguen acertando casi lo mismo."}`;
+    s.pon(W, H + T, `<g transform="translate(0,${T})">${dib}${real([0, y(MU)], [W, y(MU)], 3)}</g>` + txt(4, 18, `Rojo, el real: ${fijo(MU, 1)}`, { w: 600 }) + (falla ? apunta([Math.max(W < 560 ? 230 : 260, Math.min(W - 80, falla[0])), 18], [falla[0], falla[1] + T - 5], ["esta red no lo contiene"], { curva: 0.06 }) : ""));
+    nota.textContent = `De cien redes, ${ok} contienen el valor real. Se esperan unas ${conf}. ${conf === 99 ? "Para fallar tan poco, cada red es más ancha." : conf === 80 ? "Son redes más angostas, pero fallan más seguido." : "Prueba con más hogares: las redes se angostan y siguen acertando casi lo mismo."}`;
   };
   c.dibuja(pinta);
 };
@@ -147,10 +147,10 @@ export const contar: Figura = (c) => {
   let g = 5, n = 2;
   const d = el("div", "mandos", "", c.raiz), nota = dice(c.raiz), s = svg(c.raiz, "Lista de todas las muestras posibles");
   mando(d, { rotulo: "Casas en el pueblo, N", min: 2, max: 7, paso: 1, valor: g, alMover: (v) => { g = v; n = Math.min(n, g); m.limite(g); m.pon(n); pinta(); } });
-  const m = mando(d, { rotulo: "Casas que visitas, n", min: 1, max: g, paso: 1, valor: n, alMover: (v) => { n = v; pinta(); } });
+  const m = mando(d, { rotulo: "Casas visitadas, n", min: 1, max: g, paso: 1, valor: n, alMover: (v) => { n = v; pinta(); } });
   const pinta = () => {
     const l = combina([...Array(g).keys()], n), W = s.ancho(), u = 13, an = g * u + 18, col = Math.max(1, Math.floor(W / an)), filas = Math.ceil(l.length / col), T = 46;
-    s.pon(W, filas * 30 + 6 + T, l.map((p, k) => { const x = (k % col) * an + 2, y = Math.floor(k / col) * 30 + 4 + T; return [...Array(g).keys()].map((i) => rec(x + i * u, y, u, 20, p.includes(i) ? (i === 0 ? C.estimacion : C.muestra) : C.poblacion, `stroke="${C.tinta}" stroke-width="1.5"`)).join(""); }).join("") + apunta([2, 18], [2 + (n * u) / 2, T], [n === g ? "las visitas todas" : W < 560 ? "una muestra; en blanco, las que no visitas" : "cada tira es una muestra; en blanco, las casas que no visitas"], { a: "start" }));
+    s.pon(W, filas * 30 + 6 + T, l.map((p, k) => { const x = (k % col) * an + 2, y = Math.floor(k / col) * 30 + 4 + T; return [...Array(g).keys()].map((i) => rec(x + i * u, y, u, 20, p.includes(i) ? (i === 0 ? C.estimacion : C.muestra) : C.poblacion, `stroke="${C.tinta}" stroke-width="1.5"`)).join(""); }).join("") + apunta([2, 18], [2 + (n * u) / 2, T], [n === g ? "las visitas todas" : W < 560 ? "una muestra; en blanco, las no visitadas" : "cada tira es una muestra; en blanco, las casas no visitadas"], { a: "start" }));
     const con = l.filter((p) => p.includes(0)).length;
     nota.textContent = `Hay ${l.length} ${l.length === 1 ? "muestra posible" : "muestras posibles"}. La primera casa, en azul, está en ${con}: ${con}/${l.length} = ${num(con / l.length)}, que es n/N = ${n}/${g}.`;
   };
@@ -166,7 +166,7 @@ export const cuatroVarianzas: Figura = (c) => {
   mando(c.raiz, { rotulo: "Hogares en la muestra", min: 2, max: 100, paso: 1, valor: n, alMover: (v) => { n = v; saca(); } });
   boton(fila(c.raiz), "Sortear otra muestra", saca, true);
   const pinta = () => {
-    const f = 1 - n / N, v: [string, number, string, string][] = [["S²", S2C, C.poblacion, "población"], ["s²", S2(x), C.muestra, "tu muestra"], ["V(ȳ)", (f * S2C) / n, C.poblacion, "del promedio"], ["V̂(ȳ)", (f * S2(x)) / n, C.estimacion, "la estimada"]];
+    const f = 1 - n / N, v: [string, number, string, string][] = [["S²", S2C, C.poblacion, "población"], ["s²", S2(x), C.muestra, "la muestra"], ["V(ȳ)", (f * S2C) / n, C.poblacion, "del promedio"], ["V̂(ȳ)", (f * S2(x)) / n, C.estimacion, "la estimada"]];
     const W = s.ancho(), corta = W < 560, cel = W / 4, u = (cel - 14) / Math.sqrt(S2C * 1.9), H = 60 + Math.sqrt(S2C * 1.9) * u + (corta ? 110 : 96), b = H - 62;
     const cima = (k: number) => b - Math.min(cel - 8, Math.sqrt(v[k][1]) * u);
     s.pon(W, H, v.map(([a, q, col, t], k) => { const l = Math.min(cel - 8, Math.sqrt(q) * u); return rec(k * cel + 2, b - l, l, l, col, filete) + txt(k * cel + 2, b + 24, `${a} = ${num(q, 1)}`, { t: 17, lectura: true, w: 600 }) + txt(k * cel + 2, b + 46, t, { t: 14 }); }).join("") + lin([0, b], [W, b])
@@ -205,9 +205,9 @@ export const correccion: Figura = (c) => {
   const pinta = () => {
     const W = s.ancho(), H = 330, X = (q: number) => 10 + q * (W - 20), Y = (k: number) => H - 28 - k * (H - 90), pts = [...Array(101).keys()].map((i) => i / 100), n = Math.round(f * g);
     s.pon(W, H, rec(X(0), Y(1), X(f) - X(0), H - 28 - Y(1), C.muestra, 'opacity=".12"') + quebrada(pts.map((q) => [X(q), Y(1)]), C.poblacion, 5) + quebrada(pts.map((q) => [X(q), Y(Math.sqrt(1 - q))]), C.estimacion, 5) + lin([X(f), Y(1)], [X(f), Y(Math.sqrt(1 - f))], C.tinta, 3) + circ(X(f), Y(Math.sqrt(1 - f)), 9, C.estimacion, filete) + lin([0, H - 28], [W, H - 28]) + txt(12, Y(1) - 10, "sin corrección") + txt(X(0.62), Y(0.45), "con corrección", { halo: C.escena }) + txt(10, H - 7, "0 %") + txt(W - 10, H - 7, "100 % entrevistado", { a: "end" })
-      + (f > 0.1 && f < 1 ? apunta([Math.max(W < 560 ? 200 : 130, Math.min(W - 110, X(f))), 18], [X(f) + 4, (Y(1) + Y(Math.sqrt(1 - f))) / 2], ["el error que te ahorras"], { curva: X(f) > W - 110 ? -0.12 : 0.12 }) : ""));
+      + (f > 0.1 && f < 1 ? apunta([Math.max(W < 560 ? 200 : 130, Math.min(W - 110, X(f))), 18], [X(f) + 4, (Y(1) + Y(Math.sqrt(1 - f))) / 2], ["el error que se evita"], { curva: X(f) > W - 110 ? -0.12 : 0.12 }) : ""));
     const sc = 10 / Math.sqrt(n), co = sc * Math.sqrt(1 - f);
-    nota.textContent = f >= 1 ? "Entrevistaste a todos. Sin corrección, la fórmula anuncia un error que no existe." : `Con n = ${n.toLocaleString("en-US").replace(",", " ")} y S = 10, el error sin corregir es ${num(sc, sc < 0.1 ? 4 : 2)} y corregido, ${num(co, co < 0.1 ? 4 : 2)}: ${num(Math.sqrt(1 - f))} veces. Lo que manda es la parte entrevistada, no el tamaño de la ciudad.`;
+    nota.textContent = f >= 1 ? "Se entrevistó a todos. Sin la corrección, la fórmula da un error que no existe." : `Con n = ${n.toLocaleString("en-US").replace(",", " ")} y S = 10, el error sin corregir es ${num(sc, sc < 0.1 ? 4 : 2)} y corregido, ${num(co, co < 0.1 ? 4 : 2)}: ${num(Math.sqrt(1 - f))} veces. La corrección depende de la parte entrevistada y no del tamaño de la ciudad.`;
   };
   c.dibuja(pinta);
 };
@@ -218,7 +218,7 @@ export const margen: Figura = (c) => {
   const s = svg(c.raiz, "Tamaño de muestra según el margen"), nota = dice(c.raiz);
   const n = (m: number) => (1.96 ** 2 * p * (1 - p)) / m ** 2;
   mando(c.raiz, { rotulo: "Margen de error", min: 0.01, max: 0.1, paso: 0.005, valor: e, formato: (v) => `± ${num(v * 100, 1)} puntos`, alMover: (v) => { e = v; pinta(); } });
-  mando(c.raiz, { rotulo: "Proporción que esperas", min: 0.05, max: 0.95, paso: 0.05, valor: p, formato: (v) => `${Math.round(v * 100)} %`, alMover: (v) => { p = v; pinta(); } });
+  mando(c.raiz, { rotulo: "Proporción esperada", min: 0.05, max: 0.95, paso: 0.05, valor: p, formato: (v) => `${Math.round(v * 100)} %`, alMover: (v) => { p = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), H = 300, X = (m: number) => 10 + ((m - 0.01) / 0.09) * (W - 20), Y = (k: number) => H - 28 - (Math.min(k, 2600) / 2600) * (H - 50), q = [...Array(91).keys()].map((i) => 0.01 + i / 1000).filter((m) => n(m) <= 2600), N1 = Math.ceil(n(e) - 1e-9);
     s.pon(W, H, quebrada(q.map((m) => [X(m), Y(n(m))]), C.estimacion, 5) + lin([X(e), H - 28], [X(e), Y(n(e))], C.tinta, 3) + circ(X(e), Y(n(e)), 9, C.estimacion, filete) + txt(Math.min(X(e) + 14, W - 130), Math.max(24, Y(n(e)) - 8), `${N1} personas`, { t: 18, w: 600, halo: C.escena }) + lin([0, H - 28], [W, H - 28]) + txt(10, H - 7, "± 1") + txt(W - 10, H - 7, "± 10 puntos", { a: "end" })
@@ -232,12 +232,12 @@ export const margen: Figura = (c) => {
 export const pesoIdea: Figura = (c) => {
   let g = 40, n = 8, sem = 4;
   const s = svg(c.raiz, "Cada casa negra representa a las de su grupo"), nota = dice(c.raiz);
-  mando(c.raiz, { rotulo: "Casas que visitas, de 40", min: 1, max: 40, paso: 1, valor: n, alMover: (v) => { n = v; pinta(); } });
+  mando(c.raiz, { rotulo: "Casas visitadas, de 40", min: 1, max: 40, paso: 1, valor: n, alMover: (v) => { n = v; pinta(); } });
   boton(fila(c.raiz), "Sortear otra vez", () => { sem++; pinta(); }, true);
   const pinta = () => {
     const y = [...Array(g).keys()].map((i) => 2 + ((i * 7) % 11)), sel = sortea([...y.keys()], n, azar(sem * 97)), on = new Set(sel), W = s.ancho(), col = 10, u = Math.min(60, W / col), tot = sel.reduce((a, i) => a + y[i], 0), T = 40, una = sel.find((i) => i < col);
-    s.pon(W, u * 4 + 4 + T, y.map((v, i) => { const x = (i % col) * u + 2, t = Math.floor(i / col) * u + 2 + T; return rec(x, t, u - 6, u - 6, on.has(i) ? C.muestra : C.poblacion, filete) + txt(x + (u - 6) / 2, t + u / 2 + 3, v, { a: "middle", t: Math.min(20, u * 0.42), lectura: true, color: on.has(i) ? "#fff" : C.tinta }); }).join("") + (una === undefined ? "" : apunta([Math.max(110, Math.min(W - 110, una * u + u / 2)), 16], [una * u + u / 2 - 1, T - 1], [`esta casa habla por ${num(g / n)}`], {})));
-    nota.textContent = `Cada casa visitada pesa ${g}/${n} = ${num(g / n)}. La muestra suma ${tot}, así que el total estimado es ${num(g / n)} × ${tot} = ${num((g / n) * tot, 1)}. El verdadero es ${y.reduce((a, b) => a + b, 0)}.`;
+    s.pon(W, u * 4 + 4 + T, y.map((v, i) => { const x = (i % col) * u + 2, t = Math.floor(i / col) * u + 2 + T; return rec(x, t, u - 6, u - 6, on.has(i) ? C.muestra : C.poblacion, filete) + txt(x + (u - 6) / 2, t + u / 2 + 3, v, { a: "middle", t: Math.min(20, u * 0.42), lectura: true, color: on.has(i) ? "#fff" : C.tinta }); }).join("") + (una === undefined ? "" : apunta([Math.max(110, Math.min(W - 110, una * u + u / 2)), 16], [una * u + u / 2 - 1, T - 1], [`esta casa vale por ${num(g / n)}`], {})));
+    nota.textContent = `Cada casa visitada pesa ${g}/${n} = ${num(g / n)}. La muestra suma ${tot}, así que el total estimado es ${num(g / n)} × ${tot} = ${num((g / n) * tot, 1)}. El total real es ${y.reduce((a, b) => a + b, 0)}.`;
   };
   c.dibuja(pinta);
 };

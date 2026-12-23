@@ -16,12 +16,12 @@ export const escalera: Figura = (c) => {
   const recta = (w: (g: (typeof G)[0]) => number) => { const W = suma(G.map(w)), mx = suma(G.map((g) => w(g) * g.x)) / W, my = suma(G.map((g) => w(g) * g.m)) / W, b = suma(G.map((g) => w(g) * (g.x - mx) * (g.m - my))) / suma(G.map((g) => w(g) * (g.x - mx) ** 2)); return [my - b * mx, b]; };
   const s = svg(c.raiz, "Gasto diario según años de estudio, con el promedio de cada nivel y la recta"), nota = dice(c.raiz), f = fila(c.raiz);
   boton(f, "Borrar o mostrar los hogares", () => { ver = !ver; pinta(); }, true);
-  boton(f, "Cambiar el peso de los escalones", () => { igual = !igual; pinta(); });
+  boton(f, "Cambiar el peso de los niveles", () => { igual = !igual; pinta(); });
   const pinta = () => {
     const W = s.ancho(), H = Math.min(360, W * 0.8), X = (v: number) => 30 + (v / 18) * (W - 46), Y = (v: number) => H - 30 - (v / 50) * (H - 44), [a, b] = recta(igual ? () => 1 : (g) => g.n), corta = W < 560, seis = G.find((g) => g.x === 6)!;
     s.pon(W, H, (ver ? POCOS.map((k) => circ(X(ESTUDIOS[k]) + ((k * 13) % 9) - 4, Y(GASTO[k]), 2.6, C.poblacion, 'stroke="rgba(22,25,31,.55)" stroke-width="1"')).join("") : "") + lin([30, H - 30], [W - 6, H - 30]) + lin([X(0), Y(a)], [X(18), Y(a + 18 * b)], C.estimacion, 5) + G.map((g) => circ(X(g.x), Y(g.m), igual ? 6 : 2.5 + Math.sqrt(g.n) * 0.75, C.real, 'stroke="#fff" stroke-width="2.5"')).join("") + [0, 6, 12, 18].map((v) => txt(X(v), H - 9, v, { a: "middle" })).join("") + [10, 30, 50].map((v) => txt(0, Y(v) + 5, v)).join("")
-      + apunta([corta ? 34 : 60, 34], [X(6), Y(seis.m) - 12], corta ? ["el promedio", "de este escalón"] : ["el gasto promedio", "de quienes estudiaron 6 años"], { a: "start" }) + apunta([W - 4, H - (corta ? 46 : 62)], [X(corta ? 15.5 : 13), Y(a + (corta ? 15.5 : 13) * b) + 9], corta ? ["la recta"] : ["la recta pasa cerca", "de todos los promedios"], { a: "end", debajo: true, curva: 0.16 }));
-    nota.textContent = `Rojo: el gasto promedio de cada nivel de estudios. Azul: la recta, con pendiente ${fijo(b, 2)}. ${igual ? "Ahora los 19 escalones pesan igual, tengan 3 hogares o 80, y la recta se mueve." : ver ? "Los puntos blancos son uno de cada tres hogares. Bórralos." : "Los hogares ya no están, y la recta es la misma: solo usa los promedios y sus tamaños."}`;
+      + apunta([corta ? 34 : 60, 34], [X(6), Y(seis.m) - 12], corta ? ["el promedio", "de este nivel"] : ["el gasto promedio", "de quienes estudiaron 6 años"], { a: "start" }) + apunta([W - 4, H - (corta ? 46 : 62)], [X(corta ? 15.5 : 13), Y(a + (corta ? 15.5 : 13) * b) + 9], corta ? ["la recta"] : ["la recta pasa cerca", "de todos los promedios"], { a: "end", debajo: true, curva: 0.16 }));
+    nota.textContent = `Rojo: el gasto promedio de cada nivel de estudios. Azul: la recta, con pendiente ${fijo(b, 2)}. ${igual ? "Ahora los 19 niveles pesan igual, tengan 3 hogares o 80, y la recta se mueve." : ver ? "Los puntos blancos son uno de cada tres hogares. Bórralos." : "Los hogares ya no están, y la recta es la misma: solo usa los promedios y sus tamaños."}`;
   };
   c.dibuja(pinta);
 };
@@ -75,7 +75,7 @@ export const sombra: Figura = (c) => {
 export const puerta: Figura = (c) => {
   let a = 0;
   const P0 = [[0.2, 0.6], [0.6, 0.8]], s = svg(c.raiz, "Cuatrocientas personas; en negro, quienes contestaron"), nota = dice(c.raiz), caja = el("div", "mandos", "", c.raiz);
-  mando(caja, { rotulo: "Abrir la puerta", min: 0, max: 100, paso: 1, valor: 0, formato: (v) => `${v} %`, alMover: (v) => { a = v / 100; pinta(); } });
+  mando(caja, { rotulo: "Apertura a responder", min: 0, max: 100, paso: 1, valor: 0, formato: (v) => `${v} %`, alMover: (v) => { a = v / 100; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), cw = (W - 24) / 2, u = Math.min(cw / 20, 14), bh = u * 5, H = 2 * bh + 162, n = [0, 1].map((i) => [0, 1].map((f) => Math.round(100 * (P0[i][f] + a * (1 - P0[i][f])))));
     let q = "";
@@ -83,7 +83,7 @@ export const puerta: Figura = (c) => {
     const pc = [0, 1].map((i) => (100 * n[i][1]) / (n[i][0] + n[i][1]));
     s.pon(W, H, q + [0, 1].map((i) => txt(i * (cw + 24), H - 8, `confía el ${fijo(pc[i], 0)} %`, { w: 600, t: 17, color: C.estimacion })).join("")
       + (a < 0.6 ? apunta([2, 2 * bh + 122], [u * 14, 2 * bh + 90], [cw < 200 ? "casi nadie" : "aquí casi nadie contestó"], { a: "start", debajo: true, curva: -0.1 }) + apunta([cw + 26, 2 * bh + 122], [cw + 24 + u * 14, 2 * bh + 90], [cw < 200 ? "contestaron más" : "aquí contestaron más"], { a: "start", debajo: true, curva: -0.1 }) : ""));
-    nota.textContent = `En la población confía el 50 % en los dos lados. Entre quienes contestaron hay ${fijo(Math.abs(pc[0] - pc[1]), 0)} puntos de diferencia. ${a === 0 ? "No contesta casi nadie que no tenga ni interés ni confianza, y eso fabrica la relación." : a > 0.99 ? "Contestaron todos y la relación desaparece." : "Mientras más se abre, menos relación aparece."}`;
+    nota.textContent = `En la población confía el 50 % en los dos lados. Entre quienes contestaron hay ${fijo(Math.abs(pc[0] - pc[1]), 0)} puntos de diferencia. ${a === 0 ? "Casi nadie contesta sin interés ni confianza, y esa selección produce la relación." : a > 0.99 ? "Contestaron todos y la relación desaparece." : "Mientras más personas contestan, menor es la relación."}`;
   };
   c.dibuja(pinta);
 };
@@ -91,15 +91,15 @@ export const puerta: Figura = (c) => {
 /** Una tabla de regresión con una sola fila que responde la pregunta. */
 export const tablaDos: Figura = (c) => {
   const Q = [["Ver noticias", "0.12"], ["Interés en la política", "0.20"], ["Años de estudio", "0.03"], ["Edad", "0.01"]] as const;
-  const D = [["Interés, estudios y edad son causas comunes. Este coeficiente está limpio de ellas.", 1], ["Parte de lo que hace el interés pasa por ver noticias, que ya está en la tabla. Es un efecto a medias.", 0], ["Estudiar mueve el interés y las noticias. Aquí queda solo lo que no pasa por ninguna de las dos.", 0], ["La edad cambia los estudios, el interés y las noticias. Casi todo lo suyo quedó repartido en otras filas.", 0]] as const;
+  const D = [["Interés, estudios y edad son causas comunes. Este coeficiente ya las tiene en cuenta.", 1], ["Parte del efecto del interés pasa por ver noticias, que ya está en la tabla. Es un efecto parcial.", 0], ["Los estudios influyen en el interés y en las noticias. Aquí queda solo el efecto que no pasa por ninguna de las dos.", 0], ["La edad cambia los estudios, el interés y las noticias. Casi todo su efecto quedó repartido en otras filas.", 0]] as const;
   let i = 0;
   elige(c.raiz, Q.map((q, k) => [k, q[0]] as const), i, (v) => { i = v; pinta(); }, "Fila");
   const s = svg(c.raiz, "Tabla de regresión de la confianza en la municipalidad"), nota = dice(c.raiz);
   const pinta = () => {
     const W = s.ancho(), h = 46, H = 40 + 4 * h + 44;
     s.pon(W, H, txt(0, 22, "Confianza en la municipalidad", { w: 600, t: 16 }) + lin([0, 36], [W, 36], C.tinta, 3) + Q.map(([a, b], k) => (k === i ? rec(0, 38 + k * h, W, h - 2, D[k][1] ? C.estimacion : C.muestra) : "") + txt(12, 67 + k * h, a, { t: 17, color: k === i ? "#fff" : C.tinta }) + txt(W - 12, 67 + k * h, b, { a: "end", t: 19, w: 600, lectura: true, color: k === i ? "#fff" : C.tinta }) + lin([0, 38 + (k + 1) * h - 1], [W, 38 + (k + 1) * h - 1], C.tinta, 1)).join("")
-      + apunta([W * 0.7, H - 6], [W * 0.7 + 6, 40 + (i + 1) * h], [D[i][1] ? "esta contesta tu pregunta" : "esta contesta otra"], { debajo: true, curva: 0.06 }));
-    nota.textContent = `La pregunta era si ver noticias cambia la confianza. ${D[i][0]} ${D[i][1] ? "Es la fila que se puede leer, si no falta otra causa." : "No lo leas como el efecto de esa variable."}`;
+      + apunta([W * 0.7, H - 6], [W * 0.7 + 6, 40 + (i + 1) * h], [D[i][1] ? "esta responde la pregunta" : "esta responde otra"], { debajo: true, curva: 0.06 }));
+    nota.textContent = `La pregunta era si ver noticias cambia la confianza. ${D[i][0]} ${D[i][1] ? "Es la fila que se puede leer, si no falta otra causa." : "No debe leerse como el efecto de esa variable."}`;
   };
   c.dibuja(pinta);
 };
@@ -118,7 +118,7 @@ export const abanico: Figura = (c) => {
     const cima = (n: number, sg: number) => cy - Math.min(96, Math.max(...z.slice(0, n)) * sg * k0) + 34, corta = W < 560;
     s.pon(W, H + 40, baja(40, nube(n1, sd, W * 0.25, C.muestra) + nube(n0, 1, W * 0.75, C.poblacion) + lin([0, cy], [W, cy], C.estimacion, 3) + txt(0, 222, "error común", { w: 600 }) + rec(0, 230, B(co), 14, C.estimacion) + txt(0, 268, "error verdadero", { w: 600 }) + rec(0, 276, B(v), 14, C.real, 'stroke="#fff" stroke-width="2"'))
       + apunta([2, 16], [W * 0.25, cima(n1, sd)], [sd > 1 ? (corta ? "muy distintos" : "muy distintos entre sí") : sd === 1 ? "igual de distintos" : "más parecidos"], { a: "start" }) + apunta([W - 2, 16], [W * 0.75, cima(n0, 1)], [corta ? "el grupo 2" : "el grupo 2, siempre igual"], { a: "end" }));
-    nota.textContent = `Grupo 1, ${n1} personas; grupo 2, ${n0}, con desviación 1. No hay diferencia real. Error común ${fijo(co, 2)}, verdadero ${fijo(v, 2)}. Con el común anuncias una diferencia el ${fijo(falsa * 100, falsa < 0.01 ? 1 : 0)} % de las veces, y debería ser el 5 %.${n1 === 200 ? " Con grupos iguales, los dos errores coinciden." : ""}`;
+    nota.textContent = `Grupo 1, ${n1} personas; grupo 2, ${n0}, con desviación 1. No hay diferencia real. Error común ${fijo(co, 2)}, verdadero ${fijo(v, 2)}. Con el error común se declara una diferencia el ${fijo(falsa * 100, falsa < 0.01 ? 1 : 0)} % de las veces, y debería ser el 5 %.${n1 === 200 ? " Con grupos iguales, los dos errores coinciden." : ""}`;
   };
   c.dibuja(pinta);
 };
@@ -146,8 +146,8 @@ export const logaritmo: Figura = (c) => {
   const pinta = () => {
     const W = s.ancho(), H = 300, X = (v: number) => W / 2 + v * (W / 2 - 16), Y = (v: number) => H - 115 - v * 83, e = Math.exp(b) - 1;
     s.pon(W, H, lin([0, Y(0)], [W, Y(0)], C.tinta, 1.5) + lin([X(0), 6], [X(0), H - 24], C.tinta, 1.5) + lin([X(-1), Y(-1)], [X(1), Y(1)], C.tinta, 2, 'stroke-dasharray="7 6"') + quebrada([...Array(41).keys()].map((k) => [X(k / 20 - 1), Y(Math.exp(k / 20 - 1) - 1)] as P2), C.estimacion, 5) + (Math.abs(e - b) > 0.001 ? real([X(b), Y(b)], [X(b), Y(e)], 4) : "") + circ(X(b), Y(e), 8, C.estimacion, 'stroke="#fff" stroke-width="2"') + [-1, 0, 1].map((v) => txt(X(v), H - 6, v, { a: v < 0 ? "start" : v > 0 ? "end" : "middle" })).join("")
-      + apunta([X(0.6), 18], [X(0.92), Y(Math.exp(0.92) - 1) - 5], [W < 560 ? "lo exacto" : "el cambio exacto"], { a: "end", curva: -0.12 }) + (Math.abs(e - b) > 0.03 ? (b > 0 ? apunta([W - 4, Y(0) + 56], [X(b) + 5, (Y(b) + Y(e)) / 2], ["lo que falla el atajo"], { a: "end", debajo: true, curva: 0.16 }) : apunta([4, 60], [X(b) - 3, Y(e) - 12], ["lo que falla el atajo"], { a: "start" })) : ""));
-    nota.textContent = `Con un coeficiente de ${fijo(b, 2)}, y cambia ${fijo(100 * e, 1)} %. La lectura rápida (línea cortada) dice ${fijo(100 * b, 0)} %. ${Math.abs(b) <= 0.1 ? "Aquí casi no hay diferencia." : "La distancia en rojo es lo que se equivoca."}`;
+      + apunta([X(0.6), 18], [X(0.92), Y(Math.exp(0.92) - 1) - 5], [W < 560 ? "lo exacto" : "el cambio exacto"], { a: "end", curva: -0.12 }) + (Math.abs(e - b) > 0.03 ? (b > 0 ? apunta([W - 4, Y(0) + 56], [X(b) + 5, (Y(b) + Y(e)) / 2], ["error de la lectura rápida"], { a: "end", debajo: true, curva: 0.16 }) : apunta([4, 60], [X(b) - 3, Y(e) - 12], ["error de la lectura rápida"], { a: "start" })) : ""));
+    nota.textContent = `Con un coeficiente de ${fijo(b, 2)}, y cambia ${fijo(100 * e, 1)} %. La lectura rápida (línea cortada) dice ${fijo(100 * b, 0)} %. ${Math.abs(b) <= 0.1 ? "Aquí casi no hay diferencia." : "La distancia en rojo es el error de esa lectura."}`;
   };
   c.dibuja(pinta);
 };

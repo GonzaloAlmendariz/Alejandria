@@ -25,23 +25,23 @@ export function UnProblema({ p, n, ficha, clave, alResponder }: { p: Problema; n
     const v = lee(texto), r = p.respuesta!;
     if (!Number.isFinite(v)) return ponDicho("<p>Escribe un número o una fracción, como −3/50.</p>");
     const ok = Math.abs(v - r.valor) <= r.tol + 1e-9, error = p.errores.find((x) => Math.abs(v - x.valor) <= Math.max(0.0006, Math.abs(x.valor) * 0.004));
-    ponDicho(ok ? r.dice || "<p>Correcto.</p>" : error?.dice ?? "<p>Todavía no. Revisa la cuenta o abre la pista.</p>");
+    ponDicho(ok ? r.dice || "<p>Correcto.</p>" : error?.dice ?? "<p>Revisa el cálculo o abre una pista.</p>");
     cuenta(ok, "calcular");
   };
   return <li><span className="num" aria-hidden="true">{n}</span><div>
     <h3 dangerouslySetInnerHTML={{ __html: p.titulo }} />
     <Html html={p.html} />
-    {p.respuesta && <form className="resp" onSubmit={comprueba}><label htmlFor={id}>Tu respuesta<input id={id} value={texto} onChange={(e) => ponTexto(e.target.value)} autoComplete="off" inputMode="text" /></label><button className="b">Comprobar</button></form>}
+    {p.respuesta && <form className="resp" onSubmit={comprueba}><label htmlFor={id}>Respuesta<input id={id} value={texto} onChange={(e) => ponTexto(e.target.value)} autoComplete="off" inputMode="text" /></label><button className="b">Comprobar</button></form>}
     {p.opciones && <div className="opciones">{orden.map((i) => <button key={i} type="button" className="b dos" aria-pressed={toca === i} onClick={() => { ponToca(i); ponDicho(p.opciones![i].dice || (i === 0 ? "Correcto." : "No es esa.")); cuenta(i === 0, "elegir"); }} dangerouslySetInnerHTML={{ __html: p.opciones![i].html }} />)}</div>}
-    <div aria-live="polite">{dicho && <div className="dicho"><b>{bien ? "Bien" : bien === false ? "Todavía no" : "Falta algo"}</b><Html html={dicho} clase="aviso" /></div>}</div>
+    <div aria-live="polite">{dicho && <div className="dicho"><b>{bien ? "Bien" : bien === false ? "Todavía no" : "Falta un número"}</b><Html html={dicho} clase="aviso" /></div>}</div>
     <div className="ayudas"><div className="fila">
       {pistas < p.pistas.length && <Boton onClick={() => ponPistas(pistas + 1)}>{pistas ? "Otra pista" : "Ver una pista"}</Boton>}
       <Boton aria-expanded={ve} onClick={() => ponVe(!ve)}>{ve ? "Ocultar la solución" : "Ver la solución"}</Boton>
     </div>
       {p.pistas.slice(0, pistas).map((x, i) => <div className="ayuda" key={i}><h4>Pista</h4><Html html={x} /></div>)}
       {ve && <div className="ayuda"><h4>Solución</h4><Html html={p.solucion} />
-        {abierta && !contado && <div style={{ marginTop: 16 }}><p className="rotulo">Compara con lo que escribiste. ¿Te salió sin mirar?</p><div className="fila" style={{ marginTop: 8 }}><Boton onClick={() => { ponContado(true); ponBien(true); anota({ tipo: "respuesta", ficha, ejercicio: clave, bien: true, ayuda: pistas > 0, clase: "demostrar" }); alResponder?.({ bien: true, ayuda: pistas > 0 }); }}>Me salió</Boton><Boton onClick={() => { ponContado(true); ponBien(false); anota({ tipo: "respuesta", ficha, ejercicio: clave, bien: false, ayuda: true, clase: "demostrar" }); alResponder?.({ bien: false, ayuda: true }); }}>Todavía no</Boton></div></div>}
-        {abierta && contado && <p className="menor" style={{ marginTop: 12 }}>Anotado.</p>}
+        {abierta && !contado && <div style={{ marginTop: 16 }}><p className="rotulo">Compara con lo que escribiste. ¿La resolviste sin ayuda?</p><div className="fila" style={{ marginTop: 8 }}><Boton onClick={() => { ponContado(true); ponBien(true); anota({ tipo: "respuesta", ficha, ejercicio: clave, bien: true, ayuda: pistas > 0, clase: "demostrar" }); alResponder?.({ bien: true, ayuda: pistas > 0 }); }}>Sí</Boton><Boton onClick={() => { ponContado(true); ponBien(false); anota({ tipo: "respuesta", ficha, ejercicio: clave, bien: false, ayuda: true, clase: "demostrar" }); alResponder?.({ bien: false, ayuda: true }); }}>Todavía no</Boton></div></div>}
+        {abierta && contado && <p className="menor" style={{ marginTop: 12 }}>Respuesta registrada.</p>}
       </div>}
     </div>
   </div></li>;
@@ -62,5 +62,5 @@ export function ConVariantes({ id, ficha, n, semilla: inicial, alResponder }: { 
     };
   }, [e, v]);
   return <><UnProblema key={`${id}-${semilla}`} p={p} n={n} ficha={ficha} clave={`${id}@${semilla}`} alResponder={alResponder} />
-    {inicial === undefined && <li style={{ borderTop: 0, paddingTop: 0 }}><span /><div><Boton onClick={() => ponSemilla(semilla + 1)}>Otra vez con otros números</Boton></div></li>}</>;
+    {inicial === undefined && <li style={{ borderTop: 0, paddingTop: 0 }}><span /><div><Boton onClick={() => ponSemilla(semilla + 1)}>Cambiar los números</Boton></div></li>}</>;
 }

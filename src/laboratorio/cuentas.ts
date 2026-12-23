@@ -3,7 +3,7 @@ import { DISTRITOS, distrito, MANZANAS, manzana, PARADAS, TODOS } from "../figur
 
 /** Cuentas del laboratorio, sin pantalla, para poder probarlas. */
 export type Barrio = keyof typeof PARADAS;
-export const NOMBRES: [Barrio, string][] = [["parecidos", "Vecinos muy parecidos"], ["mezclados", "Mezclados"], ["revueltos", "Revueltos"]];
+export const NOMBRES: [Barrio, string][] = [["parecidos", "Muy parecidos"], ["mezclados", "Algo parecidos"], ["revueltos", "Casi sin parecido"]];
 export const promedio = (Y: number[], l: number[]) => media(l.map((k) => Y[k]));
 const DE = [0, 1, 2, 3].map((d) => MANZANAS.map((_, m) => m).filter((m) => distrito(MANZANAS[m][0]) === d));
 
@@ -31,7 +31,7 @@ export function audita(Y: number[], r: Azar) {
   return { m, malo: 1.96 * Math.sqrt((f * S2(y)) / 100), bueno: 3.182 * Math.sqrt((f * S2(ms.map((l) => promedio(Y, l)))) / 4) };
 }
 
-export const REPARTOS = [["pobres", "A los 450 que menos gastan"], ["distritos", "A dos distritos enteros"], ["anotan", "A quienes se anoten"], ["hogar", "Por sorteo entre hogares"], ["manzana", "Por sorteo entre manzanas"]] as const;
+export const REPARTOS = [["pobres", "Los 450 que menos gastan"], ["distritos", "Dos distritos enteros"], ["anotan", "Quienes se inscriben"], ["hogar", "Por sorteo entre hogares"], ["manzana", "Por sorteo entre manzanas"]] as const;
 export type Reparto = (typeof REPARTOS)[number][0];
 export function reparte(como: Reparto, Y: number[], r: Azar): number[] {
   if (como === "pobres") return [...TODOS].sort((a, b) => Y[a] - Y[b]).slice(0, 450);

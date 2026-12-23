@@ -1,24 +1,24 @@
 ---
-titulo: "Ochenta y cinco puertas"
+titulo: "Las admisiones de Berkeley"
 anio: 1973
 lugar: Berkeley, Estados Unidos
 capitulos: [2]
 fichas: [promedio-grupo, condicional]
-linea: 'Berkeley parecía preferir a los hombres. Casi ningún departamento lo hacía.'
+linea: 'En 1973 Berkeley admitió al 44 % de los hombres y al 35 % de las mujeres. Casi ningún departamento admitía menos mujeres de lo esperado.'
 ---
-Para el otoño de 1973 pidieron entrar a los posgrados de Berkeley 8 442 hombres y 4 321 mujeres. Entró el 44 % de ellos y el 35 % de ellas. Eugene Hammel, decano asociado, temía que el gobierno cortara los fondos por discriminación. Buscó qué departamentos rechazaban de más a las mujeres y no los encontraba. Fue a preguntarle al estadístico Peter Bickel, que le dijo que ahí no había ninguna contradicción.
+Para el otoño de 1973 pidieron entrar a los posgrados de Berkeley 8 442 hombres y 4 321 mujeres. Entró el 44 % de ellos y el 35 % de ellas. Eugene Hammel, decano asociado, temía que el gobierno cortara los fondos por discriminación. Buscó qué departamentos rechazaban más a las mujeres y no los encontraba. Consultó al estadístico Peter Bickel, que le explicó que no había ninguna contradicción.
 
-Cada departamento decidía por su cuenta. De los 85 que se podían comparar, cuatro admitían claramente menos mujeres de lo esperado y seis, menos hombres. Lo que cambiaba era la puerta que tocaba cada quien. En Inglés, casi dos tercios de las solicitudes eran de mujeres. En Ingeniería Mecánica, el 2 %. Y ellas postulaban más a los departamentos donde era difícil entrar.
+Cada departamento decidía por su cuenta. De los 85 que se podían comparar, cuatro admitían claramente menos mujeres de lo esperado y seis, menos hombres. La diferencia estaba en el departamento al que postulaba cada persona. En Inglés, casi dos tercios de las solicitudes eran de mujeres. En Ingeniería Mecánica, el 2 %. Y ellas postulaban más a los departamentos donde era difícil entrar.
 
-Prueba con dos carreras inventadas. Una acepta al 60 % y la otra al 20 %, sin mirar el sexo. A la primera postulan 80 hombres y 20 mujeres. A la segunda, 20 hombres y 80 mujeres. Entra el 52 % de los hombres y el 28 % de las mujeres.
+Un ejemplo inventado con dos carreras muestra el efecto. Una acepta al 60 % y la otra al 20 %, sin mirar el sexo. A la primera postulan 80 hombres y 20 mujeres. A la segunda, 20 hombres y 80 mujeres. Entra el 52 % de los hombres y el 28 % de las mujeres.
 
-## Qué te queda
-Un promedio general mezcla dos cosas: cuánto vale cada grupo y cuánta gente hay en él. Antes de comparar dos promedios, mira si los grupos pesan igual en ambos.
+## Idea principal
+Un promedio general mezcla dos cosas: cuánto vale cada grupo y cuánta gente hay en él. Antes de comparar dos promedios conviene revisar si los grupos pesan igual en ambos.
 
-## Lo que está en disputa
+## Puntos en disputa
 Suele contarse que demandaron a Berkeley. Alex Reinhart buscó el origen de esa historia y no encontró ninguna demanda, solo el temor a una.
 
-El estudio tampoco dice que no hubiera discriminación. Dice que no la vio en las admisiones. Sus autores apuntan más atrás: la educación previa llevaba a las mujeres a campos más llenos, con menos fondos y peores empleos.
+El estudio tampoco descarta la discriminación. Solo indica que no aparece en las admisiones. Sus autores señalan una etapa anterior: la educación previa llevaba a las mujeres a campos más llenos, con menos fondos y peores empleos.
 
 ## Fuentes
 - [Bickel, Hammel y O'Connell, 1975](https://homepage.stat.uiowa.edu/~mbognar/1030/Bickel-Berkeley.pdf)

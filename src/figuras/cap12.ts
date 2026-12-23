@@ -9,7 +9,7 @@ const mano = (x: number, y: number, l: string[], a = "start") => l.map((t, i) =>
 /** Cuarenta aulas de 25: sortear aulas enteras o dentro de cada una. */
 export const agrupados: Figura = (c) => {
   let que = "aula", icc = 0.2;
-  elige(c.raiz, [["aula", "Aulas enteras"], ["dentro", "La mitad de cada aula"]], que, (v) => { que = v; pinta(); }, "Cómo se sortea");
+  elige(c.raiz, [["aula", "Aulas enteras"], ["dentro", "La mitad de cada aula"]], que, (v) => { que = v; pinta(); }, "Unidad de asignación");
   const s = svg(c.raiz, "Cuarenta aulas de 25 alumnos; en negro, quienes recibieron el programa"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), r = azar(4);
   mando(g, { rotulo: "Parecido entre compañeros", min: 0, max: 0.5, paso: 0.01, valor: icc, formato: (v) => fijo(v, 2), alMover: (v) => { icc = v; pinta(); } });
   const orden = [...Array(40).keys()].map((k) => [r(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), toca = new Set(orden.slice(0, 20)), alum = orden.map(() => { const o = [...Array(25).keys()].map((k) => [r(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); return new Set(o.slice(0, 12 + (r() < 0.5 ? 1 : 0))); });
@@ -21,7 +21,7 @@ export const agrupados: Figura = (c) => {
     s.pon(W, H + 38, baja(38, q + txt(0, y + 16, "error común", { w: 600 }) + rec(0, y + 22, B(1), 13, C.estimacion) + txt(0, y + 62, "error verdadero", { w: 600 }) + rec(0, y + 68, B(Math.sqrt(f)), 13, C.real, 'stroke="#fff" stroke-width="2"')
       + mano(W - 2, y + 34, [corta ? "lo que dice la fórmula" : "lo que dice la fórmula común"], "end") + flechita([W - (corta ? 190 : 250), y + 29], [B(1) + 7, y + 29], -0.08))
       + apunta([2, 16], [(aula + 0.4) * a, 34], [que === "aula" ? "esta aula entera recibió el programa" : "aquí lo recibió la mitad del aula"], { a: "start" }));
-    nota.textContent = `La varianza verdadera es ${num(f, 2)} veces la común. ${que === "aula" ? `Los 1000 alumnos valen por ${Math.round(1000 / f)}. Si el programa no sirve, el error común dirá que sí el ${Math.round(falsa * 100)} % de las veces.` : icc ? "Al sortear dentro del aula, lo que comparten los compañeros se cancela, y el error verdadero es menor que el común." : "Sin parecido, da igual cómo se sortee."}`;
+    nota.textContent = `La varianza verdadera es ${num(f, 2)} veces la común. ${que === "aula" ? `Los 1000 alumnos valen por ${Math.round(1000 / f)}. Si el programa no sirve, el error común dirá que sí el ${Math.round(falsa * 100)} % de las veces.` : icc ? "Al sortear dentro del aula, lo que comparten los compañeros se cancela, y el error verdadero es menor que el común." : "Sin parecido, los dos diseños tienen el mismo error."}`;
   };
   c.dibuja(pinta);
 };
@@ -38,7 +38,7 @@ export const pesosRegresion: Figura = (c) => {
     const recta = (m: number, l: number, f: string, g2: number, x = "") => lin([X(-l), Y(-l * m)], [X(l), Y(l * m)], f, g2, x);
     s.pon(W, H, Z.map(([a, e], k) => { const S = k < sur, x = Math.max(-4.8, Math.min(4.8, S ? 2 * a : a)), y = (S ? 3 : 1) * x + e * 1.3; return circ(X(x), Y(Math.max(-12.6, Math.min(12.6, y))), 4, S ? C.muestra : C.poblacion, 'stroke="rgba(22,25,31,.6)" stroke-width="1"'); }).join("") + recta(1, 4.6, C.tinta, 2, 'stroke-dasharray="7 6"') + recta(3, 4.1, C.tinta, 2, 'stroke-dasharray="7 6"') + recta(b, 4.4, C.estimacion, 6)
       + mano(X(1.6), 22, ["el sur sube rápido"], "end") + flechita([X(1.6) + 8, 17], [X(3.75), Y(11.4)], -0.1) + apunta([W - 4, H - 40], [X(4.2), Y(4.2) + 6], ["el norte sube poco"], { a: "end", debajo: true, curva: 0.16 }));
-    nota.textContent = `Blanco, el norte (800 hogares, efecto 1). Negro, el sur (200, efecto 3 y x más variable). La recta azul da ${fijo(b, 2)}. ${w === "si" ? "Con pesos sale siempre 2, el valor de un censo. El efecto promedio de los hogares es 1.4." : "Sin pesos depende de cuántas encuestas hiciste en cada zona. Muévelo."}`;
+    nota.textContent = `Blanco, el norte (800 hogares, efecto 1). Negro, el sur (200, efecto 3 y x más variable). La recta azul da ${fijo(b, 2)}. ${w === "si" ? "Con pesos sale siempre 2, el valor de un censo. El efecto promedio de los hogares es 1.4." : "Sin pesos depende de cuántas encuestas se hicieron en cada zona."}`;
   };
   c.dibuja(pinta);
 };
@@ -53,8 +53,8 @@ export const siNo: Figura = (c) => {
     const W = s.ancho(), H = 270, e0 = Math.log(p0 / (1 - p0)), p1 = F(e0 + b), X = (v: number) => 44 + ((v + 5) / 12) * (W - 54), Y = (v: number) => H - 20 - v * (H - 34);
     const mx = X(e0 + b / 2), my = Y((p0 + p1) / 2), ty = Y(0.28), corta = W < 560;
     s.pon(W, H, [0, 0.5, 1].map((v) => lin([44, Y(v)], [W, Y(v)], C.tinta, v ? 1 : 2.4, v ? 'stroke-dasharray="3 6"' : "") + txt(0, Y(v) + 5, `${v * 100} %`)).join("") + quebrada([...Array(121).keys()].map((k) => [X(k / 10 - 5), Y(F(k / 10 - 5))] as P2), C.tinta, 4) + lin([X(e0), Y(p0)], [X(e0 + b), Y(p0)], C.tinta, 2, 'stroke-dasharray="5 5"') + (b ? lin([X(e0 + b), Y(p0)], [X(e0 + b), Y(p1)], C.estimacion, 6) : "") + circ(X(e0), Y(p0), 8, C.muestra, 'stroke="#fff" stroke-width="2"') + circ(X(e0 + b), Y(p1), 8, C.estimacion, 'stroke="#fff" stroke-width="2"')
-      + (b >= 0.3 && p0 < 0.6 ? apunta([50, 40], [mx, Y(p0) - 7], corta ? ["el empujón"] : ["el empujón es", "siempre igual"], { a: "start" }) : "") + (b >= 0.3 ? mano(W - 4, ty, [corta ? "lo que cambia" : "lo que cambia, en puntos"], "end") + (X(e0 + b) > W - (corta ? 150 : 250) ? flechita([W - 60, ty - 20], [X(e0 + b) + 4, my + 10], 0.1) : flechita([W - (corta ? 118 : 206), ty - 6], [X(e0 + b) + 9, my], -0.1)) : ""));
-    nota.textContent = `De ${fijo(p0 * 100, 0)} a ${fijo(p1 * 100, 1)} %: ${fijo((p1 - p0) * 100, 1)} puntos más. Los momios se multiplican por ${fijo(Math.exp(b), 2)}, partas de donde partas. En puntos, el máximo está cerca de 50 %.`;
+      + (b >= 0.3 && p0 < 0.6 ? apunta([50, 40], [mx, Y(p0) - 7], corta ? ["el empujón"] : ["el coeficiente", "es siempre igual"], { a: "start" }) : "") + (b >= 0.3 ? mano(W - 4, ty, [corta ? "lo que cambia" : "lo que cambia, en puntos"], "end") + (X(e0 + b) > W - (corta ? 150 : 250) ? flechita([W - 60, ty - 20], [X(e0 + b) + 4, my + 10], 0.1) : flechita([W - (corta ? 118 : 206), ty - 6], [X(e0 + b) + 9, my], -0.1)) : ""));
+    nota.textContent = `De ${fijo(p0 * 100, 0)} a ${fijo(p1 * 100, 1)} %: ${fijo((p1 - p0) * 100, 1)} puntos más. Los momios se multiplican por ${fijo(Math.exp(b), 2)}, sea cual sea la probabilidad de partida. En puntos, el máximo está cerca de 50 %.`;
   };
   c.dibuja(pinta);
 };
@@ -73,7 +73,7 @@ export const likert: Figura = (c) => {
     const corta = W < 560, xa = Math.max(LO + 0.2, m - d);
     s.pon(W, H + 44, baja(44, P.map((_, i) => { const p: P2[] = [[X(E[i]), h]]; for (let j = 0; j <= 30; j++) { const v = E[i] + ((E[i + 1] - E[i]) * j) / 30; p.push([X(v), al(v)]); } p.push([X(E[i + 1]), h]); return pol(p, azul[i]); }).join("") + lin([0, h], [W, h]) + K.map((k) => lin([X(k), 8], [X(k), h], C.tinta, 2)).join("") + P.map((p, i) => { const a = W / 5, y = H - 26 - p * 96; return rec(i * a + 4, y, a - 8, p * 96 + 0.5, azul[i], filete) + txt(i * a + a / 2, y - 6, `${Math.round(p * 100)} %`, { a: "middle" }) + txt(i * a + a / 2, H - 6, i + 1, { a: "middle", w: 600 }); }).join(""))
       + apunta([2, 16], [X(xa) - 3, al(xa) + 38], [corta ? "la actitud" : "la actitud de la gente"], { a: "start", curva: X(xa) > W * 0.4 ? 0.05 : -0.1 }) + apunta([W - 2, 16], [X(k4) + 4, 52], [corta ? "desde aquí, un 5" : "desde este corte responden 5"], { a: "end", curva: -0.08 }));
-    nota.textContent = `Promedio de 1 a 5: ${fijo(pr, 2)}. Responde 4 o 5 el ${Math.round((P[3] + P[4]) * 100)} %. ${k4 !== 4.5 ? "Al mover el corte cambiaron las respuestas y nadie cambió de actitud." : d >= 2 ? "La actitud está muy repartida: hay mucha gente en las dos puntas." : m > 4.4 ? "Casi todos están contra el techo de la escala." : "Compara el grupo A con el B: B tiene mejor actitud y peor promedio."}`;
+    nota.textContent = `Promedio de 1 a 5: ${fijo(pr, 2)}. Responde 4 o 5 el ${Math.round((P[3] + P[4]) * 100)} %. ${k4 !== 4.5 ? "Al mover el corte cambiaron las respuestas, aunque la actitud de cada persona es la misma." : d >= 2 ? "La actitud está muy repartida: hay muchas personas en los dos extremos." : m > 4.4 ? "Casi todos están en el extremo superior de la escala." : "Compara el grupo A con el B: B tiene mejor actitud y peor promedio."}`;
   };
   c.dibuja(pinta);
 };
@@ -99,18 +99,18 @@ export const multinivel: Figura = (c) => {
 export const tablaPublicada: Figura = (c) => {
   const T = [["Programa", "4.8", "(1.9)**", "3.1", "(1.6)*"], ["Mujer", "", "", "1.2", "(0.7)*"], ["Secundaria", "", "", "2.5", "(0.9)***"], ["Superior", "", "", "6.0", "(1.1)***"], ["Constante", "58.2", "(1.3)***", "54.0", "(1.5)***"], ["N", "1000", "", "940", ""], ["R²", "0.02", "", "0.11", ""]];
   const P: [string, (f: number, k: number) => boolean, string][] = [
-    ["Unidades", () => false, "Arriba dice nota de matemática, de 0 a 100. Entonces 3.1 son puntos de esa nota."],
-    ["La fila que importa", (f) => f === 0, "La pregunta es por el programa. Lo demás son controles."],
+    ["Unidades", () => false, "El resultado es la nota de matemática, de 0 a 100. Por eso 3.1 son puntos de esa nota."],
+    ["Fila principal", (f) => f === 0, "La pregunta es sobre el programa. Las demás filas son controles."],
     ["Referencia", (f) => f === 2 || f === 3, "Falta primaria: es la referencia. Superior son 6 puntos más que primaria, y 3.5 más que secundaria."],
-    ["Paréntesis", (f, k) => (k === 2 || k === 4) && f < 5, "Son errores estándar, lo dice la nota al pie. El intervalo de 3.1 es, más o menos, 3.1 ± 3.2."],
+    ["Paréntesis", (f, k) => (k === 2 || k === 4) && f < 5, "Son errores estándar, según la nota al pie. El intervalo de 3.1 es, aproximadamente, 3.1 ± 3.2."],
     ["Columnas", (f, k) => (f === 0 || f === 5) && k > 0, "Con controles baja de 4.8 a 3.1. También se perdieron 60 alumnos: cambiaron dos cosas."],
-    ["Pie", () => false, "Errores agrupados por aula, con 40 aulas. Ese es el número que decide cuánto creer, más que los 940 alumnos."],
+    ["Pie", () => false, "Errores agrupados por aula, con 40 aulas. La precisión depende más de ese número que de los 940 alumnos."],
   ];
   let i = 1;
-  elige(c.raiz, P.map((p, k) => [k, p[0]] as const), i, (v) => { i = v; pinta(); }, "Qué mirar");
+  elige(c.raiz, P.map((p, k) => [k, p[0]] as const), i, (v) => { i = v; pinta(); }, "Parte de la tabla");
   const s = svg(c.raiz, "Tabla de regresión con dos columnas"), nota = dice(c.raiz);
   const pinta = () => {
-    const W = s.ancho(), h = 34, y0 = 64, H = y0 + T.length * h + 40, L = ["puntos de la nota", "tu pregunta está aquí", "se comparan con primaria", "errores estándar", "cambió la cuenta y cambió la gente", "esto dice cuánto creerle"], meta: P2[] = [[W * 0.975, 32], [W * 0.975, y0 + 15], [W * 0.975, y0 + 3 * h + 15], [W * 0.975, y0 + 4 * h + 15], [W * 0.78, y0 + 5 * h + 15]], X = [0, W * 0.44, W * 0.45, W * 0.74, W * 0.75], az = (x: number, y: number, w: number, al: number) => rec(x, y, w, al, C.estimacion);
+    const W = s.ancho(), h = 34, y0 = 64, H = y0 + T.length * h + 40, L = ["puntos de la nota", "la pregunta está aquí", "se comparan con primaria", "errores estándar", "cambian los controles y los alumnos", "de esto depende la precisión"], meta: P2[] = [[W * 0.975, 32], [W * 0.975, y0 + 15], [W * 0.975, y0 + 3 * h + 15], [W * 0.975, y0 + 4 * h + 15], [W * 0.78, y0 + 5 * h + 15]], X = [0, W * 0.44, W * 0.45, W * 0.74, W * 0.75], az = (x: number, y: number, w: number, al: number) => rec(x, y, w, al, C.estimacion);
     let q = (i === 0 ? az(0, 2, W, 26) : "") + txt(6, 20, "Nota de matemática (0 a 100)", { w: 600, color: i === 0 ? "#fff" : C.tinta }) + txt(X[1], 50, "(1)", { a: "end" }) + txt(X[3], 50, "(2)", { a: "end" }) + lin([0, y0 - 6], [W, y0 - 6], C.tinta, 3);
     T.forEach((fila2, f) => fila2.forEach((v, k) => { const on = P[i][1](f, k), y = y0 + f * h; if (on && v) q += k === 0 ? az(0, y, W * 0.33, h - 4) : k % 2 ? az(X[k] - 52, y, 56, h - 4) : az(X[k] - 1, y, W < 560 && k === 2 && i === 3 ? 70 : W * 0.22, h - 4); q += txt(k === 0 ? 6 : X[k] + (k % 2 ? -2 : 5), y + 21, v, { a: k % 2 ? "end" : "start", t: k % 2 ? 16 : k ? 14 : 15, w: k % 2 ? 600 : 500, color: on && v ? "#fff" : C.tinta }); }));
     s.pon(W, H + 44, q + lin([0, H - 34], [W, H - 34], C.tinta, 2) + (i === 5 ? az(0, H - 28, W, 26) : "") + txt(6, H - 10, "Errores agrupados por aula (40)", { t: 14, color: i === 5 ? "#fff" : C.tinta })
@@ -125,13 +125,13 @@ export const areas: Figura = (c) => {
   let a = 4;
   const D = [[30, 3, 38], [50, 8, 38], [22, 5, 27], [61, 9, 45], [44, 2, 47], [18, 7, 33]];
   const s = svg(c.raiz, "Seis distritos con su estimación directa, la del modelo y la mezcla"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Cuánto falla el modelo, en puntos", min: 0.5, max: 12, paso: 0.5, valor: a, formato: (v) => num(v, 1), alMover: (v) => { a = v; pinta(); } });
+  mando(g, { rotulo: "Error del modelo, en puntos", min: 0.5, max: 12, paso: 0.5, valor: a, formato: (v) => num(v, 1), alMover: (v) => { a = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), h = 40, H = D.length * h + 34, X = (v: number) => 24 + (v / 82) * (W - 34);
     s.pon(W, H, D.map(([y, e, m], k) => { const q = 22 + k * h, ga = (a * a) / (a * a + e * e), t = ga * y + (1 - ga) * m; return txt(0, q + 5, k + 1, { w: 600 }) + lin([X(Math.max(0, y - 1.96 * e)), q], [X(Math.min(82, y + 1.96 * e)), q], C.tinta, 2) + circ(X(y), q, 6, C.muestra) + rec(X(m) - 6, q - 6, 12, 12, "#fff", filete) + (Math.abs(t - y) > 2.5 ? flecha([X(y), q - 13], [X(t), q - 13], C.estimacion, 3) : "") + circ(X(t), q, 7, C.estimacion, 'stroke="#fff" stroke-width="2"'); }).join("") + lin([24, H - 26], [W, H - 26]) + [0, 40, 80].map((v) => txt(X(v), H - 6, `${v} %`, { a: "middle" })).join("")
       + mano(X(56), 18, W < 560 ? ["la firme se", "mueve poco"] : ["encuesta firme:", "se mueve poco"]) + flechita([X(55), 22], [X(42), 22], 0.1) + mano(X(51), 218, W < 560 ? ["la dudosa se", "mueve más"] : ["encuesta dudosa:", "se mueve más"]) + flechita([X(50), 222], [X(37), 222], 0.1));
     const f = (k: number) => { const [y, e, m] = D[k], ga = (a * a) / (a * a + e * e); return fijo(ga * y + (1 - ga) * m, 1); };
-    nota.textContent = `Negro, la encuesta sola con su intervalo. Cuadro blanco, el modelo. Azul, la mezcla: distrito 1, ${f(0)}; distrito 2, ${f(1)}. ${a <= 1 ? "Si el modelo fuera casi perfecto, mandaría en todos." : a >= 10 ? "Con un modelo malo, cada distrito se queda con lo suyo." : "Los de intervalo ancho se mueven más hacia el modelo."}`;
+    nota.textContent = `Negro, la encuesta sola con su intervalo. Cuadro blanco, el modelo. Azul, la mezcla: distrito 1, ${f(0)}; distrito 2, ${f(1)}. ${a <= 1 ? "Si el modelo fuera casi perfecto, dominaría en todos los distritos." : a >= 10 ? "Con un modelo malo, cada distrito conserva casi su propia estimación." : "Los de intervalo ancho se mueven más hacia el modelo."}`;
   };
   c.dibuja(pinta);
 };

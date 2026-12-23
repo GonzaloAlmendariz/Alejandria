@@ -1,29 +1,29 @@
 ---
 orden: 5
-titulo: Publica o calla
+titulo: Publicación selectiva
 capitulo: 4
 fichas: [poder]
-linea: "Mil equipos estudian el mismo programa. Solo publican los que hallaron algo. ¿Qué dirán?"
+linea: "Mil equipos estudian el mismo programa y solo publican los que obtienen un resultado significativo."
 apuesta:
-  p: "El efecto real es de 5 puntos. Entre los equipos que publican, ¿qué efecto dirán en promedio?"
+  p: "El efecto real es de 5 puntos. ¿Qué efecto publicarán en promedio los equipos que publican?"
   unidad: puntos
   min: -100
   rangos: []
 ---
-Un programa sube la nota 5 puntos. Las notas tienen una desviación de 20. Tu equipo hace un estudio con dos grupos iguales, y lo mismo hacen otros mil equipos.
+Un programa sube la nota 5 puntos. Las notas tienen una desviación de 20. Mil equipos hacen el mismo estudio, cada uno con dos grupos iguales.
 
-Hay una costumbre: se publica solo si la diferencia es estadísticamente significativa. Elige cuánta gente entra en cada estudio y piensa qué efecto leerás en las revistas.
+Solo se publica si la diferencia es estadísticamente significativa. Elige cuántas personas tiene cada estudio y calcula qué efecto aparecerá en las revistas.
 
 ## Después
-Con poca gente, la diferencia tiene que salir muy grande para que se note. Los equipos con un resultado normal se callan. Los que publican son los que tuvieron suerte, y su número sale inflado.
+Con pocas personas, la diferencia solo es significativa si resulta muy grande. Los equipos con un resultado cercano al efecto real no publican. Los que publican obtuvieron por azar una diferencia mayor que la real.
 
-Con 200 personas lo detecta menos de la mitad, y los que publican dicen 7.6 en vez de 5. Con 500 lo detectan 8 de cada 10, y la exageración casi desaparece. Es la otra cara del [[poder|poder]]: una muestra chica no solo pierde efectos, también exagera los que encuentra.
+Con 200 personas lo detecta menos de la mitad, y los que publican informan 7.6 en vez de 5. Con 500 lo detectan 8 de cada 10, y la exageración casi desaparece. Es otra consecuencia de un [[poder|poder]] bajo: una muestra chica pasa por alto efectos y exagera los que encuentra.
 
-## Se nota que lo aprendiste cuando
-Un estudio chico anuncia un efecto enorme y lo primero que preguntas es cuánta gente tenía.
+## Señal de aprendizaje
+Cuando un estudio anuncia un efecto muy grande, revisas primero cuántas personas tenía.
 
 ## Gemelo
-### Cuántos por grupo
+### Personas por grupo
 La desviación es 10 y te importa detectar una diferencia de 2 puntos, con 80 % de poder y 5 % de significancia. ¿Cuántas personas por grupo? Usa 1.96 y 0.84.
 :::respuesta 392 4
 Sí, cerca de 392 por grupo.

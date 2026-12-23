@@ -51,7 +51,7 @@ try {
   console.log("2. Lo de la Mac aparece en el iPad, y lo del iPad en la ventana abierta de la Mac");
 
   await p.evaluate(() => { location.hash = "/ajustes"; }); await p.getByText("Lista para usar sin internet").waitFor({ timeout: 60_000 });
-  if (fotos) { await p.screenshot({ path: path.join(fotos, "ipad-ajustes.png") }); await m.evaluate(() => { location.hash = "/ajustes"; }); await m.getByText("En el iPad", { exact: true }).waitFor(); await m.screenshot({ path: path.join(fotos, "mac-ajustes.png") }); await ficha(m); }
+  if (fotos) { await p.screenshot({ path: path.join(fotos, "ipad-ajustes.png") }); await m.evaluate(() => { location.hash = "/ajustes"; }); await m.getByText("Acceso desde el iPad", { exact: true }).waitFor(); await m.screenshot({ path: path.join(fotos, "mac-ajustes.png") }); await ficha(m); }
   await ipad.close(); red = false; ipad = await abreIpad(); p = await ipad.newPage();
   await p.goto(url); await p.waitForSelector("main h1"); await ficha(p); await p.getByText("Escrita en la Mac").waitFor();
   await nota(p, "Sin internet"); await nota(m, "Mientras tanto en la Mac");
@@ -67,7 +67,7 @@ try {
   await vuelve(p); await ficha(p); await p.getByText("Mientras tanto en la Mac").waitFor(); await m.getByText("Sin internet").waitFor();
   console.log("4. Al volver se juntan los dos, aunque la primera respuesta se pierda en el camino");
 
-  await mac.close(); await nota(p, "Con Alejandría cerrada en la Mac"); await p.getByText("La Mac no contesta").waitFor();
+  await mac.close(); await nota(p, "Con Alejandría cerrada en la Mac"); await p.getByText("La Mac no responde").waitFor();
   [mac, m] = await abreMac(); await hasta(() => fetch(`http://127.0.0.1:${PUERTO}/`).then(() => true, () => false), "el servidor vuelve"); await vuelve(p);
   await hasta(() => lineas().some((e) => e.texto === "Con Alejandría cerrada en la Mac"), "se copia al volver");
   await ficha(m); await m.getByText("Con Alejandría cerrada en la Mac").waitFor();

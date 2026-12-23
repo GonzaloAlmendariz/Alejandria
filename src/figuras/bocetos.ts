@@ -27,8 +27,8 @@ const calles = (w: number, y: number[]) => {
   m.forEach((c, k) => { const a = X(y[2 * k]), z = X(y[2 * k + 1]); d += rec(a, b - 26, z - a, 26, "var(--marcador)", 'stroke="currentColor" stroke-width="2"') + lin([X(c), b - 60], [X(c), b - 26], "currentColor", 2) + lin([X(c), b - 60], [X(mu), b - 60], "currentColor", 4) + txt(X(c), b + 58, `calle ${k + 1}`, { a: "middle", color: "currentColor" }); });
   d += lin([X(y[0]) - 16, b], [X(y[3]) + 16, b], "currentColor");
   for (const v of y) d += circ(X(v), b, 8, C.poblacion, filete) + txt(X(v), b + 32, num(v), { a: "middle", t: 18, color: "currentColor", lectura: true });
-  d += apunta([X(mu), 18], [(X(m[1]) + X(mu)) / 2, b - 67], corta ? ["entre calles: si visitas", "las dos, deja de ser azar"] : ["entre calles: está lejos una de la otra,", "pero visitas las dos y deja de ser azar"]);
-  d += apunta([X(m[0]), b + 104], [X(m[0]) + 34, b - 8], corta ? ["dentro de la calle:", "esto sí es azar"] : ["dentro de la calle: no sabes cuál te toca,", "y esto es lo único que queda"], { debajo: true, a: corta ? "middle" : "start", curva: 0.3 });
+  d += apunta([X(mu), 18], [(X(m[1]) + X(mu)) / 2, b - 67], corta ? ["entre calles: si se visitan", "las dos, deja de ser azar"] : ["entre calles: está lejos una de la otra,", "pero se visitan las dos y deja de ser azar"]);
+  d += apunta([X(m[0]), b + 104], [X(m[0]) + 34, b - 8], corta ? ["dentro de la calle:", "esto sí es azar"] : ["dentro de la calle: no se sabe cuál sale,", "y esto es lo único que queda"], { debajo: true, a: corta ? "middle" : "start", curva: 0.3 });
   return lienzo(w, b + 136, "Cuatro casas en dos calles. La distancia entre calles es grande y la de dentro, chica.", d);
 };
 
@@ -90,7 +90,7 @@ const pares = (w: number, q: number[]) => {
   for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * cel, a = Y(q[2 * i]), b = Y(q[2 * i + 1]); d += rec(x - 9, a, 18, b - a, "var(--marcador)") + circ(x, a, 8, C.muestra, 'stroke="currentColor" stroke-width="2"') + circ(x, b, 8, C.poblacion, filete) + txt(x, base + 22, `aula ${i + 1}`, { a: "middle", t: 14, color: "currentColor" }); }
   const X = (i: number) => x0 + (i + 0.5) * cel;
   d += apunta([W - 4, 18], [X(alto) + 12, Y(q[2 * alto]) - 6], corta ? ["aula entusiasta:", "suben los dos"] : ["aula entusiasta: suben los dos"], { a: "end", curva: -0.1 }) + apunta([Math.max(corta ? 62 : 130, X(bajo)), 60], [X(bajo), Y(q[2 * bajo]) - 12], corta ? ["aula apática:", "bajan los dos"] : ["aula apática: bajan los dos"]);
-  d += apunta([(X(1) + X(2)) / 2, base + 66], [X(2) - 13, Y((q[4] + q[5]) / 2)], corta ? [`la distancia es siempre ${num(q[0] - q[1])}:`, "esa no baila"] : [`la distancia es siempre ${num(q[0] - q[1])}: esa no baila`], { debajo: true, curva: 0.1 });
+  d += apunta([(X(1) + X(2)) / 2, base + 66], [X(2) - 13, Y((q[4] + q[5]) / 2)], corta ? [`la distancia es siempre ${num(q[0] - q[1])}:`, "esa no cambia"] : [`la distancia es siempre ${num(q[0] - q[1])}: esa no cambia`], { debajo: true, curva: 0.1 });
   return lienzo(w, base + (corta ? 104 : 84), "Cinco aulas. En cada una, el punto negro son las mujeres y el blanco los varones. Suben y bajan juntos, y la distancia entre los dos no cambia.", d);
 };
 
@@ -103,7 +103,7 @@ const puertas = (w: number, q: number[]) => {
     d += lin([x - 6, y0], [X(i), y0 - 26], "currentColor", 2) + lin([X(i), y0 - 26], [x + a + 6, y0], "currentColor", 2) + rec(x, y0, a, h, C.poblacion, filete) + rec(x, y0, a * f, h, C.muestra) + txt(X(i), y0 + h + 24, `gasta ${num(y)}`, { a: "middle", color: "currentColor" }) + txt(X(i), y0 + h + 46, `abre ${num(f)}`, { a: "middle", t: 14, color: "currentColor" });
   }
   d += apunta([4, 18], [X(0) - 8, y0 - 26], corta ? ["gasta poco: casi", "siempre abre"] : ["gasta poco y casi siempre abre"], { a: "start" }) + apunta([W - 4, 18], [X(ult) + 8, y0 - 26], corta ? ["gasta más:", "casi nunca"] : ["gasta más y casi nunca abre"], { a: "end" });
-  d += apunta([W / 2, y0 + h + 92], [X(1) + a * 0.1, y0 + h + 54], corta ? ["lo negro es lo que", "llega a tu tabla"] : ["lo negro es lo que llega a tu tabla: más de las casas que gastan poco"], { debajo: true });
+  d += apunta([W / 2, y0 + h + 92], [X(1) + a * 0.1, y0 + h + 54], corta ? ["lo negro es lo que", "llega a la tabla"] : ["lo negro es lo que llega a la tabla: más de las casas que gastan poco"], { debajo: true });
   return lienzo(w, y0 + h + (corta ? 124 : 104), "Cuatro casas. Mientras más gastan, menos se abre la puerta.", d);
 };
 
@@ -114,7 +114,7 @@ const reparte = (w: number, L: number[]) => {
   L.forEach((k, i) => { const y = y0 + i * paso; d += txt(0, y + 23, nombres[i], { w: 600, color: "currentColor" }); for (let j = 0; j < k; j++) d += rec(x0 + (j * l) / k, y, l / k, alto, aulas[i][j] === "aula 1" ? C.muestra : C.poblacion, filete) + txt(x0 + ((j + 0.5) * l) / k, y + 23, aulas[i][j], { a: "middle", color: aulas[i][j] === "aula 1" ? "#fff" : C.tinta }); });
   const b = y0 + L.length * paso - (paso - alto);
   d += apunta([W - 4, 18], [x0 + l * 0.6, y0 - 5], corta ? ["media Ana en cada aula"] : ["está en dos aulas: media Ana en cada una"], { a: "end" });
-  d += apunta([W / 2, b + 52], [x0 + l * 0.3, b + 5], corta ? ["las tres barras miden igual:", "cada quien suma 1"] : ["las tres barras miden igual: cada quien suma 1"], { debajo: true });
+  d += apunta([W / 2, b + 52], [x0 + l * 0.3, b + 5], corta ? ["las tres barras miden igual:", "cada persona suma 1"] : ["las tres barras miden igual: cada persona suma 1"], { debajo: true });
   return lienzo(w, b + (corta ? 84 : 64), "Tres personas como barras iguales. La de quien está en dos aulas se parte en dos.", d);
 };
 

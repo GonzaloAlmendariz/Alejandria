@@ -1,27 +1,27 @@
 ---
 orden: 3
-titulo: Repartir la muestra entre regiones
+titulo: Reparto de la muestra entre regiones
 preguntas: ["¿Cómo distribuyo la muestra entre regiones?", "¿Reparto proporcional o por igual?", "¿Cuántas encuestas pongo en cada distrito?"]
 ---
-Hay dos metas que tiran en direcciones opuestas: un buen total y un buen dato en cada región. Elige cuál manda antes de repartir.
+Hay dos objetivos que piden repartos distintos: un total preciso y un dato preciso en cada región. El reparto depende de cuál tiene prioridad.
 
-## Di qué vas a publicar
-Haz la lista de los cuadros del informe. Si solo sale el total, manda el total. Si cada región tiene su cuadro, manda la región con menos casos.
+## Cuadros del informe
+Haz la lista de los cuadros. Si solo se publica el total, la prioridad es el total. Si cada región tiene su cuadro, el tamaño lo decide la región con menos casos.
 
-## Usa las regiones como estratos
-Sortea por separado dentro de cada una. Así ninguna queda vacía por mala suerte, y si son distintas entre sí, el total mejora. Es la idea de [[estratos|estratos]].
+## Regiones como estratos
+Sortea por separado dentro de cada una. Así ninguna queda sin casos y, si son distintas entre sí, el total es más preciso. La explicación está en [[estratos|estratos]].
 :::calculadora estratos
 :::
 
-## Reparte según tu meta
-- **Para el total:** más gente donde hay más población y donde las respuestas varían más. Es el [[reparto|reparto de Neyman]].
+## Reparto según el objetivo
+- **Para el total:** más entrevistas donde hay más población y donde las respuestas varían más. Es el [[reparto|reparto de Neyman]].
 - **Para comparar regiones:** por igual, o casi.
-- **Para las dos cosas:** pon un mínimo por región y reparte el resto según la población.
+- **Para los dos objetivos:** un mínimo por región y el resto según la población.
 
-## Calcula los pesos desde ahora
-Si la región chica recibe más entrevistas de las que le tocaban, cada una pesa menos. Guarda, por estrato, cuántos había y cuántos elegiste. Con eso se arma el [[peso|peso]].
+## Datos para los pesos
+Si una región chica recibe más entrevistas de las que le corresponden por su población, cada una pesa menos. Guarda, por estrato, cuántas personas hay y cuántas se eligieron. Con esos dos datos se calcula el [[peso|peso]].
 
-## Mira cuánto cuesta esa desigualdad
-Pesos muy distintos hacen que el total rinda como una muestra más chica. Conviene saberlo antes de salir a campo y no al escribir el informe.
+## Pérdida de precisión por pesos desiguales
+Con pesos muy distintos, el total tiene la precisión de una muestra más chica. Conviene calcularlo antes del trabajo de campo.
 :::calculadora desiguales
 :::
