@@ -1,0 +1,186 @@
+---
+en: between and within groups
+simbolos: ["V(Y|G)", "E[V(Y|G)]", SSB, SSW]
+alias: [ley de la varianza total, varianza total, descomposición de la varianza, ANOVA, análisis de varianza, varianza entre grupos, varianza dentro de grupos, law of total variance]
+preguntas: ["¿Las diferencias están entre las aulas o dentro de ellas?", "¿Cuánto explica el grupo?"]
+respuesta: "Lo que varía una población se parte en dos: cuánto difieren los grupos entre sí y cuánto difieren las personas dentro de cada grupo."
+formula: 'V(Y)=\underbrace{E\bigl[V(Y\mid G)\bigr]}_{\text{dentro}}+\underbrace{V\bigl[E(Y\mid G)\bigr]}_{\text{entre}}'
+figura: entre-dentro
+apuesta:
+  p: "Vas a sortear unas pocas aulas completas. ¿Cuándo te conviene más?"
+  o: [Cuando las aulas se parecen entre sí, Cuando dentro de cada aula todos se parecen, Da lo mismo]
+  x: "Si las aulas se parecen entre sí, cada una es una versión chica de toda la escuela y da igual cuál te toque. Si son muy distintas, todo depende de la suerte."
+confunde:
+  - [varianzas, "La varianza total no distingue de dónde viene. Aquí se parte en dos."]
+  - [icc, "La correlación intraclase resume las dos partes en un solo número."]
+---
+## Notación
+El pueblo sigue dividido en dos barrios: abajo A y B, con 2 y 4; arriba C y D, con 6 y 8.
+- $g$ | **Un grupo.** Hay varios y no se pisan. | abajo, arriba
+- $N_g$ | **Cuántas unidades tiene.** | $2$ y $2$
+- $y_{gj}$ | **El valor de la unidad $j$ del grupo $g$.** | $y_{\text{abajo},1}=2$
+- $\bar y_g$ | **El promedio del grupo.** | $3$ y $7$
+- $\bar y_{\mathcal U}$ | **El promedio de todos.** | $5$
+- $V(Y\mid G=g)$ | **La varianza dentro del grupo $g$,** si sorteas una unidad de ahí. | $1$ y $1$
+- $\text{SSW},\;\text{SSB}$ | **Sumas de cuadrados dentro y entre.** Son las siglas en inglés, que también salen en R y en Lohr. | $4$ y $16$
+
+## Definición y supuestos
+La distancia de una persona al promedio general se puede recorrer en dos tramos: de la persona al promedio de su grupo, y de ahí al promedio general.
+$$y_{gj}-\bar y_{\mathcal U}=(y_{gj}-\bar y_g)+(\bar y_g-\bar y_{\mathcal U})$$
+Lo sorprendente es que, al elevar al cuadrado y sumar, los tramos no se mezclan.
+
+Solo se supone que cada unidad está en un grupo y en uno solo. No importa el tamaño de los grupos ni la forma de los datos.
+:::casas
+La casa A: de 2 a 3 y de 3 a 5.
+$$-3=-1+(-2)$$
+:::
+
+## Teorema
+### a. Con sumas de cuadrados
+$$\begin{aligned}\sum_g\sum_j(y_{gj}-\bar y_{\mathcal U})^2&=\sum_g\sum_j(y_{gj}-\bar y_g)^2\\&\quad+\sum_gN_g(\bar y_g-\bar y_{\mathcal U})^2\end{aligned}$$
+### b. Con una variable aleatoria
+$$\begin{aligned}V(Y)&=E\bigl[V(Y\mid G)\bigr]\\&\quad+V\bigl[E(Y\mid G)\bigr]\end{aligned}$$
+### c. Partir más fino
+Si divides los grupos en otros más chicos, la parte de entre no baja y la de dentro no sube.
+
+## Demostración
+### 1. Abrir el cuadrado
+Con los dos tramos de la definición, el cuadrado tiene tres partes. La del medio, dentro de un grupo $g$, es
+$$2(\bar y_g-\bar y_{\mathcal U})\sum_j(y_{gj}-\bar y_g)=0$$
+porque $\bar y_g-\bar y_{\mathcal U}$ no depende de $j$, y las distancias al promedio del propio grupo suman cero.
+:::usa sumatorias
+Una constante sale de la suma, y las distancias a la media suman cero.
+:::
+:::casas
+Abajo: $2\cdot(-2)\cdot(-1+1)=0$.
+:::
+### 2. Juntar lo que queda
+El primer cuadrado es la suma de dentro. El segundo vale lo mismo para las $N_g$ unidades del grupo, así que sale multiplicado por $N_g$. **Queda probado (a).**
+:::casas
+Total: $9+1+1+9=20$.
+
+Dentro: $1+1+1+1=4$.
+
+Entre: $2\cdot4+2\cdot4=16$.
+:::
+### 3. La misma cuenta con esperanzas
+Llama $m(G)=E(Y\mid G)$ y $R=Y-m(G)$. Entonces $Y=m(G)+R$ y, por la ficha anterior, las dos partes tienen covarianza cero:
+$$V(Y)=V\bigl[m(G)\bigr]+V(R)$$
+Falta ver que $V(R)$ es la parte de dentro. Como $E(R\mid G)=0$, su varianza es $E(R^2)$, y promediando primero por grupo:
+$$E(R^2)=E\bigl[E(R^2\mid G)\bigr]=E\bigl[V(Y\mid G)\bigr]$$
+**Queda probado (b).**
+:::usa promedio-grupo
+Lo que sobra al quitar el promedio del grupo no tiene covarianza con nada que dependa del grupo.
+:::
+:::casas
+$$5=1+4$$
+Son las sumas del paso 2 divididas entre 4.
+:::
+### 4. Partir un grupo
+Divide el grupo $g$ en subgrupos y aplica (a) solo dentro de él. Su suma de dentro se parte en dos: lo que queda dentro de los subgrupos y lo que hay entre ellos, que no es negativo. Entonces la suma de dentro nueva no es mayor que la de antes. Como el total no cambia, lo que perdió la parte de dentro lo ganó la de entre. **Queda probado (c).**
+:::casas
+Si cada casa es su propio grupo, dentro queda 0 y entre queda 20.
+:::
+
+## Figura ciudad-grupos | La Ciudad, agrupada de tres maneras
+La varianza de los hogares es la misma siempre. Lo que cambia es de qué lado cae según cómo los agrupes.
+
+## Un ejemplo resuelto
+Tres aulas de tres alumnos tienen estas notas: 10, 12 y 14; 13, 15 y 17; 16, 18 y 20. ¿Qué parte de la variación está entre las aulas?
+
+**Los promedios.** Por aula, 12, 15 y 18. En total, 15.
+
+**Dentro.** En cada aula las distancias son −2, 0 y 2, con cuadrados que suman 8.
+$$\text{SSW}=8+8+8=24$$
+**Entre.** Las distancias de los promedios son −3, 0 y 3.
+$$\text{SSB}=3\cdot9+3\cdot0+3\cdot9=54$$
+**El total** es $24+54=78$, y la parte de entre es $54/78\approx69$ %.
+:::nota Compruébalo
+Suma directamente los nueve cuadrados de las distancias a 15: $25+9+1+4+0+4+1+9+25=78$.
+:::
+
+## Problemas
+### Dos distritos iguales
+Dos distritos tienen la misma cantidad de hogares. Uno promedia 20 con varianza 16; el otro, 26 con varianza 36. Sorteas un hogar de los dos juntos. ¿Cuál es la varianza de su gasto?
+:::respuesta 35
+Correcto: 26 dentro y 9 entre.
+:::
+:::si 26
+Esa es solo la parte de dentro. Los promedios también difieren.
+:::
+:::si 52
+Sumaste las dos varianzas. Se promedian con sus pesos.
+:::
+:::si 44
+La distancia de cada promedio al general es 3, no 6. Y es la varianza de los promedios lo que se suma.
+:::
+:::pista
+El promedio general es 23. Usa (b).
+:::
+:::solución
+Dentro: $\tfrac12(16+36)=26$. Entre: $\tfrac12(9+9)=9$. Total, 35.
+:::
+### Cuánto dice el aula
+En una escuela, la suma total de cuadrados de las notas es 500 y la de dentro de las aulas, 380. ¿Qué proporción está entre aulas?
+:::respuesta 0.24
+Correcto. Conocer el aula explica el 24 % de la variación.
+:::
+:::si 0.76
+Esa es la parte de dentro.
+:::
+:::si 0.316
+Dividiste entre la parte de dentro. Va el total.
+:::
+:::pista
+Lo que no está dentro está entre.
+:::
+:::solución
+$(500-380)/500=0.24$. En una regresión, este número es el $R^2$ de predecir la nota con el aula.
+:::
+### ¿Para qué sirve cada una?
+Puedes usar los distritos de dos maneras: sortear hogares dentro de todos, o sortear unos pocos distritos y entrevistarlos completos. Los distritos son muy distintos entre sí. ¿Qué conviene?
+:::opciones
+- Sortear dentro de todos :: Correcto. Así la parte de entre deja de ser azar, porque todos están representados.
+- Sortear unos pocos distritos completos :: Entonces el resultado depende de cuáles tocaron, y son muy distintos.
+- Es igual si el número de hogares es el mismo :: La cantidad no alcanza. Importa qué parte de la variación queda en manos del azar.
+:::
+:::pista
+¿Qué parte de la varianza sigue siendo cuestión de suerte en cada diseño?
+:::
+:::solución
+Con los distritos como [[estratos|estratos]], solo queda el azar de dentro. Con los distritos como [[conglomerados|conglomerados]], queda sobre todo el de entre. Los mismos grupos ayudan en un caso y estorban en el otro.
+:::
+### El mejor pronóstico
+Conoces el grupo de una persona y quieres adivinar su $Y$ con un número $h(G)$. Demuestra que el error cuadrático $E[(Y-h(G))^2]$ es mínimo cuando $h(G)=E(Y\mid G)$, y di cuánto vale entonces.
+:::pista
+Suma y resta $E(Y\mid G)$ y usa que lo que sobra no tiene covarianza con el grupo.
+:::
+:::solución
+Con $R=Y-E(Y\mid G)$ y $d(G)=E(Y\mid G)-h(G)$:
+$$E\bigl[(R+d(G))^2\bigr]=E(R^2)+E\bigl[d(G)^2\bigr]$$
+porque $E[R\,d(G)]=0$. El segundo término se hace cero con $h(G)=E(Y\mid G)$, y lo que queda es la varianza de dentro. Por eso una regresión busca promedios condicionales.
+:::
+
+## Cuándo no vale
+- **Con una muestra, los promedios de los grupos traen su propio error.** La parte de entre sale inflada, sobre todo con grupos chicos. Aunque los grupos fueran iguales, no daría cero.
+- **Que el grupo explique mucho no dice por qué.** Un aula puede tener mejores notas por su docente o porque ahí pusieron a los mejores alumnos.
+
+## En R
+```r
+nota <- c(10, 12, 14, 13, 15, 17, 16, 18, 20)
+aula <- factor(rep(1:3, each = 3))
+anova(lm(nota ~ aula))[["Sum Sq"]]   # 54 entre, 24 dentro
+```
+
+## Para el informe
+"El 69 % de la variación de las notas está entre aulas y el 31 % dentro de ellas." Di cuántos grupos hay y de qué tamaño.
+
+## De vuelta a Lohr
+- @lohr(3.2): la suma de cuadrados partida por estratos.
+- @lohr(5.2): la misma partición con conglomerados.
+- @lohr(A.4): la versión con esperanzas condicionales.
+
+## Explícalo sin mirar
+1. Por qué al elevar al cuadrado no queda un término mezclado.
+1. Qué pasa con cada parte si cada persona es su propio grupo.
+1. Por qué los mismos distritos ayudan como estratos y estorban como conglomerados.

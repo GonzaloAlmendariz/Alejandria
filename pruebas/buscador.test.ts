@@ -17,6 +17,7 @@ const CONSULTAS: [string, string[]][] = [
   ["intervalo", ["intervalo"]], ["que significa 95% de confianza", ["intervalo"]], ["IC", ["intervalo"]],
   ["cuantas personas tengo que entrevistar", ["cuanta-gente"]], ["que pongo como margen de error", ["cuanta-gente"]], ["sample size", ["cuanta-gente"]], ["n", ["cuanta-gente"]], ["385", ["cuanta-gente"]],
   ["factor de expansion", ["peso-idea", "peso"]], ["tengo que ponderar", ["peso-idea", "peso"]], ["correlacion", ["covarianza"]], ["covariance", ["covarianza"]], ["sumatoria", ["sumatorias"]], ["Σ", ["sumatorias"]], ["combinaciones", ["contar-muestras"]], ["muestra aleatoria simple", ["sorteado"]], ["parametro", ["poblacion"]],
+  ["probabilidad condicional", ["condicional"]], ["bayez", ["condicional"]], ["P(A|B)", ["condicional"]], ["porcentaje por fila o columna", ["condicional"]], ["independientes", ["independencia"]], ["esperanza condicional", ["promedio-grupo"]], ["paradoja de simpson", ["promedio-grupo"]], ["varianza total", ["entre-dentro"]], ["anova", ["entre-dentro"]],
 ];
 it.each(CONSULTAS.filter(([, ok]) => ok.some((x) => escritas.has(x))))("%s", (q, ok) => { const r = busca(q).slice(0, 3); expect(r.some((x) => ok.includes(x)), `salió ${r.join(", ")}`).toBe(true); });
 it.each(["cadenas de markov", "clima en lima", "zzzz"])("no inventa resultados para %s", (q) => { expect(busca(q).slice(0, 3).length).toBeLessThanOrEqual(1); });

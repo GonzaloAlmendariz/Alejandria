@@ -7,7 +7,7 @@ const raiz = (p: string) => {
   let t = p;
   if (t.length < 5 || /\d/.test(t)) return t;
   t = t.replace(/(aciones|acion)$/, "a").replace(/(iciones|icion|uciones|ucion)$/, "i").replace(/(siones|sion|ciones|cion)$/, "c").replace(/mente$/, "");
-  if (t.length >= 5) t = t.replace(/(es|s)$/, "");
+  if (t.length >= 5) t = t.replace(t.length > 5 ? /(es|s)$/ : /s$/, "");
   if (t.length >= 5) t = t.replace(/[aoe]$/, "");
   return t;
 };
