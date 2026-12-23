@@ -60,7 +60,6 @@ code{font:15px/1.5 var(--codigo)}
 .port .txt{padding:clamp(32px,4.5vw,64px) clamp(20px,4vw,64px) 40px max(var(--margen-lateral),calc(50vw - 608px));display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 .port .txt>div{max-width:560px}
 .port h1{font:var(--t-cartel);letter-spacing:-.03em}
-@media (min-width:761px) and (max-width:1160px){.port h1{font-size:9.6vw;line-height:.93}}
 .port .entrada{margin-top:16px}
 .cartel{background:var(--parte-estadistica);display:flex;align-items:flex-end;overflow:hidden}
 .cartel .marco{position:relative;width:100%}.cartel svg{width:100%;height:auto}
