@@ -17,7 +17,7 @@ apuesta:
   o: ["No se puede saber con el promedio", "Sí", "Sí, si las muestras son grandes"]
   x: "Uno puede tener a casi todos en 3 y el otro, a la mitad en 1 y a la mitad en 5."
 confunde:
-  - [si-no, "Es la misma logística, repetida en cada corte de la escala."]
+  - [si-no, "**\"Si el promedio es igual, opinan igual.\"** Es falso. Un 3.0 puede venir de todos en 3, o de la mitad en 1 y la mitad en 5. La logística ordinal mira cada corte de la escala en vez del promedio."]
   - [fiabilidad, "Sumar varias preguntas Likert en un índice es otro tema, y ahí el promedio funciona mejor."]
 ---
 ## Notación
@@ -63,6 +63,8 @@ $$E(Y)=\n{1}{1}+\sum_{k=1}^{4}\;\n{2}{P(Y>k)}$$
 Bajo (1) y (2), si $\beta>0$ el promedio sube.
 
 ## Demostración
+**El plan.** La actitud no se ve, solo la opción marcada. Cada opción es un tramo de la actitud, así que marcar $k$ o menos es quedar por debajo de un corte. De ese modo cada corte es una logística, y el promedio sale de contar cuántos cortes supera cada persona.
+
 ### 1. De la actitud a la respuesta
 Responder $k$ o menos es tener $A\le\theta_k$:
 :::anota

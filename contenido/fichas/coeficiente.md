@@ -6,7 +6,7 @@ preguntas: ["¿Puedo interpretar todos los coeficientes de la regresión?", "¿C
 respuesta: "Solo el de la pregunta para la que elegiste los controles. Los demás responden otras preguntas, casi siempre a medias."
 figura: tabla-dos
 confunde:
-  - [malos, "Un mal control daña el coeficiente que te importa. Aquí ese está bien, y el error es leer los otros igual."]
+  - [malos, "**\"Cada fila de la tabla es el efecto de esa variable.\"** Es falso. Los controles se eligieron para una sola fila, y las demás responden otras preguntas. Un mal control daña la fila que importa. Aquí esa fila está bien."]
 ---
 ## La idea
 Quieres saber si ver noticias cambia la confianza. Eliges los controles para eso: edad, estudios, interés en la política. La tabla sale con cuatro coeficientes, y es fácil querer escribir una frase causal por cada uno.

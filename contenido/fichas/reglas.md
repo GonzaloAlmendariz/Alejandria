@@ -11,7 +11,7 @@ formula: |
   3 arriba | se mueve la segunda, la otra espera
 figura: reglas
 confunde:
-  - [derivada, "Allá se calcula desde la definición. Aquí se usa lo ya calculado para no volver a empezar."]
+  - [derivada, "**\"La derivada de ln(3x) es 1/(3x).\"** Es falso. Falta multiplicar por la derivada de adentro, que es 3, y queda 1/x. La otra ficha calcula desde la definición. Aquí se usa lo ya calculado."]
 ---
 ## La idea
 | Función | Derivada | Dónde la usas |
@@ -43,6 +43,8 @@ $$(x^{\n{1}{k}})'=\n{2}{k}\,x^{\n{3}{k-1}}$$
 **El número $e$,** 2.718, se elige justamente para que $e^x$ sea su propia derivada. Es una definición.
 
 ## Demostración
+**El plan.** Las reglas salen de preguntar cuánto cambia el resultado si $x$ avanza un poco. En el producto crece un terreno. En la cadena, un cambio entra en el siguiente. El logaritmo se obtiene con la cadena, sin volver a la definición, y con su derivada se prueba la cota.
+
 ### Regla del producto
 Piensa en un terreno de lados $u$ y $v$. Al avanzar $h$, un lado crece $\Delta u$ y el otro $\Delta v$. El área crece en tres partes:
 :::anota

@@ -177,4 +177,12 @@ vr = (36 - 2 * .35 * .8 * 6 * 20 + .35**2 * 400) / (400 * 1600)
 cerca(vr, .0000278, 6e-8), cerca(sqrt(vr), .0053, 6e-5), cerca(6 / 20 / 40, .0075), cerca(.8 * 6 * 20, 96), cerca(14 / 40, .35)
 cerca(2 / 50, .04)
 comprueba("delta", 2 * 10 * .5, math.exp(.2) * .05, sqrt(160 / 10) / 40)
+# errores comunes, en "Se confunde con"
+assert round(F(100 * 101, 10 * 11)) == 92  # V(10) - V(11) entre V(100) - V(101)
+dice("siguiente", "unas 92 veces menos")
+a = [1, 2, 9]
+assert media(a) == 4 and sum(abs(x - 4) for x in a) == 10 and sum(abs(x - 2) for x in a) == 8
+assert min(sum(abs(x - F(c, 10)) for x in a) for c in range(0, 101)) == 8
+dice("minimo", "suman 10", "a la mediana, 8")
+cerca(2 / 50, .04), cerca(math.log(2), .69, .005), dice("delta", "da 0.04", "es 0.69")
 print("Capítulo 17: derivadas, óptimos y método delta, sin diferencias.")

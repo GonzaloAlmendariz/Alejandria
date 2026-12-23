@@ -16,7 +16,7 @@ apuesta:
   o: ["En 6 meses", "En 15 meses", "Nunca, la ventaja es muy grande"]
   x: "La distancia es de 30 puntos y se cierra a 5 por mes."
 confunde:
-  - [derivada, "Aquí la pendiente es de un tramo. Allá, de un solo punto."]
+  - [derivada, "**\"Quien está más arriba es quien va mejor.\"** Es falso. Se puede tener 60 % de aprobación y perder 3 puntos al mes. La altura y la pendiente se leen por separado. Aquí la pendiente es de un tramo, y en la otra ficha, de un solo punto."]
 ---
 ## Notación
 - $x$ | **Lo que avanza:** meses, encuestas, años de estudio. |
@@ -69,6 +69,8 @@ $$f(x_K)=\n{1}{f(x_0)}+\n{2}{\sum_k}\;\n{3}{m_k}\,\n{4}{\Delta x_k}$$
 La de todo el recorrido es el promedio de las de cada tramo, pesadas por su ancho.
 
 ## Demostración
+**El plan.** La pendiente es un cambio dividido entre un ancho. En una recta, la altura inicial se cancela y queda $m$. Para (b) se hace al revés: se multiplica cada pendiente por su ancho, y al sumar los tramos se cancelan las alturas del medio. (c) es esa suma dividida entre el ancho total.
+
 ### 1. Pendiente entre dos puntos
 :::anota
 $$\frac{(\n{1}{c}+mb)-(\n{1}{c}+ma)}{b-a}=\frac{m\,\n{2}{(b-a)}}{\n{2}{b-a}}=\n{3}{m}$$

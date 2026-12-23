@@ -5,11 +5,13 @@ El id, el título, el capítulo, la clase y lo que necesita salen de `contenido/
 ## Cabecera
 `en`, `simbolos`, `alias`, `preguntas`, `respuesta` (hasta 25 palabras), `formula`, `figura`, `calculadora`, `ejercicios` (ids del banco), `apuesta` (`p`, `o` con la correcta primero, `x`), `confunde` (pares id y texto), `borrador`, `falta`.
 
+El primer par de `confunde` nombra el error más común: la lectura equivocada entre comillas y en negrita, "Es falso" (con su condición, si depende) y por qué. Después puede decir en qué se distingue de la otra ficha. Si lleva una cifra, se comprueba en `verificacion/`.
+
 ## Secciones
 La idea, Notación, Definición y supuestos, Teorema, Demostración, Comprobarlo a mano, Un ejemplo resuelto, Problemas, Cuándo no vale, En R, Para el informe, De vuelta a Lohr (o Dónde leerlo) y Explícalo sin mirar. Una figura extra es `## Figura nombre | Título`.
 
 - **Notación:** una fila por símbolo, `- símbolo | qué es | en las cuatro casas`.
-- **Teorema:** cada `### a. …` va en la banda azul. **Demostración:** un `###` por paso.
+- **Teorema:** cada `### a. …` va en la banda azul. **Demostración:** abre con `**El plan.**` y un `###` por paso. El plan dice qué dificultad hay, qué idea la resuelve y dónde termina, en tres o cuatro frases y sin repetir los pasos.
 
 ## Bloques
 Se abren con `:::` y se cierran con `:::`.

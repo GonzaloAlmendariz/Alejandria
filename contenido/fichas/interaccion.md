@@ -12,7 +12,7 @@ formula: |
   lee | el efecto de $x$ es uno de partida, más un tanto por cada unidad de $z$.
 figura: interaccion
 confunde:
-  - [subgrupos, "Que un grupo salga significativo y el otro no, no prueba que sean distintos. La interacción es la prueba."]
+  - [subgrupos, "**\"Es estadísticamente significativo en un grupo y en el otro no, así que el efecto es distinto.\"** Es falso. Esa diferencia entre los grupos puede deberse al azar. Lo que la pone a prueba es la interacción."]
   - [did, "Diferencias en diferencias es una interacción entre grupo y momento."]
 ---
 ## La idea

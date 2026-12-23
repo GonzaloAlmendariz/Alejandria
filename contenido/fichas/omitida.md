@@ -19,7 +19,7 @@ apuesta:
   o: [Menor, Igual, Mayor]
   x: "Baja a 1.1. El resto venía del distrito, que sube el gasto en la misma dirección."
 confunde:
-  - [malos, "Una variable omitida es causa de las dos. Un mal control es consecuencia de alguna."]
+  - [malos, "**\"Con más encuestas se corrige.\"** Es falso. El intervalo se angosta alrededor de un valor equivocado, porque falta una variable que mueve a $x$ y a $y$. Con un mal control pasa otra cosa: sobra una consecuencia."]
   - [sesgo-seleccion, "Es el mismo problema. Allá se cuenta con grupos, y aquí, con coeficientes."]
 ---
 ## Notación
@@ -63,6 +63,8 @@ $$E(b_{\text{corta}})=\n{1}{\beta}+\n{2}{\gamma\,\hat\delta}$$
 El signo del sesgo es el de $\gamma$ por el de $\hat\delta$.
 
 ## Demostración
+**El plan.** Hay dos regresiones con los mismos datos y se quiere pasar de una a la otra. La pendiente de una suma es la suma de las pendientes. Entonces se reemplaza $y$ por la regresión larga y se calcula la pendiente de cada sumando. Quedan $\hat\beta$ y lo que traía $z$.
+
 ### 1. Pendiente de una suma
 La pendiente de cualquier columna $w$ sobre $x$ es
 

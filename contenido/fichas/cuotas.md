@@ -6,7 +6,7 @@ preguntas: ["¿Las cuotas hacen representativa a una muestra?", "¿Puedo publica
 respuesta: "Las cuotas hacen que coincidan los totales que fijaste. Dentro de cada cuota elige el encuestador, y esa elección puede producir sesgo."
 figura: cuotas
 confunde:
-  - [estratos, "En un estrato, a las personas las elige el sorteo. En una cuota, las elige quien está en la calle."]
+  - [estratos, "**\"Si la muestra coincide con el censo, representa a la población.\"** Es falso. Coincide en lo que se fijó, como sexo y edad. Dentro de cada cuota elige el encuestador, y en un estrato, el sorteo."]
   - [calibracion, "Calibrar también hace coincidir los totales. Parte de una muestra sorteada."]
 ---
 ## La idea

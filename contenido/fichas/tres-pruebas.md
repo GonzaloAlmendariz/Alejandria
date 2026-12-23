@@ -11,7 +11,7 @@ formula: |
   3 abajo | la altura donde está la hipótesis
 figura: tres-pruebas
 confunde:
-  - [curvatura, "La curvatura da el error estándar. Aquí se usa para decidir si un valor se sostiene."]
+  - [curvatura, "**\"Si Wald y la razón de verosimilitud dan distinto, una está mal calculada.\"** Es falso. Solo coinciden cuando el cerro es una parábola, y con pocos datos se separan. La curvatura da el error estándar. Aquí se usa para decidir si un valor se sostiene."]
 ---
 ## La idea
 Tienes un cerro y una hipótesis $\theta_0$. ¿Está demasiado lejos de la cumbre?
@@ -38,6 +38,8 @@ Con muestras grandes y si la hipótesis es cierta, las tres siguen una $\chi^2$ 
 - `anova(m1, m2, test = "Chisq")` usa la razón de verosimilitud.
 
 ## Demostración
+**El plan.** Las tres miden cosas distintas, y hay que ver por qué llevan al mismo número. Se supone que el cerro es una parábola exacta, se calculan las tres y dan lo mismo. Con muestras grandes, el cerro real se parece a esa parábola cerca de la cumbre.
+
 ### Igualdad en una parábola
 Supón que el cerro es exactamente esto, con $I$ fija:
 :::anota

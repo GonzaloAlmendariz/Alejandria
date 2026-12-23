@@ -11,7 +11,7 @@ formula: |
   3 arriba | puro azar, al cuadrado
 figura: rao-dentro
 confunde:
-  - [rao-scott, "Allá se ve con dos porcentajes y un solo efecto de diseño. Aquí, con tablas más grandes."]
+  - [rao-scott, "**\"Una tabla tiene un solo efecto de diseño.\"** Es falso si es más grande que dos por dos. Hay uno por cada dirección en que se puede alejar de lo esperado, y la corrección usa su promedio. Con dos porcentajes, como en la otra ficha, sí hay uno solo."]
 ---
 ## La idea
 La chi cuadrado mide qué tan lejos están las casillas de lo esperado. Con $q$ grados de libertad hay $q$ direcciones en que una tabla se puede alejar.
@@ -36,6 +36,8 @@ $$\frac{\n{1}{X^2}}{\n{2}{\bar\delta}}$$
 :::
 
 ## Demostración
+**El plan.** Con conglomerados, las desviaciones de la tabla varían distinto y se relacionan entre sí. Se miden en las direcciones propias, donde ya no están correlacionadas. Ahí $X^2$ es una suma de cuadrados de normales, cada uno con su propio peso.
+
 ### Distribución de $X^2$ con diseño complejo
 Junta las desviaciones de la tabla en un vector $\mathbf z$, medido de modo que con muestra simple tendría covarianza $I$. Entonces $X^2=\mathbf z'\mathbf z$. Con el diseño real, su covarianza es otra matriz simétrica, $D$.
 

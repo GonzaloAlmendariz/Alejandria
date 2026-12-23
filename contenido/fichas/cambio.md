@@ -11,7 +11,7 @@ formula: |
   3 arriba | cuánto de la vieja cabe en un paso de la nueva
 figura: cambio
 confunde:
-  - [delta, "El método delta transforma el error de un estimador con una recta. Aquí se transforma toda la densidad, exacta."]
+  - [delta, "**\"Basta con reemplazar x en la fórmula de la densidad.\"** Es falso, salvo que solo se sume una constante. Falta corregir la altura con cuánto se estiró cada tramo. El método delta transforma el error de un estimador con una recta. Aquí se transforma toda la densidad, exacta."]
 ---
 ## La idea
 Pasas el ingreso a logaritmo. Las mismas personas quedan en otra escala: el tramo de 1000 a 2000 soles y el de 10 000 a 20 000 ahora miden igual.
@@ -27,6 +27,8 @@ lee | altura por ancho da lo mismo antes y después.
 Divide entre $|dy|$ y sale la fórmula. Si la transformación estira el tramo, la densidad baja. Si lo encoge, sube.
 
 ## Demostración
+**El plan.** La altura de una densidad depende de la escala, así que no se puede trasladar tal cual. La probabilidad acumulada sí se conserva, porque por debajo quedan las mismas personas. Se igualan las dos acumuladas y se deriva para volver a la altura.
+
 Sea $Y=g(X)$ con $g$ creciente, y $x=g^{-1}(y)$. Entonces
 :::anota
 $$\begin{aligned}F_Y(y)&=\n{1}{P(g(X)\le y)}\\[16pt]&=\n{2}{P(X\le x)}\\[16pt]&=F_X(x)\end{aligned}$$

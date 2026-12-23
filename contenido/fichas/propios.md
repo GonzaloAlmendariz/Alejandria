@@ -16,7 +16,7 @@ apuesta:
   o: ["La suma de las dos", "La confianza en el Congreso", "La diferencia entre las dos"]
   x: "Quien confía en una suele confiar en la otra. Al sumarlas, esas diferencias se juntan. Al restarlas, se cancelan."
 confunde:
-  - [determinante, "El determinante dice cuánto cambia el área. Es el producto de los valores propios."]
+  - [determinante, "**\"Si el determinante es grande, la matriz estira mucho en todas las direcciones.\"** Es falso. Es el producto de los valores propios, y uno grande compensa a uno chico. Con 8 y 2 da 16, igual que con 4 y 4."]
 ---
 ## Notación
 - $A$ | **Una matriz cuadrada.** | $S$, la de varianzas y covarianzas
@@ -68,6 +68,8 @@ $$\n{1}{\mathbf u'}\n{2}{S}\,\n{1}{\mathbf u}\le\n{3}{\lambda_1}$$
 Lo mayor que puede valer es el valor propio más grande, y eso pasa en su vector.
 
 ## Demostración
+**El plan.** Se buscan a la vez un número y una flecha, y no se pueden despejar juntos. Primero se halla para qué números hay una flecha que $A-\lambda I$ manda a cero, y eso lo contesta el determinante. Luego la simetría obliga al ángulo recto. Medida en esos ejes, la varianza es un promedio de los valores propios, y un promedio no pasa del mayor.
+
 ### 1. Ecuación igualada a cero
 $A\mathbf v=\lambda\mathbf v$ es lo mismo que $(A-\lambda I)\mathbf v=\mathbf 0$. La $I$ hace falta porque a una matriz no se le puede restar un número.
 ### 2. Determinante igual a cero
