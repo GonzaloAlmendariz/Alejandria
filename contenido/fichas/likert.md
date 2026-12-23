@@ -3,7 +3,7 @@ en: ordinal regression, ordered logit, Likert scale
 simbolos: ["θₖ", "P(Y≤k)"]
 alias: [likert, escala likert, escala de acuerdo, logit ordenado, ordered logit, probit ordenado, modelo ordinal, variable ordinal, momios proporcionales, proportional odds, promedio de una escala, satisfacción, de 1 a 5, top two box, polr, svyolr]
 preguntas: ["¿Puedo sacar el promedio de una escala de 1 a 5?", "¿Cómo analizo una pregunta de acuerdo o desacuerdo?"]
-respuesta: "Las opciones tienen orden, pero nadie sabe qué distancia hay entre ellas. Muestra la distribución antes que el promedio."
+respuesta: "Las opciones tienen orden, pero no se conoce la distancia entre ellas. Muestra la distribución antes que el promedio."
 formula: |
   $$\operatorname{logit}\n{1}{P(Y\le k)}=\n{2}{\theta_k}-\n{3}{\beta x}$$
   1 arriba | qué parte responde $k$ o menos
@@ -15,7 +15,7 @@ calculadora: likert
 apuesta:
   p: "En dos distritos la confianza promedia 3.0 de 5. ¿Opinan parecido?"
   o: ["No se puede saber con el promedio", "Sí", "Sí, si las muestras son grandes"]
-  x: "Uno puede ser tibio, con casi todos en 3, y el otro estar partido entre 1 y 5."
+  x: "Uno puede tener a casi todos en 3 y el otro, a la mitad en 1 y a la mitad en 5."
 confunde:
   - [si-no, "Es la misma logística, repetida en cada corte de la escala."]
   - [fiabilidad, "Sumar varias preguntas Likert en un índice es otro tema, y ahí el promedio funciona mejor."]
@@ -53,7 +53,7 @@ $$\operatorname{logit}P(Y\le k)=\n{1}{\theta_k}-\n{2}{\beta x}$$
 
 ### b. Momios proporcionales
 Al subir $x$ en 1, los momios de responder más de $k$ se multiplican por $e^\beta$, **el mismo número en todos los cortes**.
-### c. El promedio
+### c. Promedio de la escala
 :::anota
 $$E(Y)=\n{1}{1}+\sum_{k=1}^{4}\;\n{2}{P(Y>k)}$$
 1 arriba | nadie responde menos de 1
@@ -87,7 +87,7 @@ $$\operatorname{logit}P(Y>k)=\n{1}{\beta x}-\n{2}{\theta_k}$$
 :::
 
 **Queda probado (b).**
-### 3. Contar los escalones
+### 3. Promedio como suma de cortes
 $Y$ es 1 más el número de cortes que superó:
 :::anota
 $$Y=1+\sum_{k=1}^4\n{1}{\mathbf 1(Y>k)}$$
@@ -98,12 +98,12 @@ Toma esperanzas. La de una indicadora es su probabilidad. Por el paso 2, con $\b
 :::usa esperanza
 $E(\mathbf 1)=P$.
 :::
-:::nota Qué rescata esto
-Si los dos grupos usan igual la escala y se dispersan igual, el promedio ordena bien. No mide distancias, pero no miente en la dirección.
+:::nota Uso válido del promedio
+Si los dos grupos usan igual la escala y se dispersan igual, el promedio ordena bien. No mide distancias, pero la dirección es correcta.
 :::
 
 ## Un ejemplo resuelto
-**Cuando el promedio se da vuelta.** Las actitudes siguen campanas normales, con cortes en 1.5, 2.5, 3.5 y 4.5.
+**Promedios en orden contrario.** Las actitudes siguen campanas normales, con cortes en 1.5, 2.5, 3.5 y 4.5.
 
 | Grupo | Actitud media | Desviación | Promedio de 1 a 5 | Responde 5 |
 |---|---|---|---|---|
@@ -120,11 +120,11 @@ $$\frac{\n{1}{4.5}-\n{2}{4.6}}{\n{3}{2.0}}=-0.05$$
 
 El corte queda casi en el centro de la campana, y un poco más de la mitad lo pasa.
 
-B tiene la actitud más alta y el promedio más bajo. Es más disperso: los de abajo bajan hasta 1, y los de arriba chocan con el techo de 5.
+B tiene la actitud más alta y el promedio más bajo. Es más disperso: los de actitud baja llegan hasta 1, y los de actitud alta no pueden pasar de 5.
 
-Un modelo ordinal común tampoco lo salva, porque supone la misma dispersión. **Las barras sí lo muestran.** Por eso van primero.
+Un modelo ordinal común tampoco lo corrige, porque supone la misma dispersión. **Las barras sí lo muestran.** Por eso van primero.
 
-**Qué reportar.** La distribución entera, y el porcentaje que respondió 4 o 5. Después, si quieres, el promedio, comprobando que cuente la misma historia.
+**Reporte.** La distribución entera, y el porcentaje que respondió 4 o 5. Después, si quieres, el promedio, si lleva a la misma conclusión.
 
 ## Problemas
 ### Promedio y porcentaje
@@ -144,7 +144,7 @@ $$\n{1}{1}\cdot\n{2}{0.40}+2\cdot0.05+3\cdot0.10+4\cdot0.05+5\cdot0.40=3.0$$
 
 El 45 % confía, y el 45 % desconfía.
 :::
-### Los momios
+### Momios de "muy de acuerdo"
 $\beta=0.5$. ¿Por cuánto se multiplican los momios de responder "muy de acuerdo"?
 :::respuesta 1.649
 Correcto. Y también los de responder 4 o 5, o 3 o más.
@@ -175,18 +175,18 @@ $P(Y>3)=F(0.9-0.4)$.
 :::solución
 :::anota
 $$F(\n{1}{0.9}-\n{2}{0.4})=\frac1{1+e^{-0.5}}=0.622$$
-1 arriba | lo que empuja $x$
+1 arriba | lo que sube la actitud por $x$
 2 abajo | el corte entre 3 y 4
 :::
 
 Con $x=0$ era 0.401.
 :::
-### "No sabe"
+### Respuestas "no sabe"
 Un 12 % marcó "no sabe". ¿Qué haces?
 :::opciones
 - Lo muestro aparte y digo sobre quiénes calculo lo demás :: Correcto. No es un punto de la escala, y su tamaño ya es un resultado.
 - Lo pongo en 3, que es neutral :: No saber no es ser neutral.
-- Lo borro sin decirlo :: Cambia el denominador y nadie se entera.
+- Lo borro sin decirlo :: Cambia el denominador y quien lee no lo sabe.
 :::
 :::pista
 ¿Está entre "en desacuerdo" y "de acuerdo"?
@@ -194,13 +194,13 @@ Un 12 % marcó "no sabe". ¿Qué haces?
 :::solución
 La primera.
 :::
-### El techo
+### Efecto techo
 Una política mejora la actitud de todos en la misma cantidad. En el distrito que ya estaba en 4.7 el promedio casi no se mueve, y en el que estaba en 3 sube medio punto. ¿Se puede decir que en el segundo funcionó mejor?
 :::pista
 ¿Qué responde alguien que ya marcaba 5?
 :::
 :::solución
-No con el promedio. Donde casi todos marcan 5, no hay adónde subir. Es un efecto techo de la escala. Compara la actitud del modelo, o di que la escala no alcanza a verlo.
+No con el promedio. Donde casi todos marcan 5, no hay adónde subir. Es un efecto techo de la escala. Compara la actitud del modelo, o aclara que la escala no permite medirlo.
 :::
 
 ## Cuándo no vale
@@ -224,7 +224,7 @@ svyolr(factor(conf) ~ x, design = d)               # con conglomerados y pesos
 :::anota
 "{1:El 55 % de quienes recibieron información} confía mucho o bastante (4 o 5), frente al 35 % del resto. {2:La figura muestra la distribución completa}."
 1 arriba | un porcentaje, no un promedio
-2 abajo | para que nadie tenga que creerte el resumen
+2 abajo | para que quien lee compruebe el resumen
 :::
 
 ## Dónde leerlo
@@ -233,6 +233,6 @@ svyolr(factor(conf) ~ x, design = d)               # con conglomerados y pesos
 
 ## Explícalo sin mirar
 1. La campana y los cuatro cortes.
-1. Dos distribuciones con el mismo promedio y nada en común.
+1. Dos distribuciones muy distintas con el mismo promedio.
 1. Cómo un grupo con mejor actitud puede tener peor promedio.
 1. Qué mostrarías de la próxima pregunta Likert que analices.

@@ -12,11 +12,11 @@ formula: |
 figura: abanico
 calculadora: robusto
 apuesta:
-  p: "Un grupo de 40 personas es tres veces más disperso que otro de 360. No hay diferencia real entre los dos. Con el error común, ¿cada cuánto anuncias una diferencia?"
+  p: "Un grupo de 40 personas es tres veces más disperso que otro de 360. No hay diferencia real entre los dos. Con el error común, ¿cada cuánto anuncias una diferencia que no existe?"
   o: [El 36 % de las veces, El 5 %, El 1 %]
   x: "El error común mezcla las dos dispersiones y sale menos de la mitad de lo que debía."
 confunde:
-  - [agrupados, "El robusto arregla dispersiones distintas. No arregla que los casos de un aula se parezcan."]
+  - [agrupados, "El robusto admite dispersiones distintas. No tiene en cuenta que los casos de un aula se parecen."]
   - [error-estandar, "Es la misma idea, aplicada a una pendiente."]
 ---
 ## Notación
@@ -38,14 +38,14 @@ $$\n{1}{\sigma}_{\n{2}{i}}^2$$
 1. $E(\varepsilon_i)=0$ para cada caso, con las $x$ dadas.
 1. Los $\varepsilon_i$ de casos distintos no están correlacionados.
 
-El **error común** agrega un tercero: todas las $\sigma_i^2$ son iguales. El **robusto** no lo pide.
+El **error común** agrega un tercero: todas las $\sigma_i^2$ son iguales. Cuando son distintas hay **heterocedasticidad** (*heteroskedasticity*). El **robusto** la admite.
 
 ## Teorema
-### a. La varianza de la pendiente
+### a. Varianza de la pendiente
 :::anota
 $$V(b)=\frac{\sum u_i^2\n{1}{\sigma_i^2}}{\n{2}{\bigl(\sum u_i^2\bigr)^2}}$$
 1 arriba | la dispersión de cada caso
-2 abajo | si $x$ varía más, la pendiente tiembla menos
+2 abajo | si $x$ varía más, la pendiente varía menos
 :::
 
 Si todas las $\sigma_i^2$ son iguales, queda $\sigma^2/\sum u_i^2$.
@@ -66,28 +66,28 @@ $$\bar\sigma^2\Bigl(\frac1{n_1}+\frac1{n_0}\Bigr)=\frac{\sigma_1^2}{\n{1}{n_0}}+
 2 abajo | y el otro, entre los del 1
 :::
 
-### c. El robusto
+### c. Error robusto
 Reemplaza $\sigma_i^2$ por $e_i^2$. Con dos grupos da
 $$\frac{n_1-1}{n_1}\cdot\frac{s_1^2}{n_1}+\frac{n_0-1}{n_0}\cdot\frac{s_0^2}{n_0}$$
 
 ## Demostración
-### 1. La pendiente es una suma con pesos
+### 1. Pendiente como suma ponderada
 :::anota
 $$b=\frac{\sum u_iY_i}{\sum u_i^2}=\beta+\n{1}{\frac{\sum u_i\varepsilon_i}{\sum u_i^2}}$$
-1 abajo | lo que falla: azares con pesos fijos
+1 abajo | el error: términos de azar con pesos fijos
 :::
 
 porque $\sum u_i=0$ y $\sum u_ix_i=\sum u_i^2$.
 :::usa recta
 La fórmula de $b$.
 :::
-### 2. Su varianza
+### 2. Varianza de la suma
 Los $\varepsilon_i$ no se correlacionan. La varianza de una suma con pesos fijos es la suma de pesos al cuadrado por varianzas. **Queda probado (a).**
 :::usa varianzas
 Constantes al cuadrado, y sin covarianzas.
 :::
-:::nota Quién manda
-$u_i^2$ es grande en los extremos de $x$. Si los más dispersos están ahí, el error común se queda corto. Si están en el centro, exagera.
+:::nota Casos con más influencia
+$u_i^2$ es grande en los extremos de $x$. Si los más dispersos están ahí, el error común subestima. Si están en el centro, sobrestima.
 :::
 ### 3. Dos grupos
 Llama $p=n_1/n$. $u$ vale $1-p=n_0/n$ en el grupo 1 y $-p=-n_1/n$ en el otro. Entonces
@@ -101,7 +101,7 @@ $$\sum u_i^2=\n{1}{n_1\frac{n_0^2}{n^2}}+\n{2}{n_0\frac{n_1^2}{n^2}}=\n{3}{\frac
 
 $$\sum u_i^2\sigma_i^2=\frac{n_1n_0^2\sigma_1^2+n_0n_1^2\sigma_0^2}{n^2}$$
 Divide lo segundo entre el cuadrado de lo primero: $\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_0^2}{n_0}$.
-### 4. Los papeles cambiados
+### 4. Tamaños intercambiados
 La fórmula común usa la varianza promedio, $\bar\sigma^2=\tfrac{n_1\sigma_1^2+n_0\sigma_0^2}n$, por $\tfrac n{n_1n_0}$:
 
 :::anota
@@ -114,10 +114,10 @@ $$\frac{\n{1}{n_1\sigma_1^2}+n_0\sigma_0^2}{n_1n_0}=\frac{\sigma_1^2}{\n{2}{n_0}
 :::cuenta 40 y 360
 Verdadera: $\tfrac9{40}+\tfrac1{360}=0.228$, error 0.48. Común: $\tfrac9{360}+\tfrac1{40}=0.05$, error 0.22.
 :::
-### 5. El robusto con dos grupos
+### 5. Error robusto con dos grupos
 Los residuos son $Y_i$ menos el promedio de su grupo, y sus cuadrados suman $(n_g-1)s_g^2$ en cada uno. Repite el paso 3 con esas sumas en lugar de $n_g\sigma_g^2$. **Queda probado (c).**
-:::nota Se queda algo corto
-Por el factor $\tfrac{n_g-1}{n_g}$. Las versiones HC1, HC2 y HC3 lo corrigen. Con dos grupos, HC2 da exactamente $s_1^2/n_1+s_0^2/n_0$.
+:::nota Corrección para muestras chicas
+El factor $\tfrac{n_g-1}{n_g}$ hace que el robusto subestime un poco. Las versiones HC1, HC2 y HC3 lo corrigen. Con dos grupos, HC2 da exactamente $s_1^2/n_1+s_0^2/n_0$.
 :::
 
 ## Un ejemplo resuelto
@@ -126,26 +126,26 @@ Un piloto con 50 beneficiarios y 450 no beneficiarios. El ahorro mensual tiene d
 :::anota
 $$\text{Común: }\sqrt{\frac{200^2}{\n{1}{450}}+\frac{80^2}{\n{2}{50}}}=\sqrt{88.9+128}=14.7$$
 1 abajo | los muy dispersos, entre los que son muchos
-2 abajo | y los parejos, entre los que son pocos
+2 abajo | y los de poca dispersión, entre los que son pocos
 :::
 
-El cociente $60/14.7$ es 4.1. Parece indiscutible.
+El cociente $60/14.7$ es 4.1, un resultado que parece muy claro.
 
 :::anota
 $$\text{Robusto: }\sqrt{\frac{200^2}{\n{1}{50}}+\frac{80^2}{450}}=\sqrt{\n{2}{800}+14.2}=28.5$$
 1 abajo | cada grupo, con su propio tamaño
-2 arriba | casi toda la duda viene del grupo chico
+2 arriba | casi toda la varianza viene del grupo chico
 :::
 
 El cociente es 2.1. Hay efecto, con un intervalo del doble de ancho: de 4 a 116 soles.
 
-La diferencia de 60 no cambió. **El coeficiente es el mismo. Cambia cuánto le crees.**
+La diferencia de 60 no cambió. **El coeficiente es el mismo. Cambia su error estándar.**
 
 ## Problemas
-### Al revés
-Ahora el grupo chico es el parejo: 40 personas con desviación de 1 y 360 con desviación de 3. ¿Cuál es el error estándar verdadero de la diferencia?
+### Grupo chico con menor dispersión
+Ahora el grupo chico es el menos disperso: 40 personas con desviación de 1 y 360 con desviación de 3. ¿Cuál es el error estándar verdadero de la diferencia?
 :::respuesta 0.224 0.001
-Correcto. El común diría 0.48: esta vez exagera.
+Correcto. El común diría 0.48: esta vez sobrestima.
 :::
 :::si 0.477
 Ese es el común. Divide cada varianza entre el tamaño de su propio grupo.
@@ -156,14 +156,14 @@ $\tfrac1{40}+\tfrac9{360}$.
 :::solución
 :::anota
 $$\sqrt{\n{1}{\tfrac1{40}}+\n{2}{\tfrac9{360}}}=\sqrt{0.025+0.025}=0.224$$
-1 arriba | pocos, y parejos
+1 arriba | pocos, y poco dispersos
 2 abajo | muchos, y dispersos
 :::
 :::
-### Grupos iguales
+### Grupos del mismo tamaño
 Dos grupos de 200, con desviaciones de 1 y 3. ¿Por cuánto se equivoca la fórmula común?
 :::respuesta 0
-Correcto. Con tamaños iguales, cambiar los papeles no cambia la suma.
+Correcto. Con tamaños iguales, intercambiarlos no cambia la suma.
 :::
 :::pista
 Compara las dos sumas de (b).
@@ -171,10 +171,10 @@ Compara las dos sumas de (b).
 :::solución
 $\tfrac9{200}+\tfrac1{200}$ en las dos. Es una buena razón para diseñar grupos parejos.
 :::
-### Tres hogares
+### Error robusto con tres hogares
 $x=1,2,3$ y los residuos son $1,-2,1$. ¿Cuánto vale el error robusto de la pendiente, sin correcciones?
 :::respuesta 0.707 0.003
-Correcto. Con tres casos no sirve para nada, y la cuenta es la misma con tres mil.
+Correcto. Con tres casos no es confiable, pero la cuenta es la misma con tres mil.
 :::
 :::si 0.5
 Falta la raíz.
@@ -185,12 +185,12 @@ $u=-1,0,1$. Arriba, $1\cdot1+0\cdot4+1\cdot1$.
 :::solución
 $\sqrt2/2=0.707$.
 :::
-### ¿Cuándo no alcanza?
+### Programa asignado por aula
 Tu base son 1000 alumnos de 40 aulas, y el programa se asignó por aula. ¿Basta con el error robusto?
 :::opciones
 - No, los alumnos de un aula se parecen y el supuesto 2 falla :: Correcto. Hay que agrupar por aula.
-- Sí, para eso es robusto :: Es robusto a dispersiones distintas. A nada más.
-- Sí, porque son 1000 :: Con 40 asignaciones, el número de alumnos engaña.
+- Sí, para eso es robusto :: Solo es robusto a dispersiones distintas.
+- Sí, porque son 1000 :: Con 40 asignaciones, lo que cuenta es el número de aulas.
 :::
 :::pista
 ¿Los $\varepsilon$ de dos compañeros están correlacionados?
@@ -198,7 +198,7 @@ Tu base son 1000 alumnos de 40 aulas, y el programa se asignó por aula. ¿Basta
 :::solución
 La primera. Es el tema del [[agrupados|capítulo que sigue]].
 :::
-### Sí o no
+### Respuesta de sí o no
 Si $y$ es de sí o no, ¿puede ser igual la varianza para todos cuando $x$ sí cambia la probabilidad?
 :::pista
 La varianza de un sí o no es $p(1-p)$.
@@ -208,9 +208,9 @@ Solo en un caso: cuando las dos probabilidades suman 1, como 0.3 y 0.7. En gener
 :::
 
 ## Cuándo no vale
-- **No arregla el coeficiente.** Si falta una variable, sigue faltando.
+- **No corrige el coeficiente.** Si falta una variable, el sesgo sigue.
 - **Con pocos casos en un grupo** también se queda corto. Usa HC2 o HC3 y la t con los grados de libertad que da el programa.
-- **Donde no hay acuerdo.** Algunos autores leen una gran diferencia entre los dos errores como señal de un modelo mal planteado. Otros responden que en mínimos cuadrados nadie supuso dispersión pareja y no hay nada que delatar. Mientras tanto, dibuja los residuos.
+- **Donde no hay acuerdo.** Algunos autores leen una gran diferencia entre los dos errores como señal de un modelo mal planteado. Otros responden que en mínimos cuadrados nadie supuso dispersión pareja y que esa diferencia es normal. En los dos casos conviene dibujar los residuos.
 
 ## En R
 ```r
@@ -234,6 +234,6 @@ sqrt(sum(u^2 * e^2)) / sum(u^2)
 
 ## Explícalo sin mirar
 1. Qué supone la fórmula común que la robusta no pide.
-1. Por qué dos grupos del mismo tamaño salvan a la común.
+1. Por qué la común acierta con dos grupos del mismo tamaño.
 1. Qué error no corrige.
 1. En cuál de tus comparaciones un grupo es más disperso.

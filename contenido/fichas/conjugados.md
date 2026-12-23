@@ -12,7 +12,7 @@ formula: |
   4 abajo | noes nuevos
 figura: conjugados
 confunde:
-  - [intervalo, "Uno de confianza habla de la receta: acierta 95 de cada 100 veces. Uno creíble habla del valor, si aceptas lo que supusiste."]
+  - [intervalo, "Uno de confianza describe el método: acierta 95 de cada 100 veces. Uno creíble describe el valor, si aceptas lo que supusiste."]
 ---
 ## La idea
 El teorema de Bayes, para un valor que puede ser cualquiera entre 0 y 1:
@@ -28,7 +28,7 @@ lee | lo que crees después sale de multiplicar lo que creías por lo que viste.
 La **distribución beta** sirve para escribir lo que crees de una proporción:
 :::anota
 $$f(p)\propto\n{1}{p^{a-1}}\n{2}{(1-p)^{b-1}}$$
-1 arriba | más síes la empujan a la derecha
+1 arriba | más síes la llevan a la derecha
 2 abajo | más noes, a la izquierda
 :::
 Su promedio es $\dfrac a{a+b}$, como si ya hubieras visto $a$ síes y $b$ noes. Beta(1, 1) es plana: no prefiere ningún valor.
@@ -36,7 +36,7 @@ Su promedio es $\dfrac a{a+b}$, como si ya hubieras visto $a$ síes y $b$ noes. 
 Se llama **conjugada** porque antes y después tienen la misma forma. Solo cambian los números.
 
 ## Demostración
-### Sumar encuestas
+### Suma de encuestas
 Viste $k$ síes de $n$:
 :::anota
 $$\n{1}{p^k(1-p)^{n-k}}\cdot\n{2}{p^{a-1}(1-p)^{b-1}}=p^{\n{3}{a+k-1}}(1-p)^{b+n-k-1}$$
@@ -48,7 +48,7 @@ Es la forma de una Beta$(a+k,\,b+n-k)$. Dos densidades proporcionales, las dos c
 :::usa verosimilitud
 La verosimilitud de $k$ síes de $n$ es $p^k(1-p)^{n-k}$.
 :::
-### Queda entre las dos
+### Promedio de las dos fuentes
 :::anota
 $$\frac{a+k}{a+b+n}=\n{1}{\frac{a+b}{a+b+n}}\cdot\n{2}{\frac a{a+b}}+\n{3}{\frac n{a+b+n}}\cdot\n{4}{\frac kn}$$
 1 arriba | qué parte de las encuestas es vieja
@@ -68,15 +68,15 @@ Una encuesta anterior dio 30 %. Como pasó un año, decides que valga por 50 ent
 :::anota
 $$0.375=\n{1}{\tfrac14}\cdot0.30+\n{2}{\tfrac34}\cdot0.40$$
 1 arriba | 50 de las 200 entrevistas son viejas
-2 abajo | 150 son nuevas, y mandan
+2 abajo | 150 son nuevas, y pesan más
 :::
 
-La probabilidad de pasar de 35 % no se puede decir con un intervalo de confianza. El precio es que depende de esas 50 entrevistas que decidiste.
+La probabilidad de pasar de 35 % no se puede obtener de un intervalo de confianza. A cambio, depende de esas 50 entrevistas que decidiste.
 
 **Sin preferencias,** con Beta(1, 1): Beta(61, 91), con promedio de 0.401 e intervalo de 0.325 a 0.480. Casi igual que el de confianza, que va de 0.322 a 0.478.
 
 ## Problemas
-### Actualizar
+### Actualización de una beta
 Empiezas con Beta(4, 6) y ves 12 síes de 20. ¿Cuál es el promedio después?
 :::respuesta 0.533
 Correcto.
@@ -97,7 +97,7 @@ $$\frac{\n{1}{4+12}}{\n{2}{10+20}}=\frac{16}{30}=0.533$$
 2 abajo | todas las encuestas, de antes y de ahora
 :::
 :::
-### Cuánto pesa
+### Peso de la información previa
 Con Beta(10, 10) y 180 encuestas nuevas, ¿qué porcentaje pesa lo que creías antes?
 :::respuesta 10
 Correcto.
@@ -111,7 +111,7 @@ $20/200$.
 :::solución
 10 %.
 :::
-### Nadie dijo que sí
+### Ningún sí entre 30
 0 de 30 conocen un programa. Empiezas con Beta(1, 1). ¿Qué dice el promedio de después?
 :::opciones
 - Cerca de 3 % :: Correcto. Es 1/32. No ver ninguno en 30 no prueba que sean cero.
@@ -126,9 +126,9 @@ $1/32=3.1\,\%$.
 :::
 
 ## Cuándo no vale
-- **Lo de antes hay que justificarlo** y mostrar qué pasa con otras opciones razonables. Si el resultado cambia mucho, los datos dicen poco.
+- **La información previa se justifica,** y conviene mostrar qué pasa con otras opciones razonables. Si el resultado cambia mucho, los datos aportan poco.
 - **Beta(0, 0) no es "no saber nada".** No es una densidad: su área no es finita.
-- **Con conglomerados,** $k$ de $n$ exagera. Una salida es usar el tamaño efectivo.
+- **Con conglomerados,** $k$ de $n$ exagera la precisión. Una salida es usar el tamaño efectivo.
 
 ## En R
 ```r
@@ -141,7 +141,7 @@ pbeta(0.35, a, b, lower.tail = FALSE)  # 0.77
 ## Para el informe
 :::anota
 "Con {1:un peso de 50 entrevistas} para la medición anterior, la proporción estimada es de 37.5 % (intervalo creíble de 95 %: 30.9 a 44.3). {2:Sin usarla sería de 40.1 %.}"
-1 arriba | lo decidiste tú: hay que decirlo
+1 arriba | es una decisión del análisis, y se declara
 2 abajo | así se ve cuánto pesó esa decisión
 :::
 

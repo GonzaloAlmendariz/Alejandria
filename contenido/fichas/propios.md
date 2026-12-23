@@ -40,14 +40,14 @@ $$\begin{pmatrix}5&3\\3&5\end{pmatrix}\n{1}{\begin{pmatrix}1\\1\end{pmatrix}}=\n
 1 arriba | entra en diagonal
 2 abajo | $5+3$ en cada fila
 3 arriba | sale en la misma diagonal, 8 veces más larga
-lee | la matriz le hace a esta flecha lo mismo que un simple número.
+lee | multiplicar esta flecha por la matriz da lo mismo que multiplicarla por un número.
 :::
 Se cumple solo para algunas flechas, no para todas. Si $\mathbf v$ sirve, también sirve cualquier múltiplo: lo que importa es la recta. Aquí se usan de largo 1.
 
 Para los puntos (b) y (c), $S$ es **simétrica**, como toda matriz de covarianzas: la casilla $(1,2)$ es igual a la $(2,1)$.
 
 ## Teorema
-### a. Dónde buscarlos
+### a. Ecuación de los valores propios
 $\lambda$ es un valor propio si y solo si $\det(A-\lambda I)=0$. En una de 2 por 2,
 :::anota
 $$\lambda^2-\n{1}{(\operatorname{tr}A)}\,\lambda+\n{2}{\det A}=0$$
@@ -55,9 +55,9 @@ $$\lambda^2-\n{1}{(\operatorname{tr}A)}\,\lambda+\n{2}{\det A}=0$$
 2 abajo | cuánto agranda las áreas
 :::
 Por eso suman la traza, y multiplicados dan el determinante.
-### b. En una simétrica de 2 por 2
+### b. Caso simétrico de 2 por 2
 Los dos valores existen, y si son distintos, sus direcciones son perpendiculares.
-### c. La dirección donde la gente más se diferencia
+### c. Dirección de mayor varianza
 Si $S$ es la matriz de covarianzas, la varianza de los datos en la dirección $\mathbf u$ de largo 1 es $\mathbf u'S\mathbf u$.
 :::anota
 $$\n{1}{\mathbf u'}\n{2}{S}\,\n{1}{\mathbf u}\le\n{3}{\lambda_1}$$
@@ -68,9 +68,9 @@ $$\n{1}{\mathbf u'}\n{2}{S}\,\n{1}{\mathbf u}\le\n{3}{\lambda_1}$$
 Lo mayor que puede valer es el valor propio más grande, y eso pasa en su vector.
 
 ## Demostración
-### 1. Llevar todo a un lado
+### 1. Ecuación igualada a cero
 $A\mathbf v=\lambda\mathbf v$ es lo mismo que $(A-\lambda I)\mathbf v=\mathbf 0$. La $I$ hace falta porque a una matriz no se le puede restar un número.
-### 2. Aplastar
+### 2. Determinante igual a cero
 Eso pide una flecha que no sea cero y que $A-\lambda I$ mande al cero. Existe justo cuando la matriz aplasta, o sea, cuando su determinante es cero. En $\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$:
 :::anota
 $$\n{1}{(a-\lambda)(d-\lambda)}-\n{2}{bc}=\lambda^2-\n{3}{(a+d)}\lambda+\n{4}{(ad-bc)}$$
@@ -83,26 +83,26 @@ Las dos soluciones de esa ecuación suman $a+d$ y su producto es $ad-bc$. **Qued
 :::usa inversa
 Si el determinante no es cero, hay inversa, y lo único que va al cero es el cero.
 :::
-### 3. Que existan
+### 3. Existencia
 Con $c=b$, al resolver la ecuación queda dentro de la raíz:
 :::anota
 $$(a+d)^2-4(ad-b^2)=\n{1}{(a-d)^2}+\n{2}{4b^2}$$
 1 arriba | un cuadrado nunca es negativo
 2 abajo | este tampoco: la raíz siempre existe
 :::
-### 4. Que sean perpendiculares
+### 4. Ángulo recto
 Como $S$ es simétrica, $(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)$. Cada lado se estira con su propio valor:
 :::anota
 $$\n{1}{\lambda_1}\,\n{2}{\mathbf v_1\cdot\mathbf v_2}=\n{3}{\lambda_2}\,\n{2}{\mathbf v_1\cdot\mathbf v_2}$$
 1 arriba | por ejemplo, 8
 2 abajo | el mismo número a los dos lados
-3 arriba | por ejemplo, 2: solo empatan si ese número es cero
+3 arriba | por ejemplo, 2: solo coinciden si ese número es cero
 :::
 Si $\lambda_1\ne\lambda_2$, el producto punto tiene que ser cero. **Queda probado (b).**
 :::usa perpendicular
 Producto punto cero quiere decir ángulo recto.
 :::
-### 5. La mayor varianza
+### 5. Varianza máxima
 Escribe $\mathbf u=c_1\mathbf v_1+c_2\mathbf v_2$, con $c_1^2+c_2^2=1$. Entonces
 :::anota
 $$\mathbf u'S\mathbf u=\n{1}{\lambda_1}c_1^2+\n{2}{\lambda_2}c_2^2\le\lambda_1\n{3}{(c_1^2+c_2^2)}=\lambda_1$$
@@ -117,7 +117,7 @@ La varianza de una combinación es $\mathbf a'S\mathbf a$.
 :::cuenta A 22.5 grados
 :::anota
 $$8\cdot\n{1}{0.854}+2\cdot\n{2}{0.146}=\n{3}{7.12}$$
-1 arriba | $\cos^2(22.5^\circ)$: casi todo va por la buena
+1 arriba | $\cos^2(22.5^\circ)$: casi todo va por la primera dirección
 2 abajo | lo que falta para 1
 3 arriba | menos que 8
 :::
@@ -143,11 +143,11 @@ $$S=\begin{pmatrix}5&3\\3&5\end{pmatrix}$$
 $$\frac{\n{1}{8}}{\n{2}{8+2}}=\n{3}{80\,\%}$$
 1 arriba | la varianza de la suma
 2 abajo | toda la varianza, que también es $5+5$
-3 arriba | lo que un solo número te cuenta de la gente
+3 arriba | la parte que recoge un solo número
 :::
 
 ## Problemas
-### Los de esta forma
+### Matriz con diagonal constante
 $S$ tiene 6 en la diagonal y 2 afuera. ¿Cuál es el valor propio más grande?
 :::respuesta 8
 Correcto. El otro es 4.
@@ -161,7 +161,7 @@ Suma: $6+2$. Diferencia: $6-2$.
 :::solución
 $6+2=8$.
 :::
-### Sin resolver la ecuación
+### Valor propio a partir de la traza
 Una matriz de 2 por 2 tiene diagonal 7 y 4. Uno de sus valores propios es 9. ¿Cuál es el otro?
 :::respuesta 2
 Correcto.
@@ -175,7 +175,7 @@ Suman 11.
 :::solución
 $11-9=2$.
 :::
-### Comprobar una flecha
+### Comprobación de un vector propio
 $A=\bigl(\begin{smallmatrix}2&1\\0&3\end{smallmatrix}\bigr)$ y $\mathbf v=(1,1)$. ¿Cuál es su valor propio?
 :::respuesta 3
 Correcto. $A\mathbf v=(3,3)$.
@@ -193,7 +193,7 @@ $$\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\n{1}{\be
 2 arriba | tres veces la misma flecha
 :::
 :::
-### Cambiar el signo
+### Covarianza negativa
 Las varianzas siguen en 5 y la covarianza pasa a $-3$. ¿Qué dirección diferencia más a la gente?
 :::opciones
 - La diferencia :: Correcto. Quien confía en una desconfía de la otra.
@@ -201,18 +201,18 @@ Las varianzas siguen en 5 y la covarianza pasa a $-3$. ¿Qué dirección diferen
 - Ninguna :: Eso pasa con covarianza cero, cuando la nube es redonda.
 :::
 :::pista
-Los valores son $5\pm3$, pero cambian de dueño.
+Los valores son $5\pm3$, pero cambian de dirección.
 :::
 :::solución
 La diferencia, con 8.
 :::
-### Otra unidad
+### Cambio de unidad
 El Congreso se mide de 0 a 100, y el Poder Judicial sigue de 0 a 10. ¿Qué le pasa a la primera dirección?
 :::pista
 La varianza del Congreso se multiplica por 100, y la covarianza, por 10.
 :::
 :::solución
-$S=\bigl(\begin{smallmatrix}500&30\\30&5\end{smallmatrix}\bigr)$. La primera dirección es casi solo Congreso y junta 99.4 % de la varianza. No aprendiste nada de la gente: cambiaste la regla. Por eso se estandariza cuando las unidades no se comparan.
+$S=\bigl(\begin{smallmatrix}500&30\\30&5\end{smallmatrix}\bigr)$. La primera dirección es casi solo Congreso y junta 99.4 % de la varianza. El cambio viene de la unidad y no de las personas. Por eso se estandariza cuando las unidades no se comparan.
 :::
 
 ## Cuándo no vale

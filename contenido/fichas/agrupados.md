@@ -18,7 +18,7 @@ apuesta:
   o: [El 42 % de las veces, El 5 %, El 10 %]
   x: "La varianza verdadera es 5.8 veces la que calcula el programa. Parece que tienes 1000 datos y tienes 172."
 confunde:
-  - [robusto, "El robusto deja que cada caso tenga su dispersión. El agrupado deja, además, que los del mismo grupo se parezcan."]
+  - [robusto, "El robusto admite que cada caso tenga su dispersión. El agrupado admite, además, que los del mismo grupo se parezcan."]
   - [deff, "Es el mismo efecto de diseño, con un factor más: cuánto se parece x dentro del grupo."]
 ---
 ## Notación
@@ -37,13 +37,13 @@ $$\n{1}{\sum_g}\;\n{2}{\sum_{i\in g}}u_ie_i$$
 
 ## Definición y supuestos
 1. $Y_i=\alpha+\beta x_i+\varepsilon_i$, con $E(\varepsilon_i)=0$.
-1. Casos de grupos **distintos** no se correlacionan. Dentro del grupo puede pasar cualquier cosa.
+1. Casos de grupos **distintos** no se correlacionan. Dentro del grupo puede haber cualquier correlación.
 1. Hay muchos grupos. "Muchos" cuenta grupos, no personas.
 
 Para la fórmula (b), además: todos los $\varepsilon$ tienen varianza $\sigma^2$, la correlación dentro es siempre $\rho$ y los grupos tienen el mismo tamaño $B$.
 
 ## Teorema
-### a. Sumar dentro y después comparar
+### a. Varianza con grupos
 :::anota
 $$V(b)=\frac{\sum_gV\bigl(\n{1}{\sum_{i\in g}u_i\varepsilon_i}\bigr)}{\n{2}{\bigl(\sum u_i^2\bigr)^2}}$$
 1 arriba | un solo número por aula
@@ -51,7 +51,7 @@ $$V(b)=\frac{\sum_gV\bigl(\n{1}{\sum_{i\in g}u_i\varepsilon_i}\bigr)}{\n{2}{\big
 :::
 
 El **error agrupado** cambia cada varianza por $\bigl(\sum_{i\in g}u_ie_i\bigr)^2$.
-### b. Cuánto crece
+### b. Factor de aumento
 :::anota
 $$V(b)=\n{1}{\frac{\sigma^2}{\sum u_i^2}}\,\bigl[1+(B-1)\n{2}{\rho_x\rho}\bigr]$$
 1 arriba | la fórmula común
@@ -62,7 +62,7 @@ $$V(b)=\n{1}{\frac{\sigma^2}{\sum u_i^2}}\,\bigl[1+(B-1)\n{2}{\rho_x\rho}\bigr]$
 Si $x$ es igual en todo el grupo, $\rho_x=1$. Si cada grupo tiene el mismo promedio de $x$, $\rho_x=-\tfrac1{B-1}$ y el factor es $1-\rho$.
 
 ## Demostración
-### 1. Juntar por grupo
+### 1. Suma por grupo
 $b-\beta=\sum u_i\varepsilon_i/\sum u_i^2$. Ordena la suma de arriba por grupos:
 :::anota
 $$\sum u_i\varepsilon_i=\n{1}{\sum_{i\in\text{aula }1}u_i\varepsilon_i}+\n{2}{\sum_{i\in\text{aula }2}u_i\varepsilon_i}+\cdots$$
@@ -74,7 +74,7 @@ La varianza de esa suma es la suma de varianzas. **Queda probado (a).**
 :::usa robusto
 El paso 1 de allá. Aquí no se puede separar caso por caso, porque dentro del grupo hay covarianzas.
 :::
-### 2. Abrir la varianza de un grupo
+### 2. Varianza de un grupo
 :::anota
 $$\begin{aligned}V\Bigl(\sum_{i\in g}u_i\varepsilon_i\Bigr)&=\n{1}{\sigma^2\sum_{i\in g}u_i^2}\\&\quad+\n{2}{\rho\,\sigma^2\sum_{i\ne j}u_iu_j}\end{aligned}$$
 1 arriba | cada alumno por su cuenta
@@ -84,7 +84,7 @@ $$\begin{aligned}V\Bigl(\sum_{i\in g}u_i\varepsilon_i\Bigr)&=\n{1}{\sigma^2\sum_
 :::usa covarianza
 La varianza de una suma lleva una covarianza por cada pareja ordenada.
 :::
-### 3. Sumar los grupos
+### 3. Suma de los grupos
 :::anota
 $$\n{1}{\sigma^2\sum u_i^2}+\rho\,\sigma^2\,\n{2}{(B-1)\rho_x\sum u_i^2}$$
 1 arriba | todos los alumnos de todas las aulas
@@ -92,7 +92,7 @@ $$\n{1}{\sigma^2\sum u_i^2}+\rho\,\sigma^2\,\n{2}{(B-1)\rho_x\sum u_i^2}$$
 :::
 
 Saca factor común y divide entre $(\sum u_i^2)^2$. **Queda probado (b).**
-### 4. Todo el grupo igual
+### 4. Mismo valor en todo el grupo
 Si $u_i=u_g$ para todos,
 :::anota
 $$\sum_{i\ne j}u_iu_j=\n{1}{B(B-1)}u_g^2=(B-1)\n{2}{\sum_{i\in g}u_i^2}$$
@@ -104,7 +104,7 @@ Entonces $\rho_x=1$: es el efecto de diseño de siempre.
 :::cuenta 40 aulas de 25
 $1+24\cdot0.20=5.8$. Los 1000 alumnos valen por $1000/5.8=172$.
 :::
-### 5. El mismo reparto en cada grupo
+### 5. Mismo promedio en cada grupo
 Si en cada grupo $\sum_{i\in g}u_i=0$, entonces
 
 :::anota
@@ -113,7 +113,7 @@ $$\sum_{i\ne j}u_iu_j=\n{1}{0}-\n{2}{\sum_{i\in g}u_i^2}$$
 2 abajo | menos cada alumno consigo mismo
 :::
 
-y $\rho_x=-\tfrac1{B-1}$. El factor queda en $1-\rho$: **menos que uno**. Es lo que se gana al sortear dentro de cada aula. **Queda probado (c).**
+y $\rho_x=-\tfrac1{B-1}$. El factor queda en $1-\rho$: **menos que uno**. Esa es la ventaja de sortear dentro de cada aula. **Queda probado (c).**
 :::usa entre-dentro
 Restar el promedio del grupo quita todo lo que el grupo comparte.
 :::
@@ -140,12 +140,12 @@ $$0.95\cdot\n{1}{\sqrt{5.8}}=\n{2}{2.28}$$
 2 abajo | más del doble de lo que dice el programa
 :::
 
-Una diferencia de 3 puntos es enorme con el primer cálculo ($3/0.95=3.2$) y dudosa si se sorteó por aulas ($3/2.28=1.3$).
+Una diferencia de 3 puntos es estadísticamente significativa con el primer cálculo ($3/0.95=3.2$) y no lo es si se sorteó por aulas ($3/2.28=1.3$).
 
-**¿Por qué variable agrupo?** Por la unidad que se sorteó. Si la encuesta sorteó manzanas, por manzana. Si el programa se dio por colegio, por colegio, aunque la muestra sea de aulas. Si las dos cosas pasaron, por la más grande.
+**Variable de agrupación.** Se agrupa por la unidad que se sorteó. Si la encuesta sorteó manzanas, por manzana. Si el programa se dio por colegio, por colegio, aunque la muestra sea de aulas. Si las dos cosas pasaron, por la más grande.
 
 ## Problemas
-### Un parecido chico
+### Correlación baja
 Aulas de 25, programa por aula, correlación de 0.05. ¿Por cuánto se multiplica la varianza?
 :::respuesta 2.2
 Correcto. Con 0.05 ya anuncias el 19 % de las veces algo que no existe.
@@ -162,7 +162,7 @@ $1+24\cdot0.05$.
 :::solución
 $1+1.2=2.2$.
 :::
-### Una característica del alumno
+### Variable que cambia dentro del aula
 Ahora $x$ son las horas de estudio de cada alumno, con $\rho_x=0.10$. La correlación de la nota sigue en 0.20 y $B=25$. ¿Cuál es el factor?
 :::respuesta 1.48
 Correcto. Mucho menos que 5.8, porque $x$ varía dentro del aula.
@@ -194,26 +194,26 @@ $$\frac{\n{1}{5.8}}{2000}=0.0029\qquad\frac{\n{2}{10.8}}{2000}=0.0054$$
 2 arriba | 40 aulas de 50: el factor casi se duplica
 :::
 :::
-### Doce colegios
+### Programa en doce colegios
 Tu programa se asignó entre 12 colegios. ¿Bastan los errores agrupados?
 :::opciones
 - No del todo: con tan pocos grupos se quedan cortos :: Correcto. Usa CR2 con sus grados de libertad, o una prueba por permutación de los colegios.
 - Sí, si hay muchos alumnos por colegio :: El supuesto 3 cuenta grupos.
-- Mejor no agrupar, porque son pocos :: Queda peor. El problema no desaparece por no mirarlo.
+- Mejor no agrupar, porque son pocos :: El error queda todavía más chico de lo que debe.
 :::
 :::pista
 ¿Cuántas sumas de grupo estás promediando?
 :::
 :::solución
-La primera. No hay un número mágico: según el caso, "pocos" va de menos de 20 a menos de 50.
+La primera. No hay un número fijo: según el caso, "pocos" va de menos de 20 a menos de 50.
 :::
-### Un solo dato por aula
+### Regresión con promedios por aula
 $x$ es igual en toda el aula y las aulas tienen el mismo tamaño. Demuestra que la pendiente es la misma si usas solo el promedio de cada aula.
 :::pista
 Todos los alumnos de un aula comparten $x$.
 :::
 :::solución
-Por la ficha de la recta, bastan los promedios de cada valor de $x$, con peso igual a su número de casos. Con aulas iguales, cada aula pesa lo mismo, y la recta con 40 promedios es la de los 1000 alumnos. Es la manera más simple de no engañarse: analiza 40 datos.
+Por la ficha de la recta, bastan los promedios de cada valor de $x$, con peso igual a su número de casos. Con aulas iguales, cada aula pesa lo mismo, y la recta con 40 promedios es la de los 1000 alumnos. Es una manera simple de respetar el diseño: analizas 40 datos.
 :::
 
 ## Cuándo no vale
@@ -245,5 +245,5 @@ svyglm(gasto ~ programa, design = d)
 ## Explícalo sin mirar
 1. Qué se suma primero en el error agrupado y por qué.
 1. Los dos parecidos que tienen que juntarse para que el error crezca.
-1. Por qué sortear dentro del aula es tan bueno.
+1. Por qué sortear dentro del aula reduce el error.
 1. En tu última base, cuál era la unidad que se sorteó.

@@ -3,7 +3,7 @@ en: Neyman-Pearson lemma, most powerful test
 simbolos: ["L(θ₁)/L(θ₀)"]
 alias: [lema de neyman-pearson, neyman pearson, prueba más potente, most powerful test, región de rechazo, mejor prueba]
 preguntas: ["¿Cuál es la mejor prueba posible?", "¿Por qué se rechaza en las colas?"]
-respuesta: "La que rechaza donde los datos se explican mucho mejor con la otra hipótesis. Con las mismas falsas alarmas, ninguna detecta más."
+respuesta: "La que rechaza cuando la otra hipótesis explica mucho mejor los datos. Con las mismas falsas alarmas, ninguna detecta más."
 formula: |
   $$\frac{\n{1}{L(\theta_1)}}{\n{2}{L(\theta_0)}}\ge\n{3}{k}$$
   1 arriba | qué tan bien explica los datos la otra hipótesis
@@ -18,7 +18,7 @@ Hay dos explicaciones, $\theta_0$ y $\theta_1$. Tienes que decidir con qué resu
 - **cuesta** su probabilidad según $\theta_0$: falsas alarmas,
 - **rinde** su probabilidad según $\theta_1$: poder.
 
-Tienes un presupuesto de falsas alarmas, por ejemplo 5 %. Como en cualquier compra, conviene empezar por lo que más rinde por cada unidad que cuesta. Esa relación es la **razón de verosimilitud**.
+Tienes un presupuesto de falsas alarmas, por ejemplo 5 %. Conviene empezar por los resultados que más rinden por cada unidad que cuestan. Esa relación es la **razón de verosimilitud**.
 
 Con 9 síes de 10, si la primera hipótesis es 50 % y la otra, 70 %:
 :::anota
@@ -48,7 +48,7 @@ Al devolver lo que comparten, el poder de $A$ es igual o mayor. **Queda probado.
 :::usa poder
 El poder es la probabilidad de rechazar cuando la otra hipótesis es cierta.
 :::
-:::nota Es la misma idea del presupuesto
+:::nota Relación con el reparto de la muestra
 Repartir bien es gastar primero donde cada unidad rinde más. Pasa con el reparto de una muestra y con el de las falsas alarmas.
 :::
 
@@ -73,10 +73,10 @@ $$\n{1}{0.028}+\n{2}{0.121}+\n{3}{0.233}=0.38$$
 3 arriba | 8 síes: la suma es el poder
 :::
 
-Con 10 personas, ni la mejor prueba detecta mucho. El lema dice cuál es la mejor, no que sea buena.
+Con 10 personas, ni la mejor prueba detecta mucho. El lema dice cuál es la mejor, aunque su poder sea bajo.
 
 ## Problemas
-### Elegir mejor
+### Poder con 9 o 10 síes
 Con el mismo ejemplo, rechazas solo con 9 o 10 síes. ¿Cuál es el poder?
 :::respuesta 0.149
 Correcto. Las falsas alarmas bajan a 1.1 %.
@@ -90,7 +90,7 @@ $0.121+0.028$.
 :::solución
 0.149.
 :::
-### Cuál va primero
+### Rendimiento de un resultado
 Un resultado tiene probabilidad de 0.02 según la primera hipótesis y de 0.10 según la otra. ¿Cuánto rinde por unidad?
 :::respuesta 5
 Correcto.
@@ -108,8 +108,8 @@ $$\frac{\n{1}{0.10}}{\n{2}{0.02}}=5$$
 2 abajo | falsas alarmas que gastas
 :::
 :::
-### ¿Una cola o dos?
-La otra hipótesis ya no es 70 %, sino "distinto de 50 %". ¿Hay una prueba que sea la mejor contra todo?
+### Una cola o dos colas
+La otra hipótesis pasa de 70 % a "distinto de 50 %". ¿Hay una prueba que sea la mejor contra todo?
 :::opciones
 - No :: Correcto. Contra 70 % conviene la cola de arriba, y contra 30 %, la de abajo. Repartir en las dos colas es un acuerdo razonable.
 - Sí, la de dos colas :: Pierde poder contra 70 % frente a la de una cola.
