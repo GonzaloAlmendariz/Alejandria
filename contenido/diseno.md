@@ -50,8 +50,16 @@ Se escribe como se habla con una persona inteligente que no estudió esto. Frase
 
 - Nada de frases que servirían para cualquier tema. Si se puede borrar sin perder nada, se borra.
 - Nada de anunciar lo que viene ni de repetir lo que ya se dijo.
-- Un término técnico aparece después de la idea, no antes.
+- Un término técnico aparece después de la idea, no antes. La primera vez va en negrita, con su nombre en inglés: "una montaña, la **distribución muestral** (*sampling distribution*)".
 - Cada número de una nota se comprueba igual que los de la teoría.
+
+**Una palabra para cada cosa.** Quien lee tiene que reconocerla después en Lohr.
+- **Error estándar** es de un estimador y **desviación estándar**, de los datos. Si también cuenta el sesgo, es la raíz del **error cuadrático medio**. "Error típico" no se usa.
+- **Promedio** va en el texto. **Media**, donde nombra un símbolo o un resultado: la media de la muestra.
+- **Muestra aleatoria simple** se dice completo la primera vez en cada ficha. Después basta "muestra simple".
+- **Una imagen por idea:** montaña es la distribución muestral, cerro es la verosimilitud, red es el intervalo.
+- **Significativo** lleva "estadísticamente", y al lado el tamaño del efecto. **Confianza** es cada cuánto acierta el método.
+- Si una letra ya significó otra cosa, Notación lo avisa.
 
 ## Piezas
 El remate escalonado abre cada sección. La línea gruesa bajo un botón dice que está elegido. Los octágonos numeran. No hay sombras, degradados ni esquinas muy redondas.

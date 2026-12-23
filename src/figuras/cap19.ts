@@ -34,14 +34,14 @@ export const componentes: Figura = (c) => {
   mando(c.raiz, { rotulo: "Correlación entre las preguntas", min: 0, max: 0.9, paso: 0.1, valor: ro, formato: (v) => num(v, 1), alMover: (v) => { ro = v; pinta(); } });
   const pinta = () => {
     const S = [[1, ro, ro], [ro, 1, ro], [ro, ro, 1]], { l, v } = propiosDe(S), pt = Z.map((z) => { const w = l.map((x, j) => Math.sqrt(Math.max(0, x)) * z[j]); return [0, 1, 2].map((i) => w.reduce((a, x, j) => a + x * v[j][i], 0)) as unknown as V3; });
-    e.pon(({ P, g }) => {
-      let s = ([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as V3[]).map((a, i) => { const f = P(a.map((x) => x * 3.1)), q = P(a.map((x) => x * 3.4)); return lin(P(a.map((x) => x * -2.6)), f, C.tinta, 1.6) + txt(q[0], q[1] + 5, ["pregunta 1", "pregunta 2", "pregunta 3"][i], { a: "middle", t: 14, halo: "var(--escena)" }); }).join("");
+    e.pon(({ P, g, W }) => {
+      let letras = "", s = ([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as V3[]).map((a, i) => { const f = P(a.map((x) => x * 3.1)), q = P(a.map((x) => x * 3.4)); letras += txt(Math.max(40, Math.min(W - 40, q[0])), q[1] + 5, ["pregunta 1", "pregunta 2", "pregunta 3"][i], { a: "middle", t: 14, halo: "var(--escena)" }); return lin(P(a.map((x) => x * -2.6)), f, C.tinta, 1.6); }).join("");
       if (m === 2) s += pol([[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([a, b]) => P(v[0].map((x, i) => (x * a + v[1][i] * b) * 2.2))), "#fff", 'opacity=".5"');
       const som = pt.map((p) => { let q: number[] = [...p]; for (let j = m; j < 3; j++) { const k = pun(p, v[j]) * u; q = q.map((x, i) => x - k * v[j][i]); } return q; });
       s += pt.map((p, i) => (m < 3 ? lin(P(p), P(som[i]), C.tinta, 1, 'opacity=".5"') : "")).join("");
       s += som.map((q) => ({ q, z: g(q)[2] })).sort((a, b) => b.z - a.z).map(({ q }) => circ(...P(q), 4.6, C.muestra, 'stroke="#fff" stroke-width=".8"')).join("");
       for (let j = 0; j < Math.min(m, 3); j++) { const L = 1.9 * Math.sqrt(l[j]); s += j === 0 ? real(P(v[0].map((x) => -x * L)), P(v[0].map((x) => x * L)), 5) : lin(P(v[j].map((x) => -x * L)), P(v[j].map((x) => x * L)), C.estimacion, 4); }
-      return s;
+      return s + letras;
     });
     const T = l.reduce((a, b) => a + b, 0), q = l.slice(0, m).reduce((a, b) => a + b, 0) / T;
     nota.textContent = `Valores propios: ${l.map((x) => num(x)).join(", ")}. ${m === 3 ? `La línea roja es la primera dirección: junta ${fijo((100 * l[0]) / T, 0)} % de la varianza.` : `${m === 2 ? "Los hogares cayeron en un plano" : "Cada hogar quedó en un solo número"} y se conserva ${fijo(100 * q, 0)} % de la varianza.`}${ro === 0 ? " Sin correlación, ninguna dirección es mejor: la que se dibuja es una cualquiera." : ""}`;

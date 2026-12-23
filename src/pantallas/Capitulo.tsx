@@ -16,6 +16,7 @@ export function Capitulo({ n }: { n: number }) {
   const parte = parteDe(n), g = c.pagina, sin = c.fichas.filter((f) => !f.escrita).length;
   return <article data-capitulo={n}>
     <div className={`cap-ab ${parte.clave}`}><div className="banda"><div className="ancho"><div><p className="de">Capítulo {n}, {parte.titulo}</p><h1>{c.titulo}</h1>{g && <Html html={g.pregunta} clase="entrada" como="p" />}</div><Portada n={n} /></div></div></div>
+    {g?.texto && <div className="banda" style={{ paddingBottom: 0 }}><div className="ancho"><h2>De qué trata</h2><div style={{ marginTop: 16 }}><Html html={g.texto} /></div></div></div>}
     <div className="banda"><div className="ancho"><h2>Fichas</h2>{sin > 0 && <div className="borrador" style={{ marginTop: 20, maxWidth: 592 }}><b>Capítulo sin terminar</b><p className="aviso">{sin === c.fichas.length ? "Sus fichas todavía no están escritas." : `Faltan ${sin} de ${c.fichas.length} fichas.`}</p></div>}
       <ol className="lista">{c.fichas.map((f) => <li key={f.id}><a className="item" href={`#/ficha/${f.id}`}><b>{f.titulo}</b><span className="r" dangerouslySetInnerHTML={{ __html: f.escrita ? f.respuesta : "Por escribir." }} /><span className="menor">{f.borrador ? "Borrador" : f.escrita ? f.completa ? "Ficha completa" : "Ficha breve" : ""}<br />{DICE[avanceDe(f.id, eventos).estado]}</span></a></li>)}</ol>
     </div></div>
