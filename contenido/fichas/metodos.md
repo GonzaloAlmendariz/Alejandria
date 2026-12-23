@@ -44,7 +44,7 @@ $$\begin{aligned}&E[Y\mid D=1]-E[Y\mid D=0]\\&\quad=\text{ATT}+B\end{aligned}$$
 - **Discontinuidad:** $B$ se hace cero al acercarse al corte.
 ### c. Si mides lo que importa
 Cuando $B(x)=0$ para todo $x$,
-$$\text{ATT}=\sum_xP(x\mid D=1)\,\bigl[\bar Y_1(x)-\bar Y_0(x)\bigr]$$
+$$\begin{aligned}\text{ATT}&=\sum_xP(x\mid D=1)\\&\qquad\times\bigl[\bar Y_1(x)-\bar Y_0(x)\bigr]\end{aligned}$$
 
 ## Demostración
 ### 1. La identidad
