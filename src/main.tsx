@@ -9,7 +9,8 @@ import "./estilos/app.css";
 import { Component, StrictMode, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./comun/anotada";
-import { inicia, useAvance } from "./avance/almacen";
+import { inicia } from "./avance/almacen";
+import { preparaSinInternet } from "./avance/sinInternet";
 import { Buscador } from "./buscador/Buscador";
 import { CAPITULOS, dinamicas, guias, historias, porId } from "./catalogo";
 import { VistaBreve } from "./comun/piezas";
@@ -19,6 +20,7 @@ import { Ficha } from "./pantallas/Ficha";
 import { Historia } from "./pantallas/Historias";
 import { Indice } from "./pantallas/Indice";
 import { Laboratorio, UnaDinamica } from "./pantallas/Laboratorio";
+import { AvisoGuardado } from "./pantallas/Ipad";
 import { Portada } from "./pantallas/Portada";
 import { Ajustes, Guia, Repaso } from "./pantallas/Varias";
 
@@ -37,7 +39,7 @@ const ruta = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURICo
 const MENU = [["", "Portada"], ["indice", "Índice"], ["laboratorio", "Laboratorio"], ["repaso", "Repaso"], ["ajustes", "Ajustes"]] as const;
 
 function App() {
-  const [r, pon] = useState(ruta), [busca, ponBusca] = useState(false), a = useAvance();
+  const [r, pon] = useState(ruta), [busca, ponBusca] = useState(false);
   useEffect(() => { const f = () => { pon(ruta()); scrollTo(0, 0); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
   useEffect(() => {
     const f = (e: KeyboardEvent) => { const escribe = (e.target as Element).matches?.("input,textarea,select"); if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !escribe)) { e.preventDefault(); ponBusca(true); } };
@@ -54,7 +56,7 @@ function App() {
       <button type="button" className="buscar-b" onClick={() => ponBusca(true)}>Buscar <kbd>{/Mac/.test(navigator.userAgent) ? "Cmd K" : "Ctrl K"}</kbd></button>
     </div></header>
     <main>{p === "ficha" ? <Ficha id={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={() => ponBusca(true)} />}</main>
-    {a.problema && <p className="aviso-guardado" role="status">Tu avance está a salvo en este navegador, pero no se pudo copiar a la carpeta. {a.problema}</p>}
+    <AvisoGuardado />
     <Buscador abierto={busca} cierra={() => ponBusca(false)} /><VistaBreve />
   </>;
 }
@@ -66,4 +68,5 @@ class Red extends Component<{ children: ReactNode }, { error?: Error }> {
 }
 
 void inicia();
+void preparaSinInternet();
 createRoot(document.getElementById("raiz")!).render(<StrictMode><Red><App /></Red></StrictMode>);
