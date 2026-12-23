@@ -4,7 +4,12 @@ simbolos: ["f'(x)", "dy/dx"]
 alias: [derivada, derivative, límite, tangente, recta tangente, pendiente en un punto, cambio instantáneo, diferenciar, dx, diferencial]
 preguntas: ["¿Qué es una derivada?", "¿Qué significa dy/dx?"]
 respuesta: "La pendiente de una curva en un solo punto. Si acercas una lupa, la curva parece una recta: la derivada es la pendiente de esa recta."
-formula: "f'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}h"
+formula: |
+  $$\n{1}{f'(x)}=\n{2}{\lim_{h\to0}}\frac{\n{3}{f(x+h)-f(x)}}{\n{4}{h}}$$
+  1 arriba | la pendiente justo en $x$; la rayita dice "derivada"
+  2 abajo | mira a qué número se acerca cuando $h$ se achica
+  3 arriba | cuánto cambió la curva en un pasito
+  4 abajo | el tamaño del pasito
 figura: derivada
 calculadora: derivada
 apuesta:
@@ -21,9 +26,24 @@ confunde:
 - $f'(x)$ | **La derivada** en $x$. También se escribe $\tfrac{dy}{dx}$. | $-0.0061$ puntos por encuesta
 - $\lim_{h\to0}$ | **A qué número se acerca** algo cuando el paso se achica. |
 
+La otra forma de escribirla recuerda de dónde sale:
+:::anota
+$$\frac{\n{1}{dy}}{\n{2}{dx}}$$
+1 arriba | un cambio chiquito en la altura
+2 abajo | un avance chiquito
+:::
+
 ## Definición y supuestos
 Toma la pendiente entre $x$ y $x+h$. Achica $h$. Si esas pendientes se acercan a un solo número, ese número es la **derivada**:
-$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h$$
+:::anota
+$$f'(x)=\n{4}{\lim_{h\to0}}\frac{\n{1}{f(x+h)}-\n{2}{f(x)}}{\n{3}{h}}$$
+1 arriba | la altura un pasito más allá
+2 arriba | la altura donde estás
+3 abajo | lo que mide el pasito
+4 abajo | repite con pasitos cada vez más cortos
+lee | la pendiente de un tramo que se hace tan corto que casi es un punto.
+:::
+
 No se pone $h=0$, porque quedaría 0 entre 0. Primero se simplifica, y después se mira a qué se acerca.
 
 Hace falta que el resultado sea el mismo si te acercas por la izquierda o por la derecha. En una esquina no lo es, y ahí no hay derivada.
@@ -33,25 +53,49 @@ Hace falta que el resultado sea el mismo si te acercas por la izquierda o por la
 $$(x^2)'=2x\qquad\Bigl(\frac1x\Bigr)'=-\frac1{x^2}$$
 $$(\sqrt x)'=\frac1{2\sqrt x}\qquad\Bigl(\frac1{\sqrt x}\Bigr)'=-\frac1{2x\sqrt x}$$
 ### b. La mejor recta
-$$f(x+h)=f(x)+f'(x)\,h+r(h)$$
-y lo que sobra es mucho menor que el paso: $r(h)/h\to0$. Ninguna otra recta cumple eso.
+:::anota
+$$\n{1}{f(x+h)}=\n{2}{f(x)}+\n{3}{f'(x)\,h}+\n{4}{r(h)}$$
+1 arriba | la altura un poco más allá
+2 abajo | la altura de aquí
+3 arriba | lo que sube la recta: pendiente por paso
+4 abajo | lo que la recta no alcanza a ver
+:::
+Lo que sobra es mucho menor que el paso: $r(h)/h$ se acerca a cero. Ninguna otra recta cumple eso.
 
 ## Demostración
 ### 1. El cuadrado
-$$\frac{(x+h)^2-x^2}h=\frac{2xh+h^2}h=2x+h$$
-Cuando $h$ se achica, queda $2x$.
+:::anota
+$$\begin{aligned}\frac{(x+h)^2-x^2}h&=\frac{\n{1}{2xh+h^2}}h\\[16pt]&=\n{2}{2x+h}\\[16pt]&\to\n{3}{2x}\end{aligned}$$
+1 derecha | abres el cuadrado y el $x^2$ se cancela
+2 derecha | todo tenía una $h$: la divides
+3 derecha | $h$ se achica hasta no contar
+:::
 :::cuenta En x = 3
 Con $h=1$ la pendiente es 7. Con 0.1, 6.1. Con 0.01, 6.01. Se acerca a 6.
 :::
 ### 2. Uno entre x
-$$\frac1h\Bigl(\frac1{x+h}-\frac1x\Bigr)=\frac1h\cdot\frac{-h}{x(x+h)}=\frac{-1}{x(x+h)}$$
+:::anota
+$$\begin{aligned}\frac1h\Bigl(\frac1{x+h}-\frac1x\Bigr)&=\frac1h\cdot\n{1}{\frac{-h}{x(x+h)}}\\[16pt]&=\n{2}{\frac{-1}{x(x+h)}}\end{aligned}$$
+1 derecha | restas las fracciones: arriba queda $x-(x+h)$
+2 derecha | la $h$ de arriba y la de abajo se van
+:::
 Se acerca a $-1/x^2$.
 ### 3. La raíz
 Multiplica arriba y abajo por $\sqrt{x+h}+\sqrt x$. Arriba queda $(x+h)-x=h$:
-$$\frac{\sqrt{x+h}-\sqrt x}h=\frac1{\sqrt{x+h}+\sqrt x}\ \to\ \frac1{2\sqrt x}$$
+:::anota
+$$\frac{\sqrt{x+h}-\sqrt x}h=\frac{\n{1}{1}}{\n{2}{\sqrt{x+h}+\sqrt x}}\ \to\ \frac1{\n{3}{2\sqrt x}}$$
+1 arriba | la $h$ de arriba se fue con la de abajo
+2 abajo | cuando $h$ se achica, las dos raíces son iguales
+3 abajo | dos veces la misma raíz
+:::
 ### 4. Uno entre la raíz
 Junta los dos trucos anteriores:
-$$\frac1h\Bigl(\frac1{\sqrt{x+h}}-\frac1{\sqrt x}\Bigr)=\frac{-1}{\sqrt x\sqrt{x+h}\,(\sqrt{x+h}+\sqrt x)}$$
+:::anota
+$$\frac1h\Bigl(\frac1{\sqrt{x+h}}-\frac1{\sqrt x}\Bigr)=\frac{\n{1}{-1}}{\n{2}{\sqrt x\sqrt{x+h}}\,(\n{3}{\sqrt{x+h}+\sqrt x})}$$
+1 arriba | baja: por eso el menos
+2 abajo | de juntar las dos fracciones: se acerca a $x$
+3 abajo | del truco de la raíz: se acerca a $2\sqrt x$
+:::
 Se acerca a $-\dfrac1{2x\sqrt x}$. **Queda probado (a).**
 :::nota Es la del error estándar
 El margen baja como $1/\sqrt n$. Su derivada baja mucho más rápido.
@@ -61,8 +105,19 @@ Define $r(h)=f(x+h)-f(x)-f'(x)h$. Dividido entre $h$ es la pendiente del tramo m
 
 ## Un ejemplo resuelto
 El margen de error de una muestra simple, en puntos y en el peor caso, es
-$$E(n)=1.96\cdot\frac{50}{\sqrt n}=\frac{98}{\sqrt n}$$
-Su derivada es $E'(n)=-\dfrac{49}{n\sqrt n}$.
+:::anota
+$$E(n)=\n{1}{1.96}\cdot\frac{\n{2}{50}}{\n{3}{\sqrt n}}=\frac{98}{\sqrt n}$$
+1 arriba | el número del 95 % de confianza
+2 arriba | lo más que puede variar un porcentaje
+3 abajo | la raíz de cuántas encuestas hiciste
+:::
+Su derivada sale de la última de las cuatro:
+:::anota
+$$E'(n)=\n{1}{-}\frac{\n{2}{49}}{\n{3}{n\sqrt n}}$$
+1 arriba | el margen baja
+2 arriba | la mitad de 98
+3 abajo | crece mucho más rápido que $\sqrt n$
+:::
 
 | $n$ | Margen | Derivada, por encuesta | Por cada 100 |
 |---|---|---|---|
@@ -116,7 +171,13 @@ Ese es el margen, la altura.
 $-49/(900\cdot30)$, por 100.
 :::
 :::solución
-$-49/27000=-0.0018$ por encuesta, y $-0.18$ por cada 100.
+:::anota
+$$\frac{-49}{\n{1}{900}\cdot\n{2}{30}}=\n{3}{-0.0018}$$
+1 abajo | las encuestas
+2 abajo | su raíz
+3 arriba | puntos por una sola encuesta
+:::
+Por cada 100, $-0.18$ puntos.
 :::
 ### ¿Dónde no hay derivada?
 :::opciones
