@@ -34,6 +34,7 @@ async function mide(p) {
     for (const e of document.querySelectorAll("main button, main a:not(p a, li a), main input")) { const c = e.getBoundingClientRect(); if (c.width && c.height && (c.height < 24 || c.width < 24)) fuera.push(`control chico: ${e.textContent.slice(0, 30)} ${Math.round(c.width)}x${Math.round(c.height)}`); }
     for (const t of document.querySelectorAll(".lienzo text")) { const c = t.getBoundingClientRect(), s = t.ownerSVGElement.getBoundingClientRect(); if (c.width && (c.left < s.left - 6 || c.right > s.right + 6)) fuera.push(`letrero cortado en la figura: ${t.textContent}`); }
     if (ancho > 900) for (const h of document.querySelectorAll(".ec")) if (h.scrollWidth > h.clientWidth + 3) fuera.push(`fórmula cortada: ${h.textContent.slice(0, 40)}`);
+    for (const h of document.querySelectorAll(".nota dt")) { const d = h.getBoundingClientRect(); for (const b of h.querySelectorAll(".katex-html .base")) if (b.getBoundingClientRect().right > d.right + 9) { fuera.push(`símbolo encimado: ${h.textContent.slice(0, 30)}`); break; } }
     for (const h of document.querySelectorAll(".katex-error")) fuera.push(`fórmula rota: ${h.textContent}`);
     return fuera;
   });

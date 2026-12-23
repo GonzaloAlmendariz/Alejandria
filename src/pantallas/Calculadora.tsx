@@ -34,6 +34,19 @@ export const CUENTAS: Record<string, Cuenta> = {
     const p = w / 100, e = Math.sqrt((p * p * a * a) / n + ((1 - p) ** 2 * b * b) / m), k = p * a + (1 - p) * b, t = n + m;
     return { valor: num(e), dice: `Es el error estándar del promedio de los dos estratos, en una población grande.${k > 0 ? ` Con las mismas ${t} entrevistas, el menor error posible es ${num(k / Math.sqrt(t))}, poniendo ${Math.round((t * p * a) / k)} en el primero.` : ""}` };
   } },
+  deff: { campos: [["n", "Entrevistas", "1200"], ["b", "Entrevistas por punto", "20"], ["r", "Correlación intraclase", "0.10"]], hace: ({ n, b, r }) => {
+    if (!(n > 0 && b >= 1 && n >= b)) return "Hace falta al menos una entrevista por punto, y no más por punto que en total.";
+    if (!(r <= 1 && 1 + (b - 1) * r > 0)) return "La correlación intraclase no puede pasar de 1 ni bajar de −1/(b − 1).";
+    const d = 1 + (b - 1) * r;
+    return { valor: fijo(d, 2), dice: `Es el efecto de diseño, cociente de varianzas. El de errores estándar es ${fijo(Math.sqrt(d), 2)}. Tus ${n} entrevistas valen por ${Math.round(n / d)}, y un porcentaje cercano a 50 tiene un margen de ±${fijo(100 * Z * Math.sqrt((0.25 * d) / n), 1)} puntos.` };
+  } },
+  "dos-etapas": { campos: [["c", "Grupos que eliges", "10"], ["m", "Tamaño del grupo, según la lista", "40"], ["t", "Total de personas, según la lista", "2000"], ["r", "Personas que hay de verdad", "32"], ["b", "Personas que eliges en el grupo", "8"]], hace: ({ c, m, t, r, b }) => {
+    if (!(c > 0 && m > 0 && t >= m && r > 0 && b > 0)) return "Todo debe ser mayor que cero, y el total no puede ser menor que el grupo.";
+    if (b > r) return "No puedes elegir más personas de las que hay en el grupo.";
+    const g = (c * m) / t;
+    if (g > 1) return "Ese grupo es tan grande que su probabilidad pasa de 1: entra seguro, y se sortea entre los demás.";
+    return { valor: num(t * r / (c * m * b)), dice: `Es el peso de cada persona elegida. El grupo sale con probabilidad ${num(g)} y, si sale, la persona con ${num(b / r)}. Juntas dan ${fijo((g * b) / r, 4)}.` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);

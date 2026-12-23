@@ -22,7 +22,7 @@ Multiplica la raíz por 2.8 y sale la fórmula.
 ## Un ejemplo resuelto
 En la Ciudad hay 900 hogares y un programa que da 3 soles. Recibe la mitad.
 - **Se sortean hogares.** $2.8\cdot9.02\sqrt{1/(0.25\cdot900)}\approx1.7$ soles. Alcanza.
-- **Se sortean manzanas enteras.** Los vecinos se parecen, y el mínimo sube a 7.4. Con el mismo presupuesto, el estudio ya no sirve.
+- **Se sortean manzanas enteras.** Los vecinos se parecen, y el mínimo sube a 7.5. Con el mismo presupuesto, el estudio ya no sirve.
 
 Por qué cambia tanto se ve en el capítulo 6.
 
