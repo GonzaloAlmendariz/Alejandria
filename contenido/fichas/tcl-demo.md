@@ -59,11 +59,13 @@ $$\n{1}{\bigl|E\,g(\text{con }X_1)-E\,g(\text{con }Z_1)\bigr|}\le\frac{M\,\n{2}{
 :::
 ### Cambiar todos
 Son $n$ cambios, y cada uno mueve eso a lo más:
+$$|E\,g(S)-E\,g(Z)|\le\frac{M\,(E|X|^3+E|Z|^3)}{6\sqrt n}$$
+La $n$ del denominador se fue con los $n$ cambios:
 :::anota
-$$|E\,g(S)-E\,g(Z)|\le\n{1}{n}\cdot\frac{M\,(E|X|^3+E|Z|^3)}{6\,\n{2}{n\sqrt n}}=\frac{M\,(E|X|^3+E|Z|^3)}{\n{3}{6\sqrt n}}$$
+$$\n{1}{n}\cdot\frac1{\n{2}{n\sqrt n}}=\frac1{\n{3}{\sqrt n}}$$
 1 arriba | un cambio por dato
-2 abajo | la $n$ se va, y queda la raíz
-3 abajo | crece con $n$: todo se achica hasta cero
+2 abajo | lo que se nota cada uno
+3 abajo | crece: la diferencia se achica hasta cero
 :::
 ### De funciones suaves a probabilidades
 "$S\le z$" vale 1 o 0: es un escalón, y no es suave. Encierra el escalón entre dos rampas suaves, una que baja un poco antes de $z$ y otra que baja un poco después, en un ancho $h$. $P(S\le z)$ queda entre los promedios de las dos rampas. Para cada rampa ya se probó que $S$ y $Z$ dan lo mismo al crecer $n$. Y con $Z$, las dos rampas difieren a lo más en la probabilidad de caer en ese borde, que no pasa de $2h\cdot0.4$. Como $h$ es tan chico como quieras, los límites coinciden. **Queda probado.**

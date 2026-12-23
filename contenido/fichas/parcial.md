@@ -24,9 +24,9 @@ confunde:
 - $\dfrac{\partial^2f}{\partial z\,\partial x}$ | **Derivada cruzada:** cuánto cambia la pendiente en $x$ al mover $z$. |
 
 :::anota
-$$\frac{\n{1}{\partial}f}{\n{1}{\partial}x}\qquad\frac{\n{2}{d}f}{\n{2}{d}x}$$
+$$\frac{\n{1}{\partial}f}{\partial x}\qquad\frac{\n{2}{d}f}{dx}$$
 1 arriba | d curva: lo demás, quieto
-2 abajo | d recta: lo demás se mueve también
+2 arriba | d recta: lo demás se mueve también
 :::
 
 ## Definición y supuestos

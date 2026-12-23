@@ -47,13 +47,13 @@ Si $x^*$ es un mínimo de adentro y ahí hay derivada, $f'(x^*)=0$.
 Si $f''\ge0$ en todas partes y $f'(x^*)=0$, entonces $x^*$ es el mínimo de toda la función.
 ### c. El mejor resumen
 :::anota
-$$\n{1}{\sum}(\n{2}{x_i}-\n{3}{c})^2\quad\text{es mínima en}\quad c=\n{4}{\bar x}$$
+$$\n{1}{\sum}(\n{2}{x_i}-\n{3}{c})^2$$
 1 arriba | suma lo de todas las casas
 2 abajo | lo que gasta la casa número $i$
-3 arriba | el número con que las resumes a todas
-4 abajo | el promedio
+3 arriba | el número con que las resumes
 lee | si pagas el cuadrado de cada error, lo más barato es responder con el promedio.
 :::
+Es mínima en $c=\bar x$, el promedio.
 
 ## Demostración
 ### 1. Si no es cero, se puede bajar

@@ -38,7 +38,7 @@ La **pendiente** entre $a$ y $b$ es la altura del final menos la del comienzo, r
 :::anota
 $$m=\frac{\n{1}{f(b)}-\n{2}{f(a)}}{\n{3}{b-a}}=\frac{51-60}{3-0}=\n{4}{-3}$$
 1 arriba | dónde terminó: 51 % en el mes 3
-2 abajo | dónde empezó: 60 %
+2 arriba | dónde empezó: 60 %
 3 abajo | tres meses
 4 arriba | pierde 3 puntos cada mes
 lee | lo que cambió la altura, repartido entre los pasos que diste.
@@ -59,8 +59,8 @@ $$f(x)=\n{1}{c}+\n{2}{m}\,\n{3}{x}$$
 La pendiente vale $m$ en cualquier tramo.
 ### b. Con las pendientes se recupera la altura
 :::anota
-$$f(\text{final})=\n{1}{f(\text{inicio})}+\n{2}{\sum_k}\;\n{3}{m_k}\,\n{4}{\Delta x_k}$$
-1 arriba | de dónde partes
+$$f(x_K)=\n{1}{f(x_0)}+\n{2}{\sum_k}\;\n{3}{m_k}\,\n{4}{\Delta x_k}$$
+1 arriba | la altura del comienzo
 2 abajo | suma, tramo por tramo
 3 arriba | el ritmo de ese tramo
 4 abajo | cuánto duró

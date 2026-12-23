@@ -39,7 +39,7 @@ Para los que no son cero, define $\mathbf u_j=X\mathbf v_j/d_j$. Son perpendicul
 :::anota
 $$\mathbf u_i'\mathbf u_j=\frac{\mathbf v_i'\,\n{1}{X'X\mathbf v_j}}{d_id_j}=\frac{\n{1}{d_j^2}\,\n{2}{\mathbf v_i'\mathbf v_j}}{d_id_j}$$
 1 arriba | es dirección propia: solo se estira $d_j^2$ veces
-2 abajo | cero si son distintas: forman ángulo recto
+2 arriba | cero si son distintas: forman ángulo recto
 :::
 que es 1 si $i=j$ y 0 si no. Las dos matrices, $X$ y $\sum d_j\mathbf u_j\mathbf v_j'$, hacen lo mismo con cada $\mathbf v_j$, y esas flechas forman una base. Entonces son iguales. **Queda probado.**
 :::usa espectral

@@ -70,7 +70,7 @@ La razón crece con los síes. Por eso se rechaza de arriba hacia abajo.
 $$\n{1}{0.028}+\n{2}{0.121}+\n{3}{0.233}=0.38$$
 1 arriba | 10 síes
 2 abajo | 9 síes
-3 arriba | 8 síes: la suma es el poder, si de verdad es 70 %
+3 arriba | 8 síes: la suma es el poder
 :::
 
 Con 10 personas, ni la mejor prueba detecta mucho. El lema dice cuál es la mejor, no que sea buena.

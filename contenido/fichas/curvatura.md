@@ -98,7 +98,7 @@ Una recta en lugar de la curva.
 :::anota
 $$V(\hat\theta)\approx\frac{\n{1}{V(U)}}{\n{2}{I^2}}=\frac I{I^2}=\frac1I$$
 1 arriba | por (a), esto es $I$
-2 abajo | dividir por un número lo saca al cuadrado
+2 abajo | dividir entre un número lo saca al cuadrado
 :::
 Y $U$ es una suma de muchos términos independientes, así que es casi normal. **Queda probado (b).**
 :::usa limite-central
@@ -113,11 +113,11 @@ $$-\ell''(p)=\n{1}{\frac k{p^2}}+\n{2}{\frac{n-k}{(1-p)^2}}$$
 En $\hat p=k/n$ queda $\dfrac n{\hat p}+\dfrac n{1-\hat p}=\dfrac n{\hat p(1-\hat p)}$. **Queda probado (c).**
 :::cuenta 60 de 100
 :::anota
-$$J=\frac{\n{1}{100}}{\n{2}{0.6\cdot0.4}}=416.7\qquad\frac1{\n{3}{\sqrt{416.7}}}=0.049$$
+$$J=\frac{\n{1}{100}}{\n{2}{0.6\cdot0.4}}=416.7$$
 1 arriba | las encuestas
 2 abajo | parte de síes por parte de noes
-3 abajo | 20.4
 :::
+La raíz es 20.4, y el error estándar, $1/20.4=0.049$.
 :::
 
 ## Un ejemplo resuelto

@@ -212,10 +212,11 @@ g(c(5, 9, 15, 20))                     # 39.2, 36.0, 38.4, 42.1
 
 ## Para el informe
 :::anota
-"Con un {1:costo de llegada nueve veces mayor} que el de una entrevista y una {2:correlación intraclase de 0.10}, el óptimo es de 9 entrevistas por manzana. Se eligieron 10 por razones de supervisión, lo que casi no cambia el costo por entrevista efectiva."
-1 arriba | 90 soles contra 10
+"El óptimo es de {1:9 entrevistas por manzana}, con un costo de llegada nueve veces mayor que el de una entrevista y una {2:correlación intraclase de 0.10}.
+1 arriba | lo que da la fórmula
 2 abajo | cuánto se parecen los vecinos: poco
 :::
+Se eligieron 10 por razones de supervisión, lo que casi no cambia el costo por entrevista efectiva."
 
 ## De vuelta a Lohr
 @lohr(5.4) trata cómo diseñar una muestra por conglomerados, con sus costos.

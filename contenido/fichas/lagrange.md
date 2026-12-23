@@ -94,10 +94,10 @@ Es lo mismo que decir que el gradiente de $V$ y el del costo están en la misma 
 ### 2. Despejar
 De (a), $n_h=\dfrac{W_hS_h}{\sqrt{\lambda c_h}}$. Mételo en el presupuesto:
 :::anota
-$$\begin{aligned}\sum_h\n{1}{c_h}\frac{W_hS_h}{\n{2}{\sqrt{\lambda c_h}}}&=B\\[16pt]\frac{\n{3}{K}}{\sqrt\lambda}&=B\\[16pt]\sqrt\lambda&=\frac KB\end{aligned}$$
-1 abajo | el costo, entero
-2 abajo | su raíz: al dividir queda $\sqrt{c_h}$
-3 abajo | así se llama la suma que quedó arriba
+$$\begin{aligned}B&=\sum_hW_hS_h\,\n{1}{\frac{c_h}{\sqrt{\lambda c_h}}}\\[16pt]&=\n{2}{\frac K{\sqrt\lambda}}\\[16pt]\sqrt\lambda&=\n{3}{\frac KB}\end{aligned}$$
+1 derecha | un costo entre su raíz deja la raíz
+2 derecha | la suma que quedó es $K$
+3 derecha | cambias de lugar $B$ y la raíz
 :::
 Reemplaza $\sqrt\lambda$ y sale la fórmula de $n_h$.
 :::cuenta En el ejemplo
@@ -234,10 +234,11 @@ sum((N / sum(N) * S)^2 / n)        # 0.593
 
 ## Para el informe
 :::anota
-"La muestra se repartió {1:en proporción al tamaño y a la dispersión} de cada zona, y {2:en proporción inversa a la raíz del costo} por entrevista. Con el mismo presupuesto, la varianza es 7 % menor que con el reparto de 100 y 50."
+"La muestra se repartió {1:en proporción al tamaño y a la dispersión} de cada zona, y {2:en proporción inversa a la raíz del costo}.
 1 arriba | más donde hay más gente y más distinta
 2 abajo | menos donde es caro llegar
 :::
+Con el mismo presupuesto, la varianza es 7 % menor que con el reparto de 100 y 50."
 
 ## De vuelta a Lohr
 @lohr(3.4) presenta el reparto óptimo con costos. La demostración de aquí es la que falta para leerlo con confianza.

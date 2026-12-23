@@ -227,10 +227,11 @@ library(convey)   # con el diseño de la encuesta
 
 ## Para el informe
 :::anota
-"El Gini del {1:ingreso por persona} es de 0.41 ({2:EE = 0.01}, por linealización). Como la encuesta capta mal a los hogares de mayores ingresos, es probable que la desigualdad real sea mayor."
+"El Gini del {1:ingreso por persona} es de 0.41 ({2:EE = 0.01, por linealización}).
 1 arriba | di siempre de qué: ingreso o gasto, persona u hogar
 2 abajo | cuánto puede moverse por el sorteo
 :::
+Como la encuesta capta mal a los hogares de mayores ingresos, es probable que la desigualdad real sea mayor."
 
 ## Dónde leerlo
 - <a href="https://ourworldindata.org/what-is-the-gini-coefficient" target="_blank" rel="noreferrer">Qué es el Gini, de Our World in Data</a>, en inglés.

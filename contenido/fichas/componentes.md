@@ -95,10 +95,10 @@ La sombra es el punto del plano más cercano.
 ## Un ejemplo resuelto
 Tres bienes: refrigeradora, internet y auto. Los tienen 60 %, 50 % y 20 % de los hogares. Las correlaciones, inventadas:
 :::anota
-$$S=\begin{pmatrix}\n{1}{1}&\n{2}{0.6}&0.3\\0.6&1&0.3\\0.3&\n{3}{0.3}&1\end{pmatrix}$$
-1 arriba | cada bien consigo mismo
-2 derecha | refrigeradora e internet suelen ir juntos
-3 abajo | el auto va menos con internet
+$$S=\begin{pmatrix}1&\n{1}{0.6}&0.3\\0.6&1&0.3\\0.3&\n{2}{0.3}&\n{3}{1}\end{pmatrix}$$
+1 arriba | refrigeradora e internet suelen ir juntos
+2 abajo | el auto va menos con internet
+3 abajo | cada bien consigo mismo
 :::
 1. **Valores propios:** 1.82, 0.78 y 0.40. Suman 3.
 1. **El primero junta** $1.82/3=61\,\%$.
@@ -209,8 +209,9 @@ base$indice <- pc$x[, 1]   # revisa el signo: que más bienes sea más
 ```
 
 ## Para el informe
+"El índice de riqueza es el primer componente principal de 14 bienes y servicios, estandarizados.
 :::anota
-"El índice de riqueza es el primer componente principal de 14 bienes y servicios, estandarizados. Se excluyeron {1:los que tiene más de 95 % o menos de 5 %} de los hogares. {2:Reúne 31 % de la varianza.}"
+Se excluyeron {1:los que tiene más de 95 % o menos de 5 %} de los hogares. {2:Reúne 31 % de la varianza.}"
 1 arriba | casi no diferencian a nadie
 2 abajo | lo que cuenta un solo número de los 14
 :::

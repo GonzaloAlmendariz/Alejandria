@@ -26,7 +26,7 @@ Las letras son las mismas en las tres:
 :::anota
 $$\frac{(\n{1}{\hat\theta}-\n{2}{\theta_0})^2}{\n{3}{1/I(\hat\theta)}}$$
 1 arriba | lo que salió en tu encuesta
-2 derecha | lo que dice la hipótesis
+2 arriba | lo que dice la hipótesis
 3 abajo | el error estándar, al cuadrado
 lee | cuántos errores estándar te separan de la hipótesis, al cuadrado.
 :::

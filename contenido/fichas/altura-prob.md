@@ -49,8 +49,8 @@ $P(X=x)=0$ para cualquier $x$. Por eso da igual escribir $<$ o $\le$.
 ### b. Qué dice la altura
 Para un tramo corto de ancho $h$ con centro en $x$,
 :::anota
-$$P\Bigl(\n{1}{x-\tfrac h2\le X\le x+\tfrac h2}\Bigr)\approx\n{2}{f(x)}\,\n{3}{h}$$
-1 abajo | un tramo corto, con $x$ al medio
+$$\n{1}{P(\text{tramo})}\approx\n{2}{f(x)}\,\n{3}{h}$$
+1 abajo | caer entre $x-\tfrac h2$ y $x+\tfrac h2$
 2 arriba | la altura
 3 abajo | el ancho del tramo
 lee | la probabilidad de un tramo corto es altura por ancho.

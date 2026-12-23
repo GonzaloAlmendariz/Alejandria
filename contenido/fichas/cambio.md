@@ -29,7 +29,7 @@ Divide entre $|dy|$ y sale la fórmula. Si la transformación estira el tramo, l
 ## Demostración
 Sea $Y=g(X)$ con $g$ creciente, y $x=g^{-1}(y)$. Entonces
 :::anota
-$$\begin{aligned}F_Y(y)&=P(\n{1}{g(X)\le y})\\[16pt]&=P(\n{2}{X\le x})\\[16pt]&=F_X(x)\end{aligned}$$
+$$\begin{aligned}F_Y(y)&=\n{1}{P(g(X)\le y)}\\[16pt]&=\n{2}{P(X\le x)}\\[16pt]&=F_X(x)\end{aligned}$$
 1 derecha | quedar debajo en la escala nueva
 2 derecha | son las mismas personas en la vieja
 :::

@@ -173,7 +173,7 @@ $-49/(900\cdot30)$, por 100.
 :::solución
 :::anota
 $$\frac{-49}{\n{1}{900}\cdot\n{2}{30}}=\n{3}{-0.0018}$$
-1 arriba | las encuestas
+1 abajo | las encuestas
 2 abajo | su raíz
 3 arriba | puntos por una sola encuesta
 :::

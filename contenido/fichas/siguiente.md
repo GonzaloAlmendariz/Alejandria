@@ -184,10 +184,11 @@ ee(c(100, 400, 900)) - ee(c(200, 500, 1000))   # 0.26, 0.05, 0.015
 
 ## Para el informe
 :::anota
-"{1:Agregar 300 entrevistas} reduciría el margen {2:de 2.5 a 2.3 puntos}. Se recomienda usar esos recursos en segundas visitas."
+"{1:Agregar 300 entrevistas} reduciría el margen {2:de 2.5 a 2.3 puntos}.
 1 arriba | lo que cuesta
 2 abajo | lo que se gana, junto a lo que cuesta
 :::
+Se recomienda usar esos recursos en segundas visitas."
 
 ## Dónde leerlo
 @lohr(2.7) trata el tamaño de la muestra y qué se gana al agrandarla.

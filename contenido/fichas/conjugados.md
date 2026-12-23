@@ -19,7 +19,7 @@ El teorema de Bayes, para un valor que puede ser cualquiera entre 0 y 1:
 :::anota
 $$\n{1}{f(p\mid\text{datos})}\ \n{2}{\propto}\ \n{3}{L(p)}\cdot\n{4}{f(p)}$$
 1 arriba | lo que crees después de la encuesta
-2 abajo | "en proporción a": al final se ajusta para que el área sea 1
+2 abajo | "en proporción a": al final se ajusta el área a 1
 3 arriba | lo que dice la encuesta
 4 abajo | lo que creías antes
 lee | lo que crees después sale de multiplicar lo que creías por lo que viste.
@@ -140,7 +140,7 @@ pbeta(0.35, a, b, lower.tail = FALSE)  # 0.77
 
 ## Para el informe
 :::anota
-"Se combinó la encuesta con la medición anterior, a la que se le dio {1:un peso de 50 entrevistas}. La proporción estimada es de 37.5 % (intervalo creíble de 95 %: 30.9 a 44.3). {2:Sin usar la medición anterior sería de 40.1 %.}"
+"Con {1:un peso de 50 entrevistas} para la medición anterior, la proporción estimada es de 37.5 % (intervalo creíble de 95 %: 30.9 a 44.3). {2:Sin usarla sería de 40.1 %.}"
 1 arriba | lo decidiste tú: hay que decirlo
 2 abajo | así se ve cuánto pesó esa decisión
 :::

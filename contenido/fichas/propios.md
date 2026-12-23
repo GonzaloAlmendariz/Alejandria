@@ -29,7 +29,7 @@ La matriz de varianzas y covarianzas, casilla por casilla:
 :::anota
 $$S=\begin{pmatrix}\n{1}{5}&\n{2}{3}\\3&\n{3}{5}\end{pmatrix}$$
 1 arriba | varianza de la confianza en el Congreso
-2 derecha | cuánto suben juntas; abajo se repite
+2 arriba | cuánto suben juntas; abajo se repite
 3 abajo | varianza de la del Poder Judicial
 :::
 

@@ -127,7 +127,7 @@ $$\sqrt{\frac{\n{1}{18}/\n{2}{4}}{\n{3}{25^2}}}=\n{4}{0.085}$$
 :::anota
 $$\frac{\n{1}{36}-\n{2}{2(0.35)(96)}+\n{3}{0.35^2(400)}}{\n{4}{400\cdot1600}}=0.0000278$$
 1 arriba | la varianza del gasto
-2 abajo | descuento: gasto e ingreso suben juntos
+2 arriba | descuento: gasto e ingreso suben juntos
 3 arriba | la varianza del ingreso, a escala de la razón
 4 abajo | hogares, por el ingreso medio al cuadrado
 :::
