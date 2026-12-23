@@ -4,7 +4,13 @@ simbolos: [TSE]
 alias: [error total de encuesta, error no muestral, errores no muestrales, error de cobertura, error de medición, error de marco, total survey error, calidad de una encuesta, varianza del encuestador]
 preguntas: ["¿Qué errores tiene una encuesta además del muestreo?", "¿En qué gasto primero para mejorar mi encuesta?"]
 respuesta: "Es la suma de todo lo que separa tu número del valor real: a quién no tenías en la lista, quién salió, quién no contestó y qué entendió."
-formula: '\bar y_{\text{final}}-\theta=\sum_k e_k'
+formula: |
+  $$\n{1}{\bar y_{\text{final}}}-\n{2}{\theta}=\n{3}{\sum_k}\n{4}{e_k}$$
+  1 arriba | el número de tu informe
+  2 abajo | el valor real, que nadie ve
+  3 arriba | suma paso por paso
+  4 abajo | lo que se movió el número en el paso $k$
+  lee | lo que te equivocas es la suma de lo que se corrió en cada paso.
 figura: error-total
 apuesta:
   p: "Tu encuesta tiene un margen de ±3 puntos. ¿Qué incluye ese margen?"
@@ -15,6 +21,12 @@ confunde:
 ---
 ## Notación
 Una encuesta estima qué parte de los adultos trabaja. El valor real es 60 %.
+:::anota
+$$\n{1}{\hat\theta}_{\n{2}{3}}$$
+1 arriba | el sombrero avisa: salió de algunas personas, no de todas
+2 abajo | en qué paso vas: el tercero, quienes contestaron
+:::
+
 - $\theta$ | **El valor real** en la población que te interesa. | $60$
 - $\theta_1$ | **El valor entre quienes están en tu lista.** | $62$
 - $\hat\theta_2$ | **El valor entre los sorteados,** contesten o no. | $61$
@@ -39,20 +51,51 @@ Para (b) se supone que los errores de distintos pasos son independientes. Para (
 
 ## Teorema
 ### a. Los errores se suman con signo
-$$\hat\theta_5-\theta=e_1+e_2+e_3+e_4+e_5$$
+:::anota
+$$\hat\theta_5-\theta=\n{1}{e_1}+\n{2}{e_2}+\n{3}{e_3}+\n{4}{e_4+e_5}$$
+1 abajo | quién no estaba en la lista
+2 arriba | a quién le tocó
+3 abajo | quién no contestó
+4 arriba | qué dijo, y qué hicieron los pesos
+:::
+
 ### b. Y el error cuadrático medio es
-$$\text{ECM}=\Bigl(\sum_k\operatorname{sesgo}_k\Bigr)^2+\sum_kV(e_k)$$
+:::anota
+$$\begin{aligned}\text{ECM}&=\Bigl(\n{1}{\sum_k\operatorname{sesgo}_k}\Bigr)^2\\[4pt]&\quad+\n{2}{\sum_kV(e_k)}\end{aligned}$$
+1 arriba | empujones fijos: se suman con signo y se pueden tapar
+2 abajo | temblores: nunca se tapan, siempre agregan
+:::
+
 ### c. Los encuestadores son conglomerados
-$$V(\bar y)=\frac{\sigma^2}n\,[1+(m-1)\rho_e]$$
+:::anota
+$$V(\bar y)=\n{1}{\frac{\sigma^2}n}\,[1+\n{2}{(m-1)}\;\n{3}{\rho_e}]$$
+1 arriba | lo que tendrías si nadie se pareciera
+2 abajo | las otras entrevistas del mismo encuestador
+3 arriba | cuánto se parecen entre sí
+:::
 
 ## Demostración
 ### 1. Una suma que se cancela sola
-$e_1=\theta_1-\theta$, $e_2=\hat\theta_2-\theta_1$, y así hasta $e_5=\hat\theta_5-\hat\theta_4$. Al sumar, cada valor intermedio aparece una vez con más y una con menos. Quedan los extremos. **Queda probado (a).**
+Cada paso empieza donde terminó el anterior. Mira los dos primeros:
+:::anota
+$$\begin{aligned}e_1+e_2&=(\n{1}{\theta_1}-\theta)+(\hat\theta_2-\n{2}{\theta_1})\\[6pt]&=\n{3}{\hat\theta_2-\theta}\end{aligned}$$
+1 arriba | entra en un paso
+2 arriba | y sale en el siguiente
+3 abajo | quedan la última parada y la primera
+:::
+
+Con los cinco pasos quedan $\hat\theta_5$ y $\theta$. **Queda probado (a).**
 :::cuenta En el ejemplo
 $2-1-4-3+3=-3$, y $57-60=-3$.
 :::
 ### 2. Sesgo y varianza de la suma
-El sesgo de una suma es la suma de los sesgos. La varianza de una suma de independientes es la suma de las varianzas. Reemplaza en ECM igual a varianza más sesgo al cuadrado. **Queda probado (b).**
+:::anota
+$$\text{ECM}=\n{1}{\Bigl(E\sum_ke_k\Bigr)^2}+\n{2}{V\Bigl(\sum_ke_k\Bigr)}$$
+1 arriba | el promedio de una suma es la suma de los sesgos
+2 abajo | pasos independientes: es la suma de las varianzas
+:::
+
+**Queda probado (b).**
 :::usa sesgo-varianza
 $\text{ECM}=V+\operatorname{sesgo}^2$.
 :::
@@ -67,9 +110,16 @@ $1+(b-1)\rho$ sale de contar las parejas que se parecen.
 
 ## Un ejemplo resuelto
 **¿En qué gasto primero?** Una encuesta tiene, en puntos, un error estándar de 1.5, un sesgo de no respuesta de 3 y uno de medición de 2, los dos hacia arriba.
-$$\sqrt{(3+2)^2+1.5^2}=5.22$$
 
-| Mejora | Error total típico |
+:::anota
+$$\sqrt{(\n{1}{3}+\n{2}{2})^2+\n{3}{1.5^2}}=\n{4}{5.22}$$
+1 arriba | falta de respuesta
+2 abajo | medición: empuja al mismo lado, así que se suma
+3 arriba | el azar del sorteo
+4 abajo | la raíz del ECM, en puntos
+:::
+
+| Mejora | Raíz del ECM |
 |---|---|
 | Duplicar la muestra | 5.11 |
 | Volver a tocar la puerta y bajar ese sesgo a 1 | 3.35 |
@@ -90,10 +140,15 @@ No basta con descontar un 3 %. Cada respuesta se parece a otras 59.
 $1+59\cdot0.03$.
 :::
 :::solución
-$1200/2.77\approx433$.
+:::anota
+$$\frac{\n{1}{1200}}{1+\n{2}{59}\cdot\n{3}{0.03}}=\frac{1200}{2.77}\approx433$$
+1 arriba | las que hiciste
+2 abajo | las otras 59 del mismo encuestador
+3 abajo | cuánto se parecen
+:::
 :::
 ### Errores que se tapan
-Los sesgos son $+4$ por no respuesta y $-3$ por medición, con error estándar de 1. Arreglas por completo la medición. ¿Cuál es ahora el error total típico?
+Los sesgos son $+4$ por no respuesta y $-3$ por medición, con error estándar de 1. Arreglas por completo la medición. ¿Cuál es ahora la raíz del ECM?
 :::respuesta 4.12 0.03
 Correcto. Antes era 1.41: mejoraste una parte y empeoró el total.
 :::
@@ -160,7 +215,11 @@ n <- 1200; m <- 60; n / (1 + (m - 1) * 0.03)   # 433
 ```
 
 ## Para el informe
-"El margen de error publicado corresponde solo al muestreo. En el anexo se describen la cobertura del marco, la tasa de respuesta, la prueba del cuestionario y la supervisión de campo."
+:::anota
+"El margen de error publicado {1:corresponde solo al muestreo}. En el anexo se describen {2:la cobertura del marco, la tasa de respuesta, la prueba del cuestionario y la supervisión de campo}."
+1 arriba | uno de los cinco lugares
+2 abajo | los otros, contados con palabras
+:::
 
 ## Dónde leerlo
 @lohr(16.1), @lohr(16.2) y @lohr(16.3) recorren cobertura, falta de respuesta y medición. @lohr(16.5) las junta.

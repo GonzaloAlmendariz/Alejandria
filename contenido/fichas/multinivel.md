@@ -4,7 +4,13 @@ simbolos: ["λ", "τ²", "θ"]
 alias: [modelo multinivel, modelo jerárquico, hierarchical model, efectos aleatorios, random effects, modelo mixto, mixed model, hlm, encogimiento, shrinkage, blup, bayes empírico, lme4, lmer, ranking de escuelas]
 preguntas: ["¿Para qué sirve un modelo multinivel?", "¿Cómo estimo el nivel de un aula con pocos alumnos?"]
 respuesta: "Estima cada aula con lo suyo y algo prestado de las demás. Mientras menos alumnos tiene, más se acerca al promedio general."
-formula: '\hat\theta_g=\lambda_g\,\bar y_g+(1-\lambda_g)\,\mu'
+formula: |
+  $$\hat\theta_g=\n{1}{\lambda_g}\,\n{2}{\bar y_g}+\n{3}{(1-\lambda_g)}\,\n{4}{\mu}$$
+  1 arriba | cuánto le crees al aula
+  2 abajo | lo que promediaron sus alumnos
+  3 arriba | el resto del peso
+  4 abajo | el promedio de todas las aulas
+  lee | un poco de lo que dice el aula y un poco de lo que dicen todas.
 figura: multinivel
 calculadora: multinivel
 apuesta:
@@ -16,6 +22,12 @@ confunde:
   - [combinar, "Es la misma mezcla de dos estimaciones. Aquí la segunda es el promedio de las demás aulas."]
 ---
 ## Notación
+:::anota
+$$\text{ICC}=\frac{\n{1}{\tau^2}}{\n{2}{\tau^2+\sigma^2}}$$
+1 arriba | cuánto se diferencian las aulas
+2 abajo | todo lo que varía: aulas y alumnos
+:::
+
 - $\theta_g$ | **El nivel verdadero del aula $g$.** |
 - $\mu,\;\tau^2$ | **El promedio y la varianza de los $\theta_g$** entre las aulas. | $60$
 - $\sigma^2$ | **La varianza de los alumnos dentro del aula.** |
@@ -24,7 +36,13 @@ confunde:
 - $\text{ICC}=\dfrac{\tau^2}{\tau^2+\sigma^2}$ | **La correlación intraclase** en este modelo. | $0.10$
 
 ## Definición y supuestos
-$$y_{ig}=\theta_g+\varepsilon_{ig}$$
+:::anota
+$$\n{1}{y_{ig}}=\n{2}{\theta_g}+\n{3}{\varepsilon_{ig}}$$
+1 arriba | la nota del alumno $i$ del aula $g$
+2 abajo | el nivel de su aula
+3 arriba | lo propio de ese alumno
+:::
+
 1. Los $\theta_g$ vienen de una población de aulas con promedio $\mu$ y varianza $\tau^2$.
 1. Los $\varepsilon_{ig}$ tienen promedio cero, varianza $\sigma^2$ y son independientes de todo.
 1. $\mu$, $\tau^2$ y $\sigma^2$ se conocen. En la práctica se estiman con todas las aulas.
@@ -33,9 +51,20 @@ No hace falta que nada sea normal. Se busca, entre las mezclas $\lambda\bar y_g+
 
 ## Teorema
 ### a. El peso
-$$\lambda_g=\frac{\tau^2}{\tau^2+\sigma^2/n_g}=\frac{n_g\,\text{ICC}}{1+(n_g-1)\,\text{ICC}}$$
+:::anota
+$$\lambda_g=\frac{\n{1}{\tau^2}}{\tau^2+\n{2}{\sigma^2/n_g}}$$
+1 arriba | aulas muy distintas entre sí: créele más a cada una
+2 abajo | con más alumnos esto se achica, y le crees más
+:::
+
+Con la intraclase es lo mismo que
+$$\lambda_g=\frac{n_g\,\text{ICC}}{1+(n_g-1)\,\text{ICC}}$$
 ### b. Cuánto se gana
-Su error cuadrático medio es $\lambda_g\dfrac{\sigma^2}{n_g}$, siempre menor que $\dfrac{\sigma^2}{n_g}$.
+:::anota
+$$\text{ECM}=\n{1}{\lambda_g}\;\n{2}{\frac{\sigma^2}{n_g}}$$
+1 arriba | menor que 1: siempre ganas
+2 abajo | el error del promedio crudo, al cuadrado
+:::
 ### c. Los extremos
 Si $n_g$ crece, $\lambda_g\to1$: cada aula habla por sí misma. Si $\tau^2=0$, $\lambda_g=0$: todas son iguales.
 
@@ -44,7 +73,13 @@ Si $n_g$ crece, $\lambda_g\to1$: cada aula habla por sí misma. Si $\tau^2=0$, $
 $\bar y_g=\theta_g+\bar\varepsilon_g$, con $V(\bar\varepsilon_g)=\sigma^2/n_g$. El error de la mezcla es
 $$\begin{aligned}&\lambda\bar y_g+(1-\lambda)\mu-\theta_g\\[6pt]&\quad=\lambda\bar\varepsilon_g-(1-\lambda)(\theta_g-\mu)\end{aligned}$$
 Los dos pedazos son independientes y tienen promedio cero:
-$$\text{ECM}=\lambda^2\frac{\sigma^2}{n_g}+(1-\lambda)^2\tau^2$$
+
+:::anota
+$$\text{ECM}=\n{1}{\lambda^2\frac{\sigma^2}{n_g}}+\n{2}{(1-\lambda)^2\tau^2}$$
+1 arriba | el azar de tener pocos alumnos: baja al encoger
+2 abajo | lo que el aula tiene de distinto: sube al encoger
+:::
+
 :::usa sesgo-varianza
 Al encoger, baja la varianza y aparece un sesgo hacia el centro.
 :::
@@ -55,7 +90,12 @@ $(1-\lambda)^2v+\lambda^2q$ es mínimo en $\lambda=v/(v+q)$.
 :::
 ### 3. Escribirlo con la intraclase
 Divide arriba y abajo entre $\tau^2+\sigma^2$, y usa $\tfrac{\sigma^2}{\tau^2+\sigma^2}=1-\text{ICC}$:
-$$\lambda=\frac{\text{ICC}}{\text{ICC}+(1-\text{ICC})/n_g}$$
+
+:::anota
+$$\lambda=\frac{\text{ICC}}{\text{ICC}+\n{1}{(1-\text{ICC})/n_g}}$$
+1 abajo | la parte de los alumnos, repartida entre los que hay
+:::
+
 Multiplica por $n_g$. **Queda probado (a).** (c) sale de poner $n_g$ enorme o $\text{ICC}=0$.
 :::cuenta Las dos aulas
 Con 5 alumnos: $\tfrac{0.5}{1.4}=0.357$, y $60+0.357\cdot20=67.1$. Con 25: $\tfrac{2.5}{3.4}=0.735$, y 74.7.
@@ -75,8 +115,16 @@ Un ranking de 200 colegios por su nota promedio. La nota general es 60, $\tau=5$
 
 P era el primero y Q lo pasa. En los rankings crudos, **los primeros y los últimos lugares los ocupan siempre los colegios chicos**, porque su promedio salta más. Premiarlos o castigarlos es premiar la suerte.
 
+La estimación de P:
+:::anota
+$$\n{1}{60}+\n{2}{0.47}\cdot\n{3}{14}=66.6$$
+1 arriba | el promedio general
+2 abajo | cuánto se le cree a 8 alumnos
+3 arriba | lo que P sacó de más
+:::
+
 :::cuenta El peso de P
-$\sigma^2/8=28.1$ y $25/(25+28.1)=0.47$. $60+0.47\cdot14=66.6$.
+$\sigma^2/8=28.1$ y $25/(25+28.1)=0.47$.
 :::
 
 ## Problemas
@@ -95,7 +143,11 @@ Cambiaste los pesos: 0.714 va con el aula.
 $\lambda=\tfrac{2}{1+9\cdot0.2}$.
 :::
 :::solución
-$\lambda=2/2.8=0.714$, y $60-0.714\cdot10=52.9$.
+:::anota
+$$60-\n{1}{0.714}\cdot\n{2}{10}=52.9$$
+1 arriba | el peso del aula: $2/2.8$
+2 abajo | lo que le falta para el promedio
+:::
 :::
 ### Mitad y mitad
 Con ICC de 0.10, ¿cuántos alumnos hacen falta para que el aula pese la mitad?
@@ -112,7 +164,7 @@ $n\,\text{ICC}=1-\text{ICC}$.
 $\lambda=\tfrac12$ cuando $n\cdot0.1=0.9$. En general, $n=(1-\text{ICC})/\text{ICC}$.
 :::
 ### El error que queda
-$\sigma^2/n_g=16$ y $\lambda=0.6$. ¿Cuál es el error típico de la estimación encogida, en puntos?
+$\sigma^2/n_g=16$ y $\lambda=0.6$. ¿Cuál es la raíz del ECM de la estimación encogida, en puntos?
 :::respuesta 3.098 0.01
 Correcto. El del promedio crudo era 4.
 :::
@@ -165,7 +217,11 @@ lambda <- function(n, icc) n * icc / (1 + (n - 1) * icc)
 ```
 
 ## Para el informe
-"Los resultados por colegio se estimaron con un modelo multinivel que acerca al promedio general a los colegios con pocos alumnos. No se publica un ranking de los promedios crudos."
+:::anota
+"Los resultados por colegio {1:se estimaron con un modelo multinivel} que acerca al promedio general a los colegios con pocos alumnos. {2:No se publica un ranking} de los promedios crudos."
+1 arriba | cada colegio, con algo prestado de los demás
+2 abajo | premiaría la suerte
+:::
 
 ## Dónde leerlo
 - @lohr(14.2) usa la misma mezcla para estimar distritos con poca muestra.

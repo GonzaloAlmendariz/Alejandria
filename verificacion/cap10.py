@@ -48,6 +48,13 @@ a, b = sum(q / k for q, k in zip(y, d)), sum(1 / k for k in d)
 cerca(a, 1.033, .0005), cerca(b, 1.183, .0005), cerca(a / b, .87, .005), cerca(98 / sqrt(50), 14, .2)
 cerca((160 * 50 + 720 * 20) / 880, 25.5, .1)
 
+# Los números de las notas a mano.
+assert 25_000_000 / 10_000 - 1 == 2499 and 182 - 9 == 173 and F(9, 9 + 1 + 16) == F(9, 26)
+for v, r, d in ((.005 * sqrt(2499) * 50, 12.5, .01), (.05 * sqrt(3) * 50, 4.33, .005), (80 / sqrt(400), 4, 1e-9), (48 / sqrt(400), 2.4, 1e-9), (9 / 26, .346, .0005),
+                (1 / 2 + 1 / 5 + 1 / 3, 1.033, .0005), (1 / 2 + 1 / 5 + 1 / 10 + 1 / 20 + 1 / 3, 1.183, .0005), (103.33 / 1.1833, 87, .5)):
+    cerca(v, r, d)
+assert [a * 30 + (10 - a) * 80 for a in (6, 9, 7)] == [500, 350, 450]
+
 comprueba("mal-elegidos", err(.05, 5000, 20000), nef(.05, 5000, 20000), sqrt(.5))
 comprueba("combinar", 9 / 26, 25 / 9)
 comprueba("cuotas", .7 * 30 + .3 * 80)

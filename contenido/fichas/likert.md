@@ -4,7 +4,12 @@ simbolos: ["θₖ", "P(Y≤k)"]
 alias: [likert, escala likert, escala de acuerdo, logit ordenado, ordered logit, probit ordenado, modelo ordinal, variable ordinal, momios proporcionales, proportional odds, promedio de una escala, satisfacción, de 1 a 5, top two box, polr, svyolr]
 preguntas: ["¿Puedo sacar el promedio de una escala de 1 a 5?", "¿Cómo analizo una pregunta de acuerdo o desacuerdo?"]
 respuesta: "Las opciones tienen orden, pero nadie sabe qué distancia hay entre ellas. Muestra la distribución antes que el promedio."
-formula: '\operatorname{logit}P(Y\le k)=\theta_k-\beta x'
+formula: |
+  $$\operatorname{logit}\n{1}{P(Y\le k)}=\n{2}{\theta_k}-\n{3}{\beta x}$$
+  1 arriba | qué parte responde $k$ o menos
+  2 abajo | el corte entre una opción y la siguiente
+  3 arriba | cuánto se corre la actitud
+  lee | cuánta gente queda debajo de un corte depende de dónde está el corte y de cuánto se corrió la gente.
 figura: likert
 calculadora: likert
 apuesta:
@@ -16,6 +21,14 @@ confunde:
   - [fiabilidad, "Sumar varias preguntas Likert en un índice es otro tema, y ahí el promedio funciona mejor."]
 ---
 ## Notación
+Una persona que responde 4:
+:::anota
+$$\n{1}{\theta_3}<\n{2}{A}\le\n{3}{\theta_4}$$
+1 arriba | el corte entre 3 y 4
+2 abajo | su actitud, que no se ve
+3 arriba | el corte entre 4 y 5
+:::
+
 - $Y$ | **La respuesta,** de 1 a 5. |
 - $A$ | **La actitud.** No se ve. | un número en una recta
 - $\theta_1<\dots<\theta_4$ | **Los cortes.** Dónde se pasa de una opción a la siguiente. | $-1.5,\,-0.4,\,0.6,\,2$
@@ -32,16 +45,33 @@ Se supone que:
 
 ## Teorema
 ### a. El modelo
-$$\operatorname{logit}P(Y\le k)=\theta_k-\beta x$$
+:::anota
+$$\operatorname{logit}P(Y\le k)=\n{1}{\theta_k}-\n{2}{\beta x}$$
+1 arriba | uno por cada corte
+2 abajo | el mismo en todos los cortes
+:::
+
 ### b. Momios proporcionales
 Al subir $x$ en 1, los momios de responder más de $k$ se multiplican por $e^\beta$, **el mismo número en todos los cortes**.
 ### c. El promedio
-$$E(Y)=1+\sum_{k=1}^{4}P(Y>k)$$
+:::anota
+$$E(Y)=\n{1}{1}+\sum_{k=1}^{4}\;\n{2}{P(Y>k)}$$
+1 arriba | nadie responde menos de 1
+2 abajo | qué parte supera cada corte
+:::
+
 Bajo (1) y (2), si $\beta>0$ el promedio sube.
 
 ## Demostración
 ### 1. De la actitud a la respuesta
-Responder $k$ o menos es tener $A\le\theta_k$, o sea, ruido $\le\theta_k-\beta x$. Su probabilidad es $F(\theta_k-\beta x)$. Aplica el logit, que deshace $F$. **Queda probado (a).**
+Responder $k$ o menos es tener $A\le\theta_k$:
+:::anota
+$$P(\n{1}{\beta x+\text{ruido}}\le\theta_k)=\n{2}{F(\theta_k-\beta x)}$$
+1 arriba | la actitud
+2 abajo | pasa $\beta x$ al otro lado y usa la curva
+:::
+
+Aplica el logit, que deshace $F$. **Queda probado (a).**
 :::usa si-no
 $p=F(\eta)$ es lo mismo que $\operatorname{logit}p=\eta$.
 :::
@@ -49,9 +79,22 @@ $p=F(\eta)$ es lo mismo que $\operatorname{logit}p=\eta$.
 $P(Y\le3)$ es $F(0.6)=0.65$ y $F(0.6-0.8)=0.45$. Responden 4 o 5 el 35 % y el 55 %.
 :::
 ### 2. Los momios de estar por encima
-$P(Y>k)=1-P(Y\le k)$, y cambiar $p$ por $1-p$ cambia el signo del logit: $\operatorname{logit}P(Y>k)=\beta x-\theta_k$. Al subir $x$ en 1 sube en $\beta$, para cualquier $k$. **Queda probado (b).**
+$P(Y>k)=1-P(Y\le k)$, y cambiar $p$ por $1-p$ cambia el signo del logit:
+:::anota
+$$\operatorname{logit}P(Y>k)=\n{1}{\beta x}-\n{2}{\theta_k}$$
+1 arriba | sube en $\beta$ cuando $x$ sube en 1
+2 abajo | esto no se mueve con $x$
+:::
+
+**Queda probado (b).**
 ### 3. Contar los escalones
-$Y$ es 1 más el número de cortes que superó: $Y=1+\sum_{k=1}^4\mathbf 1(Y>k)$. Toma esperanzas. La de una indicadora es su probabilidad. Por el paso 2, con $\beta>0$ suben los cuatro sumandos, y con ellos el promedio. **Queda probado (c).**
+$Y$ es 1 más el número de cortes que superó:
+:::anota
+$$Y=1+\sum_{k=1}^4\n{1}{\mathbf 1(Y>k)}$$
+1 abajo | vale 1 si superó el corte $k$, y 0 si no
+:::
+
+Toma esperanzas. La de una indicadora es su probabilidad. Por el paso 2, con $\beta>0$ suben los cuatro sumandos, y con ellos el promedio. **Queda probado (c).**
 :::usa esperanza
 $E(\mathbf 1)=P$.
 :::
@@ -66,6 +109,16 @@ Si los dos grupos usan igual la escala y se dispersan igual, el promedio ordena 
 |---|---|---|---|---|
 | A | 4.2 | 0.6 | 4.18 | 31 % |
 | B | 4.6 | 2.0 | 4.02 | 52 % |
+
+El 52 % de B sale de medir qué tan lejos queda el último corte:
+:::anota
+$$\frac{\n{1}{4.5}-\n{2}{4.6}}{\n{3}{2.0}}=-0.05$$
+1 arriba | el corte para responder 5
+2 arriba | la actitud media de B
+3 abajo | la desviación: hay gente muy lejos, a los dos lados
+:::
+
+El corte queda casi en el centro de la campana, y un poco más de la mitad lo pasa.
 
 B tiene la actitud más alta y el promedio más bajo. Es más disperso: los de abajo bajan hasta 1, y los de arriba chocan con el techo de 5.
 
@@ -83,7 +136,13 @@ Correcto. Y casi nadie respondió 3.
 Es simétrico.
 :::
 :::solución
-$0.4+0.1+0.3+0.2+2=3.0$. El 45 % confía, y el 45 % desconfía.
+:::anota
+$$\n{1}{1}\cdot\n{2}{0.40}+2\cdot0.05+3\cdot0.10+4\cdot0.05+5\cdot0.40=3.0$$
+1 arriba | la respuesta
+2 abajo | qué parte la dio
+:::
+
+El 45 % confía, y el 45 % desconfía.
 :::
 ### Los momios
 $\beta=0.5$. ¿Por cuánto se multiplican los momios de responder "muy de acuerdo"?
@@ -114,7 +173,13 @@ Esa es la de $x=0$.
 $P(Y>3)=F(0.9-0.4)$.
 :::
 :::solución
-$1/(1+e^{-0.5})=0.622$. Con $x=0$ era 0.401.
+:::anota
+$$F(\n{1}{0.9}-\n{2}{0.4})=\frac1{1+e^{-0.5}}=0.622$$
+1 arriba | lo que empuja $x$
+2 abajo | el corte entre 3 y 4
+:::
+
+Con $x=0$ era 0.401.
 :::
 ### "No sabe"
 Un 12 % marcó "no sabe". ¿Qué haces?
@@ -156,7 +221,11 @@ svyolr(factor(conf) ~ x, design = d)               # con conglomerados y pesos
 ```
 
 ## Para el informe
-"El 55 % de quienes recibieron información confía mucho o bastante (4 o 5), frente al 35 % del resto. La figura muestra la distribución completa."
+:::anota
+"{1:El 55 % de quienes recibieron información} confía mucho o bastante (4 o 5), frente al 35 % del resto. {2:La figura muestra la distribución completa}."
+1 arriba | un porcentaje, no un promedio
+2 abajo | para que nadie tenga que creerte el resumen
+:::
 
 ## Dónde leerlo
 - @lohr(11.5) es la logística de sí o no con encuestas, que es la pieza de cada corte.
