@@ -4,13 +4,24 @@ simbolos: [TOST]
 alias: [no significativo, no hay diferencia, no salió significativo, equivalencia, prueba de equivalencia, ausencia de evidencia, TOST, equivalence test, efecto nulo]
 preguntas: ["No salió significativo, ¿puedo decir que no hay efecto?", "¿Cómo demuestro que dos grupos son iguales?"]
 respuesta: "Que no puedas descartar el cero no prueba que sea cero. Mira qué otros valores tampoco puedes descartar."
-formula: '-\Delta<\hat\delta\pm1.645\operatorname{SE}<\Delta'
+formula: |
+  $$\n{1}{-\Delta}<\n{2}{\hat\delta\pm1.645\operatorname{SE}}<\n{3}{\Delta}$$
+  1 abajo | lo que te importaría, hacia abajo
+  2 arriba | el intervalo del 90 %
+  3 abajo | y hacia arriba
 figura: no-es-no
 confunde:
   - [poder, "El poder avisa antes si el estudio puede ver algo. Aquí ya tienes el resultado y decides qué escribir."]
 ---
 ## La idea
-Un intervalo de la diferencia va de $-1$ a 9 puntos. Incluye el cero, así que el resultado no es significativo. Pero también incluye 5 y 8, que serían enormes. Decir "no hay diferencia" elige uno de esos valores y calla los demás.
+Un intervalo de la diferencia va de $-1$ a 9 puntos.
+:::anota
+$$\n{1}{-1}\;\cdots\;\n{2}{0}\;\cdots\;\cdots\;\cdots\;\n{3}{9}$$
+1 arriba | quizá empeora un poco
+2 abajo | quizá no pasa nada
+3 arriba | quizá cambia muchísimo
+:::
+Incluye el cero, así que el resultado no es significativo. Pero también incluye 5 y 8, que serían enormes. Decir "no hay diferencia" elige uno de esos valores y calla los demás.
 
 **Hay tres respuestas posibles, no dos:** hay diferencia; si la hay, es tan chica que no importa; y no se sabe.
 
@@ -20,7 +31,12 @@ Para dar la segunda, decide antes de mirar cuál es la diferencia más chica que
 
 ## Un ejemplo resuelto
 Decidiste que menos de 3 puntos no importa. Encuentras una diferencia de 1, con error estándar de 1.2.
-$$1\pm1.645\cdot1.2\;\Rightarrow\;(-0.97,\;2.97)$$
+:::anota
+$$\n{1}{1}\pm\n{2}{1.645\cdot1.2}\;\Rightarrow\;\n{3}{(-0.97,\;2.97)}$$
+1 arriba | lo que viste
+2 abajo | el margen del 90 %
+3 arriba | cabe entre −3 y 3
+:::
 Cabe entre $-3$ y 3. Puedes escribir que, si hay diferencia, es menor de lo que importa.
 
 ## Problemas
@@ -39,7 +55,13 @@ Sumaste un solo error estándar.
 $1.5+1.645\cdot1.8$.
 :::
 :::solución
-$1.5+2.961=4.461$. Tampoco es significativo: la respuesta honesta es que no se sabe.
+:::anota
+$$\n{1}{1.5}+\n{2}{1.645\cdot1.8}=\n{3}{4.461}$$
+1 arriba | lo que viste
+2 abajo | el margen del 90 %
+3 arriba | pasa de 4
+:::
+Tampoco es significativo: la respuesta honesta es que no se sabe.
 :::
 ### Dos estudios que "no encontraron nada"
 El estudio A da un intervalo de $-0.4$ a 0.6. El B, de $-9$ a 12. Lo más chico que importa es 2. ¿Qué concluyes?

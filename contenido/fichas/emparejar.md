@@ -4,7 +4,11 @@ simbolos: ["e(x)", IPW, PSM]
 alias: [emparejamiento, matching, pareamiento, puntaje de propensión, propensity score, psm, ipw, ponderación por probabilidad inversa, inverse probability weighting, traslape, overlap, soporte común, balance, selección en observables, doblemente robusto, cbps, entropy balancing]
 preguntas: ["¿Cómo comparo participantes con personas parecidas?", "¿Emparejar es como un experimento?"]
 respuesta: "Compara a quienes se parecen en lo que mediste. Si algo que no mediste también decidió quién entró, el sesgo sigue ahí."
-formula: 'E[Y(1)]=E\!\left[\frac{D\,Y}{e(X)}\right]'
+formula: |
+  $$E[Y(1)]=E\!\left[\frac{\n{1}{D\,Y}}{\n{2}{e(X)}}\right]$$
+  1 arriba | solo cuentan quienes participaron
+  2 abajo | la probabilidad que tenían de participar
+  lee | quien era poco probable que entrara, y entró, representa a muchos.
 figura: emparejar
 calculadora: emparejar
 apuesta:
@@ -16,6 +20,13 @@ confunde:
   - [no-responde, "Es la misma cuenta que se usa para corregir a quienes no contestan."]
 ---
 ## Notación
+:::anota
+$$\n{1}{e}(x)=P(\n{2}{D=1}\mid\n{3}{X=x})$$
+1 arriba | una probabilidad, no el número 2.718
+2 abajo | de participar
+3 arriba | entre quienes son así
+:::
+
 - $X_i$ | **Lo que mediste antes del programa.** | zona
 - $e(x)=P(D=1\mid X=x)$ | **El puntaje de propensión:** la probabilidad de participar. | $0.8$ y $0.2$
 - $\bar Y_1(x),\;\bar Y_0(x)$ | **Los promedios** de participantes y no participantes con ese $x$. |
@@ -30,13 +41,26 @@ El segundo se ve en los datos. El primero, no.
 
 ## Teorema
 ### a. Comparar dentro de cada $x$
-$$\text{ATE}=\sum_xP(x)\,\bigl[\bar Y_1(x)-\bar Y_0(x)\bigr]$$
+:::anota
+$$\text{ATE}=\sum_x\n{1}{P(x)}\,\bigl[\n{2}{\bar Y_1(x)-\bar Y_0(x)}\bigr]$$
+1 arriba | qué parte de la gente es así
+2 abajo | la diferencia entre parecidos
+:::
 Con $P(x\mid D=1)$ en vez de $P(x)$ se obtiene el $\text{ATT}$.
 ### b. Ponderar da lo mismo
 $$E[Y(1)]=E\!\left[\frac{DY}{e(X)}\right]$$
-$$E[Y(0)]=E\!\left[\frac{(1-D)Y}{1-e(X)}\right]$$
+:::anota
+$$E[Y(0)]=E\!\left[\frac{\n{1}{(1-D)}\,Y}{\n{2}{1-e(X)}}\right]$$
+1 arriba | vale 1 si no participó
+2 abajo | su probabilidad de no participar
+:::
 ### c. El peso equilibra
-Para cualquier función $g$ de lo que mediste, $E\!\left[\dfrac{D\,g(X)}{e(X)}\right]=E[g(X)]$.
+Para cualquier función $g$ de lo que mediste, como la edad:
+:::anota
+$$\n{1}{E\!\left[\frac{D\,g(X)}{e(X)}\right]}=\n{2}{E[g(X)]}$$
+1 arriba | los participantes, con sus pesos
+2 abajo | toda la muestra
+:::
 
 ## Demostración
 ### 1. Dentro de un mismo $x$
@@ -46,7 +70,11 @@ Dentro de cada $x$ el sesgo de selección es cero.
 :::
 ### 2. El peso deshace la selección
 Fija $x$. $DY$ vale $Y(1)$ si participó y 0 si no. Como a igual $x$ participar no se relaciona con $Y(1)$,
-$$\begin{aligned}E\!\left[\frac{DY}{e(x)}\,\Big|\,x\right]&=\frac{e(x)\,E[Y(1)\mid x]}{e(x)}\\&=E[Y(1)\mid x]\end{aligned}$$
+:::anota
+$$\frac{\n{1}{e(x)}\,E[Y(1)\mid x]}{\n{2}{e(x)}}=E[Y(1)\mid x]$$
+1 arriba | la parte que participó
+2 abajo | el peso la deshace: se cancelan
+:::
 Promedia sobre $x$. El otro caso es igual. **Queda probado (b).**
 :::usa promedio-grupo
 El promedio de los promedios condicionales es el promedio total.
@@ -72,7 +100,12 @@ Un programa voluntario, con 200 personas.
 - En los que participaron: $0.8\cdot2+0.2\cdot4=2.4$.
 
 **Ponderando.** Cada participante rural pesa $1/0.8=1.25$ y cada urbano, 5:
-$$\frac{80\cdot1.25\cdot10+20\cdot5\cdot20}{200}=15$$
+:::anota
+$$\frac{\n{1}{80\cdot1.25}\cdot10+\n{2}{20\cdot5}\cdot20}{\n{3}{200}}=15$$
+1 arriba | 80 rurales que cuentan por 100
+2 arriba | 20 urbanos que cuentan por 100
+3 abajo | toda la muestra
+:::
 Los no participantes dan 12. La diferencia es 3, igual que antes.
 
 **Emparejar** es hacer lo mismo buscando para cada participante uno o varios parecidos.
@@ -90,7 +123,10 @@ Ese sería su peso si hubiera participado.
 $1/(1-e)$.
 :::
 :::solución
-$1/0.6=1.67$.
+:::anota
+$$\frac{1}{\n{1}{1-0.4}}=1.67$$
+1 abajo | su probabilidad de no participar
+:::
 :::
 ### Calcular el ATT
 En el grupo joven participaron 30 y el efecto es 5. En el mayor, 70 y el efecto es 1. ¿Cuánto vale el ATT?
@@ -104,7 +140,11 @@ Ese es el promedio simple de los dos.
 Pesan según cuántos participaron.
 :::
 :::solución
-$0.3\cdot5+0.7\cdot1=2.2$.
+:::anota
+$$\n{1}{0.3}\cdot5+\n{2}{0.7}\cdot1=2.2$$
+1 arriba | 30 jóvenes de 100 participantes
+2 abajo | 70 mayores
+:::
 :::
 ### Nadie con quien comparar
 Ningún hombre mayor de 60 participó, y tu fórmula les asigna $e=0.001$. ¿Qué haces?
@@ -160,7 +200,11 @@ svyglm(ingreso ~ participa, design = d)
 ```
 
 ## Para el informe
-"Se ponderó a los no participantes para que se parecieran a los participantes en edad, estudios, zona e ingreso previo. El resultado supone que no queda otra diferencia relevante entre ellos."
+:::anota
+"Se ponderó a los no participantes {1:para que se parecieran} a los participantes en edad, estudios, zona e ingreso previo. El resultado supone que {2:no queda otra diferencia relevante} entre ellos."
+1 arriba | esto se revisa comparando promedios
+2 abajo | esto no se puede probar
+:::
 
 ## Dónde leerlo
 - Un caso peruano: <a href="https://www.mef.gob.pe/contenidos/presu_publ/ppr/eval_indep/informe_construyendo_peru.pdf" target="_blank" rel="noreferrer">Construyendo Perú</a>, que emparejó con la ENAHO y sin línea de base.

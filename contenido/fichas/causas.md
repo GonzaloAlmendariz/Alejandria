@@ -14,6 +14,14 @@ confunde:
   - [malos, "Esa ficha muestra en una regresión lo que pasa al agregar un mediador o un efecto común."]
 ---
 ## Notación
+Una flecha se lee "influye en". Tres letras alcanzan para todo:
+:::anota
+$$\n{1}{T}\to\n{2}{Y}\qquad\n{3}{X}$$
+1 arriba | lo que haces: el programa
+2 abajo | lo que te importa: conseguir empleo
+3 arriba | otra cosa que quizá haya que controlar
+:::
+
 - $T\to Y$ | **Una flecha.** Cambiar $T$ cambia $Y$, sin que importe por qué. | programa y empleo
 - $T\leftarrow X\to Y$ | **Causa común,** o confusor. | ganas de trabajar
 - $T\to X\to Y$ | **Paso intermedio,** o mediador. | lo que aprendió en el curso
@@ -29,19 +37,38 @@ Los datos no dicen cuál diagrama es el correcto. Los tres pueden dar la misma n
 
 ## Teorema
 ### a. Causa común
-Si $T=aX+U$ y $Y=\tau T+bX+V$, entonces
-$$\frac{\operatorname{Cov}(T,Y)}{V(T)}=\tau+ab\,\frac{V(X)}{V(T)}$$
+Las ganas $X$ influyen en las otras dos:
+:::anota
+$$\begin{aligned}T&=\n{1}{aX}+\n{2}{U}\\Y&=\n{3}{\tau T}+bX+V\end{aligned}$$
+1 arriba | las ganas empujan a inscribirse
+2 arriba | todo lo demás
+3 abajo | lo que hace el programa
+:::
+Entonces
+:::anota
+$$\frac{\operatorname{Cov}(T,Y)}{V(T)}=\n{1}{\tau}+\n{2}{ab\,\frac{V(X)}{V(T)}}$$
+1 abajo | el efecto
+2 arriba | lo que agrega la causa común
+:::
 Con $X$ fija, queda $\tau$.
 ### b. Paso intermedio
 Si $X=aT+U$ y $Y=cT+bX+V$, el efecto completo es $c+ab$. Con $X$ fija queda solo $c$.
 ### c. Efecto común
 Si $T$ e $Y$ son independientes con varianza $\sigma^2$, y $X=T+Y$, entonces, al quitar lo que explica $X$,
-$$\operatorname{Cov}\bigl(T-\tfrac12X,\,Y-\tfrac12X\bigr)=-\frac{\sigma^2}2$$
+:::anota
+$$\operatorname{Cov}\bigl(\n{1}{T-\tfrac12X},\,Y-\tfrac12X\bigr)=\n{2}{-\frac{\sigma^2}2}$$
+1 arriba | lo que $X$ no dice de $T$
+2 abajo | negativa, y no había ninguna relación
+:::
 
 ## Demostración
 ### 1. La causa común
 La covarianza se reparte, y $T$ no tiene relación con $V$:
-$$\operatorname{Cov}(T,Y)=\tau V(T)+b\operatorname{Cov}(T,X)$$
+:::anota
+$$\operatorname{Cov}(T,Y)=\n{1}{\tau V(T)}+\n{2}{b\operatorname{Cov}(T,X)}$$
+1 arriba | lo que viene del programa
+2 abajo | lo que viene de las ganas
+:::
 Como $T=aX+U$, $\operatorname{Cov}(T,X)=aV(X)$. Se divide entre $V(T)$. Con $X$ fija, $bX$ es una constante y ya no entra en ninguna covarianza: queda $\tau$. **Queda probado (a).** El término que sobra es el sesgo de selección escrito con pendientes.
 :::usa covarianza
 La covarianza se reparte en las sumas, y una constante no covaría con nada.
@@ -51,7 +78,11 @@ $\tau=0$, $a=b=1$, $V(X)=V(U)=1$. Entonces $V(T)=2$ y la pendiente es $\tfrac12$
 :::
 ### 2. El paso intermedio
 Reemplaza $X$ en la segunda ecuación:
-$$Y=cT+b(aT+U)+V=(c+ab)T+bU+V$$
+:::anota
+$$Y=cT+b(\n{1}{aT+U})+V=(\n{2}{c+ab})T+bU+V$$
+1 arriba | esto es $X$
+2 abajo | camino directo más el que pasa por $X$
+:::
 Subir $T$ en 1 sube $Y$ en $c+ab$. Si fijas $X$, el camino que pasa por $X$ queda tapado y solo se ve $c$. **Queda probado (b).**
 :::usa contrafactual
 Un efecto es lo que cambia en $Y$ cuando cambias $T$.
@@ -61,7 +92,11 @@ Un curso sube 2 puntos el conocimiento ($a=2$), y cada punto da 3 soles ($b=3$).
 :::
 ### 3. El efecto común
 Abre el producto. $\operatorname{Cov}(T,Y)=0$, $\operatorname{Cov}(T,X)=\operatorname{Cov}(Y,X)=\sigma^2$ y $V(X)=2\sigma^2$:
-$$\begin{aligned}&0-\tfrac12\sigma^2-\tfrac12\sigma^2+\tfrac14\cdot2\sigma^2\\[4pt]&\quad=-\tfrac12\sigma^2\end{aligned}$$
+:::anota
+$$\begin{aligned}&\n{1}{0}-\tfrac12\sigma^2-\tfrac12\sigma^2+\tfrac14\cdot2\sigma^2\\[4pt]&\quad=\n{2}{-\tfrac12\sigma^2}\end{aligned}$$
+1 arriba | solas, no tenían relación
+2 abajo | la fabricó el control
+:::
 **Queda probado (c).** No había ninguna relación y controlar la creó. Se entiende sin cuentas: si sabes la suma, más de uno obliga a menos del otro.
 :::usa covarianza
 La covarianza se reparte en las sumas.
@@ -114,7 +149,13 @@ Ese es el efecto real. Te pido lo que verías.
 Usa (a) con $\tau=0$, $a=2$, $b=3$.
 :::
 :::solución
-$V(T)=2^2\cdot1+4=8$, y $2\cdot3\cdot\tfrac18=0.75$.
+:::anota
+$$\n{1}{0}+\n{2}{2\cdot3}\cdot\frac{\n{3}{1}}{\n{4}{8}}=0.75$$
+1 arriba | el efecto real
+2 abajo | las dos flechas que salen de $X$
+3 arriba | $V(X)$
+4 abajo | $V(T)$: 4 por 1, más 4
+:::
 :::
 ### Dos monedas
 Lanzas dos monedas. Alguien te dice que salió al menos una cara. ¿Cuál es la probabilidad de que la primera sea cara?
@@ -131,7 +172,12 @@ Esa es la probabilidad de que haya al menos una cara.
 Escribe los cuatro resultados y tacha uno.
 :::
 :::solución
-Quedan CC, CS y SC. En dos la primera es cara. Y si además te dicen que la segunda fue cara, baja a $\tfrac12$. Entonces, dado "al menos una", las monedas ya no son independientes.
+:::anota
+$$P(\text{primera cara}\mid\text{al menos una})=\frac{\n{1}{2}}{\n{2}{3}}$$
+1 arriba | CC y CS
+2 abajo | CC, CS y SC: se tacha SS
+:::
+Y si además te dicen que la segunda fue cara, baja a $\tfrac12$. Entonces, dado "al menos una", las monedas ya no son independientes.
 :::
 ### Por qué el sorteo corta las flechas
 Explica con el diagrama por qué, si $T$ se decide por sorteo, no hace falta controlar ninguna causa común. Después demuestra que en (a) el sesgo vale cero.
@@ -157,7 +203,11 @@ cor(nota[entra], deporte[entra])   # claramente negativa
 ```
 
 ## Para el informe
-"Se controla por edad, sexo e ingreso previo, que influyen en la inscripción y en el resultado. No se controla por horas de estudio, que el programa pudo cambiar."
+:::anota
+"{1:Se controla por edad, sexo e ingreso previo}, que influyen en la inscripción y en el resultado. No se controla por horas de estudio, {2:que el programa pudo cambiar}."
+1 arriba | causas comunes: ya estaban antes del programa
+2 abajo | paso intermedio: se deja quieto
+:::
 
 ## Dónde leerlo
 - Huntington-Klein, <i lang="en">The Effect</i>, capítulos 6 a 8. La versión web es gratuita.

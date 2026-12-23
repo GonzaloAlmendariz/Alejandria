@@ -26,11 +26,11 @@ export const figura: Figura = (c) => {
     lee: "lo que se aleja en ingreso por lo que se aleja en gasto, sumado y repartido.",
     pasos: [
       { titulo: "Cinco hogares", dice: () => "Cada punto es un hogar. Más a la derecha, más ingreso; más arriba, más gasto. Puedes moverlos en cualquier paso." },
-      { titulo: "Los dos promedios", parte: "medias", ms: 1000, dice: () => `Las rayas pasan por el ingreso promedio, ${num(media(xs()))}, y el gasto promedio, ${num(media(ys()))}. Desde ahí se mide todo.` },
+      { titulo: "Promedio de ingreso y de gasto", parte: "medias", ms: 1000, dice: () => `Las rayas pasan por el ingreso promedio, ${num(media(xs()))}, y el gasto promedio, ${num(media(ys()))}. Desde ahí se mide todo.` },
       { titulo: "Un rectángulo por hogar", parte: "rect", ms: 1500, dice: () => "El ancho es cuánto se aleja en ingreso; el alto, en gasto. Azul si se aleja hacia el mismo lado en las dos cosas. Blanco si va al revés." },
-      { titulo: "Juntas las áreas", parte: "suma", ms: 2000, dice: () => `${medidas().k < 1 ? "Los rectángulos se apilan. Aquí no caben a su tamaño, así que todos se achican por igual." : "Los rectángulos cambian de forma sin cambiar de área."} Los azules suman ${num(mas())} y los blancos, ${num(menos())}.` },
-      { titulo: "Restas los blancos", parte: "suma", ms: 1300, dice: () => { const d = mas() - menos(); return `Los blancos cuentan en contra: ${num(mas())} menos ${num(menos())} deja ${num(d)}.${Math.abs(d) < 0.005 ? " Se cancelan justo." : ""}`; } },
-      { titulo: "Repartes entre n − 1", parte: "reparte", ms: 1300, dice: () => { const v = Sxy(xs(), ys()); return `${num(mas() - menos())} entre ${n - 1} es ${num(v)}. ${Math.abs(v) < 0.005 ? "Covarianza cero: saber el ingreso no te inclina a esperar más ni menos gasto en línea recta." : v > 0 ? "Es positiva: los dos suelen alejarse hacia el mismo lado." : "Es negativa: cuando uno sube, el otro suele bajar."}`; } },
+      { titulo: "Suma de las áreas", parte: "suma", ms: 2000, dice: () => `${medidas().k < 1 ? "Los rectángulos se apilan. Aquí no caben a su tamaño, así que todos se achican por igual." : "Los rectángulos cambian de forma sin cambiar de área."} Los azules suman ${num(mas())} y los blancos, ${num(menos())}.` },
+      { titulo: "Resta de los blancos", parte: "suma", ms: 1300, dice: () => { const d = mas() - menos(); return `Los blancos cuentan en contra: ${num(mas())} menos ${num(menos())} deja ${num(d)}.${Math.abs(d) < 0.005 ? " Se cancelan justo." : ""}`; } },
+      { titulo: "División entre n − 1", parte: "reparte", ms: 1300, dice: () => { const v = Sxy(xs(), ys()); return `${num(mas() - menos())} entre ${n - 1} es ${num(v)}. ${Math.abs(v) < 0.005 ? "Covarianza cero: saber el ingreso no te inclina a esperar más ni menos gasto en línea recta." : v > 0 ? "Es positiva: los dos suelen alejarse hacia el mismo lado." : "Es negativa: cuando uno sube, el otro suele bajar."}`; } },
     ],
     dibuja: (t) => pinta(t),
   });

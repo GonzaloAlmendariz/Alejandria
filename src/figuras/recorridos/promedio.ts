@@ -17,11 +17,11 @@ export const figura: Figura = (c) => {
     formula: [String.raw`\parte{ee}{\operatorname{SE}(\bar y)}=\sqrt{\parte{fpc}{1-\frac nN}}\;\;\parte{todo}{\frac{\parte{S}{S}}{\parte{n}{\sqrt n}}}`],
     lee: "cuánto se alejan los hogares, repartido entre la raíz de cuántos sorteas.",
     pasos: [
-      { titulo: "La ciudad", parte: "S", dice: () => `Arriba están los ${N} hogares, cada uno en lo que gasta. En lo típico, un hogar se aleja ${fijo(SC, 1)} soles del centro. Eso es S.` },
-      { titulo: `Sorteas unos cuantos`, parte: "n", ms: 1500, dice: () => `Salen ${LETRA[n]} casas. Cada una cae en su gasto: de ${num(Math.min(...x), 1)} a ${num(Math.max(...x), 1)} soles.` },
-      { titulo: "Se juntan en su promedio", parte: "n", ms: 1700, dice: () => `Las que gastan poco y las que gastan mucho se compensan. Las ${LETRA[n]} terminan en un solo punto: ${fijo(media(x), 1)} soles.` },
-      { titulo: "Bajas solo el promedio", parte: "ee", ms: 1100, dice: () => "El octágono azul pasa a otra recta, con la misma escala. En esa recta ya no hay hogares: cada punto es una encuesta entera." },
-      { titulo: "Repites la encuesta", parte: "ee todo fpc", ms: 3200, dice: () => `Son ${CUANTOS} encuestas de ${n} hogares. Sus promedios se alejan ${fijo(tipico(), 2)} soles en lo típico; la fórmula da ${fijo(EE(n), 2)}. Es ${fijo(SC, 1)} entre ${num(Math.sqrt(n))}, y apenas menos porque ya visitaste a ${n} de ${N}.` },
+      { titulo: "Gasto de los hogares", parte: "S", dice: () => `Arriba están los ${N} hogares, cada uno en lo que gasta. En lo típico, un hogar se aleja ${fijo(SC, 1)} soles del centro. Eso es S.` },
+      { titulo: "Muestra al azar", parte: "n", ms: 1500, dice: () => `Salen ${LETRA[n]} casas. Cada una cae en su gasto: de ${num(Math.min(...x), 1)} a ${num(Math.max(...x), 1)} soles.` },
+      { titulo: "Promedio de la muestra", parte: "n", ms: 1700, dice: () => `Las que gastan poco y las que gastan mucho se compensan. Las ${LETRA[n]} terminan en un solo punto: ${fijo(media(x), 1)} soles.` },
+      { titulo: "Recta de los promedios", parte: "ee", ms: 1100, dice: () => "El octágono azul pasa a otra recta, con la misma escala. En esa recta ya no hay hogares: cada punto es una encuesta entera." },
+      { titulo: "Promedios de 200 encuestas", parte: "ee todo fpc", ms: 3200, dice: () => `Son ${CUANTOS} encuestas de ${n} hogares. Sus promedios se alejan ${fijo(tipico(), 2)} soles en lo típico; la fórmula da ${fijo(EE(n), 2)}. Es ${fijo(SC, 1)} entre ${num(Math.sqrt(n))}, y apenas menos porque ya visitaste a ${n} de ${N}.` },
     ],
     dibuja: (t) => pinta(t),
   });

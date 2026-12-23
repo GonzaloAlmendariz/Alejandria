@@ -1,13 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { anota, avanceActual, useAvance } from "../avance/almacen";
-import { CAPITULOS, cargas, dinamicas, fichas, historias, parteDe, porId } from "../catalogo";
+import { abiertas, CAPITULOS, dinamicas, fichas, historias, parteDe, porId, traeFicha } from "../catalogo";
 import { guardadas } from "../avance/eventos";
 import { baja, Boton, Copiable, Html, ve } from "../comun/piezas";
+import { usePorPartes, useRecuerdo } from "../comun/ritmo";
 import { esRecorrido, Figura } from "../figuras";
 import type { Ficha as F, Lado, Parte, Seccion } from "../tipos";
 import { Calculadora, CUENTAS } from "./Calculadora";
 import { seMuestra } from "../ejercicios/variantes";
 import { ConVariantes, UnProblema } from "./Problemas";
+import { useReparto } from "./reparto";
 
 /** El texto para el informe, sin las notas a mano. */
 const sinNotas = (html: string) => { const b = new DOMParser().parseFromString(html, "text/html").body; b.querySelectorAll(".anota-notas,.anota-lee").forEach((x) => x.remove()); return b.textContent!.trim(); };
@@ -54,14 +56,14 @@ const TEORIA = ["idea", "notacion", "figura", "supuestos", "teorema", "demostrac
 const ATAJOS: Record<string, string> = { notacion: "Notación", supuestos: "Definición", teorema: "Teorema", demostracion: "Demostración", amano: "A mano", ejemplo: "Ejemplo", problemas: "Problemas", idea: "La idea" };
 
 export function Ficha({ id }: { id: string }) {
-  const base = porId.get(id), [f, pon] = useState<F | null>(null), [modo, ponModo] = useState<"consultar" | "estudiar">("consultar");
+  const base = porId.get(id), [f, pon] = useState<F | null>(() => abiertas.get(id) ?? null), [modo, ponModo] = useRecuerdo<"consultar" | "estudiar">("modo", "consultar"), hoja = useRef<HTMLElement>(null);
   const { eventos } = useAvance();
   useEffect(() => {
-    pon(null); ponModo("consultar");
     let vale = true;
-    void cargas[id]?.().then((m) => { if (!vale) return; pon(m.default); const u = avanceActual().eventos.findLast((e) => e.tipo === "abrio"); if (u?.tipo !== "abrio" || u.ficha !== id) anota({ tipo: "abrio", ficha: id }); });
+    void traeFicha(id).then((m) => { if (!vale || !m) return; pon(m); const u = avanceActual().eventos.findLast((e) => e.tipo === "abrio"); if (u?.tipo !== "abrio" || u.ficha !== id) anota({ tipo: "abrio", ficha: id }); });
     return () => { vale = false; };
   }, [id]);
+  usePorPartes(hoja, modo + Boolean(f));
   if (!base) return <div className="banda"><div className="ancho"><h1>No existe esa ficha</h1><p className="leer" style={{ margin: "16px 0" }}>Puede que haya cambiado de nombre.</p><Boton principal onClick={() => ve("/indice")}>Ir al índice</Boton></div></div>;
   const cap = CAPITULOS[base.cap - 1], despues = fichas.filter((x) => x.necesita.includes(id));
   const migas = <nav className="migas" aria-label="Dónde estás"><a href={`#/capitulo/${cap.n}`}>Capítulo {cap.n}: {cap.titulo}</a></nav>;
@@ -70,18 +72,19 @@ export function Ficha({ id }: { id: string }) {
   const s = (t: string) => f.secciones.find((x) => x.tipo === t), teoria = f.secciones.filter((x) => TEORIA.includes(x.tipo)), veces = eventos.filter((e) => e.tipo === "respuesta" && e.ficha === id).length;
   const modos = <div className="fila modo" role="group" aria-label="Modo"><Boton aria-pressed={modo === "consultar"} onClick={() => ponModo("consultar")}>Consultar</Boton><Boton aria-pressed={modo === "estudiar"} onClick={() => ponModo("estudiar")}>Estudiar</Boton></div>;
   if (modo === "estudiar") return <Estudiar f={f} modos={modos} migas={migas} />;
-  return <article data-ficha={id}>
-    <div className={`fic ${f.figura ? "" : "sola"}`}>
+  return <article data-ficha={id} data-por-partes="" ref={hoja}>
+    <Entrada f={f}>
       {f.figura && <div className="escena"><Figura nombre={f.figura} cap={f.cap} /></div>}
       <div className="txt">{migas}
         {f.borrador && <div className="borrador"><b>Borrador</b><p className="aviso">{f.falta || "Falta terminarla y comprobarla."}</p></div>}
         {modos}<h1>{f.titulo}</h1><p className="nombres"><span lang="en">{f.en}</span>{f.simbolos.length > 0 && `, se escribe ${f.simbolos.slice(0, 3).join(", ")}`}</p>
         <Html html={f.respuesta} como="p" clase="entrada" />
         {f.formula && <Html html={f.formula} clase="ec formula" />}
+        <div className="fila acciones">{teoria.length > 0 && <Boton principal onClick={() => baja(`s-${teoria[0].tipo}`)}>Ver la teoría</Boton>}{s("problemas") && <Boton onClick={() => baja("s-problemas")}>Ir a los problemas</Boton>}<Boton aria-pressed={guardadas(eventos).includes(id)} onClick={() => anota({ tipo: "ajuste", clave: `guardada:${id}`, valor: guardadas(eventos).includes(id) ? "" : "si" })}>{guardadas(eventos).includes(id) ? "Guardada para estudiar" : "Guardar para estudiar"}</Boton><Boton onClick={() => print()}>Imprimir</Boton></div>
+        {(f.necesita.length > 0 || despues.length > 0) && <nav className="vecinas" aria-label="Fichas vecinas"><Vecinas rotulo="Se apoya en" ids={f.necesita} /><Vecinas rotulo="Abre el paso a" ids={despues.map((x) => x.id)} /></nav>}
         {f.calculadora && CUENTAS[f.calculadora] && <Calculadora key={f.calculadora} cual={f.calculadora} />}
-        <div className="fila" style={{ marginTop: 24 }}>{teoria.length > 0 && <Boton principal onClick={() => baja(`s-${teoria[0].tipo}`)}>Ver la teoría</Boton>}{s("problemas") && <Boton onClick={() => baja("s-problemas")}>Ir a los problemas</Boton>}<Boton aria-pressed={guardadas(eventos).includes(id)} onClick={() => anota({ tipo: "ajuste", clave: `guardada:${id}`, valor: guardadas(eventos).includes(id) ? "" : "si" })}>{guardadas(eventos).includes(id) ? "Guardada para estudiar" : "Guardar para estudiar"}</Boton><Boton onClick={() => print()}>Imprimir</Boton></div>
       </div>
-    </div>
+    </Entrada>
     <nav className="salta" aria-label="Partes de la ficha"><div className="fila">{f.secciones.filter((x) => ATAJOS[x.tipo]).map((x) => <Boton key={x.tipo} className="chico" onClick={() => baja(`s-${x.tipo}`)}>{ATAJOS[x.tipo]}</Boton>)}<Boton className="chico" onClick={() => baja("s-uso")}>Para usarla</Boton></div></nav>
     {teoria.map((x, i) => <UnaSeccion key={i} s={x} f={f} />)}
     {s("problemas") && <UnaSeccion s={s("problemas")!} f={f} />}
@@ -100,9 +103,18 @@ export function Ficha({ id }: { id: string }) {
   </article>;
 }
 
+const Vecinas = ({ rotulo, ids }: { rotulo: string; ids: string[] }) => (ids.length ? <div><p className="rotulo" style={{ marginBottom: 8 }}>{rotulo}</p>{ids.slice(0, 3).map((x) => <a key={x} href={`#/ficha/${x}`}>{nombre(x)}</a>)}</div> : null);
+
+/** La figura y la idea lado a lado. */
+function Entrada({ f, children }: { f: F; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useReparto(ref, f.id);
+  return <div className={`fic ${f.figura ? "" : "sola"}`} ref={ref}>{children}</div>;
+}
+
 /** El mismo contenido, de a un paso: apuesta, figura, teoría, problemas y contarlo con tus palabras. */
 function Estudiar({ f, modos, migas }: { f: F; modos: React.ReactNode; migas: React.ReactNode }) {
-  const [i, pon] = useState(0), [voto, ponVoto] = useState(-1);
+  const [i, pon] = useRecuerdo("paso", 0), [voto, ponVoto] = useRecuerdo("voto", -1);
   const pasos = useMemo(() => {
     const S = (...t: string[]) => f.secciones.filter((x) => t.includes(x.tipo));
     return [f.apuesta && { t: "La apuesta", s: [] as Seccion[] }, f.figura && { t: "La figura", s: [] }, { t: "La idea y la notación", s: S("idea", "notacion", "figura") }, { t: "Supuestos y teorema", s: S("supuestos", "teorema") }, { t: "Demostración", s: S("demostracion", "amano") }, { t: "Ejemplo", s: S("ejemplo") }, { t: "Problemas", s: S("problemas") }, { t: "Cuéntalo con tus palabras", s: S("explica") }]

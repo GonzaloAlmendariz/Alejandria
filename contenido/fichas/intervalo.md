@@ -4,7 +4,12 @@ simbolos: [IC, CI, z]
 alias: [nivel de confianza, rango de confianza, "1.96"]
 preguntas: ["¿Cómo explico el 95 % de confianza?", "¿Entre qué valores está el resultado real?"]
 respuesta: Es un rango calculado con un método que atrapa el valor verdadero en unas 95 de cada 100 muestras.
-formula: '\bar y\pm z\cdot\operatorname{SE}(\bar y)'
+formula: |
+  $$\n{1}{\bar y}{\n{2}{\pm}} \n{3}{z}\cdot\n{4}{\operatorname{SE}(\bar y)}$$
+  1 arriba | el promedio de tu muestra
+  2 abajo | hacia los dos lados
+  3 arriba | cuánta confianza quieres: 1.96 para 95 %
+  4 abajo | cuánto suele fallar un promedio
 figura: redes
 calculadora: intervalo
 confunde:
@@ -14,14 +19,25 @@ confunde:
 Imagina que lanzas una red alrededor de tu promedio. El valor real está quieto en algún sitio que no ves. Unas redes lo atrapan y otras no. Con 95 % de confianza, si repitieras la encuesta muchas veces, unas 95 de cada 100 redes lo atraparían.
 
 El ancho sale de la montaña de promedios. Si tiene forma de campana, el 95 % de las muestras cae a menos de 1.96 errores estándar del valor real. Y si tu promedio está a menos de 1.96 errores estándar del valor real, el valor real está a menos de 1.96 errores estándar de tu promedio. Eso es todo el truco:
-$$P\bigl(|\bar y-\bar y_{\mathcal U}|\le1.96\operatorname{SE}\bigr)\approx0.95$$
+:::anota
+$$P\bigl(\n{1}{|\bar y-\bar y_{\mathcal U}|}\le\n{2}{1.96\operatorname{SE}}\bigr)\approx\n{3}{0.95}$$
+1 arriba | a qué distancia cayó tu promedio del real
+2 abajo | lo que alcanza la red
+3 arriba | 95 de cada 100 muestras
+lee | la probabilidad de que tu promedio caiga a menos de 1.96 errores estándar del real es casi 95 %.
+:::
 El número que multiplica se llama $z$. Es 1.645 para 90 %, 1.96 para 95 % y 2.576 para 99 %. Más confianza pide una red más ancha.
 
 **El 95 % es del método.** El intervalo de tu informe ya lo atrapó o no lo atrapó, y no tienes cómo saberlo.
 
 ## Un ejemplo resuelto
 En 400 hogares sorteados, el agua cuesta en promedio 52 soles al mes, con error estándar de 1.5.
-$$52\pm1.96\cdot1.5=52\pm2.94\;\Rightarrow\;(49.1,\;54.9)$$
+:::anota
+$$\n{1}{52}\pm\n{2}{1.96\cdot1.5}=52\pm2.94\;\Rightarrow\;\n{3}{(49.1,\;54.9)}$$
+1 arriba | soles, en tus 400 hogares
+2 abajo | el largo de la red a cada lado
+3 arriba | desde dónde hasta dónde
+:::
 Con 99 % el margen sube a $2.576\cdot1.5=3.86$ y el intervalo va de 48.1 a 55.9.
 
 ## Problemas
@@ -43,7 +59,11 @@ Usaste el 2.576 del 99 %.
 Suma 1.96 veces el error estándar.
 :::
 :::solución
-$40+1.96\cdot2.5=44.9$.
+:::anota
+$$40+\n{1}{1.96}\cdot\n{2}{2.5}=44.9$$
+1 arriba | para 95 % de confianza
+2 abajo | un error estándar
+:::
 :::
 ### ¿Cuál frase es correcta?
 Tu intervalo del 95 % para el gasto promedio va de 49 a 55 soles.
@@ -70,7 +90,11 @@ Dividiste 99 entre 95. Se comparan los z.
 Lo único que cambia es $z$.
 :::
 :::solución
-$2.576/1.96\approx1.314$.
+:::anota
+$$\frac{\n{1}{2.576}}{\n{2}{1.96}}=1.314$$
+1 arriba | el $z$ de 99 %
+2 abajo | el $z$ de 95 %
+:::
 :::
 
 ## Cuándo no vale
@@ -85,7 +109,11 @@ m + c(-1, 1) * qnorm(0.975) * ee   # 49.06005 54.93995
 ```
 
 ## Para el informe
-"El gasto promedio es de 52 soles (IC 95 %: 49.1 a 54.9)."
+:::anota
+"El gasto promedio es de {1:52 soles} ({2:IC 95 %: 49.1 a 54.9})."
+1 arriba | lo que encontraste
+2 abajo | hasta dónde puede estar equivocado
+:::
 
 ## Dónde leerlo
 @lohr(2.5), que construye los intervalos a partir de todas las muestras posibles.

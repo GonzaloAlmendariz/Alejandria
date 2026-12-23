@@ -10,14 +10,14 @@ formula: |
   2 abajo | lo que saldría con $z$
   3 arriba | cuánto mueve $z$ a $y$
   4 abajo | cuánto va $z$ con $x$
-  lee | el coeficiente sale con lo suyo más lo que se cuela por la variable que falta.
+  lee | el coeficiente corto es el largo más el sesgo por la variable que falta.
 figura: sombra
 calculadora: omitida
 ejercicios: [c08-omitida-19]
 apuesta:
   p: "En La Ciudad, cada año más de estudios viene con 1.9 soles más de gasto. Los distritos con más estudios también son los más caros. Entre hogares del mismo distrito, ¿la diferencia será...?"
   o: [Menor, Igual, Mayor]
-  x: "Baja a 1.1. El resto venía del distrito, que empuja hacia el mismo lado."
+  x: "Baja a 1.1. El resto venía del distrito, que sube el gasto en la misma dirección."
 confunde:
   - [malos, "Una variable omitida es causa de las dos. Un mal control es consecuencia de alguna."]
   - [sesgo-seleccion, "Es el mismo problema. Allá se cuenta con grupos, y aquí, con coeficientes."]
@@ -28,7 +28,7 @@ Con las cuatro casas de [[residuos|la ficha anterior]].
 - $\hat\gamma$ | **Lo que agrega $z$,** también en la larga. | $8$
 - $b_{\text{corta}}$ | **Corta.** El coeficiente de $x$ cuando $z$ falta. | $2$
 - $\hat\delta$ | **Cuánto cambia $z$ cuando $x$ sube en 1.** Es la pendiente de $z$ sobre $x$. | $0.125$
-- $\hat\gamma\hat\delta$ | **Lo que se cuela.** | $1$
+- $\hat\gamma\hat\delta$ | **El sesgo por omitir $z$.** | $1$
 
 ## Definición y supuestos
 :::boceto caminos 1
@@ -37,17 +37,17 @@ Hay dos regresiones con las mismas personas:
 :::anota
 $$\begin{aligned}\text{larga: }y&=\hat\alpha+\hat\beta x+\n{1}{\hat\gamma z}+e\\[10pt]\text{corta: }y&=a+\n{2}{b_{\text{corta}}\,x}+e'\end{aligned}$$
 1 arriba | la corta deja esto fuera
-2 abajo | y aquí se mete una parte
+2 abajo | y una parte pasa a este coeficiente
 :::
 
 La igualdad (a) es aritmética y no supone nada. Para (b), que habla de sesgo, se supone además un modelo: $Y=\alpha+\beta x+\gamma z+\varepsilon$, donde $\beta$ es lo que quieres y el promedio de $\varepsilon$ es cero para cualquier $x$ y $z$.
 
 ## Teorema
-### a. Corta es larga más lo que se cuela
+### a. Relación entre la corta y la larga
 :::anota
 $$b_{\text{corta}}=\n{1}{\hat\beta}+\n{2}{\hat\gamma\,\hat\delta}$$
 1 arriba | entre casas de la misma zona
-2 abajo | lo que se cuela por no mirar la zona
+2 abajo | lo que se agrega por no mirar la zona
 :::
 
 ### b. El sesgo
@@ -56,14 +56,14 @@ Bajo el modelo, con $x$ y $z$ dados,
 :::anota
 $$E(b_{\text{corta}})=\n{1}{\beta}+\n{2}{\gamma\,\hat\delta}$$
 1 arriba | lo que quieres saber
-2 abajo | el sesgo: no hay ninguna $n$ que lo achique
+2 abajo | el sesgo: no baja al aumentar $n$
 :::
 
-### c. El signo
+### c. Signo del sesgo
 El signo del sesgo es el de $\gamma$ por el de $\hat\delta$.
 
 ## Demostración
-### 1. La pendiente respeta sumas
+### 1. Pendiente de una suma
 La pendiente de cualquier columna $w$ sobre $x$ es
 
 :::anota
@@ -75,7 +75,7 @@ Es una suma con pesos fijos. Entonces $P(cw+dw')=cP(w)+dP(w')$.
 :::usa recta
 $b=\sum u_iy_i/\sum u_i^2$.
 :::
-### 2. Cuatro pendientes fáciles
+### 2. Cuatro pendientes
 - $P(1)=0$, porque $\sum u_i=0$.
 - $P(x)=1$, porque $\sum u_ix_i=\sum u_i^2$.
 - $P(z)=\hat\delta$, por definición.
@@ -83,7 +83,7 @@ $b=\sum u_iy_i/\sum u_i^2$.
 :::usa residuos
 Paso 1: $\sum e_iw_i=0$ para cada variable incluida.
 :::
-### 3. Aplicarla a la larga
+### 3. Pendiente de la regresión larga
 La corta es $P(y)$, y $y$ es la suma de la larga:
 :::anota
 $$b_{\text{corta}}=\hat\alpha\n{1}{P(1)}+\hat\beta\n{2}{P(x)}+\hat\gamma\n{3}{P(z)}+\n{4}{P(e)}$$
@@ -97,7 +97,7 @@ Queda $\hat\beta+\hat\gamma\hat\delta$. **Queda probado (a).**
 :::cuenta Las cuatro casas
 $1+8\cdot0.125=2$.
 :::
-### 4. El sesgo
+### 4. Esperanza de la corta
 Aplica $P$ al modelo en vez de a la larga:
 :::anota
 $$b_{\text{corta}}=\beta+\gamma\hat\delta+\n{1}{P(\varepsilon)}$$
@@ -108,8 +108,8 @@ Con $x$ y $z$ dados, $P(\varepsilon)$ es una suma con pesos fijos de cosas con p
 :::usa esperanza
 Las constantes salen y la esperanza de una suma es la suma.
 :::
-:::nota El tamaño de la muestra no aparece
-$\gamma\hat\delta$ no se achica con $n$. Con más encuestas, la respuesta equivocada sale con más decimales.
+:::nota Efecto del tamaño de la muestra
+$\gamma\hat\delta$ no se achica con $n$. Con más encuestas, el intervalo se angosta alrededor de un valor equivocado.
 :::
 
 ## Un ejemplo resuelto
@@ -118,8 +118,8 @@ Quienes ven noticias confían 6 puntos más en la municipalidad. Sospechas del i
 **1. ¿Va con ver noticias?** Sí, seguro. Supón que entre quienes ven noticias hay 30 puntos más de interesados: $\delta=0.30$.
 
 **2. ¿Mueve la confianza?** Aquí hay que pensar.
-- Si los interesados confían 10 puntos más, se cuelan $0.30\cdot10=3$. Quedan 3 de los 6.
-- Si confían 10 menos, se cuelan −3. La diferencia limpia sería 9.
+- Si los interesados confían 10 puntos más, el sesgo es $0.30\cdot10=3$. Quedan 3 de los 6.
+- Si confían 10 menos, el sesgo es −3. Sin él, la diferencia sería 9.
 
 La primera, por partes:
 :::anota
@@ -142,13 +142,13 @@ Escribe los dos signos antes de abrir los datos. Si no puedes decidirlos, la rel
 :::
 
 ## Problemas
-### Qué hizo falta
+### Coeficiente de la variable omitida
 La corta da 0.10, la larga 0.25 y $\hat\delta=0.3$. ¿Cuánto vale $\hat\gamma$?
 :::respuesta -0.5
-Correcto. Lo que faltaba empujaba hacia abajo.
+Correcto. La variable omitida sesgaba hacia abajo.
 :::
 :::si 0.5
-El signo: corta menos larga es −0.15.
+Revisa el signo: corta menos larga es −0.15.
 :::
 :::si -0.045
 Hay que dividir entre 0.3, no multiplicar.
@@ -159,11 +159,11 @@ $0.10=0.25+\hat\gamma\cdot0.3$.
 :::solución
 :::anota
 $$\hat\gamma=\frac{\n{1}{0.10-0.25}}{\n{2}{0.3}}=-0.5$$
-1 arriba | corta menos larga: lo que se coló
+1 arriba | corta menos larga: el sesgo
 2 abajo | $\hat\delta$
 :::
 :::
-### Reforzamiento
+### Clases de reforzamiento
 Los alumnos que van a reforzamiento sacan peores notas. Van, sobre todo, quienes ya tenían notas bajas. ¿Qué le pasa al coeficiente de reforzamiento si falta la nota previa?
 :::opciones
 - Sale de menos, y puede hasta cambiar de signo :: Correcto. Tener buena nota previa sube la nota ($\gamma>0$) y va con menos reforzamiento ($\delta<0$).
@@ -176,7 +176,7 @@ Escribe el signo de $\gamma$ y el de $\delta$.
 :::solución
 Positivo por negativo da negativo. El programa puede servir y parecer que daña.
 :::
-### Bomberos
+### Bomberos y daños
 Mientras más bomberos van a un incendio, más daño hay. ¿Qué falta y qué hace?
 :::opciones
 - El tamaño del incendio, que hace salir el coeficiente de más :: Correcto. Sube el daño y sube los bomberos.
@@ -198,9 +198,9 @@ Correcto. En un sorteo cualquiera puede haber un desbalance, y en promedio no.
 ¿Qué relación hay entre un sorteo y la educación previa?
 :::
 :::solución
-El promedio de $\hat\delta$ es 0. Por eso el sorteo vale tanto: protege también de lo que no se te ocurrió.
+El promedio de $\hat\delta$ es 0. Por eso el sorteo protege también de las variables que no conoces.
 :::
-### Dos que faltan
+### Dos variables omitidas
 Faltan dos variables, $z_1$ y $z_2$. Escribe el sesgo. ¿Puede ser cero aunque las dos importen?
 :::pista
 $P$ se aplica igual a una suma más larga.
@@ -211,7 +211,7 @@ $b_{\text{corta}}=\hat\beta+\hat\gamma_1\hat\delta_1+\hat\gamma_2\hat\delta_2$. 
 
 ## Cuándo no vale
 - **La igualdad vale con las mismas personas** en las dos regresiones. Si agregar $z$ te hace perder casos, cambian dos cosas a la vez.
-- **Larga no quiere decir causal.** Solo está limpia de $z$. Puede faltar otra.
+- **Larga no quiere decir causal.** Solo descuenta $z$. Puede faltar otra.
 - **No todo lo que se puede agregar conviene.** Mira [[malos|los malos controles]].
 
 ## En R
@@ -237,4 +237,4 @@ c(corta, larga["x"] + larga["z"] * delta)     # 2 2
 1. Las dos condiciones para que una variable ausente estorbe.
 1. La fórmula, señalando cada parte en la figura.
 1. Por qué encuestar a más gente no ayuda.
-1. Una relación de tus encuestas: qué falta y hacia dónde empuja.
+1. Una relación de tus encuestas: qué falta y hacia dónde sesga.

@@ -4,7 +4,11 @@ simbolos: [Ax = b]
 alias: [sistema de ecuaciones, eliminación gaussiana, gauss, gauss-jordan, resolver ecuaciones, pivote, infinitas soluciones, sistema incompatible]
 preguntas: ["¿Cómo se resuelve un sistema de ecuaciones?", "¿Cuándo un sistema no tiene solución?"]
 respuesta: "Varias condiciones que deben cumplirse a la vez. Se resuelven eliminando una incógnita por paso. Hay una solución, ninguna o infinitas."
-formula: 'A\mathbf x=\mathbf b'
+formula: |
+  $$\n{1}{A}\,\n{2}{\mathbf x}=\n{3}{\mathbf b}$$
+  1 arriba | los números que ya sabes
+  2 abajo | lo que buscas
+  3 arriba | lo que tiene que dar
 figura: sistemas
 calculadora: sistemas
 apuesta:
@@ -15,6 +19,13 @@ confunde:
   - [calibracion, "Calibrar es un caso: las incógnitas corrigen los pesos y cada total del censo es una ecuación."]
 ---
 ## Notación
+:::anota
+$$\n{1}{100}\n{2}{g}+60m+30j=\n{3}{0}$$
+1 arriba | un coeficiente: encuestaste a 100
+2 abajo | una incógnita
+3 arriba | el total ya está bien: no falta nada
+:::
+
 - $A$ | **Los coeficientes.** Una fila por ecuación, una columna por incógnita. |
 - $\mathbf x$ | **Las incógnitas.** | $(g,m,j)$
 - $\mathbf b$ | **Lo que debe dar** cada ecuación. | $(0,-60,120)$
@@ -28,6 +39,12 @@ $$A\mathbf x=\mathbf b$$
 Se lee de dos maneras:
 - **Por filas:** encontrar un punto que cumpla todas las ecuaciones a la vez.
 - **Por columnas:** encontrar la receta que arma $\mathbf b$ con las columnas de $A$.
+
+:::anota
+$$\n{1}{g}\begin{pmatrix}100\\60\\30\end{pmatrix}+m\begin{pmatrix}60\\60\\20\end{pmatrix}+j\begin{pmatrix}30\\20\\30\end{pmatrix}=\n{2}{\begin{pmatrix}0\\-60\\120\end{pmatrix}}$$
+1 arriba | cuánto de esta columna
+2 abajo | lo que hay que armar
+:::
 
 **Eliminar** es cambiar el sistema por otro más simple con tres movimientos: intercambiar dos ecuaciones, multiplicar una por un número distinto de cero, y sumarle a una un múltiplo de otra.
 
@@ -44,7 +61,11 @@ Si hay tantas ecuaciones como incógnitas, y la eliminación encuentra un pivote
 Si $\mathbf x$ cumple las ecuaciones viejas, cumple las nuevas, porque son sumas y múltiplos de ellas. Y cada movimiento tiene su contrario: volver a intercambiar, dividir entre el mismo número, restar lo que se sumó. Así que lo que cumple las nuevas cumple las viejas. **Queda probado (a).**
 ### 2. Si hay dos, hay infinitas
 Supón que $\mathbf u$ y $\mathbf v$ son soluciones distintas. Entonces, para cualquier $t$,
-$$A\bigl(\mathbf u+t(\mathbf v-\mathbf u)\bigr)=\mathbf b+t(\mathbf b-\mathbf b)=\mathbf b$$
+:::anota
+$$A\bigl(\n{1}{\mathbf u+t(\mathbf v-\mathbf u)}\bigr)=\mathbf b+t(\n{2}{\mathbf b-\mathbf b})=\mathbf b$$
+1 arriba | cualquier punto de la recta que las une
+2 abajo | se cancela: también es solución
+:::
 Toda la recta que pasa por las dos es solución. **Queda probado (b).**
 :::usa matriz
 $A$ respeta sumas y múltiplos.
@@ -65,12 +86,25 @@ Encuestas a 100 personas de una población de 900. Cada una pesa 9. Pero tu mues
 
 El peso nuevo es $9+g+m\cdot\text{mujer}+j\cdot\text{joven}$. Cada total pendiente es una ecuación:
 
-$$\begin{aligned}100g+60m+30j&=0\\60g+60m+20j&=-60\\30g+20m+30j&=120\end{aligned}$$
+:::anota
+$$\begin{aligned}100g+60m+30j&=\n{1}{0}\\60g+60m+20j&=\n{2}{-60}\\30g+20m+30j&=\n{3}{120}\end{aligned}$$
+1 arriba | el total ya calza
+2 derecha | sobran 60 mujeres
+3 abajo | faltan 120 jóvenes
+:::
 
 1. **Divide entre 10:** $10g+6m+3j=0$; $6g+6m+2j=-6$; $3g+2m+3j=12$.
 1. **Elimina $g$.** Segunda menos $0.6$ veces la primera: $2.4m+0.2j=-6$. Tercera menos $0.3$ veces la primera: $0.2m+2.1j=12$.
 1. **Elimina $m$.** Multiplica la última por 12 y réstale la otra: $25j=150$. Sale $j=6$.
 1. **Hacia arriba:** $2.4m=-6-1.2$, así que $m=-3$. Y $10g=18-18$, así que $g=0$.
+
+:::anota
+$$\n{1}{9}+\n{2}{0}\n{3}{-3}+\n{4}{6}=12$$
+1 arriba | el peso de antes
+2 abajo | para todos
+3 arriba | por ser mujer
+4 abajo | por ser joven
+:::
 
 **Los pesos:** 9 para hombres mayores, 15 para hombres jóvenes, 6 para mujeres mayores y 12 para mujeres jóvenes. Cumplen: $40\cdot6+20\cdot12=480$ mujeres, $10\cdot15+20\cdot12=390$ jóvenes, y 900 en total.
 
@@ -87,7 +121,11 @@ Ese es $a$.
 Resta dos veces la primera a la segunda.
 :::
 :::solución
-$2b=54-48=6$, y $b=3$.
+:::anota
+$$(6a+14b)-\n{1}{(6a+12b)}=\n{2}{54-48}$$
+1 arriba | el doble de la primera
+2 abajo | queda $2b=6$, y $b=3$
+:::
 :::
 ### ¿Cuándo no se contradicen?
 $2x+4y=10$ y $3x+6y=k$. ¿Con qué valor de $k$ hay solución?
@@ -101,7 +139,13 @@ Las ecuaciones se multiplican, no se les suma un número.
 La segunda es 1.5 veces la primera, en el lado izquierdo.
 :::
 :::solución
-$1.5\cdot10=15$. Con cualquier otro $k$, no hay ninguna solución.
+:::anota
+$$\n{1}{1.5}\cdot\n{2}{10}=15$$
+1 arriba | cuánto creció el lado izquierdo
+2 abajo | el derecho tiene que crecer igual
+:::
+
+Con cualquier otro $k$, no hay ninguna solución.
 :::
 ### Comprobar un peso
 En el ejemplo, ¿a cuántos hombres representan los pesos nuevos?
@@ -115,7 +159,11 @@ Ese era el total con el peso de 9.
 30 hombres con peso de 9 y 10 con peso de 15.
 :::
 :::solución
-$270+150=420$.
+:::anota
+$$\n{1}{30\cdot9}+\n{2}{10\cdot15}=420$$
+1 arriba | hombres mayores
+2 abajo | hombres jóvenes
+:::
 :::
 ### Una ecuación de más
 Agregas una cuarta condición: que los hombres sean 420. ¿Qué pasa?

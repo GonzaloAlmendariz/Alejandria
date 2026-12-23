@@ -23,10 +23,31 @@ Lo honesto es contarlo así: una idea brillante, una evidencia que se está disc
 ## Un ejemplo resuelto
 Tienes 200 pueblos, 100 a cada lado, y una diferencia de 0.30 desviaciones en consumo.
 
-- **Como si fueran independientes:** error de $\sqrt{\tfrac2{100}}=0.141$. El cociente es 2.1, con p de 0.03.
-- **Si cada 10 pueblos vecinos se parecen** con correlación de 0.3: el factor es $1+9\cdot0.3=3.7$. El error sube a $0.141\cdot1.92=0.272$. El cociente es 1.1.
+**Como si fueran independientes,** el error es:
+:::anota
+$$\sqrt{\frac{\n{1}{2}}{\n{2}{100}}}=0.141$$
+1 arriba | dos lados de la línea
+2 abajo | pueblos en cada lado
+:::
 
-La diferencia de 0.30 no se movió. Los 200 pueblos valen por 54.
+El cociente es 2.1, con p de 0.03.
+
+**Si cada 10 pueblos vecinos se parecen** con correlación de 0.3, el error crece:
+:::anota
+$$\n{1}{\sqrt{\tfrac2{100}}}\cdot\sqrt{1+\n{2}{9}\cdot\n{3}{0.3}}=0.272$$
+1 arriba | el de antes
+2 abajo | los otros nueve de su grupo
+3 arriba | cuánto se parecen
+:::
+
+El cociente baja a 1.1.
+
+La diferencia de 0.30 no se movió. Los 200 pueblos valen por menos:
+:::anota
+$$\frac{\n{1}{200}}{\n{2}{3.7}}=54$$
+1 arriba | los que encuestaste
+2 abajo | $1+9\cdot0.3$, por ser vecinos
+:::
 
 ## Problemas
 ### Con menos parecido
@@ -41,7 +62,11 @@ Ese es sin tomar en cuenta a los vecinos.
 El factor de la varianza es $1+9\cdot0.1$.
 :::
 :::solución
-$0.141\cdot\sqrt{1.9}=0.195$.
+:::anota
+$$\sqrt{\tfrac2{100}}\cdot\sqrt{1+\n{1}{9}\cdot\n{2}{0.1}}=0.195$$
+1 arriba | los otros nueve del grupo
+2 abajo | se parecen menos que antes
+:::
 :::
 ### Otra frontera
 Quieres comparar escuelas a los dos lados del límite entre dos regiones. ¿Qué objeción es más seria?
@@ -72,7 +97,11 @@ feols(consumo ~ mita + altura + pendiente, data = base,
 ```
 
 ## Para el informe
-"Se comparó a comunidades a menos de 50 km de la frontera. Los errores estándar toman en cuenta la correlación entre comunidades cercanas, y se muestran con tres distancias."
+:::anota
+"Se comparó a comunidades {1:a menos de 50 km} de la frontera. Los errores estándar toman en cuenta la correlación entre comunidades cercanas, y se muestran {2:con tres distancias}."
+1 arriba | la ventana, medida en el mapa
+2 abajo | nadie sabe hasta dónde llega el parecido
+:::
 
 ## Dónde leerlo
 - Dell (2010), <a href="https://econometricsociety.org/publications/econometrica/2010/11/01/persistent-effects-perus-mining" target="_blank" rel="noreferrer">The Persistent Effects of Peru's Mining Mita</a>.

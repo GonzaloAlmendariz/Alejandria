@@ -4,7 +4,10 @@ simbolos: ["χ²", "X²"]
 alias: [ji cuadrado, chi cuadrada, chi2, chi cuadrado, prueba de independencia, tabla cruzada, tabla de contingencia, chi-square, "chisq.test", asociación entre categorías]
 preguntas: ["¿Dos preguntas de mi encuesta están relacionadas?", "¿Cómo pruebo un cruce de categorías?"]
 respuesta: "Compara lo que contaste con lo que esperarías si las dos preguntas no tuvieran relación, y junta todas las distancias en un número."
-formula: '\chi^2=\sum\frac{(O-E)^2}E'
+formula: |
+  $$\chi^2=\n{1}{\sum}\frac{{\n{2}{(O-E)^2}}}E$$
+  1 abajo | suma todas las casillas
+  2 arriba | lo que contaste menos lo que esperabas, al cuadrado
 figura: ji
 calculadora: ji
 confunde:
@@ -14,7 +17,13 @@ confunde:
 ## La idea
 Preguntaste a 200 mujeres y 200 hombres si apoyan una obra: 120 y 100 dicen que sí. ¿Hay relación con el sexo?
 
-**Lo esperado.** En total dijo que sí el 55 %. Si el sexo no importara, cada grupo tendría 110 síes. Es la regla de [[independencia|independencia]]: total de la fila por total de la columna, entre el total.
+**Lo esperado.** En total dijo que sí el 55 %. Si el sexo no importara, cada grupo tendría 110 síes:
+:::anota
+$$\n{1}{0.55}\cdot\n{2}{200}=110$$
+1 arriba | la parte de todos que dice sí
+2 abajo | las mujeres, y también los hombres
+:::
+Es la regla de [[independencia|independencia]]: total de la fila por total de la columna, entre el total.
 
 **La distancia.** Para cada casilla, resta, eleva al cuadrado y divide entre lo esperado. Se divide porque 10 personas de más pesan mucho donde esperabas 20 y casi nada donde esperabas 2000.
 
@@ -22,7 +31,12 @@ Preguntaste a 200 mujeres y 200 hombres si apoyan una obra: 120 y 100 dicen que 
 
 ## Un ejemplo resuelto
 Con esos datos, las cuatro casillas se alejan 10 de lo esperado:
-$$\chi^2=\frac{10^2}{110}+\frac{10^2}{90}+\frac{10^2}{110}+\frac{10^2}{90}=4.04$$
+:::anota
+$$\chi^2=\frac{{\n{1}{10^2}}}{\n{2}{110}}+\frac{10^2}{90}+\frac{10^2}{110}+\frac{10^2}{\n{3}{90}}=4.04$$
+1 arriba | contaste 120 y esperabas 110
+2 abajo | los síes que esperabas
+3 abajo | los noes que esperabas
+:::
 El valor p es 0.044. Por el otro camino, $z=0.10/\sqrt{0.55\cdot0.45\,(2/200)}=2.01$, y $2.01^2=4.04$.
 
 ## Problemas
@@ -38,7 +52,11 @@ Repartiste los 90 por mitades. Los jóvenes son el 40 %, no el 50.
 ¿Qué parte del total usa el servicio?
 :::
 :::solución
-Lo usa el 30 % del total, y $0.30\cdot120=36$.
+:::anota
+$$\n{1}{0.30}\cdot\n{2}{120}=36$$
+1 arriba | la parte de todos que lo usa
+2 abajo | jóvenes
+:::
 :::
 ### El doble de encuestas
 Repites la encuesta con el doble de gente y obtienes exactamente los mismos porcentajes. ¿Qué pasa con $\chi^2$?
@@ -65,7 +83,11 @@ Ese es el número de casillas. Los totales ya fijan varias.
 (filas − 1) × (columnas − 1).
 :::
 :::solución
-$(4-1)(3-1)=6$.
+:::anota
+$$(\n{1}{4-1})(\n{2}{3-1})=6$$
+1 arriba | respuestas menos una
+2 abajo | regiones menos una
+:::
 :::
 
 ## Cuándo no vale

@@ -4,7 +4,12 @@ simbolos: ["1 + cv²"]
 alias: [n_ef, deff_w, kish, efecto de los pesos, efecto de ponderación, tamaño efectivo, muestra efectiva, effective sample size, unequal weighting effect, design effect due to weighting, pérdida por ponderar, UWE]
 preguntas: ["¿Cuánto pierdo por tener pesos muy distintos?", "¿Cuántas encuestas valen las mías después de ponderar?"]
 respuesta: "Cuando unos pesan mucho más que otros, pocas entrevistas deciden el resultado y la muestra rinde como si fuera más chica."
-formula: 'n_{\text{ef}}=\frac{\bigl(\sum w_i\bigr)^2}{\sum w_i^2}'
+formula: |
+  $$\n{1}{n_{\text{ef}}}=\frac{\n{2}{\bigl(\sum w_i\bigr)^2}}{\n{3}{\sum w_i^2}}$$
+  1 abajo | cuántas entrevistas parejas valen las tuyas
+  2 arriba | primero sumas los pesos, después elevas
+  3 abajo | primero elevas cada peso: el más grande manda
+  lee | la suma de los pesos, al cuadrado, entre la suma de los cuadrados.
 figura: desiguales
 calculadora: desiguales
 confunde:
@@ -13,21 +18,49 @@ confunde:
 ---
 ## La idea
 Imagina que promedias diez notas y una pesa cien veces más que las otras. El promedio es casi esa nota. Tener diez no te sirvió de mucho.
+:::anota
+$$\frac{\n{1}{(9+100)^2}}{\n{2}{9+100^2}}=\frac{11\,881}{10\,009}\approx\n{3}{1.19}$$
+1 arriba | nueve notas que pesan 1 y una que pesa 100
+2 abajo | el cuadrado de 100 se come a los demás
+3 abajo | diez notas que valen como una
+:::
 
 **La cuenta.** Supón que los datos son independientes, con la misma varianza $\sigma^2$, y que los pesos no tienen relación con lo que mides. La media ponderada es $\sum w_iy_i/\sum w_i$, y su varianza,
-$$V(\bar y_w)=\frac{\sum w_i^2\,\sigma^2}{\bigl(\sum w_i\bigr)^2}$$
+:::anota
+$$V(\bar y_w)=\frac{\n{1}{\sum w_i^2}\,\n{2}{\sigma^2}}{\n{3}{\bigl(\sum w_i\bigr)^2}}$$
+1 arriba | cada peso sale de la varianza al cuadrado
+2 arriba | qué tanto varía cada dato
+3 abajo | el divisor del promedio, también al cuadrado
+:::
 Con pesos iguales sería $\sigma^2/n$. El cociente entre las dos es el costo de los pesos:
-$$\text{deff}_w=\frac{n\sum w_i^2}{\bigl(\sum w_i\bigr)^2}=1+\text{cv}^2(w)$$
+:::anota
+$$\n{1}{\text{deff}_w}=\frac{n\sum w_i^2}{\bigl(\sum w_i\bigr)^2}=1+\n{2}{\text{cv}^2(w)}$$
+1 arriba | por cuánto se multiplica la varianza
+2 abajo | qué tan distintos son los pesos; si son iguales, cero
+:::
 donde $\text{cv}(w)$ es la desviación estándar de los pesos, dividiendo entre $n$, sobre su promedio. La segunda igualdad sale de escribir el promedio de los cuadrados como varianza más promedio al cuadrado. Divide $n$ entre ese número y tienes la **muestra efectiva**.
 
 Nunca es menor que 1. Los pesos desiguales, con estos supuestos, siempre cuestan.
 
 ## Un ejemplo resuelto
 En la Ciudad hiciste 70 entrevistas en un distrito y 10 en cada uno de los otros tres. Los pesos son $225/70=3.21$ y $225/10=22.5$.
-$$\sum w=70\cdot3.21+30\cdot22.5=900$$
-$$\sum w^2=70\cdot10.33+30\cdot506.25=15\,911$$
-$$n_{\text{ef}}=\frac{900^2}{15\,911}\approx51$$
-Tus cien entrevistas valen como 51 para el promedio de la ciudad. Lo pagaste para conocer mejor un distrito.
+:::anota
+$$\sum w=\n{1}{70\cdot3.21}+\n{2}{30\cdot22.5}=900$$
+1 arriba | los del distrito con 70 entrevistas
+2 abajo | los otros tres distritos, 10 en cada uno
+:::
+:::anota
+$$\sum w^2=70\cdot\n{1}{10.33}+30\cdot\n{2}{506.25}=15\,911$$
+1 arriba | 3.21 al cuadrado
+2 abajo | 22.5 al cuadrado: aquí está casi todo
+:::
+:::anota
+$$n_{\text{ef}}=\frac{\n{1}{900^2}}{\n{2}{15\,911}}\approx\n{3}{51}$$
+1 arriba | la suma, al cuadrado
+2 abajo | la suma de los cuadrados
+3 arriba | de tus cien, rinden 51
+:::
+Eso, para el promedio de la ciudad. A cambio conoces mejor un distrito.
 
 ## Problemas
 ### Cuatro pesos
@@ -45,7 +78,11 @@ Esa es la suma de los pesos.
 Suma al cuadrado entre suma de cuadrados.
 :::
 :::solución
-$(1+1+1+5)^2/(1+1+1+25)=64/28\approx2.29$.
+:::anota
+$$\frac{\n{1}{(1+1+1+5)^2}}{\n{2}{1+1+1+25}}=\frac{64}{28}\approx2.29$$
+1 arriba | sumas y luego elevas
+2 abajo | elevas y luego sumas: el 5 pasa a 25
+:::
 :::
 ### El margen que publicas
 Haces 1000 encuestas y el efecto de los pesos es 1.6. ¿Cuál es el margen, en puntos, para un porcentaje cercano al 50 %?
@@ -62,13 +99,24 @@ Multiplicaste el margen por 1.6. El margen se multiplica por la raíz.
 Muestra efectiva: $1000/1.6$.
 :::
 :::solución
-$1000/1.6=625$ y $98/\sqrt{625}=3.92$.
+:::anota
+$$\frac{1000}{\n{1}{1.6}}=625\qquad\frac{\n{2}{98}}{\sqrt{\n{3}{625}}}=3.92$$
+1 abajo | lo que cuestan los pesos
+2 arriba | 1.96 por 50: el margen, en puntos, de una sola persona
+3 abajo | las que valen, no las 1000 que hiciste
+:::
 :::
 
 ## Cuándo no vale
 - **Si los pesos van con lo que mides,** la cuenta exagera. Dar más probabilidad a las empresas grandes al medir ventas desiguala los pesos y baja el error.
 - **No incluye los conglomerados.** Para el error completo usa el diseño: [[ultimo|último conglomerado]].
 - **No es una razón para no ponderar.** Quitar los pesos baja el error y puede meter un sesgo mucho mayor.
+
+:::anota
+$$\text{error total}^2=\n{1}{\text{varianza}}+\n{2}{\text{sesgo}^2}$$
+1 arriba | baja si quitas los pesos
+2 abajo | sube, y no se arregla con más entrevistas
+:::
 
 ## En R
 ```r
@@ -77,7 +125,11 @@ sum(w)^2 / sum(w^2)                 # 50.9
 ```
 
 ## Para el informe
-"El efecto de la ponderación fue de 1.96, por lo que la muestra efectiva para el total es de 51 casos."
+:::anota
+"El efecto de la ponderación fue de {1:1.96}, por lo que la muestra efectiva para el total es de {2:51 casos}."
+1 arriba | la varianza casi se duplica; no es el 1.96 del intervalo
+2 abajo | 100 entrevistas entre 1.96
+:::
 
 ## Dónde leerlo
 @lohr(7.4) reúne los efectos de diseño. La cuenta se atribuye a Kish, y Spencer (2000) muestra qué pasa cuando los pesos sí van con la variable.

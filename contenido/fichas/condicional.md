@@ -4,7 +4,11 @@ simbolos: ["P(A|B)", "P(B|A)", "A ∩ B"]
 alias: [probabilidad condicional, teorema de Bayes, regla de Bayes, probabilidad conjunta, probabilidad total, falso positivo, tabla cruzada, bayes]
 preguntas: ["¿Porcentaje por fila o por columna?", "¿Porcentaje de quiénes?", "Mi alerta se encendió, ¿qué tan probable es que la encuesta sea mala?"]
 respuesta: "Condicionar es cambiar entre quiénes divides. De los que cumplen B, ¿qué parte cumple A?"
-formula: 'P(A\mid B)=\frac{P(A\cap B)}{P(B)}'
+formula: |
+  $$\n{1}{P(A\mid B)}=\frac{{\n{2}{P(A\cap B)}}}{\n{3}{P(B)}}$$
+  1 arriba | de los que cumplen $B$, qué parte cumple $A$
+  2 arriba | los que cumplen las dos cosas
+  3 abajo | solo entre estos se divide
 figura: tabla-condicional
 ejercicios: [c03-bayes-09]
 apuesta:
@@ -16,6 +20,14 @@ confunde:
   - [valor-p, "El valor p es la probabilidad de los datos si no hay efecto. No es la probabilidad de que no haya efecto."]
 ---
 ## Notación
+Tres signos nuevos, todos para decir de quiénes hablas:
+:::anota
+$$P(A\n{1}{\mid}B)\qquad P(A\n{2}{\cap}B)\qquad P(B^{\n{3}{c}})$$
+1 arriba | se lee "dado": ya sabes que pasó $B$
+2 abajo | se lee "y": pasan las dos cosas
+3 arriba | $c$ de contrario: no pasó
+:::
+
 La última columna usa el pueblo de cuatro casas del capítulo 1, del que sorteas dos.
 - $A,\;B$ | **Sucesos.** Algo que puede pasar o no. | $A$: sale la casa D. $B$: sale la casa A
 - $A\cap B$ | **Los dos a la vez.** | salen A y D
@@ -24,8 +36,15 @@ La última columna usa el pueblo de cuatro casas del capítulo 1, del que sortea
 - $P(A\mid B)$ | **La probabilidad de $A$ si ya sabes que pasó $B$.** La barra se lee "dado". | $\tfrac13$
 
 ## Definición y supuestos
-$$P(A\mid B)=\frac{P(A\cap B)}{P(B)}$$
-Al saber que pasó $B$, los demás resultados dejan de contar. $B$ es ahora el total, y de ahí que vaya abajo. Si todos los resultados pesan igual, es una división de conteos: cuántos cumplen las dos cosas, entre cuántos cumplen $B$.
+Con los hogares del distrito 1 de La Ciudad:
+:::anota
+$$P(\n{1}{\text{gasta poco}}\mid\n{2}{\text{distrito 1}})=\frac{\n{3}{158}}{\n{4}{225}}=0.70$$
+1 arriba | lo que preguntas
+2 abajo | lo que ya sabes
+3 arriba | viven ahí y gastan poco
+4 abajo | todos los del distrito, y nadie más
+:::
+Al saber que pasó $B$, los demás resultados dejan de contar. $B$ es ahora el total, y por eso va abajo.
 
 Solo se necesita una condición: $P(B)>0$. No hace falta que $B$ ocurra antes que $A$, ni que lo cause.
 
@@ -38,24 +57,47 @@ Antes de saberlo era $\tfrac12$.
 
 ## Teorema
 ### a. Regla del producto
-$$P(A\cap B)=P(B)\,P(A\mid B)$$
+:::anota
+$$P(A\cap B)=\n{1}{P(B)}\,\n{2}{P(A\mid B)}$$
+1 arriba | primero pasa una
+2 abajo | y después, la otra, sabiendo eso
+:::
 ### b. Probabilidad total
-$$P(A)=\sum_{k}P(B_k)\,P(A\mid B_k)$$
+:::anota
+$$P(A)=\n{1}{\sum_{k}}{\n{2}{P(B_k)}}\,\n{3}{P(A\mid B_k)}$$
+1 abajo | suma grupo por grupo
+2 arriba | el tamaño del grupo
+3 abajo | qué parte de ese grupo cumple $A$
+:::
 Los $B_k$ no se pisan y entre todos cubren todo.
 ### c. Bayes
-$$P(B\mid A)=\frac{P(A\mid B)\,P(B)}{P(A)}$$
+:::anota
+$$P(B\mid A)=\frac{{\n{1}{P(A\mid B)\,P(B)}}}{\n{2}{P(A)}}$$
+1 arriba | los que cumplen las dos cosas
+2 abajo | ahora se divide entre los de $A$
+:::
 
 ## Demostración
 ### 1. Despejar
-Multiplica la definición por $P(B)$. **Queda probado (a).** En palabras: la parte que cumple las dos cosas es la parte que cumple $B$, y de esa, la que además cumple $A$.
+Multiplica la definición por $P(B)$. **Queda probado (a).** Con el distrito 1:
+:::anota
+$$\n{1}{\frac{225}{900}}\cdot\n{2}{\frac{158}{225}}=\n{3}{\frac{158}{900}}$$
+1 arriba | vive en el distrito 1
+2 abajo | y de esos, gasta poco
+3 arriba | cumple las dos cosas, entre todos los hogares
+:::
 :::casas
 $$P(A\text{ y }D)=\tfrac12\cdot\tfrac13=\tfrac16$$
 Es una de las seis parejas.
 :::
 ### 2. Partir por grupos
 Cada resultado de $A$ está en uno y solo uno de los grupos $B_k$. Entonces las partes $A\cap B_k$ no se repiten y suman $A$:
-$$P(A)=\sum_kP(A\cap B_k)=\sum_kP(B_k)\,P(A\mid B_k)$$
-En la segunda igualdad se usó (a) en cada grupo. **Queda probado (b).**
+:::anota
+$$P(A)=\sum_k\n{1}{P(A\cap B_k)}=\sum_k\n{2}{P(B_k)\,P(A\mid B_k)}$$
+1 arriba | la parte de $A$ que cae en ese grupo
+2 abajo | la misma parte, escrita con (a)
+:::
+**Queda probado (b).**
 :::usa sumatorias
 Una suma se puede partir en grupos que no se pisen.
 :::
@@ -65,7 +107,12 @@ $$P(D)=\tfrac12\cdot\tfrac13+\tfrac12\cdot\tfrac23=\tfrac12$$
 :::
 ### 3. La misma casilla, contada desde dos lados
 $A\cap B$ y $B\cap A$ son lo mismo. Aplica (a) en los dos sentidos:
-$$P(A)\,P(B\mid A)=P(A\cap B)=P(B)\,P(A\mid B)$$
+:::anota
+$$\n{1}{P(A)\,P(B\mid A)}=\n{2}{P(A\cap B)}=\n{3}{P(B)\,P(A\mid B)}$$
+1 arriba | empezando por $A$
+2 abajo | la misma casilla
+3 arriba | empezando por $B$
+:::
 Divide entre $P(A)$. **Queda probado (c).** Bayes no agrega nada nuevo a la tabla: es la misma casilla dividida entre el otro total.
 :::casas
 $$P(A\mid D)=\frac{\tfrac13\cdot\tfrac12}{\tfrac12}=\tfrac13$$
@@ -86,9 +133,17 @@ De 1000 encuestas, 40 tienen problemas serios. Tu alerta detecta el 90 % de las 
 | **Total** | 132 | 868 | 1000 |
 
 **Luego, el denominador.** La pregunta es sobre las que tienen alerta, así que se divide entre 132:
-$$P(\text{mala}\mid\text{alerta})=\frac{36}{132}\approx0.27$$
+:::anota
+$$P(\text{mala}\mid\text{alerta})=\frac{{\n{1}{36}}}{\n{2}{132}}\approx0.27$$
+1 arriba | malas con alerta
+2 abajo | todas las que tienen alerta: 36 malas y 96 buenas
+:::
 **Con Bayes sale igual:**
-$$\frac{0.9\cdot0.04}{0.9\cdot0.04+0.1\cdot0.96}=\frac{0.036}{0.132}$$
+:::anota
+$$\frac{{\n{1}{0.9\cdot0.04}}}{0.9\cdot0.04+\n{2}{0.1\cdot0.96}}=\frac{0.036}{0.132}$$
+1 arriba | malas que la alerta detecta
+2 abajo | buenas que marca por error
+:::
 :::nota Cómo usarlo
 La sospecha subió de 4 % a 27 %. Alcanza para volver a llamar. No alcanza para anular la encuesta ni para acusar al encuestador: casi tres de cada cuatro marcadas están bien.
 :::
@@ -109,7 +164,11 @@ Dividiste entre los 900. Eso es la parte que cumple las dos cosas.
 La frase empieza "de los que gastan poco".
 :::
 :::solución
-$98/262\approx37.4$ %.
+:::anota
+$$\frac{\n{1}{98}}{\n{2}{262}}\approx0.374$$
+1 arriba | gastan poco y viven en el 2
+2 abajo | todos los que gastan poco
+:::
 :::
 ### Quién contestó
 Los jóvenes son el 40 % de la población. Contesta el 20 % de los jóvenes y el 50 % de los demás. De las respuestas que recibes, ¿qué porcentaje es de jóvenes?
@@ -129,7 +188,12 @@ Trataste a los dos grupos como si fueran del mismo tamaño.
 Imagina 100 personas: 40 jóvenes y 60 que no. ¿Cuántos contestan de cada grupo?
 :::
 :::solución
-Contestan $0.2\cdot40=8$ jóvenes y $0.5\cdot60=30$ de los demás. $8/38\approx21$ %.
+De cada 100 personas:
+:::anota
+$$\frac{\n{1}{8}}{\n{2}{8+30}}\approx0.21$$
+1 arriba | contesta el 20 % de 40 jóvenes
+2 abajo | más la mitad de los otros 60
+:::
 :::
 ### Una segunda alerta
 Vuelve a las mil encuestas del ejemplo. Una segunda revisión tiene las mismas tasas y, dentro de las malas y dentro de las buenas, no depende de la primera. También marca la encuesta. ¿Cuál es ahora la probabilidad de que sea mala, en porcentaje?
@@ -154,7 +218,11 @@ Sean $P(A)$ y $P(B)$ mayores que cero. Demuestra que $P(A\mid B)=P(B\mid A)$ sol
 Escribe las dos con la definición y réstalas.
 :::
 :::solución
-$$P(A\mid B)-P(B\mid A)=P(A\cap B)\Bigl[\frac1{P(B)}-\frac1{P(A)}\Bigr]$$
+:::anota
+$$P(A\mid B)-P(B\mid A)=\n{1}{P(A\cap B)}\Bigl[\n{2}{\frac1{P(B)}-\frac1{P(A)}}\Bigr]$$
+1 arriba | cero, si nunca pasan juntas
+2 abajo | cero, si son igual de probables
+:::
 Un producto es cero solo si uno de sus factores lo es: o $P(A\cap B)=0$, o $P(A)=P(B)$.
 :::
 ### Condicional sobre condicional
@@ -166,7 +234,11 @@ Aplica (a) dos veces. Después piensa en las extracciones una por una.
 Con $B\cap C$ en el lugar de $B$, (a) da $P(A\cap B\cap C)=P(B\cap C)P(A\mid B\cap C)$. Se aplica otra vez a $P(B\cap C)$.
 
 Las tres unidades pueden salir en cualquier orden. La primera extracción cae en una de ellas con probabilidad $\tfrac3N$, la segunda en una de las dos que faltan con $\tfrac2{N-1}$ y la tercera en la última con $\tfrac1{N-2}$:
-$$\frac{3\cdot2\cdot1}{N(N-1)(N-2)}=\frac1{\binom N3}$$
+:::anota
+$$\frac{{\n{1}{3\cdot2\cdot1}}}{\n{2}{N(N-1)(N-2)}}=\frac1{\binom N3}$$
+1 arriba | los lugares que faltan llenar
+2 abajo | las unidades que van quedando
+:::
 :::
 
 ## Cuándo no vale
@@ -184,7 +256,12 @@ prop.table(t)["mala", "alerta"]      # 0.036, entre todos
 ```
 
 ## Para el informe
-"De los hogares del distrito 1, el 70 % gasta menos de 16 soles al día." Pon siempre el denominador, en la frase y en el título del cuadro.
+:::anota
+"{1:De los hogares del distrito 1}, el 70 % gasta menos de 16 soles al día."
+1 arriba | entre quiénes divides, dicho primero
+:::
+
+Pon siempre el denominador, en la frase y en el título del cuadro.
 
 ## De vuelta a Lohr
 - @lohr(A.3): probabilidad condicional.

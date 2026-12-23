@@ -4,7 +4,13 @@ simbolos: [h, "Nₕ", "nₕ", "Wₕ"]
 alias: [estratificar, muestreo estratificado, estratificación, stratification, stratum, strata, estrato, muestra por distritos, muestra por región, efecto de la estratificación]
 preguntas: ["¿Para qué divido la muestra en estratos?", "¿Cómo calculo el error de una muestra estratificada?", "¿Cuándo no sirve estratificar?"]
 respuesta: "Son grupos que cubren a toda la población y de los que siempre sacas gente. La diferencia entre ellos deja de contar como error."
-formula: 'V(\bar y_{\text{str}})=\sum_hW_h^2\Bigl(1-\frac{n_h}{N_h}\Bigr)\frac{S_h^2}{n_h}'
+formula: |
+  $$V(\bar y_{\text{str}})=\n{1}{\sum_h}\n{2}{W_h^2}\,\n{3}{\Bigl(1-\frac{n_h}{N_h}\Bigr)}\frac{\n{4}{S_h^2}}{\n{5}{n_h}}$$
+  1 abajo | suma distrito por distrito
+  2 arriba | su parte de la población, al cuadrado
+  3 abajo | se achica si visitas a casi todos
+  4 arriba | qué tan distintas son sus casas entre sí
+  5 abajo | cuántas visitas ahí
 figura: estratos-ciudad
 calculadora: estratos
 apuesta:
@@ -17,6 +23,12 @@ confunde:
 ---
 ## Notación
 Las cuatro casas gastan 2, 4, 6 y 8. A y B están en una calle, C y D en otra. Sorteas una de cada calle.
+:::anota
+$$\bar y_{\text{str}}=\n{1}{\sum_h}\n{2}{W_h}\,\n{3}{\bar y_h}$$
+1 abajo | la $h$ recorre las calles, no las casas
+2 arriba | qué parte de las casas está en esa calle
+3 abajo | el promedio de las que visitaste ahí
+:::
 - $h$ | **Un estrato.** | cada calle
 - $N_h,\;n_h$ | **Cuántos hay y cuántos entrevistas** en el estrato $h$. | $2$ y $1$
 - $W_h=N_h/N$ | **Qué parte de la población es.** | $\tfrac12$
@@ -25,7 +37,12 @@ Las cuatro casas gastan 2, 4, 6 y 8. A y B están en una calle, C y D en otra. S
 - $S_h^2$ | **La varianza dentro del estrato,** entre $N_h-1$. | $2$ y $2$
 - $\bar y_{\text{str}}=\sum_hW_h\bar y_h$ | **El promedio estratificado.** | con A y D, $\tfrac12\cdot2+\tfrac12\cdot8=5$
 
+## Figura recorrido-estratos | Muestra con una casa por calle
+Las cuatro casas, sorteadas con calles y sin ellas. Al visitar una casa por calle, algunas muestras dejan de ser posibles.
+
 ## Definición y supuestos
+:::boceto calles 2 4 6 8
+
 Los **estratos** parten a la población: cada unidad está en uno y solo en uno. En cada estrato haces una muestra simple, y los sorteos son independientes.
 
 Se supone que:
@@ -34,22 +51,43 @@ Se supone que:
 
 ## Teorema
 ### a. Insesgado
-$$E(\bar y_{\text{str}})=\bar y_{\mathcal U}$$
+:::anota
+$$E(\n{1}{\bar y_{\text{str}}})=\n{2}{\bar y_{\mathcal U}}$$
+1 arriba | el promedio que armas con tus estratos
+2 abajo | el de toda la población
+:::
 ### b. Su varianza
-$$V(\bar y_{\text{str}})=\sum_hW_h^2\Bigl(1-\frac{n_h}{N_h}\Bigr)\frac{S_h^2}{n_h}$$
+:::anota
+$$V(\bar y_{\text{str}})=\sum_h\n{1}{W_h^2}\Bigl(1-\frac{n_h}{N_h}\Bigr)\n{2}{\frac{S_h^2}{n_h}}$$
+1 arriba | un estrato con la mitad de la gente cuenta un cuarto
+2 abajo | solo la variación de dentro; la de entre estratos no aparece
+lee | en cada estrato, qué tan distintas son sus casas entre cuántas visitaste, por su tamaño al cuadrado; y sumas todo.
+:::
 Solo aparece la variación de dentro.
 ### c. Cuánto se gana
 Con reparto proporcional, $n_h=nW_h$, y $f=n/N$,
-$$\begin{aligned}&V_{\text{simple}}-V_{\text{prop}}\\&\quad=\frac{1-f}n\Bigl(S^2-\sum_hW_hS_h^2\Bigr)\end{aligned}$$
+:::anota
+$$\begin{aligned}&V_{\text{simple}}-V_{\text{prop}}\\&\quad=\frac{1-f}n\Bigl(\n{1}{S^2}-\n{2}{\sum_hW_hS_h^2}\Bigr)\end{aligned}$$
+1 arriba | qué tan distintas son todas las casas
+2 abajo | qué tan distintas son dentro de su estrato, en promedio
+:::
 ### d. De dónde sale la ganancia
 El paréntesis de (c) es
-$$\frac{\sum_hN_h(\bar y_{\mathcal Uh}-\bar y_{\mathcal U})^2-\sum_h(1-W_h)S_h^2}{N-1}$$
+:::anota
+$$\frac{\n{1}{\sum_hN_h(\bar y_{\mathcal Uh}-\bar y_{\mathcal U})^2}-\n{2}{\sum_h(1-W_h)S_h^2}}{N-1}$$
+1 arriba | qué tan lejos está cada estrato del promedio total
+2 arriba | un descuento, casi siempre chico
+:::
 Crece con la distancia entre estratos.
 
 ## Demostración
 ### 1. El promedio de cada estrato
 Dentro de un estrato tienes una muestra simple, así que $E(\bar y_h)=\bar y_{\mathcal Uh}$. Al sumar con los pesos $W_h$, que son fijos,
-$$E(\bar y_{\text{str}})=\sum_hW_h\bar y_{\mathcal Uh}=\bar y_{\mathcal U}$$
+:::anota
+$$E(\bar y_{\text{str}})=\sum_h\n{1}{W_h}\,\n{2}{\bar y_{\mathcal Uh}}=\bar y_{\mathcal U}$$
+1 arriba | fijo: lo sabes antes de sortear
+2 abajo | el centro de $\bar y_h$ es el promedio real del estrato
+:::
 El último paso es el promedio de los promedios, con el tamaño de cada grupo. **Queda probado (a).**
 :::usa promedio-grupo
 El promedio total es la suma de los promedios de grupo por su parte de la población.
@@ -59,7 +97,11 @@ $\tfrac12\cdot3+\tfrac12\cdot7=5$.
 :::
 ### 2. Sumar varianzas
 Los sorteos de cada estrato son independientes. La varianza de la suma es la suma de las varianzas, cada una con su constante al cuadrado:
-$$V(\bar y_{\text{str}})=\sum_hW_h^2\,V(\bar y_h)$$
+:::anota
+$$V\Bigl(\sum_h\n{1}{W_h}\bar y_h\Bigr)=\sum_h\n{2}{W_h^2}\,V(\bar y_h)$$
+1 arriba | una constante
+2 abajo | sale de la varianza al cuadrado
+:::
 Y $V(\bar y_h)$ es la de una muestra simple de $n_h$ entre $N_h$. **Queda probado (b).**
 :::usa error-estandar
 La varianza del promedio en una población con final, aplicada a cada estrato.
@@ -69,15 +111,33 @@ $\tfrac14\cdot\tfrac12\cdot2+\tfrac14\cdot\tfrac12\cdot2=\tfrac12$. Con una mues
 :::
 ### 3. Con reparto proporcional
 Si $n_h=nW_h$, la fracción $n_h/N_h$ es $f$ en todos los estratos, y $W_h^2/n_h=W_h/n$. La fórmula (b) queda
-$$V_{\text{prop}}=\frac{1-f}n\sum_hW_hS_h^2$$
+:::anota
+$$V_{\text{prop}}=\sum_h\n{1}{\frac{W_h^2}{n_h}}(1-f)S_h^2=\frac{1-f}{\n{2}{n}}\sum_h\n{3}{W_h}S_h^2$$
+1 arriba | $n_h$ es $nW_h$: una $W_h$ se cancela
+2 abajo | la $n$ sale de la suma
+3 arriba | y queda una sola
+:::
 La simple es $\tfrac{1-f}nS^2$. Resta. **Queda probado (c).**
 :::nota Comparación limpia
 Es la misma cantidad de gente. Solo cambia $S^2$ por el promedio de las varianzas de dentro.
 :::
 ### 4. Partir la suma de cuadrados
 La suma de cuadrados total es la de dentro más la de entre:
-$$(N-1)S^2=\sum_h(N_h-1)S_h^2+\sum_hN_h(\bar y_{\mathcal Uh}-\bar y_{\mathcal U})^2$$
-Resta $(N-1)\sum_hW_hS_h^2$. Como $(N-1)W_h=N_h-W_h$, el factor que acompaña a cada $S_h^2$ es $N_h-1-N_h+W_h=-(1-W_h)$. Divide entre $N-1$. **Queda probado (d).**
+:::anota
+$$\n{1}{(N-1)S^2}=\n{2}{\sum_h(N_h-1)S_h^2}+\n{3}{\sum_hN_h(\bar y_{\mathcal Uh}-\bar y_{\mathcal U})^2}$$
+1 abajo | todas las distancias al promedio total
+2 arriba | cada casa contra el promedio de su estrato
+3 abajo | cada estrato contra el promedio total
+:::
+Resta $(N-1)\sum_hW_hS_h^2$. A cada $S_h^2$ lo acompaña entonces
+:::anota
+$$\n{1}{(N_h-1)}-\n{2}{(N_h-W_h)}=W_h-1=\n{3}{-(1-W_h)}$$
+1 arriba | lo que ya tenía
+2 abajo | lo que restas: $(N-1)W_h$
+3 arriba | negativo: por eso el descuento
+:::
+
+Divide entre $N-1$. **Queda probado (d).**
 :::usa entre-dentro
 Partir la variación en entre y dentro.
 :::
@@ -87,8 +147,13 @@ Entre: $2\cdot4+2\cdot4=16$. Se resta $\tfrac12\cdot2+\tfrac12\cdot2=2$. Queda $
 
 ## Un ejemplo resuelto
 **La Ciudad, con 100 hogares y 25 por distrito.** Los distritos tienen 225 hogares cada uno y las varianzas de dentro son 26.2, 24.2, 26.6 y 28.6, con promedio 26.4. La de toda la ciudad es 81.4.
-- Muestra simple: $\sqrt{\tfrac89\cdot81.4/100}\approx0.85$ soles.
-- Por distritos: $\sqrt{\tfrac89\cdot26.4/100}\approx0.48$ soles.
+:::anota
+$$\sqrt{\tfrac89\cdot\frac{\n{1}{81.4}}{100}}\approx\n{2}{0.85}\qquad\sqrt{\n{3}{\tfrac89}\cdot\frac{\n{4}{26.4}}{100}}\approx0.48$$
+1 arriba | la varianza de toda la ciudad
+2 abajo | soles de error, sorteando de toda la ciudad
+3 abajo | visitas a 100 de 900: quedan 8 de cada 9
+4 arriba | la de dentro de los distritos; lo demás ya no cuenta
+:::
 
 Para llegar a 0.48 con una muestra simple harían falta unos 250 hogares.
 :::nota Se puede perder
@@ -111,7 +176,12 @@ Olvidaste sacar la raíz.
 $\tfrac14\cdot\tfrac{100}{50}+\tfrac14\cdot\tfrac{300}{50}$.
 :::
 :::solución
-$0.5+1.5=2$ y $\sqrt2\approx1.414$.
+:::anota
+$$\n{1}{\tfrac14}\cdot\frac{100}{50}+\tfrac14\cdot\n{2}{\frac{300}{50}}=0.5+1.5=2\qquad\n{3}{\sqrt2}\approx1.414$$
+1 arriba | media población, al cuadrado
+2 abajo | el segundo estrato pone la mayor parte del error
+3 arriba | de varianza a error estándar
+:::
 :::
 ### ¿Qué conviene usar para estratificar?
 Quieres medir el gasto en salud. ¿Qué característica usarías para formar los estratos?
@@ -138,7 +208,11 @@ Al revés: con estratos necesitas menos gente para el mismo error.
 Iguala $30/600$ con $50/n$.
 :::
 :::solución
-$n=600\cdot50/30=1000$.
+:::anota
+$$\n{1}{\frac{30}{600}}=\n{2}{\frac{50}{n}}\;\Rightarrow\;n=1000$$
+1 arriba | con estratos
+2 abajo | muestra simple: más variación, así que pide más gente
+:::
 :::
 ### Una de cada uno
 En un diseño con 200 estratos y una sola entrevista en cada uno, ¿qué no puedes hacer?
@@ -167,6 +241,12 @@ La primera suma es cero. Queda $-\sum_h(1-W_h)S_h^2/(N-1)$, que es negativo si a
 - **Si analizas la base sin decir cuáles eran los estratos,** el error te sale más grande que el real y desperdicias lo que ganaste.
 - **Si el reparto no es proporcional,** el promedio simple tiene sesgo. Usa los pesos.
 
+:::anota
+$$w=\frac{\n{1}{N_h}}{\n{2}{n_h}}$$
+1 arriba | casas del estrato
+2 abajo | cuántas visitaste ahí
+:::
+
 ## En R
 ```r
 W <- c(0.5, 0.5); S2 <- c(100, 300); n <- c(50, 50)
@@ -178,7 +258,11 @@ svymean(~gasto, d)
 ```
 
 ## Para el informe
-"Muestra estratificada por distrito, con asignación proporcional y selección aleatoria simple dentro de cada estrato."
+:::anota
+"Muestra {1:estratificada por distrito}, con {2:asignación proporcional} y selección aleatoria simple dentro de cada estrato."
+1 arriba | salió gente de todos los distritos
+2 abajo | al distrito con el doble de casas, el doble de entrevistas
+:::
 
 ## Dónde leerlo
 @lohr(3.1) y @lohr(3.2) desarrollan el diseño y su varianza. @lohr(3.4) trata el reparto.

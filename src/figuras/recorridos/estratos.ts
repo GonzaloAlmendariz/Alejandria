@@ -16,20 +16,20 @@ export const figura: Figura = (c) => {
   const junta = (p: number[]) => !calles().some((k) => k.includes(p[0]) && k.includes(p[1]));
   const salen = () => combina(TODAS, 2).filter((p) => !junta(p)).map(media).sort((a, b) => a - b);
   const R = recorrido(c.raiz, {
-    nombre: "Una casa por calle",
+    nombre: "Muestra con una casa por calle",
     formula: [String.raw`\parte{V}{V(\bar y_{\text{str}})}=\parte{V}{\sum_h}\,\parte{W}{W_h^2}\,\parte{f}{\Bigl(1-\frac{n_h}{N_h}\Bigr)}\,\parte{dentro}{\frac{\parte{S}{S_h^2}}{\parte{n}{n_h}}}`],
     lee: "en cada calle, lo que varían sus propias casas; después se suman las calles.",
     pasos: [
       { titulo: "Cuatro casas, dos calles", parte: "W", dice: () => `Una calle tiene las casas de ${calles()[0].join(" y ")} soles; la otra, las de ${calles()[1].join(" y ")}. Cada una es la mitad de la población.` },
-      { titulo: "Todas las muestras de dos", ms: 2200, dice: () => `Sin mirar las calles hay seis muestras posibles. Sus promedios van de 3 a 7, y su varianza es ${num(SIMPLE)}.` },
-      { titulo: "Una casa por calle", parte: "n", ms: 1200, dice: () => { const [a, b] = salen(); return `Ya no pueden salir las dos casas de una misma calle. Se van los promedios ${a === b ? `de ${num(a)}` : `${num(a)} y ${num(b)}`}, ${que === "parecidos" ? "que eran los peores" : que === "medios" ? "que no eran los peores" : "que eran los mejores: daban justo en el centro"}.` } },
-      { titulo: "Solo cuenta lo de adentro", parte: "S", ms: 2800, dice: () => `Medidas desde el promedio de todas, las áreas suman 20. Desde el de su propia calle, ${num(dentro())}. ${que === "distintos" ? "No baja nada, porque las dos calles tienen el mismo promedio." : "La diferencia entre calles deja de contar, porque visitas las dos."}` },
-      { titulo: "La cuenta completa", parte: "V W f dentro", ms: 1300, dice: () => { const [a, b] = s2(), p = (v: number) => `1/4 × 1/2 × ${num(v)} = ${num(v / 8)}`, v = porCalle(); return `${a === b ? `Cada calle aporta ${p(a)}.` : `Una calle aporta ${p(a)}. La otra, ${p(b)}.`} En total, ${num(v)}; sin calles era ${num(SIMPLE)}. ${v < SIMPLE ? "Ganaste precisión con las mismas dos visitas." : "Aquí las calles empeoran el promedio: conviene que las casas de un estrato se parezcan."}`; } },
+      { titulo: "Muestras posibles de dos casas", ms: 2200, dice: () => `Sin mirar las calles hay seis muestras posibles. Sus promedios van de 3 a 7, y su varianza es ${num(SIMPLE)}.` },
+      { titulo: "Muestras con una casa por calle", parte: "n", ms: 1200, dice: () => { const [a, b] = salen(); return `Ya no pueden salir las dos casas de una misma calle. Se van los promedios ${a === b ? `de ${num(a)}` : `${num(a)} y ${num(b)}`}, ${que === "parecidos" ? "que eran los peores" : que === "medios" ? "que no eran los peores" : "que eran los mejores: daban justo en el centro"}.` } },
+      { titulo: "Variación dentro de cada calle", parte: "S", ms: 2800, dice: () => `Medidas desde el promedio de todas, las áreas suman 20. Desde el de su propia calle, ${num(dentro())}. ${que === "distintos" ? "No baja nada, porque las dos calles tienen el mismo promedio." : "La diferencia entre calles deja de contar, porque visitas las dos."}` },
+      { titulo: "Varianza del promedio por estratos", parte: "V W f dentro", ms: 1300, dice: () => { const [a, b] = s2(), p = (v: number) => `1/4 × 1/2 × ${num(v)} = ${num(v / 8)}`, v = porCalle(); return `${a === b ? `Cada calle aporta ${p(a)}.` : `Una calle aporta ${p(a)}. La otra, ${p(b)}.`} En total, ${num(v)}; sin calles era ${num(SIMPLE)}. ${v < SIMPLE ? "Ganaste precisión con las mismas dos visitas." : "Aquí las calles empeoran el promedio: conviene que las casas de un estrato se parezcan."}`; } },
     ],
     dibuja: (t) => pinta(t),
   });
   const s = svg(R.figura, "Cuatro casas en dos calles. Debajo, los promedios de las muestras posibles, con y sin una casa por calle.");
-  elige(el("div", "", "<p class='rotulo sep'>Qué casas comparten calle</p>", R.mandos), Object.entries(CALLES).map(([k, v]) => [k, v[0]] as const), que, (v) => { que = v; R.refresca(); }, "Qué casas comparten calle");
+  elige(el("div", "", "<p class='rotulo sep'>Casas de cada calle</p>", R.mandos), Object.entries(CALLES).map(([k, v]) => [k, v[0]] as const), que, (v) => { que = v; R.refresca(); }, "Casas de cada calle");
 
   const pinta = (t: number) => {
     const W = s.ancho(), corta = W < 480, u = Math.min(46, (W - 30) / 10), x0 = (W - 10 * u) / 2, X = (v: number) => x0 + v * u, alto = 3 * u + 58, y = [alto, 2 * alto + 22], y3 = y[1] + 172, H = y3 + 104;

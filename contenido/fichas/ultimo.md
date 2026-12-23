@@ -4,7 +4,12 @@ simbolos: [UPM, PSU, gl]
 alias: [conglomerado último, último conglomerado, unidad primaria de muestreo, UPM, ultimate cluster, varianza de Taylor, linealización, svydesign, error estándar con diseño, with replacement variance, grados de libertad del diseño]
 preguntas: ["¿Qué declaro como conglomerado si sorteé colegios y después aulas?", "¿Cómo calculo el error de una encuesta de varias etapas?", "¿Cuántos grados de libertad tiene mi encuesta?"]
 respuesta: "Para estimar el error basta un número por cada unidad que se sorteó primero. Todo lo que pasó después ya está adentro de ese número."
-formula: '\widehat V(\bar z)=\frac1{c(c-1)}\sum_{g=1}^c(z_g-\bar z)^2'
+formula: |
+  $$\n{1}{\widehat V}(\bar z)=\n{2}{\frac1{c(c-1)}}\n{3}{\sum_{g=1}^c}(\n{4}{z_g}-\bar z)^2$$
+  1 arriba | cuánto se mueve tu resultado, estimado con tus datos
+  2 abajo | $c$ es cuántas manzanas sorteaste, no cuánta gente
+  3 arriba | recorre las manzanas
+  4 abajo | un solo número por manzana
 figura: ultimo
 calculadora: ultimo
 apuesta:
@@ -17,6 +22,12 @@ confunde:
 ---
 ## Notación
 Se sortean dos manzanas y un hogar en cada una. Salieron las casas A y D, que gastan 2 y 8.
+:::anota
+$$\n{1}{\bar z}=\frac{\n{2}{z_1}+\n{3}{z_2}}{2}=\frac{2+8}2=5$$
+1 abajo | el promedio de las manzanas: tu resultado
+2 arriba | lo que dice la primera, ella sola
+3 arriba | lo que dice la segunda
+:::
 - $c$ | **Cuántas unidades primarias se sortearon** (UPM): lo primero que entró al sorteo. | $2$
 - $z_g$ | **Lo que estima la UPM $g$ por su cuenta.** Usa solo sus datos. | $2$ y $8$
 - $\bar z$ | **El promedio de los $z_g$.** Es tu estimación. | $5$
@@ -28,7 +39,18 @@ Se sortean dos manzanas y un hogar en cada una. Salieron las casas A y D, que ga
 ## Definición y supuestos
 La **unidad primaria de muestreo** es lo primero que se sorteó: el conglomerado de la ENAHO, el colegio, la facultad. Todo lo que salió de una misma UPM forma un **conglomerado último**.
 
-Cada $z_g$ puede venir de donde sea: varias etapas, pesos distintos, un salto sistemático adentro. Solo se pide que:
+:::boceto resumidas 18 25 21 30 26
+
+Cada $z_g$ puede venir de donde sea: varias etapas, pesos distintos, un salto sistemático adentro. Con esos números haces la cuenta de siempre:
+:::anota
+$$\widehat V(\bar z)=\n{1}{\frac1c}\cdot\frac{\n{2}{\sum_g(z_g-\bar z)^2}}{\n{3}{c-1}}$$
+1 abajo | más manzanas, menos error
+2 arriba | qué tan lejos cae cada manzana del promedio
+3 abajo | manzanas menos una
+lee | la varianza de los números de manzana, entre cuántas manzanas hay.
+:::
+
+Solo se pide que:
 1. Cada $z_g$ sea insesgado para $\theta$.
 1. Los $z_g$ sean independientes y tengan la misma varianza. Se cumple si las UPM se sortean con reposición y las etapas de adentro se hacen por separado.
 1. $c\ge2$.
@@ -37,13 +59,25 @@ En (c) se quita la reposición, que es lo que pasa en la práctica.
 
 ## Teorema
 ### a. Insesgado
-$$E\bigl[\widehat V(\bar z)\bigr]=V(\bar z)$$
+:::anota
+$$E\bigl[\n{1}{\widehat V(\bar z)}\bigr]=\n{2}{V(\bar z)}$$
+1 arriba | lo que calculas con una sola encuesta
+2 abajo | lo que de verdad se mueve si repites la encuesta
+:::
 ### b. Con estratos se suma
-$$\widehat V=\sum_h\widehat V_h\qquad\text{gl}=\text{UPM}-\text{estratos}$$
+:::anota
+$$\widehat V=\n{1}{\sum_h\widehat V_h}\qquad\text{gl}=\n{2}{\text{UPM}-\text{estratos}}$$
+1 arriba | la cuenta en cada estrato, y las sumas
+2 abajo | en cada estrato se gasta uno en su promedio
+:::
 La primera parte se demuestra. Los grados de libertad son la regla usual.
 ### c. Sin reposición exagera un poco
 Con $c$ de $C$ UPM del mismo tamaño,
-$$E\bigl[\widehat V\bigr]-V=\frac{S_b^2}C$$
+:::anota
+$$E\bigl[\widehat V\bigr]-V=\frac{\n{1}{S_b^2}}{\n{2}{C}}$$
+1 arriba | qué tan distintas son las manzanas
+2 abajo | todas las que hay: si son muchas, casi cero
+:::
 
 ## Demostración
 ### 1. Un número por UPM
@@ -55,7 +89,13 @@ La varianza de un promedio de independientes.
 La diferencia entre UPM, la que hay entre aulas de una UPM y la que hay entre alumnos. No hace falta separarlas.
 :::
 ### 2. La varianza muestral acierta en promedio
-Dividir entre $c-1$ hace que $E(s_z^2)=\tau^2$. Por eso $E(s_z^2/c)=\tau^2/c=V(\bar z)$. **Queda probado (a).**
+:::anota
+$$E\Bigl(\frac{\n{1}{s_z^2}}c\Bigr)=\frac{\n{2}{\tau^2}}c=\n{3}{V(\bar z)}$$
+1 arriba | dividida entre $c-1$, acierta en promedio
+2 arriba | la varianza real de cada $z_g$
+3 abajo | lo del paso 1
+:::
+**Queda probado (a).**
 :::usa n-1
 La misma cuenta del capítulo 1, con UPM en vez de hogares.
 :::
@@ -69,22 +109,39 @@ Sorteos separados son independientes.
 :::
 ### 4. Sin reposición: el error verdadero
 Llama $\mu_g$ al promedio real de la UPM $g$, y $V_g$ a la varianza de su estimación $z_g$. Separa qué UPM salieron y qué pasó adentro:
-$$V=\Bigl(1-\frac cC\Bigr)\frac{S_b^2}c+\frac{\overline V}c$$
+:::anota
+$$V=\n{1}{\Bigl(1-\frac cC\Bigr)\frac{S_b^2}c}+\n{2}{\frac{\overline V}c}$$
+1 arriba | qué manzanas te tocaron
+2 abajo | a quién elegiste adentro de cada una
+:::
 donde $\overline V$ es el promedio de los $V_g$.
 :::usa conglomerados
 El primer sumando es el de UPM completas. El segundo, el de la última parte de [[dos-etapas|dos etapas]].
 :::
 ### 5. Lo que se estima
 Si fijas qué UPM salieron, $E(s_z^2)$ es la varianza muestral de sus $\mu_g$ más el promedio de sus $V_g$. Al promediar sobre los sorteos da $S_b^2+\overline V$. Divide entre $c$ y resta el error verdadero:
-$$\frac{S_b^2+\overline V}c-V=\frac{S_b^2}c-\frac{S_b^2}c+\frac{S_b^2}C=\frac{S_b^2}C$$
+:::anota
+$$\n{1}{\frac{S_b^2+\overline V}c}-V=\frac{S_b^2}c-\n{2}{\Bigl(1-\frac cC\Bigr)\frac{S_b^2}c}=\n{3}{\frac{S_b^2}C}$$
+1 arriba | lo que estimas, en promedio
+2 abajo | lo de adentro ya se canceló; queda esto
+3 arriba | lo que sobra: nunca es negativo
+:::
 **Queda probado (c).** Se equivoca hacia el lado prudente, y casi nada si hay muchas UPM.
 
 ## Un ejemplo resuelto
 Cinco manzanas sorteadas dan promedios de 18, 25, 21, 30 y 26 soles, con diez hogares en cada una.
-- **Estimación:** $\bar z=24$.
-- **Desvíos:** −6, 1, −3, 6 y 2. Sus cuadrados suman 86.
-- **Varianza:** $86/(5\cdot4)=4.3$, y el error estándar es 2.07.
-- **Grados de libertad:** 4. El corte es 2.78, no 1.96, y el intervalo va de 18.2 a 29.8.
+El promedio es 24.
+:::anota
+$$\widehat V=\frac{\n{1}{(-6)^2}+1^2+(-3)^2+6^2+2^2}{\n{2}{5\cdot4}}=\frac{86}{20}=\n{3}{4.3}$$
+1 arriba | la manzana de 18 está 6 abajo
+2 abajo | cinco manzanas, por cinco menos una
+3 arriba | con raíz, 2.07 soles de error estándar
+:::
+:::anota
+$$24\pm\n{1}{2.78}\cdot2.07\;\Rightarrow\;\n{2}{18.2\text{ a }29.8}$$
+1 arriba | no 1.96: con 4 grados de libertad hay que abrir más
+2 abajo | donde puede estar el promedio real
+:::
 
 :::nota Lo que no usaste
 Los 50 datos sueltos. Dentro de cada manzana puede haber varias etapas y pesos raros, y la cuenta no cambia.
@@ -106,7 +163,11 @@ Dividiste entre $c$ y no entre $c-1$.
 El promedio es 46 y los desvíos, −6, 6 y 0.
 :::
 :::solución
-$72/(3\cdot2)=12$ y $\sqrt{12}\approx3.46$.
+:::anota
+$$\sqrt{\frac{\n{1}{36+36+0}}{\n{2}{3\cdot2}}}=\sqrt{12}\approx3.46$$
+1 arriba | 40, 52 y 46 contra su promedio, 46
+2 abajo | tres colegios, por tres menos uno
+:::
 :::
 ### Grados de libertad
 Una encuesta tiene 24 estratos y 2 UPM en cada uno, con 960 entrevistas. ¿Cuántos grados de libertad tiene?
@@ -123,7 +184,11 @@ Falta descontar una por cada estrato, no solo una.
 ¿Cuántas UPM hay en total?
 :::
 :::solución
-$48-24=24$.
+:::anota
+$$\n{1}{24\cdot2}-\n{2}{24}=24$$
+1 arriba | dos UPM en cada estrato
+2 abajo | uno menos por cada estrato
+:::
 :::
 ### ¿Qué va en ids?
 Una encuesta nacional sorteó conglomerados y, en cada uno, 6 viviendas. Entrevistó a todos los adultos de cada vivienda. ¿Qué declaras?
@@ -150,7 +215,12 @@ Al revés: la estimada es más grande.
 Sin segunda etapa, $\overline V=0$. Compara $S_b^2/c$ con $(1-c/C)S_b^2/c$.
 :::
 :::solución
-$1/(1-0.1)=1.11$. Por eso, si visitas una parte grande de las UPM, conviene declarar la corrección por población finita.
+:::anota
+$$\frac{\n{1}{S_b^2/5}}{\n{2}{(1-0.1)\,S_b^2/5}}=\frac1{0.9}=1.11$$
+1 arriba | lo que estimas
+2 abajo | lo verdadero: viste 5 de 50
+:::
+Por eso, si visitas una parte grande de las UPM, conviene declarar la corrección por población finita.
 :::
 ### El aula o el colegio
 Muestra con números que declarar el aula puede dar un error mucho más chico que declarar el colegio. Usa dos colegios con dos aulas cada uno, y promedios de aula 30, 32 y 50, 52.
@@ -166,6 +236,11 @@ Por aulas: promedio 41, cuadrados $121+81+81+121=404$, y $\sqrt{404/12}=5.8$. Po
 - **Con pocas UPM la propia estimación es inestable.** Usa la $t$ con los grados de libertad del diseño: [[t-no-z|t y no z]].
 - **Para razones, medianas o regresiones** antes hay que convertir el estimador en una suma, o usar [[replicas|réplicas]].
 
+:::anota
+$$\widehat V=\frac1{\n{1}{1\cdot0}}(z_1-\bar z)^2$$
+1 abajo | con una sola UPM divides entre cero
+:::
+
 ## En R
 ```r
 library(survey)
@@ -179,7 +254,11 @@ sd(z) / sqrt(5)          # 2.07
 ```
 
 ## Para el informe
-"Los errores estándar consideran la estratificación, los pesos y el conglomerado último (60 UPM en 12 estratos, 48 grados de libertad)."
+:::anota
+"Los errores estándar consideran la estratificación, los pesos y el conglomerado último ({1:60 UPM en 12 estratos}, {2:48 grados de libertad})."
+1 arriba | con estos dos números cualquiera puede revisar tu cuenta
+2 abajo | 60 menos 12
+:::
 
 ## Dónde leerlo
 @lohr(6.2) y @lohr(6.3) estiman el error con unidades primarias sorteadas con reposición. @lohr(9.1) trata la linealización que hace falta para otros estimadores.

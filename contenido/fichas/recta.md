@@ -65,16 +65,16 @@ $$a=\n{1}{\bar y-b\,\bar x}$$
 1 abajo | la recta pasa por los dos promedios
 :::
 
-### b. Los residuos
+### b. Propiedades de los residuos
 :::anota
 $$\n{1}{\sum e_i=0},\qquad\n{2}{\sum e_ix_i=0}$$
 1 arriba | lo que falta por arriba se compensa por abajo
 2 abajo | lo que sobra ya no sube ni baja con $x$
 :::
 
-### c. Bastan los promedios
+### c. Recta con los promedios por grupo
 La recta es la misma si reemplazas cada $y_i$ por el promedio de quienes comparten su $x$.
-### d. Cuánto recoge
+### d. Proporción explicada
 :::anota
 $$R^2=1-\frac{\n{1}{\sum e_i^2}}{\n{2}{\sum(y_i-\bar y)^2}}=r^2$$
 1 arriba | lo que la recta no recoge
@@ -83,19 +83,19 @@ $$R^2=1-\frac{\n{1}{\sum e_i^2}}{\n{2}{\sum(y_i-\bar y)^2}}=r^2$$
 
 ## Demostración
 Llama $v_i=y_i-\bar y$. Las $u_i$ y las $v_i$ suman cero.
-### 1. La recta pasa por el centro
+### 1. Paso por el centro
 Cualquier recta se puede escribir como $\bar y+c+b\,(x-\bar x)$. Su suma de errores es
 
 :::anota
 $$\sum(v_i-bu_i-c)^2=\sum(v_i-bu_i)^2+\n{1}{n\,c^2}$$
-1 abajo | nunca resta: lo mejor es $c=0$
+1 abajo | nunca resta: el mínimo está en $c=0$
 :::
 
 porque el término cruzado, $-2c\sum(v_i-bu_i)$, es cero. Con $c=0$, la recta pasa por $(\bar x,\bar y)$, y eso es $a=\bar y-b\bar x$.
 :::usa sumatorias
 Las distancias al promedio suman cero.
 :::
-### 2. La mejor pendiente
+### 2. Pendiente de mínimos cuadrados
 Abre el cuadrado y completa:
 $$\sum(v_i-bu_i)^2=\sum v_i^2-2b\sum u_iv_i+b^2\sum u_i^2$$
 :::anota
@@ -108,7 +108,7 @@ El cuadrado vale cero en $b=\sum u_iv_i/\sum u_i^2$. Además $\sum u_iv_i=\sum u
 :::cuenta Tres hogares
 $\sum u_iv_i=(-1)(-1)+0+(1)(3)=4$ y $\sum u_i^2=2$. $b=2$ y $a=5-2\cdot2=1$.
 :::
-### 3. Lo que sobra
+### 3. Suma de los residuos
 $e_i=v_i-bu_i$ suma cero. Y
 
 :::anota
@@ -120,7 +120,7 @@ Como $x_i=\bar x+u_i$, también $\sum e_ix_i=0$. **Queda probado (b).** Lo que s
 :::cuenta Tres hogares
 $1-2+1=0$ y $1\cdot1-2\cdot2+1\cdot3=0$.
 :::
-### 4. Borrar los hogares
+### 4. Agrupar los hogares
 Toma un grupo $g$ de $n_g$ casos con el mismo $x_g$ y promedio $\bar y_g$. Para cualquier recta,
 :::anota
 $$\begin{aligned}&\sum_{i\in g}(y_i-a-bx_g)^2\\[6pt]&\quad=\n{1}{\sum_{i\in g}(y_i-\bar y_g)^2}+\n{2}{n_g(\bar y_g-a-bx_g)^2}\end{aligned}$$
@@ -178,7 +178,7 @@ $$b=\frac{\n{1}{2010}}{\n{2}{1225}}=\n{3}{1.64}$$
 
 Y $a=21.8-1.64\cdot11.5=2.93$.
 
-**Lo que esconde.** De 6 a 11 años sube 1.2 por año, y de 11 a 16 sube 2. La recta da un número intermedio. Antes de reportarla, mira la tabla.
+**Pendiente por tramo.** De 6 a 11 años sube 1.2 por año, y de 11 a 16 sube 2. La recta da un número intermedio. Antes de reportarla, mira la tabla.
 
 ## Problemas
 ### Tres grupos iguales
@@ -203,7 +203,7 @@ $$\frac{\n{1}{-10}+0+\n{2}{20}}{\n{3}{1+0+1}}=5$$
 3 abajo | el del medio no cuenta
 :::
 :::
-### El intercepto
+### Cálculo del intercepto
 $\bar x=12$, $\bar y=30$ y $b=1.5$. ¿Cuánto vale $a$?
 :::respuesta 12
 Correcto.
@@ -220,7 +220,7 @@ La recta pasa por los dos promedios.
 :::solución
 $30-1.5\cdot12=12$.
 :::
-### Del revés
+### Pendiente al intercambiar las variables
 En los tres hogares, $\sum u_iv_i=4$, $\sum u_i^2=2$ y $\sum v_i^2=14$. ¿Qué pendiente sale si predices $x$ a partir de $y$?
 :::respuesta 0.2857
 Correcto. No es $1/2$. El producto de las dos pendientes es $R^2$.
@@ -237,7 +237,7 @@ Cambian los papeles: divide entre la variación de $y$.
 :::solución
 $4/14=0.286$. Y $2\cdot0.286=0.571=R^2$.
 :::
-### Una U perfecta
+### Relación en forma de U
 Los promedios forman una U simétrica y los grupos pesan igual. ¿Qué sale?
 :::opciones
 - Pendiente cero, aunque la relación sea fuerte :: Correcto. La recta solo ve la parte recta.
@@ -250,7 +250,7 @@ Suma $u_iy_i$ con $x=-1,0,1$ e $y=4,0,4$.
 :::solución
 $-4+0+4=0$. Un $R^2$ de cero no dice que no haya relación.
 :::
-### El centro siempre está
+### Un caso en el promedio
 Demuestra que si $x_i=\bar x$ para una persona, su valor no influye en la pendiente.
 :::pista
 ¿Cuánto vale su $u_i$?

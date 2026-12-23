@@ -1,0 +1,172 @@
+/* Maquetación: dónde va cada cosa. Se carga después de app.css, que dice cómo se ve cada pieza.
+   Las reglas están en contenido/diseno.md, "Retícula". Nada de esto se aplica al imprimir. */
+.vecinas{display:none}
+@media screen{
+/* 1. Un solo borde: barra, portada, ficha y secciones empiezan y terminan en las mismas dos líneas. */
+.cab>div{padding:0 var(--borde)}
+.banda{padding:48px var(--borde)}
+.salta{padding:0 var(--borde)}
+.ancho:has(>h1)>h1{text-wrap:balance}
+
+/* 2. Entrada de la ficha */
+[data-ficha] .fic .txt{padding:32px var(--borde) 40px}
+[data-ficha] .fic>.escena{padding:32px var(--borde)}
+.fic .acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
+.fic .acciones .b{padding-inline:8px}
+.fic .calc{margin-top:32px}
+.calc .campos{align-items:end}
+.calc .campos:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Las partes de la ficha son enlaces de lectura: sin caja, con la primera letra en el borde. */
+.salta .fila{gap:0 24px}
+.salta .b.dos.chico{background:none;border:0;padding:12px 0;min-height:48px}
+.salta .b.dos.chico:hover{box-shadow:inset 0 -4px 0 var(--tinta)}
+
+/* 3. Secciones de la ficha: 64 px entre una y otra, y una línea que cruza la página. */
+[data-ficha] section.banda,[data-ficha] section>.banda{padding-block:0 64px}
+[data-ficha] .salta+section.banda{padding-top:48px}
+[data-ficha] section>.teorema>.banda,[data-ficha] section.escena>.banda{padding-block:48px}
+[data-ficha] section:is(.escena,:has(>.teorema:last-child))+section.banda,[data-ficha] section>.teorema+.banda{padding-top:48px}
+[data-ficha] section.prob{border-top:0}
+[data-ficha] .teorema+.banda>.ancho>:first-child{border-top:0;padding-top:0}
+
+/* 4. Portada */
+.port .txt{padding:clamp(32px,4.5vw,64px) 32px 40px var(--borde);justify-content:flex-start}
+.port .txt>div:nth-child(2){margin-top:auto}
+.port .rot{white-space:nowrap}
+.port~.banda{padding-block:64px 0}
+.port~.banda:last-child{padding-bottom:64px}
+.guias{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;margin-top:24px}
+.guias a{display:flex;align-items:center;min-height:72px;padding:12px 0;border-top:1px solid var(--linea);font:400 18px/24px var(--lectura);color:inherit;text-decoration:none}
+.guias a:hover{background:var(--papel-2)}
+
+/* 5. Listas: la última columna termina en el borde. */
+.ajustes{max-width:none}
+.pasos-guia{margin-top:32px}
+/* Una dinámica que todavía no dibuja nada empieza por la pregunta. */
+#mesa .figura:not(:has(>:not([hidden],svg:empty)))+.apuesta{margin-top:0;padding-top:0;border-top:0}
+}
+@media screen and (min-width:861px){.item>.menor:last-child:not(label){text-align:right}}
+
+@media screen and (max-width:760px){
+.port .txt{padding-right:var(--borde)}
+.guias{grid-template-columns:minmax(0,1fr)}.guias a{min-height:56px}
+}
+@media screen and (min-width:761px) and (max-width:1199px){.guias{grid-template-columns:repeat(2,minmax(0,1fr))}.guias a{min-height:56px}}
+/* iPad de pie: el alto lo da el faro y no la pantalla. */
+@media screen and (min-width:761px) and (max-width:1160px){.port h1{font-size:8.6vw}}
+@media screen and (min-width:761px) and (orientation:portrait){.port{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr))}.port .txt{gap:24px}}
+
+/* También al imprimir: las flechas se colocan con el tamaño de la pantalla. */
+@media print,screen and (min-width:961px){
+.lado .anota-ec{font-size:1em}.paso .leer .anota-ec{font-size:1.08em}   /* en 592 px, la fórmula deja sitio a sus flechas */
+}
+/* Figura en 7 columnas e idea en 5, del mismo alto. Las filas: ubicación, aviso, título, nombres, idea, fórmula, calculadora, fichas vecinas, botones y la franja de abajo. */
+@media screen and (min-width:961px){
+.fic:not(.sola){--lado:calc((100vw - 2*var(--borde))*7/12);grid-template-columns:calc(var(--lado) + var(--borde)) minmax(0,1fr) auto;grid-template-rows:repeat(8,auto) 1fr auto}
+[data-ficha] .fic:not(.sola)>.txt{display:contents}
+.fic:not(.sola)>.txt>*{grid-column:2/-1;margin:0 var(--borde) 0 32px}
+[data-ficha] .fic:not(.sola)>.escena{grid-area:1/1/10/2;padding:32px 32px 32px var(--borde);align-content:center}
+.fic:not(.sola)>.txt>.migas{grid-area:1/2;margin:32px 16px 24px 32px;align-self:center}
+.fic:not(.sola)>.txt>.modo{grid-area:1/3;margin:32px var(--borde) 24px 0;gap:4px}
+.fic:not(.sola) .modo .b{padding:8px 12px;min-height:44px;font:500 14px/24px var(--interfaz)}
+.fic:not(.sola)>.txt>.borrador{grid-row:2;margin-bottom:24px}
+.fic:not(.sola)>.txt>h1{grid-row:3}
+.fic:not(.sola)>.txt>.nombres{grid-row:4;margin-top:8px}
+.fic:not(.sola)>.txt>.entrada{grid-row:5;margin-top:20px;margin-bottom:32px}
+.fic:not(.sola)>.txt>.acciones{grid-row:9;align-self:end;margin-bottom:32px}
+/* La franja: la fórmula centrada, o la fórmula a la izquierda y la calculadora a la derecha. */
+.fic:not(.sola)>.txt>.formula{grid-area:10/1/11/-1;margin:0 var(--borde);padding:32px 0;border:0;display:grid;justify-content:center}
+.fic:not(.sola)>.txt>.formula>nota-formula{width:min(760px,calc(100vw - 2*var(--borde)))}
+.fic:not(.sola)>.txt>.calc{grid-row:10;margin-block:32px}
+.fic:not(.sola)>.txt:has(>.calc)>.formula{grid-area:10/1/11/2;margin-right:32px;align-self:center}
+.fic:not(.sola)>.txt:has(>.calc)>.formula>nota-formula{width:calc(var(--lado) - 32px)}
+/* Las fichas vecinas llenan el lado del texto cuando la figura es más alta. */
+.fic:not(.sola)>.txt>.vecinas{grid-row:8;margin-bottom:32px}
+.fic:not(.sola):is([data-sube~=vecinas],[data-sube~=vecina])>.txt>.vecinas{display:block}
+.fic:not(.sola)[data-sube~=vecina]>.txt>.vecinas>:nth-of-type(n+2){display:none}
+.vecinas div+div{margin-top:24px}
+.vecinas a{display:block;padding:9px 0;border-top:1px solid var(--linea);font:400 18px/28px var(--lectura);color:inherit;text-decoration:none}
+.vecinas a:last-child{border-bottom:1px solid var(--linea)}
+.vecinas a:hover{background:var(--papel-2)}
+/* data-sube lo pone src/pantallas/reparto.ts cuando la figura es alta y a su lado cabe algo más. */
+.fic:not(.sola)[data-sube~=formula]>.txt>.formula{grid-area:6/2/7/-1;margin:0 var(--borde) 32px 32px;padding:16px 0;border-block:1px solid var(--linea);display:block;align-self:start}
+.fic:not(.sola)[data-sube~=formula]>.txt>.formula>nota-formula{width:auto}
+.fic:not(.sola)[data-sube~=calc]>.txt>.calc{grid-row:7;margin-block:0 32px}
+.fic:not(.sola)[data-sube~=calc]:not([data-sube~=formula])>.txt>.formula{grid-area:10/1/11/-1;margin-right:var(--borde)}
+/* Calculadora sola en la franja: campos a la izquierda y resultado a la derecha. */
+.fic:not(.sola):not([data-sube~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc{grid-column:1/-1;margin-left:var(--borde);display:grid;grid-template-columns:calc(var(--lado) - 32px) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 64px}
+.fic:not(.sola):not([data-sube~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc>*{grid-area:1/2/4/3;margin-top:0}
+.fic:not(.sola):not([data-sube~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc>h3{grid-area:1/1}
+.fic:not(.sola):not([data-sube~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc>.campos{grid-area:2/1/4/2;align-self:start}
+:is(.paso .leer,.lado) .ec{font-size:.92em}.fic:not(.sola)[data-sube~=formula]>.txt>.formula:not(:has(nota-formula)){font-size:21px}
+.fic:not(.sola)+.salta{border-top:1px solid var(--linea)}
+/* Mandos y botones comparten renglón cuando caben. */
+.fic>.escena>.figura{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end}
+.fic>.escena>.figura>*{flex:1 1 100%}
+.fic>.escena>.figura>.regla,.fic>.escena>.figura .mandos .regla{flex:1 1 240px;width:auto;max-width:none}
+.fic>.escena>.figura>:is(.b,.fila){flex:0 1 auto}
+}
+
+/* Desde 1200 px, doce columnas en tres zonas: título 3, lectura 6 y apuntes 3.
+   Vale para cada .ancho que abre con un h2 y para cada sección dentro de una página con h1. */
+@media screen and (min-width:1200px){
+main .banda>.ancho:has(>h2),[data-ficha] section .ancho,main .ancho:not(.cuatro)>section:has(>h2){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
+main .banda>.ancho:has(>h2)>*,[data-ficha] section .ancho>*,main .ancho:not(.cuatro)>section:has(>h2)>*{grid-column:4/-1}
+main .banda>.ancho>h2,main .ancho:not(.cuatro)>section>h2{grid-column:1/4;grid-row:1/span 40;align-self:start;position:sticky;top:92px;font-size:36px;line-height:40px}
+main .banda>.ancho>h2+*,main .ancho:not(.cuatro)>section>h2+*{margin-top:0!important;padding-top:4px}
+main .banda>.ancho>h2+.lista,main .ancho:not(.cuatro)>section>h2+.lista{padding-top:0}
+/* Escenas y teorema: el título y su texto en un renglón, y la figura a todo el ancho. */
+main :is(.escena,.teorema) .banda>.ancho>h2,main .teorema>.banda>.ancho>h2{grid-row:1;position:relative;top:0}
+main :is(.escena,.teorema) .ancho>:is(.figura,.tres){grid-column:1/-1}
+
+/* Páginas que abren con h1: el título a la izquierda y su introducción a la derecha. */
+main .ancho:has(>h1+:is(.entrada,.leer,.intro)){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
+main .ancho:has(>h1+:is(.entrada,.leer,.intro))>*{grid-column:1/-1}
+main .ancho:has(>h1+:is(.entrada,.leer,.intro))>h1{grid-column:1/7;align-self:start}
+main .ancho>h1+:is(.entrada,.leer,.intro){grid-column:7/-1;margin-top:8px!important}
+
+[data-ficha] section .ancho{border-top:1px solid var(--linea)}
+[data-ficha] section .teorema .ancho{border-color:currentColor}
+[data-ficha] section>.teorema+.banda>.ancho{border-top:0}
+[data-ficha] section .ancho>h2{top:148px;border-top:0;padding-top:28px}
+[data-ficha] section .ancho>h2+*{padding-top:32px}
+.guia section .ancho{border-top:1px solid var(--linea)}
+.guia section .ancho>h2{border-top:0;padding-top:28px}.guia section .ancho>h2+*{padding-top:32px}
+
+.paso{grid-template-columns:minmax(0,1fr) 280px;gap:20px 32px}
+.paso .leer{max-width:none}
+.lado{padding:16px 12px}   /* 256 px libres: dos notas con flecha, una junto a otra */
+.nota{grid-template-columns:minmax(96px,max-content) minmax(0,1fr) 192px}
+.ancho>h2~div>.leer:only-child>nota-formula{width:min(904px,calc((100vw - 2*var(--borde))*3/4 - 8px))}
+.item{grid-template-columns:minmax(0,384px) minmax(0,1fr) 150px}
+.ancho>h2~.lista .item:not(.libro),.ancho>section>.lista .item:not(.libro){grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) 112px;column-gap:24px}
+
+/* Capítulo e historia: apuntes siempre en su zona, uno debajo de otro. */
+.sec{gap:0 32px;margin-top:0}.sec>.margen+.margen{margin-top:24px}
+.ancho>h2~.sec,section>h2~.sec{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-auto-rows:min-content}
+.sec>.margen{grid-column:2}.sec:has(>.margen)>.leer{grid-column:1;grid-row:1/span 9}
+.ancho>.sec{grid-template-columns:repeat(2,minmax(0,1fr))}.ancho>.sec .margen{max-width:none}
+
+/* Guía de trabajo: cada paso repite las tres zonas. */
+.pasos-guia>.paso,.pasos-guia>.paso>div:first-child{display:grid;column-gap:32px}
+.pasos-guia>.paso{grid-column:1/-1;grid-template-columns:repeat(12,minmax(0,1fr))}
+.pasos-guia>.paso>div:first-child{grid-column:1/10;grid-template-columns:subgrid;align-content:start}
+.pasos-guia>.paso>div:first-child>*{grid-column:4/-1}
+.pasos-guia>.paso>div:first-child>h3{grid-column:1/4;grid-row:1/span 9}
+.pasos-guia>.paso>div:nth-child(2){grid-column:9/-1}
+.pasos-guia>.paso:has(>div:nth-child(2))>div:first-child{grid-column:1/9}
+
+/* Portada: las introducciones siguen la zona de lectura; lo demás usa las cuatro columnas de 3. */
+.port~.banda>.ancho>h2{position:static}
+.port~.banda>.ancho>h2+.leer{grid-column:4/10;padding-top:6px}
+.port~.banda>.ancho>:is(.partes,.guias){grid-column:1/-1}
+.port~.banda>.ancho>h2:not(:only-child){grid-row:1}
+/* Recorridos: título e introducción en la primera columna, y las tres listas empiezan en la misma línea. */
+.recorridos>.ancho{border-top:var(--filete) solid var(--tinta);padding-top:20px;grid-template-rows:auto 1fr}
+.port~.recorridos>.ancho>h2+.leer{grid-column:1/4;grid-row:2;padding-top:12px}
+.recorridos>.ancho>.partes{grid-area:1/4/3/-1!important;margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:0}
+.recorridos .partes h3{font-size:22px;line-height:28px}
+}
+@media screen and (min-width:900px){.recorridos .partes{row-gap:0}.recorridos .partes article{display:grid;grid-row:span 3;grid-template-rows:subgrid}}
+@media screen and (max-width:1199px){.recorridos .partes{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}}
+@media screen and (min-width:761px){.mapa{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:32px}}

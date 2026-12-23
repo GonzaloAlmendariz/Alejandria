@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import portadas from "../figuras/portadas.json";
-import { CAPITULOS, porId } from "../catalogo";
+import { abiertas, CAPITULOS, porId, traeFicha } from "../catalogo";
+import { acabaPartes } from "./ritmo";
 
 export const Html = ({ html, clase = "leer", como: E = "div" }: { html: string; clase?: string; como?: "div" | "p" | "span" | "dd" | "dt" | "h3" | "h4" | "b" }) => <E className={clase || undefined} dangerouslySetInnerHTML={{ __html: html }} />;
 export const Portada = ({ n }: { n: number }) => <svg viewBox="0 0 400 283" aria-hidden="true" dangerouslySetInnerHTML={{ __html: portadas[n - 1] }} />;
@@ -8,14 +9,16 @@ export const Boton = ({ children, principal, ...r }: { children: ReactNode; prin
 
 export function ve(ruta: string) { location.hash = ruta; }
 export const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-export const baja = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "start" });
+export const baja = (id: string) => { acabaPartes(); document.getElementById(id)?.scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "start" }); };
 
 /** Al tocar un término dentro de un texto se abre su idea en una frase, sin salir de la página. */
 export function VistaBreve() {
-  const [id, pon] = useState<string | null>(null), ref = useRef<HTMLDialogElement>(null), f = id ? porId.get(id) : undefined;
+  const [id, pon] = useState<string | null>(null), ref = useRef<HTMLDialogElement>(null), f = id ? porId.get(id) : undefined, formula = id ? abiertas.get(id)?.formula : undefined;
   useEffect(() => {
-    const oye = (e: MouseEvent) => { const t = (e.target as Element).closest<HTMLElement>("[data-termino]"); if (t) pon(t.dataset.termino!); };
-    const tecla = (e: KeyboardEvent) => { const t = e.target as HTMLElement; if ((e.key === "Enter" || e.key === " ") && t.dataset?.termino) { e.preventDefault(); pon(t.dataset.termino); } };
+    // La fórmula viene con la ficha: se trae antes de abrir el cuadro, para que no crezca a media lectura.
+    const abre = (t: string) => void traeFicha(t).catch(() => null).then(() => pon(t));
+    const oye = (e: MouseEvent) => { const t = (e.target as Element).closest<HTMLElement>("[data-termino]"); if (t) abre(t.dataset.termino!); };
+    const tecla = (e: KeyboardEvent) => { const t = e.target as HTMLElement; if ((e.key === "Enter" || e.key === " ") && t.dataset?.termino) { e.preventDefault(); abre(t.dataset.termino); } };
     document.addEventListener("click", oye); document.addEventListener("keydown", tecla);
     return () => { document.removeEventListener("click", oye); document.removeEventListener("keydown", tecla); };
   }, []);
@@ -25,7 +28,7 @@ export function VistaBreve() {
       <p className="menor">Capítulo {f.cap}, {CAPITULOS[f.cap - 1].titulo}</p>
       <h3>{f.titulo}</h3>
       {f.escrita ? <Html html={f.respuesta} /> : <p className="leer">Esta ficha todavía no está escrita.</p>}
-      {f.formula && <Html html={f.formula} clase="ec" />}
+      {formula && <Html html={formula} clase="ec" />}
       <div className="fila" style={{ marginTop: 16 }}><Boton principal onClick={() => { ref.current?.close(); ve(`/ficha/${f.id}`); }}>Abrir la ficha</Boton><Boton onClick={() => ref.current?.close()}>Seguir leyendo</Boton></div>
     </div>}
   </dialog>;

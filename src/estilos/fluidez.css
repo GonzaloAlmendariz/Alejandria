@@ -1,0 +1,5 @@
+/* Mientras una ficha recién abierta se acomoda por partes (src/comun/ritmo.ts), lo que no se ve espera. Al terminar no queda nada de esto. */
+@media screen{
+  [data-por-partes]{overflow-x:clip} /* una nota que aún no se coloca no ensancha la página */
+  [data-por-partes] :is(section:not(.escena),#s-uso,.paso,.pro>li):not([data-ya]){content-visibility:auto;contain-intrinsic-size:auto 600px}
+}

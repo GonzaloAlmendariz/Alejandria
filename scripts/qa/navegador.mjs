@@ -1,6 +1,6 @@
 // Recorre la app en Chromium: cada ficha escrita, cada capítulo, en escritorio y teléfono, de día y de noche.
 // Toca todos los botones y mandos de cada figura y responde los problemas. Falla si hay un error en consola,
-// si la página se desborda, si una fórmula se sale o si una respuesta correcta no se acepta.
+// si la página se desborda, si algo se sale del borde común, si queda un hueco grande junto a la figura, si una fórmula se sale o si una respuesta correcta no se acepta.
 // Uso: npm run qa:navegador  |  node scripts/qa/navegador.mjs --solo=cap01 (o el id de una ficha)
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -26,7 +26,7 @@ async function pagina(b, op) {
   p.on("pageerror", (e) => falla(p.donde, `error: ${e.message}`));
   return p;
 }
-const abre = async (p, ruta, espera, state = "visible") => { p.donde = ruta; await p.goto(`${url}#${ruta}`); await p.waitForSelector(espera, { state }); await p.evaluate(() => document.fonts.ready); };
+const abre = async (p, ruta, espera, state = "visible") => { p.donde = ruta; await p.goto(`${url}#${ruta}`); await p.waitForSelector(espera, { state }); await p.waitForFunction(() => !document.querySelector("[data-por-partes]")); await p.evaluate(() => document.fonts.ready.then(() => new Promise((s) => requestAnimationFrame(() => requestAnimationFrame(s))))); };
 async function mide(p) {
   const r = await p.evaluate(() => {
     const ancho = document.documentElement.clientWidth, fuera = [];
@@ -40,8 +40,25 @@ async function mide(p) {
       if (!m.width) continue;
       l.forEach(([e, c], i) => { if (c.left < m.left - 3 || c.right > m.right + 3) fuera.push(`nota fuera de su sitio: ${e.textContent.slice(0, 40)}`); for (const [g, d] of l.slice(i + 1)) if (c.left < d.right - 2 && d.left < c.right - 2 && c.top < d.bottom - 4 && d.top < c.bottom - 4) fuera.push(`dos notas se pisan: ${e.textContent.slice(0, 30)} / ${g.textContent.slice(0, 30)}`); });
     }
+    // Retícula: toda sección empieza y termina en las mismas dos líneas.
+    const borde = Math.max(20, ancho * 0.05, ancho / 2 - 608);
+    for (const e of document.querySelectorAll("main .ancho, .cab > div > :first-child")) { const c = e.getBoundingClientRect(); if (c.width && Math.abs(c.left - borde) > 1.5) fuera.push(`empieza en ${Math.round(c.left)} y el borde común está en ${Math.round(borde)}: ${e.textContent.slice(0, 30)}`); if (c.width && e.matches(".ancho") && Math.abs(ancho - c.right - borde) > 1.5) fuera.push(`termina fuera del borde común: ${e.textContent.slice(0, 30)}`); }
+    for (const d of document.querySelectorAll(".nota dt")) { const c = d.getBoundingClientRect(); if (c.width) for (const k of d.querySelectorAll(".katex")) { const s = k.getBoundingClientRect(); if (s.right > c.right + 1) fuera.push(`un símbolo de Notación se sale ${Math.round(s.right - c.right)}px: ${k.textContent.slice(0, 30)}`); } }
     for (const h of document.querySelectorAll(".katex-error")) fuera.push(`fórmula rota: ${h.textContent}`);
     return fuera;
+  });
+  r.forEach((x) => falla(p.donde, x));
+}
+/** El vacío junto a la figura o en la columna del texto, al abrir la ficha. */
+async function huecos(p) {
+  await p.waitForFunction(() => { const f = document.querySelector(".fic>.escena>.figura"); return !f || f.offsetHeight > 80; }).catch(() => {});
+  await p.waitForTimeout(150); // el reparto se decide en el cuadro siguiente a dibujarse la figura
+  const r = await p.evaluate(() => {
+    const e = document.querySelector(".fic>.escena"); if (!e) return [];
+    const m = e.getBoundingClientRect(), l = [...document.querySelectorAll(".fic>.txt>*")].map((x) => x.getBoundingClientRect()).filter((c) => c.height && c.left >= m.right - 1 && c.top < m.bottom).sort((a, b) => a.top - b.top);
+    let texto = 0, fin = l[0]?.bottom ?? 0;
+    for (const c of l.slice(1)) { texto = Math.max(texto, c.top - fin - 32); fin = Math.max(fin, c.bottom); }
+    return [["junto a la figura", e.clientHeight - 64 - e.firstElementChild.offsetHeight], ["en la columna del texto", texto]].filter(([, n]) => n > 240).map(([d, n]) => `quedan ${Math.round(n)}px vacíos ${d}`);
   });
   r.forEach((x) => falla(p.donde, x));
 }
@@ -63,6 +80,7 @@ try {
   b = await chromium.launch();
   const trabajos = van.map((f) => async (p, tel) => {
     await abre(p, `/ficha/${f.id}`, `[data-ficha="${f.id}"]`);
+    if (!tel) await huecos(p);
     await mueve(p);
     await mide(p);
     if (fotos) await p.screenshot({ path: path.join(fotos, `${f.id}-${tel ? "tel" : "esc"}.png`), fullPage: true });
@@ -82,6 +100,14 @@ try {
     if (!/^Problema 1 de [3-6]$/.test(await p.locator("#mezcla p.menor").first().innerText())) falla(p.donde, "la mezcla salió corta");
   });
   if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });
+  // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
+  if (!solo) trabajos.push(async (p) => {
+    await abre(p, "/indice", "main h1"); await p.getByRole("button", { name: "Capítulos", exact: true }).click(); await p.evaluate(() => scrollTo(0, 3000));
+    await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.waitForSelector("[data-ficha=varianzas]"); await p.getByText("Ir a los problemas").click(); await p.waitForTimeout(800);
+    const y = await p.evaluate(() => Math.round(document.querySelector("#s-problemas").getBoundingClientRect().top)); if (y < 60 || y > 170) falla(p.donde, `el salto a los problemas cayó a ${y} px`);
+    await p.goBack(); await p.waitForSelector(".letra, .lista"); await p.waitForTimeout(300);
+    const v = await p.evaluate(() => scrollY); if (Math.abs(v - 3000) > 2) falla(p.donde, `al volver al índice quedó en ${v} y estaba en 3000`);
+  });
   // El laboratorio se juega entero: mandos, apuesta, revelar, explicar y el gemelo.
   if (!solo || solo === "laboratorio") {
     trabajos.push(async (p) => { await abre(p, "/laboratorio", "[data-figura] .ciudad"); await mueve(p); await mide(p); });

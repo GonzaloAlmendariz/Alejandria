@@ -81,4 +81,9 @@ comprueba("perdidos", 100 * (F(90, 200) - F(76 + 10, 200)))
 assert 100 * (F(48, 100) - F(55, 100)) == -7 and 100 * (F(68, 100) - F(45, 100)) == 23 and 100 * (F(110, 200) - F(76, 200)) == 17
 comprueba("otro-lugar", F(1, 4) * 6 + F(3, 4) * 2)
 comprueba("se-puede-sortear", 120 - 40)
+# Los números de las notas a mano.
+assert F((5 + 1) + (6 + 1), 2) - 3 == F(7, 2) and F(13, 2) - 8 == F(-3, 2) and 58 - 40 == (58 - 50) + (50 - 40) and F(31, 2) - 12 == F(7, 2)
+assert round(0.079 / 0.64, 3) == 0.123 and F(18, 10) / (F(70, 100) - F(10, 100)) == 3 and 1 / F(1, 2) ** 2 == 4
+assert F(2, 10) * 6 + F(8, 10) * 1 == 2 and F(48, 80) - F(45, 90) == F(10, 100) and F(48, 100) - F(45 + 10, 100) == F(-7, 100)
+assert F(4, 100) / (F(25, 50) + F(25, 50)) == F(4, 100) and 2 * 3 * F(1, 8) == F(3, 4) and 22 - 20 == 2 and 26 - 20 == 6
 print("Capítulo 3: teoremas sobre todos los sorteos posibles, sin diferencias.")

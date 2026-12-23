@@ -4,7 +4,12 @@ simbolos: [n, "n₀", MOE, e]
 alias: [tamaño de muestra, margen de error, número de encuestas, cantidad de casos, error máximo, precisión, margin of error, "385"]
 preguntas: ["¿Cuánta gente tengo que encuestar?", "¿A cuántas personas tengo que entrevistar?", "¿Cuántas encuestas necesito para un margen de 5 puntos?", "¿Qué margen de error pongo en la ficha técnica?"]
 respuesta: "La que haga que unas dos veces el error estándar sea el margen que aceptas. Para la mitad del margen, el cuádruple."
-formula: 'n_0=\frac{z^2\,p(1-p)}{e^2}'
+formula: |
+  $$\n{1}{n_0}=\frac{{\n{2}{z^2\,}}{\n{3}{p(1-p)}}}{\n{4}{e^2}}$$
+  1 abajo | a cuántos encuestar
+  2 arriba | cuánta confianza quieres
+  3 arriba | qué tan dividida está la gente
+  4 abajo | el margen que aceptas
 figura: margen
 calculadora: cuanta-gente
 confunde:
@@ -13,19 +18,39 @@ confunde:
 ---
 ## La idea
 Empieza por el final: ¿qué margen $e$ necesitas para decidir? El margen es $z$ veces el error estándar. Para una proporción $p$ en una población enorme:
-$$e=z\sqrt{\frac{p(1-p)}{n_0}}$$
+:::anota
+$$\n{1}{e}=\n{2}{z}{\n{3}{\sqrt{\frac{p(1-p)}{n_0}}}}$$
+1 arriba | los puntos a cada lado del resultado
+2 abajo | 1.96 para 95 %
+3 arriba | el error estándar de un porcentaje
+:::
 Eleva al cuadrado y despeja $n_0$. Sale la fórmula de arriba.
 
 Falta $p$, que es justo lo que quieres averiguar. Usa lo que sepas de estudios anteriores. Si no sabes nada, usa 0.5: es el valor que pide más gente, porque $p(1-p)$ es máximo ahí. Con $e=0.05$ y 95 % sale $384.16$, y de ahí el famoso 385.
 
 Para un promedio, en vez de $p(1-p)$ va la varianza que esperas:
-$$n_0=\Bigl(\frac{z\,S}e\Bigr)^2$$
-Como $e$ está al cuadrado y abajo, pedir la mitad del margen cuesta cuatro veces más.
+:::anota
+$$n_0=\Bigl(\frac{z\,\n{1}{S}}{\n{2}{e}}\Bigr)^{\n{3}{2}}$$
+1 arriba | cuánto se diferencian los hogares, en soles
+2 abajo | el margen, también en soles
+3 arriba | la mitad del margen cuesta cuatro veces más
+:::
 
 ## Un ejemplo resuelto
 Una municipalidad quiere saber qué parte de sus 5000 comercios tiene licencia, con ±4 puntos y 95 % de confianza. Cree que son cerca del 70 %.
-$$n_0=\frac{1.96^2\cdot0.7\cdot0.3}{0.04^2}=504.2$$
-Son 505 en una población enorme. Con la corrección, $504.2/(1+504.2/5000)=458.1$, o sea **459 comercios**. Si espera que solo respondan 3 de cada 4, tiene que salir a buscar a $459/0.75=612$.
+:::anota
+$$n_0=\frac{{\n{1}{1.96^2}}\cdot\n{2}{0.7\cdot0.3}}{\n{3}{0.04^2}}=504.2$$
+1 arriba | 95 % de confianza
+2 arriba | con licencia y sin licencia
+3 abajo | 4 puntos a cada lado
+:::
+Son 505 en una población enorme. Con la corrección, $504.2/(1+504.2/5000)=458.1$, o sea **459 comercios**. Falta contar a los que no van a responder:
+:::anota
+$$\frac{\n{1}{459}}{\n{2}{0.75}}=\n{3}{612}$$
+1 arriba | los que necesitas
+2 abajo | responden 3 de cada 4
+3 arriba | a los que hay que ir a buscar
+:::
 
 ## Problemas
 ### Cuatro puntos
@@ -43,7 +68,12 @@ Usaste 8 puntos, el ancho completo. El margen va a cada lado.
 Usa p = 0.5 y e = 0.04.
 :::
 :::solución
-$1.96^2\cdot0.25/0.0016=600.25$, que se redondea a 601.
+:::anota
+$$\frac{1.96^2\cdot\n{1}{0.25}}{\n{2}{0.0016}}=600.25$$
+1 arriba | mitad y mitad: el caso que pide más gente
+2 abajo | 0.04 por 0.04
+:::
+Se redondea hacia arriba: 601.
 :::
 ### Para un promedio
 Quieres el gasto promedio con ±2 soles y 95 % de confianza. Un estudio previo dio una desviación estándar de 12. ¿Cuántos hogares?
@@ -92,7 +122,11 @@ ceiling(qnorm(0.975)^2 * p * (1 - p) / e^2)   # 601
 ```
 
 ## Para el informe
-"Margen de error de ±4 puntos para proporciones cercanas al 50 %, con 95 % de confianza y muestra aleatoria simple de 601 casos."
+:::anota
+"Margen de error de {1:±4 puntos} para proporciones cercanas al 50 %, con 95 % de confianza y {2:muestra aleatoria simple} de 601 casos."
+1 arriba | a cada lado de lo que encontraste
+2 abajo | con otro diseño, esta cuenta no sirve
+:::
 
 ## Dónde leerlo
 @lohr(2.7) recorre los pasos para elegir el tamaño de una muestra.

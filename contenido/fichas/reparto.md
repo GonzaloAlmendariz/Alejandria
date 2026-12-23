@@ -4,7 +4,14 @@ simbolos: ["nₕ"]
 alias: [asignación, afijación, asignación proporcional, afijación proporcional, neyman, asignación óptima, afijación óptima, allocation, optimal allocation, distribución de la muestra]
 preguntas: ["¿Cuántas encuestas pongo en cada región?", "¿Reparto por igual o según el tamaño?"]
 respuesta: "Pon más gente en los estratos grandes y en los que más varían. Si te importa cada región por separado, reparte más parejo."
-formula: 'n_h=n\,\frac{N_hS_h}{\sum_kN_kS_k}'
+formula: |
+  $$\n{1}{n_h}=\n{2}{n}\,\frac{\n{3}{N_h}\,\n{4}{S_h}}{\n{5}{\sum_kN_kS_k}}$$
+  1 arriba | entrevistas para el estrato $h$
+  2 abajo | todas las que puedes hacer
+  3 arriba | cuántas casas tiene
+  4 arriba | qué tan distintas son entre sí
+  5 abajo | lo mismo, sumado en todos los estratos
+  lee | reparte las entrevistas según el tamaño del estrato por lo distinta que es su gente.
 figura: reparto
 confunde:
   - [estratos, "Esa ficha calcula el error de un reparto dado. Esta busca el mejor."]
@@ -19,15 +26,32 @@ Tienes $n$ entrevistas y varios estratos. Hay tres repartos usuales.
 **Parejo:** el mismo número en cada uno. Conviene cuando vas a publicar cada región por separado.
 
 **Por qué el de Neyman es el mejor.** En la varianza del promedio estratificado, lo que depende del reparto es $\sum_hW_h^2S_h^2/n_h$. Usa la desigualdad de Cauchy-Schwarz, $(\sum a_hb_h)^2\le\sum a_h^2\sum b_h^2$, con $a_h=W_hS_h/\sqrt{n_h}$ y $b_h=\sqrt{n_h}$:
-$$\Bigl(\sum_hW_hS_h\Bigr)^2\le\Bigl(\sum_h\frac{W_h^2S_h^2}{n_h}\Bigr)\cdot n$$
-El lado izquierdo no depende del reparto, así que la varianza nunca baja de $(\sum W_hS_h)^2/n$. Y se llega a ese mínimo solo cuando $a_h$ y $b_h$ son proporcionales, es decir, cuando $n_h$ es proporcional a $W_hS_h$.
+:::anota
+$$\n{1}{\Bigl(\sum_hW_hS_h\Bigr)^2}\le\n{2}{\Bigl(\sum_h\frac{W_h^2S_h^2}{n_h}\Bigr)}\cdot\n{3}{n}$$
+1 abajo | un piso: no depende de cómo repartas
+2 arriba | la varianza, que sí depende
+3 abajo | las entrevistas que tienes, fijas
+:::
+La varianza nunca baja de $(\sum W_hS_h)^2/n$. Y se llega a ese mínimo solo cuando $a_h$ y $b_h$ son proporcionales, es decir, cuando $n_h$ es proporcional a $W_hS_h$.
 
-Si entrevistar en un estrato cuesta más, el reparto cambia a $N_hS_h/\sqrt{c_h}$. Se demuestra con [[lagrange|Lagrange]].
+Si entrevistar en un estrato cuesta más, el reparto cambia:
+:::anota
+$$n_h\;\text{en proporción a}\;\frac{N_hS_h}{\n{1}{\sqrt{c_h}}}$$
+1 abajo | lo que cuesta una entrevista ahí; al cuádruple, la mitad de gente
+:::
+Se demuestra con [[lagrange|Lagrange]].
 
 ## Un ejemplo resuelto
 Cuatro estratos de 225 hogares, con desviaciones de 2, 4, 6 y 12, y 100 entrevistas.
 - **Proporcional:** 25 en cada uno. Error estándar de 0.67.
-- **Neyman:** los $S_h$ suman 24, así que tocan $100\cdot2/24\approx8$, 17, 25 y 50. Error de 0.55.
+- **Neyman:** tocan 8, 17, 25 y 50. Error de 0.55.
+
+:::anota
+$$n_1=\n{1}{100}\cdot\frac{\n{2}{2}}{\n{3}{2+4+6+12}}\approx8$$
+1 abajo | las entrevistas que hay
+2 arriba | la desviación del primer estrato: sus casas se parecen
+3 abajo | las cuatro desviaciones; el tamaño es igual y se cancela
+:::
 
 A cambio, el primer estrato queda con 8 entrevistas, muy pocas para decir algo sobre él.
 
@@ -47,7 +71,13 @@ Usaste solo las desviaciones. Falta el tamaño.
 Compara $6000\cdot10$ con $2000\cdot30$.
 :::
 :::solución
-Los dos productos son 60 000, así que tocan 200 y 200.
+:::anota
+$$\n{1}{6000\cdot10}=60\,000=\n{2}{2000\cdot30}$$
+1 arriba | grande y pareja
+2 abajo | chica y dispareja
+:::
+
+Empatan, así que tocan 200 y 200.
 :::
 ### ¿Cuál reparto?
 Tienes que publicar resultados de cada una de las 25 regiones con precisión parecida. ¿Qué haces?
@@ -68,6 +98,12 @@ La primera. Muchas encuestas usan algo intermedio, como repartir según la raíz
 - **Los $S_h$ hay que conocerlos o adivinarlos.** Usa una encuesta anterior. Un error moderado en ellos cuesta poco.
 - **Si $n_h$ sale mayor que $N_h$,** entrevista a todo ese estrato y reparte el resto.
 
+:::anota
+$$\n{1}{n_h=120}>\n{2}{N_h=80}$$
+1 arriba | lo que pide la fórmula
+2 abajo | las casas que hay: visitas las 80 y te sobran 40 entrevistas
+:::
+
 ## En R
 ```r
 N <- rep(225, 4); S <- c(2, 4, 6, 12); W <- N / sum(N)
@@ -77,7 +113,11 @@ c(ee(rep(25, 4)), ee(neyman))             # 0.67 0.55
 ```
 
 ## Para el informe
-"La muestra se distribuyó por igual entre las regiones para obtener resultados en cada una. El total nacional usa pesos."
+:::anota
+"La muestra se distribuyó {1:por igual entre las regiones} para obtener resultados en cada una. El total nacional {2:usa pesos}."
+1 arriba | una región chica tiene más entrevistas de las que le tocan
+2 abajo | para que en el total vuelva a contar lo suyo
+:::
 
 ## Dónde leerlo
 @lohr(3.4) compara los repartos y agrega costos.

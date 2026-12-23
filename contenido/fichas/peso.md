@@ -4,7 +4,13 @@ simbolos: [w, "1/π"]
 alias: [peso de diseño, media ponderada, ponderar, factor de elevación, sobremuestra, sobremuestreo, ponderación, weighted mean, design weight, base weight, factor de expansión básico]
 preguntas: ["Hice más encuestas en una región, ¿cómo junto todo?", "¿Los pesos tienen que sumar la población?", "¿Cómo calculo el factor de expansión?"]
 respuesta: "Es el inverso de la probabilidad de salir. Multiplicar por él devuelve a cada grupo el tamaño que tiene en la población."
-formula: '\bar y_w=\frac{\sum_{\mathcal S}w_iy_i}{\sum_{\mathcal S}w_i},\quad w_i=\frac1{\pi_i}'
+formula: |
+  $$\n{1}{\bar y_w}=\frac{\n{2}{\sum_{\mathcal S}w_iy_i}}{\n{3}{\sum_{\mathcal S}w_i}},\quad \n{4}{w_i}=\frac1{\n{5}{\pi_i}}$$
+  1 abajo | promedio con pesos
+  2 arriba | cada dato, por las casas que representa
+  3 abajo | todas las casas representadas
+  4 arriba | por cuántas casas habla la casa $i$
+  5 abajo | su probabilidad de salir
 figura: peso-ciudad
 calculadora: peso
 ejercicios: [c02-pesos-11]
@@ -18,6 +24,12 @@ confunde:
 ---
 ## Notación
 De las cuatro casas, D entra siempre y se sortea una de las otras tres.
+:::anota
+$$\n{1}{w}_{\n{2}{A}}=\frac1{\n{3}{1/3}}=3$$
+1 arriba | w de weight, peso en inglés
+2 abajo | de qué casa es
+3 abajo | A sale una de cada tres veces, y habla por tres
+:::
 - $\pi_i$ | **La probabilidad de salir.** | $\tfrac13,\tfrac13,\tfrac13,1$
 - $w_i=1/\pi_i$ | **El peso de diseño.** A cuántas casas representa. | $3,3,3,1$
 - $\mathcal S$ | **La muestra que salió.** | por ejemplo, B y D
@@ -28,6 +40,13 @@ De las cuatro casas, D entra siempre y se sortea una de las otras tres.
 
 ## Definición y supuestos
 El **peso de diseño** de una unidad es $w_i=1/\pi_i$. La **media ponderada** divide el total estimado entre la suma de los pesos.
+:::anota
+$$\bar y_w=\frac{\n{1}{3\cdot4}+\n{2}{1\cdot8}}{\n{3}{3+1}}=\frac{20}4=5$$
+1 arriba | B gasta 4 y habla por tres casas
+2 arriba | D gasta 8 y habla solo por ella
+3 abajo | entre las dos hablan por cuatro casas
+lee | multiplica cada dato por las casas que representa, suma, y divide entre todas las casas representadas.
+:::
 
 Se supone que:
 1. Conoces $\pi_i$ de cada unidad que salió.
@@ -36,21 +55,40 @@ Se supone que:
 
 ## Teorema
 ### a. El total es insesgado
-$$E(\hat t\,)=t,\qquad E(\hat N)=N$$
+:::anota
+$$\n{1}{E(\hat t\,)}=\n{2}{t},\qquad E(\hat N)=\n{3}{N}$$
+1 arriba | el centro de todos los totales que podrían salirte
+2 abajo | el total de verdad
+3 arriba | cuántas casas hay de verdad
+:::
 ### b. Lo que pasa sin pesos
 Con tamaño fijo $n$ y $\bar\pi=n/N$,
-$$E(\bar y)-\bar y_{\mathcal U}=\frac{\operatorname{Cov}(\pi,y)}{\bar\pi}$$
+:::anota
+$$\n{1}{E(\bar y)-\bar y_{\mathcal U}}=\frac{\n{2}{\operatorname{Cov}(\pi,y)}}{\n{3}{\bar\pi}}$$
+1 abajo | cuánto se desvía el promedio sin pesos
+2 arriba | si quienes más gastan salen más, es positiva
+3 abajo | la probabilidad de salir, en promedio
+:::
 Hay sesgo cuando la probabilidad de salir va con lo que mides.
 ### c. Por etapas se multiplican
 Si primero sale el grupo y después la persona,
-$$w_i=w_{\text{grupo}}\cdot w_{\text{persona en el grupo}}$$
+:::anota
+$$w_i=\n{1}{w_{\text{grupo}}}\cdot\n{2}{w_{\text{persona en el grupo}}}$$
+1 arriba | cuántas aulas representa su aula
+2 abajo | cuántos compañeros representa él
+:::
 ### d. La escala no importa
 Multiplicar todos los pesos por el mismo número no cambia $\bar y_w$.
 
 ## Demostración
 ### 1. Cada probabilidad se cancela
-Escribe la suma sobre toda la población, con las indicadoras: $\hat t=\sum_{i=1}^N\tfrac{y_i}{\pi_i}Z_i$. Lo único que cambia de un sorteo a otro es $Z_i$, y su esperanza es $\pi_i$:
-$$E(\hat t\,)=\sum_{i=1}^N\frac{y_i}{\pi_i}\,\pi_i=\sum_{i=1}^Ny_i=t$$
+Escribe la suma sobre toda la población, con las indicadoras, que son 1 si la casa salió y 0 si no:
+:::anota
+$$\begin{aligned}\hat t&=\sum_{i=1}^N\frac{y_i}{\pi_i}\,\n{1}{Z_i}\\[16pt]E(\hat t\,)&=\sum_{i=1}^N\frac{y_i}{\n{2}{\pi_i}}\,\n{3}{\pi_i}=\sum_{i=1}^Ny_i=t\end{aligned}$$
+1 derecha | lo único que cambia de un sorteo a otro
+2 abajo | dividiste entre su probabilidad
+3 derecha | al promediar, $Z_i$ se vuelve $\pi_i$ y se cancelan
+:::
 Con $y_i=1$ para todos, la misma cuenta da $E(\hat N)=N$. **Queda probado (a).**
 :::usa inclusion
 $E(Z_i)=\pi_i$, con cualquier diseño.
@@ -60,7 +98,12 @@ Los totales posibles son $3\cdot2+8=14$, $20$ y $26$. Promedian 20.
 :::
 ### 2. Sin pesos cada quien cuenta según su probabilidad
 $\bar y=\tfrac1n\sum_iy_iZ_i$, así que $E(\bar y)=\tfrac1n\sum_i\pi_iy_i$. Resta el promedio real, que es $\tfrac1N\sum_iy_i$, y usa que $\bar\pi=n/N$:
-$$E(\bar y)-\bar y_{\mathcal U}=\frac1n\sum_{i=1}^N(\pi_i-\bar\pi)\,y_i=\frac N n\cdot\frac1N\sum_{i=1}^N(\pi_i-\bar\pi)(y_i-\bar y_{\mathcal U})$$
+:::anota
+$$\begin{aligned}E(\bar y)-\bar y_{\mathcal U}&=\frac1n\sum_{i=1}^N(\n{1}{\pi_i-\bar\pi})\,y_i\\[16pt]&=\n{2}{\frac Nn}\cdot\n{3}{\frac1N\sum_{i=1}^N(\pi_i-\bar\pi)(y_i-\bar y_{\mathcal U})}\end{aligned}$$
+1 derecha | cuánto más, o menos, que las demás sale esta casa
+2 abajo | es $1/\bar\pi$
+3 derecha | esto es la covarianza
+:::
 En el último paso se resta $\bar y_{\mathcal U}$ sin cambiar nada, porque $\sum(\pi_i-\bar\pi)=0$. Lo que queda es la covarianza, dividida entre $\bar\pi$. **Queda probado (b).**
 :::usa covarianza
 Aquí divide entre $N$: recorre la población completa.
@@ -69,10 +112,21 @@ Aquí divide entre $N$: recorre la población completa.
 Sin peso, los promedios son 5, 6 y 7, y su centro es 6. El real es 5. La covarianza es $\tfrac12$ y $\bar\pi=\tfrac12$: el sesgo es 1.
 :::
 ### 3. Dos etapas
-La probabilidad de salir es la del grupo por la de la persona dentro de su grupo: $\pi_i=\pi_g\,\pi_{i\mid g}$. El inverso de un producto es el producto de los inversos. **Queda probado (c).**
+La probabilidad de salir es la del grupo por la de la persona dentro de su grupo: $\pi_i=\pi_g\,\pi_{i\mid g}$. La raya vertical se lee "si ya salió".
+:::anota
+$$w_i=\frac1{\pi_g\,\n{1}{\pi_{i\mid g}}}=\n{2}{\frac1{\pi_g}}\cdot\n{3}{\frac1{\pi_{i\mid g}}}$$
+1 abajo | la de la persona, si ya salió su grupo
+2 arriba | peso del grupo
+3 abajo | peso de la persona adentro
+:::
+**Queda probado (c).**
 ### 4. El factor se cancela
 Con pesos $c\,w_i$, la $c$ sale de la suma de arriba y de la de abajo:
-$$\frac{\sum c\,w_iy_i}{\sum c\,w_i}=\frac{\sum w_iy_i}{\sum w_i}$$
+:::anota
+$$\frac{\sum \n{1}{c}\,w_iy_i}{\sum \n{2}{c}\,w_i}=\frac{\sum w_iy_i}{\sum w_i}$$
+1 arriba | multiplica todo lo de arriba
+2 abajo | y todo lo de abajo: se cancelan
+:::
 **Queda probado (d).** Los totales sí cambian: para un total, los pesos tienen que sumar cerca de $N$.
 :::nota La media ponderada no es exactamente insesgada
 Es una división entre dos números que cambian con la muestra. En las cuatro casas da 3.5, 5 y 6.5, que promedian 5, porque ahí $\hat N$ siempre es 4. En general le queda un sesgo chico, que se apaga al crecer la muestra: ve [[razon|razón]].
@@ -83,10 +137,22 @@ Una encuesta entrevista a 600 personas en la zona A, que tiene 800 000 adultos, 
 
 **Sin peso:** $(0.40+0.60)/2=50$ %. Es lo que respondieron tus 1200 personas, no lo que piensa la provincia.
 
-**Pesos:** $800\,000/600=1333.3$ en A y $200\,000/600=333.3$ en B.
+**Pesos:**
+:::anota
+$$w_A=\frac{\n{1}{800\,000}}{\n{2}{600}}=\n{3}{1333.3}\qquad w_B=\frac{200\,000}{600}=333.3$$
+1 arriba | adultos que viven en A
+2 abajo | a cuántos entrevistaste ahí
+3 abajo | cada entrevistado de A habla por 1333
+:::
 
 **Con peso:**
-$$\frac{600\cdot1333.3\cdot0.40+600\cdot333.3\cdot0.60}{1\,000\,000}=0.44$$
+:::anota
+$$\frac{\n{1}{600\cdot1333.3}\cdot\n{2}{0.40}+\n{3}{600\cdot333.3}\cdot0.60}{\n{4}{1\,000\,000}}=0.44$$
+1 arriba | vuelven a ser los 800 000 de A
+2 abajo | el 40 % de A aprueba
+3 arriba | los 200 000 de B
+4 abajo | los adultos de las dos zonas
+:::
 La zona A tiene cuatro veces más gente y debe contar cuatro veces más.
 :::nota Dentro de una zona no hace falta
 En la zona A todos pesan igual. Su 40 % es el mismo con peso o sin él.
@@ -122,7 +188,11 @@ Falta el peso del aula, que es 200/40.
 Peso del aula por peso del alumno dentro del aula.
 :::
 :::solución
-$\dfrac{200}{40}\cdot\dfrac{40}{10}=5\cdot4=20$.
+:::anota
+$$\n{1}{\frac{200}{40}}\cdot\n{2}{\frac{40}{10}}=5\cdot4=20$$
+1 arriba | cada aula sorteada habla por 5
+2 abajo | cada alumno habla por 4 de su aula
+:::
 :::
 ### ¿Cuánto te equivocas?
 En una región vive el 80 % de la gente y el 30 % usa un servicio. En la otra vive el 20 % y lo usa el 70 %. Encuestaste al mismo número en cada una. ¿Cuántos puntos de sesgo tiene el promedio sin peso?
@@ -139,7 +209,14 @@ Ese es el promedio sin peso.
 Calcula los dos promedios y resta.
 :::
 :::solución
-Sin peso, $(30+70)/2=50$. Con peso, $0.8\cdot30+0.2\cdot70=38$. La diferencia es 12.
+:::anota
+$$\n{1}{\frac{30+70}2}=50\qquad \n{2}{0.8}\cdot30+\n{3}{0.2}\cdot70=38$$
+1 arriba | sin peso: cada región cuenta la mitad
+2 abajo | la región donde vive el 80 %
+3 arriba | la región chica
+:::
+
+La diferencia es 12.
 :::
 ### Pesos que suman un millón
 Tu base tiene 1200 encuestas y los pesos suman 1 000 000. ¿Qué tamaño tiene tu muestra?
@@ -169,6 +246,11 @@ Cuando $\pi$ no varía, porque todos tenían la misma probabilidad. Y cuando var
 - **No trae el error.** Para eso hacen falta los estratos y los conglomerados.
 - **Pesos muy desiguales cuestan precisión:** ve [[desiguales|el costo de pesos desiguales]].
 
+:::anota
+$$\pi_i=0\;\Rightarrow\;w_i=\n{1}{\frac10}$$
+1 abajo | no existe: quien no podía salir no tiene quien hable por él
+:::
+
 ## Figura mismo-peso | Mismo peso, distinto error
 Los cuatro diseños dan a cada hogar un peso de 9. Compara las montañas.
 
@@ -185,7 +267,11 @@ svymean(~aprueba, d)
 ```
 
 ## Para el informe
-"Los resultados se ponderaron por el inverso de la probabilidad de selección, porque la zona B fue sobremuestreada."
+:::anota
+"Los resultados se ponderaron por {1:el inverso de la probabilidad de selección}, porque la zona B fue {2:sobremuestreada}."
+1 arriba | uno dividido entre la probabilidad de salir
+2 abajo | tiene más entrevistas de las que le tocan por su gente
+:::
 
 ## Dónde leerlo
 - @lohr(2.4) introduce los pesos con la muestra simple. @lohr(3.3) los usa con estratos.

@@ -4,7 +4,11 @@ simbolos: ["x'y", "cos θ"]
 alias: [producto punto, producto escalar, producto interno, coseno, ángulo entre variables, similitud coseno, correlación como ángulo]
 preguntas: ["¿Qué es el producto punto?", "¿Qué tiene que ver la correlación con un ángulo?"]
 respuesta: "Multiplicar dos columnas persona por persona y sumar. Dice cuánto apuntan al mismo lado. Sin sus promedios, el coseno del ángulo es la correlación."
-formula: '\mathbf x\cdot\mathbf y=\sum x_iy_i=\lVert\mathbf x\rVert\lVert\mathbf y\rVert\cos\theta'
+formula: |
+  $$\mathbf x\cdot\mathbf y=\n{1}{\sum x_iy_i}=\n{2}{\lVert\mathbf x\rVert\lVert\mathbf y\rVert}\n{3}{\cos\theta}$$
+  1 arriba | multiplica persona por persona y suma
+  2 abajo | los dos largos
+  3 arriba | 1 si apuntan igual, 0 en ángulo recto
 figura: punto
 calculadora: punto
 apuesta:
@@ -15,6 +19,13 @@ confunde:
   - [covarianza, "Es el producto punto de las columnas sin su promedio, dividido entre n − 1."]
 ---
 ## Notación
+:::anota
+$$\n{1}{\mathbf x\cdot\mathbf y}\qquad\n{2}{\lVert\mathbf x\rVert}\qquad\n{3}{\tilde{\mathbf x}}$$
+1 arriba | el punto: multiplica y suma
+2 abajo | las rayas dobles: cuánto mide
+3 arriba | la ondita: ya le quitaste el promedio
+:::
+
 - $\mathbf x,\ \mathbf y$ | **Dos columnas,** con un número por persona. | $(1,2,3)$ y $(1,2,6)$
 - $\mathbf x\cdot\mathbf y$ | **El producto punto.** Es un solo número. | $23$
 - $\lVert\mathbf x\rVert$ | **El largo.** | $\sqrt{14}$
@@ -23,7 +34,11 @@ confunde:
 - $r$ | **La correlación.** | $0.945$
 
 ## Definición y supuestos
-$$\mathbf x\cdot\mathbf y=x_1y_1+x_2y_2+\dots+x_ny_n$$
+:::anota
+$$\mathbf x\cdot\mathbf y=\n{1}{x_1y_1}+x_2y_2+\dots+\n{2}{x_ny_n}$$
+1 arriba | los dos números de la primera persona
+2 abajo | y así, hasta la última
+:::
 En matrices se escribe $\mathbf x'\mathbf y$. Las dos columnas deben tener el mismo largo de lista y a las mismas personas en el mismo orden.
 
 Salen de la definición, sumando término por término:
@@ -33,22 +48,47 @@ Salen de la definición, sumando término por término:
 
 ## Teorema
 ### a. La distancia entre dos flechas
-$$\lVert\mathbf y-\mathbf x\rVert^2=\lVert\mathbf x\rVert^2+\lVert\mathbf y\rVert^2-2\,\mathbf x\cdot\mathbf y$$
+:::anota
+$$\n{1}{\lVert\mathbf y-\mathbf x\rVert^2}=\lVert\mathbf x\rVert^2+\lVert\mathbf y\rVert^2-\n{2}{2\,\mathbf x\cdot\mathbf y}$$
+1 arriba | la distancia entre las dos puntas
+2 abajo | apuntan parecido: están más cerca
+:::
 ### b. El ángulo
-$$\mathbf x\cdot\mathbf y=\lVert\mathbf x\rVert\,\lVert\mathbf y\rVert\cos\theta$$
+:::anota
+$$\mathbf x\cdot\mathbf y=\n{1}{\lVert\mathbf x\rVert}\,\n{2}{\lVert\mathbf y\rVert\cos\theta}$$
+1 arriba | el largo de $x$
+2 abajo | la sombra de $y$ sobre $x$
+:::
 ### c. La correlación es un coseno
-$$r=\cos\theta\ \text{ entre }\ \tilde{\mathbf x}\text{ y }\tilde{\mathbf y}$$
+:::anota
+$$\n{1}{r}=\n{2}{\cos\theta}\ \text{ entre }\ \n{3}{\tilde{\mathbf x}\text{ y }\tilde{\mathbf y}}$$
+1 arriba | la correlación
+2 abajo | va de −1 a 1
+3 arriba | las columnas sin su promedio
+:::
 
 ## Demostración
 ### 1. Abrir el cuadrado
-$$(\mathbf y-\mathbf x)\cdot(\mathbf y-\mathbf x)=\mathbf y\cdot\mathbf y-2\,\mathbf x\cdot\mathbf y+\mathbf x\cdot\mathbf x$$
+:::anota
+$$(\mathbf y-\mathbf x)\cdot(\mathbf y-\mathbf x)=\n{1}{\mathbf y\cdot\mathbf y}-\n{2}{2\,\mathbf x\cdot\mathbf y}+\mathbf x\cdot\mathbf x$$
+1 arriba | el largo de $y$, al cuadrado
+2 abajo | el cruce sale dos veces
+:::
 **Queda probado (a).**
 :::usa dos-maneras
 El producto de una flecha por sí misma es su largo al cuadrado.
 :::
 ### 2. La misma distancia, con el ángulo
-Dos flechas siempre caben en un plano. Dibuja el triángulo con lados $\mathbf x$, $\mathbf y$ y $\mathbf y-\mathbf x$. Desde la punta de $\mathbf y$ baja a plomo sobre la recta de $\mathbf x$. Avanzó $\lVert\mathbf y\rVert\cos\theta$ y subió $\lVert\mathbf y\rVert\operatorname{sen}\theta$. Por Pitágoras,
-$$\begin{aligned}\lVert\mathbf y-\mathbf x\rVert^2&=(\lVert\mathbf y\rVert\operatorname{sen}\theta)^2\\&\quad+(\lVert\mathbf x\rVert-\lVert\mathbf y\rVert\cos\theta)^2\end{aligned}$$
+Dos flechas siempre caben en un plano. Dibuja el triángulo con lados $\mathbf x$, $\mathbf y$ y $\mathbf y-\mathbf x$.
+
+:::boceto sombra 4 3 50
+
+Desde la punta de $\mathbf y$ baja a plomo sobre la recta de $\mathbf x$. Avanzó $\lVert\mathbf y\rVert\cos\theta$ y subió $\lVert\mathbf y\rVert\operatorname{sen}\theta$. Por Pitágoras,
+:::anota
+$$\begin{aligned}\lVert\mathbf y-\mathbf x\rVert^2&=(\n{1}{\lVert\mathbf y\rVert\operatorname{sen}\theta})^2\\&\quad+(\n{2}{\lVert\mathbf x\rVert-\lVert\mathbf y\rVert\cos\theta})^2\end{aligned}$$
+1 arriba | lo que sube
+2 abajo | lo que le falta a la sombra para llegar a la punta
+:::
 ### 3. Abrir y juntar
 Como $\operatorname{sen}^2\theta+\cos^2\theta=1$,
 $$\lVert\mathbf y-\mathbf x\rVert^2=\lVert\mathbf x\rVert^2+\lVert\mathbf y\rVert^2-2\lVert\mathbf x\rVert\lVert\mathbf y\rVert\cos\theta$$
@@ -58,7 +98,12 @@ El producto es 6. Los largos, $3$ y $2.83$. El coseno es $6/8.49=0.707$: 45 grad
 :::
 ### 4. Quitar el promedio
 $\tilde{\mathbf x}\cdot\tilde{\mathbf y}=\sum(x_i-\bar x)(y_i-\bar y)=(n-1)S_{xy}$. Y cada largo es $\sqrt{n-1}$ veces su desviación estándar. Al dividir, $n-1$ se cancela:
-$$\cos\theta=\frac{S_{xy}}{S_xS_y}=r$$
+:::anota
+$$\cos\theta=\frac{\n{1}{S_{xy}}}{\n{2}{S_xS_y}}=\n{3}{r}$$
+1 arriba | la covarianza
+2 abajo | las dos desviaciones estándar
+3 arriba | la correlación de siempre
+:::
 **Queda probado (c).**
 :::usa covarianza
 La covarianza es la suma de los productos de desvíos entre $n-1$.
@@ -72,8 +117,16 @@ Hijos 1, 2, 3 y horas de cuidado 1, 2, 6. Sin el promedio: $(-1,0,1)$ y $(-2,-1,
 
 1. **Producto:** $2+0+3=5$. Entonces $S_{xy}=5/2=2.5$.
 1. **Largos:** $\sqrt2$ y $\sqrt{14}$.
-1. **Coseno:** $5/\sqrt{28}=0.945$. Es la correlación.
-1. **Ángulo:** 19 grados. Las dos flechas apuntan casi igual.
+1. **Coseno,** que es la correlación:
+
+:::anota
+$$\frac{\n{1}{5}}{\n{2}{\sqrt2\cdot\sqrt{14}}}=\n{3}{0.945}$$
+1 arriba | el producto punto
+2 abajo | los dos largos
+3 arriba | casi 1: apuntan casi igual
+:::
+
+El ángulo es de 19 grados.
 
 | Correlación | Ángulo |
 |---|---|
@@ -110,7 +163,12 @@ Ese es el coseno. ¿Qué ángulo lo tiene?
 $\cos\theta=6/12$.
 :::
 :::solución
-$\cos\theta=0.5$, que es el coseno de 60 grados.
+:::anota
+$$\cos\theta=\frac{\n{1}{6}}{\n{2}{3\cdot4}}=\n{3}{0.5}$$
+1 arriba | el producto punto
+2 abajo | los dos largos
+3 arriba | es el coseno de 60 grados
+:::
 :::
 ### Sumar flechas
 Con las mismas dos flechas, ¿cuánto vale $\lVert\mathbf x+\mathbf y\rVert^2$?
@@ -155,7 +213,12 @@ No. Las dos apuntan sobre todo hacia la columna de unos, porque todos sus númer
 - **Correlación cero no es "sin relación".** Solo dice que no hay relación en línea recta.
 - **Hay que quitar los promedios** para leer el coseno como correlación.
 - **Una columna que no varía** queda en cero al quitar su promedio. No tiene dirección, y la correlación no existe.
-- **Con pesos,** el producto es $\sum w_ix_iy_i$, y el ángulo cambia.
+- **Con pesos,** el ángulo cambia, porque el producto es otro:
+
+:::anota
+$$\sum \n{1}{w_i}\,x_iy_i$$
+1 arriba | cuántas personas representa cada una
+:::
 
 ## En R
 ```r

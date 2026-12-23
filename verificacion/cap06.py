@@ -155,4 +155,9 @@ comprueba("dos-etapas", 10, 20, F(100, 20))
 comprueba("cubo", 120, F(1, 12) / (F(1, 4) + F(1, 12)))
 comprueba("sortear-manzanas", 2.8 * sqrt(1.36))
 cerca((1 + 29 * .3) / 600, .0162, 5e-5), cerca((1 + 59 * .3) / 1200, .0156, 5e-5)
+
+# Lo que dicen las notas a mano y los bocetos
+assert [round(1 + 19 * r, 2) for r in (0.02, 0.2)] == [1.38, 4.8]
+assert round(1.7 * sqrt(1 + 24 * 0.77), 1) == 7.5
+assert F(10 * 300, 2000) == F(3, 2) and round(25 / 24, 2) == 1.04
 print("Capítulo 6: conglomerados, ICC, efecto de diseño, dos etapas y cubo, sin diferencias.")

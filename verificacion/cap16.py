@@ -164,4 +164,10 @@ comprueba("inversa", .3, sqrt(1 / (1 - .64)))
 comprueba("nucleo", -4, 30 - rango(reg), 26 - 25)
 comprueba("var-combinacion", Q([2, -1], S), Q([1, 1, 1], [[4, 1, 1], [1, 4, 1], [1, 1, 4]]), sqrt(4 + 4 - 6))
 comprueba("regresion-sombra", 45, 5 / 50)
+# Los números que aparecen en las notas a mano.
+cerca(5 / (sqrt(2) * sqrt(14)), .945, .0005), cerca(6 / (3 * 4), .5)
+assert 540 - 480 == 60 and 390 - 270 == 120 and 9 + 0 - 3 + 6 == 12 and 12 + 8 == 0 + 20 == 20 + 0
+assert [F(2, 3) + F(1, 3) * u for u in (1, -1, 0)] == [1, F(1, 3), F(2, 3)] and 2 * 2 - 3 * 3 + 1 * 5 == 0
+assert F(-6 * 24 + 3 * 54, 6) == 3 and F(3, 4 * 3 - 1 * 2) == F(3, 10) and 1 * 1 + 1 * 3 == 2 * 2
+assert 2 ** 2 * 5 + 1 * 5 - 2 * 2 * 3 == 13 and 5 + 5 - 2 * 3 == 4 and 5 ** 2 + 12 ** 2 == 169
 print("Capítulo 16: proyección, sistemas y varianzas, sin diferencias.")

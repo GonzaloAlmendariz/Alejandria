@@ -4,7 +4,11 @@ simbolos: [EMD, MDE]
 alias: [efecto mínimo detectable, MDE, minimum detectable effect, tamaño de efecto, effect size, interacción cuesta 16]
 preguntas: ["¿Cuál es el efecto más chico que puedo detectar?", "¿Vale la pena hacer esta evaluación con el presupuesto que tengo?"]
 respuesta: "Es el efecto real más chico que tu estudio detectaría casi siempre. Mide unas 2.8 veces el error estándar."
-formula: '\text{EMD}=2.8\,\sqrt{\frac{S^2}{P(1-P)\,n}}'
+formula: |
+  $$\text{EMD}=\n{1}{2.8}\,\sqrt{\frac{{\n{2}{S^2}}}{\n{3}{P(1-P)}\,n}}$$
+  1 abajo | 1.96 para el corte y 0.84 para el poder
+  2 arriba | cuánto varía la gente
+  3 abajo | qué parte recibe el programa
 figura: emd
 calculadora: emd
 confunde:
@@ -14,14 +18,24 @@ confunde:
 Antes de gastar en una evaluación, pregunta qué efecto podría ver. Si el mínimo detectable es de 8 puntos y nadie espera más de 3, el estudio terminará casi seguro en "no encontramos nada".
 
 Del capítulo sobre [[poder|poder]]: con 5 % y 80 %, el efecto debe medir $1.96+0.84=2.8$ errores estándar. Con $n$ personas en total, una parte $P$ con programa y el resto sin él,
-$$\operatorname{SE}^2=\frac{S^2}{Pn}+\frac{S^2}{(1-P)n}=\frac{S^2}{P(1-P)\,n}$$
+:::anota
+$$\operatorname{SE}^2=\n{1}{\frac{S^2}{Pn}}+\n{2}{\frac{S^2}{(1-P)n}}=\frac{S^2}{P(1-P)\,n}$$
+1 arriba | los que reciben el programa
+2 abajo | los que no
+:::
 Multiplica la raíz por 2.8 y sale la fórmula.
 
 **Tres cosas lo agrandan.** Sortear por grupos multiplica la varianza por el [[deff|efecto de diseño]]. Que participe solo una parte divide el efecto que verás: ve [[ofrecido|lo ofrecido y lo recibido]]. Y buscar una diferencia de efectos entre dos grupos, como hombres y mujeres, duplica el error.
 
 ## Un ejemplo resuelto
 En la Ciudad hay 900 hogares y un programa que da 3 soles. Recibe la mitad.
-- **Se sortean hogares.** $2.8\cdot9.02\sqrt{1/(0.25\cdot900)}\approx1.7$ soles. Alcanza.
+:::anota
+$$2.8\cdot\n{1}{9.02}\,\sqrt{\frac1{\n{2}{0.25}\cdot\n{3}{900}}}\approx1.7$$
+1 arriba | soles: cuánto varía el gasto
+2 abajo | la mitad por la mitad
+3 abajo | hogares
+:::
+- **Se sortean hogares.** El mínimo es de 1.7 soles. Alcanza.
 - **Se sortean manzanas enteras.** Los vecinos se parecen, y el mínimo sube a 7.5. Con el mismo presupuesto, el estudio ya no sirve.
 
 Por qué cambia tanto se ve en el capítulo 6.
@@ -42,7 +56,11 @@ Usaste 1.96. Con eso detectas la mitad de las veces.
 $P(1-P)n=100$.
 :::
 :::solución
-$2.8\cdot20/\sqrt{100}=5.6$.
+:::anota
+$$2.8\cdot\frac{\n{1}{20}}{\sqrt{\n{2}{0.25\cdot400}}}=5.6$$
+1 arriba | cuánto varía la gente
+2 abajo | 400 personas, mitad y mitad
+:::
 :::
 ### Si participa la mitad
 Tu diseño puede detectar un efecto de 4 soles entre quienes tuvieron la oferta y quienes no. Solo participa la mitad, y sin oferta no participa nadie. ¿Cuál es el efecto más chico de recibir que puedes ver?
@@ -56,7 +74,11 @@ Al revés: como participa la mitad, el efecto de recibir tiene que ser el doble 
 Lo que ves es el efecto de recibir por la parte que participa.
 :::
 :::solución
-$4/0.5=8$.
+:::anota
+$$\frac{\n{1}{4}}{\n{2}{0.5}}=8$$
+1 arriba | el efecto repartido entre todos
+2 abajo | la parte que participó
+:::
 :::
 ### Una diferencia entre diferencias
 Quieres saber si el programa sirve más a las mujeres que a los hombres, mitad y mitad. Esperas que esa diferencia sea la mitad del efecto total. ¿Cuántas veces más muestra necesitas que para ver el efecto total?
