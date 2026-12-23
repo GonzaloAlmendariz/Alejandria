@@ -4,7 +4,11 @@ simbolos: ["g'(θ)", "∇g"]
 alias: [método delta, delta method, linealización de varianza, taylor linearization, error estándar de una razón, error estándar de un logaritmo, error del logit, propagación de errores, varianza de un cociente]
 preguntas: ["¿Cuál es el error estándar de un logaritmo o de un cociente?", "¿Qué es la linealización de Taylor?"]
 respuesta: "Si transformas un estimador, su error se transforma con la pendiente. En un cociente, basta calcular el error de un residuo por persona."
-formula: "\\text{EE}\\bigl(g(\\hat\\theta)\\bigr)\\approx|g'(\\theta)|\\,\\text{EE}(\\hat\\theta)"
+formula: |
+  $$\n{1}{\text{EE}\bigl(g(\hat\theta)\bigr)}\approx\n{2}{|g'(\theta)|}\,\n{3}{\text{EE}(\hat\theta)}$$
+  1 arriba | el error del número transformado
+  2 abajo | cuánto estira o encoge la transformación
+  3 arriba | el error que ya conocías
 figura: delta
 calculadora: delta
 apuesta:
@@ -22,6 +26,12 @@ confunde:
 - $e_i=y_i-\hat Rx_i$ | **El residuo** de la razón. |
 - $\nabla g,\ \Sigma$ | Con varios estimadores: **las pendientes** y su matriz de covarianzas. |
 
+:::anota
+$$\n{1}{g}\bigl(\n{2}{\hat\theta}\bigr)$$
+1 arriba | lo que le haces: logaritmo, cociente, cuadrado
+2 abajo | lo que estimaste; el sombrero dice que sale de tus datos
+:::
+
 ## Definición y supuestos
 **Linealizar** es cambiar $g(\hat\theta)$ por su recta de Taylor alrededor de $\theta$, y calcular la varianza de esa recta.
 
@@ -32,15 +42,35 @@ Supuestos:
 
 ## Teorema
 ### a. Una variable
-$$V\bigl(g(\hat\theta)\bigr)\approx g'(\theta)^2\,V(\hat\theta)$$
+:::anota
+$$V\bigl(g(\hat\theta)\bigr)\approx\n{1}{g'(\theta)^2}\,\n{2}{V(\hat\theta)}$$
+1 arriba | la pendiente, al cuadrado porque es varianza
+2 abajo | la varianza de antes
+lee | una transformación el doble de empinada cuadruplica la varianza.
+:::
 ### b. Varias
-$$V\bigl(g(\hat{\boldsymbol\theta})\bigr)\approx\nabla g'\,\Sigma\,\nabla g$$
+:::anota
+$$V\bigl(g(\hat{\boldsymbol\theta})\bigr)\approx\n{1}{\nabla g'}\,\n{2}{\Sigma}\,\n{1}{\nabla g}$$
+1 arriba | una pendiente por cada estimador, a los dos lados
+2 abajo | sus varianzas, y cuánto se mueven juntos
+:::
 ### c. Una razón
-$$V(\hat R)\approx\frac1{\mu_x^2}\,V(\bar e),\qquad e_i=y_i-Rx_i$$
+:::anota
+$$V(\hat R)\approx\frac{\n{1}{V(\bar e)}}{\n{2}{\mu_x^2}},\qquad\n{3}{e_i}=\n{4}{y_i}-Rx_i$$
+1 arriba | la varianza de un promedio común y corriente
+2 abajo | el promedio de abajo, al cuadrado
+3 arriba | lo que se aparta cada aula
+4 abajo | sus síes, menos los que tocaban por su tamaño
+:::
 
 ## Demostración
 ### 1. Cambiar la curva por su recta
-$$g(\hat\theta)\approx g(\theta)+g'(\theta)(\hat\theta-\theta)$$
+:::anota
+$$g(\hat\theta)\approx\n{1}{g(\theta)}+\n{2}{g'(\theta)}(\n{3}{\hat\theta-\theta})$$
+1 arriba | lo que daría el valor real
+2 abajo | la pendiente ahí
+3 arriba | cuánto falló tu estimación
+:::
 Lo que sobra es del tamaño de $(\hat\theta-\theta)^2$. Si el error estándar baja como $1/\sqrt n$, lo que sobra baja como $1/n$: con muestras grandes no cuenta.
 :::usa taylor
 La recta falla, a lo más, en $\tfrac12Mh^2$.
@@ -48,7 +78,12 @@ La recta falla, a lo más, en $\tfrac12Mh^2$.
 ### 2. La varianza de una recta
 $g(\theta)$ y $g'(\theta)$ son números fijos. Sumar una constante no cambia la varianza, y multiplicar por otra la multiplica por su cuadrado. **Queda probado (a).**
 :::cuenta El logit de 30 %
-La derivada es $1/(0.3\cdot0.7)=4.76$. El error de $\hat p$ con 600 casos es 0.0187. El del logit: $4.76\cdot0.0187=0.0891$.
+:::anota
+$$\n{1}{\frac1{0.3\cdot0.7}}\cdot\n{2}{0.0187}=\n{3}{0.0891}$$
+1 arriba | la pendiente del logit en 30 %: 4.76
+2 abajo | el error de $\hat p$ con 600 casos
+3 arriba | el error del logit
+:::
 :::
 ### 3. Con varias
 La recta es ahora $g(\boldsymbol\theta)+\nabla g'(\hat{\boldsymbol\theta}-\boldsymbol\theta)$. Es una combinación lineal de estimadores. **Queda probado (b).**
@@ -57,7 +92,11 @@ La varianza de una combinación es $\mathbf a'\Sigma\mathbf a$.
 :::
 ### 4. La razón
 Con $g(\bar y,\bar x)=\bar y/\bar x$, las derivadas parciales en $(\mu_y,\mu_x)$ son $\dfrac1{\mu_x}$ y $-\dfrac{\mu_y}{\mu_x^2}=-\dfrac R{\mu_x}$. La recta queda
-$$\hat R\approx R+\frac1{\mu_x}\bigl[(\bar y-\mu_y)-R(\bar x-\mu_x)\bigr]$$
+:::anota
+$$\hat R\approx R+\frac1{\mu_x}\bigl[\n{1}{(\bar y-\mu_y)}-R\,\n{2}{(\bar x-\mu_x)}\bigr]$$
+1 arriba | cuánto falló el promedio de arriba
+2 abajo | cuánto falló el de abajo: si fallan juntos, se descuentan
+:::
 Como $\mu_y=R\mu_x$, el corchete es $\bar y-R\bar x=\bar e$. **Queda probado (c).**
 :::nota Un truco que sirve siempre
 Un estimador complicado se vuelve el promedio de un residuo por persona. Con ese residuo se usa la fórmula del diseño, la que sea.
@@ -73,15 +112,25 @@ Un estimador complicado se vuelve el promedio de un residuo por persona. Con ese
 | 3 | 8 | 20 | −4 |
 | 4 | 23 | 30 | 5 |
 
-1. **Varianza de los residuos:** $(4+9+16+25)/3=18$.
-1. **De su promedio,** con 4 aulas: $18/4=4.5$.
-1. **Dividir entre $\bar x^2=25^2$:** $4.5/625=0.0072$.
-1. **Error estándar:** 0.085. Las réplicas daban 0.087.
+La varianza de los residuos es $(4+9+16+25)/3=18$. Con ella:
+:::anota
+$$\sqrt{\frac{\n{1}{18}/\n{2}{4}}{\n{3}{25^2}}}=\n{4}{0.085}$$
+1 arriba | qué tanto se apartan las aulas
+2 arriba | cuatro aulas
+3 abajo | alumnos por aula, al cuadrado
+4 abajo | el error de $\hat R$; las réplicas daban 0.087
+:::
 
 **El logit de una proporción.** 30 % aprueba, con 600 casos. En logit, el intervalo es $-0.847\pm1.96\cdot0.0891$. De vuelta a porcentaje va de 26.5 a 33.8. El directo va de 26.3 a 33.7. El primero nunca se sale de 0 a 100, y eso ayuda con porcentajes muy chicos.
 
 **Gasto entre ingreso.** Promedios de 14 y 40 soles, desviaciones de 6 y 20, correlación de 0.8 y 400 hogares. La razón es 0.35:
-$$\frac{36-2(0.35)(96)+0.35^2(400)}{400\cdot1600}=0.0000278$$
+:::anota
+$$\frac{\n{1}{36}-\n{2}{2(0.35)(96)}+\n{3}{0.35^2(400)}}{\n{4}{400\cdot1600}}=0.0000278$$
+1 arriba | la varianza del gasto
+2 abajo | descuento: gasto e ingreso suben juntos
+3 arriba | la varianza del ingreso, a escala de la razón
+4 abajo | hogares, por el ingreso medio al cuadrado
+:::
 El error es 0.0053. Si trataras el ingreso como un número fijo, dirías 0.0075.
 
 ## Problemas
@@ -131,7 +180,11 @@ Falta dividir la varianza entre los 10 conglomerados.
 $\sqrt{160/10}/40$.
 :::
 :::solución
-$4/40=0.1$.
+:::anota
+$$\frac{\n{1}{\sqrt{160/10}}}{\n{2}{40}}=\frac4{40}=0.1$$
+1 arriba | el error del residuo promedio, con 10 conglomerados
+2 abajo | personas por conglomerado
+:::
 :::
 ### ¿Dónde no sirve?
 Quieres el error de $\hat p(1-\hat p)$ y $\hat p=0.5$. El método delta da cero. ¿Por qué?

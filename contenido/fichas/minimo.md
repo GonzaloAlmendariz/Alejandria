@@ -4,7 +4,11 @@ simbolos: ["f'(x) = 0"]
 alias: [mínimo, máximo, óptimo, optimización, optimizar, condición de primer orden, segunda derivada, punto crítico, función convexa, convexidad, mejor resumen]
 preguntas: ["¿Cómo se encuentra un mínimo?", "¿Por qué el promedio es el mejor resumen?"]
 respuesta: "En el fondo de una curva suave la pendiente es cero: a un lado baja y al otro sube. Se iguala la derivada a cero."
-formula: "f'(x^*)=0"
+formula: |
+  $$\n{1}{f'}(\n{2}{x^*})=\n{3}{0}$$
+  1 arriba | la pendiente de la curva
+  2 abajo | el punto que buscas; la estrella lo distingue
+  3 arriba | plano: ni sube ni baja
 figura: minimo
 calculadora: minimo
 ejercicios: [c07-minimo-18]
@@ -22,6 +26,13 @@ confunde:
 - $f''(x)$ | **La segunda derivada:** cómo cambia la pendiente. | 8
 - $c$ | En el ejemplo: **el número con que resumes** los datos. |
 
+Dos rayitas quieren decir que derivaste dos veces:
+:::anota
+$$\n{1}{f''(x)}=\n{2}{8}$$
+1 arriba | cuánto cambia la pendiente por cada paso
+2 abajo | positiva: la curva se abre como un tazón
+:::
+
 ## Definición y supuestos
 $x^*$ es un **mínimo** de $f$ si $f(x^*)\le f(x)$ para todo $x$ permitido. Con $\ge$, es un máximo.
 
@@ -35,7 +46,14 @@ Si $x^*$ es un mínimo de adentro y ahí hay derivada, $f'(x^*)=0$.
 ### b. Cuándo basta con eso
 Si $f''\ge0$ en todas partes y $f'(x^*)=0$, entonces $x^*$ es el mínimo de toda la función.
 ### c. El mejor resumen
-$\sum(x_i-c)^2$ es mínima en $c=\bar x$.
+:::anota
+$$\n{1}{\sum}(\n{2}{x_i}-\n{3}{c})^2\quad\text{es mínima en}\quad c=\n{4}{\bar x}$$
+1 arriba | suma lo de todas las casas
+2 abajo | lo que gasta la casa número $i$
+3 arriba | el número con que las resumes a todas
+4 abajo | el promedio
+lee | si pagas el cuadrado de cada error, lo más barato es responder con el promedio.
+:::
 
 ## Demostración
 ### 1. Si no es cero, se puede bajar
@@ -50,13 +68,24 @@ Una función así se llama convexa. Tiene un solo fondo, aunque puede ser plano.
 :::
 ### 3. Derivar la suma de cuadrados
 Con la cadena, la derivada de $(x_i-c)^2$ respecto de $c$ es $-2(x_i-c)$. En total:
-$$-2\sum(x_i-c)=0\ \Rightarrow\ \sum x_i=nc\ \Rightarrow\ c=\bar x$$
+:::anota
+$$\begin{aligned}-2\n{1}{\sum(x_i-c)}&=0\\[16pt]\sum x_i&=\n{2}{nc}\\[16pt]c&=\n{3}{\frac{\sum x_i}n}\end{aligned}$$
+1 derecha | los de arriba y los de abajo se compensan
+2 derecha | $c$ se restó una vez por casa: $n$ veces
+3 derecha | eso es el promedio, $\bar x$
+:::
 La segunda derivada es $2n$, siempre positiva. Por (b), es el mínimo. **Queda probado (c).**
 :::usa reglas
 La cadena: el dos baja, y la derivada de adentro es $-1$.
 :::
 :::cuenta En las cuatro casas
-En $c=3$, la pendiente es $-2(20-12)=-16$: conviene subir. En $c=6$, es 8: conviene bajar.
+:::anota
+$$-2\,(\n{1}{20}-\n{2}{4\cdot3})=\n{3}{-16}$$
+1 arriba | lo que gastan las cuatro juntas
+2 abajo | cuatro casas, si respondes $c=3$
+3 arriba | negativa: conviene subir
+:::
+En $c=6$ da 8: conviene bajar.
 :::
 
 ## Un ejemplo resuelto
@@ -67,7 +96,13 @@ Casas que gastan 2, 4, 6 y 8.
 | Suma de cuadrados | 36 | 20 | 24 | 56 |
 | Pendiente | −16 | 0 | 8 | 24 |
 
-Se puede comprobar sin derivar: para cualquier $c$, la suma vale $20+4(c-5)^2$. Lo que se agrega nunca es negativo.
+Se puede comprobar sin derivar. Para cualquier $c$, la suma vale:
+:::anota
+$$\n{1}{20}+\n{2}{4}\n{3}{(c-5)^2}$$
+1 arriba | lo que pagas aunque elijas bien
+2 abajo | una vez por casa
+3 arriba | lo que te alejas del promedio, al cuadrado: nunca resta
+:::
 
 **Lo que explica del capítulo 1.** Tu promedio es el número que hace más chica esa suma en tu muestra. Medida desde el promedio real, siempre sale igual o más grande. Por eso se divide entre $n-1$.
 
@@ -89,7 +124,11 @@ Falta el 2.
 Los desvíos desde 5 son $-2,2,3,5$.
 :::
 :::solución
-$-2\cdot8=-16$.
+:::anota
+$$-2\,(\n{1}{-2}+\n{2}{2+3+5})=-2\cdot8=-16$$
+1 arriba | la casa de 3 queda debajo de 5
+2 abajo | las de 7, 8 y 10 quedan encima
+:::
 :::
 ### Una parábola
 $f(x)=x^2-6x+20$. ¿Dónde está el mínimo?
