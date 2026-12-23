@@ -10,7 +10,8 @@ import "./estilos/fluidez.css";
 import { Component, StrictMode, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./comun/anotada";
-import { inicia, useAvance } from "./avance/almacen";
+import { inicia } from "./avance/almacen";
+import { preparaSinInternet } from "./avance/sinInternet";
 import { Buscador } from "./buscador/Buscador";
 import { CAPITULOS, dinamicas, traeFicha, guias, historias, porId } from "./catalogo";
 import { VistaBreve } from "./comun/piezas";
@@ -21,6 +22,7 @@ import { Ficha } from "./pantallas/Ficha";
 import { Historia } from "./pantallas/Historias";
 import { Indice } from "./pantallas/Indice";
 import { Laboratorio, UnaDinamica } from "./pantallas/Laboratorio";
+import { AvisoGuardado } from "./pantallas/Ipad";
 import { Portada } from "./pantallas/Portada";
 import { Ajustes, Guia, Repaso } from "./pantallas/Varias";
 
@@ -39,7 +41,7 @@ const ruta = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURICo
 const MENU = [["", "Portada"], ["indice", "Índice"], ["laboratorio", "Laboratorio"], ["repaso", "Repaso"], ["ajustes", "Ajustes"]] as const;
 
 function App() {
-  const [r, pon] = useState(ruta), [busca, ponBusca] = useState(false), a = useAvance();
+  const [r, pon] = useState(ruta), [busca, ponBusca] = useState(false);
   useEffect(() => {
     let turno = 0;
     const f = async () => {
@@ -67,7 +69,7 @@ function App() {
       <button type="button" className="buscar-b" onClick={() => ponBusca(true)}>Buscar <kbd>{/Mac/.test(navigator.userAgent) ? "Cmd K" : "Ctrl K"}</kbd></button>
     </div></header>
     <main>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={() => ponBusca(true)} />}</main>
-    {a.problema && <p className="aviso-guardado" role="status">Tu avance está a salvo en este navegador, pero no se pudo copiar a la carpeta. {a.problema}</p>}
+    <AvisoGuardado />
     <Buscador abierto={busca} cierra={() => ponBusca(false)} /><VistaBreve />
   </>;
 }
@@ -79,6 +81,7 @@ class Red extends Component<{ children: ReactNode }, { error?: Error }> {
 }
 
 void inicia();
+void preparaSinInternet();
 // Las letras de las fórmulas y de las notas se piden desde el principio: si llegan con la ficha ya a la vista, la mueven.
 enUnRato(() => { for (const [f, t] of [["Architects Daughter", "a"], ["Numeros a Mano", "1"], ["KaTeX_Main", "a"], ["KaTeX_Math", "a"], ["KaTeX_Size1", "("], ["KaTeX_Size2", "("]]) void document.fonts.load(`${f === "KaTeX_Math" ? "italic " : ""}18px "${f}"`, t); });
 createRoot(document.getElementById("raiz")!).render(<StrictMode><Red><App /></Red></StrictMode>);

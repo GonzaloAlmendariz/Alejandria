@@ -119,5 +119,10 @@ class Boceto extends HTMLElement {
   disconnectedCallback() { this.mira?.disconnect(); }
 }
 
+/* En papel la página mide otra cosa: antes de imprimir se colocan las flechas para el ancho de una hoja, y después se devuelven. */
+const HOJA = 620, todas = () => document.querySelectorAll<Anotada>("nota-formula");
+addEventListener("beforeprint", () => todas().forEach((n) => { n.style.width = `${HOJA}px`; n.coloca(); const e = n.querySelector<HTMLElement>(".anota-ec")!; if (e.scrollWidth > e.clientWidth + 1) { e.style.zoom = String((0.98 * e.clientWidth) / e.scrollWidth); e.style.maxWidth = "none"; } }));
+addEventListener("afterprint", () => todas().forEach((n) => { n.style.width = ""; n.coloca(); }));
+
 customElements.define("nota-formula", Anotada);
 customElements.define("nota-boceto", Boceto);

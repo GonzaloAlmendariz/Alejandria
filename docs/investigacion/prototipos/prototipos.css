@@ -1,0 +1,28 @@
+.pro-cab{padding-bottom:32px}.pro-cab h1{max-width:18ch}.pro-cab .entrada{margin-top:16px}
+.rec{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"esc cab" "esc ec" "esc pasos";border-top:1px solid var(--linea)}
+.rec-esc{grid-area:esc;padding:32px clamp(16px,3vw,44px)}
+.rec-fijo{display:grid;gap:20px}@media (min-width:901px) and (min-height:780px){.rec-fijo{position:sticky;top:24px}}
+.rec-cab{grid-area:cab;padding:32px max(3.5vw,20px) 0}.rec-cab h2{margin-top:8px}.rec-cab .entrada{font:var(--t-lectura);margin-top:12px}
+.rec-ec{grid-area:ec;margin:20px max(3.5vw,20px) 0;padding:12px 0 16px;border:1px solid var(--linea);border-width:1px 0}
+.rec-ec .ec{font-size:25px;padding:8px 4px;margin:0 -4px}.rec-ec .lee{font-size:18px;line-height:23px;margin-top:8px}
+.rec-ec [data-parte]{display:inline-block;border-radius:2px;transition:background-color var(--m-estado),box-shadow var(--m-estado)}
+.rec-ec .toca{cursor:pointer}
+.rec-ec .viva{background:var(--marcador);box-shadow:0 0 0 3px var(--marcador)}.rec-ec .viva .viva{box-shadow:none}
+.rec-pasos{grid-area:pasos;padding:16px max(calc(3.5vw - 12px),8px) 32px}
+.rec-pasos button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;width:100%;padding:10px 12px;border:var(--filete) solid transparent;border-radius:var(--radio);text-align:left}
+.rec-pasos button[aria-current]{border-color:var(--tinta);box-shadow:inset 0 -4px 0 var(--tinta)}
+.rec-pasos b{font:500 19px/28px var(--lectura);display:block}.rec-pasos .que{font:400 17px/25px var(--lectura);color:var(--tinta-2)}
+.rec-pasos [aria-current] .que{color:var(--tinta)}
+.oct{width:28px;height:28px;font:600 15px/28px var(--interfaz);text-align:center;background:var(--papel-2);color:var(--tinta);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+[aria-current] .oct{background:var(--tinta);color:var(--papel)}
+.avance{display:grid;gap:4px}.avance .b.dos:disabled{opacity:.45}
+.avance-regla{position:relative;max-width:520px}
+.avance-marcas{position:absolute;inset:0 14px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.avance-marcas i{width:2px;height:16px;margin:0 -1px;background:currentColor}
+.avance input{position:relative;z-index:1}
+.ahora{font:400 18px/27px var(--lectura)}.ahora b{font-weight:600}
+@media (min-width:901px){.ahora{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.sep{margin-bottom:8px}
+@media (max-width:900px){.rec{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"cab" "ec" "esc" "pasos"}.rec-ec{margin-bottom:20px}.rec-ec .ec{font-size:21px}
+.ahora{min-height:162px}.rec-pasos .que{display:none}.rec-pasos button{padding:6px 12px}}
+@media (min-width:560px) and (max-width:900px){.ahora{min-height:108px}}
