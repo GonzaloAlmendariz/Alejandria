@@ -4,7 +4,11 @@ simbolos: ["G", "L(p)"]
 alias: [gini, índice de gini, coeficiente de gini, curva de lorenz, lorenz, desigualdad, desigualdad de ingresos, inequality, participación del 10 % más rico, pareto, top share]
 preguntas: ["¿Qué mide el Gini?", "¿Cómo se lee una curva de Lorenz?"]
 respuesta: "La curva de Lorenz dice qué parte del ingreso tiene la mitad más pobre, o cualquier otra parte. El Gini mide cuánto se aleja de la igualdad."
-formula: 'G=1-2\int_0^1L(p)\,dp'
+formula: |
+  $$\n{1}{G}=1-\n{2}{2}\n{3}{\int_0^1L(p)\,dp}$$
+  1 arriba | 0 si todos ganan igual, cerca de 1 si uno gana todo
+  2 abajo | para que la escala llegue a 1
+  3 arriba | el área debajo de la curva de Lorenz
 figura: gini
 calculadora: gini
 apuesta:
@@ -22,13 +26,29 @@ confunde:
 - $q(p)$ | **El percentil $p$** del ingreso. |
 - $\alpha$ | En la ley de Pareto, **qué tan rápido escasean los ricos.** Más bajo, más desigual. | 1.5
 
+:::anota
+$$L(\n{1}{0.5})=\n{2}{0.3}$$
+1 abajo | la mitad más pobre
+2 arriba | tiene el 30 % del ingreso
+:::
+
 ## Definición y supuestos
 Ordena a las personas de menor a mayor ingreso. $L(p)$ es la parte del total que reúne el $p$ más pobre:
-$$L(p)=\frac1\mu\int_0^pq(t)\,dt$$
+:::anota
+$$L(p)=\n{1}{\frac1\mu}\n{2}{\int_0^p}\n{3}{q(t)\,dt}$$
+1 abajo | entre el promedio, para que quede como parte del total
+2 arriba | desde el más pobre hasta el $p$
+3 abajo | lo que gana cada uno, sumado
+:::
 Si todos ganaran igual, $L(p)=p$: la diagonal.
 
-El **Gini** es el área entre la diagonal y la curva, dividida entre el área debajo de la diagonal, que es $\tfrac12$:
-$$G=\frac{\tfrac12-\int_0^1L}{\tfrac12}=1-2\int_0^1L(p)\,dp$$
+El **Gini** compara dos áreas:
+:::anota
+$$G=\frac{\n{1}{\tfrac12-\int_0^1L}}{\n{2}{\tfrac12}}=1-2\int_0^1L(p)\,dp$$
+1 arriba | la panza entre la diagonal y la curva
+2 abajo | todo el triángulo debajo de la diagonal
+lee | qué parte del triángulo ocupa la desigualdad.
+:::
 
 Supuestos: nadie tiene ingreso negativo y el total es mayor que cero.
 
@@ -37,7 +57,13 @@ Supuestos: nadie tiene ingreso negativo y el total es mayor que cero.
 $L$ empieza en 0, termina en 1, nunca pasa de la diagonal y cada vez es más empinada. Su pendiente es $L'(p)=q(p)/\mu$.
 ### b. Es una distancia entre personas
 Con $n$ ingresos,
-$$G=\frac{\sum_i\sum_j|x_i-x_j|}{2n^2\bar x}$$
+:::anota
+$$G=\frac{\n{1}{\sum_i\sum_j}\,\n{2}{|x_i-x_j|}}{\n{3}{2n^2}\,\n{4}{\bar x}}$$
+1 arriba | todas las parejas, en los dos órdenes
+2 arriba | cuántos soles las separan, sin signo
+3 abajo | cuántas parejas son, por dos
+4 abajo | el promedio, para que la moneda no importe
+:::
 La diferencia promedio entre dos personas al azar, dividida entre dos promedios.
 ### c. Multiplicar y sumar
 Multiplicar todos los ingresos no cambia $G$. Darle $c$ soles a cada uno lo baja a $G\cdot\dfrac{\bar x}{\bar x+c}$.
@@ -53,15 +79,31 @@ La curva tiene pendiente 1 justo en quien gana el promedio. En ese punto está m
 :::
 ### 2. El área, con trapecios
 Ordena $x_1\le\dots\le x_n$, y llama $T$ al total. Entre un punto y el siguiente, la curva es una recta. El área es una suma de trapecios de ancho $1/n$. En esa suma, $x_i$ aparece en la altura de su punto y de todos los que siguen:
-$$2\!\int_0^1\!L=\frac1{nT}\sum_ix_i\,(2n-2i+1)$$
-Entonces, con $T=\sum x_i$,
-$$G=\frac1{nT}\sum_ix_i\,(2i-n-1)$$
+:::anota
+$$2\!\int_0^1\!L=\frac1{nT}\sum_ix_i\,\n{1}{(2n-2i+1)}$$
+1 arriba | el más pobre cuenta más veces: está en todos los puntos
+:::
+Al restarlo de 1, con $T=\sum x_i$:
+:::anota
+$$G=\frac1{nT}\sum_ix_i\,\n{1}{(2i-n-1)}$$
+1 arriba | negativo para los pobres, positivo para los ricos
+:::
 ### 3. Contar las diferencias
 En la suma de $x_j-x_i$ sobre las parejas con $i<j$, el ingreso $x_i$ suma $i-1$ veces y resta $n-i$ veces: queda $x_i(2i-n-1)$. Cada pareja se cuenta dos veces en $\sum\sum|x_i-x_j|$. Entonces
-$$G=\frac{\tfrac12\sum\sum|x_i-x_j|}{nT}=\frac{\sum\sum|x_i-x_j|}{2n^2\bar x}$$
+:::anota
+$$G=\frac{\n{1}{\tfrac12}\sum\sum|x_i-x_j|}{\n{2}{nT}}=\frac{\sum\sum|x_i-x_j|}{2n^2\bar x}$$
+1 arriba | cada pareja entró dos veces
+2 abajo | el total $T$ es $n$ veces el promedio
+:::
 **Queda probado (b).**
 :::cuenta Las cuatro casas
-Con 2, 4, 6 y 8, las seis diferencias suman 20. Dos veces, 40. $G=40/(2\cdot16\cdot5)=0.25$.
+Las seis diferencias entre 2, 4, 6 y 8 suman 20.
+:::anota
+$$G=\frac{\n{1}{2\cdot20}}{\n{2}{2\cdot16}\cdot\n{3}{5}}=0.25$$
+1 arriba | cada pareja, dos veces
+2 abajo | dos veces 4 casas por 4 casas
+3 abajo | el gasto promedio
+:::
 :::
 ### 4. Multiplicar o sumar
 Si todo se multiplica por $k$, arriba y abajo salen multiplicados por $k$. Si a todos les sumas $c$, las diferencias no cambian y el promedio pasa a $\bar x+c$. **Queda probado (c).**
@@ -84,7 +126,13 @@ El área debajo es $\tfrac14\bigl(\tfrac{0+0.1}2+\tfrac{0.1+0.3}2+\tfrac{0.3+0.6
 
 La segunda es $L(p)=1-(1-p)^{1-1/\alpha}$, y su Gini vale $\dfrac1{2\alpha-1}$.
 
-**Un bono parejo.** Con las cuatro casas, dar 5 a cada una baja el Gini de 0.25 a $0.25\cdot5/10=0.125$.
+**Un bono parejo.** Le das 5 a cada una de las cuatro casas:
+:::anota
+$$\n{1}{0.25}\cdot\frac{\n{2}{5}}{\n{3}{5+5}}=0.125$$
+1 arriba | el Gini de antes
+2 arriba | el promedio de antes
+3 abajo | el promedio con el bono
+:::
 
 ## Problemas
 ### Tres hogares
@@ -102,7 +150,12 @@ El denominador lleva un 2.
 Las diferencias son 1, 1 y 2. Dos veces, 8. El denominador es $2\cdot9\cdot2$.
 :::
 :::solución
-$8/36=0.222$.
+:::anota
+$$\frac{\n{1}{2\,(1+1+2)}}{\n{2}{2\cdot9}\cdot\n{3}{2}}=\frac8{36}=0.222$$
+1 arriba | las tres diferencias, dos veces
+2 abajo | dos veces 3 por 3 hogares
+3 abajo | el promedio
+:::
 :::
 ### Leer la curva
 Con $L(p)=p^2$, ¿qué porcentaje del ingreso tiene la mitad más rica?
@@ -173,7 +226,12 @@ library(convey)   # con el diseño de la encuesta
 ```
 
 ## Para el informe
-"El Gini del ingreso por persona es de 0.41 (EE = 0.01, por linealización). Como la encuesta capta mal a los hogares de mayores ingresos, es probable que la desigualdad real sea mayor."
+:::anota
+"El Gini del {1:ingreso por persona} es de 0.41 ({2:EE = 0.01, por linealización}).
+1 arriba | di siempre de qué: ingreso o gasto, persona u hogar
+2 abajo | cuánto puede moverse por el sorteo
+:::
+Como la encuesta capta mal a los hogares de mayores ingresos, es probable que la desigualdad real sea mayor."
 
 ## Dónde leerlo
 - <a href="https://ourworldindata.org/what-is-the-gini-coefficient" target="_blank" rel="noreferrer">Qué es el Gini, de Our World in Data</a>, en inglés.

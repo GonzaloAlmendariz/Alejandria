@@ -21,6 +21,8 @@ class Anotada extends HTMLElement {
   }
   disconnectedCallback() { this.mira?.disconnect(); }
 
+  private partes(n: Nota) { return [...this.querySelectorAll(`.anota-ec [data-n="${n.li.dataset.nota}"]`)]; }
+
   /** El sitio que ocupa un trozo marcado, letra por letra: las cajas de KaTeX son más altas que lo que se ve. */
   private trozo(e: Element, o: DOMRect): Caja {
     const c = { x: Infinity, y: Infinity, r: -Infinity, b: -Infinity }, suma = (q: DOMRect, enc: number) => { if (!q.width) return; c.x = Math.min(c.x, q.left - o.left); c.r = Math.max(c.r, q.right - o.left); c.y = Math.min(c.y, q.top - o.top + q.height * enc); c.b = Math.max(c.b, q.bottom - o.top - q.height * enc); };
@@ -49,13 +51,16 @@ class Anotada extends HTMLElement {
     if (ancho > W + 1 || cabe < 118) return this.lista(notas);
     if (!der.length) ec.style.marginLeft = `${Math.max(0, Math.min((W - ancho) / 2, 200))}px`;
     const tope = Math.min(der.length ? 300 : 216, cabe), mide = () => { const o = this.getBoundingClientRect(); for (const n of notas) {
-      const e = this.querySelector(`.anota-ec [data-n="${n.li.dataset.nota}"]`)!;
-      // Una frase puede ocupar dos renglones: se marcan los dos y la flecha va al más cercano.
-      n.t = e.closest(".katex") ? [this.trozo(e, o)] : [...e.getClientRects()].map((q) => ({ x: q.left - o.left, r: q.right - o.left, y: q.top - o.top, b: q.bottom - o.top }));
-      n.c = n.t[n.lado === "abajo" ? n.t.length - 1 : 0];
+      // Una frase puede ocupar dos renglones y un símbolo puede repetirse: se marca todo. En la frase, la flecha va al más cercano; en la fórmula, al primero.
+      const es = this.partes(n), enFormula = !!es[0].closest(".katex");
+      n.t = es.flatMap((e) => (e.closest(".katex") ? [this.trozo(e, o)] : [...e.getClientRects()].map((q) => ({ x: q.left - o.left, r: q.right - o.left, y: q.top - o.top, b: q.bottom - o.top }))));
+      n.c = n.t[n.lado === "abajo" && !enFormula ? n.t.length - 1 : 0];
     } };
     for (const n of notas) { n.li.style.maxWidth = `${tope}px`; const q = n.li.getBoundingClientRect(); n.w = Math.ceil(q.width) + 1; n.h = q.height; n.li.style.width = `${n.w}px`; }
     mide();
+    // En una frase de varios renglones, la flecha solo llega sin cruzar texto al primero desde arriba y al último desde abajo.
+    const p = ec.querySelector<HTMLElement>(":scope>p");
+    if (p) { const o = this.getBoundingClientRect().top, q = p.getBoundingClientRect(), alto = parseFloat(getComputedStyle(p).lineHeight); if (notas.some((n) => (n.lado === "arriba" ? n.c.y > q.top - o + alto : n.c.b < q.bottom - o - alto))) return this.lista(notas); }
     for (const f of filas) {
       f.sort((a, b) => a.c.x + a.c.r - b.c.x - b.c.r);
       let x = 0;
@@ -97,10 +102,12 @@ class Anotada extends HTMLElement {
   private lista(notas: Nota[]) {
     this.classList.remove("flechas"); this.classList.add("numerada");
     const ec = this.querySelector<HTMLElement>(".anota-ec")!, o = ec.getBoundingClientRect();
-    for (const n of notas) {
-      n.li.removeAttribute("style");
-      const c = this.trozo(ec.querySelector(`[data-n="${n.li.dataset.nota}"]`)!, o), s = document.createElement("span");
+    for (const n of notas) n.li.removeAttribute("style");
+    for (const n of notas) for (const e of this.partes(n)) {
+      const s = document.createElement("span");
       s.className = "anota-num"; s.textContent = n.li.dataset.nota!; s.setAttribute("aria-hidden", "true");
+      if (!e.closest(".katex")) { s.classList.add("seguido"); e.after(s); continue; } // en una frase, el número va detrás de sus palabras
+      const c = this.trozo(e, o);
       s.style.left = `${(c.x + c.r) / 2 + ec.scrollLeft}px`; s.style.top = `${n.lado === "abajo" ? c.b + 11 : c.y - 11}px`;
       ec.append(s);
     }

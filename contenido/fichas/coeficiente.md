@@ -27,7 +27,14 @@ Estudiar un año más sube el ingreso en 100 soles por mejores empleos y en 50 p
 | Solo estudios | 150 | |
 | Los dos | 50 | 1000 |
 
-La segunda tabla está bien para preguntar por el empleo formal, porque estudiar es causa común de empleo e ingreso. Leer ahí el 50 como "lo que rinde estudiar" se come dos tercios del efecto.
+:::anota
+$$\n{1}{150}=\n{2}{50}+\n{3}{1000\cdot0.10}$$
+1 arriba | un año más de estudios, por cualquier vía
+2 abajo | lo que no pasa por el empleo formal
+3 arriba | lo que sí pasa: mejor empleo, más seguido
+:::
+
+La regresión con los dos está bien para preguntar por el empleo formal, porque estudiar es causa común de empleo e ingreso. Leer ahí el 50 como "lo que rinde estudiar" se come dos tercios del efecto.
 
 ## Problemas
 ### La misma tabla, otra pregunta
@@ -45,7 +52,11 @@ Un año de estudios no da el empleo seguro: sube la probabilidad en 0.10.
 $50+1200\cdot0.10$.
 :::
 :::solución
-$50+120=170$.
+:::anota
+$$50+\n{1}{1200}\cdot\n{2}{0.10}=170$$
+1 arriba | lo que paga el empleo formal
+2 abajo | cuánto lo acerca un año de estudios
+:::
 :::
 ### ¿Qué frase se puede escribir?
 Tu estudio se diseñó para medir el efecto de un taller sorteado sobre la nota. Pusiste sexo y edad como controles.
@@ -73,7 +84,11 @@ formal <- lm(ingreso ~ formal + estudios, base)   # empleo formal, limpio de est
 ```
 
 ## Para el informe
-"La tabla muestra el efecto estimado del taller. El modelo ajusta por sexo y edad, cuyos coeficientes no se interpretan."
+:::anota
+"La tabla muestra {1:el efecto estimado del taller}. El modelo ajusta por {2:sexo y edad}, cuyos coeficientes no se interpretan."
+1 arriba | la única fila con derecho a una frase
+2 abajo | están para limpiar la otra
+:::
 
 ## Dónde leerlo
 - Westreich y Greenland (2013) le pusieron nombre: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3626058" target="_blank" rel="noreferrer">la falacia de la tabla 2</a>, en inglés.

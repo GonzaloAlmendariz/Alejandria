@@ -4,11 +4,16 @@ simbolos: [ECM, MSE, RMSE]
 alias: [error cuadrático medio, sesgo y varianza, exactitud y precisión, MSE, RMSE, bias variance tradeoff, estimador sesgado, encoger, shrinkage]
 preguntas: ["¿Es mejor un estimador insesgado o uno preciso?", "¿Por qué más encuestas no arreglan una pregunta mala?"]
 respuesta: "Un estimador falla por dos caminos: apunta a otro lado, o tiembla. El error total suma los dos, y solo el segundo baja con más encuestas."
-formula: '\text{ECM}(\hat\theta)=V(\hat\theta)+\operatorname{sesgo}(\hat\theta)^2'
+formula: |
+  $$\n{1}{\text{ECM}(\hat\theta)}=\n{2}{V(\hat\theta)}+\n{3}{\operatorname{sesgo}(\hat\theta)}^2$$
+  1 arriba | qué tan lejos cae del valor real, al cuadrado
+  2 abajo | cuánto tiembla de una muestra a otra
+  3 arriba | cuánto apunta a otro lado
+  lee | el error total junta lo que el resultado tiembla con lo que está corrido.
 figura: triangulo-ecm
 calculadora: sesgo-varianza
 apuesta:
-  p: "Una pregunta mal redactada infla el resultado en 5 puntos. Pasas de 600 a 2400 encuestas. ¿Cuánto mejora tu error total típico?"
+  p: "Una pregunta mal redactada infla el resultado en 5 puntos. Pasas de 600 a 2400 encuestas. ¿Cuánto mejora tu error total?"
   o: [Unas 3 décimas de punto, Se reduce a la mitad, Se reduce a la cuarta parte]
   x: "El error estándar sí baja a la mitad, de 2.04 a 1.02. Pero manda el sesgo: el total pasa de 5.40 a 5.10."
 confunde:
@@ -16,6 +21,15 @@ confunde:
 ---
 ## Notación
 En las cuatro casas quieres el promedio real, que es 5. Pero sorteas dos casas y te quedas con la que gasta más.
+:::anota
+$$\n{1}{E}(\n{2}{\hat\theta})-\n{3}{\theta}$$
+1 arriba | promedia todas las muestras posibles
+2 abajo | lo que calculas con una muestra; por eso lleva sombrero
+3 arriba | la verdad, sin sombrero
+:::
+
+Esa resta es el sesgo.
+
 - $\theta$ | **El valor real.** | $5$
 - $\hat\theta$ | **Tu estimador.** Cambia de muestra en muestra. | $4,6,8,6,8,8$
 - $E(\hat\theta)$ | **Hacia dónde apunta.** | $6.67$
@@ -25,25 +39,54 @@ En las cuatro casas quieres el promedio real, que es 5. Pero sorteas dos casas y
 - $b$ | **El sesgo, medido en errores estándar.** |
 
 ## Definición y supuestos
-La varianza mide la distancia al **promedio del estimador**. El error cuadrático medio mide la distancia al **valor real**. Son iguales solo si no hay sesgo.
+Las dos medidas promedian una distancia al cuadrado. Cambia desde dónde se mide:
+:::anota
+$$\begin{aligned}V(\hat\theta)&=E\bigl[(\hat\theta-\n{1}{E(\hat\theta)})^2\bigr]\\[16pt]\text{ECM}(\hat\theta)&=E\bigl[(\hat\theta-\n{2}{\theta})^2\bigr]\end{aligned}$$
+1 derecha | desde su propio centro
+2 derecha | desde el valor real
+:::
+
+Son iguales solo si no hay sesgo.
 
 La parte (a) no supone nada, salvo que la varianza exista. La (b) supone que el estimador sigue la curva normal, algo razonable en muestras grandes.
 
 ## Teorema
 ### a. Dos caminos para fallar
-$$\text{ECM}(\hat\theta)=V(\hat\theta)+\operatorname{sesgo}(\hat\theta)^2$$
+:::anota
+$$\text{ECM}(\hat\theta)=\n{1}{V(\hat\theta)}+\,\n{2}{\operatorname{sesgo}(\hat\theta)^2}$$
+1 arriba | baja con más encuestas
+2 abajo | se queda igual, por más encuestas que hagas
+:::
+
 ### b. El intervalo ya no promete 95 %
 Con un sesgo de $b$ errores estándar, el intervalo atrapa el valor real con probabilidad
-$$\Phi(1.96-b)-\Phi(-1.96-b)$$
+
+:::anota
+$$\n{1}{\Phi}(\n{2}{1.96-b})-\Phi(\n{3}{-1.96-b})$$
+1 arriba | qué parte de la campana queda a la izquierda
+2 abajo | el borde derecho, corrido por el sesgo
+3 arriba | el borde izquierdo, corrido lo mismo
+:::
+
 ### c. Un poco de sesgo puede ayudar
 Si $\hat\theta$ es insesgado, con $\theta\ne0$ y $V>0$, existe un $k<1$ tal que $k\hat\theta$ tiene menor ECM.
 
 ## Demostración
 ### 1. Pasar por el promedio del estimador
-Escribe $\hat\theta-\theta=\bigl[\hat\theta-E(\hat\theta)\bigr]+\bigl[E(\hat\theta)-\theta\bigr]$. El segundo corchete es el sesgo, y no es aleatorio.
+Suma y resta $E(\hat\theta)$. No cambia nada, y separa dos cosas:
+:::anota
+$$\hat\theta-\theta=\n{1}{\bigl[\hat\theta-E(\hat\theta)\bigr]}+\n{2}{\bigl[E(\hat\theta)-\theta\bigr]}$$
+1 arriba | lo que tiembla: cambia con la muestra
+2 abajo | el sesgo: siempre el mismo número
+:::
 ### 2. Elevar al cuadrado y promediar
-$$\text{ECM}=E\bigl[(\hat\theta-E\hat\theta)^2\bigr]+\operatorname{sesgo}^2+2\operatorname{sesgo}\cdot\underbrace{E(\hat\theta-E\hat\theta)}_{0}$$
-El último es cero porque los desvíos respecto al propio promedio se cancelan. **Queda probado (a).**
+:::anota
+$$\text{ECM}=\n{1}{E\bigl[(\hat\theta-E\hat\theta)^2\bigr]}+\operatorname{sesgo}^2+2\operatorname{sesgo}\cdot\n{2}{E(\hat\theta-E\hat\theta)}$$
+1 arriba | esto es la varianza
+2 abajo | cero: los desvíos a su propio promedio se cancelan
+:::
+
+**Queda probado (a).**
 :::usa esperanza
 Una constante sale de la esperanza.
 :::
@@ -51,13 +94,34 @@ Una constante sale de la esperanza.
 Distancias a 5, al cuadrado: 1, 1, 9, 1, 9 y 9. Su promedio es 5, igual que $2.22+1.67^2$.
 :::
 ### 3. Dónde cae el intervalo
-El intervalo atrapa $\theta$ si $|\hat\theta-\theta|\le1.96\,\operatorname{SE}$. Divide entre el error estándar: $\tfrac{\hat\theta-\theta}{\operatorname{SE}}$ es normal con centro en $b$ y desviación 1. La probabilidad de que esté entre −1.96 y 1.96 es la de (b). **Queda probado (b).**
+El intervalo atrapa $\theta$ si $|\hat\theta-\theta|\le1.96\,\operatorname{SE}$. Divide entre el error estándar:
+:::anota
+$$\n{1}{\frac{\hat\theta-\theta}{\operatorname{SE}}}=\n{2}{\frac{\hat\theta-E(\hat\theta)}{\operatorname{SE}}}+\n{3}{b}$$
+1 arriba | tiene que caer entre −1.96 y 1.96
+2 abajo | una campana centrada en cero, de desviación 1
+3 arriba | el sesgo la corre entera
+:::
+
+La parte de la campana corrida que queda entre −1.96 y 1.96 es la de (b). **Queda probado (b).**
 :::usa intervalo
 Con $b=0$ da 95 %.
 :::
 ### 4. Encoger
-$k\hat\theta$ tiene varianza $k^2V$ y sesgo $(k-1)\theta$. Su ECM es $k^2V+(1-k)^2\theta^2$. Es una parábola en $k$. Junta los términos y completa el cuadrado:
-$$(V+\theta^2)\Bigl(k-\frac{\theta^2}{V+\theta^2}\Bigr)^2+\frac{V\theta^2}{V+\theta^2}$$
+El ECM de $k\hat\theta$ es
+:::anota
+$$\n{1}{k^2V}+\n{2}{(1-k)^2\theta^2}$$
+1 arriba | tiembla menos, porque $k$ es menor que 1
+2 abajo | el sesgo que metes al encoger
+:::
+
+Es una parábola en $k$. Junta los términos y completa el cuadrado:
+
+:::anota
+$$(V+\theta^2)\n{1}{\Bigl(k-\frac{\theta^2}{V+\theta^2}\Bigr)^2}+\n{2}{\frac{V\theta^2}{V+\theta^2}}$$
+1 abajo | lo único que puedes mover: hazlo cero
+2 arriba | lo que queda, elijas el $k$ que elijas
+:::
+
 El menor valor está en $k=\tfrac{\theta^2}{V+\theta^2}$, que es menor que 1. **Queda probado (c).**
 :::nota No es una receta directa
 Ese $k$ depende de $\theta$, que no conoces. Pero abre la puerta: las [[areas|áreas pequeñas]] y los [[multinivel|modelos multinivel]] encogen y ganan.
@@ -66,17 +130,25 @@ Ese $k$ depende de $\theta$, que no conoces. Pero abre la puerta: las [[areas|á
 ## Un ejemplo resuelto
 Un porcentaje real de 50 y una pregunta que infla 5 puntos.
 
-| Encuestas | Error estándar | Error total típico | El intervalo atrapa |
+| Encuestas | Error estándar | Raíz del ECM | El intervalo atrapa |
 |---|---|---|---|
 | 600 | 2.04 | 5.40 | 31 % |
 | 1200 | 1.44 | 5.20 | 7 % |
 | 2400 | 1.02 | 5.10 | 0.2 % |
 
-El error total típico es la raíz del ECM. **Más encuestas dan un intervalo que falla casi siempre:** es más angosto y sigue en el lugar equivocado.
+El error total se lee en puntos con la raíz del ECM. Con 600 encuestas:
+:::anota
+$$\sqrt{\n{1}{2.04^2}+\n{2}{5^2}}=\n{3}{5.40}$$
+1 arriba | el azar: 4.2
+2 abajo | la pregunta: 25, y no baja con más gente
+3 arriba | casi todo es sesgo
+:::
+
+**Más encuestas dan un intervalo que falla casi siempre:** es más angosto y sigue en el lugar equivocado.
 
 ## Problemas
 ### Dos encuestas
-La A tiene sesgo de 1 punto y error estándar de 3. La B, sesgo de 2 y error de 2. ¿Cuál es el error total típico de la mejor de las dos?
+La A tiene sesgo de 1 punto y error estándar de 3. La B, sesgo de 2 y error de 2. ¿Cuál es la raíz del ECM de la mejor de las dos?
 :::respuesta 2.83 0.02
 Correcto: es la B, aunque su sesgo sea mayor.
 :::
@@ -90,7 +162,11 @@ Sumaste sin elevar al cuadrado.
 $\sqrt{1+9}$ y $\sqrt{4+4}$.
 :::
 :::solución
-3.16 y 2.83.
+:::anota
+$$\text{A: }\sqrt{1^2+3^2}=3.16\qquad\text{B: }\sqrt{\n{1}{2^2}+\n{2}{2^2}}=2.83$$
+1 arriba | tiene el doble de sesgo que A
+2 abajo | pero tiembla menos
+:::
 :::
 ### Cuánto pesa cada parte
 Un estimador tiene error estándar de 2 y sesgo de 4. ¿Qué porcentaje del ECM viene del sesgo?
@@ -107,7 +183,7 @@ $\dfrac{16}{16+4}$.
 80 %.
 :::
 ### Sin tocar el sesgo
-Un sesgo de 3 puntos no se puede corregir. Hoy el error estándar es 4. ¿Hasta cuánto puede bajar, como mínimo, el error total típico si aumentas la muestra sin límite?
+Un sesgo de 3 puntos no se puede corregir. Hoy el error estándar es 4. ¿Hasta cuánto puede bajar, como mínimo, la raíz del ECM si aumentas la muestra sin límite?
 :::respuesta 3
 Correcto. Ese es el piso.
 :::
@@ -156,7 +232,11 @@ round(pnorm(1.96 - b) - pnorm(-1.96 - b), 3)   # 0.312 0.066 0.002
 ```
 
 ## Para el informe
-"El margen de error solo mide el azar de la selección. No incluye posibles sesgos de medición o de falta de respuesta."
+:::anota
+"El margen de error {1:solo mide el azar de la selección}. No incluye {2:posibles sesgos de medición o de falta de respuesta}."
+1 arriba | la parte que tiembla
+2 abajo | la parte que está corrida
+:::
 
 ## Dónde leerlo
 @lohr(2.2) lo presenta con muestras y @lohr(15.2) lo usa para comparar muestras elegidas sin sorteo.
