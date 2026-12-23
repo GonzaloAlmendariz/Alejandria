@@ -1,0 +1,170 @@
+---
+en: definite integral, Riemann sum
+simbolos: ["∫", "∫f(x)dx", "dx"]
+alias: [integral, integral definida, integrar, área bajo la curva, sumas de Riemann, teorema fundamental del cálculo, antiderivada, primitiva, cálculo integral, suma continua]
+preguntas: ["¿Qué es una integral?", "¿Qué significa el símbolo de la integral?"]
+respuesta: "Cortar en pedazos, multiplicar cada altura por su ancho y sumar. Mientras más finos los pedazos, más se acerca la suma a un solo número."
+formula: '\int_a^bf(x)\,dx'
+figura: pedacitos
+calculadora: pedacitos
+apuesta:
+  p: "Un equipo empieza lento, llega a 12 encuestas por hora a media jornada y termina lento. ¿Cómo sabes cuántas hizo en 4 horas?"
+  o: ["Sumando ritmo por tiempo, en tramos cortos", "Multiplicando 12 por 4", "Con el ritmo del final"]
+  x: "Cada tramo tiene su ritmo. Con 12 por 4 dirías 48 y fueron 32."
+confunde:
+  - [altura, "Allá se pasa de cuánto hay a qué tan rápido cambia. Aquí, de la velocidad a cuánto se juntó."]
+---
+## Notación
+- $f(x)$ | **El ritmo o la altura** en cada punto. | encuestas por hora
+- $a,\ b$ | **Dónde empieza y dónde termina.** | 0 y 4 horas
+- $n$ | **En cuántos tramos** cortas. | 8
+- $\Delta x$ | **El ancho de un tramo,** $(b-a)/n$. | media hora
+- $\int$ | **Una S alargada, de suma.** |
+- $dx$ | **El ancho,** cuando los tramos se hacen muy finos. |
+- $F$ | **Una función cuya derivada es $f$.** Se llama antiderivada. | $6x^2-x^3$
+
+## Definición y supuestos
+Corta $[a,b]$ en $n$ tramos iguales. Toma la altura al comienzo de cada uno, multiplica por el ancho y suma:
+$$S_n=\sum_{i=1}^nf(x_{i-1})\,\Delta x$$
+La **integral** es el número al que se acerca $S_n$ cuando $n$ crece:
+$$\int_a^bf(x)\,dx=\lim_{n\to\infty}S_n$$
+Se lee "integral de $a$ a $b$ de efe de equis". Sus unidades son las de $f$ por las de $x$: encuestas por hora, por horas, son encuestas.
+
+Aquí se supone que $f$ tiene derivada y que esa derivada no pasa de un número $M$. Alcanza con mucho menos, pero la prueba es más larga.
+
+## Teorema
+### a. El atajo
+Si $F'(x)=f(x)$, entonces
+$$\int_a^bf(x)\,dx=F(b)-F(a)$$
+Es el **teorema fundamental del cálculo**.
+### b. Cuánto falla una suma con n tramos
+$$\Bigl|S_n-\int_a^bf\Bigr|\le\frac{M(b-a)^2}{2n}$$
+### c. Es una suma, y se comporta como una suma
+$$\int(uf+vg)\,dx=u\int f\,dx+v\int g\,dx$$
+
+## Demostración
+### 1. Un tramo
+Cerca de $x_{i-1}$, $F$ se parece a su recta, y la pendiente de esa recta es $f(x_{i-1})$. En un paso de ancho $\Delta x$, lo que falla no pasa de $\tfrac12M\Delta x^2$:
+$$F(x_i)-F(x_{i-1})=f(x_{i-1})\,\Delta x+\text{resto}_i$$
+:::usa taylor
+La segunda derivada de $F$ es la derivada de $f$, que no pasa de $M$.
+:::
+### 2. Sumar los tramos
+A la izquierda, todo lo del medio se cancela y queda $F(b)-F(a)$. A la derecha queda $S_n$ más los restos:
+$$F(b)-F(a)=S_n+\sum\text{resto}_i$$
+:::usa altura
+Sumar los cambios de cada tramo da el cambio total.
+:::
+### 3. Los restos desaparecen
+Son $n$ restos, y cada uno mide a lo más $\tfrac12M\bigl(\tfrac{b-a}n\bigr)^2$. Juntos, a lo más $\tfrac{M(b-a)^2}{2n}$. Al crecer $n$, eso va a cero. Entonces $S_n$ se acerca a $F(b)-F(a)$, y esa distancia es la cota. **Quedan probados (a) y (b).**
+:::cuenta La jornada
+$f(x)=12x-3x^2$ y $F(x)=6x^2-x^3$. Entonces $F(4)-F(0)=96-64=32$ encuestas.
+:::
+### 4. Sumar por partes
+En cada $S_n$, una suma de $uf+vg$ se separa en dos sumas con $u$ y $v$ afuera. Lo mismo pasa con el número al que se acercan. **Queda probado (c).**
+
+## Un ejemplo resuelto
+Un equipo encuesta 4 horas. Su ritmo es $f(x)=12x-3x^2$ encuestas por hora: empieza en 0, llega a 12 en la hora 2 y vuelve a 0.
+
+**Con 4 tramos de una hora,** mirando el ritmo al empezar cada uno: $0+9+12+9=30$.
+
+**Con 8 tramos de media hora:** $(0+5.25+9+11.25+12+11.25+9+5.25)\cdot0.5=31.5$.
+
+**Con el atajo:** 32.
+
+Las antiderivadas que hacen falta en este curso:
+
+| Función | Antiderivada |
+|---|---|
+| $x^k$, con $k\ne-1$ | $x^{k+1}/(k+1)$ |
+| $1/x$ | $\ln x$ |
+| $e^{kx}$ | $e^{kx}/k$ |
+
+Para comprobar una, derívala.
+
+## Problemas
+### Con el atajo
+¿Cuánto vale $\int_0^3x^2\,dx$?
+:::respuesta 9
+Correcto.
+:::
+:::si 27
+Falta dividir entre 3.
+:::
+:::pista
+$3^3/3$.
+:::
+:::solución
+$27/3=9$.
+:::
+### Con pedazos
+Aproxima $\int_0^3x^2\,dx$ con 3 tramos, usando la altura al empezar cada uno.
+:::respuesta 5
+Correcto. Se queda corta porque la función sube.
+:::
+:::si 14
+Usaste la altura al final de cada tramo.
+:::
+:::pista
+$0+1+4$.
+:::
+:::solución
+5. El valor real, 9, queda entre 5 y 14.
+:::
+### Media jornada
+En el ejemplo, ¿cuántas encuestas se hicieron en las primeras dos horas?
+:::respuesta 16
+Correcto. La mitad: el ritmo es simétrico.
+:::
+:::si 24
+Eso sería a 12 por hora desde el comienzo.
+:::
+:::pista
+$F(2)=6\cdot4-8$.
+:::
+:::solución
+16.
+:::
+### Las unidades
+Una curva muestra soles gastados por día, a lo largo de un mes. ¿Qué es el área debajo?
+:::opciones
+- El gasto total del mes, en soles :: Correcto. Soles por día, por días, son soles.
+- El gasto promedio por día :: Para eso falta dividir entre los días.
+- El gasto del último día :: Esa es una altura.
+:::
+:::pista
+Multiplica las unidades de los dos ejes.
+:::
+:::solución
+El gasto total.
+:::
+### Lo que queda debajo del cero
+El cambio mensual de una aprobación es positivo cinco meses y negativo tres. ¿Qué mide la integral de esa curva en los ocho meses?
+:::pista
+Los tramos negativos, ¿suman o restan?
+:::
+:::solución
+El cambio total entre el inicio y el final. Las partes de abajo del cero restan. Si subió 20 puntos y bajó 14, la integral es 6, aunque el área pintada sea de 34.
+:::
+
+## Cuándo no vale
+- **El atajo pide una antiderivada con fórmula.** La curva normal no tiene. Por eso hay tablas, y R suma pedazos muy finos.
+- **Si $f$ se dispara** en algún punto, la suma puede no acercarse a nada.
+- **Una integral es un área solo si $f\ge0$.**
+
+## En R
+```r
+f <- function(x) 12 * x - 3 * x^2
+x <- seq(0, 3.5, by = 0.5)
+sum(f(x) * 0.5)               # 31.5
+integrate(f, 0, 4)            # 32
+integrate(dnorm, -1.96, 1.96) # 0.95
+```
+
+## Dónde leerlo
+<a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications" target="_blank" rel="noreferrer">MIT, curso 18.01SC, unidad 3</a>, en inglés. Empieza por las sumas de Riemann.
+
+## Explícalo sin mirar
+1. Qué se corta, qué se multiplica y qué se suma.
+1. Por qué basta con mirar $F$ en los extremos.
+1. Qué unidades tiene una integral.

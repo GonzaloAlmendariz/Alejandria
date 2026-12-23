@@ -1,0 +1,88 @@
+---
+en: change of variables, transformation of a random variable
+simbolos: ["|dx/dy|"]
+alias: [cambio de variable, transformación de una variable, densidad del logaritmo, lognormal, distribución lognormal, jacobiano, transformar una densidad]
+preguntas: ["¿Cómo cambia una densidad cuando transformo la variable?"]
+respuesta: "La probabilidad de cada tramo no cambia, pero el tramo se estira o se encoge. La altura se corrige con cuánto se estiró."
+formula: 'f_Y(y)=f_X(x)\,\Bigl|\frac{dx}{dy}\Bigr|'
+figura: cambio
+confunde:
+  - [delta, "El método delta transforma el error de un estimador con una recta. Aquí se transforma toda la densidad, exacta."]
+---
+## La idea
+Pasas el ingreso a logaritmo. Las mismas personas quedan en otra escala: el tramo de 1000 a 2000 soles y el de 10 000 a 20 000 ahora miden igual.
+
+En cada tramo hay la misma gente que antes:
+$$f_Y(y)\,|dy|=f_X(x)\,|dx|$$
+Divide entre $|dy|$ y sale la fórmula. Si la transformación estira el tramo, la densidad baja. Si lo encoge, sube.
+
+## Demostración
+Sea $Y=g(X)$ con $g$ creciente, y $x=g^{-1}(y)$. Entonces
+$$F_Y(y)=P(g(X)\le y)=P(X\le x)=F_X(x)$$
+Deriva respecto de $y$ con la cadena: $f_Y(y)=f_X(x)\cdot\dfrac{dx}{dy}$.
+
+Si $g$ es decreciente, $F_Y(y)=1-F_X(x)$, sale un signo menos y $\tfrac{dx}{dy}$ es negativa. Con el valor absoluto, la fórmula es la misma. **Queda probado.**
+:::usa densidad
+La derivada de la acumulada es la densidad.
+:::
+
+## Un ejemplo resuelto
+**De una densidad que crece a una plana.** $f_X(x)=2x$ entre 0 y 1, y $Y=X^2$.
+1. Al revés: $x=\sqrt y$, con derivada $\dfrac1{2\sqrt y}$.
+1. $f_Y(y)=2\sqrt y\cdot\dfrac1{2\sqrt y}=1$.
+
+$Y$ es uniforme. Siempre pasa cuando transformas con la propia acumulada, porque $F_X(x)=x^2$.
+
+**El ingreso y su logaritmo.** Supón que $\ln(\text{ingreso})$ es normal, con promedio 7 y desviación 0.8. El ingreso se llama **lognormal**:
+
+| | En soles |
+|---|---|
+| Lo más frecuente, $e^{7-0.64}$ | 578 |
+| Mediana, $e^7$ | 1097 |
+| Promedio, $e^{7+0.32}$ | 1510 |
+
+La mediana pasa por la transformación sin cambiar de lugar: quien está al medio sigue al medio. El promedio, no. Por eso $e$ elevado al promedio de los logaritmos **no** es el ingreso promedio.
+
+## Problemas
+### Calcular la altura
+$X$ es uniforme entre 0 y 1, e $Y=X^2$. ¿Cuánto vale la densidad de $Y$ en 0.25?
+:::respuesta 1
+Correcto. Cerca de cero es mucho más alta.
+:::
+:::si 2
+Falta el 2 del denominador: $1/(2\sqrt y)$.
+:::
+:::pista
+$1/(2\sqrt{0.25})$.
+:::
+:::solución
+$1/(2\cdot0.5)=1$.
+:::
+### ¿Qué se conserva?
+El promedio del logaritmo del gasto es 6.2, y su distribución es simétrica. ¿Qué es $e^{6.2}=493$?
+:::opciones
+- La mediana del gasto :: Correcto. Con una distribución simétrica, el promedio del logaritmo es su mediana, y la mediana se conserva.
+- El promedio del gasto :: Ese es mayor: los gastos muy altos lo suben.
+- Lo más frecuente :: Eso también se mueve al transformar.
+:::
+:::pista
+¿Quién está al medio antes y después?
+:::
+:::solución
+La mediana.
+:::
+
+## Cuándo no vale
+- **Si dos valores van al mismo lugar,** como con el cuadrado de números negativos y positivos, hay que sumar los dos.
+- **Con ceros no hay logaritmo.** Sumar 1 antes cambia los resultados según la unidad.
+
+## En R
+```r
+y <- 1000
+dlnorm(y, 7, 0.8)            # densidad del ingreso
+dnorm(log(y), 7, 0.8) / y    # lo mismo, con la fórmula
+exp(7 + 0.8^2 / 2)           # promedio: 1510
+```
+
+## Dónde leerlo
+<a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials" target="_blank" rel="noreferrer">MIT, curso 18.05</a>, en inglés, la clase 5.

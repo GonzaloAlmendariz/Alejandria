@@ -1,0 +1,157 @@
+---
+en: probability density, area as probability
+simbolos: ["f(x)"]
+alias: [la altura no es la probabilidad, función de densidad, densidad mayor que uno, probabilidad de un punto, probabilidad como área, uniforme continua, distribución uniforme, probability density function, pdf]
+preguntas: ["¿Puede una densidad ser mayor que 1?", "¿Por qué la probabilidad de un valor exacto es cero?"]
+respuesta: "En una densidad, la probabilidad es el área. La altura dice cuánta probabilidad hay por minuto o por sol, y puede pasar de 1."
+formula: 'P(a\le X\le b)=\int_a^bf(x)\,dx'
+figura: altura-prob
+calculadora: altura-prob
+apuesta:
+  p: "Las entrevistas duran entre 20 y 40 minutos, y cualquier duración es igual de probable. ¿Qué probabilidad hay de que una dure exactamente 30?"
+  o: ["Cero", "0.05", "0.50"]
+  x: "Un tramo sin ancho no tiene área. Si anotas 30, duró entre 29.5 y 30.5, y eso sí tiene probabilidad: 0.05."
+confunde:
+  - [densidad, "Esa ficha pasa de la densidad a la acumulada. Aquí solo se aprende a leer la altura."]
+---
+## Notación
+- $X$ | **Un número que depende del azar** y puede tener decimales. | cuánto dura una entrevista
+- $f(x)$ | **La densidad:** probabilidad por unidad de $x$. | $0.05$ por minuto
+- $P(a\le X\le b)$ | **La probabilidad de un tramo.** | $0.25$ entre 25 y 30
+- $c$ | **Un factor para cambiar de unidad.** | $\tfrac1{60}$, de minutos a horas
+
+## Definición y supuestos
+Una función $f$ es una **densidad** si:
+1. Nunca es negativa.
+1. El área total es 1: $\displaystyle\int f(x)\,dx=1$.
+
+La probabilidad de un tramo es el área sobre ese tramo.
+
+Es un modelo. En la práctica todo se anota redondeado, y una densidad describe bien lo que hay detrás.
+
+Se usa que $f$ no pasa de algún número en los tramos que miras.
+
+## Teorema
+### a. Un punto no tiene probabilidad
+$P(X=x)=0$ para cualquier $x$. Por eso da igual escribir $<$ o $\le$.
+### b. Qué dice la altura
+Para un tramo corto de ancho $h$ con centro en $x$,
+$$P\Bigl(x-\tfrac h2\le X\le x+\tfrac h2\Bigr)\approx f(x)\,h$$
+### c. Cambiar de unidad
+Si $Y=cX$ con $c>0$, la densidad de $Y$ es
+$$f_Y(y)=\frac1c\,f\Bigl(\frac yc\Bigr)$$
+Lo que se angosta crece, y el área no cambia.
+
+## Demostración
+### 1. Un tramo cada vez más angosto
+Si $f$ no pasa de $M$ cerca de $x$, el área sobre un tramo de ancho $h$ no pasa de $Mh$. La probabilidad del punto es menor que eso para cualquier $h$, por chico que sea. Solo puede ser cero. **Queda probado (a).**
+### 2. Un rectángulo casi igual
+En un tramo corto, $f$ casi no cambia y el área se parece a la de un rectángulo de altura $f(x)$. **Queda probado (b).**
+:::usa pedacitos
+Es un solo tramo de la suma.
+:::
+### 3. La misma área, medida de otra forma
+$Y$ está entre $y-\tfrac h2$ e $y+\tfrac h2$ cuando $X$ está en un tramo de ancho $h/c$ alrededor de $y/c$. Por (b), su probabilidad es casi $f(y/c)\cdot\tfrac hc$. Divide entre $h$ para tener la altura. **Queda probado (c).**
+:::cuenta De minutos a horas
+$c=1/60$. La altura pasa de $0.05$ a $0.05\cdot60=3$ por hora.
+:::
+
+## Un ejemplo resuelto
+Las entrevistas duran entre 20 y 40 minutos, todas las duraciones con la misma densidad.
+
+1. **Altura:** el área debe ser 1, y el ancho es 20. Entonces $f=1/20=0.05$ por minuto.
+1. **Entre 25 y 30 minutos:** $5\cdot0.05=0.25$.
+1. **En horas:** de 0.333 a 0.667, con altura $3$ por hora. El mismo tramo mide $1/12$ de hora: $3/12=0.25$.
+
+Una altura de 3 no es un error. No es una probabilidad: es probabilidad **por hora**.
+
+**Con una altura que cambia.** Si $f(x)=2x$ entre 0 y 1, la probabilidad de estar por debajo de 0.5 es un triángulo de base 0.5 y altura 1: 0.25. No hace falta integrar.
+
+## Problemas
+### Un tramo
+En las entrevistas de 20 a 40 minutos, ¿cuál es la probabilidad de pasar de 36?
+:::respuesta 0.2
+Correcto.
+:::
+:::si 0.05
+Esa es la altura. Falta el ancho.
+:::
+:::si 0.1
+Se divide entre el ancho total, que es 20, no 40.
+:::
+:::pista
+$4\cdot0.05$.
+:::
+:::solución
+0.2.
+:::
+### Hallar la altura
+Una variable va de 0 a 5 con densidad constante. ¿Cuál es la altura?
+:::respuesta 0.2
+Correcto.
+:::
+:::si 5
+El área sería de 25.
+:::
+:::pista
+Altura por 5 igual a 1.
+:::
+:::solución
+$1/5$.
+:::
+### Un triángulo
+Con $f(x)=2x$ entre 0 y 1, ¿cuál es la probabilidad de estar entre 0.5 y 1?
+:::respuesta 0.75
+Correcto.
+:::
+:::si 0.5
+La mitad del ancho no tiene la mitad del área.
+:::
+:::pista
+Uno menos el triángulo de abajo.
+:::
+:::solución
+$1-0.25=0.75$.
+:::
+### Leer un gráfico
+Un gráfico de densidad del ingreso, en miles de soles, llega a 0.6. Otro, en soles, llega a 0.0006. ¿Qué concluyes?
+:::opciones
+- Pueden ser los mismos datos :: Correcto. Al dividir la escala entre mil, la altura se multiplica por mil.
+- En el primero los ingresos son más probables :: La altura depende de la unidad.
+- El segundo está mal hecho :: Si el área es 1, está bien.
+:::
+:::pista
+¿Qué le pasa a la altura al cambiar de unidad?
+:::
+:::solución
+Pueden ser los mismos.
+:::
+### Una altura de 80
+Tu histograma de proporciones muestra una densidad de 80. Un colega dice que es imposible, porque una probabilidad no pasa de 1. ¿Qué le contestas?
+:::pista
+Las proporciones están todas entre 0 y 1, y muchas estimaciones caen en un tramo angosto.
+:::
+:::solución
+Que la altura no es una probabilidad. Si casi todas las proporciones caen en un tramo de un punto porcentual, el ancho es 0.01 y la altura tiene que rondar 100 para que el área sume 1.
+:::
+
+## Cuándo no vale
+- **Si hay valores con probabilidad propia,** una densidad no alcanza. Muchos hogares gastan exactamente cero en alquiler.
+- **Una densidad estimada depende del suavizado** que eligió el programa.
+- **Comparar alturas** entre dos gráficos exige la misma unidad.
+
+## En R
+```r
+dunif(30, 20, 40)                      # 0.05, por minuto
+dunif(0.5, 1/3, 2/3)                   # 3, por hora
+punif(30, 20, 40) - punif(25, 20, 40)  # 0.25
+```
+
+## Dónde leerlo
+- <a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials" target="_blank" rel="noreferrer">MIT, curso 18.05</a>, en inglés, las clases 5 y 6.
+- @lohr(A.2) repasa las variables aleatorias que usa el libro.
+
+## Explícalo sin mirar
+1. Qué dice la altura de una densidad.
+1. Por qué un valor exacto tiene probabilidad cero.
+1. Qué cambia y qué no al pasar de minutos a horas.

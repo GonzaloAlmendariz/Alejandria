@@ -1,0 +1,93 @@
+---
+en: joint density, marginal, conditional density
+simbolos: ["f(x, y)"]
+alias: [densidad conjunta, distribución conjunta, distribución marginal, marginal, densidad condicional, joint distribution, normal bivariada, bivariada, dos variables aleatorias]
+preguntas: ["¿Qué es una distribución conjunta?", "¿En qué se diferencian la marginal y la condicional?"]
+respuesta: "Un cerro sobre un mapa de dos variables. Un corte del cerro, llevado a área 1, es la condicional. Todo el cerro sumado hacia una pared es la marginal."
+formula: 'f(y\mid x)=\frac{f(x,y)}{f_X(x)}'
+figura: conjunta
+confunde:
+  - [parcial, "Allá se corta una superficie para ver una pendiente. Aquí se corta para ver una distribución."]
+---
+## La idea
+Con una variable, la probabilidad es un área. Con dos, es un **volumen** debajo de un cerro de volumen 1.
+
+- **Marginal:** aplasta el cerro contra una pared. $\displaystyle f_X(x)=\int f(x,y)\,dy$. Es la distribución de $x$ sola, sin mirar $y$.
+- **Condicional:** corta el cerro en un valor de $x$. El corte tiene la forma correcta, pero su área no es 1. Se divide entre ella, y esa área es justo $f_X(x)$.
+- **Independientes:** si todos los cortes tienen la misma forma. Entonces $f(x,y)=f_X(x)\,f_Y(y)$.
+
+La regresión une los promedios de todos los cortes. En una nube normal con promedios 0, desviaciones 1 y correlación $\rho$, el corte en $x$ también es normal:
+$$E(Y\mid x)=\rho x,\qquad V(Y\mid x)=1-\rho^2$$
+
+## Un ejemplo resuelto
+$f(x,y)=x+y$, con las dos entre 0 y 1.
+1. **Volumen total:** $\tfrac12+\tfrac12=1$.
+1. **Marginal de $x$:** $\int_0^1(x+y)\,dy=x+\tfrac12$.
+1. **Corte en $x=0$:** la altura es $y$, con área $\tfrac12$. La condicional es $2y$, con promedio $\tfrac23$.
+1. **Corte en $x=1$:** la altura es $1+y$, con área $\tfrac32$. El promedio es $\tfrac59$.
+
+Los cortes tienen promedios distintos, así que no son independientes. Aquí, a mayor $x$, menor $y$ en promedio.
+
+**Dos preguntas de una encuesta.** Interés en política y nivel de información, estandarizados, con correlación de 0.6. Entre quienes están 1 desviación arriba en interés, la información promedia 0.6, con desviación $\sqrt{1-0.36}=0.8$. Hay menos dispersión que en la población entera, pero queda mucha.
+
+## Problemas
+### Un volumen
+Con $f(x,y)=x+y$, ¿cuál es la probabilidad de que las dos estén por debajo de 0.5?
+:::respuesta 0.125
+Correcto.
+:::
+:::si 0.25
+Esa es la superficie del cuadrado, sin la altura.
+:::
+:::pista
+La superficie es 0.25 y la altura promedio ahí es $0.25+0.25$.
+:::
+:::solución
+$0.25\cdot0.5=0.125$.
+:::
+### Saber una ayuda a adivinar la otra
+Con correlación de 0.8 y desviaciones de 1, ¿cuál es la desviación de $y$ entre quienes tienen el mismo $x$?
+:::respuesta 0.6
+Correcto.
+:::
+:::si 0.36
+Esa es la varianza.
+:::
+:::si 0.2
+Es $\sqrt{1-\rho^2}$, no $1-\rho$.
+:::
+:::pista
+$\sqrt{1-0.64}$.
+:::
+:::solución
+0.6. Con una correlación alta, todavía queda más de la mitad de la dispersión.
+:::
+### ¿Alcanzan las marginales?
+Un informe publica cuántos aprueban al alcalde y cuántos confían en el municipio. ¿Puedes saber cuántos hacen las dos cosas?
+:::opciones
+- No :: Correcto. Muchos cerros distintos dejan las mismas sombras en las paredes.
+- Sí, multiplicando :: Solo si fueran independientes, y casi seguro no lo son.
+- Sí, sumando :: Eso no da ninguna probabilidad.
+:::
+:::pista
+¿Cuántos cerros dejan la misma sombra?
+:::
+:::solución
+No. Hace falta la tabla cruzada o los microdatos.
+:::
+
+## Cuándo no vale
+- **Correlación cero no es independencia,** salvo en el cerro normal.
+- **La condicional describe grupos, no efectos.** Subirle el interés a alguien no lo mueve de un corte a otro.
+
+## En R
+```r
+library(MASS)
+m <- mvrnorm(1e5, c(0, 0), matrix(c(1, .6, .6, 1), 2))
+corte <- m[abs(m[, 1] - 1) < 0.05, 2]
+mean(corte); sd(corte)          # cerca de 0.6 y 0.8
+```
+
+## Dónde leerlo
+- <a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials" target="_blank" rel="noreferrer">MIT, curso 18.05</a>, en inglés, la clase 7.
+- @lohr(A.4) repasa la esperanza condicional, que es el promedio de cada corte.

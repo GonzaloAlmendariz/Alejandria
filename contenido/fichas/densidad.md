@@ -1,0 +1,173 @@
+---
+en: cumulative distribution function, quantile
+simbolos: ["F(x)", "F⁻¹(p)", "q_p"]
+alias: [función acumulada, distribución acumulada, cdf, función de distribución, percentil, cuantil, mediana de una densidad, error estándar de la mediana, exponencial, distribución exponencial, simular con uniformes]
+preguntas: ["¿Qué es la función acumulada?", "¿Cómo se pasa de una densidad a un percentil?"]
+respuesta: "La acumulada dice qué parte queda por debajo de cada valor. Su pendiente es la densidad, y leída al revés da los percentiles."
+formula: 'F(x)=\int_{-\infty}^xf(t)\,dt'
+figura: densidad
+calculadora: densidad
+apuesta:
+  p: "Una densidad es muy alta alrededor de 10. ¿Cómo se ve la acumulada ahí?"
+  o: ["Muy empinada", "Muy alta", "Plana"]
+  x: "Donde hay mucha gente, avanzar un poco acumula mucho. La altura de una es la pendiente de la otra."
+confunde:
+  - [altura-prob, "Allá se lee un tramo como área. Aquí se guarda esa área, desde el comienzo, en otra curva."]
+---
+## Notación
+- $f(x)$ | **La densidad.** | $2x$ entre 0 y 1
+- $F(x)$ | **La acumulada:** $P(X\le x)$. | $x^2$
+- $q_p$ | **El percentil:** el valor que deja una parte $p$ por debajo. | $q_{0.25}=0.5$
+- $F^{-1}(p)$ | **La acumulada al revés.** Es otra forma de escribir $q_p$. |
+- $U$ | **Un número al azar** entre 0 y 1, con densidad constante. | lo que da `runif`
+
+## Definición y supuestos
+La **función acumulada** de $X$ es
+$$F(x)=P(X\le x)=\int_{-\infty}^xf(t)\,dt$$
+Va de 0 a 1 y nunca baja.
+
+El **percentil** $q_p$ es el valor donde $F(q_p)=p$. La mediana es $q_{0.5}$.
+
+Se supone que $f$ no salta en el punto que miras, y que $F$ sube sin tramos planos donde la inviertes.
+
+## Teorema
+### a. Un tramo es una resta
+$$P(a<X\le b)=F(b)-F(a)$$
+### b. La pendiente de una es la altura de la otra
+$$F'(x)=f(x)$$
+### c. Sortear lo que quieras
+Si $U$ se sortea entre 0 y 1, $F^{-1}(U)$ tiene acumulada $F$.
+### d. El error de un percentil
+En una muestra simple grande, con $\hat q_p$ el percentil de la muestra,
+$$\text{EE}(\hat q_p)\approx\frac{\sqrt{p(1-p)/n}}{f(q_p)}$$
+
+## Demostración
+### 1. Restar lo que sobra
+Lo que queda hasta $b$ es lo que queda hasta $a$ más lo que hay entre los dos. Despeja. **Queda probado (a).**
+### 2. Avanzar un poco
+$F(x+h)-F(x)$ es el área de un tramo de ancho $h$, casi $f(x)h$. Divide entre $h$ y achica. **Queda probado (b).**
+:::usa altura-prob
+La probabilidad de un tramo corto es altura por ancho.
+:::
+### 3. Dar vuelta la acumulada
+Como $F$ sube, $F^{-1}(U)\le x$ pasa justo cuando $U\le F(x)$. Y un número sorteado entre 0 y 1 queda por debajo de $F(x)$ con probabilidad $F(x)$. **Queda probado (c).**
+:::nota Es lo que hace R
+Detrás de `rexp` o de `rnorm` hay números entre 0 y 1, transformados.
+:::
+### 4. De un error en vertical a uno en horizontal
+Mira la proporción de la muestra por debajo del percentil real $q_p$. Es una proporción común: su error es $\sqrt{p(1-p)/n}$. El percentil de la muestra es el valor donde esa proporción llega a $p$. Si la proporción se desvía en $\Delta$, hay que moverse en horizontal $\Delta$ entre la pendiente, que es $f(q_p)$. **Queda probado (d),** como aproximación.
+:::usa delta
+La derivada de $F^{-1}$ es uno entre la derivada de $F$.
+:::
+:::cuenta La mediana de una normal
+Con desviación 8 y 400 casos, $f(q_{0.5})=0.3989/8=0.0499$. El error es $0.025/0.0499=0.50$. El del promedio es $8/20=0.40$.
+:::
+
+## Un ejemplo resuelto
+**Una densidad que crece.** $f(x)=2x$ entre 0 y 1.
+- Acumulada: $F(x)=x^2$.
+- Mediana: $x^2=0.5$, así que $x=0.707$.
+- Entre 0.5 y 0.8: $0.64-0.25=0.39$.
+- Para simular: sortea $U$ y toma su raíz. Con $U=0.36$ sale 0.6.
+
+**Tiempos de espera.** Si llegan llamadas al azar, con 10 minutos entre una y otra en promedio, el tiempo hasta la siguiente es **exponencial**:
+$$F(x)=1-e^{-x/10}$$
+- Antes de 5 minutos: $1-e^{-0.5}=0.39$.
+- Mediana: $10\ln2=6.9$ minutos. Queda por debajo del promedio, porque unas pocas esperas son muy largas.
+
+## Problemas
+### Un tramo
+Con $F(x)=x^2$ entre 0 y 1, ¿cuál es la probabilidad de estar entre 0.2 y 0.6?
+:::respuesta 0.32
+Correcto.
+:::
+:::si 0.4
+Ese es el ancho del tramo.
+:::
+:::si 0.16
+Primero eleva cada uno y después resta.
+:::
+:::pista
+$0.36-0.04$.
+:::
+:::solución
+0.32.
+:::
+### Un percentil
+Con la misma acumulada, ¿cuál es el percentil 81?
+:::respuesta 0.9
+Correcto.
+:::
+:::si 0.656
+Eso es $F(0.81)$. Aquí conoces la altura de $F$ y buscas el valor.
+:::
+:::pista
+$x^2=0.81$.
+:::
+:::solución
+0.9.
+:::
+### Esperar más
+En las llamadas, ¿qué probabilidad hay de esperar más de 20 minutos?
+:::respuesta 0.135
+Correcto.
+:::
+:::si 0.865
+Esa es la de esperar menos.
+:::
+:::pista
+$e^{-2}$.
+:::
+:::solución
+$e^{-2}=0.135$.
+:::
+### ¿Dónde es más difícil estimar un percentil?
+En una encuesta de ingresos, ¿cuál tiene más error?
+:::opciones
+- El percentil 95 :: Correcto. Ahí la densidad es bajísima, y se divide entre ella.
+- La mediana :: La parte de arriba de la fórmula es mayor, pero hay mucha más gente cerca.
+- Todos el mismo :: Depende de cuánta gente haya cerca de cada uno.
+:::
+:::pista
+Mira lo que está en el denominador.
+:::
+:::solución
+El 95.
+:::
+### Ingresos redondeados
+En tu encuesta, la mediana del ingreso sale exactamente 1000 en la muestra y en casi todas las réplicas. ¿El error estándar es cero?
+:::pista
+¿Cómo contesta la gente cuando le preguntan cuánto gana?
+:::
+:::solución
+No. Mucha gente redondea a 1000, y la acumulada da un salto ahí. La fórmula supone una densidad que no salta. Conviene informar un intervalo construido desde la proporción, como hace `svyquantile`, y contar que hubo redondeo.
+:::
+
+## Cuándo no vale
+- **Con saltos,** la acumulada no tiene pendiente en ese punto y (b) y (d) fallan.
+- **(d) no incluye el diseño.** Con conglomerados, cambia el error de la proporción por el que ya considera el diseño.
+- **En las puntas,** con pocos casos, la aproximación es mala.
+
+## En R
+```r
+pnorm(1.96)                  # acumulada
+qnorm(0.975)                 # percentil: 1.96
+dnorm(0)                     # altura: 0.399
+sqrt(runif(5))               # cinco sorteos con densidad 2x
+
+library(survey)
+# svyquantile(~ingreso, disenio, c(0.25, 0.5, 0.75))
+```
+
+## Para el informe
+"La mediana del ingreso es de 1200 soles, con un intervalo de 95 % de 1100 a 1300 calculado a partir de la distribución acumulada ponderada."
+
+## De vuelta a Lohr
+@lohr(9.5) trata los intervalos, también los de percentiles.
+
+<a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials" target="_blank" rel="noreferrer">MIT, curso 18.05</a>, en inglés, las clases 5 y 6.
+
+## Explícalo sin mirar
+1. Qué dice $F(x)$, y qué dice su pendiente.
+1. Cómo se saca un percentil.
+1. Por qué un percentil tiene más error donde hay poca gente.

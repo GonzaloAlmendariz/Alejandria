@@ -223,6 +223,26 @@ export const CUENTAS: Record<string, Cuenta> = {
     const R = media(y) / m, e = Math.sqrt(S2(y.map((v, i) => v - R * x[i])) / x.length) / Math.abs(m);
     return { valor: num(e), dice: `Es el error estándar de la razón, que vale ${num(R)}. Supone que los grupos se eligieron al azar, con la misma probabilidad y desde una población grande.` };
   } },
+  pedacitos: { campos: [["x", "Ancho de cada tramo", "1, 1, 1, 1"], ["y", "Altura en cada tramo", "5.25, 11.25, 11.25, 5.25"]], listas: ["x", "y"], hace: (_, { x, y }) => {
+    if (!x.length || x.length !== y.length || [...x, ...y].some((v) => !Number.isFinite(v)) || x.some((v) => v <= 0)) return "Escribe la misma cantidad de anchos y de alturas, separados por comas. Los anchos deben ser mayores que cero.";
+    const T = x.reduce((a, v, i) => a + v * y[i], 0), A = x.reduce((a, v) => a + v, 0);
+    return { valor: num(T), dice: `Es la suma de altura por ancho. La altura promedio es ${num(T / A)}, en un ancho total de ${num(A)}.` };
+  } },
+  "altura-prob": { campos: [["a", "La variable va desde", "20"], ["b", "hasta", "40"], ["c", "Tu tramo va desde", "25"], ["d", "hasta", "30"]], hace: ({ a, b, c, d }) => {
+    if (!(b > a) || !(d >= c)) return "Cada tramo debe terminar después de donde empieza.";
+    const p = Math.max(0, Math.min(b, d) - Math.max(a, c)) / (b - a);
+    return { valor: num(p), dice: `Es la probabilidad, si todos los valores tienen la misma densidad. La altura es ${num(1 / (b - a))} por unidad.` };
+  } },
+  densidad: { campos: [["m", "Promedio", "20"], ["s", "Desviación", "8"], ["x", "Valor", "28"], ["n", "Muestra", "400"]], hace: ({ m, s, x, n }) => {
+    if (!(s > 0) || !Number.isFinite(x) || !Number.isFinite(m)) return "La desviación debe ser mayor que cero.";
+    const z = (x - m) / s, F = Phi(z), f = Math.exp((-z * z) / 2) / (s * Math.sqrt(2 * Math.PI));
+    return { valor: fijo(F, 3), dice: `Es la parte que queda por debajo, si la distribución es normal. La densidad ahí es ${fijo(f, 4)}.${n > 0 && F > 0.001 && F < 0.999 ? ` Como percentil, su error estándar con ${num(n)} casos es ${num(Math.sqrt((F * (1 - F)) / n) / f)}.` : ""}` };
+  } },
+  gini: { campos: [["x", "Ingresos, uno por persona", "2, 4, 6, 8"]], listas: ["x"], hace: (_, { x }) => {
+    if (x.length < 2 || x.some((v) => !Number.isFinite(v) || v < 0) || !x.some((v) => v > 0)) return "Escribe al menos dos ingresos, sin negativos, separados por comas.";
+    const o = [...x].sort((a, b) => a - b), T = o.reduce((a, v) => a + v, 0), n = o.length, G = o.reduce((a, v, i) => a + v * (2 * i + 1 - n), 0) / (n * T), k = Math.floor(n / 2);
+    return { valor: fijo(G, 3), dice: `Los ${k} de menos ingreso, de ${n}, tienen ${fijo((100 * o.slice(0, k).reduce((a, v) => a + v, 0)) / T, 1)} % del total. Con muestras chicas se corrige por n/(n − 1): ${fijo((G * n) / (n - 1), 3)}.` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);

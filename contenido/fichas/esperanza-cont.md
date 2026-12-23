@@ -1,0 +1,90 @@
+---
+en: expectation and variance of a continuous variable
+simbolos: ["∫x f(x)dx"]
+alias: [esperanza continua, varianza continua, media de una densidad, varianza de la uniforme, valor esperado con integral, promedio de una densidad]
+preguntas: ["¿Cómo se calcula el promedio de una densidad?"]
+respuesta: "La misma cuenta de siempre, valor por probabilidad, con una integral en lugar de la suma. Es el punto donde la densidad se equilibra."
+formula: 'E(X)=\int x\,f(x)\,dx'
+figura: esperanza-cont
+confunde:
+  - [esperanza, "Es la misma idea. Allá los valores se pueden contar, y aquí llenan un tramo."]
+---
+## La idea
+Corta en tramos finos. Cada tramo tiene probabilidad $f(x)\,dx$. Valor por probabilidad, y a sumar:
+$$E(X)=\int x\,f(x)\,dx$$
+$$V(X)=\int(x-\mu)^2f(x)\,dx=E(X^2)-\mu^2$$
+
+Todo lo que valía con sumas sigue valiendo: $E(aX+bY)=aE(X)+bE(Y)$ y $V(aX)=a^2V(X)$, porque las integrales también se separan.
+
+**La uniforme entre $a$ y $b$** se usa todo el tiempo:
+$$E(X)=\frac{a+b}2,\qquad V(X)=\frac{(b-a)^2}{12}$$
+
+## Demostración
+### La varianza de una uniforme
+Mide desde el centro y llama $w=b-a$. La densidad es $1/w$ entre $-w/2$ y $w/2$. El promedio es 0, por simetría. Entonces
+$$V=\int_{-w/2}^{w/2}\frac{x^2}w\,dx=\frac1w\cdot\frac{2}{3}\Bigl(\frac w2\Bigr)^3=\frac{w^2}{12}$$
+**Queda probado.**
+:::usa pedacitos
+La antiderivada de $x^2$ es $x^3/3$.
+:::
+### La varianza, en dos pedazos
+$\int(x-\mu)^2f=\int x^2f-2\mu\int xf+\mu^2\int f=E(X^2)-2\mu^2+\mu^2$. **Queda probado.**
+
+## Un ejemplo resuelto
+**Una densidad que crece:** $f(x)=2x$ entre 0 y 1.
+1. $E(X)=\int_0^12x^2\,dx=\tfrac23$.
+1. $E(X^2)=\int_0^12x^3\,dx=\tfrac12$.
+1. $V(X)=\tfrac12-\tfrac49=\tfrac1{18}=0.056$.
+
+La mediana es 0.707 y el promedio, 0.667. La cola de la izquierda jala al promedio.
+
+**Entrevistas entre 20 y 40 minutos:** promedio de 30 y varianza de $400/12=33.3$. La desviación es de 5.8 minutos.
+
+**El redondeo.** Si anotas edades en años cumplidos, el error de redondeo es casi uniforme en un tramo de 1 año. Agrega una varianza de $1/12=0.083$, casi nada.
+
+## Problemas
+### Otra densidad
+$f(x)=3x^2$ entre 0 y 1. ¿Cuánto vale $E(X)$?
+:::respuesta 0.75
+Correcto.
+:::
+:::si 1
+Ese es el total. Falta multiplicar por $x$.
+:::
+:::pista
+$\int_0^13x^3\,dx$.
+:::
+:::solución
+$3/4$.
+:::
+### Una espera
+El bus pasa cada 15 minutos y llegas en un momento cualquiera. ¿Cuál es la desviación estándar de tu espera?
+:::respuesta 4.33 0.02
+Correcto.
+:::
+:::si 18.75
+Esa es la varianza.
+:::
+:::si 7.5
+Ese es el promedio.
+:::
+:::pista
+$15/\sqrt{12}$.
+:::
+:::solución
+4.33 minutos.
+:::
+
+## Cuándo no vale
+- **Hay densidades sin promedio.** Con Pareto y $\alpha\le1$, la integral crece sin parar. Con $\alpha\le2$ no hay varianza, y el error estándar de una muestra engaña.
+- **El promedio puede caer donde no hay nadie,** si la densidad tiene dos cerros.
+
+## En R
+```r
+f <- function(x) 2 * x
+integrate(function(x) x * f(x), 0, 1)             # 0.667
+integrate(function(x) (x - 2/3)^2 * f(x), 0, 1)   # 0.0556
+```
+
+## Dónde leerlo
+<a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials" target="_blank" rel="noreferrer">MIT, curso 18.05</a>, en inglés, la clase 6, y @lohr(A.2).
