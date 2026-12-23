@@ -4,26 +4,53 @@ simbolos: ["SCE(a, b)"]
 alias: [mínimos cuadrados con derivadas, dos mandos, tazón, superficie de error, suma de cuadrados del error, descenso por gradiente, gradient descent]
 preguntas: ["¿Cómo salen los coeficientes de una regresión con derivadas?"]
 respuesta: "Cada recta es un punto en un mapa, y su altura es la suma de errores al cuadrado. El fondo del valle es la recta de mínimos cuadrados."
-formula: '\frac{\partial\,\text{SCE}}{\partial a}=0,\quad\frac{\partial\,\text{SCE}}{\partial b}=0'
+formula: |
+  $$\n{1}{\frac{\partial\,\text{SCE}}{\partial a}}=0\qquad\n{2}{\frac{\partial\,\text{SCE}}{\partial b}}=\n{3}{0}$$
+  1 arriba | subir o bajar la recta ya no mejora
+  2 abajo | inclinarla tampoco
+  3 arriba | plano en las dos direcciones: estás en el fondo
 figura: dos-mandos
 confunde:
   - [proyeccion, "Es la misma respuesta por otro camino. Allá sale de un ángulo recto, y aquí de dos pendientes iguales a cero."]
 ---
 ## La idea
 La recta $a+bx$ tiene dos mandos. Para cada par $(a,b)$ hay una suma de errores al cuadrado:
-$$\text{SCE}(a,b)=\sum(y_i-a-bx_i)^2$$
+:::anota
+$$\text{SCE}(\n{1}{a},\n{2}{b})=\sum(\n{3}{y_i}-\n{4}{a-bx_i})^2$$
+1 arriba | la altura de la recta
+2 abajo | su inclinación
+3 arriba | lo que gastó ese hogar
+4 abajo | menos lo que decía la recta
+lee | suma, hogar por hogar, el cuadrado de lo que falló la recta.
+:::
 Vista como altura, es un tazón. En el fondo, la superficie es plana en las dos direcciones, así que las dos derivadas parciales son cero:
-$$\frac{\partial\,\text{SCE}}{\partial a}=-2\sum(y_i-a-bx_i)=0$$
-$$\frac{\partial\,\text{SCE}}{\partial b}=-2\sum x_i(y_i-a-bx_i)=0$$
+:::anota
+$$\begin{aligned}\frac{\partial\,\text{SCE}}{\partial a}&=-2\n{1}{\sum(y_i-a-bx_i)}=0\\[20pt]\frac{\partial\,\text{SCE}}{\partial b}&=-2\n{2}{\sum x_i(y_i-a-bx_i)}=0\end{aligned}$$
+1 derecha | lo que falla por arriba y por abajo se compensa
+2 derecha | y lo que falla no depende de $x$
+:::
 
-La primera dice que los residuos suman cero. La segunda, que no quedan relacionados con $x$. Son los dos ángulos rectos de la [[proyeccion|proyección]].
+Son los dos ángulos rectos de la [[proyeccion|proyección]].
 
-**Despejar.** La primera da $a=\bar y-b\bar x$. Al ponerla en la segunda, queda $b=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}$.
+**Despejar.** La primera da $a=\bar y-b\bar x$. Al ponerla en la segunda:
+:::anota
+$$b=\frac{\n{1}{\sum(x_i-\bar x)(y_i-\bar y)}}{\n{2}{\sum(x_i-\bar x)^2}}$$
+1 arriba | cuánto suben juntas
+2 abajo | cuánto se mueve $x$ sola
+:::
 
 **Que sea el fondo** y no una cima se ve sin derivar: cualquier otra recta suma lo mismo más un cuadrado.
 
 ## Un ejemplo resuelto
 Hogares de 1, 2 y 3 personas, y gastos de 6, 6 y 12.
+
+La primera ecuación, con los números puestos:
+:::anota
+$$\n{1}{24}-\n{2}{3}a-\n{3}{6}b=0$$
+1 arriba | gastos sumados: $6+6+12$
+2 abajo | tres hogares
+3 arriba | personas sumadas: $1+2+3$
+:::
 
 1. **Respecto de $a$:** $24-3a-6b=0$.
 1. **Respecto de $b$:** $54-6a-14b=0$.
@@ -47,7 +74,12 @@ Los residuos por $x$ dan $2-4+0=-2$, y se multiplica por $-2$.
 $-2\,(2\cdot1-2\cdot2+0\cdot3)$.
 :::
 :::solución
-$-2\cdot(-2)=4$.
+:::anota
+$$-2\,(\n{1}{2\cdot1}\n{2}{-2\cdot2}+\n{3}{0\cdot3})=-2\cdot(-2)=4$$
+1 arriba | el hogar de 1 persona quedó 2 arriba
+2 abajo | el de 2 personas, 2 abajo
+3 arriba | el de 3 personas cayó justo en la recta
+:::
 :::
 ### Dado el mejor a
 En tus datos, $\bar x=10$, $\bar y=50$ y $b=3$. ¿Cuánto vale $a$?

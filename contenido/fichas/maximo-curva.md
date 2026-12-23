@@ -4,7 +4,11 @@ simbolos: ["ℓ(θ)", "U(θ)"]
 alias: [máxima verosimilitud, maximum likelihood, mle, emv, log verosimilitud, loglikelihood, función puntaje, score, newton raphson, iteraciones, no converge, algoritmo no convergió, fisher scoring]
 preguntas: ["¿Cómo encuentra R los coeficientes de una logística?", "¿Qué quiere decir que el modelo no convergió?"]
 respuesta: "La verosimilitud es un cerro. Se toma su logaritmo, se busca donde la pendiente es cero y, si no hay fórmula, se llega paso a paso."
-formula: "\\ell'(\\hat\\theta)=0"
+formula: |
+  $$\n{1}{\ell'}(\n{2}{\hat\theta})=\n{3}{0}$$
+  1 arriba | la pendiente del cerro
+  2 abajo | tu estimación: el punto donde está la cumbre
+  3 arriba | en la cumbre ya no se sube
 figura: maximo-curva
 calculadora: maximo-curva
 apuesta:
@@ -22,10 +26,25 @@ confunde:
 - $\hat\theta$ | **El estimador de máxima verosimilitud,** la cumbre. | $0.7$
 - $\theta_0$ | **El valor real.** |
 
+:::anota
+$$\ell(p)=\n{1}{7}\,\n{2}{\ln p}+\n{3}{3}\,\n{4}{\ln(1-p)}$$
+1 arriba | hogares que dijeron que sí
+2 abajo | lo creíble que es un sí, si la proporción fuera $p$
+3 arriba | hogares que dijeron que no
+4 abajo | lo creíble que es un no
+:::
+
 ## Definición y supuestos
 Con $n$ observaciones independientes,
-$$\ell(\theta)=\sum_{i=1}^n\ln f(y_i\mid\theta)$$
-donde $f$ es la probabilidad de cada dato, o su densidad. El **estimador de máxima verosimilitud** es el $\theta$ que la hace más grande.
+:::anota
+$$\ell(\theta)=\n{1}{\sum_{i=1}^n}\n{2}{\ln}\,f(\n{3}{y_i}\mid\n{4}{\theta})$$
+1 abajo | suma lo que aporta cada persona
+2 arriba | el logaritmo, para sumar en vez de multiplicar
+3 abajo | lo que contestó la persona número $i$
+4 arriba | si el valor real fuera este
+lee | qué tan bien explica un valor todo lo que contestó la gente.
+:::
+Aquí $f$ es la probabilidad de cada dato, o su densidad. El **estimador de máxima verosimilitud** es el $\theta$ que la hace más grande.
 
 El logaritmo no mueve la cumbre, porque siempre sube. Y cambia un producto por una suma, que es fácil de derivar.
 
@@ -38,15 +57,31 @@ Supuestos:
 ### a. Dos cumbres conocidas
 Para síes y noes, $\hat p=k/n$. Para datos normales, la cumbre en $\mu$ es $\bar y$: la misma de mínimos cuadrados.
 ### b. En el valor real, la pendiente promedia cero
-$$E\bigl[U(\theta_0)\bigr]=0$$
+:::anota
+$$\n{1}{E}\bigl[\n{2}{U}(\n{3}{\theta_0})\bigr]=0$$
+1 arriba | en promedio, sobre todas las muestras
+2 abajo | la pendiente del cerro
+3 arriba | parado en el valor real; el cero chiquito lo señala
+:::
 ### c. El paso de Newton
 Desde un valor $\theta$, la cumbre de la parábola que imita a $\ell$ está en
-$$\theta-\frac{\ell'(\theta)}{\ell''(\theta)}$$
+:::anota
+$$\n{1}{\theta}-\frac{\n{2}{\ell'(\theta)}}{\n{3}{\ell''(\theta)}}$$
+1 arriba | donde estás parado
+2 arriba | qué tan empinado está
+3 abajo | cuánto dobla: es negativo, y por eso subes
+:::
 
 ## Demostración
 ### 1. Síes y noes
 $\ell(p)=k\ln p+(n-k)\ln(1-p)$. Deriva e iguala a cero:
-$$\frac kp-\frac{n-k}{1-p}=0\ \Rightarrow\ k(1-p)=(n-k)p\ \Rightarrow\ p=\frac kn$$
+:::anota
+$$\begin{aligned}\n{1}{\frac kp}-\n{2}{\frac{n-k}{1-p}}&=0\\[16pt]\n{3}{k(1-p)}&=(n-k)p\\[16pt]p&=\n{4}{\frac kn}\end{aligned}$$
+1 arriba | los síes empujan $p$ hacia arriba
+2 derecha | los noes, hacia abajo
+3 derecha | al multiplicar, $kp$ aparece a los dos lados y se va
+4 derecha | síes entre encuestas
+:::
 La segunda derivada, $-\tfrac k{p^2}-\tfrac{n-k}{(1-p)^2}$, es negativa: es una cumbre.
 :::usa minimo
 Pendiente cero y curvatura de un solo signo.
@@ -55,26 +90,51 @@ Pendiente cero y curvatura de un solo signo.
 El logaritmo de la densidad normal es una constante menos $\tfrac{(y_i-\mu)^2}{2\sigma^2}$. Sumar y maximizar es lo mismo que minimizar $\sum(y_i-\mu)^2$. Eso da $\bar y$. **Queda probado (a).**
 ### 3. La pendiente promedio
 Para un dato, las probabilidades suman 1 con cualquier $\theta$: $\sum_yf(y\mid\theta)=1$. Deriva los dos lados: $\sum_yf'(y\mid\theta)=0$. Como $(\ln f)'=f'/f$,
-$$E\Bigl[\frac{f'}f\Bigr]=\sum_y\frac{f'(y\mid\theta_0)}{f(y\mid\theta_0)}\,f(y\mid\theta_0)=0$$
+:::anota
+$$E\Bigl[\frac{f'}f\Bigr]=\sum_y\frac{\n{1}{f'(y\mid\theta_0)}}{\n{2}{f(y\mid\theta_0)}}\,\n{2}{f(y\mid\theta_0)}=0$$
+1 arriba | solo queda esto, y ya sabes que suma cero
+2 abajo | una divide y la otra multiplica: se van
+:::
 Con $n$ datos se suman $n$ ceros. **Queda probado (b).**
 :::cuenta Un solo sí o no
 La pendiente es $1/p$ si sale sí, y $-1/(1-p)$ si sale no. En promedio, $p\cdot\tfrac1p-(1-p)\cdot\tfrac1{1-p}=0$.
 :::
 ### 4. Subir con parábolas
-Cerca de $\theta$, $\ell(\theta+h)\approx\ell+\ell'h+\tfrac12\ell''h^2$. La derivada respecto de $h$ es $\ell'+\ell''h$. Vale cero en $h=-\ell'/\ell''$. **Queda probado (c).**
+Cerca de $\theta$, el cerro se parece a una parábola:
+:::anota
+$$\ell(\theta+h)\approx\n{1}{\ell}+\n{2}{\ell'}h+\n{3}{\tfrac12\ell''}h^2$$
+1 arriba | la altura donde estás
+2 abajo | la pendiente ahí
+3 arriba | lo que dobla
+:::
+La derivada respecto de $h$ es $\ell'+\ell''h$. Vale cero en $h=-\ell'/\ell''$. **Queda probado (c).**
 :::usa taylor
 La parábola que copia altura, pendiente y curvatura.
 :::
 
 ## Un ejemplo resuelto
 Siete de diez hogares usan un comedor popular. Una logística trabaja con el logit, $\theta=\ln\tfrac p{1-p}$. En esa escala,
-$$\ell'(\theta)=k-np,\qquad\ell''(\theta)=-np(1-p)$$
+:::anota
+$$\ell'(\theta)=\n{1}{k}-\n{2}{np}\qquad\ell''(\theta)=-\n{3}{np(1-p)}$$
+1 arriba | los síes que viste
+2 abajo | los síes que esperabas con ese $p$
+3 abajo | cuánto dobla el cerro
+:::
 
 | Paso | $\theta$ | $p$ | Pendiente | Curvatura | Avanza |
 |---|---|---|---|---|---|
 | 0 | 0 | 0.500 | 2.000 | −2.500 | 0.800 |
 | 1 | 0.800 | 0.690 | 0.100 | −2.139 | 0.047 |
 | 2 | 0.847 | 0.700 | 0.001 | −2.100 | 0.0004 |
+
+El primer paso, parado en $p=0.5$:
+:::anota
+$$\n{1}{0}+\frac{\n{2}{7-5}}{\n{3}{2.5}}=\n{4}{0.8}$$
+1 abajo | donde empiezas
+2 arriba | viste 7 síes y esperabas 5
+3 abajo | $10\cdot0.5\cdot0.5$
+4 arriba | el siguiente $\theta$
+:::
 
 En dos pasos llega a $\ln(7/3)=0.847$, que es $p=0.7$. Aquí ya se sabía la respuesta. Con cinco variables no se sabe, y la receta es la misma, con matrices.
 
@@ -105,7 +165,11 @@ Esa es la pendiente en la escala del logit.
 $7/0.5-3/0.5$.
 :::
 :::solución
-$14-6=8$.
+:::anota
+$$\n{1}{\frac7{0.5}}-\n{2}{\frac3{0.5}}=14-6=8$$
+1 arriba | los siete síes empujan a subir
+2 abajo | los tres noes, a bajar
+:::
 :::
 ### Un paso
 Con $\ell'=6$ y $\ell''=-20$ en $\theta=1$, ¿adónde manda Newton?

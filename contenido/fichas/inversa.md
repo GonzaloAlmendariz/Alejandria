@@ -5,7 +5,7 @@ alias: [matriz inversa, inversa, inverse, solve, factor de inflación de varianz
 preguntas: ["¿Qué es la inversa de una matriz?", "¿Qué es el VIF?"]
 respuesta: "La matriz que deshace lo que hizo otra. Existe solo si nada quedó aplastado. Si casi se aplasta, sus números son enormes."
 formula: |
-  $$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{\n{1}{-1}}=\frac1{\n{2}{ad-bc}}\begin{pmatrix}\n{3}{d}&-b\\-c&\n{3}{a}\end{pmatrix}$$
+  $$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{\n{1}{-1}}=\frac1{\n{2}{ad-bc}}\begin{pmatrix}\n{3}{d}&-b\\[14pt]-c&\n{3}{a}\end{pmatrix}$$
   1 arriba | no es una potencia: quiere decir deshacer
   2 abajo | el área: si es cero, no hay inversa
   3 arriba | cambian de lugar

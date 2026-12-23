@@ -4,7 +4,12 @@ simbolos: ["α", "r"]
 alias: [confiabilidad, alfa de Cronbach, alpha, cronbach, error de medición, atenuación, attenuation, spearman-brown, consistencia interna, test-retest, medir con ruido]
 preguntas: ["¿Qué mide el alfa de Cronbach?", "¿Cuántas preguntas necesita una escala?", "¿Por qué mis correlaciones salen tan bajas?"]
 respuesta: "Es la parte de la variación de tu medida que es señal y no ruido. Con poca fiabilidad, las relaciones se ven más débiles de lo que son."
-formula: 'r=\frac{V(T)}{V(T)+V(E)}'
+formula: |
+  $$\n{1}{r}=\frac{\n{2}{V(T)}}{\n{3}{V(T)+V(E)}}$$
+  1 arriba | entre 0 y 1: qué parte es señal
+  2 arriba | lo que de verdad distingue a las personas
+  3 abajo | todo lo que varían las respuestas: verdad más ruido
+  lee | de todo lo que cambian las respuestas, qué parte es verdad.
 figura: fiabilidad
 calculadora: fiabilidad
 apuesta:
@@ -16,6 +21,13 @@ confunde:
   - [icc, "La cuenta es la misma: preguntas dentro de una persona, en vez de vecinos dentro de una manzana."]
 ---
 ## Notación
+:::anota
+$$\n{1}{X}=\n{2}{T}+\n{3}{E}$$
+1 arriba | lo que contesta
+2 abajo | lo que es de verdad
+3 arriba | el ruido de ese día
+:::
+
 - $T$ | **El valor verdadero** de la persona en lo que mides. Nunca se ve. | varianza $4$
 - $E$ | **El ruido de una medición:** el día, el ánimo, una distracción. | varianza $6$
 - $X=T+E$ | **Lo que contesta.** | varianza $10$
@@ -34,15 +46,36 @@ confunde:
 
 ## Teorema
 ### a. Se ve al repetir
-$$\operatorname{Corr}(X,X')=\frac{V(T)}{V(X)}=r$$
+:::anota
+$$\operatorname{Corr}(\n{1}{X,X'})=\frac{\n{2}{V(T)}}{V(X)}=r$$
+1 abajo | la misma pregunta, hecha dos veces
+2 arriba | lo único que se repite
+:::
+
 ### b. El ruido debilita las relaciones
-$$\operatorname{Corr}(X,Y)=\operatorname{Corr}(T_x,T_y)\,\sqrt{r_xr_y}$$
+:::anota
+$$\begin{aligned}\;\n{1}{\operatorname{Corr}(X,Y)}&=\,\n{2}{\operatorname{Corr}(T_x,T_y)}\\[6pt]&\quad\cdot\n{3}{\sqrt{r_xr_y}}\end{aligned}$$
+1 arriba | la que ves en tu tabla
+2 arriba | la de verdad, sin ruido
+3 abajo | menor que 1: encoge
+:::
+
 ### c. Promediar $k$ preguntas
-$$r_k=\frac{k\,r}{1+(k-1)\,r}$$
+:::anota
+$$r_k=\frac{\n{1}{k\,r}}{1+\n{2}{(k-1)\,r}}$$
+1 arriba | más preguntas, más señal
+2 abajo | el freno: nunca pasa de 1
+:::
 
 ## Demostración
 ### 1. Solo la parte verdadera covaría
-$\operatorname{Cov}(T+E,\,T+E')=V(T)+\operatorname{Cov}(T,E')+\operatorname{Cov}(E,T)+\operatorname{Cov}(E,E')$. Los tres últimos son cero. Divide entre $V(X)$, que es la varianza de las dos. **Queda probado (a).**
+:::anota
+$$\begin{aligned}\operatorname{Cov}(X,X')&=\,\n{1}{\operatorname{Cov}(T,T)}+\operatorname{Cov}(T,E')\\[6pt]&\quad+\,\n{2}{\operatorname{Cov}(E,T)+\operatorname{Cov}(E,E')}\end{aligned}$$
+1 arriba | lo verdadero consigo mismo: es $V(T)$
+2 abajo | cero, igual que la de arriba: el ruido no sigue a nada
+:::
+
+Queda $V(T)$. Divide entre $V(X)$, que es la varianza de las dos. **Queda probado (a).**
 :::usa covarianza
 La covarianza se reparte entre los sumandos.
 :::
@@ -50,15 +83,26 @@ La covarianza se reparte entre los sumandos.
 $T$ no se ve, pero la correlación entre dos mediciones sí.
 :::
 ### 2. Con dos variables
-Igual que antes, $\operatorname{Cov}(X,Y)=\operatorname{Cov}(T_x,T_y)$. Lo que cambia es el denominador. Como $V(X)=V(T_x)/r_x$,
-$$\operatorname{Corr}(X,Y)=\frac{\operatorname{Cov}(T_x,T_y)}{\sqrt{V(T_x)V(T_y)}}\sqrt{r_xr_y}$$
+Igual que antes, $\operatorname{Cov}(X,Y)=\operatorname{Cov}(T_x,T_y)$. Lo que cambia es el denominador:
+:::anota
+$$\operatorname{Corr}(X,Y)=\n{1}{\frac{\operatorname{Cov}(T_x,T_y)}{\sqrt{V(T_x)V(T_y)}}}\;\n{2}{\sqrt{r_xr_y}}$$
+1 arriba | la correlación de verdad
+2 abajo | sale de $V(X)=V(T_x)/r_x$, una vez por variable
+:::
+
 **Queda probado (b).**
 :::cuenta La apuesta
 $0.60\cdot\sqrt{0.25}=0.30$.
 :::
 ### 3. El promedio de $k$ preguntas
 La parte verdadera no cambia: su varianza sigue siendo $V(T)$. El ruido promedia y su varianza queda en $V(E)/k$. Con $V(X)=1$, $V(T)=r$ y $V(E)=1-r$:
-$$r_k=\frac r{r+\frac{1-r}k}=\frac{kr}{1+(k-1)r}$$
+:::anota
+$$r_k=\frac{\n{1}{r}}{r+\n{2}{\frac{1-r}k}}=\n{3}{\frac{kr}{1+(k-1)r}}$$
+1 arriba | lo verdadero no cambia
+2 abajo | el ruido se reparte entre las $k$ preguntas
+3 arriba | lo mismo, multiplicado por $k$ arriba y abajo
+:::
+
 **Queda probado (c).**
 :::usa error-estandar
 Promediar $k$ ruidos independientes divide la varianza entre $k$.
@@ -69,10 +113,22 @@ $1+(k-1)r$ es el efecto de diseño. Allá el parecido estorbaba, porque querías
 
 ## Un ejemplo resuelto
 Cuatro preguntas sobre confianza en la policía tienen correlación de 0.40 entre sí.
-$$r_4=\frac{4\cdot0.40}{1+3\cdot0.40}=\frac{1.6}{2.2}=0.73$$
+
+:::anota
+$$r_4=\frac{\n{1}{4}\cdot0.40}{1+\n{2}{3}\cdot0.40}=\frac{1.6}{2.2}=\n{3}{0.73}$$
+1 arriba | cuatro preguntas
+2 abajo | las otras tres
+3 arriba | de 0.40 a 0.73 solo por promediar
+:::
 
 **El alfa de Cronbach** llega al mismo número desde las varianzas:
-$$\alpha=\frac k{k-1}\Bigl(1-\frac{\sum_jV(X_j)}{V(\sum_jX_j)}\Bigr)$$
+:::anota
+$$\alpha=\n{1}{\frac k{k-1}}\Bigl(1-\frac{\n{2}{\sum_jV(X_j)}}{\n{3}{V(\sum_jX_j)}}\Bigr)$$
+1 abajo | un ajuste: con cuatro preguntas, $4/3$
+2 arriba | cada pregunta por su lado
+3 abajo | la suma: varía más si las preguntas van juntas
+:::
+
 Con cuatro preguntas de varianza 1, la suma tiene varianza $4+12\cdot0.40=8.8$, y $\alpha=\tfrac43(1-\tfrac4{8.8})=0.73$. Cuando las preguntas no son paralelas, alfa queda por debajo de la fiabilidad o igual, siempre que los ruidos no se relacionen. Eso se enuncia sin demostrar.
 
 :::nota Qué valor es bueno
@@ -123,7 +179,13 @@ Dividiste entre el producto. Va su raíz.
 $0.28/\sqrt{0.56}$.
 :::
 :::solución
-$0.28/0.748=0.374$. Úsalo para entender el tamaño del problema. Como estimación tiene más error del que parece.
+:::anota
+$$\frac{\n{1}{0.28}}{\n{2}{\sqrt{0.70\cdot0.80}}}=\frac{0.28}{0.748}=0.374$$
+1 arriba | la que viste
+2 abajo | cuánto la encogió el ruido
+:::
+
+Úsalo para entender el tamaño del problema. Como estimación tiene más error del que parece.
 :::
 ### ¿Qué revisar?
 Alfa sale 0.15 en una escala de cinco preguntas. Cuatro están escritas en positivo ("confío en...") y una en negativo ("desconfío de..."). ¿Qué haces primero?
@@ -144,7 +206,13 @@ En una recta que predice $Y$ con $X=T+E$, la pendiente es $\operatorname{Cov}(X,
 Reemplaza $\operatorname{Cov}(X,Y)=\operatorname{Cov}(T,Y)$.
 :::
 :::solución
-$\dfrac{\operatorname{Cov}(T,Y)}{V(X)}=\dfrac{\operatorname{Cov}(T,Y)}{V(T)}\cdot\dfrac{V(T)}{V(X)}=\beta\,r$. Se achica hacia cero. Si el ruido está solo en $Y$, el numerador y el denominador no cambian: la pendiente queda igual y solo crece su error estándar.
+:::anota
+$$\frac{\operatorname{Cov}(T,Y)}{V(X)}=\n{1}{\frac{\operatorname{Cov}(T,Y)}{V(T)}}\cdot\n{2}{\frac{V(T)}{V(X)}}=\beta\,r$$
+1 arriba | la pendiente de verdad
+2 abajo | la fiabilidad de $X$
+:::
+
+Se achica hacia cero. Si el ruido está solo en $Y$, el numerador y el denominador no cambian: la pendiente queda igual y solo crece su error estándar.
 :::
 
 ## Cuándo no vale
@@ -166,7 +234,11 @@ V <- matrix(.4, 4, 4); diag(V) <- 1
 ```
 
 ## Para el informe
-"El índice promedia cuatro preguntas de 1 a 5 (alfa de Cronbach = 0.73). Una pregunta se invirtió antes de promediar."
+:::anota
+"El índice promedia cuatro preguntas de 1 a 5 ({1:alfa de Cronbach = 0.73}). {2:Una pregunta se invirtió} antes de promediar."
+1 arriba | van juntas; no dice qué miden
+2 abajo | estaba escrita al revés
+:::
 
 ## Dónde leerlo
 @lohr(16.3) trata el error de medición en encuestas.

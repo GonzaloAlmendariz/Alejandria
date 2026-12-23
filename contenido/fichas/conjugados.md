@@ -4,42 +4,74 @@ simbolos: ["Beta(a, b)"]
 alias: [bayes completo, estimación bayesiana, intervalo creíble, intervalo bayesiano, distribución a priori, a priori, previa, posterior, prior, beta binomial, distribución beta, credible interval, conjugadas]
 preguntas: ["¿Cómo combino una encuesta anterior con una nueva?", "¿Qué es un intervalo creíble?"]
 respuesta: "Lo que creías antes se escribe como si fueran encuestas ya hechas. Se suman a las nuevas, y el resultado es una distribución para el valor real."
-formula: '\text{Beta}(a,b)\ \to\ \text{Beta}(a+k,\ b+n-k)'
+formula: |
+  $$\text{Beta}(\n{1}{a},\n{2}{b})\ \to\ \text{Beta}(a+\n{3}{k},\ b+\n{4}{n-k})$$
+  1 arriba | síes que ya contabas
+  2 abajo | noes que ya contabas
+  3 arriba | síes nuevos
+  4 abajo | noes nuevos
 figura: conjugados
 confunde:
   - [intervalo, "Uno de confianza habla de la receta: acierta 95 de cada 100 veces. Uno creíble habla del valor, si aceptas lo que supusiste."]
 ---
 ## La idea
 El teorema de Bayes, para un valor que puede ser cualquiera entre 0 y 1:
-$$\underbrace{f(p\mid\text{datos})}_{\text{después}}\ \propto\ \underbrace{L(p)}_{\text{datos}}\cdot\underbrace{f(p)}_{\text{antes}}$$
-$\propto$ quiere decir "proporcional a". La constante se arregla al final, para que el área sea 1.
+:::anota
+$$\n{1}{f(p\mid\text{datos})}\ \n{2}{\propto}\ \n{3}{L(p)}\cdot\n{4}{f(p)}$$
+1 arriba | lo que crees después de la encuesta
+2 abajo | "en proporción a": al final se ajusta el área a 1
+3 arriba | lo que dice la encuesta
+4 abajo | lo que creías antes
+lee | lo que crees después sale de multiplicar lo que creías por lo que viste.
+:::
 
 La **distribución beta** sirve para escribir lo que crees de una proporción:
-$$f(p)\propto p^{a-1}(1-p)^{b-1}$$
-Su promedio es $\dfrac a{a+b}$. Se lee como si ya hubieras visto $a$ síes y $b$ noes. Beta(1, 1) es plana: no prefiere ningún valor.
+:::anota
+$$f(p)\propto\n{1}{p^{a-1}}\n{2}{(1-p)^{b-1}}$$
+1 arriba | más síes la empujan a la derecha
+2 abajo | más noes, a la izquierda
+:::
+Su promedio es $\dfrac a{a+b}$, como si ya hubieras visto $a$ síes y $b$ noes. Beta(1, 1) es plana: no prefiere ningún valor.
 
 Se llama **conjugada** porque antes y después tienen la misma forma. Solo cambian los números.
 
 ## Demostración
 ### Sumar encuestas
 Viste $k$ síes de $n$:
-$$p^k(1-p)^{n-k}\cdot p^{a-1}(1-p)^{b-1}=p^{a+k-1}(1-p)^{b+n-k-1}$$
+:::anota
+$$\n{1}{p^k(1-p)^{n-k}}\cdot\n{2}{p^{a-1}(1-p)^{b-1}}=p^{\n{3}{a+k-1}}(1-p)^{b+n-k-1}$$
+1 arriba | los datos
+2 abajo | lo que creías
+3 arriba | misma base: los exponentes se suman
+:::
 Es la forma de una Beta$(a+k,\,b+n-k)$. Dos densidades proporcionales, las dos con área 1, son la misma. **Queda probado.**
 :::usa verosimilitud
 La verosimilitud de $k$ síes de $n$ es $p^k(1-p)^{n-k}$.
 :::
 ### Queda entre las dos
-$$\frac{a+k}{a+b+n}=\frac{a+b}{a+b+n}\cdot\frac a{a+b}+\frac n{a+b+n}\cdot\frac kn$$
-El promedio de después es un promedio con pesos entre lo que creías y lo que viste. Cada parte pesa según sus encuestas. **Queda probado.**
+:::anota
+$$\frac{a+k}{a+b+n}=\n{1}{\frac{a+b}{a+b+n}}\cdot\n{2}{\frac a{a+b}}+\n{3}{\frac n{a+b+n}}\cdot\n{4}{\frac kn}$$
+1 arriba | qué parte de las encuestas es vieja
+2 abajo | lo que creías
+3 arriba | qué parte es nueva
+4 abajo | lo que viste
+:::
+Es un promedio, y cada parte pesa según sus encuestas. **Queda probado.**
 
 ## Un ejemplo resuelto
 Una encuesta anterior dio 30 %. Como pasó un año, decides que valga por 50 entrevistas: Beta(15, 35). Ahora haces 150 y 60 dicen que sí, 40 %.
 1. **Después:** Beta(75, 125).
-1. **Promedio:** $75/200=0.375$. Es $\tfrac14\cdot0.30+\tfrac34\cdot0.40$.
+1. **Promedio:** $75/200=0.375$.
 1. **Intervalo creíble de 95 %:** de 0.309 a 0.443.
 1. **Probabilidad de que sea más de 35 %:** 0.77.
 
-La última frase no se puede decir con un intervalo de confianza. El precio es que depende de esas 50 entrevistas que decidiste.
+:::anota
+$$0.375=\n{1}{\tfrac14}\cdot0.30+\n{2}{\tfrac34}\cdot0.40$$
+1 arriba | 50 de las 200 entrevistas son viejas
+2 abajo | 150 son nuevas, y mandan
+:::
+
+La probabilidad de pasar de 35 % no se puede decir con un intervalo de confianza. El precio es que depende de esas 50 entrevistas que decidiste.
 
 **Sin preferencias,** con Beta(1, 1): Beta(61, 91), con promedio de 0.401 e intervalo de 0.325 a 0.480. Casi igual que el de confianza, que va de 0.322 a 0.478.
 
@@ -59,7 +91,11 @@ Promediaste 0.4 y 0.6 por igual. Pesan 10 y 20.
 Beta(16, 14).
 :::
 :::solución
-$16/30=0.533$.
+:::anota
+$$\frac{\n{1}{4+12}}{\n{2}{10+20}}=\frac{16}{30}=0.533$$
+1 arriba | síes de antes y de ahora
+2 abajo | todas las encuestas, de antes y de ahora
+:::
 :::
 ### Cuánto pesa
 Con Beta(10, 10) y 180 encuestas nuevas, ¿qué porcentaje pesa lo que creías antes?
@@ -103,7 +139,11 @@ pbeta(0.35, a, b, lower.tail = FALSE)  # 0.77
 ```
 
 ## Para el informe
-"Se combinó la encuesta con la medición anterior, a la que se le dio un peso de 50 entrevistas. La proporción estimada es de 37.5 % (intervalo creíble de 95 %: 30.9 a 44.3). Sin usar la medición anterior sería de 40.1 %."
+:::anota
+"Con {1:un peso de 50 entrevistas} para la medición anterior, la proporción estimada es de 37.5 % (intervalo creíble de 95 %: 30.9 a 44.3). {2:Sin usarla sería de 40.1 %.}"
+1 arriba | lo decidiste tú: hay que decirlo
+2 abajo | así se ve cuánto pesó esa decisión
+:::
 
 ## Dónde leerlo
 <a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials" target="_blank" rel="noreferrer">MIT, curso 18.05</a>, en inglés, las clases de Bayes y distribuciones conjugadas.

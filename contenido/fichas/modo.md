@@ -4,7 +4,12 @@ simbolos: ["ρ"]
 alias: [modo de encuesta, efecto del encuestador, encuestador, encuesta telefónica, encuesta web, presencial, CATI, CAPI, CAWI, autoaplicada, interviewer effect, mode effect, carga por encuestador]
 preguntas: ["¿Puedo comparar una encuesta presencial con una por internet?", "¿Cuántas entrevistas le doy a cada encuestador?"]
 respuesta: "La misma pregunta da respuestas distintas según quién la haga y por qué medio. El encuestador agrega varianza y el modo suele agregar sesgo."
-formula: '\text{deff}_{\text{enc}}=1+(m-1)\,\rho_e'
+formula: |
+  $$\n{1}{\text{deff}_{\text{enc}}}=1+\n{2}{(m-1)}\,\n{3}{\rho_e}$$
+  1 arriba | por cuánto se multiplica la varianza
+  2 abajo | las otras entrevistas del mismo encuestador
+  3 arriba | cuánto se parecen sus respuestas
+  lee | mientras más entrevistas junta una persona, más pesa su manera de preguntar.
 figura: modo
 calculadora: deff
 confunde:
@@ -21,7 +26,15 @@ Además, el modo cambia **quién** contesta. Si comparas una encuesta por intern
 
 ## Un ejemplo resuelto
 Dos mil entrevistas, con 50 encuestadores que hacen 40 cada uno y $\rho_e=0.03$:
-$$1+39\cdot0.03=2.17\qquad\frac{2000}{2.17}\approx922$$
+
+:::anota
+$$1+\n{1}{39}\cdot\n{2}{0.03}=2.17\qquad\frac{\n{3}{2000}}{2.17}\approx\n{4}{922}$$
+1 arriba | las otras 39 del encuestador
+2 abajo | un parecido de casi nada
+3 arriba | las que hiciste
+4 abajo | las que valen
+:::
+
 Con 100 encuestadores que hacen 20, el efecto es 1.57 y valen por 1274. Contratar y capacitar a más gente puede servir más que hacer más encuestas.
 
 ## Problemas
@@ -37,7 +50,12 @@ Falta multiplicar por los otros 149.
 $1+149\cdot0.009$.
 :::
 :::solución
-2.34. Las 1500 llamadas valen por unas 641.
+:::anota
+$$1+\n{1}{149}\cdot\n{2}{0.009}=2.34\qquad\frac{1500}{2.34}\approx\n{3}{641}$$
+1 arriba | las otras llamadas del mismo operador
+2 abajo | menos que cara a cara
+3 arriba | lo que valen las 1500
+:::
 :::
 ### ¿El cambio es real?
 En 2024 preguntaste cara a cara y 8 % dijo que consume alcohol todos los días. En 2026 pasaste a internet y sale 14 %. ¿Qué puedes concluir?
@@ -67,7 +85,11 @@ v[1] / sum(v)                         # correlación del encuestador
 ```
 
 ## Para el informe
-"Participaron 50 encuestadores, con un máximo de 40 entrevistas cada uno. Las entrevistas fueron presenciales, y las preguntas sensibles se contestaron en la tableta sin que el encuestador viera la respuesta."
+:::anota
+"Participaron 50 encuestadores, {1:con un máximo de 40 entrevistas cada uno}. Las entrevistas fueron presenciales, y {2:las preguntas sensibles se contestaron en la tableta} sin que el encuestador viera la respuesta."
+1 arriba | pone un tope al efecto del encuestador
+2 abajo | quita la vergüenza de decirlo en voz alta
+:::
 
 ## Dónde leerlo
 - @lohr(16.3) trata medición y encuestadores.

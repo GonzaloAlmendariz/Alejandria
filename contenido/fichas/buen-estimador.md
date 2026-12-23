@@ -4,7 +4,11 @@ simbolos: ["ECM(θ̂)"]
 alias: [consistencia, consistente, eficiencia, eficiente, estimador consistente, estimador eficiente, propiedades de los estimadores, consistency, efficiency, media o mediana, desigualdad de chebyshev]
 preguntas: ["¿Qué hace bueno a un estimador?", "¿Es mejor la media o la mediana?"]
 respuesta: "Que apunte bien, que tiemble poco y que mejore con más datos. Son cosas distintas: un estimador puede tener una y no las otras."
-formula: 'P\bigl(|\hat\theta-\theta|>\varepsilon\bigr)\le\frac{\text{ECM}(\hat\theta)}{\varepsilon^2}'
+formula: |
+  $$P\bigl(\n{1}{|\hat\theta-\theta|}>\n{2}{\varepsilon}\bigr)\le\frac{\n{3}{\text{ECM}(\hat\theta)}}{\varepsilon^2}$$
+  1 arriba | cuánto fallas, hacia cualquier lado
+  2 abajo | lo que estás dispuesto a tolerar; se lee "épsilon"
+  3 arriba | cuánto falla en promedio, al cuadrado
 figura: buen-estimador
 confunde:
   - [sesgo-varianza, "Allá se mide un estimador con una muestra fija. Aquí también se mira qué pasa cuando la muestra crece."]
@@ -19,6 +23,12 @@ Cuatro preguntas para cualquier receta que saque un número de una muestra:
 | ¿Mejora con más datos? | Consistente | Falla de más de $\varepsilon$ cada vez menos |
 | ¿Tiembla menos que otros? | Eficiente | La menor varianza |
 
+:::anota
+$$\text{ECM}(\hat\theta)=\n{1}{\text{sesgo}^2}+\n{2}{V(\hat\theta)}$$
+1 arriba | apunta al lugar equivocado: más gente no lo quita
+2 abajo | tiembla: baja al entrevistar a más gente
+:::
+
 **No van juntas.** Para el promedio de una población:
 - **La primera persona que contesta** es insesgada, y no es consistente: entrevistar a mil más no la cambia.
 - **$\dfrac{k+1}{n+2}$** en vez de $\dfrac kn$ tiene sesgo, y es consistente. Con pocos datos suele fallar menos.
@@ -29,22 +39,37 @@ Con datos de colas muy largas pasa al revés, y la mediana gana.
 ## Demostración
 ### Si el error cuadrático medio se va a cero, es consistente
 Llama $D=(\hat\theta-\theta)^2$. Cada vez que fallas en más de $\varepsilon$, $D$ es mayor que $\varepsilon^2$. En las demás, $D$ no es negativo. Entonces el promedio de $D$ no puede bajar de
-$$E(D)\ge\varepsilon^2\cdot P(|\hat\theta-\theta|>\varepsilon)$$
+:::anota
+$$\n{1}{E(D)}\ge\n{2}{\varepsilon^2}\cdot\n{3}{P(|\hat\theta-\theta|>\varepsilon)}$$
+1 arriba | el promedio de todas las fallas al cuadrado
+2 abajo | lo menos que suma cada falla grande
+3 arriba | cada cuánto pasa una falla grande
+:::
 Divide entre $\varepsilon^2$. Es la desigualdad de Chebyshev. Si $E(D)\to0$, la probabilidad también. **Queda probado.**
 :::usa sesgo-varianza
 El error cuadrático medio es sesgo al cuadrado más varianza.
 :::
 :::cuenta Con el promedio
-Con desviación 9 y 900 casos, el ECM es $81/900=0.09$. La probabilidad de fallar por más de 1 no pasa de 9 %. La normal, que usa más información, dice 0.09 %.
+Con desviación 9 y 900 casos, la probabilidad de fallar por más de 1 no pasa de 9 %:
+:::anota
+$$\frac{\n{1}{81/900}}{\n{2}{1^2}}=0.09$$
+1 arriba | el ECM: varianza entre casos, sin sesgo
+2 abajo | la falla que toleras
+:::
+La normal, que usa más información, dice 0.09 %.
 :::
 
 ## Un ejemplo resuelto
 Estimas una proporción real de 0.10 con 10 encuestas.
 1. **$k/n$:** sesgo 0, varianza $0.09/10=0.009$. ECM de 0.009.
-1. **$(k+1)/(n+2)$:** su promedio es $2/12=0.167$, un sesgo de 0.067. La varianza es $0.9/144=0.00625$. ECM: $0.0044+0.0063=0.0107$.
-1. **Aquí gana el primero.** Si la proporción real fuera 0.30, sería al revés: 0.0210 contra 0.0157.
+1. **$(k+1)/(n+2)$:** su promedio es $2/12=0.167$, un sesgo de 0.067. La varianza es $0.9/144=0.00625$.
 
-Ninguno gana siempre. Depende de dónde esté el valor real.
+:::anota
+$$\text{ECM}=\n{1}{0.0044}+\n{2}{0.0063}=0.0107$$
+1 arriba | el sesgo, 0.067, al cuadrado
+2 abajo | la varianza: tiembla menos que $k/n$
+:::
+Aquí gana el primero. Si la proporción real fuera 0.30, sería al revés: 0.0210 contra 0.0157. Depende de dónde esté el valor real.
 
 ## Problemas
 ### La mediana
@@ -70,10 +95,14 @@ Correcto. Vale para cualquier forma de la distribución.
 Los dos se elevan al cuadrado.
 :::
 :::pista
-$4/100$.
+Error estándar y tolerancia, los dos al cuadrado.
 :::
 :::solución
-0.04.
+:::anota
+$$\frac{\n{1}{2^2}}{\n{2}{10^2}}=0.04$$
+1 arriba | la varianza; sin sesgo, es todo el ECM
+2 abajo | la falla que preguntan
+:::
 :::
 ### ¿Consistente?
 Una encuesta por redes sociales estima el voto. Su sesgo es de 6 puntos con cualquier tamaño. ¿Es consistente?
