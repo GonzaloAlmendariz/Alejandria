@@ -43,8 +43,8 @@ export const alerta: Figura = (c) => {
     // Primero las marcadas; dentro de ellas, las malas.
     const clase = (i: number) => (i < a ? 0 : i < a + b ? 1 : i < b + p ? 2 : 3);
     const q = [...Array(1000).keys()].map((i) => { const x = (i % cols) * u, k = clase(i), y = Math.floor(i / cols) * u + (k > 1 ? 58 + u : 50); return rec(x + 0.8, y, u - 1.6, u - 1.6, k === 0 || k === 2 ? C.muestra : C.poblacion, k > 1 ? 'opacity=".35"' : ""); }).join("");
-    const alto = 20 * u + 58 + u;
-    g.pon(W, alto, txt(0, 17, `Con alerta: ${a + b}`, { w: 600 }) + q + (a ? apunta([W - 2, 17], [(((a - 1) % cols) + 0.5) * u, 48], [W < 560 ? "negras: malas de verdad" : "de las marcadas, solo las negras son malas"], { a: "end" }) : ""));
+    const alto = 20 * u + 58 + u, aviso = W < 560 ? "negras: malas de verdad" : "de las marcadas, solo las negras son malas", xa = (Math.min(a, cols, Math.floor((W - 32 - aviso.length * 9) / u)) - 0.5) * u;
+    g.pon(W, alto, txt(0, 17, `Con alerta: ${a + b}`, { w: 600 }) + q + (xa > 95 ? apunta([xa + 30, 17], [xa, 48], [aviso], { a: "start" }) : ""));
     nota.textContent = a + b === 0 ? "No se encendió ninguna alerta." : `En negro, las malas; en blanco, las buenas. La alerta se encendió en ${a + b}, y ${a} son malas de verdad: ${pct(a / (a + b))}. Antes de la alerta la sospecha era de ${pct(p / 1000)}.`;
   };
   c.dibuja(pinta);
@@ -78,7 +78,7 @@ export const promediosPeso: Figura = (c) => {
     const W = s.ancho(), H = 330, T = suma(q), y = (v: number) => H - 26 - v * 7.4, e = T ? suma(q.map((n, i) => n * MD[i])) / T : NaN;
     let x = 2;
     const w0 = T ? (q[0] / T) * (W - 4) : 0, w1 = T ? (q[1] / T) * (W - 4) : 0;
-    s.pon(W, H, q.map((n, i) => { const w = T ? (n / T) * (W - 4) : 0, b = rec(x, y(MD[i]), w, H - 26 - y(MD[i]), C.poblacion, filete) + (w > 44 ? txt(x + w / 2, y(MD[i]) + 24, fijo(MD[i], 1), { a: "middle", t: 18, lectura: true }) + txt(x + w / 2, H - 6, i + 1, { a: "middle" }) : ""); x += w; return b; }).join("") + real([0, y(MU)], [W, y(MU)]) + (T ? lin([0, y(e)], [W, y(e)], C.estimacion, 5) : "") + txt(4, y(MU) - 10, `Real: ${fijo(MU, 1)}`, { w: 600, halo: C.escena }) + (T ? txt(e < MU ? 4 : W - 4, y(e) + (e < MU ? 22 : -10), `Tu promedio: ${fijo(e, 1)}`, { a: e < MU ? "start" : "end", w: 600, halo: C.escena, color: C.estimacion }) : "") + (w1 > 44 ? apunta([4, 18], [2 + w0 + w1 * 0.55, y(MD[1]) - 6], W < 560 ? ["más ancha: más entrevistas"] : ["mientras más ancha, más gente entrevistaste ahí"], { a: "start", curva: -0.08 }) : ""));
+    s.pon(W, H, q.map((n, i) => { const w = T ? (n / T) * (W - 4) : 0, b = rec(x, y(MD[i]), w, H - 26 - y(MD[i]), C.poblacion, filete) + (w > 44 ? txt(x + w / 2, y(MD[i]) + 24, fijo(MD[i], 1), { a: "middle", t: 18, lectura: true }) + txt(x + w / 2, H - 6, i + 1, { a: "middle" }) : ""); x += w; return b; }).join("") + real([0, y(MU)], [W, y(MU)]) + (T ? lin([0, y(e)], [W, y(e)], C.estimacion, 5) : "") + txt(4, y(MU) - 10, `Real: ${fijo(MU, 1)}`, { w: 600, halo: C.escena }) + (T ? txt(e < MU ? 4 : W - 4, y(e) + (e < MU ? 22 : -10), `Tu promedio: ${fijo(e, 1)}`, { a: e < MU ? "start" : "end", w: 600, halo: C.escena, color: C.estimacion }) : "") + (w1 > 44 && (W >= 560 || w0 > 40) ? apunta([4, 18], [2 + w0 + w1 * 0.55, y(MD[1]) - 6], W < 560 ? ["más ancha: más entrevistas"] : ["mientras más ancha, más gente entrevistaste ahí"], { a: "start", curva: -0.08 }) : ""));
     nota.textContent = T ? `El ancho de cada barra es su parte de la muestra. Con este reparto esperas ${fijo(e, 1)} soles, y la ciudad gasta ${fijo(MU, 1)}. ${Math.abs(e - MU) < 0.05 ? "Los pesos son los de la población, así que acierta." : "Entrevistar a más gente en las mismas proporciones no lo arregla."}` : "Mueve los mandos para entrevistar a alguien.";
   };
   c.dibuja(pinta);
@@ -112,7 +112,7 @@ export const ciudadGrupos: Figura = (c) => {
     g.forEach((x) => { const p = media(x.map((k) => GASTO[k])); x.forEach((k) => m.set(k, p)); });
     const ent = media(TODOS.map((k) => (m.get(k)! - MU) ** 2)), T = S2(GASTO, 0), tono = (v: number) => { const t = Math.max(0, Math.min(1, (v - 8) / 28)); return `rgb(${[255 - t * 226, 255 - t * 181, 255 - t * 107].map(Math.round).join(",")})`; };
     const x = chico ? 0 : L + 40, y = Q + (chico ? L + 20 : 40), w = W - x - 4;
-    s.pon(W, Q + (chico ? L + 110 : L), plano(0, L, (k) => tono(m.get(k)!), Q) + apunta([2, 16], [L * 0.62, Q - 3], ["cada hogar, con el color de su grupo"], { a: "start" }) + txt(x, y + 14, `Entre: ${fijo(ent, 1)}`, { w: 600 }) + txt(x + w, y + 14, `Dentro: ${fijo(T - ent, 1)}`, { a: "end", w: 600 }) + rec(x, y + 26, (w * ent) / T, 44, C.estimacion, filete) + rec(x + (w * ent) / T, y + 26, w * (1 - ent / T), 44, C.poblacion, filete));
+    s.pon(W, Q + (chico ? L + 110 : L), plano(0, L, (k) => tono(m.get(k)!), Q) + apunta([2, 16], [96, Q - 3], ["cada hogar, con el color de su grupo"], { a: "start" }) + txt(x, y + 14, `Entre: ${fijo(ent, 1)}`, { w: 600 }) + txt(x + w, y + 14, `Dentro: ${fijo(T - ent, 1)}`, { a: "end", w: 600 }) + rec(x, y + 26, (w * ent) / T, 44, C.estimacion, filete) + rec(x + (w * ent) / T, y + 26, w * (1 - ent / T), 44, C.poblacion, filete));
     nota.textContent = `Cada hogar lleva el color del promedio de su grupo: más azul, más gasto. La varianza de un hogar es ${fijo(T, 1)} y ${pct(ent / T)} está entre grupos. ${como === "distritos" ? "Los distritos se diferencian mucho." : como === "manzanas" ? "Con grupos más finos, la parte de adentro se achica." : "Si el grupo no tiene que ver con el gasto, casi todo queda adentro."}`;
   };
   c.dibuja(pinta);

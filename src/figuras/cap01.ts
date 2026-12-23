@@ -18,7 +18,7 @@ export const ciudadError: Figura = (c) => {
   const pinta = (cae = false) => {
     const w = m.ancho(), h = 210, lo = MU - 6, hi = MU + 6;
     m.pon(w, h, real([w / 2, 24], [w / 2, h - 26]) + montana(prom, { w, h, lo, hi, casillas: Math.round(w / 13), puntos: true, cae }) + lin([0, h - 26], [w, h - 26]) + txt(w / 2 + 10, 20, `Real: ${fijo(MU, 1)} soles`, { w: 600, halo: C.escena }) + txt(0, h - 7, fijo(lo, 1)) + txt(w, h - 7, fijo(hi, 1), { a: "end" })
-      + (n < N ? apunta([2, 20], [w / 2 - (w * EE(n)) / 12 - 8, h - 118], w < 560 ? ["cada punto,", "una muestra"] : ["cada punto es el promedio", "de una muestra"], { a: "start" }) : ""));
+      + (n < N ? apunta([2, 20], [w / 2 - (w * EE(n)) / 12 - 8, h - 92], w < 560 ? ["cada punto,", "una muestra"] : ["cada punto es el promedio", "de una muestra"], { a: "start" }) : ""));
     const u = prom.at(-1)!;
     nota.textContent = n === N ? "Entrevistaste a todos: el promedio siempre cae en el valor real." : `La última muestra dio ${fijo(u, 1)} soles. Tus ${prom.length} promedios se alejan ${fijo(Math.sqrt(media(prom.map((x) => (x - MU) ** 2))), 2)} en lo típico; la fórmula dice ${fijo(EE(n), 2)}.`;
   };
