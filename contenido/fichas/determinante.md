@@ -1,0 +1,109 @@
+---
+en: determinant
+simbolos: [det, "ad−bc"]
+alias: [determinante, área de un paralelogramo, volumen, matriz singular, aplastar, ad menos bc, varianza generalizada]
+preguntas: ["¿Qué mide el determinante?", "¿Qué significa que el determinante sea cero?"]
+respuesta: "Cuántas veces crece el área o el volumen al aplicar una matriz. Si es cero, el espacio quedó aplastado y no hay vuelta atrás."
+formula: '\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc'
+figura: determinante
+calculadora: determinante
+ejercicios: [c05-area-16]
+confunde:
+  - [inversa, "El determinante avisa si se puede deshacer. La inversa es la matriz que lo deshace."]
+---
+## La idea
+Al mover la hoja, todos los cuadraditos cambian de tamaño en la misma proporción. Esa proporción es el determinante. Si vale 3, cualquier dibujo ocupa el triple.
+
+- **Entre 0 y 1:** se encoge.
+- **Negativo:** además, la hoja quedó dada vuelta, como en un espejo. El área es el número sin signo.
+- **Cero:** la hoja cayó entera en una línea o en un punto. Muchos puntos distintos terminaron en el mismo lugar, y ya no se sabe de dónde vino cada uno.
+
+**Hacer dos movimientos multiplica los factores:** $\det(AB)=\det A\cdot\det B$.
+
+**En estadística.** La matriz de varianzas de dos variables tiene determinante
+$$S_1^2S_2^2(1-r^2)$$
+Mide cuánto espacio ocupa la nube. Si $r=1$, la nube es una línea y el determinante es cero. Es lo que pasa cuando dos variables dicen lo mismo.
+
+## Demostración
+### De dónde sale ad menos bc
+El cuadradito se convierte en un paralelogramo con lados $(a,c)$ y $(b,d)$. Toma todos los números positivos y $ad>bc$.
+
+Enciérralo en un rectángulo de ancho $a+b$ y alto $c+d$. Sobran seis piezas:
+- dos triángulos de base $a$ y alto $c$: juntos suman $ac$;
+- dos triángulos de base $b$ y alto $d$: juntos suman $bd$;
+- dos rectángulos de $b$ por $c$: juntos suman $2bc$.
+$$(a+b)(c+d)-ac-bd-2bc=ad-bc$$
+:::cuenta En la figura
+Lados $(2,\,0.5)$ y $(0.5,\,1.5)$. Rectángulo: $2.5\cdot2=5$. Sobran $1+0.75+0.5=2.25$. Queda $2.75$, que es $3-0.25$.
+:::
+:::nota Con otros signos
+El dibujo cambia, y la fórmula es la misma. Si las flechas intercambian lugares, el resultado cambia de signo.
+:::
+
+## Un ejemplo resuelto
+Los números de la confianza en dos instituciones: varianzas de 5 y covarianza de 3.
+$$\det\begin{pmatrix}5&3\\3&5\end{pmatrix}=25-9=16$$
+La correlación es $3/5=0.6$. Por la otra fórmula: $5\cdot5\cdot(1-0.36)=16$.
+
+Con correlación de 0.99, el determinante sería $25\cdot0.0199=0.5$. La nube casi es una línea.
+
+## Problemas
+### Calcular
+Las columnas son $(3,1)$ y $(1,2)$. ¿Cuánto vale el determinante?
+:::respuesta 5
+Correcto.
+:::
+:::si 7
+Van restados: $ad-bc$.
+:::
+:::pista
+$3\cdot2-1\cdot1$.
+:::
+:::solución
+$6-1=5$.
+:::
+### ¿Cuándo se aplasta?
+Las columnas son $(2,1)$ y $(6,k)$. ¿Qué valor de $k$ aplasta la hoja?
+:::respuesta 3
+Correcto. La segunda columna es tres veces la primera.
+:::
+:::si 12
+Revisa: $2k-6\cdot1=0$.
+:::
+:::pista
+Iguala el determinante a cero.
+:::
+:::solución
+$2k-6=0$, así que $k=3$.
+:::
+### En tres dimensiones
+Una matriz estira el largo por 2, el ancho por 3 y el alto por 0.5, sin inclinar nada. ¿Cuántas veces crece el volumen?
+:::respuesta 3
+Correcto.
+:::
+:::si 5.5
+Los factores se multiplican, no se suman.
+:::
+:::pista
+$2\cdot3\cdot0.5$.
+:::
+:::solución
+3.
+:::
+
+## Cuándo no vale
+- **Solo existe en matrices cuadradas.** Tu base, con más filas que columnas, no tiene determinante. $X'X$ sí.
+- **Cerca de cero no quiere decir "casi aplastada".** Depende de las unidades: dividir una columna entre 1000 divide el determinante entre 1000. Para eso se mira la correlación o el VIF.
+- **Casi nadie lo calcula a mano con más de tres columnas.** La computadora usa eliminación.
+
+## En R
+```r
+A <- matrix(c(2, 0.5, 0.5, 1.5), 2)
+det(A)                          # 2.75
+
+S <- matrix(c(5, 3, 3, 5), 2)
+det(S)                          # 16
+```
+
+## Dónde leerlo
+Margalit y Rabinoff, <a href="https://textbooks.math.gatech.edu/ila/" target="_blank" rel="noreferrer">Interactive Linear Algebra</a>, gratis y con figuras que se mueven, en inglés.

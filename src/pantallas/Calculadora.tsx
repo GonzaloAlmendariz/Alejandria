@@ -148,6 +148,19 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (!(n > 0 && m > 0 && k > 0 && l > 0)) return "En cada grupo hacen falta participantes y no participantes. Si no, no hay traslape.";
     return { valor: num((a * n + b * k) / (n + k)), dice: `Es el efecto en los que participaron. En todos, el promedio es ${num((a * (n + m) + b * (k + l)) / (n + m + k + l))}. Un participante del grupo 1 pesa ${num((n + m) / n)}, y uno del grupo 2, ${num((k + l) / k)}.` };
   } },
+  "dos-maneras": { campos: [["a", "Persona 1", "1"], ["b", "Persona 2", "2"], ["c", "Persona 3", "6"]], hace: ({ a, b, c }) => {
+    const m = (a + b + c) / 3, t = a * a + b * b + c * c, d = t - 3 * m * m;
+    return { valor: num(Math.sqrt(t)), dice: `Es el largo de la flecha. Al cuadrado, ${num(t)}: ${num(3 * m * m)} del promedio y ${num(d)} de lo que varía. La varianza es ${num(d / 2)}.` };
+  } },
+  combinacion: { campos: [["a", "u, primera", "2"], ["c", "u, segunda", "1"], ["b", "v, primera", "-1"], ["d", "v, segunda", "1"], ["p", "Punto, primera", "0.5"], ["q", "Punto, segunda", "2.5"]], hace: ({ a, b, c, d, p, q }) => {
+    const D = a * d - b * c;
+    return D === 0 ? "Las dos flechas están en la misma recta: no llegan a toda la hoja." : { valor: `${num((p * d - b * q) / D)} y ${num((a * q - p * c) / D)}`, dice: "Cuánto de u y cuánto de v hace falta para llegar al punto. Es la única receta." };
+  } },
+  matriz: { campos: [["a", "Fila 1, columna 1", "2"], ["b", "Fila 1, columna 2", "-1"], ["c", "Fila 2, columna 1", "1"], ["d", "Fila 2, columna 2", "1"], ["x", "Punto, primera", "3"], ["y", "Punto, segunda", "2"]], hace: ({ a, b, c, d, x, y }) => ({ valor: `${num(a * x + b * y)} y ${num(c * x + d * y)}`, dice: "Adónde va a parar el punto." }) },
+  determinante: { campos: [["a", "Fila 1, columna 1", "2"], ["b", "Fila 1, columna 2", "0.5"], ["c", "Fila 2, columna 1", "0.5"], ["d", "Fila 2, columna 2", "1.5"]], hace: ({ a, b, c, d }) => {
+    const D = a * d - b * c;
+    return { valor: num(D), dice: D === 0 ? "La hoja se aplasta: no hay vuelta atrás." : `Cualquier área se multiplica por ${num(Math.abs(D))}.${D < 0 ? " Además, la hoja queda dada vuelta." : ""}` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);

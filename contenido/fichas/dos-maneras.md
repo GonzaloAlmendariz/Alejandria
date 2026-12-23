@@ -1,0 +1,191 @@
+---
+en: vectors, observation space, variable space
+simbolos: [x, "‖x‖"]
+alias: [vector, vectores, flecha, norma, largo de un vector, espacio de variables, espacio de observaciones, base de datos como matriz, pitágoras, vector centrado]
+preguntas: ["¿Qué es un vector?", "¿Una variable puede ser una flecha?"]
+respuesta: "Una base se mira por filas o por columnas. Por filas, cada persona es un punto. Por columnas, cada variable es una flecha."
+formula: '\lVert\mathbf x-\bar x\mathbf 1\rVert^2=(n-1)S^2'
+figura: dos-maneras
+calculadora: dos-maneras
+apuesta:
+  p: "Encuestas a 3 personas y les preguntas 2 cosas. Si cada variable es una flecha, ¿cuántos ejes tiene el dibujo?"
+  o: ["3, uno por persona", "2, uno por variable", "6, uno por dato"]
+  x: "La flecha de una variable tiene un número por persona. Cada número avanza por su propio eje."
+confunde:
+  - [punto, "Allá se comparan dos flechas por su ángulo. Aquí se aprende a ver una variable como flecha."]
+---
+## Notación
+- $n$ | **Personas** en la base. | 3
+- $\mathbf x$ | **Vector.** Una lista ordenada de números: una columna de la base. | $(1,2,3)$
+- $x_i$ | **El número de la persona $i$.** | $x_2=2$
+- $\mathbf 1$ | **La columna de unos.** | $(1,1,1)$
+- $\lVert\mathbf x\rVert$ | **El largo** de la flecha. | 
+- $\bar x$ | **El promedio** de la columna. | $2$
+- $S^2$ | **La varianza,** con $n-1$. | $1$
+
+## Definición y supuestos
+Una base con $n$ personas y dos variables se puede dibujar de dos maneras.
+- **Por filas:** cada persona es un punto y cada variable es un eje. Es el gráfico de puntos de siempre.
+- **Por columnas:** cada variable es una flecha y cada persona es un eje. La flecha sale del origen y avanza $x_1$ por el eje de la primera persona, $x_2$ por el de la segunda, y así.
+
+Las dos dicen lo mismo. La segunda sirve para ver la regresión como geometría.
+
+Con flechas se hacen dos cosas, y las dos van persona por persona:
+$$\mathbf x+\mathbf y=(x_1+y_1,\dots,x_n+y_n)\qquad a\,\mathbf x=(ax_1,\dots,ax_n)$$
+
+Con mil personas hay mil ejes. No se puede dibujar, pero las cuentas son las mismas.
+
+## Teorema
+### a. El largo
+$$\lVert\mathbf x\rVert^2=x_1^2+x_2^2+\dots+x_n^2$$
+### b. Sin el promedio, el largo es la varianza
+$$\lVert\mathbf x-\bar x\mathbf 1\rVert^2=(n-1)S^2$$
+### c. Las dos partes de una columna
+$$\lVert\mathbf x\rVert^2=\underbrace{n\bar x^2}_{\text{el promedio}}+\underbrace{(n-1)S^2}_{\text{lo que varía}}$$
+
+## Demostración
+### 1. Dos personas
+La flecha $(x_1,x_2)$ avanza $x_1$ a la derecha y $x_2$ hacia arriba. Es el lado largo de un triángulo recto. Por Pitágoras, su largo al cuadrado es $x_1^2+x_2^2$.
+### 2. Una persona más
+Sobre ese piso, sube $x_3$. El piso y la subida forman otro ángulo recto:
+$$\lVert\mathbf x\rVert^2=(x_1^2+x_2^2)+x_3^2$$
+Cada persona agrega un eje perpendicular a todos los anteriores, y se repite el argumento. **Queda probado (a).**
+:::cuenta En la figura
+$(1,2,6)$: $1+4+36=41$. El largo es $\sqrt{41}=6.40$.
+:::
+### 3. Restar el promedio
+Restar $\bar x\mathbf 1$ quita el mismo número a todos. Queda la flecha $(x_1-\bar x,\dots,x_n-\bar x)$. Por (a), su largo al cuadrado es
+$$\sum_{i=1}^n(x_i-\bar x)^2=(n-1)S^2$$
+por la definición de $S^2$. **Queda probado (b).**
+:::usa n-1
+Se divide entre $n-1$ porque a esa flecha le falta una dirección.
+:::
+### 4. Volver a juntar
+Escribe $x_i=\bar x+(x_i-\bar x)$, eleva al cuadrado y suma:
+$$\sum x_i^2=n\bar x^2+2\bar x\sum(x_i-\bar x)+\sum(x_i-\bar x)^2$$
+El término del medio es cero, porque los desvíos suman cero. **Queda probado (c).**
+:::usa sumatorias
+Los desvíos respecto del promedio siempre suman cero.
+:::
+:::nota Es Pitágoras otra vez
+El promedio y lo que varía son dos flechas en ángulo recto. La columna original es el lado largo.
+:::
+
+## Un ejemplo resuelto
+Tres personas tienen 1, 2 y 3 hijos, y dedican 1, 2 y 6 horas al día a cuidarlos.
+
+| Persona | Hijos | Horas | Horas sin el promedio |
+|---|---|---|---|
+| 1 | 1 | 1 | −2 |
+| 2 | 2 | 2 | −1 |
+| 3 | 3 | 6 | 3 |
+
+1. **Promedio de horas:** $9/3=3$.
+1. **Largo al cuadrado de horas:** $1+4+36=41$.
+1. **La parte del promedio:** $3\cdot3^2=27$.
+1. **Lo que varía:** $4+1+9=14$. Entonces $S^2=14/2=7$.
+1. **Comprobación:** $27+14=41$.
+
+Casi toda la flecha de horas es promedio. Por eso, para estudiar por qué unas personas dedican más horas que otras, primero se resta.
+
+## Problemas
+### Medir una flecha
+¿Cuánto mide $(3,4,12)$?
+:::respuesta 13
+Correcto.
+:::
+:::si 169
+Ese es el largo al cuadrado. Falta la raíz.
+:::
+:::si 19
+Sumaste los números. Se suman los cuadrados y se saca la raíz.
+:::
+:::pista
+$9+16+144$.
+:::
+:::solución
+$\sqrt{169}=13$.
+:::
+### De la flecha a la varianza
+La columna es $(2,4,9)$. ¿Cuánto vale $S^2$?
+:::respuesta 13
+Correcto.
+:::
+:::si 26
+Ese es el largo al cuadrado sin el promedio. Falta dividir entre $n-1$.
+:::
+:::si 8.67
+Dividiste entre 3. Con $n=3$, se divide entre 2.
+:::
+:::pista
+El promedio es 5. Los desvíos son $-3$, $-1$ y $4$.
+:::
+:::solución
+$(9+1+16)/2=13$.
+:::
+### Sin ver los datos
+De una columna sabes tres cosas: son 5 personas, el promedio es 8 y la suma de los cuadrados es 500. ¿Cuánto vale $S^2$?
+:::respuesta 45
+Correcto. No hizo falta ver los datos.
+:::
+:::si 180
+Falta dividir entre $n-1=4$.
+:::
+:::si 36
+Dividiste entre 5.
+:::
+:::pista
+La parte del promedio es $5\cdot64=320$.
+:::
+:::solución
+$(500-320)/4=45$.
+:::
+### Todos iguales
+Las 200 personas respondieron lo mismo. Quitas el promedio. ¿Qué flecha queda?
+:::opciones
+- Una sin largo, toda en cero :: Correcto. Una variable que no varía no puede explicar nada.
+- La columna de unos :: Esa es la dirección que acabas de quitar.
+- Una de largo 200 :: Cada desvío es cero, así que la suma de cuadrados también.
+:::
+:::pista
+¿Cuánto vale cada desvío?
+:::
+:::solución
+La flecha cero.
+:::
+### Tu última encuesta
+Encuestaste a 1200 personas con 40 preguntas. ¿Cuántos puntos y ejes hay en la vista por filas? ¿Y cuántas flechas y ejes en la vista por columnas?
+:::pista
+En una, las personas son puntos. En la otra, son ejes.
+:::
+:::solución
+Por filas: 1200 puntos con 40 ejes. Por columnas: 40 flechas con 1200 ejes. Es la misma tabla.
+:::
+
+## Cuándo no vale
+- **Códigos que no son cantidades.** Si 1 es Lima y 2 es Cusco, sumar o promediar esa columna no dice nada. Se convierte en columnas de 0 y 1.
+- **Filas en distinto orden.** Las dos columnas deben tener a la misma persona en la misma fila.
+- **Comparar largos con distintas unidades.** Una flecha en soles es más larga que la misma en miles de soles.
+- **Con pesos de encuesta** el largo se mide de otra forma: cada cuadrado se multiplica por su peso.
+
+## En R
+```r
+hijos <- c(1, 2, 3)
+horas <- c(1, 2, 6)
+
+plot(hijos, horas)              # por filas: tres puntos
+sqrt(sum(horas^2))              # por columnas: el largo, 6.40
+
+d <- horas - mean(horas)        # -2, -1, 3
+sum(d^2)                        # 14
+sum(d^2) / 2 == var(horas)      # TRUE
+```
+
+## Dónde leerlo
+- Margalit y Rabinoff, <a href="https://textbooks.math.gatech.edu/ila/" target="_blank" rel="noreferrer">Interactive Linear Algebra</a>, gratis y con figuras que se mueven, en inglés.
+- @lohr(11.1) escribe la regresión con columnas.
+
+## Explícalo sin mirar
+1. Las dos maneras de dibujar una base.
+1. Por qué el largo de una columna sin su promedio es la varianza.
+1. Cuántos ejes hacen falta para mil personas.
