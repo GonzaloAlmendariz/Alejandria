@@ -4,7 +4,7 @@ import { avanceDe } from "../avance/eventos";
 import { CAPITULOS, parteDe, porId } from "../catalogo";
 import { baja, Boton, Html, Portada, ve } from "../comun/piezas";
 import { Figura } from "../figuras";
-import { Laminas } from "./Historias";
+import { DelLaboratorio, Laminas } from "./Historias";
 import { Mezcla } from "./Mezcla";
 import type { Capitulo as Pagina } from "../tipos";
 
@@ -22,6 +22,7 @@ export function Capitulo({ n }: { n: number }) {
     {g && g.entrada.length > 0 && <Entrada g={g} />}
     {g?.secciones.map((s, i) => s.tipo === "figura" ? <section className="escena" key={i}><div className="banda"><div className="ancho"><h2>{s.titulo}</h2><Html html={s.html} /><Figura nombre={s.figura} cap={n} /></div></div></section>
       : <section className="banda" key={i}><div className="ancho"><h2>{s.titulo}</h2><div className="sec"><Html html={s.html} />{s.margen.map((m, k) => <aside className="margen" key={k}><h4>{m.titulo}</h4><Html html={m.html} clase="" /></aside>)}</div></div></section>)}
+    <DelLaboratorio cap={n} />
     {sin < c.fichas.length && <Mezcla cap={n} />}
     <Laminas cap={n} />
     <div className="banda"><div className="ancho fila">{n > 1 && <Boton onClick={() => ve(`/capitulo/${n - 1}`)}>Capítulo {n - 1}</Boton>}{n < 20 && <Boton principal onClick={() => ve(`/capitulo/${n + 1}`)}>Capítulo {n + 1}: {CAPITULOS[n].titulo}</Boton>}</div></div>

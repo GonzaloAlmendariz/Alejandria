@@ -13,7 +13,7 @@ const path = require("node:path");
 
 const ID = /^[A-Za-z0-9-]{8,64}$/;
 const APARATO = /^[a-z0-9-]{4,40}$/;
-const TIPOS = new Set(["respuesta", "abrio", "nota", "anula", "ajuste", "busqueda"]);
+const TIPOS = new Set(["respuesta", "abrio", "nota", "anula", "ajuste", "busqueda", "dinamica"]);
 const MAX_EVENTO = 20_000;
 const MAX_LOTE = 5_000;
 

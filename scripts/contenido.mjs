@@ -216,6 +216,17 @@ export function compilaHistoria(archivo) {
   };
 }
 
+/** Una dinámica del laboratorio: el encargo, la apuesta, la explicación y un problema gemelo sin figura. */
+export function compilaDinamica(archivo) {
+  const [c, cuerpo] = cabecera(archivo), id = path.basename(archivo, ".md"), [encargo, partes] = corta(cuerpo, "##"), p = Object.fromEntries(partes);
+  for (const x of ["Después", "Se nota que lo aprendiste cuando", "Gemelo"]) if (!p[x]) throw new Error(`${id}: falta "${x}"`);
+  const { p: pregunta, unidad = "", o, min = 0, max, rangos = [] } = c.apuesta;
+  return {
+    id, orden: c.orden, titulo: c.titulo, capitulo: c.capitulo, fichas: c.fichas, linea: c.linea, html: texto(encargo), despues: texto(p["Después"]), senal: texto(p["Se nota que lo aprendiste cuando"]),
+    apuesta: { p: texto(pregunta, true), unidad, o, min, max, rangos: rangos.map(([de, a, dice]) => ({ de, a, dice: texto(dice, true) })) }, gemelo: problema(corta(p.Gemelo, "###")[1][0], id),
+  };
+}
+
 const lista = (raiz, carpeta) => {
   const d = path.join(raiz, "contenido", carpeta);
   return fs.existsSync(d) ? fs.readdirSync(d).filter((a) => a.endsWith(".md")).sort().map((a) => path.join(d, a)) : [];
@@ -224,7 +235,7 @@ const lista = (raiz, carpeta) => {
 export function todo(raiz) {
   const temario = leeTemario(raiz);
   const fichas = lista(raiz, "fichas").map((a) => compilaFicha(a, temario));
-  return { temario, fichas, capitulos: lista(raiz, "capitulos").map(compilaCapitulo), guias: lista(raiz, "guias").map(compilaGuia).sort((a, b) => a.orden - b.orden), historias: lista(raiz, "historias").map(compilaHistoria).sort((a, b) => a.anio - b.anio) };
+  return { temario, fichas, capitulos: lista(raiz, "capitulos").map(compilaCapitulo), guias: lista(raiz, "guias").map(compilaGuia).sort((a, b) => a.orden - b.orden), historias: lista(raiz, "historias").map(compilaHistoria).sort((a, b) => a.anio - b.anio), dinamicas: lista(raiz, "laboratorio").map(compilaDinamica).sort((a, b) => a.orden - b.orden) };
 }
 
 /** Complemento de Vite: "virtual:catalogo" y cada ficha por separado, para que la app abra rápido. */
@@ -241,7 +252,7 @@ export function complementoContenido(raiz) {
         const t = todo(raiz), hechas = new Map(t.fichas.map((f) => [f.id, f]));
         const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, en: "", simbolos: [], alias: [], preguntas: [], respuesta: "", respuestaLlana: "", partes: [], problemas: [], ejercicios: [] }));
         const cargas = t.fichas.map((f) => `${JSON.stringify(f.id)}:()=>import(${JSON.stringify("virtual:ficha/" + f.id)})`).join(",");
-        return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
+        return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const dinamicas=${JSON.stringify(t.dinamicas)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
       }
       if (id.startsWith(FI)) return `export default ${JSON.stringify(compilaFicha(path.join(raiz, "contenido/fichas", id.slice(FI.length) + ".md"), leeTemario(raiz)))}`;
     },

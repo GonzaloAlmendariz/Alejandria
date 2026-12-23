@@ -5,7 +5,9 @@ export type Datos =
   | { tipo: "nota"; ficha: string; clase: "duda" | "ejemplo" | "correccion" | "explicacion"; texto: string }
   | { tipo: "anula"; de: string }
   | { tipo: "ajuste"; clave: string; valor: string }
-  | { tipo: "busqueda"; texto: string };
+  | { tipo: "busqueda"; texto: string }
+  | { tipo: "dinamica"; dinamica: string; apuesta: number; seguridad: Seguridad; real: number; cerca: boolean; decision: string; semilla: number };
+export type Seguridad = "tanteo" | "creo" | "seguro";
 export type Clase = "calcular" | "elegir" | "explicar" | "demostrar";
 export type Evento = Datos & { v: 1; id: string; t: number; aparato: string };
 

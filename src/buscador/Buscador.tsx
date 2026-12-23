@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { anota, useAvance } from "../avance/almacen";
-import { CAPITULOS, fichas, guias, historias, porId } from "../catalogo";
+import { CAPITULOS, dinamicas, fichas, guias, historias, porId } from "../catalogo";
 import { ve } from "../comun/piezas";
 import { creaBuscador, llano } from "./buscar";
 
@@ -8,6 +8,7 @@ type Otra = { ruta: string; titulo: string; clase: string; dice: string; claves:
 const OTRAS: Otra[] = [
   ...guias.map((g) => ({ ruta: `/guia/${g.id}`, titulo: g.titulo, clase: "Guía de trabajo", dice: "", claves: [g.titulo, ...g.preguntas].join(" ") })),
   ...historias.map((h) => ({ ruta: `/historia/${h.id}`, titulo: h.titulo, clase: `Historia, ${h.cuando}`, dice: h.linea, claves: `${h.titulo} ${h.linea} ${h.lugar} ${h.html.replace(/<[^>]+>/g, " ")}` })),
+  ...dinamicas.map((d) => ({ ruta: `/laboratorio/${d.id}`, titulo: d.titulo, clase: `Laboratorio, capítulo ${d.capitulo}`, dice: d.linea, claves: `laboratorio dinámica juego ${d.titulo} ${d.linea} ${d.fichas.map((x) => porId.get(x)!.titulo).join(" ")}` })),
 ];
 
 export function Buscador({ abierto, cierra }: { abierto: boolean; cierra: () => void }) {

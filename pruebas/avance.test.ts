@@ -75,6 +75,7 @@ describe("carpeta del avance", () => {
   it("rechaza lo que no tiene forma de evento", () => {
     expect(() => abre().guardar([{ hola: 1 }])).toThrow();
     expect(eventoValido({ ...responde(0), aparato: "../../fuera" })).toBe(false);
+    expect(eventoValido({ ...responde(0), tipo: "dinamica" }), "las apuestas del laboratorio también se guardan").toBe(true);
   });
 });
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { anota, avanceActual, useAvance } from "../avance/almacen";
-import { CAPITULOS, cargas, fichas, historias, parteDe, porId } from "../catalogo";
+import { CAPITULOS, cargas, dinamicas, fichas, historias, parteDe, porId } from "../catalogo";
 import { guardadas } from "../avance/eventos";
 import { baja, Boton, Copiable, Html, ve } from "../comun/piezas";
 import { Figura } from "../figuras";
@@ -90,6 +90,7 @@ export function Ficha({ id }: { id: string }) {
       <section><h2>Antes y después</h2>{f.necesita.length > 0 && <><p className="rotulo">Se apoya en</p><div className="fila" style={{ margin: "8px 0 16px" }}>{f.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div></>}{despues.length > 0 && <><p className="rotulo">Abre el paso a</p><div className="fila" style={{ marginTop: 8 }}>{despues.map((x) => <Boton key={x.id} onClick={() => ve(`/ficha/${x.id}`)}>{x.titulo}</Boton>)}</div></>}</section>
       {s("lecturas") && <Bloque s={s("lecturas")!} />}
       {historias.filter((h) => h.fichas.includes(id)).map((h) => <section key={h.id}><h2>Una historia, {h.cuando}</h2><p className="aviso">{h.linea}</p><Boton style={{ marginTop: 12 }} onClick={() => ve(`/historia/${h.id}`)}>{h.titulo}</Boton></section>)}
+      {dinamicas.filter((d) => d.fichas.includes(id)).map((d) => <section key={d.id}><h2>En el laboratorio</h2><p className="aviso">{d.linea}</p><Boton style={{ marginTop: 12 }} onClick={() => ve(`/laboratorio/${d.id}`)}>{d.titulo}</Boton></section>)}
       {s("explica") && <Bloque s={s("explica")!} />}
       <section><h2>Tus notas</h2>{veces > 0 && <p className="menor" style={{ marginBottom: 12 }}>Has respondido {veces} {veces === 1 ? "problema" : "problemas"} de esta ficha.</p>}<Notas ficha={id} /></section>
     </div></div>

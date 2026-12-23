@@ -15,7 +15,7 @@ const solo = process.argv.find((a) => a.startsWith("--solo="))?.slice(7), fotos 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-qa-"));
 const sirve = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview"], { cwd: raiz, env: { ...process.env, PORT: String(port), ALEJANDRIA_CARPETA: path.join(tmp, "c"), ALEJANDRIA_ESPEJO: path.join(tmp, "e") }, stdio: ["ignore", "ignore", "inherit"] });
 const fallas = [], falla = (donde, que) => { fallas.push(`${donde}: ${que}`); console.log(`  FALLA ${donde}: ${que}`); };
-const { fichas, capitulos, guias, historias } = todo(raiz);
+const { fichas, capitulos, guias, historias, dinamicas } = todo(raiz);
 const van = fichas.filter((f) => !solo || f.id === solo || solo === `cap${String(f.cap).padStart(2, "0")}`);
 
 async function pagina(b, op) {
@@ -26,7 +26,7 @@ async function pagina(b, op) {
   p.on("pageerror", (e) => falla(p.donde, `error: ${e.message}`));
   return p;
 }
-const abre = async (p, ruta, espera) => { p.donde = ruta; await p.goto(`${url}#${ruta}`); await p.waitForSelector(espera); await p.evaluate(() => document.fonts.ready); };
+const abre = async (p, ruta, espera, state = "visible") => { p.donde = ruta; await p.goto(`${url}#${ruta}`); await p.waitForSelector(espera, { state }); await p.evaluate(() => document.fonts.ready); };
 async function mide(p) {
   const r = await p.evaluate(() => {
     const ancho = document.documentElement.clientWidth, fuera = [];
@@ -77,6 +77,31 @@ try {
     if (!/^Problema 1 de [3-6]$/.test(await p.locator("#mezcla p.menor").first().innerText())) falla(p.donde, "la mezcla salió corta");
   });
   if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });
+  // El laboratorio se juega entero: mandos, apuesta, revelar, explicar y el gemelo.
+  if (!solo || solo === "laboratorio") {
+    trabajos.push(async (p) => { await abre(p, "/laboratorio", "[data-figura] .ciudad"); await mueve(p); await mide(p); });
+    for (const d of dinamicas) trabajos.push(async (p, tel) => {
+      await abre(p, `/laboratorio/${d.id}`, "#mesa .decision", "attached");
+      const roto = async () => { if (/NaN|undefined|Infinity/.test(await p.locator("#mesa").innerHTML())) falla(p.donde, "muestra un valor roto"); };
+      const mandos = () => p.locator("#mesa .decision").evaluate((e) => {
+        for (const m of e.querySelectorAll("input")) for (const v of [m.max, m.min]) { m.value = v; m.dispatchEvent(new Event("input", { bubbles: true })); }
+        for (const f of e.querySelectorAll(".fila")) { const l = [...f.children]; l.forEach((b) => b.click()); l[0].click(); }
+      });
+      if (await p.getByText("Promedio real").count()) falla(p.donde, "el valor real se ve antes de apostar");
+      await mandos(); await roto(); await mide(p);
+      if (d.apuesta.o) await p.locator(".apuesta .fila").first().locator("button").first().click(); else await p.locator(".cifra input").fill("3,5");
+      await p.locator("[data-seguridad=seguro]").click();
+      for (let i = 0; i < 40 && !(await p.locator("#despues").count()); i++) await p.locator("#mesa .figura > .fila button:visible, #mesa .caso button:enabled").last().click();
+      if (!(await p.locator("#despues").count())) return falla(p.donde, "no reveló el resultado");
+      await mandos(); await roto(); await mide(p);
+      if (fotos) await p.screenshot({ path: path.join(fotos, `lab-${d.id}-${tel ? "tel" : "esc"}.png`), fullPage: true });
+      await p.locator("#frase").fill("Porque el azar se compensa.");
+      await p.getByText("Guardar y comparar").click();
+      await p.getByText("Resolverlo ahora").click();
+      if (d.gemelo.respuesta) { await p.locator(".resp input").fill(String(d.gemelo.respuesta.valor)); await p.locator(".resp button").click(); if ((await p.locator(".dicho b").innerText()) !== "Bien") falla(p.donde, "no acepta la respuesta del gemelo"); }
+      await mide(p);
+    });
+  }
   const cola = trabajos.flatMap((t) => [[t, false], [t, true]]);
   await Promise.all([...Array(Math.min(4, os.cpus().length))].map(async () => {
     const esc = await pagina(b, { viewport: { width: 1440, height: 932 } }), tel = await pagina(b, { viewport: { width: 390, height: 844 }, colorScheme: "dark", hasTouch: true });

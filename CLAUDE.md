@@ -26,11 +26,12 @@ App personal de Gonzalo para aprender estadística, muestreo y evaluación de im
 
 ## Dónde está cada cosa
 - `contenido/temario.txt`: las fichas, su capítulo, su clase y qué necesitan. Única fuente del título y del orden.
-- `contenido/fichas/<id>.md`, `contenido/capitulos/NN.md`, `contenido/guias/<id>.md`. El formato está en `docs/formato.md`.
+- `contenido/fichas/<id>.md`, `contenido/capitulos/NN.md`, `contenido/guias/<id>.md`, `contenido/historias/<id>.md`, `contenido/laboratorio/<id>.md`. El formato está en `docs/formato.md`.
 - `contenido/lohr.yml`: todas las citas. Gonzalo no recuerda qué edición tiene, así que se cita la 3.ª. Para otra, se cambia solo ese archivo.
 - `src/figuras/capNN.ts`: las figuras de cada capítulo, con las piezas de `kit.ts`.
+- `src/laboratorio/`: las dinámicas. `cuentas.ts` tiene las simulaciones sin pantalla, `banco.ts` la figura común y `juegos.ts` cada dinámica. El valor real no se dibuja antes de la apuesta.
 - `src/avance/` y `electron/avance.cjs`: el avance. `src/buscador/`: la búsqueda.
-- `verificacion/capNN.py`: rehace con fracciones los teoremas, ejemplos y respuestas de cada capítulo.
+- `verificacion/capNN.py`: rehace con fracciones los teoremas, ejemplos y respuestas de cada capítulo. `guias.py`, `historias.py` y `laboratorio.py` hacen lo mismo con lo demás.
 
 ## Antes de dar algo por hecho
 ```

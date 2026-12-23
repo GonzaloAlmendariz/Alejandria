@@ -1,4 +1,4 @@
-import { CAPITULOS, historias, parteDe, porId } from "../catalogo";
+import { CAPITULOS, dinamicas, historias, parteDe, porId } from "../catalogo";
 import { Boton, Html, ve } from "../comun/piezas";
 
 /** Lámina de cierre de un capítulo: el año en grande y una línea. */
@@ -6,6 +6,12 @@ export function Laminas({ cap }: { cap: number }) {
   return <>{historias.filter((h) => h.capitulos.includes(cap)).map((h) => <section key={h.id} className={`lamina ${parteDe(cap).clave}`}><div className="banda"><div className="ancho">
     <p className="anio" aria-hidden="true">{h.anio}</p><div><p className="de">Una historia, {h.cuando}</p><h2>{h.titulo}</h2><p className="aviso" style={{ margin: "12px 0 20px" }}>{h.linea}</p><Boton onClick={() => ve(`/historia/${h.id}`)}>Leer la historia</Boton></div>
   </div></div></section>)}</>;
+}
+
+/** Entrada a las dinámicas del capítulo, antes de los problemas revueltos. */
+export function DelLaboratorio({ cap }: { cap: number }) {
+  const l = dinamicas.filter((d) => d.capitulo === cap);
+  return l.length ? <section className="banda"><div className="ancho"><h2>En el laboratorio</h2><ul className="lista">{l.map((d) => <li key={d.id}><a className="item" href={`#/laboratorio/${d.id}`}><b>{d.titulo}</b><span className="r">{d.linea}</span><span className="menor">Apuestas primero</span></a></li>)}</ul></div></section> : null;
 }
 
 export function Historia({ id }: { id: string }) {

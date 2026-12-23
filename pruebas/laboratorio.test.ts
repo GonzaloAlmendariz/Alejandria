@@ -1,0 +1,77 @@
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { media } from "../src/comun/numeros";
+import { GASTO, MU, PARADAS } from "../src/figuras/ciudad3d";
+// @ts-expect-error módulo de construcción sin tipos
+import { todo } from "../scripts/contenido.mjs";
+import { JUEGOS } from "../src/laboratorio";
+import { cerca, compara } from "../src/laboratorio/apuestas";
+import type { Dinamica, Ficha } from "../src/tipos";
+import { audita, brecha, dosEtapas, errorDosEtapas, estudio, mejor, ordenaBien, promedio, repite, reparte, visita, VISITAS, type Medida } from "../src/laboratorio/cuentas";
+
+const desv = (l: number[], c = media(l)) => Math.sqrt(media(l.map((x) => (x - c) ** 2)));
+
+describe("laboratorio", () => {
+  it("la fórmula de dos etapas coincide con repetir la encuesta", () => {
+    for (const [m, k, d] of [[6, 22, false], [20, 4, false], [20, 4, true]] as const) {
+      const Y = PARADAS.mezclados, sim = desv(repite(4000, 5, (r) => promedio(Y, dosEtapas(m, k, d, r))), MU);
+      expect(Math.abs(sim / errorDosEtapas(Y, m, k, d) - 1), `${m}x${k}`).toBeLessThan(0.05);
+    }
+  });
+  it("las cifras que citan los textos salen de La Ciudad", () => {
+    const Y = PARADAS.mezclados;
+    expect(errorDosEtapas(Y, 6, 22, false)).toBeCloseTo(1.91, 2);
+    expect(errorDosEtapas(Y, 20, 4, false)).toBeCloseTo(1.09, 2);
+    expect(mejor(Y, false).e).toBeLessThanOrEqual(errorDosEtapas(Y, 20, 4, false));
+  });
+  it("solo elevar al cuadrado y promediar ordena bien los pueblos", () => {
+    const bien: Medida[] = [];
+    for (const de of ["extremos", "promedio"] as const) for (const signo of ["abs", "cuad"] as const) for (const junta of ["media", "mayor"] as const) if (ordenaBien({ de, signo, junta })) bien.push({ de, signo, junta });
+    expect(bien).toEqual([{ de: "promedio", signo: "cuad", junta: "media" }]);
+  });
+  it("repartir a los pobres da −12, y el sorteo acierta en promedio", () => {
+    expect(brecha(GASTO, reparte("pobres", GASTO, Math.random)) + 3).toBeCloseTo(-12, 0);
+    const h = repite(1500, 3, (r) => brecha(GASTO, reparte("hogar", GASTO, r))), z = repite(1500, 4, (r) => brecha(GASTO, reparte("manzana", GASTO, r)));
+    expect(Math.abs(media(h))).toBeLessThan(0.1);
+    expect(Math.abs(media(z))).toBeLessThan(0.3);
+    expect(desv(z) / desv(h)).toBeGreaterThan(4);
+    expect(media(repite(200, 5, (r) => brecha(GASTO, reparte("anotan", GASTO, r))))).toBeGreaterThan(6);
+  });
+  it("los que publican exageran", () => {
+    const f = (n: number) => { const l = repite(4000, 9, (r) => estudio(5, n, r)), s = l.filter((x) => x.sale); return [s.length / l.length, media(s.map((x) => Math.abs(x.d)))]; };
+    const [p2, m2] = f(200), [p5, m5] = f(500);
+    expect(p2).toBeGreaterThan(0.38); expect(p2).toBeLessThan(0.46); expect(m2).toBeCloseTo(7.6, 0);
+    expect(p5).toBeGreaterThan(0.76); expect(p5).toBeLessThan(0.83); expect(m5).toBeLessThan(6);
+  });
+  it("el margen de muestra simple falla con cuatro manzanas, y el corregido casi cumple", () => {
+    for (const b of ["parecidos", "mezclados", "revueltos"] as const) {
+      const l = repite(3000, 7, (r) => audita(PARADAS[b], r)), malo = media(l.map((x) => (Math.abs(x.m - MU) < x.malo ? 1 : 0))), bueno = media(l.map((x) => (Math.abs(x.m - MU) < x.bueno ? 1 : 0)));
+      expect(malo, b).toBeLessThan(0.86); expect(bueno, b).toBeGreaterThan(0.88);
+    }
+  });
+  it("volver a la misma casa se equivoca la mitad que tocar más puertas", () => {
+    const Y = PARADAS.mezclados, s = Object.fromEntries(VISITAS.map(([k]) => { const l = repite(1500, 11, (r) => visita(k, Y, r)); return [k, { sesgo: media(l.map((x) => x.m)) - MU, toques: media(l.map((x) => x.toques)), n: media(l.map((x) => x.quien.length)) }]; }));
+    expect(s.una.n / 400).toBeGreaterThan(0.45); expect(s.una.n / 400).toBeLessThan(0.56);
+    expect(s.tres.sesgo / s.una.sesgo).toBeLessThan(0.58);
+    expect(s.vecino.sesgo / s.una.sesgo).toBeGreaterThan(0.6); expect(s.vecino.sesgo / s.una.sesgo).toBeLessThan(0.85);
+    expect(s.vecino.n).toBeGreaterThan(199);
+    expect(s.tres.toques).toBeLessThan(400); expect(s.tres.n).toBeLessThan(s.una.n);
+  });
+});
+
+const { fichas, dinamicas } = todo(path.resolve(import.meta.dirname, "..")) as { fichas: Ficha[]; dinamicas: Dinamica[] };
+it.each(dinamicas.map((d) => [d.id, d] as const))("dinámica %s", (id, d) => {
+  const ids = new Set(fichas.map((f) => f.id)), t = JSON.stringify(d).replace(/<svg.*?<\/svg>/g, "");
+  expect(JUEGOS[id], "tiene su figura").toBeTruthy();
+  for (const x of [...d.fichas, ...[...t.matchAll(/data-termino=\\"([^"\\]+)/g)].map((m) => m[1])]) expect(ids.has(x), x).toBe(true);
+  expect(fichas.find((f) => f.id === d.fichas[0])!.cap, "la primera ficha es del capítulo").toBe(d.capitulo);
+  expect(t).not.toMatch(/:::|·|—|“|”|\d,\d/);
+});
+it("compara la apuesta sin perder el signo", () => {
+  expect(cerca(3.3, 3.29)).toBe(true);
+  expect(cerca(3, -3)).toBe(false);
+  expect(cerca(-10, -12)).toBe(true);
+  expect(compara(3, -12)).toBe("Salió con el signo contrario.");
+  expect(compara(6.6, 3.3)).toBe("Es el doble.");
+  expect(compara(1.65, 3.3)).toBe("Era cerca del doble.");
+});
