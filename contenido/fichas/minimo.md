@@ -17,7 +17,7 @@ apuesta:
   o: ["5", "4", "6"]
   x: "El promedio. Con 5, los cuadrados suman 20. Con 4 o con 6, 24."
 confunde:
-  - [optimo-manzana, "Es un caso con costos de campo. Aquí está la regla general y cuándo falla."]
+  - [optimo-manzana, "**\"El promedio es el número que menos se equivoca.\"** Es falso si no se dice cómo se mide el error. Con 1, 2 y 9, las distancias al promedio suman 10, y a la mediana, 8. El promedio gana cuando los errores van al cuadrado. La otra ficha es un caso con costos de campo."]
 ---
 ## Notación
 - $f(x)$ | **Lo que quieres achicar.** | la suma de errores al cuadrado
@@ -56,6 +56,8 @@ lee | el promedio es el número que hace más chica la suma de errores al cuadra
 Es mínima en $c=\bar x$, el promedio.
 
 ## Demostración
+**El plan.** Para (a) se supone lo contrario: si la pendiente no fuera cero, un paso corto llegaría más abajo. Para (b) se sigue la pendiente de izquierda a derecha y se ve que la curva primero baja y después sube. (c) aplica las dos a la suma de errores al cuadrado.
+
 ### 1. Pendiente distinta de cero
 Supón $f'(x^*)>0$. Cerca de $x^*$ la curva se parece a una recta que sube, así que un paso pequeño a la izquierda la baja. Si $f'(x^*)<0$, se baja hacia la derecha. En los dos casos había algo menor. **Queda probado (a).**
 :::usa derivada

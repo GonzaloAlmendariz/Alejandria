@@ -17,8 +17,8 @@ apuesta:
   o: ["Nada raro: las razones de momios no se promedian", "Hay una variable omitida", "Un error de cálculo"]
   x: "En los dos grupos el programa sube 40 puntos, y en el total también. Los puntos se promedian. Los momios, no."
 confunde:
+  - [recta, "**\"Multiplicar los momios por 9 es multiplicar la probabilidad por 9.\"** Es falso. Si la probabilidad era de 50 %, pasa a 90 %. Con x de 0 y 1, la recta común da directamente la diferencia de proporciones."]
   - [log, "Allá e elevado al coeficiente multiplica a y. Aquí multiplica a los momios."]
-  - [recta, "Con x de 0 y 1, la recta común ya da la diferencia de proporciones exacta."]
 ---
 ## Notación
 :::anota
@@ -68,6 +68,8 @@ Depende de $p_0$.
 Si dos grupos pesan $W_1$ y $W_2$ y $x$ se reparte igual en los dos, la diferencia en puntos del total es el promedio, con esos pesos, de las diferencias de cada grupo. La razón de momios no cumple eso.
 
 ## Demostración
+**El plan.** La logística es una recta en la escala del logaritmo de los momios, que es difícil de interpretar. La demostración regresa por partes: primero quita el logaritmo y quedan momios, y luego pasa de momios a probabilidad. Al final junta dos grupos y muestra que los puntos se promedian y los momios no.
+
 ### 1. Resta de logaritmos
 :::anota
 $$\begin{aligned}&\n{1}{\ln\frac{p_1}{1-p_1}-\ln\frac{p_0}{1-p_0}}\\[6pt]&\quad=\n{2}{\bigl[\alpha+\beta(x+1)\bigr]-[\alpha+\beta x]}=\beta\end{aligned}$$

@@ -17,7 +17,7 @@ apuesta:
   o: ["No, el panel dominaría y traería su sesgo", "Sí, siempre es mejor tener más datos", "No, el panel no sirve para nada"]
   x: "En la mezcla, 96 de cada 100 datos serían del panel. Sirve de otra manera: para predecir, o con un peso mucho menor."
 confunde:
-  - [calibracion, "Calibrar trae totales de fuera. Aquí se trae una predicción completa, aprendida en otros datos."]
+  - [calibracion, "**\"Si el panel tiene sesgo, no sirve para nada.\"** Es falso. Sirve para predecir, y la muestra sorteada corrige la predicción. Calibrar trae totales de fuera. Aquí se trae una predicción completa, aprendida en otros datos."]
 ---
 ## Notación
 :::anota
@@ -84,6 +84,8 @@ $$\begin{aligned}E(\bar y_c)&=\n{1}{\bar y_{\mathcal U}}\\[6pt]V(\bar y_c)&=(1-f
 para cualquier $m$.
 
 ## Demostración
+**El plan.** Una fuente tiene sesgo y la otra, pocos datos. Primero se mezclan: se escribe el error de una mezcla cualquiera y se busca el peso que lo hace menor. Después el panel se usa solo para predecir, y la muestra sorteada mide cuánto falla esa predicción. Así su sesgo no llega al resultado.
+
 ### 1. Error de la mezcla
 Su error cuadrático medio es
 :::anota

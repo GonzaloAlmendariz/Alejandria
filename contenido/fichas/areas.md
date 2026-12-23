@@ -14,7 +14,7 @@ formula: |
 figura: areas
 calculadora: areas
 confunde:
-  - [multinivel, "Allá todas las aulas se acercan al mismo promedio. Aquí cada distrito se acerca a su propia predicción."]
+  - [multinivel, "**\"La estimación de un distrito sale solo de sus encuestas.\"** Es falso con esta técnica. Una parte viene del modelo, y en un distrito sin encuestas, toda. En el multinivel, las aulas se acercan a un mismo promedio. Aquí cada distrito se acerca a su propia predicción."]
   - [subgrupos, "Un subgrupo grande se estima con sus propios datos. Esto es para cuando no alcanza."]
 ---
 ## La idea

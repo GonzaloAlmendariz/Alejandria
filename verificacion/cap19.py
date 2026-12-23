@@ -103,4 +103,7 @@ u1, u2 = [a / sqrt(8) for a in mv(X, [1 / sqrt(2)] * 2)], [a / sqrt(2) for a in 
 for a, b in zip(u1 + u2, [1, 0, 0, 1]):
     cerca(a, b)
 comprueba("svd", 20**2 / 50, 100 * F(36, 36 + 9 + 4))
+# errores comunes, en "Se confunde con"
+assert 8 * 2 == 4 * 4 == 16
+dice("propios", "Con 8 y 2 da 16")
 print("Capítulo 19: valores propios y componentes, sin diferencias.")

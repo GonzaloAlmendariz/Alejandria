@@ -6,7 +6,7 @@ preguntas: ["¿Cómo leo la tabla de regresión de un artículo?", "¿Qué signi
 respuesta: "Primero se identifica qué es y, en qué unidades está y qué fila responde la pregunta. Los asteriscos se miran al final."
 figura: tabla-publicada
 confunde:
-  - [coeficiente, "Allá se trata de qué fila admite una lectura causal. Aquí, de cómo leer cualquiera."]
+  - [coeficiente, "**\"Sin asteriscos, no hay efecto.\"** Es falso. Puede haberlo y faltar datos para verlo, y eso se nota en el intervalo. La otra ficha trata de qué fila admite una lectura causal. Esta, de cómo leer cualquiera."]
 ---
 ## La idea
 Seis preguntas, en este orden:

@@ -102,4 +102,6 @@ comprueba("likert", (40 + 10 + 30 + 20 + 200) / 100, exp(.5), G(.5))
 comprueba("multinivel", 60 - 10 * lam(10, .2), .9 / .1, sqrt(.6 * 16))
 comprueba("tabla", 54 + 3.1 + 1.2 + 2.5, 4.8 - 1.96 * 1.9)
 comprueba("areas", area(44, 4, 38, 4)[0])
+# errores comunes, en "Se confunde con"
+cerca(9 * (.5 / .5) / (1 + 9 * (.5 / .5)), .9), dice("si-no", "50 %, pasa a 90 %")
 print("Capítulo 12: conglomerados, pesos, sí o no, escalas y grupos chicos, sin diferencias.")

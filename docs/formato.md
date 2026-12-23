@@ -5,11 +5,13 @@ El id, el título, el capítulo, la clase y lo que necesita salen de `contenido/
 ## Cabecera
 `en`, `simbolos`, `alias`, `preguntas`, `respuesta` (hasta 25 palabras), `formula`, `figura`, `calculadora`, `ejercicios` (ids del banco), `apuesta` (`p`, `o` con la correcta primero, `x`), `confunde` (pares id y texto), `borrador`, `falta`.
 
+El primer par de `confunde` nombra el error más común: la lectura equivocada entre comillas y en negrita, "Es falso" (con su condición, si depende) y por qué. Después puede decir en qué se distingue de la otra ficha. Si lleva una cifra, se comprueba en `verificacion/`.
+
 ## Secciones
 La idea, Notación, Definición y supuestos, Teorema, Demostración, Comprobarlo a mano, Un ejemplo resuelto, Problemas, Cuándo no vale, En R, Para el informe, De vuelta a Lohr (o Dónde leerlo) y Explícalo sin mirar. Una figura extra es `## Figura nombre | Título`. Si el nombre empieza con `recorrido-`, es una figura por pasos con su propia fórmula: vive en `src/figuras/recorridos/`, se arma con `recorrido.ts` y sus números se rehacen en `verificacion/recorridos.py`.
 
 - **Notación:** una fila por símbolo, `- símbolo | qué es | en las cuatro casas`.
-- **Teorema:** cada `### a. …` va en la banda azul. **Demostración:** un `###` por paso.
+- **Teorema:** cada `### a. …` va en la banda azul. **Demostración:** abre con `**El plan.**` y un `###` por paso. El plan dice qué dificultad hay, qué idea la resuelve y dónde termina, en tres o cuatro frases y sin repetir los pasos.
 
 ## Bloques
 Se abren con `:::` y se cierran con `:::`.
@@ -46,7 +48,7 @@ apuesta:
 El cuerpo es el encargo. Después van `## Después` (la explicación), `## Se nota que lo aprendiste cuando` y `## Gemelo`, con un solo problema en el formato de las fichas. La figura se llama igual que el archivo en `JUEGOS`, dentro de `src/laboratorio/juegos.ts`, y sus números se rehacen en `verificacion/laboratorio.py`.
 
 ## Capítulos, `contenido/capitulos/NN.md`
-Cabecera: `pregunta` (va bajo el título), `entrada` (la prueba de entrada) y `texto: |`, los párrafos que presentan el tema. Salen antes de la lista de fichas, con el título "De qué trata". Mientras no haya `texto`, la app no muestra esa parte. El cuerpo son secciones con `##`.
+Cabecera: `pregunta` (va bajo el título), `entrada` (la prueba de entrada) y `texto: |`, los párrafos que presentan el tema. Salen antes de la lista de fichas, con el título "De qué trata". Son obligatorios, con dos párrafos o más: una prueba lo revisa. El cuerpo son secciones con `##`.
 
 ## Notas a mano con flechas
 Las reglas de estilo están en `contenido/diseno.md`. El modelo completo es `contenido/fichas/varianzas.md`. Sirven en cualquier parte del texto: secciones, pasos de una demostración, soluciones, guías y capítulos.

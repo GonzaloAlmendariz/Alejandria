@@ -17,7 +17,7 @@ apuesta:
   o: ["0.0895", "0.0909", "0.0995"]
   x: "0.1 − 21 × 0.0005. El valor verdadero es 0.0909: la recta queda un poco abajo, porque la curva dobla hacia arriba."
 confunde:
-  - [log, "Leer un coeficiente de 0.08 como 8 % es usar la recta de Taylor de la exponencial."]
+  - [log, "**\"Si el paso es el doble de largo, el error de la recta es el doble.\"** Es falso. Cerca del punto es unas cuatro veces mayor, porque crece con el cuadrado de la distancia. Por eso un coeficiente de 0.08 se lee como 8 %, y uno de 0.50 ya no se lee como 50 %."]
 ---
 ## Notación
 - $x$ | **El punto conocido,** donde la aproximación es exacta. | 100
@@ -58,6 +58,8 @@ lee | el error de la recta no pasa de la mitad de lo que dobla, por la distancia
 Si $f''\ge0$, la curva queda arriba de la recta. Si $f''\le0$, abajo.
 
 ## Demostración
+**El plan.** La curva puede doblar de muchas maneras, y hay que acotar cuánto se aparta de su recta. Se compara con una parábola que dobla lo máximo permitido, $M$. Como la curva nunca dobla más, lo que falla la recta no pasa de esa parábola. (c) usa la misma comparación con $M=0$.
+
 ### 1. Coeficientes de la parábola
 :::anota
 $$\n{1}{A}+\n{2}{B}h+\n{3}{C}h^2$$

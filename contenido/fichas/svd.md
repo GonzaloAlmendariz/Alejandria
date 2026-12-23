@@ -12,7 +12,7 @@ formula: |
   4 abajo | patrones entre las preguntas
 figura: svd
 confunde:
-  - [espectral, "Esa necesita una matriz simétrica. La SVD sirve para cualquier tabla."]
+  - [espectral, "**\"Es una técnica distinta de los componentes principales.\"** Es falso. Con la tabla centrada da las mismas direcciones, y trabaja con la tabla completa. El teorema espectral necesita una matriz simétrica."]
 ---
 ## La idea
 Una tabla de datos rara vez es cuadrada. La **SVD** la escribe como una suma de capas:
@@ -32,6 +32,8 @@ lee | la tabla es una suma de capas, y cada capa es una columna por una fila.
 **Quedarse con las primeras capas** da la mejor aproximación de la tabla con esa cantidad de capas. Es el teorema de Eckart y Young, que aquí se usa sin demostrarlo.
 
 ## Demostración
+**El plan.** La tabla no es simétrica y puede no ser cuadrada, así que no se le aplica el teorema espectral. A $X'X$ sí. De ahí salen las direcciones de las preguntas, y al multiplicarlas por $X$, las de las personas. Al final se comprueba que las capas reconstruyen la tabla.
+
 ### Existencia de las capas
 $X'X$ es simétrica y no tiene valores propios negativos, porque $\mathbf a'X'X\mathbf a=\lVert X\mathbf a\rVert^2$. Por el teorema espectral tiene direcciones perpendiculares $\mathbf v_j$, con valores que llamamos $d_j^2$.
 

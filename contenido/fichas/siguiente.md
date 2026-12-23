@@ -16,7 +16,7 @@ apuesta:
   o: ["29 %", "50 %", "100 %"]
   x: "Se divide entre la raíz de 2, que es 1.41. Para bajarlo a la mitad hay que cuadruplicar."
 confunde:
-  - [derivada, "La derivada es la pendiente en un punto. Aquí se avanza una unidad completa y la curva dobla en el camino."]
+  - [derivada, "**\"Cada entrevista más reduce lo mismo la varianza.\"** Es falso. La número 101 la reduce unas 92 veces menos que la número 11. La derivada da la pendiente en un punto. Aquí se avanza una unidad completa."]
 ---
 ## Notación
 - $n$ | **Entrevistas** que ya tienes. | 10
@@ -58,6 +58,8 @@ La derivada dice $\tfrac{n+1}n$ veces lo que ahorra. El error relativo es $1/n$.
 Hay que multiplicar la muestra por 4. Al duplicarla, el error estándar se divide entre $\sqrt2$: baja 29 %.
 
 ## Demostración
+**El plan.** Las tres partes salen de operar con fracciones que tienen $n$ abajo. Primero se resta la varianza con $n$ y con $n+1$. Luego esa resta se compara con la derivada, que mira un solo punto. Al final se cambia $n$ por $kn$ y se ve qué pasa con la raíz.
+
 ### 1. Resta de fracciones
 :::anota
 $$\frac1n-\frac1{n+1}=\frac{\n{1}{(n+1)-n}}{\n{2}{n(n+1)}}=\frac{\n{3}{1}}{n(n+1)}$$

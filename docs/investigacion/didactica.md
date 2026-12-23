@@ -11,8 +11,8 @@ Investigación didáctica, 23 de diciembre de 2026. Continúa los informes [16](
 | 1 | **Pasos en blanco después de cada ejemplo resuelto:** falta uno, faltan dos, entero. | 1 de las 83 fichas completas tiene un problema así. El informe 16 ya lo ponía primero. | Sólida para los ejemplos resueltos, media para ir quitando pasos | Medio |
 | 2 | **Una guía de 15 minutos, "Cómo leer una demostración",** enlazada desde cada una. | No existe. | Media: tres experimentos | Bajo |
 | 3 | **Una respuesta modelo en "Explícalo sin mirar",** que se abre después de escribir la tuya. | 308 preguntas en 83 fichas, ninguna con respuesta. | Media | Medio |
-| 4 | **Nombrar el error, decir que es falso y explicar por qué,** en ese orden. | "Se confunde con" distingue dos ideas, pero no suele decir cuál es la lectura equivocada. | Sólida en ciencias, poca en estadística | Bajo |
-| 5 | **Abrir cada demostración con su plan:** qué estorba, qué idea lo resuelve, dónde termina. | 4 de 98 lo hacen. | Débil a media | Bajo |
+| 4 | **Nombrar el error, decir que es falso y explicar por qué,** en ese orden. | "Se confunde con" distingue dos ideas, pero no suele decir cuál es la lectura equivocada. **Hecho en los capítulos 9 a 12 y 17 a 20.** | Sólida en ciencias, poca en estadística | Bajo |
+| 5 | **Abrir cada demostración con su plan:** qué estorba, qué idea lo resuelve, dónde termina. | Lo hacían 4 de 98. **Hecho en los capítulos 9 a 12 y 17 a 20.** | Débil a media | Bajo |
 | 6 | **Arreglar el repaso.** No mostrar el título de la ficha antes de responder y hacer volver también las demostraciones (informe 18). | **Hecho el 23 de diciembre.** Antes la pantalla decía "Pregunta 1 de 3: Error estándar", y los problemas de demostrar casi nunca volvían. | Media | Bajo |
 | 7 | **Un botón para ocultar las notas a mano.** Siguen visibles al entrar. | Las notas están siempre. | Media | Bajo |
 | 8 | **Un árbol doble en la ficha de Bayes,** con personas y no con porcentajes. | Hay tabla de mil encuestas, que ya es buena. | Media: un ensayo grande | Medio |

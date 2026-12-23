@@ -16,7 +16,7 @@ apuesta:
   o: ["Puede dar 2, según cuánto varíe x en cada zona", "1.4, el promedio de los hogares", "2, siempre"]
   x: "La regresión da más peso a la zona donde x varía más. Si en el sur varía el doble, sale 2.0 aun con un censo."
 confunde:
-  - [peso, "El peso corrige a quién entrevistaste. No convierte un coeficiente en el efecto promedio."]
+  - [peso, "**\"Con pesos, el coeficiente es el efecto promedio de la población.\"** Es falso. Es el de la recta que saldría de un censo, y esa recta da más importancia a las zonas donde x varía más."]
   - [robusto, "Ponderar cambia el coeficiente. El error robusto no lo cambia."]
 ---
 ## Notación
@@ -73,6 +73,8 @@ No es el efecto promedio, $\sum_g\tfrac{N_g}N\beta_g$, salvo que $V_g$ o $\beta_
 Si la recta es la misma para todos y la probabilidad de entrar depende solo de $x$, la pendiente **sin** pesos también es insesgada, y suele ser más precisa.
 
 ## Demostración
+**El plan.** Cada parte responde algo distinto: qué recta se estima con pesos, qué promedia cuando el efecto cambia por zona y cuándo los pesos sobran. En las dos primeras se abren las sumas y se reconoce el total que hay en cada una. En la última basta ver que, con $x$ fijo, entrar en la muestra no informa sobre el error.
+
 ### 1. Recta a partir de totales
 Abre las sumas. Arriba queda
 :::anota

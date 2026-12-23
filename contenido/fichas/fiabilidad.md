@@ -17,7 +17,7 @@ apuesta:
   o: ["0.30", "0.60", "0.42"]
   x: "Se multiplica por la raíz del producto de las fiabilidades: $0.60\\cdot\\sqrt{0.5\\cdot0.5}=0.30$. El ruido la reduce a la mitad."
 confunde:
-  - [validez, "Fiable quiere decir que se repite. Válido, que mide lo que dice."]
+  - [validez, "**\"Si el alfa es alto, la escala mide lo que dice.\"** Es falso. Un alfa alto indica que las respuestas a las preguntas se parecen entre sí. Que midan el concepto es otra propiedad, la validez, y se argumenta aparte."]
   - [icc, "La cuenta es la misma: preguntas dentro de una persona, en vez de vecinos dentro de una manzana."]
 ---
 ## Notación
@@ -68,6 +68,8 @@ $$r_k=\frac{\n{1}{k\,r}}{1+\n{2}{(k-1)\,r}}$$
 :::
 
 ## Demostración
+**El plan.** La parte verdadera, $T$, no se ve. Pero el ruido de una medición no se relaciona con nada, así que al cruzar dos mediciones desaparece y queda $T$. Esa idea se usa con una pregunta repetida, luego con dos variables y al final con $k$ preguntas.
+
 ### 1. Covarianza entre dos mediciones
 :::anota
 $$\begin{aligned}\operatorname{Cov}(X,X')&=\,\n{1}{\operatorname{Cov}(T,T)}+\operatorname{Cov}(T,E')\\[6pt]&\quad+\,\n{2}{\operatorname{Cov}(E,T)+\operatorname{Cov}(E,E')}\end{aligned}$$

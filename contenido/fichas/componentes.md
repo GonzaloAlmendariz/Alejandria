@@ -16,7 +16,7 @@ apuesta:
   o: ["67 %", "50 %", "33 %"]
   x: "Los valores propios son 2, 0.5 y 0.5. El primero es 2 de 3."
 confunde:
-  - [validez, "Juntar mucha varianza no prueba que el índice mida la riqueza. Eso se argumenta aparte."]
+  - [validez, "**\"Si el primer componente junta 67 % de la varianza, mide bien la riqueza.\"** Es falso. Junta lo que más diferencia a la gente, y eso puede ser otra cosa. Que sea la riqueza se argumenta aparte."]
   - [fiabilidad, "El alfa pregunta si las preguntas van juntas. Aquí se decide cuánto pesa cada una."]
 ---
 ## Notación
@@ -62,6 +62,8 @@ $$\n{1}{V(c_j)=\lambda_j}\qquad\n{2}{\operatorname{Cov}(c_i,c_j)=0}$$
 $\lambda_1+\dots+\lambda_k$ es la varianza total, que es $k$ si estandarizas. Quedarte con los $m$ primeros deja afuera, en promedio, una distancia al cuadrado de $\lambda_{m+1}+\dots+\lambda_k$ por hogar.
 
 ## Demostración
+**El plan.** Hay infinitas maneras de dar pesos a las preguntas. Escritos en las direcciones propias de $S$, la varianza es un promedio de los valores propios, y el mayor se alcanza en la primera dirección. Las otras partes usan los mismos ejes: ahí las covarianzas son cero y los largos al cuadrado se suman.
+
 ### 1. Pesos en las direcciones propias
 Como $S$ es simétrica, tiene $k$ direcciones propias perpendiculares de largo 1. Escribe $\mathbf a=\sum c_j\mathbf v_j$, con $\sum c_j^2=1$. Entonces
 :::anota

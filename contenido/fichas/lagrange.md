@@ -17,7 +17,7 @@ apuesta:
   o: ["Las mismas", "El doble", "La mitad"]
   x: "Le toca el doble por su dispersión y se divide entre la raíz de 4, que es 2. Se cancelan."
 confunde:
-  - [reparto, "Allá todas las entrevistas cuestan lo mismo. Aquí se demuestra también con costos distintos."]
+  - [reparto, "**\"Conviene gastar lo mismo en cada zona.\"** Es falso, salvo por casualidad. Lo que se iguala es la mejora que da el último sol en cada zona. En la otra ficha todas las entrevistas cuestan lo mismo."]
 ---
 ## Notación
 - $W_h=N_h/N$ | **Peso de la zona.** | $\tfrac23$ Centro, $\tfrac13$ Periferia
@@ -83,6 +83,8 @@ $$V_{\min}=\frac{K^2}{\n{1}{B}},\qquad\lambda=\frac{K^2}{\n{2}{B^2}}$$
 con $K=\sum_hW_hS_h\sqrt{c_h}$.
 
 ## Demostración
+**El plan.** Hay infinitos repartos con el mismo presupuesto y no se pueden probar uno por uno. Se supone que uno ya es el mejor: si mover un sol de zona bajara la varianza, no lo sería. De ahí sale una condición, y de la condición, la fórmula. Una desigualdad confirma que ningún reparto la supera.
+
 ### 1. Traslado de un sol
 Quita un sol de la zona 1 y ponlo en la 2. Son $1/c_1$ entrevistas menos y $1/c_2$ más. Si la derivada de $V$ por sol no es igual en las dos, uno de los dos traslados baja la varianza. En el óptimo no puede haber mejora, así que son iguales. La derivada de $W_h^2S_h^2/n_h$ respecto de $n_h$ es $-W_h^2S_h^2/n_h^2$, y por sol se divide entre $c_h$. **Queda probado (a).**
 :::usa minimo

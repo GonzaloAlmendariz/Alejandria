@@ -16,7 +16,7 @@ apuesta:
   o: ["Subiendo un cerro, un paso cada vez", "Sorteando cuatro muestras", "Probando cuatro modelos"]
   x: "No hay fórmula para la cumbre. Cada paso usa la pendiente y la curvatura para acercarse."
 confunde:
-  - [verosimilitud, "Allá se ve la curva y se halla la cumbre con una desigualdad. Aquí se usa un método que sirve para casi cualquier modelo."]
+  - [verosimilitud, "**\"El valor más verosímil es el más probable.\"** Es falso. Es el valor con el que los datos observados resultan más probables. La otra ficha halla la cumbre con una desigualdad. Aquí se usa un método que sirve para casi cualquier modelo."]
 ---
 ## Notación
 - $\theta$ | **Lo que quieres estimar.** Se lee "zeta", y en inglés, "theta". | una proporción $p$
@@ -73,6 +73,8 @@ $$\n{1}{\theta}-\frac{\n{2}{\ell'(\theta)}}{\n{3}{\ell''(\theta)}}$$
 :::
 
 ## Demostración
+**El plan.** La cumbre está donde la pendiente es cero, y con el logaritmo esa pendiente es una suma fácil de derivar. Eso da (a). Para (b) se deriva que las probabilidades suman 1. Cuando la ecuación no se puede despejar, el cerro se cambia por una parábola, que tiene una fórmula para su cumbre.
+
 ### 1. Respuestas de sí o no
 $\ell(p)=k\ln p+(n-k)\ln(1-p)$. Deriva e iguala a cero:
 :::anota

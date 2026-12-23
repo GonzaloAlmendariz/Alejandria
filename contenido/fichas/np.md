@@ -11,7 +11,7 @@ formula: |
   3 arriba | el corte: desde aquí rechazas
 figura: np
 confunde:
-  - [poder, "Allá se calcula cuánto detecta una prueba. Aquí se elige la que más detecta."]
+  - [poder, "**\"La mejor prueba es la que tiene menos falsas alarmas.\"** Es falso. Una prueba que nunca rechaza no tiene ninguna, y tampoco detecta nada. Primero se fijan las falsas alarmas y luego se busca la que más detecta. La otra ficha calcula cuánto detecta una prueba ya elegida."]
 ---
 ## La idea
 Hay dos explicaciones, $\theta_0$ y $\theta_1$. Tienes que decidir con qué resultados rechazas la primera. Cada resultado que agregas a la zona de rechazo:
@@ -31,6 +31,8 @@ $$\frac{\n{1}{0.121}}{\n{2}{0.010}}\approx\n{3}{12.4}$$
 **Lema de Neyman y Pearson.** Rechazar cuando $L(\theta_1)/L(\theta_0)\ge k$ da más poder que cualquier otra regla con las mismas falsas alarmas, o menos.
 
 ## Demostración
+**El plan.** Hay demasiadas reglas posibles para compararlas una por una. Se toma una cualquiera y se quita lo que comparte con la del lema. En lo que queda, los resultados del lema rinden al menos $k$ por cada falsa alarma, y los de la otra, menos de $k$.
+
 Llama $A$ a la zona del lema y $B$ a otra cualquiera, que no tenga más falsas alarmas. Quita lo que comparten. Queda:
 - **Solo en $A$:** ahí cada resultado cumple $f_1\ge k\,f_0$. Al sumar, $P_1(\text{solo }A)\ge k\,P_0(\text{solo }A)$.
 - **Solo en $B$:** ahí $f_1<k\,f_0$. Al sumar, $P_1(\text{solo }B)\le k\,P_0(\text{solo }B)$.
