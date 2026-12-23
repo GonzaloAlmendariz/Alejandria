@@ -56,7 +56,7 @@ $\mathbf a=\mathbf v_1$, y su varianza es $\lambda_1$.
 :::anota
 $$\n{1}{V(c_j)=\lambda_j}\qquad\n{2}{\operatorname{Cov}(c_i,c_j)=0}$$
 1 abajo | cada uno varía lo que dice su valor propio
-2 abajo | saber uno no te dice nada del otro
+2 abajo | si uno sube, el otro no tiende a subir ni a bajar
 :::
 ### c. La varianza se reparte
 $\lambda_1+\dots+\lambda_k$ es la varianza total, que es $k$ si estandarizas. Quedarte con los $m$ primeros deja afuera, en promedio, una distancia al cuadrado de $\lambda_{m+1}+\dots+\lambda_k$ por hogar.

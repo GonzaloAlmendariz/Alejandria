@@ -36,4 +36,4 @@ export function conNotas(W: number, H: number, dibujo: string, o: { arriba?: (No
 }
 
 /** Las mismas notas sobre un dibujo que no se mueve de su sitio, como las escenas que se giran. Si al girar algo queda detrás del texto, su nota se calla. */
-export const encima = (W: number, arriba: (Nota | false)[]) => { const { dy } = conNotas(W, 0, "", { arriba }); return conNotas(W, 0, "", { arriba: arriba.map((v) => v && v.q[1] > dy && { ...v, q: [v.q[0], v.q[1] - dy] as P2 }) }).s; };
+export const encima = (W: number, arriba: (Nota | false)[]) => { const { dy } = conNotas(W, 0, "", { arriba }); return conNotas(W, 0, "", { arriba: arriba.map((v) => v && v.q[1] > dy && { ...v, q: [v.q[0], v.q[1] - dy] as P2 }), alto: dy }).s; };
