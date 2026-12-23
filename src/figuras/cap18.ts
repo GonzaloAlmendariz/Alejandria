@@ -13,16 +13,16 @@ const area = (p: Plano, f: (x: number) => number, a: number, b: number, color: s
 export const pedacitos: Figura = (c) => {
   let n = 4, modo = "ini", para = () => {};
   const f = (x: number) => 12 * x - 3 * x * x;
-  elige(c.raiz, [["ini", "Ritmo al empezar"], ["med", "Ritmo al medio"]], modo, (v) => { modo = v; pinta(); }, "Qué altura usas en cada tramo");
+  elige(c.raiz, [["ini", "Ritmo al empezar"], ["med", "Ritmo al medio"]], modo, (v) => { modo = v; pinta(); }, "Altura de cada tramo");
   const s = svg(c.raiz, "Curva del ritmo de trabajo con barras debajo"), nota = dice(c.raiz), m = mando(c.raiz, { rotulo: "Tramos", min: 1, max: 60, paso: 1, valor: n, alMover: (v) => { para(); n = v; pinta(); } });
-  boton(fila(c.raiz), "Cortar cada vez más fino", () => { para(); para = anima(2600, (t) => { n = Math.round(1 + 59 * t * t); m.pon(n); pinta(); }); }, true);
+  boton(fila(c.raiz), "Reducir los tramos", () => { para(); para = anima(2600, (t) => { n = Math.round(1 + 59 * t * t); m.pon(n); pinta(); }); }, true);
   const pinta = () => {
     const W = s.ancho(), H = 320, p = plano(W, H, { x: [0, 4], y: [0, 14], xs: [0, 1, 2, 3, 4], ys: [0, 6, 12], rx: "horas" }), d = 4 / n, A = [...Array(n)].map((_, i) => f((i + (modo === "med" ? 0.5 : 0)) * d));
     const med = modo === "med", falta = n === 1 ? (med ? 2 : 2) : med ? d * 0.85 : (Math.max(1, Math.floor(n / 2) - 1) + 0.7) * d, sobra = med ? (n === 1 ? 0.2 : 0.1 * d) : n - 0.15 > 0 ? (n - 0.2) * d : 4, barra = A[med ? 0 : n - 1];
-    const N = conNotas(W, H, area(p, f, 0, 4, "#fff") + A.map((a, i) => rec(p.X(i * d), p.Y(a), p.X(d) - p.X(0), p.Y(0) - p.Y(a), C.estimacion, `opacity=".82" stroke="#fff" stroke-width="${n > 30 ? 0.4 : 1.2}"`)).join("") + p.curva(f, C.tinta, 5) + p.marco, { ry: "encuestas por hora", arriba: n > 24 ? [{ q: [p.X(2), p.Y(12)], t: "de tan finas, las barras ya son la curva" }] : [!(med && n === 1) && { q: [p.X(falta), p.Y(f(falta) - (n === 1 ? 6 : 0.6))], t: n === 1 ? "sin barra: falta todo" : "en blanco, lo que falta contar" }, !(n === 1 && !med) && { q: [p.X(sobra), p.Y(barra)], t: "aquí la barra se pasa" }] });
+    const N = conNotas(W, H, area(p, f, 0, 4, "#fff") + A.map((a, i) => rec(p.X(i * d), p.Y(a), p.X(d) - p.X(0), p.Y(0) - p.Y(a), C.estimacion, `opacity=".82" stroke="#fff" stroke-width="${n > 30 ? 0.4 : 1.2}"`)).join("") + p.curva(f, C.tinta, 5) + p.marco, { ry: "encuestas por hora", arriba: n > 24 ? [{ q: [p.X(2), p.Y(12)], t: "de tan finas, las barras ya son la curva" }] : [!(med && n === 1) && { q: [p.X(falta), p.Y(f(falta) - (n === 1 ? 6 : 0.6))], t: n === 1 ? "sin barra: no cuenta nada" : "en blanco, lo que falta contar" }, !(n === 1 && !med) && { q: [p.X(sobra), p.Y(barra)], t: "aquí la barra cuenta de más" }] });
     s.pon(W, N.H, N.s);
     const t = suma(A) * d;
-    nota.textContent = `${n} ${n === 1 ? "tramo" : "tramos"} de ${d >= 1 ? `${num(d)} ${d === 1 ? "hora" : "horas"}` : `${num(d * 60)} minutos`}. Las barras suman ${num(t)} encuestas. Fueron 32. ${Math.abs(t - 32) < 0.05 ? "Ya no se nota la diferencia." : ""}`;
+    nota.textContent = `${n} ${n === 1 ? "tramo" : "tramos"} de ${d >= 1 ? `${num(d)} ${d === 1 ? "hora" : "horas"}` : `${num(d * 60)} minutos`}. Las barras suman ${num(t)} encuestas. Fueron 32. ${Math.abs(t - 32) < 0.05 ? "La diferencia ya es mínima." : ""}`;
   };
   c.dibuja(pinta);
 };
@@ -103,7 +103,7 @@ export const esperanzaCont: Figura = (c) => {
     // La flecha del apoyo llega de costado, para no pasar sobre los números de la regla.
     const lado = x < 0.5 ? 1 : -1, N = conNotas(W, H, `<g transform="rotate(${giro.toFixed(2)} ${X(x).toFixed(1)} ${base + 6})">${pol(pts, "#fff", filete)}${lin([X(0) - 12, base + 3], [X(1) + 12, base + 3], C.tinta, 7)}${lin([X(med), base], [X(med), base - f(med) * h], C.tinta, 2, CORTADA)}</g>` + pol([[X(x), base + 8], [X(x) - 17, base + 42], [X(x) + 17, base + 42]], Math.abs(giro) < 0.35 ? C.real : C.tinta) + lin([0, base + 42], [W, base + 42], C.tinta, 2) + [0, 0.5, 1].map((v) => txt(X(v), base + 64, v, { a: "middle" })).join(""), { arriba: [{ q: gira([X(med), base - f(med) * h]), t: "la mitad del área a cada lado" }, { q: [X(x) + lado * 11, base + 24], x: X(x) + lado * 110, t: eq ? "en equilibrio: este es el promedio" : "el apoyo: muévelo hasta que quede plano" }] });
     s.pon(W, N.H, N.s);
-    nota.textContent = `Densidad: ${num(k)} por x elevado a ${num(k - 1)}. Promedio ${fijo(m, 3)}, desviación ${fijo(Math.sqrt(V), 3)}, mediana ${fijo(med, 3)} en la línea cortada. ${Math.abs(giro) < 0.35 ? "Se equilibra: el apoyo está en el promedio." : giro > 0 ? "Se cae hacia la derecha: mueve el apoyo hacia allá." : "Se cae hacia la izquierda: mueve el apoyo hacia allá."}`;
+    nota.textContent = `Densidad: ${num(k)} por x elevado a ${num(k - 1)}. Promedio ${fijo(m, 3)}, desviación ${fijo(Math.sqrt(V), 3)}, mediana ${fijo(med, 3)} en la línea cortada. ${Math.abs(giro) < 0.35 ? "Se equilibra: el apoyo está en el promedio." : giro > 0 ? "Se inclina hacia la derecha: el apoyo debe ir hacia ese lado." : "Se inclina hacia la izquierda: el apoyo debe ir hacia ese lado."}`;
   };
   c.dibuja(pinta);
 };

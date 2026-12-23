@@ -31,12 +31,12 @@ export const combinacion: Figura = (c) => {
   const meta: P2 = [0.5, 2.5];
   elige(c.raiz, [["no", "Dos direcciones"], ["si", "Una sola recta"]], misma, (v) => { misma = v; M[1][1] = v === "si" ? -0.5 : 1; pinta(); });
   const s = svg(c.raiz, "Dos flechas que se estiran y se suman para llegar a un punto", "corta"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Cuánto de la roja", min: -1.5, max: 2, paso: 0.25, valor: a, formato: num, alMover: (v) => { a = v; pinta(); } });
-  mando(g, { rotulo: "Cuánto de la azul", min: -1.5, max: 2, paso: 0.25, valor: b, formato: num, alMover: (v) => { b = v; pinta(); } });
+  mando(g, { rotulo: "Cantidad de la roja", min: -1.5, max: 2, paso: 0.25, valor: a, formato: num, alMover: (v) => { a = v; pinta(); } });
+  mando(g, { rotulo: "Cantidad de la azul", min: -1.5, max: 2, paso: 0.25, valor: b, formato: num, alMover: (v) => { b = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), H = 330, z = mv(M, [a, b]), llega = Math.hypot(z[0] - meta[0], z[1] - meta[1]) < 0.01;
     s.pon(W, H, hoja(M, W, H, { u: Math.min(W / 7, 58), nombres: ["u", "v"], encima: (P, E) => lin(P(0, 0), P(a, 0), ROJO, 5, 'opacity=".55"') + lin(P(a, 0), P(a, b), AZUL, 5, 'opacity=".55"') + circ(...E(...meta), 13, "#fff", 'stroke="#15171b" stroke-width="3" stroke-dasharray="5 4"') + circ(...P(a, b), 8, C.tinta, 'stroke="#fff" stroke-width="2"') }).s);
-    nota.textContent = `${num(a)} de la roja más ${num(b)} de la azul llega a (${num(z[0])}, ${num(z[1])}). ${llega ? "Llegaste, y es la única receta." : misma === "si" ? "La azul es la roja encogida y al revés: por más que las estires, no sales de la recta. El punto queda fuera." : "Haz que el punto negro caiga en el círculo punteado."}`;
+    nota.textContent = `${num(a)} de la roja más ${num(b)} de la azul llega a (${num(z[0])}, ${num(z[1])}). ${llega ? "Es el punto buscado, y esta es la única combinación que llega a él." : misma === "si" ? "La azul es la roja encogida y en sentido contrario: ninguna combinación sale de la recta. El punto queda fuera." : "Lleva el punto negro al círculo punteado."}`;
   };
   c.dibuja(pinta);
 };
@@ -68,13 +68,13 @@ export const matriz: Figura = (c) => {
       const o = P([0, 0, 0]);
       return s + circ(...o, 6, C.tinta) + E.map((x) => { const q = P(x.p), v = [q[0] - o[0], q[1] - o[1]], L = Math.hypot(...v) || 1; return txt(q[0] + (v[0] / L) * 20, q[1] + (v[1] / L) * 20 + 6, "ijk"[x.k], { a: "middle", t: 20, w: 600, lectura: true, color: COL[x.k], halo: "#fff" }); }).join("");
     }, { alcance: al });
-    nota.textContent = `Columna roja, adónde fue i. Azul, adónde fue j. Negra, k. ${plana ? "El cubo quedó sin volumen: muchos puntos cayeron en el mismo lugar y no hay vuelta atrás." : cual === "Sin mover" ? "Esta es la identidad: deja todo donde estaba." : `El volumen es ${num(Math.abs(d))} ${Math.abs(d) === 1 ? "vez" : "veces"} el de partida${d < 0 ? ", y quedó dado vuelta, como en un espejo" : ""}.`}`;
+    nota.textContent = `Columna roja, adónde fue i. Azul, adónde fue j. Negra, k. ${plana ? "El cubo quedó sin volumen: muchos puntos cayeron en el mismo lugar y el movimiento no se puede deshacer." : cual === "Sin mover" ? "Esta es la identidad: deja todo donde estaba." : `El volumen es ${num(Math.abs(d))} ${Math.abs(d) === 1 ? "vez" : "veces"} el de partida${d < 0 ? ", y quedó invertido, como en un espejo" : ""}.`}`;
   };
   pinta();
 };
 
 /** Calzar un faro con una silueta. */
-const METAS: [Matriz, string][] = [[[[1, 1], [0, 1]], "La inclinaste: la roja se quedó quieta y la azul se fue de lado."], [[[0, -1], [1, 0]], "La giraste un cuarto de vuelta. Las dos flechas conservan su largo."], [[[2, 0], [0, 0.5]], "La estiraste a lo ancho y la encogiste a lo alto. El área sigue igual."], [[[-1, 0], [0, 1]], "La reflejaste: la roja apunta al otro lado."], [[[1, -1], [1, 1]], "La giraste 45 grados y además creció."], [[[1.5, 0.5], [-0.5, 1]], "La estiraste y la inclinaste a la vez."]];
+const METAS: [Matriz, string][] = [[[[1, 1], [0, 1]], "La inclinaste: la roja no cambió y la azul se desplazó hacia un lado."], [[[0, -1], [1, 0]], "La giraste un cuarto de vuelta. Las dos flechas conservan su largo."], [[[2, 0], [0, 0.5]], "La estiraste a lo ancho y la encogiste a lo alto. El área sigue igual."], [[[-1, 0], [0, 1]], "La reflejaste: la roja apunta al otro lado."], [[[1, -1], [1, 1]], "La giraste 45 grados y además creció."], [[[1.5, 0.5], [-0.5, 1]], "La estiraste y la inclinaste a la vez."]];
 export const silueta: Figura = (c) => {
   const M = id(2);
   let k = 0, u = 1, O: P2 = [0, 0], pista = false;
@@ -86,7 +86,7 @@ export const silueta: Figura = (c) => {
   const pinta = () => {
     const W = s.ancho(), H = 340, h = hoja(M, W, H, { meta: METAS[k][0], faro: true, asas: true, u: Math.min(W / 4.4, 100) }), T = METAS[k][0], ok = M.every((r, i) => r.every((v, j) => Math.abs(v - T[i][j]) < 0.06)), j = [0, 1].find((q) => [0, 1].some((i) => Math.abs(M[i][q] - T[i][q]) > 0.06)) ?? 0;
     u = h.u; O = h.O; s.pon(W, H, h.s);
-    nota.textContent = ok ? `Calzó. ${METAS[k][1]}` : pista ? `Empieza por la flecha ${j ? "azul" : "roja"}: tiene que terminar en (${num(T[0][j])}, ${num(T[1][j])}).` : "Arrastra las puntas, o escribe los números, hasta que el faro blanco calce con la silueta.";
+    nota.textContent = ok ? `Coincide. ${METAS[k][1]}` : pista ? `Empieza por la flecha ${j ? "azul" : "roja"}: tiene que terminar en (${num(T[0][j])}, ${num(T[1][j])}).` : "Arrastra las puntas, o escribe los números, hasta que el faro blanco coincida con la silueta.";
   };
   toma(s.s, M, () => ({ u, O }), () => { ed(); pinta(); }, 2);
   c.dibuja(pinta);
@@ -104,7 +104,7 @@ export const producto: Figura = (c) => {
     const W = s.ancho(), w = (W - 12) / 2, H = 270, A = T[a][0], B = T[b][0], u = Math.min(w / 4.2, 62), lado = (N: Matriz, x: number, t: string) => `<svg x="${x}" y="28" width="${w}" height="${H - 28}" viewBox="0 0 ${w} ${H - 28}">${hoja(N, w, H - 28, { u, faro: true, origen: [w * 0.5, H * 0.55] }).s}</svg>` + txt(x, 16, t, { w: 600, t: 14 });
     const X = mm(A, B), Y = mm(B, A), f = (M: Matriz) => `(${num(M[0][0])}, ${num(M[1][0])}) y (${num(M[0][1])}, ${num(M[1][1])})`, igual = JSON.stringify(X) === JSON.stringify(Y);
     s.pon(W, H, lado(X, 0, `${T[b][1]}, ${T[a][1]}`) + lado(Y, w + 12, `${T[a][1]}, ${T[b][1]}`));
-    nota.textContent = `A la izquierda, columnas ${f(X)}. A la derecha, ${f(Y)}. ${igual ? "Aquí el orden no cambia nada." : "Las mismas dos órdenes, al revés, dan otra cosa."}`;
+    nota.textContent = `A la izquierda, columnas ${f(X)}. A la derecha, ${f(Y)}. ${igual ? "Aquí el orden no cambia nada." : "Los mismos dos movimientos, en el otro orden, dan otro resultado."}`;
   };
   c.dibuja(pinta);
 };
@@ -115,11 +115,11 @@ export const determinante: Figura = (c) => {
   let u = 1, O: P2 = [0, 0];
   const s = svg(c.raiz, "Hoja cuadriculada con el cuadrado unitario convertido en paralelogramo", "corta"), pie = el("div", "", "", c.raiz), ed = editor(pie, M, () => pinta(), { colores: COL }), nota = dice(c.raiz), f = fila(c.raiz);
   const pon = (N: Matriz) => { N.forEach((r, i) => r.forEach((v, j) => (M[i][j] = v))); ed(); pinta(); };
-  boton(f, "Aplastar", () => pon([[2, 1], [1, 0.5]])); boton(f, "Dar vuelta", () => pon([[0.5, 2], [1.5, 0.5]])); boton(f, "Empezar de nuevo", () => pon([[2, 0.5], [0.5, 1.5]]));
+  boton(f, "Aplastar", () => pon([[2, 1], [1, 0.5]])); boton(f, "Invertir", () => pon([[0.5, 2], [1.5, 0.5]])); boton(f, "Empezar de nuevo", () => pon([[2, 0.5], [0.5, 1.5]]));
   const pinta = () => {
     const W = s.ancho(), H = 330, h = hoja(M, W, H, { asas: true, area: true, u: Math.min(W / 6.4, 68) }), d = det(M);
     u = h.u; O = h.O; s.pon(W, H, h.s);
-    nota.textContent = `${num(M[0][0])} × ${num(M[1][1])} − ${num(M[0][1])} × ${num(M[1][0])} = ${num(d)}. ${Math.abs(d) < 0.005 ? "La hoja entera cayó en una línea. No se puede deshacer." : `Cualquier dibujo ocupa ${num(Math.abs(d))} ${Math.abs(d) === 1 ? "vez" : "veces"} lo que ocupaba.${d < 0 ? " El signo menos avisa que la hoja quedó dada vuelta." : ""}`}`;
+    nota.textContent = `${num(M[0][0])} × ${num(M[1][1])} − ${num(M[0][1])} × ${num(M[1][0])} = ${num(d)}. ${Math.abs(d) < 0.005 ? "La hoja entera cayó en una línea. No se puede deshacer." : `Cualquier dibujo ocupa ${num(Math.abs(d))} ${Math.abs(d) === 1 ? "vez" : "veces"} lo que ocupaba.${d < 0 ? " El signo menos indica que la hoja quedó invertida." : ""}`}`;
   };
   toma(s.s, M, () => ({ u, O }), () => { ed(); pinta(); });
   c.dibuja(pinta);

@@ -50,7 +50,7 @@ export const proyeccion: Figura = (c) => {
   const y = [6, 6, 12];
   let a = 6, b = 1, para = () => {};
   const p2 = svg(c.raiz, "Tres hogares, una recta y sus tres errores"), v3 = espacio3d(c, c.raiz, "El gasto real, el plano de las rectas posibles y la soga entre ambos.", { vistas: [["Volver al inicio", LIBRE], ["Ver de canto", CANTO]], centro: [1.6, 0, 0.7], alcance: 4.6, H: 280 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  const ma = mando(g, { rotulo: "a, donde empieza la recta", min: -4, max: 14, paso: 0.5, valor: a, formato: num, alMover: (v) => { para(); a = v; pinta(); } }), mb = mando(g, { rotulo: "b, cuánto sube", min: -2, max: 7, paso: 0.5, valor: b, formato: num, alMover: (v) => { para(); b = v; pinta(); } });
+  const ma = mando(g, { rotulo: "a, inicio de la recta", min: -4, max: 14, paso: 0.5, valor: a, formato: num, alMover: (v) => { para(); a = v; pinta(); } }), mb = mando(g, { rotulo: "b, pendiente", min: -2, max: 7, paso: 0.5, valor: b, formato: num, alMover: (v) => { para(); b = v; pinta(); } });
   boton(fila(c.raiz), "Llevar la soga a su mínimo", () => { const A = a, B = b; para(); para = anima(900, (t) => { a = A + (2 - A) * t; b = B + (3 - B) * t; ma.pon(Math.round(a * 2) / 2); mb.pon(Math.round(b * 2) / 2); pinta(); }); }, true);
   const pinta = () => {
     const f = PER.map((x) => a + b * x), e = menos(y, f), q = pun(e, e), W = p2.ancho(), H = 200, X = (v: number) => 30 + ((v - 0.5) / 3) * (W - 60), Y = (v: number) => H - 26 - (Math.max(-1, Math.min(15, v)) / 15) * (H - 36);
@@ -59,7 +59,7 @@ export const proyeccion: Figura = (c) => {
       const P = (v: readonly number[]) => V.P(piso(v)), M: V3 = [8, 8, 8], pl = [[-4, -4], [7, -4], [7, 4], [-4, 4]].map(([x, z]) => V.P([x, z, 0])), best = q < 6.001, fi = menos(f, M), lejos = Math.max(...fi.map(Math.abs)) > 9;
       return pol(pl, "#fff", `opacity=".6" stroke="${C.tinta}" stroke-width="1.5"`) + [-4, -2, 0, 2, 4, 6].map((x) => lin(V.P([x, -4, 0]), V.P([x, 4, 0]), C.tinta, 1, 'opacity=".25"')).join("") + [-4, -2, 0, 2, 4].map((z) => lin(V.P([-4, z, 0]), V.P([7, z, 0]), C.tinta, 1, 'opacity=".25"')).join("") + flecha(P(M), P(y), C.muestra, 6) + (lejos ? "" : lin(P(f), P(y), C.tinta, 3, 'stroke-dasharray="7 5"') + flecha(P(M), P(f), AZUL, 6) + (best ? recto(P, f, menos(M, f), e, 0.7) : "")) + circ(...P(M), 5, C.tinta) + txt(P(y)[0] + 8, P(y)[1] - 10, "gasto real", { w: 600, ...halo }) + (lejos ? "" : txt(P(f)[0] + 10, P(f)[1] + 20, "recta", { w: 600, color: AZUL, halo: "#fff" }));
     });
-    nota.textContent = `Errores ${e.map((v) => fijo(v, 1).replace(/\.0$/, "")).join(", ")}. La soga al cuadrado mide ${fijo(q, 1).replace(/\.0$/, "")}. ${q < 6.001 ? "No se puede acortar más: queda en ángulo recto con el plano. El R² es 18/24 = 0.75." : "El plano son todas las rectas posibles, vistas desde el promedio. La soga va de tu recta al gasto real."}`;
+    nota.textContent = `Errores ${e.map((v) => fijo(v, 1).replace(/\.0$/, "")).join(", ")}. La soga al cuadrado mide ${fijo(q, 1).replace(/\.0$/, "")}. ${q < 6.001 ? "No se puede acortar más: queda en ángulo recto con el plano. El R² es 18/24 = 0.75." : "El plano son todas las rectas posibles, vistas desde el promedio. La soga va de la recta elegida al gasto real."}`;
   };
   c.dibuja(pinta);
 };
@@ -81,7 +81,7 @@ export const rango: Figura = (c) => {
       else for (let i = 0; i < 8; i++) for (const b of [1, 2, 4]) if (!(i & b)) s += lin(P(cub[i]), P(cub[i | b]), C.tinta, 1.6, 'stroke-dasharray="4 5"');
       return s + fl(UNO, "constante", C.tinta) + fl(N, "norte", ROJO) + fl(z, k === "sur" ? "sur" : k === "cel" ? "celular" : "casi sur", AZUL);
     });
-    nota.textContent = k === "sur" ? `Rango 2: las tres caben en un plano. Constante ${20 - t}, norte ${num(-8 + t)}, sur ${t}: la predicción es 12, 12 y 20. Mueve la regla: cambia la receta, no la predicción.` : k === "cel" ? "Rango 3: ninguna se arma con las otras. Las tres flechas abren un volumen, y hay una sola receta." : "Rango 3, por muy poco. Casi están en el mismo plano. R no avisa, pero los coeficientes saltan con cualquier cambio en los datos.";
+    nota.textContent = k === "sur" ? `Rango 2: las tres caben en un plano. Constante ${20 - t}, norte ${num(-8 + t)}, sur ${t}: la predicción es 12, 12 y 20. Al mover la regla cambian los coeficientes y la predicción sigue igual.` : k === "cel" ? "Rango 3: ninguna se arma con las otras. Las tres flechas abren un volumen, y hay una sola combinación de coeficientes." : "Rango 3, por muy poco. Casi están en el mismo plano. R no da ningún aviso, pero los coeficientes varían mucho con cualquier cambio en los datos.";
   };
   pinta();
 };
@@ -107,12 +107,12 @@ export const sistemas: Figura = (c) => {
 /** Mover una hoja y devolverla, cada vez más aplastada. */
 export const inversa: Figura = (c) => {
   let r = 0.5;
-  const s = svg(c.raiz, "Una hoja que casi se aplasta y la matriz que la devuelve"), nota = dice(c.raiz);
+  const s = svg(c.raiz, "Una hoja que casi se aplana y la matriz que la devuelve"), nota = dice(c.raiz);
   mando(c.raiz, { rotulo: "Parecido entre las dos columnas, r", min: 0, max: 0.95, paso: 0.05, valor: r, formato: (v) => fijo(v, 2), alMover: (v) => { r = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), w = (W - 12) / 2, H = 270, k = 1 / (1 - r * r), M: Matriz = [[1, r], [r, 1]], I: Matriz = [[k, -r * k], [-r * k, k]], u = Math.min(w / 4.4, 58), lado = (N: Matriz, x: number, t: string) => `<svg x="${x}" y="28" width="${w}" height="${H - 28}" viewBox="0 0 ${w} ${H - 28}">${hoja(N, w, H - 28, { u, area: true, faro: true, origen: [w * 0.4, H * 0.55] }).s}</svg>` + txt(x, 16, t, { w: 600, t: 14 });
     s.pon(W, H, lado(M, 0, "La matriz") + lado(I, w + 12, "Su inversa"));
-    nota.textContent = `La hoja se encoge a ${fijo(1 - r * r, 2)} de su área. Para volver hay que multiplicarla por ${fijo(k, 2)}. Ese número es el VIF: la varianza de cada coeficiente crece ${fijo(k, 2)} veces, y su error, ${fijo(Math.sqrt(k), 2)}.${r > 0.85 ? " Las dos columnas dicen casi lo mismo." : ""}`;
+    nota.textContent = `La hoja se encoge a ${fijo(1 - r * r, 2)} de su área. Para volver hay que multiplicarla por ${fijo(k, 2)}. Ese número es el VIF: la varianza de cada coeficiente crece ${fijo(k, 2)} veces, y su error, ${fijo(Math.sqrt(k), 2)}.${r > 0.85 ? " Las dos columnas tienen casi la misma información." : ""}`;
   };
   c.dibuja(pinta);
 };
@@ -140,7 +140,7 @@ export const nucleo: Figura = (c) => {
       return s + circ(...P(p), 9, C.tinta, 'stroke="#fff" stroke-width="2.5"');
     });
     const t = suma(p), fin = p.every((v) => v < 1e-6 || v > 1 - 1e-6), tot = suma([...cuenta.values()]);
-    nota.textContent = `Estás en (${p.map((v) => fijo(v, 2).replace(/\.00$/, "")).join(", ")}). Suman ${fijo(t, 2).replace(/\.00$/, "")}. ${Math.abs(t - 2) > 0.005 ? "Te saliste del corte: esa dirección no está en el núcleo, y ya no salen dos hogares." : fin ? `Llegaste a una muestra de dos hogares.${tot > 5 ? " Cada una sale más o menos un tercio de las veces." : " Da otro paso para empezar de nuevo."}` : "Cada paso sigue una dirección del núcleo: cambia todo menos la suma."}`;
+    nota.textContent = `Estás en (${p.map((v) => fijo(v, 2).replace(/\.00$/, "")).join(", ")}). Suman ${fijo(t, 2).replace(/\.00$/, "")}. ${Math.abs(t - 2) > 0.005 ? "El punto salió del corte: esa dirección no está en el núcleo, y la muestra ya no tiene dos hogares." : fin ? `Es una muestra de dos hogares.${tot > 5 ? " Cada una sale más o menos un tercio de las veces." : " Da otro paso para empezar de nuevo."}` : "Cada paso sigue una dirección del núcleo: cambia todo menos la suma."}`;
   };
   pinta();
 };
@@ -178,7 +178,7 @@ export const regresionSombra: Figura = (c) => {
       for (const [dx, dy] of [[-1.2, 0], [1.2, 0], [0, 0]]) s += lin(P([Y[0] + dx, Y[1] + dy, 6.2]), P([Y[0] + dx, Y[1] + dy, Math.max(Y[2], 0) + 0.4]), "#fff", 2, 'stroke-dasharray="3 5"');
       return s + flecha(P(O), P(S), AZUL, 6) + (Math.abs(Y[2]) > 0.05 ? lin(P(S), P(Y), C.tinta, 3, 'stroke-dasharray="7 5"') + recto(P, S, menos(O, S), [0, 0, Y[2]], 0.7) : "") + flecha(P(O), P(Y), C.muestra, 6) + circ(...P(O), 5, C.tinta) + txt(P(Y)[0] + 10, P(Y)[1] - 8, "gasto", { w: 600, ...halo }) + txt(P(S)[0] + 10, P(S)[1] + 18, "sombra", { w: 600, color: AZUL, halo: "#fff" });
     });
-    nota.textContent = `La sombra es la recta ${num(a)} + ${num(b)} × personas. Altura al cuadrado: ${num(pun(er, er))}. ${d ? `Moviste ${num(d)} el gasto del hogar de ${cual + 1}, y su propia predicción se movió ${num(d * h)}: su palanca es ${fijo(h, 2)}.` : "Mueve un gasto y mira cuánto arrastra su propia predicción."}`;
+    nota.textContent = `La sombra es la recta ${num(a)} + ${num(b)} × personas. Altura al cuadrado: ${num(pun(er, er))}. ${d ? `Moviste ${num(d)} el gasto del hogar de ${cual + 1}, y su propia predicción se movió ${num(d * h)}: su palanca es ${fijo(h, 2)}.` : "Al mover un gasto se ve cuánto cambia su propia predicción."}`;
   };
   pinta();
 };

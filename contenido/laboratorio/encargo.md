@@ -1,11 +1,11 @@
 ---
 orden: 6
-titulo: Encargo de campo
+titulo: Diseño con presupuesto fijo
 capitulo: 6
 fichas: [cuantos-manzana, deff]
-linea: "Tienes 2400 soles y una ciudad por medir. Decide a cuántas manzanas ir y a cuántos hogares en cada una."
+linea: "Con 2400 soles hay que decidir cuántas manzanas visitar y cuántos hogares entrevistar en cada una."
 apuesta:
-  p: "¿A cuántos soles del valor real va a quedar tu promedio, en lo típico?"
+  p: "¿A cuántos soles del valor real quedará el promedio, por lo general?"
   unidad: soles
   rangos: []
 ---
@@ -14,17 +14,17 @@ Tienes que estimar el gasto promedio de La Ciudad con S/ 2400. Llegar a una manz
 Elige cuántas manzanas y cuántos hogares en cada una. También puedes repartir las manzanas por igual entre los cuatro distritos, que no cuesta más.
 
 ## Después
-Más encuestas no es más precisión. Con vecinos mezclados, 6 manzanas de 22 hogares son 132 encuestas y un error de 1.91 soles. Con 20 manzanas de 4 son 80 encuestas y 1.09. Pagaste lo mismo.
+Con más encuestas el error puede ser mayor. Con vecinos algo parecidos, 6 manzanas de 22 hogares son 132 encuestas y un error de 1.91 soles. Con 20 manzanas de 4 son 80 encuestas y 1.09. El presupuesto es el mismo.
 
-Mientras más se parecen los vecinos, más conviene repartirse. Si no se parecen en nada, conviene quedarse y aprovechar el viaje. La cuenta que lo decide está en [[cuantos-manzana|cuántos por manzana]].
+Mientras más se parecen los vecinos, más conviene visitar muchas manzanas. Si no se parecen, conviene hacer más entrevistas en cada una y ahorrar viajes. El cálculo está en [[cuantos-manzana|cuántos por manzana]].
 
-Y un diseño no se juzga por una sola encuesta. El malo puede acertar un día por suerte, por eso la última figura lo repite mil veces.
+Un diseño no se juzga por una sola encuesta, porque uno malo puede acertar por azar. Por eso la última figura repite la encuesta mil veces.
 
-## Se nota que lo aprendiste cuando
-Te cambian el precio de llegar, o cuánto se parecen los vecinos, y dices para qué lado se mueve el mejor diseño antes de calcular.
+## Señal de aprendizaje
+Si cambia el costo de llegar o el parecido entre vecinos, anticipas si el mejor diseño lleva más o menos manzanas.
 
 ## Gemelo
-### Llegar es caro
+### Costo alto por manzana
 Llegar a una manzana cuesta nueve veces lo que cuesta una encuesta, y la correlación entre vecinos es 0.05. ¿Cuántos hogares por manzana conviene entrevistar?
 :::respuesta 13.08 0.6
 Sí, cerca de 13.

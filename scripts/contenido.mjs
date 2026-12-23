@@ -223,26 +223,26 @@ export function compilaGuia(archivo) {
   };
 }
 
-/** Una historia: media página, qué te queda, qué no se sabe y de dónde sale. */
+/** Una historia: media página, idea principal, información sin confirmar y fuentes. */
 export function compilaHistoria(archivo) {
   const [c, crudo] = cabecera(archivo), cuerpo = crudo.replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0"); // 2 037 615 no se parte en dos líneas
   const [relato, partes] = corta(cuerpo, "##");
-  const p = Object.fromEntries(partes), duda = ["Lo que no se sabe", "Lo que está en disputa"].find((x) => p[x]);
-  for (const x of ["Qué te queda", "Fuentes"]) if (!p[x]) throw new Error(`${archivo}: falta "${x}"`);
-  if (!duda) throw new Error(`${archivo}: una historia dice siempre qué no se sabe`);
+  const p = Object.fromEntries(partes), duda = ["Información sin confirmar", "Puntos en disputa"].find((x) => p[x]);
+  for (const x of ["Idea principal", "Fuentes"]) if (!p[x]) throw new Error(`${archivo}: falta "${x}"`);
+  if (!duda) throw new Error(`${archivo}: falta "Información sin confirmar" o "Puntos en disputa"`);
   return {
     id: path.basename(archivo, ".md"), titulo: c.titulo, anio: c.anio, cuando: String(c.cuando ?? c.anio), lugar: c.lugar, capitulos: c.capitulos ?? [], fichas: c.fichas ?? [], linea: c.linea,
-    html: texto(relato), queda: texto(p["Qué te queda"]), duda: { titulo: duda, html: texto(p[duda]) }, fuentes: texto(p.Fuentes),
+    html: texto(relato), queda: texto(p["Idea principal"]), duda: { titulo: duda, html: texto(p[duda]) }, fuentes: texto(p.Fuentes),
   };
 }
 
 /** Una dinámica del laboratorio: el encargo, la apuesta, la explicación y un problema gemelo sin figura. */
 export function compilaDinamica(archivo) {
   const [c, cuerpo] = cabecera(archivo), id = path.basename(archivo, ".md"), [encargo, partes] = corta(cuerpo, "##"), p = Object.fromEntries(partes);
-  for (const x of ["Después", "Se nota que lo aprendiste cuando", "Gemelo"]) if (!p[x]) throw new Error(`${id}: falta "${x}"`);
+  for (const x of ["Después", "Señal de aprendizaje", "Gemelo"]) if (!p[x]) throw new Error(`${id}: falta "${x}"`);
   const { p: pregunta, unidad = "", o, min = 0, max, rangos = [] } = c.apuesta;
   return {
-    id, orden: c.orden, titulo: c.titulo, capitulo: c.capitulo, fichas: c.fichas, linea: c.linea, html: texto(encargo), despues: texto(p["Después"]), senal: texto(p["Se nota que lo aprendiste cuando"]),
+    id, orden: c.orden, titulo: c.titulo, capitulo: c.capitulo, fichas: c.fichas, linea: c.linea, html: texto(encargo), despues: texto(p["Después"]), senal: texto(p["Señal de aprendizaje"]),
     apuesta: { p: texto(pregunta, true), unidad, o, min, max, rangos: rangos.map(([de, a, dice]) => ({ de, a, dice: texto(dice, true) })) }, gemelo: problema(corta(p.Gemelo, "###")[1][0], id),
   };
 }

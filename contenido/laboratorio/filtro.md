@@ -1,27 +1,27 @@
 ---
 orden: 3
-titulo: El filtro
+titulo: La pregunta filtro
 capitulo: 2
 fichas: [condicional]
-linea: "Un hogar contestó que sí recibe el programa. ¿Le crees?"
+linea: "Un hogar responde que recibe un programa. La probabilidad de que sea cierto depende de cuántos lo reciben."
 apuesta:
-  p: "De cada 100 hogares que contestan que sí, ¿cuántos reciben el programa de verdad?"
+  p: "De cada 100 hogares que responden que sí, ¿cuántos reciben realmente el programa?"
   unidad: de cada 100
   max: 100
   rangos:
-    - [75, 100, "Es la respuesta más común. El 90 % es lo que acierta la pregunta con quienes reciben el programa. Tú tienes a alguien que dijo que sí, y eso es otra cosa."]
+    - [75, 100, "El 90 % es lo que acierta la pregunta entre quienes reciben el programa. Aquí se parte de quienes respondieron que sí, que son otro grupo."]
 ---
-En La Ciudad, 90 de los 900 hogares reciben un programa. Tu encuesta tiene una pregunta filtro bastante buena: la contestan bien 90 de cada 100 hogares que lo reciben. Entre los que no lo reciben, 15 de cada 100 se confunden y dicen que sí.
+En La Ciudad, 90 de los 900 hogares reciben un programa. La encuesta tiene una pregunta filtro: la responden bien 90 de cada 100 hogares que lo reciben. Entre los que no lo reciben, 15 de cada 100 se confunden y dicen que sí.
 
-Tocas una puerta y te dicen que sí.
+Un hogar de la muestra responde que sí.
 
 ## Después
-Cuenta hogares, no porcentajes. De los 90 que reciben el programa, 81 dicen que sí. De los 810 que no, dicen que sí unos 122. En total son 203 síes, y solo 81 son verdaderos: 40 de cada 100.
+El cálculo es más claro con hogares que con porcentajes. De los 90 que reciben el programa, 81 dicen que sí. De los 810 que no, dicen que sí unos 122. En total son 203 síes, y solo 81 son verdaderos: 40 de cada 100.
 
-Los falsos ganan porque salen de un grupo nueve veces más grande. Mientras más raro es lo que buscas, menos vale un sí. La fórmula de eso es [[condicional|la de Bayes]].
+Los falsos son más porque salen de un grupo nueve veces más grande. Mientras menos hogares reciben el programa, menos confiable es un sí. La fórmula es [[condicional|la de Bayes]].
 
-## Se nota que lo aprendiste cuando
-Antes de preguntar qué tan buena es la pregunta, preguntas cuántos son.
+## Señal de aprendizaje
+Antes de confiar en un sí, averiguas cuántos hogares reciben el programa en total.
 
 ## Gemelo
 ### Otro filtro
@@ -30,7 +30,7 @@ Lo tienen 5 de cada 100 hogares. La pregunta lo detecta en 90 de cada 100, y da 
 Sí: 45 verdaderos entre 140 síes.
 :::
 :::si 90
-Eso es lo que detecta la pregunta, partiendo de quienes lo tienen. Aquí partes de quienes dijeron que sí.
+Eso es lo que detecta la pregunta, partiendo de quienes lo tienen. Aquí se parte de quienes dijeron que sí.
 :::
 :::si 4.5
 Ese es el porcentaje que lo tiene y dice que sí, sobre todos los hogares. Divide entre todos los síes.

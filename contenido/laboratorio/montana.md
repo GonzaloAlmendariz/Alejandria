@@ -1,26 +1,26 @@
 ---
 orden: 1
-titulo: La montaña antes de verla
+titulo: La montaña de promedios
 capitulo: 1
 fichas: [error-estandar, intervalo]
-linea: "Mil muestras de cien hogares. ¿Qué tan ancho será el sitio donde caen los promedios?"
+linea: "Mil muestras de cien hogares y el ancho del tramo donde caen sus promedios."
 apuesta:
   p: "¿De cuántos soles es el tramo donde caen 95 de cada 100 promedios?"
   unidad: soles
   rangos:
-    - [20, 1000, "Ese es más o menos el ancho de los hogares. Aquí se apilan promedios, y dentro de cada uno los altos y los bajos ya se compensaron."]
+    - [20, 1000, "Ese es aproximadamente el ancho de los hogares. Aquí se cuentan promedios, y dentro de cada uno los valores altos y bajos ya se compensaron."]
 ---
-Vas a sortear 100 hogares de los 900 de La Ciudad y anotar su gasto promedio. Después lo repites mil veces, cada vez con otros hogares. Los promedios no salen iguales: se amontonan.
+Se sortean 100 hogares de los 900 de La Ciudad y se anota su gasto promedio. Se repite mil veces, cada vez con otros hogares. Los promedios varían de una muestra a otra y se acumulan alrededor de un valor.
 
-Escribe cuántos soles hay de punta a punta del tramo donde caen 95 de cada 100. Al escribirlo verás tus topes sobre la recta vacía.
+Escribe cuántos soles mide el tramo donde caen 95 de cada 100. Los límites aparecen sobre la recta al escribirlo.
 
 ## Después
-El tramo mide unas cuatro veces el [[error-estandar|error estándar]], dos hacia cada lado. Con 100 hogares son 3.3 soles. Con 25 son 7.0, el doble y algo más. Con 400 son 1.3: ya entrevistaste a casi media ciudad, y queda poco al azar.
+El tramo mide unas cuatro veces el [[error-estandar|error estándar]], dos hacia cada lado. Con 100 hogares son 3.3 soles. Con 25 son 7.0, algo más del doble. Con 400 son 1.3, porque ya se entrevistó a casi media ciudad.
 
-Repetir más veces no angosta nada. Mil muestras de 100 y diez mil muestras de 100 dan la misma montaña, solo que mejor dibujada. Lo que la angosta es cuánta gente hay en cada muestra.
+Repetir más veces no reduce el ancho. Mil muestras de 100 y diez mil muestras de 100 dan la misma montaña, con un contorno más definido. El ancho depende de cuántos hogares hay en cada muestra.
 
-## Se nota que lo aprendiste cuando
-Cambias el tamaño de la muestra y dices el ancho nuevo antes de verlo, sin equivocarte ni en una cuarta parte.
+## Señal de aprendizaje
+Al cambiar el tamaño de la muestra, anticipas el ancho nuevo con un error menor que una cuarta parte.
 
 ## Gemelo
 ### Otra población

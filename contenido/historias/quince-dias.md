@@ -1,22 +1,22 @@
 ---
-titulo: "Quince días sin encuestas"
+titulo: "Las encuestas de 1990 en el Perú"
 anio: 1990
 lugar: Perú
 capitulos: [9]
 fichas: [sensible]
-linea: ''
+linea: 'Las encuestas publicadas no mostraron el ascenso de Fujimori ni el tamaño de su ventaja final.'
 ---
-Un mes antes de la elección de 1990, Alberto Fujimori tenía cerca de 3 % en las encuestas. El 8 de abril sacó 29 % y pasó a segunda vuelta con Mario Vargas Llosa. ¿Fallaron las encuestas?
+Un mes antes de la elección de 1990, Alberto Fujimori tenía cerca de 3 % en las encuestas. El 8 de abril sacó 29 % y pasó a segunda vuelta con Mario Vargas Llosa.
 
-Depende de cuáles. La ley prohibía publicarlas las dos semanas previas. Alfredo Torres, de Apoyo, sostuvo años después que su empresa sí vio la subida y que la contó a la prensa extranjera días antes. El público, mientras tanto, se quedó con la foto vieja.
+La ley prohibía publicar encuestas las dos semanas previas. Alfredo Torres, de Apoyo, sostuvo años después que su empresa sí vio la subida y que la contó a la prensa extranjera días antes. El público solo conocía los resultados anteriores.
 
-Para la segunda vuelta no hay esa excusa. Según el sociólogo Romeo Grompone, casi todas las empresas daban un final estrecho y solo una anticipó una ventaja de unos seis o siete puntos. Fujimori ganó por más de veinte. Grompone habla de voto oculto: gente que ya había decidido y no quiso decírselo al encuestador.
+En la segunda vuelta la explicación es otra. Según el sociólogo Romeo Grompone, casi todas las empresas daban un final estrecho y solo una anticipó una ventaja de unos seis o siete puntos. Fujimori ganó por más de veinte. Grompone habla de voto oculto: gente que ya había decidido y no quiso decírselo al encuestador.
 
-## Qué te queda
-El margen de error es de un día y de quienes dijeron la verdad. No cubre lo que cambia después ni lo que se calla.
+## Idea principal
+El margen de error corresponde al día de la encuesta y supone respuestas sinceras. No incluye los cambios posteriores ni las respuestas ocultas.
 
-## Lo que no se sabe
-Las dos versiones no calzan. Torres dice que su empresa anticipó ambos resultados, y habla de su propio trabajo. No encontré las encuestas originales.
+## Información sin confirmar
+Las dos versiones no coinciden. Torres dice que su empresa anticipó ambos resultados, y habla de su propio trabajo. Las encuestas originales no se encontraron.
 
 ## Fuentes
 - [Grompone](https://revistamexicanadesociologia.unam.mx/index.php/rms/article/download/61253/54066/173653)

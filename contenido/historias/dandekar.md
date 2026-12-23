@@ -8,12 +8,12 @@ linea: 'La cota de Cramér-Rao salió de la pregunta de un alumno.'
 ---
 En 1944 C. R. Rao, de unos 24 años, daba clases de estimación en Calcuta. Mencionó un resultado de Fisher: en muestras muy grandes, ningún estimador puede ser más preciso que cierto límite. Un alumno, Vinayak Dandekar, preguntó si también valía para muestras finitas. Rao no supo contestar. Esa noche lo resolvió con una desigualdad que ya conocía y al día siguiente lo llevó a clase. Lo publicó en 1945.
 
-Había llegado al instituto de estadística casi por descarte: buscaba un puesto militar y lo rechazaron por joven.
+Había llegado al instituto de estadística después de otro intento: buscaba un puesto militar y lo rechazaron por joven.
 
-## Qué te queda
-Hay un piso para la varianza que ningún truco atraviesa.
+## Idea principal
+Existe un valor mínimo para la varianza de un estimador insesgado.
 
-## Lo que no se sabe
+## Información sin confirmar
 Es un relato del entorno del propio Rao, contado muchos años después.
 
 ## Fuentes

@@ -27,7 +27,7 @@ export const panel: Figura = (c) => {
   const pinta = () => {
     const Q = P.map((p, i) => p.map(([x, y]) => [x - t * (M[i][0] - mx), y - t * (M[i][1] - my)])), F = Q.flat(), b = suma(F.map(([x, y]) => (x - mx) * (y - my))) / suma(F.map(([x]) => (x - mx) ** 2)), W = s.ancho(), H = 290, X = (v: number) => 12 + ((v + 1) / 18) * (W - 24), Y = (v: number) => H - 28 - ((v - 5) / 21) * (H - 38);
     s.pon(W, H, lin([0, H - 26], [W, H - 26]) + Q.map((p) => quebrada([...p].sort((a, q) => a[0] - q[0]).map((q) => [X(q[0]), Y(q[1])] as P2), "rgba(22,25,31,.6)", 2)).join("") + F.map(([x, y]) => circ(X(x), Y(y), 6, C.muestra, BORDE)).join("") + lin([X(mx - (7 - 4 * t)), Y(my - b * (7 - 4 * t))], [X(mx + (7 - 4 * t)), Y(my + b * (7 - 4 * t))], C.estimacion, 5) + txt(W, H - 7, "más horas de trabajo", { a: "end" }) + txt(0, 14, "más ánimo"));
-    nota.textContent = `Cada línea une las cuatro medidas de una persona. Pendiente azul: ${fijo(b, 2)}. ${t < 0.02 ? "Entre personas, quien trabaja más tiene mejor ánimo. Pero cada línea baja." : t > 0.98 ? "Solo queda cada persona contra sí misma: cuando trabaja más, su ánimo baja." : "Las líneas se van juntando en un mismo centro."}`;
+    nota.textContent = `Cada línea une las cuatro medidas de una persona. Pendiente azul: ${fijo(b, 2)}. ${t < 0.02 ? "Entre personas, quien trabaja más tiene mejor ánimo. Sin embargo, cada línea baja." : t > 0.98 ? "Cada persona se compara solo consigo misma: cuando trabaja más, su ánimo baja." : "Las líneas se van juntando en un mismo centro."}`;
   };
   c.dibuja(pinta);
 };
@@ -37,12 +37,12 @@ export const paralelas: Figura = (c) => {
   let d = 0, esc = "soles";
   elige(c.raiz, [["soles", "Paralelas en soles"], ["porc", "En porcentaje"]], esc, (v) => { esc = v; pinta(); }, "Supuesto");
   const s = svg(c.raiz, "Ingreso de dos grupos en seis años, con el programa después del cuarto"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Lo que el grupo crecía de más por año", min: -30, max: 30, paso: 5, valor: d, formato: (v) => `${v < 0 ? "−" : ""}${Math.abs(v)} soles`, alMover: (v) => { d = v; pinta(); } });
+  mando(g, { rotulo: "Crecimiento adicional del grupo por año", min: -30, max: 30, paso: 5, valor: d, formato: (v) => `${v < 0 ? "−" : ""}${Math.abs(v)} soles`, alMover: (v) => { d = v; pinta(); } });
   const pinta = () => {
     const N0 = [900, 950, 1000, 1050, 1100, 1150], V = N0.map((v, i) => v - 450 + d * (i - 3)), T = V.map((v, i) => v + (i > 3 ? 60 : 0)), CF = N0.map((v) => (esc === "soles" ? T[3] + v - N0[3] : (T[3] * v) / N0[3])), W = s.ancho(), H = 300, X = (i: number) => 14 + (i / 5) * (W - 28), Y = (v: number) => H - 28 - ((v - 430) / 760) * (H - 44), L = (a: number[], de = 0) => a.slice(de).map((v, i) => [X(i + de), Y(v)] as P2);
     const est = T[5] - CF[5], sesgo = est - 60;
     s.pon(W, H, lin([X(3.5), 6], [X(3.5), H - 26], C.tinta, 2, 'stroke-dasharray="3 6"') + txt(X(3.5) - 6, H - 34, "programa", { a: "end" }) + quebrada(L(N0), C.tinta, 3) + L(N0).map((p) => circ(...p, 5, C.poblacion, filete)).join("") + quebrada(L(CF, 3), C.estimacion, 4, CORTADA) + quebrada(L(V, 3), C.real, 4) + quebrada(L(T), C.muestra, 5) + L(T).map((p) => circ(...p, 6, C.muestra, BORDE)).join("") + ["−4", "−3", "−2", "−1", "0", "1"].map((t, i) => txt(X(i), H - 6, t, { a: i === 0 ? "start" : i === 5 ? "end" : "middle" })).join(""));
-    nota.textContent = `Rojo, lo que habría pasado de verdad; azul cortado, lo que supones. El efecto real es 60 y estimas ${fijo(est, 0)}. ${Math.abs(sesgo) < 1 ? "El supuesto se cumple." : `El sesgo es ${fijo(sesgo, 0)}${esc === "soles" ? ", y ya se veía antes: los dos grupos no iban paralelos." : ". Al pasar a porcentaje cambiaste el camino supuesto."}`}`;
+    nota.textContent = `Rojo, lo que habría pasado de verdad; azul cortado, lo que se supone. El efecto real es 60 y el estimado, ${fijo(est, 0)}. ${Math.abs(sesgo) < 1 ? "El supuesto se cumple." : `El sesgo es ${fijo(sesgo, 0)}${esc === "soles" ? ", y ya se veía antes: los dos grupos no iban paralelos." : ". Al pasar a porcentaje cambia el camino supuesto."}`}`;
   };
   c.dibuja(pinta);
 };
@@ -51,12 +51,12 @@ export const paralelas: Figura = (c) => {
 export const eventos: Figura = (c) => {
   let pend = 0, sem = 3;
   const EF = [0, 0, 0, 0, 3, 4, 5], K = [-4, -3, -2, -1, 0, 1, 2], s = svg(c.raiz, "Estudio de eventos: siete períodos con sus intervalos"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Tendencia que venía de antes", min: -1.5, max: 1.5, paso: 0.25, valor: 0, formato: (v) => num(v, 2), alMover: (v) => { pend = v; pinta(); } });
+  mando(g, { rotulo: "Tendencia previa", min: -1.5, max: 1.5, paso: 0.25, valor: 0, formato: (v) => num(v, 2), alMover: (v) => { pend = v; pinta(); } });
   boton(fila(c.raiz), "Otra encuesta", () => { sem++; pinta(); }, true);
   const pinta = () => {
     const r = azar(sem * 71), D = K.map((k, i) => EF[i] + pend * (k + 1) + normal(r) * 0.8), th = D.map((v) => v - D[3]), ee = 1.96 * 0.8 * Math.SQRT2, W = s.ancho(), H = 290, X = (i: number) => 40 + (i / 6) * (W - 58), Y = (v: number) => H - 34 - ((v + 8) / 20) * (H - 46), pre = th.slice(0, 3);
     s.pon(W, H, [-5, 0, 5, 10].map((v) => lin([32, Y(v)], [W, Y(v)], C.tinta, v ? 0.8 : 2.4, v ? 'stroke-dasharray="3 6"' : "") + txt(0, Y(v) + 5, String(v).replace("-", "−"))).join("") + lin([X(3.5), 6], [X(3.5), H - 32], C.tinta, 2, 'stroke-dasharray="3 6"') + th.map((v, i) => (i === 3 ? "" : lin([X(i), Y(Math.max(-7.9, v - ee))], [X(i), Y(Math.min(11.9, v + ee))], C.estimacion, 4)) + real([X(i) - 10, Y(EF[i] + pend * K[i] + pend)], [X(i) + 10, Y(EF[i] + pend * K[i] + pend)], 3) + circ(X(i), Y(v), 7, i === 3 ? "#fff" : C.estimacion, i === 3 ? filete : BORDE)).join("") + K.map((k, i) => txt(X(i), H - 8, String(k).replace("-", "−"), { a: "middle" })).join(""));
-    nota.textContent = `El círculo blanco es la referencia, clavada en cero. Rojo, el valor real de cada período. ${pend ? "La pendiente ya estaba antes del programa y sigue después: no la confundas con el efecto." : pre.every((v) => v > 0.4) ? "Los tres previos salieron arriba, juntos: fue la referencia, que salió baja." : pre.every((v) => v < -0.4) ? "Los tres previos salieron abajo, juntos: fue la referencia, que salió alta." : "Antes, alrededor de cero. Después, un efecto que crece."}`;
+    nota.textContent = `El círculo blanco es la referencia, fijada en cero. Rojo, el valor real de cada período. ${pend ? "La pendiente ya estaba antes del programa y sigue después. No es parte del efecto." : pre.every((v) => v > 0.4) ? "Los tres previos salieron arriba, juntos: fue la referencia, que salió baja." : pre.every((v) => v < -0.4) ? "Los tres previos salieron abajo, juntos: fue la referencia, que salió alta." : "Antes, alrededor de cero. Después, un efecto que crece."}`;
   };
   c.dibuja(pinta);
 };
@@ -81,11 +81,11 @@ export const sintetico: Figura = (c) => {
   const R = [20, 22, 25, 24, 23], D = [[10, 14, 20, 22, 26], [30, 30, 30, 32, 32], [12, 13, 13, 14, 14]], w = [1, 1, 1];
   const s = svg(c.raiz, "La región, tres donantes y la región sintética"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   const M = ["A", "B", "C"].map((n, j) => mando(g, { rotulo: `Donante ${n}`, min: 0, max: 10, paso: 1, valor: w[j], alMover: (v) => { w[j] = v; pinta(); } }));
-  boton(fila(c.raiz), "Ver los pesos que calzan", () => { [5, 5, 0].forEach((v, j) => { w[j] = v; M[j].pon(v); }); pinta(); });
+  boton(fila(c.raiz), "Usar los mejores pesos", () => { [5, 5, 0].forEach((v, j) => { w[j] = v; M[j].pon(v); }); pinta(); });
   const pinta = () => {
     const t = suma(w), q = t ? w.map((v) => v / t) : [0, 0, 0], S = R.map((_, i) => suma(q.map((v, j) => v * D[j][i]))), W = s.ancho(), H = 300, X = (i: number) => 26 + (i / 4) * (W - 52), Y = (v: number) => H - 28 - ((v - 6) / 28) * (H - 40), P = (a: number[]) => a.map((v, i) => [X(i), Y(v)] as P2), err = Math.sqrt(media(R.slice(0, 3).map((v, i) => (v - S[i]) ** 2)));
     s.pon(W, H, lin([X(2.5), 6], [X(2.5), H - 26], C.tinta, 2, 'stroke-dasharray="3 6"') + D.map((d, j) => quebrada(P(d), C.poblacion, 1 + 5 * q[j]) + txt(4, Y(d[0]) + (j === 0 ? 14 : j === 2 ? -4 : 5), "ABC"[j], { w: 600 })).join("") + (t ? quebrada(P(S), C.estimacion, 5, CORTADA) : "") + quebrada(P(R), C.muestra, 5) + P(R).map((p) => circ(...p, 6, C.muestra, BORDE)).join("") + [1, 2, 3, 4, 5].map((v, i) => txt(X(i), H - 6, `año ${v}`, { a: i === 0 ? "start" : i === 4 ? "end" : "middle" })).join(""));
-    nota.textContent = !t ? "Dale peso al menos a un donante." : `Negro, tu región; azul, la sintética. Pesos: ${q.map((v) => fijo(v, 2)).join(", ")}. Antes de la política se aparta ${fijo(err, 1)} en promedio. ${err < 0.3 ? `Copia bien el pasado. Las brechas de después son ${fijo(R[3] - S[3], 1)} y ${fijo(R[4] - S[4], 1)}.` : "Todavía no copia el pasado: la brecha de después no dice nada."}`;
+    nota.textContent = !t ? "Asigna peso al menos a un donante." : `Negro, la región con la política; azul, la sintética. Pesos: ${q.map((v) => fijo(v, 2)).join(", ")}. Antes de la política se aparta ${fijo(err, 1)} en promedio. ${err < 0.3 ? `Reproduce bien el pasado. Las brechas posteriores son ${fijo(R[3] - S[3], 1)} y ${fijo(R[4] - S[4], 1)}.` : "Todavía no reproduce el pasado: la brecha posterior no se puede interpretar."}`;
   };
   c.dibuja(pinta);
 };
@@ -93,14 +93,14 @@ export const sintetico: Figura = (c) => {
 /** El intervalo que crece con el desvío permitido. */
 export const aguanta: Figura = (c) => {
   let ef = 5, sal = 2, m = 1;
-  const s = svg(c.raiz, "Intervalo del efecto según cuánto se tuerce la tendencia"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Desvío, en veces el peor de antes", min: 0, max: 3, paso: 0.1, valor: m, formato: (v) => fijo(v, 1), alMover: (v) => { m = v; pinta(); } });
+  const s = svg(c.raiz, "Intervalo del efecto según el desvío de la tendencia"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  mando(g, { rotulo: "Desvío, en veces el mayor salto previo", min: 0, max: 3, paso: 0.1, valor: m, formato: (v) => fijo(v, 1), alMover: (v) => { m = v; pinta(); } });
   mando(g, { rotulo: "Efecto estimado", min: 1, max: 9, paso: 0.5, valor: ef, formato: (v) => num(v, 1), alMover: (v) => { ef = v; pinta(); } });
   mando(g, { rotulo: "Mayor salto previo", min: 0.5, max: 4, paso: 0.5, valor: sal, formato: (v) => num(v, 1), alMover: (v) => { sal = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), H = 270, X = (v: number) => 34 + (v / 3) * (W - 48), Y = (v: number) => H - 30 - ((v + 12) / 36) * (H - 38), k = (x: number) => 1.96 + x * sal, q = (ef - 1.96) / sal, lo = ef - k(m), hi = ef + k(m);
     s.pon(W, H, `<polygon points="${[[X(0), Y(ef - k(0))], [X(3), Y(ef - k(3))], [X(3), Y(ef + k(3))], [X(0), Y(ef + k(0))]].map((p) => p.map((v) => Math.round(v * 10) / 10).join(",")).join(" ")}" fill="rgba(255,255,255,.4)"/>` + lin([34, Y(0)], [W, Y(0)], C.tinta, 2.4) + [-10, 0, 10, 20].map((v) => txt(0, Y(v) + 5, String(v).replace("-", "−"))).join("") + (q > 0 && q < 3 ? circ(X(q), Y(0), 9, C.muestra, BORDE) : "") + lin([X(m), Y(lo)], [X(m), Y(hi)], C.estimacion, 6) + circ(X(m), Y(ef), 8, C.estimacion, BORDE) + [0, 1, 2, 3].map((v) => txt(X(v), H - 6, v, { a: v === 3 ? "end" : "middle" })).join(""));
-    nota.textContent = `Si la tendencia se torció hasta ${fijo(m, 1)} veces lo peor de antes, el efecto está entre ${fijo(lo, 1)} y ${fijo(hi, 1)}. ${q > 0 ? `Toca el cero en ${fijo(q, 2)}: ese es el valor de quiebre.` : "Ni siquiera sin torcerse se distingue de cero."}`;
+    nota.textContent = `Si la tendencia se desvió hasta ${fijo(m, 1)} veces el mayor salto previo, el efecto está entre ${fijo(lo, 1)} y ${fijo(hi, 1)}. ${q > 0 ? `Incluye el cero desde ${fijo(q, 2)}: ese es el valor de quiebre.` : "Ni siquiera sin desvío se distingue de cero."}`;
   };
   c.dibuja(pinta);
 };
