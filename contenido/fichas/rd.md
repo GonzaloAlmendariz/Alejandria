@@ -3,20 +3,20 @@ en: regression discontinuity design, running variable, cutoff, bandwidth
 simbolos: [RD, RDD, h]
 alias: [regresión discontinua, discontinuidad, regression discontinuity, rdd, corte, punto de corte, puntaje, ventana, ancho de banda, bandwidth, rdrobust, manipulación del puntaje, mccrary, focalización, umbral, sisfoh]
 preguntas: ["El programa se da según un puntaje, ¿cómo mido su efecto?", "¿Qué tan cerca del corte debo mirar?"]
-respuesta: "Si un puntaje decide quién entra, compara a quienes quedaron apenas a cada lado. El escalón en la raya es el efecto ahí."
+respuesta: "Si un puntaje decide quién entra, compara a quienes quedaron apenas a cada lado. El salto en el corte es el efecto ahí."
 formula: |
   $$\tau_c=\n{1}{\lim_{r\downarrow c}}\n{2}{E[Y\mid R=r]}-\n{3}{\lim_{r\uparrow c}}E[Y\mid R=r]$$
-  1 abajo | acércate a la raya desde arriba
+  1 abajo | acércate al corte desde arriba
   2 arriba | el promedio de quienes tienen puntaje $r$
   3 abajo | ahora, desde abajo
 figura: rd
 calculadora: rd
 apuesta:
-  p: "Una beca se da desde 14 de nota. ¿A quién le dice algo el resultado?"
+  p: "Una beca se da desde 14 de nota. ¿Para quiénes vale el resultado?"
   o: [A quienes sacaron cerca de 14, A todos los becados, A todos los postulantes]
-  x: "Quien sacó 19 no tiene con quién compararse cerca. Si te preguntan por mover un poco el corte, es justo el dato que necesitas."
+  x: "Quien sacó 19 no tiene con quién compararse cerca. Si se quiere mover un poco el corte, este resultado es el que interesa."
 confunde:
-  - [filtraciones, "Allá cruzar la raya sube la probabilidad de entrar. Aquí la decide."]
+  - [filtraciones, "Allá cruzar el corte sube la probabilidad de entrar. Aquí la decide."]
   - [mita, "Es la misma idea, con una frontera en un mapa en vez de un puntaje."]
 ---
 ## Notación
@@ -31,26 +31,26 @@ confunde:
 1. **El puntaje decide.** Todos los de arriba reciben y ninguno de los de abajo.
 1. **Continuidad.** Sin programa, el promedio de $Y$ no saltaría en $c$. Tampoco el promedio con programa.
 
-El segundo falla si la gente **acomoda su puntaje**, o si en la misma raya cambia otra cosa.
+El segundo falla si la gente **manipula su puntaje**, o si en el mismo corte cambia otra cosa.
 
-Para (b) y (c) se supone, además, que cerca del corte la relación es recta, con la misma varianza $\sigma^2$, y que hay $m$ casos a cada lado repartidos parejo en la ventana.
+Para (b) y (c) se supone, además, que cerca del corte la relación es recta, con la misma varianza $\sigma^2$, y que hay $m$ casos a cada lado repartidos por igual en la ventana.
 
 ## Teorema
-### a. El escalón es el efecto
+### a. Salto y efecto en el corte
 :::anota
 $$\tau_c=E[\,\n{1}{Y(1)-Y(0)}\mid \n{2}{R=c}\,]$$
 1 arriba | con programa menos sin él
-2 abajo | solo en la raya
+2 abajo | solo en el corte
 :::
-### b. Comparar promedios apunta mal
+### b. Sesgo de comparar promedios
 La diferencia de promedios dentro de la ventana vale, en promedio:
 :::anota
 $$\n{1}{\tau_c}+\n{2}{\beta h}$$
 1 arriba | el efecto
 2 abajo | lo que sube solo, por tener más puntaje
 :::
-### c. Dos rectas apuntan bien y cuestan más
-Con una recta a cada lado no hay sesgo. Pero la varianza del escalón es cerca de
+### c. Varianza con dos rectas
+Con una recta a cada lado no hay sesgo. Pero la varianza del salto es cerca de
 :::anota
 $$\n{1}{\frac{8\sigma^2}m}\quad\text{en vez de}\quad\n{2}{\frac{2\sigma^2}m}$$
 1 arriba | con dos rectas
@@ -58,13 +58,13 @@ $$\n{1}{\frac{8\sigma^2}m}\quad\text{en vez de}\quad\n{2}{\frac{2\sigma^2}m}$$
 :::
 
 ## Demostración
-### 1. Acercarse por los dos lados
+### 1. Límites en el corte
 Por arriba todos reciben: el promedio de $Y$ es $E[Y(1)\mid R=r]$, y al acercarse llega a $E[Y(1)\mid R=c]$, porque no salta. Por abajo nadie recibe, y llega a $E[Y(0)\mid R=c]$. Resta. **Queda probado (a).**
 :::usa metodos
 Cerca del corte el sesgo de selección se hace cero.
 :::
-### 2. El sesgo de los promedios
-A cada lado, la distancia promedio al corte es $h/2$. Llama $\alpha$ a lo que se gana justo en la raya, sin programa. El promedio de arriba menos el de abajo:
+### 2. Sesgo de los promedios
+A cada lado, la distancia promedio al corte es $h/2$. Llama $\alpha$ a lo que se gana justo en el corte, sin programa. El promedio de arriba menos el de abajo:
 :::anota
 $$\Bigl(\alpha+\n{1}{\tau_c}+\n{2}{\beta\tfrac h2}\Bigr)-\Bigl(\alpha-\n{3}{\beta\tfrac h2}\Bigr)=\tau_c+\beta h$$
 1 arriba | el efecto
@@ -75,26 +75,26 @@ $$\Bigl(\alpha+\n{1}{\tau_c}+\n{2}{\beta\tfrac h2}\Bigr)-\Bigl(\alpha-\n{3}{\bet
 :::cuenta La beca
 Con $h=4$: $200+50\cdot4=400$. El doble del efecto real.
 :::
-### 3. Predecir en el borde
+### 3. Predicción en el corte
 La recta de cada lado da, en el corte, $\bar Y$ menos la pendiente por la distancia. Su varianza es
 :::anota
 $$\n{1}{\frac{\sigma^2}m}+\n{2}{\Bigl(\frac h2\Bigr)^2}\n{3}{\frac{\sigma^2}{\sum u_i^2}}$$
-1 arriba | la duda sobre el promedio
-2 abajo | qué tan lejos queda la raya, al cuadrado
-3 arriba | la duda sobre la pendiente
+1 arriba | la varianza del promedio
+2 abajo | qué tan lejos queda el corte, al cuadrado
+3 arriba | la varianza de la pendiente
 :::
-Los puntajes repartidos parejo en un tramo de largo $h$ tienen varianza $\tfrac{h^2}{12}$, así que $\sum u_i^2\approx m\tfrac{h^2}{12}$. El segundo término queda en $3\sigma^2/m$:
+Los puntajes repartidos por igual en un tramo de largo $h$ tienen varianza $\tfrac{h^2}{12}$, así que $\sum u_i^2\approx m\tfrac{h^2}{12}$. El segundo término queda en $3\sigma^2/m$:
 :::anota
 $$\n{1}{2}\Bigl(\n{2}{\frac{\sigma^2}m}+\n{3}{\frac{3\sigma^2}m}\Bigr)=\frac{8\sigma^2}m$$
 1 abajo | dos lados
 2 arriba | el promedio
-3 abajo | la pendiente cuesta tres veces más
+3 abajo | la pendiente agrega el triple
 :::
 **Queda probado (c).**
 :::usa robusto
 $V(b)=\sigma^2/\sum u_i^2$, y la pendiente no se correlaciona con $\bar Y$.
 :::
-:::nota El dilema de la ventana
+:::nota Ancho de la ventana
 Angosta: pocos casos, mucho error. Ancha: la relación deja de ser recta y vuelve el sesgo. Los programas la eligen buscando el equilibrio.
 :::
 
@@ -107,22 +107,22 @@ La beca sube el ingreso futuro en 200 soles. Cada punto de nota trae 50 más, co
 | 2 puntos | 100 | 300 | 42 | 200 | 85 |
 | 1 punto | 50 | 250 | 60 | 200 | 120 |
 
-Los promedios son más precisos, alrededor de un número equivocado. Con rectas y ventana de 4:
+Los promedios son más precisos, pero tienen sesgo. Con rectas y ventana de 4:
 :::anota
 $$\n{1}{200}\pm1.96\cdot\n{2}{60}=\n{3}{82\text{ a }318}$$
-1 arriba | el escalón
+1 arriba | el salto
 2 abajo | su error, de la tabla
 3 arriba | el cero queda afuera
 :::
 
-**Antes de mirar el escalón, tres revisiones:**
-1. **Cuenta los casos a cada lado.** Un montón justo encima de 14 es señal de puntajes acomodados.
+**Tres revisiones antes de estimar el salto:**
+1. **Cuenta los casos a cada lado.** Muchos casos justo encima de 14 son señal de puntajes manipulados.
 1. **Repite con algo que la beca no pudo cambiar,** como la edad. No debe saltar.
-1. **Prueba un corte falso,** en 12. No debe haber escalón.
+1. **Prueba un corte falso,** en 12. No debe haber salto.
 
 ## Problemas
-### El escalón
-En la raya, la recta de quienes reciben llega a 19.0 y la otra, a 16.5. ¿Cuál es el efecto?
+### Salto en el corte
+En el corte, la recta de quienes reciben llega a 19.0 y la otra, a 16.5. ¿Cuál es el efecto?
 :::respuesta 2.5
 Correcto.
 :::
@@ -132,7 +132,7 @@ Mira solo los dos valores en el corte.
 :::solución
 $19.0-16.5=2.5$.
 :::
-### El sesgo de mirar lejos
+### Sesgo con una ventana de 6 puntos
 Sin programa, el gasto sube 0.7 por punto de puntaje. Comparas promedios en una ventana de 6 puntos. ¿Cuánto sesgo tienes?
 :::respuesta 4.2
 Correcto.
@@ -152,8 +152,8 @@ $$\n{1}{0.7}\cdot\n{2}{6}=4.2$$
 
 Más que muchos efectos reales.
 :::
-### La mitad de la ventana
-Con dos rectas y casos parejos, reduces la ventana a la mitad. ¿Por cuánto se multiplica el error estándar?
+### Error con la mitad de la ventana
+Con dos rectas y casos repartidos por igual, reduces la ventana a la mitad. ¿Por cuánto se multiplica el error estándar?
 :::respuesta 1.414 0.01
 Correcto. Quedan la mitad de los casos.
 :::
@@ -166,20 +166,20 @@ $m$ baja a la mitad en $8\sigma^2/m$.
 :::solución
 $\sqrt2=1.41$.
 :::
-### Los puntajes
+### Concentración de puntajes
 En un programa de vivienda, hay 40 hogares por punto en casi todo el rango y 110 justo debajo del corte que los hace elegibles. ¿Qué haces?
 :::opciones
-- Dudo del diseño: parte de los hogares acomodó su puntaje :: Correcto. Quienes supieron hacerlo son distintos de quienes no.
+- Dudo del diseño: parte de los hogares manipuló su puntaje :: Correcto. Quienes supieron hacerlo son distintos de quienes no.
 - Uso esos 110, son más casos cerca del corte :: Están ahí justamente por ser distintos.
-- Ajusto una curva de grado cuatro :: Una curva no arregla quién está a cada lado. Y las de grado alto inventan escalones.
+- Ajusto una curva de grado cuatro :: Una curva no corrige quién está a cada lado. Y las de grado alto pueden crear saltos falsos.
 :::
 :::pista
 ¿Por qué habría tantos justo ahí?
 :::
 :::solución
-La primera. A veces se excluye a los más pegados a la raya, y se dice.
+La primera. A veces se excluye a los más cercanos al corte, y se informa.
 :::
-### Un puntaje de pocos valores
+### Puntaje de pocos valores
 Un programa entró en las escuelas con 8 secciones o más. ¿Qué problema hay para "acercarse" al corte?
 :::pista
 ¿Existe una escuela con 7.9 secciones?
@@ -189,9 +189,9 @@ No hay casos entre 7 y 8, así que los límites de (a) no se pueden mirar: hay q
 :::
 
 ## Cuándo no vale
-- **Lejos del corte no dice nada.**
-- **Si en la misma raya empieza otro programa,** el escalón es la suma de los dos. En el Perú, un mismo puntaje de pobreza abre varios.
-- **Curvas de grado alto con toda la muestra** pueden crear un escalón donde no lo hay. Usa rectas y una ventana.
+- **El resultado no vale lejos del corte.**
+- **Si en el mismo corte empieza otro programa,** el salto es la suma de los dos. En el Perú, un mismo puntaje de pobreza abre varios.
+- **Curvas de grado alto con toda la muestra** pueden crear un salto donde no lo hay. Usa rectas y una ventana.
 
 ## En R
 ```r
@@ -218,7 +218,7 @@ rdrobust(y, nota, c = 14)
 - Un caso peruano: <a href="https://www.nber.org/papers/w22995" target="_blank" rel="noreferrer">Pensión 65</a>, con el puntaje de pobreza.
 
 ## Explícalo sin mirar
-1. Por qué quienes están pegados a la raya son comparables.
+1. Por qué quienes están muy cerca del corte son comparables.
 1. Qué se gana y qué se pierde con una ventana angosta.
 1. Las tres revisiones previas.
 1. Un programa peruano con puntaje: qué más cambia en su corte.

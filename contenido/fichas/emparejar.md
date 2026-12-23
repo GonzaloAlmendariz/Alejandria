@@ -13,11 +13,11 @@ figura: emparejar
 calculadora: emparejar
 apuesta:
   p: "Emparejas a cada participante con alguien de su misma edad, sexo, estudios y distrito. Quedan idénticos en eso. ¿Es como un sorteo?"
-  o: ["No, pueden ser distintos en lo que no mediste", "Sí, si calzan en todo lo medido", "Sí, si hay muchas variables"]
-  x: "Uno se inscribió y el otro no, teniendo la misma edad y los mismos estudios. Por algo fue."
+  o: ["No, pueden ser distintos en lo que no mediste", "Sí, si coinciden en todo lo medido", "Sí, si hay muchas variables"]
+  x: "Uno se inscribió y el otro no, teniendo la misma edad y los mismos estudios. Alguna diferencia hubo."
 confunde:
   - [residuos, "Una regresión con controles busca lo mismo y supone la forma de la relación. Emparejar no la supone."]
-  - [no-responde, "Es la misma cuenta que se usa para corregir a quienes no contestan."]
+  - [no-responde, "Es el mismo cálculo que se usa para corregir a quienes no contestan."]
 ---
 ## Notación
 :::anota
@@ -40,21 +40,21 @@ $$\n{1}{e}(x)=P(\n{2}{D=1}\mid\n{3}{X=x})$$
 El segundo se ve en los datos. El primero, no.
 
 ## Teorema
-### a. Comparar dentro de cada $x$
+### a. Comparación dentro de cada $x$
 :::anota
 $$\text{ATE}=\sum_x\n{1}{P(x)}\,\bigl[\n{2}{\bar Y_1(x)-\bar Y_0(x)}\bigr]$$
 1 arriba | qué parte de la gente es así
 2 abajo | la diferencia entre parecidos
 :::
 Con $P(x\mid D=1)$ en vez de $P(x)$ se obtiene el $\text{ATT}$.
-### b. Ponderar da lo mismo
+### b. Ponderación equivalente
 $$E[Y(1)]=E\!\left[\frac{DY}{e(X)}\right]$$
 :::anota
 $$E[Y(0)]=E\!\left[\frac{\n{1}{(1-D)}\,Y}{\n{2}{1-e(X)}}\right]$$
 1 arriba | vale 1 si no participó
 2 abajo | su probabilidad de no participar
 :::
-### c. El peso equilibra
+### c. Equilibrio de los pesos
 Para cualquier función $g$ de lo que mediste, como la edad:
 :::anota
 $$\n{1}{E\!\left[\frac{D\,g(X)}{e(X)}\right]}=\n{2}{E[g(X)]}$$
@@ -63,26 +63,26 @@ $$\n{1}{E\!\left[\frac{D\,g(X)}{e(X)}\right]}=\n{2}{E[g(X)]}$$
 :::
 
 ## Demostración
-### 1. Dentro de un mismo $x$
+### 1. Efecto con un mismo $x$
 Por (1), $E[Y\mid D=1,x]=E[Y(1)\mid x]$, y lo mismo con 0. La diferencia es el efecto promedio con ese $x$. Promédialo con los pesos de la población, o con los de quienes participaron. **Queda probado (a).**
 :::usa metodos
 Dentro de cada $x$ el sesgo de selección es cero.
 :::
-### 2. El peso deshace la selección
+### 2. Efecto del peso
 Fija $x$. $DY$ vale $Y(1)$ si participó y 0 si no. Como a igual $x$ participar no se relaciona con $Y(1)$,
 :::anota
 $$\frac{\n{1}{e(x)}\,E[Y(1)\mid x]}{\n{2}{e(x)}}=E[Y(1)\mid x]$$
 1 arriba | la parte que participó
-2 abajo | el peso la deshace: se cancelan
+2 abajo | el peso la compensa: se cancelan
 :::
 Promedia sobre $x$. El otro caso es igual. **Queda probado (b).**
 :::usa promedio-grupo
 El promedio de los promedios condicionales es el promedio total.
 :::
-:::nota Es Horvitz y Thompson
+:::nota Relación con Horvitz-Thompson
 Cada participante representa a $1/e(x)$ personas parecidas, como cada entrevistado representa a $1/\pi_i$. La diferencia es que $\pi_i$ lo pusiste tú, y $e(x)$ hay que estimarla.
 :::
-### 3. El equilibrio
+### 3. Equilibrio
 Repite el paso 2 con $g(X)$ en lugar de $Y$: $E[D\mid x]=e(x)$ y se cancela. **Queda probado (c).** No usa el supuesto (1), y por eso se puede revisar: con los pesos, los dos grupos deben tener la misma edad promedio.
 
 ## Un ejemplo resuelto
@@ -93,7 +93,7 @@ Un programa voluntario, con 200 personas.
 | Rural | 80 | 10 | 20 | 8 | 0.8 |
 | Urbana | 20 | 20 | 80 | 16 | 0.2 |
 
-**Sin cuidado:** $12.0-14.4=-2.4$. Parece que daña.
+**Sin ajustar:** $12.0-14.4=-2.4$. El programa parece perjudicial.
 
 **Dentro de cada zona:** 2 en la rural y 4 en la urbana.
 - En todos: $0.5\cdot2+0.5\cdot4=3$.
@@ -111,7 +111,7 @@ Los no participantes dan 12. La diferencia es 3, igual que antes.
 **Emparejar** es hacer lo mismo buscando para cada participante uno o varios parecidos.
 
 ## Problemas
-### Otro peso
+### Peso de un no participante
 Un joven tenía probabilidad 0.4 de participar y **no** participó. ¿Cuánto pesa al estimar $E[Y(0)]$?
 :::respuesta 1.667
 Correcto.
@@ -128,7 +128,7 @@ $$\frac{1}{\n{1}{1-0.4}}=1.67$$
 1 abajo | su probabilidad de no participar
 :::
 :::
-### Calcular el ATT
+### ATT con dos grupos de edad
 En el grupo joven participaron 30 y el efecto es 5. En el mayor, 70 y el efecto es 1. ¿Cuánto vale el ATT?
 :::respuesta 2.2
 Correcto.
@@ -146,20 +146,20 @@ $$\n{1}{0.3}\cdot5+\n{2}{0.7}\cdot1=2.2$$
 2 abajo | 70 mayores
 :::
 :::
-### Nadie con quien comparar
+### Falta de traslape
 Ningún hombre mayor de 60 participó, y tu fórmula les asigna $e=0.001$. ¿Qué haces?
 :::opciones
 - Los saco y digo que el resultado no habla de ellos :: Correcto. No hay traslape.
 - Los dejo, el peso los corrige :: No hay ningún participante que pesar por ellos.
-- Uso una regresión, que sí los cubre :: La regresión inventaría esa parte de la recta.
+- Uso una regresión, que sí los cubre :: La regresión extrapolaría esa parte de la recta.
 :::
 :::pista
 ¿Qué supuesto falla?
 :::
 :::solución
-La primera. Con $e$ muy cerca de 0 o de 1, unas pocas personas pesan enormemente.
+La primera. Con $e$ muy cerca de 0 o de 1, unas pocas personas pesan demasiado.
 :::
-### ¿Qué revisión sirve?
+### Revisión del puntaje de propensión
 Ya ponderaste. ¿Cómo sabes si el puntaje estuvo bien estimado?
 :::opciones
 - Comparo los promedios de $X$ entre los dos grupos, con pesos :: Correcto. Es lo que promete (c).
@@ -172,18 +172,18 @@ Ya ponderaste. ¿Cómo sabes si el puntaje estuvo bien estimado?
 :::solución
 La primera.
 :::
-### Lo que no mediste
+### Sesgo por lo que no mediste
 Los participantes tenían más ganas de trabajar, y eso sube el ingreso. ¿En qué sentido se equivoca el emparejamiento? ¿Ayudaría agregar veinte variables de demografía?
 :::pista
 Usa los dos signos de la variable omitida.
 :::
 :::solución
-Las ganas van con participar y suben el ingreso: el efecto sale de más. Veinte variables ayudan solo si recogen las ganas. El ingreso de los meses previos suele servir más que toda la demografía, porque ya las lleva adentro.
+Las ganas están relacionadas con participar y suben el ingreso: el efecto sale de más. Veinte variables ayudan solo si recogen las ganas. El ingreso de los meses previos suele servir más que toda la demografía, porque ya las refleja.
 :::
 
 ## Cuándo no vale
 - **No reemplaza un sorteo.** Dos métodos modernos que coinciden pueden estar igual de sesgados.
-- **Emparejar por el puntaje y botar a muchos** puede dejar a los grupos menos parecidos. King y Nielsen lo muestran. El puntaje sigue sirviendo para ponderar.
+- **Emparejar por el puntaje y descartar a muchos** puede dejar a los grupos menos parecidos. King y Nielsen lo muestran. El puntaje sigue sirviendo para ponderar.
 - **No uses variables que el programa pudo cambiar.** Son [[malos|malos controles]].
 
 ## En R

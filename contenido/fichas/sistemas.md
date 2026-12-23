@@ -3,7 +3,7 @@ en: systems of linear equations, Gaussian elimination
 simbolos: [Ax = b]
 alias: [sistema de ecuaciones, eliminación gaussiana, gauss, gauss-jordan, resolver ecuaciones, pivote, infinitas soluciones, sistema incompatible]
 preguntas: ["¿Cómo se resuelve un sistema de ecuaciones?", "¿Cuándo un sistema no tiene solución?"]
-respuesta: "Varias condiciones que deben cumplirse a la vez. Se resuelven eliminando una incógnita por paso. Hay una solución, ninguna o infinitas."
+respuesta: "Es un grupo de condiciones que deben cumplirse a la vez. Se resuelve eliminando una incógnita por paso. Hay una solución, ninguna o infinitas."
 formula: |
   $$\n{1}{A}\,\n{2}{\mathbf x}=\n{3}{\mathbf b}$$
   1 arriba | los números que ya sabes
@@ -38,7 +38,7 @@ Un **sistema** es
 $$A\mathbf x=\mathbf b$$
 Se lee de dos maneras:
 - **Por filas:** encontrar un punto que cumpla todas las ecuaciones a la vez.
-- **Por columnas:** encontrar la receta que arma $\mathbf b$ con las columnas de $A$.
+- **Por columnas:** encontrar los coeficientes que arman $\mathbf b$ con las columnas de $A$.
 
 :::anota
 $$\n{1}{g}\begin{pmatrix}100\\60\\30\end{pmatrix}+m\begin{pmatrix}60\\60\\20\end{pmatrix}+j\begin{pmatrix}30\\20\\30\end{pmatrix}=\n{2}{\begin{pmatrix}0\\-60\\120\end{pmatrix}}$$
@@ -49,17 +49,17 @@ $$\n{1}{g}\begin{pmatrix}100\\60\\30\end{pmatrix}+m\begin{pmatrix}60\\60\\20\end
 **Eliminar** es cambiar el sistema por otro más simple con tres movimientos: intercambiar dos ecuaciones, multiplicar una por un número distinto de cero, y sumarle a una un múltiplo de otra.
 
 ## Teorema
-### a. Eliminar no cambia las soluciones
+### a. Soluciones después de eliminar
 El sistema nuevo tiene exactamente las mismas que el original.
-### b. Una, ninguna o infinitas
+### b. Número de soluciones
 No puede haber dos, ni siete.
-### c. Cuándo hay una sola
+### c. Solución única
 Si hay tantas ecuaciones como incógnitas, y la eliminación encuentra un pivote en cada fila, hay una sola solución, para cualquier $\mathbf b$.
 
 ## Demostración
-### 1. Cada movimiento se deshace
+### 1. Movimientos reversibles
 Si $\mathbf x$ cumple las ecuaciones viejas, cumple las nuevas, porque son sumas y múltiplos de ellas. Y cada movimiento tiene su contrario: volver a intercambiar, dividir entre el mismo número, restar lo que se sumó. Así que lo que cumple las nuevas cumple las viejas. **Queda probado (a).**
-### 2. Si hay dos, hay infinitas
+### 2. Recta de soluciones
 Supón que $\mathbf u$ y $\mathbf v$ son soluciones distintas. Entonces, para cualquier $t$,
 :::anota
 $$A\bigl(\n{1}{\mathbf u+t(\mathbf v-\mathbf u)}\bigr)=\mathbf b+t(\n{2}{\mathbf b-\mathbf b})=\mathbf b$$
@@ -70,9 +70,9 @@ Toda la recta que pasa por las dos es solución. **Queda probado (b).**
 :::usa matriz
 $A$ respeta sumas y múltiplos.
 :::
-### 3. De abajo hacia arriba
-Con un pivote en cada fila, el sistema queda en escalera. La última ecuación tiene una sola incógnita, con coeficiente distinto de cero: se despeja de una única manera. Con ella, la penúltima queda con una sola incógnita, y así hasta la primera. Ningún paso dejó elegir. **Queda probado (c).**
-:::nota Si falta un pivote
+### 3. Despeje de abajo hacia arriba
+Con un pivote en cada fila, el sistema queda en escalera. La última ecuación tiene una sola incógnita, con coeficiente distinto de cero: se despeja de una única manera. Con ella, la penúltima queda con una sola incógnita, y así hasta la primera. En ningún paso hubo más de un valor posible. **Queda probado (c).**
+:::nota Falta de un pivote
 Una fila queda $0=0$ o $0=k$. En el primer caso, hay infinitas soluciones o las decide el resto. En el segundo, ninguna.
 :::
 
@@ -88,7 +88,7 @@ El peso nuevo es $9+g+m\cdot\text{mujer}+j\cdot\text{joven}$. Cada total pendien
 
 :::anota
 $$\begin{aligned}100g+60m+30j&=\n{1}{0}\\60g+60m+20j&=\n{2}{-60}\\30g+20m+30j&=\n{3}{120}\end{aligned}$$
-1 arriba | el total ya calza
+1 arriba | el total ya coincide
 2 derecha | sobran 60 mujeres
 3 abajo | faltan 120 jóvenes
 :::
@@ -109,7 +109,7 @@ $$\n{1}{9}+\n{2}{0}\n{3}{-3}+\n{4}{6}=12$$
 **Los pesos:** 9 para hombres mayores, 15 para hombres jóvenes, 6 para mujeres mayores y 12 para mujeres jóvenes. Cumplen: $40\cdot6+20\cdot12=480$ mujeres, $10\cdot15+20\cdot12=390$ jóvenes, y 900 en total.
 
 ## Problemas
-### Dos por dos
+### Sistema de dos por dos
 $3a+6b=24$ y $6a+14b=54$. ¿Cuánto vale $b$?
 :::respuesta 3
 Correcto. Y $a=2$. Son las ecuaciones de la recta de los tres hogares.
@@ -127,7 +127,7 @@ $$(6a+14b)-\n{1}{(6a+12b)}=\n{2}{54-48}$$
 2 abajo | queda $2b=6$, y $b=3$
 :::
 :::
-### ¿Cuándo no se contradicen?
+### Ecuaciones compatibles
 $2x+4y=10$ y $3x+6y=k$. ¿Con qué valor de $k$ hay solución?
 :::respuesta 15
 Correcto. Con 15, la segunda repite a la primera, y hay infinitas.
@@ -147,7 +147,7 @@ $$\n{1}{1.5}\cdot\n{2}{10}=15$$
 
 Con cualquier otro $k$, no hay ninguna solución.
 :::
-### Comprobar un peso
+### Hombres representados
 En el ejemplo, ¿a cuántos hombres representan los pesos nuevos?
 :::respuesta 420
 Correcto. Es $900-480$.
@@ -165,7 +165,7 @@ $$\n{1}{30\cdot9}+\n{2}{10\cdot15}=420$$
 2 abajo | hombres jóvenes
 :::
 :::
-### Una ecuación de más
+### Ecuación redundante
 Agregas una cuarta condición: que los hombres sean 420. ¿Qué pasa?
 :::opciones
 - Nada, ya se cumplía :: Correcto. Es el total menos las mujeres. No dice nada nuevo.
@@ -178,17 +178,17 @@ Agregas una cuarta condición: que los hombres sean 420. ¿Qué pasa?
 :::solución
 Total menos mujeres da $900-480=420$.
 :::
-### Una celda vacía
+### Celda sin encuestados
 Tu muestra no tiene ningún hombre joven. ¿Se puede calibrar por sexo y edad de todos modos?
 :::pista
 Las tres ecuaciones no miran las celdas, sino los totales. ¿Quién va a representar a los hombres jóvenes?
 :::
 :::solución
-A veces el sistema tiene solución, y los totales cuadran. Pero los hombres jóvenes siguen sin estar: los reemplazan mujeres jóvenes y hombres mayores con más peso. Si ellos opinan distinto, el error queda escondido detrás de totales correctos.
+A veces el sistema tiene solución, y los totales coinciden. Pero los hombres jóvenes siguen sin estar: los reemplazan mujeres jóvenes y hombres mayores con más peso. Si ellos opinan distinto, hay un sesgo que los totales no muestran.
 :::
 
 ## Cuándo no vale
-- **Que haya solución no quiere decir que sirva.** Al calibrar pueden salir pesos negativos o enormes.
+- **Una solución puede existir y no ser útil.** Al calibrar pueden salir pesos negativos o enormes.
 - **Más ecuaciones que incógnitas:** casi nunca hay solución exacta. Ahí se busca la más cercana, con una [[proyeccion|proyección]].
 - **Redondear en medio** puede cambiar mucho el resultado si dos ecuaciones casi se repiten.
 

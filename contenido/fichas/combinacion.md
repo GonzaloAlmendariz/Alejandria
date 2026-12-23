@@ -3,7 +3,7 @@ en: linear combination, span
 simbolos: [au+bv]
 alias: [combinación lineal, espacio generado, span, subespacio, espacio de columnas, column space, coeficientes, predicciones posibles, plano]
 preguntas: ["¿Qué es una combinación lineal?", "¿Qué predicciones puedo armar con mis variables?"]
-respuesta: "Estirar varias flechas y sumarlas. Todo lo que alcanzas así con las columnas de tu base son las predicciones posibles de una regresión."
+respuesta: "Es estirar varias flechas y sumarlas. Todo lo que alcanzas así con las columnas de tu base son las predicciones posibles de una regresión."
 formula: |
   $$\n{1}{a}\,\n{2}{\mathbf u}+\n{3}{b}\,\n{4}{\mathbf v}$$
   1 arriba | cuánto de la primera
@@ -47,21 +47,21 @@ $$\n{1}{\hat{\mathbf y}}=\n{2}{a}\,\mathbf 1+\n{3}{b}\,\mathbf x$$
 Ajustar una recta es elegir una combinación de dos columnas.
 
 ## Teorema
-### a. No se sale de lo que generan
+### a. Suma de combinaciones
 Si sumas dos combinaciones, o multiplicas una por un número, sale otra combinación de las mismas flechas. Además, el cero siempre está.
-### b. Dos direcciones llenan la hoja
-Si $D=u_1v_2-v_1u_2\ne0$, cada punto $\mathbf p$ se alcanza **con una sola receta**:
+### b. Dos direcciones distintas
+Si $D=u_1v_2-v_1u_2\ne0$, cada punto $\mathbf p$ se alcanza **con un solo par de coeficientes**:
 :::anota
 $$a=\frac{\n{1}{p_1v_2-v_1p_2}}{\n{2}{D}}$$
-1 arriba | la cuenta de $D$, con $\mathbf p$ en lugar de $\mathbf u$
+1 arriba | el cálculo de $D$, con $\mathbf p$ en lugar de $\mathbf u$
 2 abajo | si fuera cero, no se podría dividir
 :::
 $$b=\frac{u_1p_2-p_1u_2}{D}$$
-### c. Una sola dirección no alcanza
+### c. Una sola dirección
 Si $\mathbf v=k\,\mathbf u$, todas las combinaciones caen en la recta de $\mathbf u$.
 
 ## Demostración
-### 1. Sumar y multiplicar
+### 1. Suma y multiplicación
 :::anota
 $$(a\mathbf u+b\mathbf v)+(c\mathbf u+d\mathbf v)=\n{1}{(a+c)}\mathbf u+\n{2}{(b+d)}\mathbf v$$
 1 arriba | otra cantidad de $\mathbf u$
@@ -72,14 +72,14 @@ Las dos tienen la misma forma. Con $a=b=0$ sale el cero. **Queda probado (a).**
 :::usa dos-maneras
 Las sumas de flechas van persona por persona, así que se reordenan como números.
 :::
-### 2. Escribir las dos condiciones
+### 2. Condición de cada coordenada
 Llegar a $\mathbf p$ pide dos igualdades, una por coordenada:
 :::anota
 $$\begin{aligned}&\n{1}{au_1+bv_1=p_1}\\&\n{2}{au_2+bv_2=p_2}\end{aligned}$$
 1 arriba | lo que avanza hacia la derecha
 2 abajo | lo que avanza hacia arriba
 :::
-### 3. Eliminar una incógnita
+### 3. Eliminación de una incógnita
 Multiplica la primera por $v_2$, la segunda por $v_1$, y resta:
 :::anota
 $$\begin{aligned}au_1v_2+\n{1}{bv_1v_2}&=p_1v_2\\au_2v_1+\n{2}{bv_2v_1}&=p_2v_1\end{aligned}$$
@@ -92,18 +92,18 @@ $$a\,(\n{1}{u_1v_2-v_1u_2})=p_1v_2-v_1p_2$$
 1 abajo | esto es $D$
 :::
 Para dejar solo $b$: la segunda por $u_1$ menos la primera por $u_2$ da $bD=u_1p_2-p_1u_2$.
-### 4. Despejar
+### 4. Despeje de los coeficientes
 Como $D\ne0$, se puede dividir, y cada incógnita queda con un solo valor. Al reemplazarlos se cumplen las dos igualdades. **Queda probado (b).**
 :::cuenta En la figura
 $D=2\cdot1-(-1)\cdot1=3$. Para $(0.5,2.5)$: $a=(0.5+2.5)/3=1$ y $b=(5-0.5)/3=1.5$.
 :::
-### 5. Cuando apuntan a lo mismo
+### 5. Flechas en la misma recta
 :::anota
 $$a\mathbf u+bk\,\mathbf u=\n{1}{(a+bk)}\,\mathbf u$$
 1 arriba | un solo número: sigues en la recta de $\mathbf u$
 :::
 **Queda probado (c).**
-:::nota Y las recetas se multiplican
+:::nota Infinitas soluciones
 En ese caso hay infinitos pares $(a,b)$ que llegan al mismo punto. Es lo que pasa en R cuando aparece un NA.
 :::
 
@@ -120,7 +120,7 @@ $$a\,(1,1,1)+b\,(1,2,3)=(\n{1}{a+b},\ \n{2}{a+2b},\ \n{3}{a+3b})$$
 - Con $a=2$ y $b=3$: $(5,8,11)$.
 - Con $a=8$ y $b=0$: $(8,8,8)$.
 
-**¿Puede dar (6, 6, 12)?** Los tres números deben subir de manera pareja: el del medio es el promedio de los extremos. En símbolos, $p_1-2p_2+p_3=0$. Aquí no se puede:
+**Prueba con (6, 6, 12).** Los tres números deben subir lo mismo en cada paso: el del medio es el promedio de los extremos. En símbolos, $p_1-2p_2+p_3=0$. Aquí no se puede:
 :::anota
 $$\n{1}{6}-2\cdot\n{2}{6}+\n{1}{12}=\n{3}{6}$$
 1 arriba | el primero y el último
@@ -132,7 +132,7 @@ $$\n{1}{6}-2\cdot\n{2}{6}+\n{1}{12}=\n{3}{6}$$
 Las predicciones posibles forman un **plano** dentro de un espacio de tres dimensiones. Si el gasto real cae fuera, hay que buscar el punto del plano más cercano. De eso trata la [[proyeccion|proyección]].
 
 ## Problemas
-### Calcular
+### Segunda coordenada de una combinación
 $3\,(2,1)-2\,(1,4)$. ¿Cuál es la segunda coordenada?
 :::respuesta -5
 Correcto. La flecha completa es $(4,-5)$.
@@ -154,7 +154,7 @@ $$3\,(2,\n{1}{1})-2\,(1,\n{2}{4})=(4,\n{3}{-5})$$
 3 arriba | la segunda coordenada
 :::
 :::
-### Encontrar la receta
+### Coeficientes de una combinación
 $\mathbf u=(1,1)$ y $\mathbf v=(1,-1)$. ¿Cuánto de $\mathbf u$ hace falta para llegar a $(10,4)$?
 :::respuesta 7
 Correcto. Y 3 de $\mathbf v$.
@@ -169,17 +169,17 @@ Suma las dos ecuaciones: $2a=14$.
 :::anota
 $$\begin{aligned}&a+\n{1}{b}=10\\&a-\n{2}{b}=4\end{aligned}$$
 1 arriba | aquí la $b$ suma
-2 abajo | aquí resta: al sumar las dos, se va
+2 abajo | aquí resta: al sumar las dos, se cancela
 :::
 
 Queda $2a=14$. Entonces $a=7$ y $b=3$.
 :::
-### ¿Salió de una recta?
+### Predicciones de una recta
 Los hogares tienen 1, 2 y 3 personas. Alguien dice que su recta predijo 5, 8 y 12. ¿Es posible?
 :::opciones
 - No, las predicciones deben subir lo mismo en cada paso :: Correcto. De 5 a 8 sube 3, y de 8 a 12 sube 4.
 - Sí, con la pendiente adecuada :: Ninguna pendiente sube 3 y luego 4.
-- Depende de los datos reales :: Los datos deciden qué recta se elige. Cualquiera de ellas sube parejo.
+- Depende de los datos reales :: Los datos deciden qué recta se elige. En cualquiera de ellas la subida es constante.
 :::
 :::pista
 Prueba $p_1-2p_2+p_3$.
@@ -187,8 +187,8 @@ Prueba $p_1-2p_2+p_3$.
 :::solución
 $5-16+12=1$, y debería ser 0.
 :::
-### Tres columnas
-Tu base tiene la columna de unos, una de mujer y otra de hombre, con 0 y 1. ¿Cuántas direcciones distintas hay de verdad?
+### Direcciones distintas en tres columnas
+Tu base tiene la columna de unos, una de mujer y otra de hombre, con 0 y 1. ¿Cuántas direcciones distintas hay?
 :::respuesta 2
 Correcto. Mujer más hombre da la columna de unos.
 :::
@@ -199,9 +199,9 @@ Suma las dos últimas columnas y mira qué sale.
 ¿Se puede armar una con las otras?
 :::
 :::solución
-$\mathbf 1=\text{mujer}+\text{hombre}$. La tercera no lleva a ningún lugar nuevo.
+$\mathbf 1=\text{mujer}+\text{hombre}$. La tercera no agrega ninguna dirección nueva.
 :::
-### El promedio también lo es
+### Promedio como combinación lineal
 El promedio de una muestra se arma multiplicando cada dato por un número y sumando. ¿Qué números son? ¿Y en el estimador con pesos de una encuesta?
 :::pista
 Escribe $\bar y=\tfrac1n y_1+\tfrac1n y_2+\cdots$
@@ -211,15 +211,15 @@ En el promedio simple, todos los números son $1/n$. Con pesos, son $w_i/\sum w_
 :::
 
 ## Cuándo no vale
-- **Multiplicar flechas entre sí no es una combinación.** Educación por edad no se arma con educación y edad: hay que agregarla como otra columna.
+- **El producto de dos variables no es una combinación lineal.** Educación por edad no se arma con educación y edad: hay que agregarla como otra columna.
 - **Un cuadrado tampoco.** $x^2$ es una columna nueva. La regresión con $x$ y $x^2$ sigue siendo lineal, porque combina columnas.
-- **Alcanzar no es explicar.** Que una combinación se acerque mucho no dice que una variable cause la otra.
+- **Un buen ajuste no implica causalidad.** Que una combinación se acerque mucho no dice que una variable cause la otra.
 
 ## En R
 ```r
 u <- c(2, 1); v <- c(-1, 1)
 1 * u + 1.5 * v                       # 0.5 y 2.5
-solve(cbind(u, v), c(0.5, 2.5))       # la receta: 1 y 1.5
+solve(cbind(u, v), c(0.5, 2.5))       # los coeficientes: 1 y 1.5
 
 X <- cbind(1, c(1, 2, 3))             # unos y personas
 X %*% c(2, 3)                         # predicciones: 5, 8, 11

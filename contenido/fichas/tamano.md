@@ -3,12 +3,12 @@ en: sample size determination
 simbolos: ["n₀", e, d]
 alias: [tamaño muestral, cálculo de muestra, muestra para comparar, cuántos por grupo, muestra por región, muestra efectiva, effective sample size, sample size determination, dominios]
 preguntas: ["¿Cuántas encuestas necesito para comparar hombres y mujeres?", "¿Cuántas encuestas por región?", "¿Cuántos casos por grupo?", "¿Cuántas casas tengo que visitar?"]
-respuesta: "Se decide hacia atrás: dices qué error aguantas o qué diferencia te importa, y de ahí sale cuánta gente entrevistar."
+respuesta: "Primero se fija el margen de error aceptable o la diferencia que importa. De ahí sale cuánta gente entrevistar."
 formula: |
   $$n=\frac{{\n{1}{z^2}}\,\n{2}{p(1-p)}}{\n{3}{e^2}}\times\n{4}{\text{deff}}$$
   1 arriba | 1.96 al cuadrado, si quieres 95 %
   2 arriba | qué tan repartidas están las respuestas
-  3 abajo | el margen que aguantas
+  3 abajo | el margen que aceptas
   4 abajo | el recargo por ir por manzanas
 figura: tamano
 calculadora: tamano
@@ -16,9 +16,9 @@ ejercicios: [c03-muestra-10]
 apuesta:
   p: "Con 1200 encuestas tienes ±2.8 puntos. Quieres que la diferencia entre hombres y mujeres tenga ese mismo margen. ¿Cuántas necesitas?"
   o: ["4800", "2400", "1200"]
-  x: "Cada mitad tiene la mitad de la gente y, al restar, se suman las dos varianzas. El margen se duplica, y deshacerlo cuesta el cuádruple."
+  x: "Cada mitad tiene la mitad de la gente y, al restar, se suman las dos varianzas. El margen se duplica, y reducirlo a la mitad pide el cuádruple."
 confunde:
-  - [cuanta-gente, "Esa ficha es la cuenta rápida para un solo porcentaje. Aquí están las demostraciones y los casos de verdad: comparar, dar resultados por grupo y contar visitas."]
+  - [cuanta-gente, "Esa ficha es la cuenta rápida para un solo porcentaje. Aquí están las demostraciones y otros casos: comparar, dar resultados por grupo y contar visitas."]
   - [poder, "Allí fijas la gente y calculas qué tan seguido detectas. Aquí fijas eso y calculas la gente."]
 ---
 ## Notación
@@ -29,7 +29,7 @@ $$\n{1}{0.40}\pm\n{2}{0.03}$$
 2 abajo | $e$: 3 puntos a cada lado
 :::
 
-- $e$ | **El margen que aguantas,** a cada lado. En proporción: 3 puntos son 0.03. |
+- $e$ | **El margen que aceptas,** a cada lado. En proporción: 3 puntos son 0.03. |
 - $d$ | **La diferencia más chica que te importa.** Es la que cambiaría tu decisión. |
 - $z$ | **El valor de la confianza.** 1.96 para 95 %. |
 - $z_\beta$ | **El valor del poder.** 0.84 para 80 %. |
@@ -39,14 +39,14 @@ $$\n{1}{0.40}\pm\n{2}{0.03}$$
 
 ## Definición y supuestos
 El tamaño de la muestra es el menor $n$ que cumple lo que pides:
-- **Estimar:** que el margen no pase del que aguantas.
+- **Estimar:** que el margen no pase del que aceptas.
 - **Comparar:** que un efecto real de tamaño $d$ se detecte con el poder que pides.
 
 Para estimar, la condición es esta:
 :::anota
 $$\n{1}{z\cdot\operatorname{SE}}\le\n{2}{e}$$
 1 arriba | el margen que tendrías
-2 abajo | el que aguantas
+2 abajo | el que aceptas
 :::
 
 Se supone que:
@@ -55,13 +55,13 @@ Se supone que:
 1. Tienes una idea previa de $S^2$ o de $p$. Es lo único que no sale de la fórmula.
 
 ## Teorema
-### a. Estimar en una población con final
+### a. Estimación en una población finita
 :::anota
 $$\begin{aligned}n_0&=\Bigl(\frac{{\n{1}{zS}}}{e}\Bigr)^2\\[6pt]n&=\frac{n_0}{1+\n{2}{n_0/N}}\end{aligned}$$
 1 arriba | la confianza por lo que varía la gente
 2 abajo | el descuento, si la población es chica
 :::
-### b. Comparar dos porcentajes
+### b. Comparación de dos porcentajes
 $n$ por grupo, si cada uno es una muestra independiente:
 :::anota
 $$n=\frac{{\n{1}{(z+z_\beta)^2}}\,(\n{2}{V_1+V_2})}{\n{3}{d^2}}$$
@@ -70,13 +70,13 @@ $$n=\frac{{\n{1}{(z+z_\beta)^2}}\,(\n{2}{V_1+V_2})}{\n{3}{d^2}}$$
 3 abajo | la diferencia que te importa
 :::
 con $V_1=p_1(1-p_1)$ y $V_2=p_2(1-p_2)$.
-### c. Mitad y mitad
+### c. Reparto en mitades
 Con un total fijo y la misma varianza en los dos grupos, la diferencia tiene su menor error cuando los grupos son iguales.
-### d. Comparar cuesta el cuádruple
+### d. Margen de una diferencia
 El margen de la diferencia entre dos mitades es el doble del margen del total, si $p$ es parecido en las dos.
 
 ## Demostración
-### 1. Del margen a la gente
+### 1. Del margen al tamaño de muestra
 El margen es $z$ veces el error estándar. Al cuadrado,
 :::anota
 $$e^2=z^2\Bigl(\n{1}{1-\frac nN}\Bigr)\n{2}{\frac{S^2}n}=z^2S^2\Bigl(\frac1n-\frac1N\Bigr)$$
@@ -91,12 +91,12 @@ $$\frac1n=\n{1}{\frac1{n_0}}+\n{2}{\frac1N}$$
 :::
 Junta las fracciones y dale la vuelta: $n=\dfrac{n_0}{1+n_0/N}$. **Queda probado (a).**
 :::usa error-estandar
-La varianza de un promedio en una población con final.
+La varianza de un promedio en una población finita.
 :::
 :::cuenta En una ciudad de 900 hogares
 Con $S=10$ y margen de 2 soles, $n_0=(1.96\cdot10/2)^2=96.04$ y $n=96.04/1.1067=86.8$: 87 hogares.
 :::
-### 2. La diferencia que se detecta
+### 2. Diferencia detectable
 Del capítulo sobre poder, el efecto tiene que medir $(z+z_\beta)$ errores estándar: $d=(z+z_\beta)\operatorname{SE}$. En dos muestras independientes de $n$ personas,
 :::anota
 $$\operatorname{SE}^2=\n{1}{\frac{p_1(1-p_1)}n}+\n{2}{\frac{p_2(1-p_2)}n}$$
@@ -107,10 +107,10 @@ Eleva $d$ al cuadrado, reemplaza y despeja $n$. **Queda probado (b).**
 :::usa poder
 El 2.8 de esa ficha es $z+z_\beta$.
 :::
-:::nota La regla rápida
+:::nota Aproximación rápida
 $2.8^2\approx7.85$ y la suma de varianzas no pasa de 0.5. Sale $n\approx4/d^2$ por grupo: 400 para ver 10 puntos y 1600 para ver 5.
 :::
-### 3. Por qué mitad y mitad
+### 3. Reparto con menor varianza
 Con $n_1+n_2=n$, la varianza de la diferencia es
 :::anota
 $$S^2\Bigl(\n{1}{\frac1{n_1}+\frac1{n_2}}\Bigr)=S^2\,\frac{n}{\n{2}{n_1n_2}}$$
@@ -118,10 +118,10 @@ $$S^2\Bigl(\n{1}{\frac1{n_1}+\frac1{n_2}}\Bigr)=S^2\,\frac{n}{\n{2}{n_1n_2}}$$
 2 abajo | si este producto crece, el error baja
 :::
 Escribe $n_1=\tfrac n2+h$ y $n_2=\tfrac n2-h$. El producto es $\tfrac{n^2}4-h^2$, que es máximo cuando $h=0$. Con el producto máximo, la varianza es mínima. **Queda probado (c).**
-:::cuenta Cuánto cuesta desviarse
+:::cuenta Aumento con otros repartos
 Con 80 y 20 el producto es 0.16 en vez de 0.25: la varianza sube 56 %. Con 60 y 40 sube solo 4 %.
 :::
-### 4. El doble de margen
+### 4. Margen de dos mitades
 La varianza del total es $S^2/n$. Con dos mitades de $n/2$, la de la diferencia es
 :::anota
 $$\n{1}{\frac{S^2}{n/2}}+\n{2}{\frac{S^2}{n/2}}=\frac{{\n{3}{4}}S^2}n$$
@@ -150,12 +150,12 @@ $$n=\frac{{\n{1}{2.8016^2}}\,(\n{2}{0.40\cdot0.60+0.45\cdot0.55})}{\n{3}{0.05^2}
 
 Para estimar un solo porcentaje con ±3 puntos, con el mismo diseño, bastaban 1601 entrevistas.
 :::nota Muestra efectiva
-Las 4592 entrevistas valen lo que $4592/1.5\approx3061$ de un sorteo simple.
+Las 4592 entrevistas equivalen a $4592/1.5\approx3061$ de un sorteo simple.
 :::
 
 ## Problemas
-### Un porcentaje chico
-Esperas un 20 % y aguantas ±4 puntos con 95 % de confianza. ¿Cuántas encuestas en un sorteo simple?
+### Muestra para un porcentaje de 20
+Esperas un 20 % y aceptas ±4 puntos con 95 % de confianza. ¿Cuántas encuestas en un sorteo simple?
 :::respuesta 385 1
 Correcto: 384.2, y se redondea hacia arriba.
 :::
@@ -176,7 +176,7 @@ $$\frac{1.96^2\cdot\n{1}{0.2\cdot0.8}}{\n{2}{0.04^2}}=384.16$$
 :::
 Se redondea a 385.
 :::
-### Entrevistas que valen menos
+### Margen con efecto de diseño
 Haces 1200 entrevistas, 10 por manzana, y el efecto de diseño es 1.45. ¿Cuál es el margen, en puntos, para un porcentaje cercano al 50 %?
 :::respuesta 3.41 0.03
 Correcto.
@@ -185,7 +185,7 @@ Correcto.
 Ese es el de un sorteo simple.
 :::
 :::si 4.1
-Multiplicaste el margen por 1.45. El efecto de diseño multiplica la varianza; el margen, por su raíz.
+Multiplicaste el margen por 1.45. El efecto de diseño multiplica la varianza, y su raíz multiplica el margen.
 :::
 :::pista
 ¿A cuántas entrevistas de un sorteo simple equivalen?
@@ -194,10 +194,10 @@ Multiplicaste el margen por 1.45. El efecto de diseño multiplica la varianza; e
 :::anota
 $$\frac{\n{1}{98}}{\sqrt{\n{2}{828}}}\approx3.41$$
 1 arriba | 1.96 por 50, en puntos
-2 abajo | las que valen: 1200 entre 1.45
+2 abajo | muestra efectiva: 1200 entre 1.45
 :::
 :::
-### Resultados por región
+### Margen por región
 Repartes 1200 encuestas por igual en cuatro regiones, con sorteo simple. ¿Qué margen, en puntos, tiene cada región?
 :::respuesta 5.66 0.05
 Correcto: el doble que el total.
@@ -218,7 +218,7 @@ $$\frac{\n{1}{98}}{\sqrt{\n{2}{300}}}\approx5.66$$
 2 abajo | las de una región: 1200 entre 4
 :::
 :::
-### Grupos desiguales
+### Comparación de grupos desiguales
 Tu total es de 1000 y comparas a un grupo de 100 con otro de 900. ¿Por cuánto se multiplica la varianza de la diferencia, comparada con 500 y 500?
 :::respuesta 2.778 0.02
 Correcto: 0.25/0.09.
@@ -235,9 +235,9 @@ $$\frac{\n{1}{500\cdot500}}{\n{2}{100\cdot900}}\approx2.78$$
 1 arriba | mitad y mitad
 2 abajo | como quedó tu muestra
 :::
-El grupo de 900 casi no ayuda: manda el más chico.
+El grupo de 900 casi no ayuda: la varianza depende sobre todo del más chico.
 :::
-### Uno nunca alcanza
+### Límite del tamaño de muestra
 Muestra que, por grande que sea la población, la muestra del teorema (a) nunca pasa de $n_0$, y que si $N$ es igual a $n_0$ basta con entrevistar a la mitad.
 :::pista
 Mira el denominador $1+n_0/N$.
@@ -248,9 +248,9 @@ El denominador es siempre mayor que 1, así que $n<n_0$. Cuando $N$ crece, $n_0/
 
 ## Cuándo no vale
 - **Sin sorteo, el número no significa lo mismo,** aunque la cuenta salga. En una muestra por cuotas no hay un margen de error en este sentido.
-- **Dividir entre la tasa de respuesta repone cantidad, no parecido.** Si quienes no contestan son distintos, sigue habiendo sesgo: [[no-responde|quién no responde]].
+- **Dividir entre la tasa de respuesta solo repone la cantidad.** Si quienes no contestan son distintos, sigue habiendo sesgo: [[no-responde|quién no responde]].
 - **$d$ no es lo que esperas encontrar.** Es lo más chico por lo que cambiarías una decisión.
-- **Si el presupuesto manda,** dilo. Calcula qué margen compras y si alcanza para decidir.
+- **Si el tamaño depende del presupuesto,** decláralo. Calcula qué margen obtienes y si alcanza para decidir.
 
 ## En R
 ```r
@@ -269,7 +269,7 @@ R da 1534 y la fórmula, 1531. R usa una proporción conjunta para poner el cort
 - Lakens, <i lang="en">Improving Your Statistical Inferences</i>, <a href="https://lakens.github.io/statistical_inferences/08-samplesizejustification.html" target="_blank" rel="noreferrer">capítulo 8</a>: maneras de justificar un tamaño de muestra.
 
 ## Explícalo sin mirar
-1. Por qué se empieza por el error que aguantas.
+1. Por qué se empieza por el margen que aceptas.
 1. Por qué comparar dos mitades pide cuatro veces más encuestas.
-1. Qué quiere decir que 1200 entrevistas valgan por 600.
-1. Por qué dividir entre la tasa de respuesta no arregla el sesgo.
+1. Qué quiere decir que 1200 entrevistas equivalgan a 600.
+1. Por qué dividir entre la tasa de respuesta no corrige el sesgo.

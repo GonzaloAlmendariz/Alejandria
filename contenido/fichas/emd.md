@@ -15,7 +15,7 @@ confunde:
   - [tamano, "Es la misma cuenta al revés: aquí la gente ya está fija y buscas el efecto."]
 ---
 ## La idea
-Antes de gastar en una evaluación, pregunta qué efecto podría ver. Si el mínimo detectable es de 8 puntos y nadie espera más de 3, el estudio terminará casi seguro en "no encontramos nada".
+Antes de gastar en una evaluación, pregunta qué efecto podría ver. Si el mínimo detectable es de 8 puntos y nadie espera más de 3, es casi seguro que el estudio no encontrará una diferencia significativa.
 
 Del capítulo sobre [[poder|poder]]: con 5 % y 80 %, el efecto debe medir $1.96+0.84=2.8$ errores estándar. Con $n$ personas en total, una parte $P$ con programa y el resto sin él,
 :::anota
@@ -25,7 +25,7 @@ $$\operatorname{SE}^2=\n{1}{\frac{S^2}{Pn}}+\n{2}{\frac{S^2}{(1-P)n}}=\frac{S^2}
 :::
 Multiplica la raíz por 2.8 y sale la fórmula.
 
-**Tres cosas lo agrandan.** Sortear por grupos multiplica la varianza por el [[deff|efecto de diseño]]. Que participe solo una parte divide el efecto que verás: ve [[ofrecido|lo ofrecido y lo recibido]]. Y buscar una diferencia de efectos entre dos grupos, como hombres y mujeres, duplica el error.
+**Factores que lo aumentan.** Sortear por grupos multiplica la varianza por el [[deff|efecto de diseño]]. Que participe solo una parte divide el efecto que verás: ve [[ofrecido|el efecto de ofrecer y de recibir]]. Y buscar una diferencia de efectos entre dos grupos, como hombres y mujeres, duplica el error.
 
 ## Un ejemplo resuelto
 En la Ciudad hay 900 hogares y un programa que da 3 soles. Recibe la mitad.
@@ -38,10 +38,10 @@ $$2.8\cdot\n{1}{9.02}\,\sqrt{\frac1{\n{2}{0.25}\cdot\n{3}{900}}}\approx1.7$$
 - **Se sortean hogares.** El mínimo es de 1.7 soles. Alcanza.
 - **Se sortean manzanas enteras.** Los vecinos se parecen, y el mínimo sube a 7.5. Con el mismo presupuesto, el estudio ya no sirve.
 
-Por qué cambia tanto se ve en el capítulo 6.
+La razón de esa diferencia está en el capítulo 6.
 
 ## Problemas
-### Con lo que hay
+### Efecto mínimo con 400 personas
 Tu presupuesto da para 400 personas, la mitad con programa. La desviación estándar es 20 puntos. ¿Cuál es el efecto mínimo detectable?
 :::respuesta 5.6 0.03
 Correcto.
@@ -62,7 +62,7 @@ $$2.8\cdot\frac{\n{1}{20}}{\sqrt{\n{2}{0.25\cdot400}}}=5.6$$
 2 abajo | 400 personas, mitad y mitad
 :::
 :::
-### Si participa la mitad
+### Efecto mínimo con participación parcial
 Tu diseño puede detectar un efecto de 4 soles entre quienes tuvieron la oferta y quienes no. Solo participa la mitad, y sin oferta no participa nadie. ¿Cuál es el efecto más chico de recibir que puedes ver?
 :::respuesta 8
 Correcto: 4/0.5.
@@ -80,7 +80,7 @@ $$\frac{\n{1}{4}}{\n{2}{0.5}}=8$$
 2 abajo | la parte que participó
 :::
 :::
-### Una diferencia entre diferencias
+### Diferencia de efectos entre dos grupos
 Quieres saber si el programa sirve más a las mujeres que a los hombres, mitad y mitad. Esperas que esa diferencia sea la mitad del efecto total. ¿Cuántas veces más muestra necesitas que para ver el efecto total?
 :::respuesta 16
 Correcto. Por eso tantos hallazgos por subgrupo no se repiten.

@@ -2,37 +2,37 @@
 en: effect of unequal weights
 simbolos: ["1 + cv²"]
 alias: [n_ef, deff_w, kish, efecto de los pesos, efecto de ponderación, tamaño efectivo, muestra efectiva, effective sample size, unequal weighting effect, design effect due to weighting, pérdida por ponderar, UWE]
-preguntas: ["¿Cuánto pierdo por tener pesos muy distintos?", "¿Cuántas encuestas valen las mías después de ponderar?"]
-respuesta: "Cuando unos pesan mucho más que otros, pocas entrevistas deciden el resultado y la muestra rinde como si fuera más chica."
+preguntas: ["¿Cuánto pierdo por tener pesos muy distintos?", "¿A cuántas encuestas equivalen las mías después de ponderar?"]
+respuesta: "Cuando unos pesan mucho más que otros, pocas entrevistas deciden el resultado, y la muestra equivale a una más chica."
 formula: |
   $$\n{1}{n_{\text{ef}}}=\frac{\n{2}{\bigl(\sum w_i\bigr)^2}}{\n{3}{\sum w_i^2}}$$
-  1 abajo | cuántas entrevistas parejas valen las tuyas
+  1 abajo | a cuántas entrevistas de igual peso equivalen las tuyas
   2 arriba | primero sumas los pesos, después elevas
-  3 abajo | primero elevas cada peso: el más grande manda
+  3 abajo | primero elevas cada peso: el más grande domina
   lee | la suma de los pesos, al cuadrado, entre la suma de los cuadrados.
 figura: desiguales
 calculadora: desiguales
 confunde:
-  - [deff, "Ese junta todo: pesos, estratos y conglomerados. Este es solo el costo de los pesos."]
+  - [deff, "Ese junta todo: pesos, estratos y conglomerados. Este es solo el efecto de los pesos."]
   - [recorte, "Recortar los pesos grandes baja este costo y agrega un poco de sesgo."]
 ---
 ## La idea
-Imagina que promedias diez notas y una pesa cien veces más que las otras. El promedio es casi esa nota. Tener diez no te sirvió de mucho.
+Imagina que promedias diez notas y una pesa cien veces más que las otras. El promedio es casi esa nota, y las otras nueve apenas influyen.
 :::anota
 $$\frac{\n{1}{(9+100)^2}}{\n{2}{9+100^2}}=\frac{11\,881}{10\,009}\approx\n{3}{1.19}$$
 1 arriba | nueve notas que pesan 1 y una que pesa 100
-2 abajo | el cuadrado de 100 se come a los demás
-3 abajo | diez notas que valen como una
+2 abajo | el cuadrado de 100 domina la suma
+3 abajo | diez notas que equivalen a una
 :::
 
-**La cuenta.** Supón que los datos son independientes, con la misma varianza $\sigma^2$, y que los pesos no tienen relación con lo que mides. La media ponderada es $\sum w_iy_i/\sum w_i$, y su varianza,
+**Efecto de los pesos en la varianza.** Supón que los datos son independientes, con la misma varianza $\sigma^2$, y que los pesos no tienen relación con lo que mides. La media ponderada es $\sum w_iy_i/\sum w_i$, y su varianza,
 :::anota
 $$V(\bar y_w)=\frac{\n{1}{\sum w_i^2}\,\n{2}{\sigma^2}}{\n{3}{\bigl(\sum w_i\bigr)^2}}$$
 1 arriba | cada peso sale de la varianza al cuadrado
 2 arriba | qué tanto varía cada dato
 3 abajo | el divisor del promedio, también al cuadrado
 :::
-Con pesos iguales sería $\sigma^2/n$. El cociente entre las dos es el costo de los pesos:
+Con pesos iguales sería $\sigma^2/n$. El cociente entre las dos es el efecto de los pesos:
 :::anota
 $$\n{1}{\text{deff}_w}=\frac{n\sum w_i^2}{\bigl(\sum w_i\bigr)^2}=1+\n{2}{\text{cv}^2(w)}$$
 1 arriba | por cuánto se multiplica la varianza
@@ -40,7 +40,7 @@ $$\n{1}{\text{deff}_w}=\frac{n\sum w_i^2}{\bigl(\sum w_i\bigr)^2}=1+\n{2}{\text{
 :::
 donde $\text{cv}(w)$ es la desviación estándar de los pesos, dividiendo entre $n$, sobre su promedio. La segunda igualdad sale de escribir el promedio de los cuadrados como varianza más promedio al cuadrado. Divide $n$ entre ese número y tienes la **muestra efectiva**.
 
-Nunca es menor que 1. Los pesos desiguales, con estos supuestos, siempre cuestan.
+Nunca es menor que 1. Los pesos desiguales, con estos supuestos, siempre aumentan la varianza.
 
 ## Un ejemplo resuelto
 En la Ciudad hiciste 70 entrevistas en un distrito y 10 en cada uno de los otros tres. Los pesos son $225/70=3.21$ y $225/10=22.5$.
@@ -58,12 +58,12 @@ $$\sum w^2=70\cdot\n{1}{10.33}+30\cdot\n{2}{506.25}=15\,911$$
 $$n_{\text{ef}}=\frac{\n{1}{900^2}}{\n{2}{15\,911}}\approx\n{3}{51}$$
 1 arriba | la suma, al cuadrado
 2 abajo | la suma de los cuadrados
-3 arriba | de tus cien, rinden 51
+3 arriba | tus cien equivalen a 51
 :::
 Eso, para el promedio de la ciudad. A cambio conoces mejor un distrito.
 
 ## Problemas
-### Cuatro pesos
+### Muestra efectiva con cuatro pesos
 Cuatro personas pesan 1, 1, 1 y 5. ¿Cuál es la muestra efectiva?
 :::respuesta 2.286 0.02
 Correcto: 64/28.
@@ -84,7 +84,7 @@ $$\frac{\n{1}{(1+1+1+5)^2}}{\n{2}{1+1+1+25}}=\frac{64}{28}\approx2.29$$
 2 abajo | elevas y luego sumas: el 5 pasa a 25
 :::
 :::
-### El margen que publicas
+### Margen con pesos desiguales
 Haces 1000 encuestas y el efecto de los pesos es 1.6. ¿Cuál es el margen, en puntos, para un porcentaje cercano al 50 %?
 :::respuesta 3.92 0.03
 Correcto. Sin contar los pesos habrías publicado 3.1.
@@ -101,21 +101,21 @@ Muestra efectiva: $1000/1.6$.
 :::solución
 :::anota
 $$\frac{1000}{\n{1}{1.6}}=625\qquad\frac{\n{2}{98}}{\sqrt{\n{3}{625}}}=3.92$$
-1 abajo | lo que cuestan los pesos
+1 abajo | el efecto de los pesos
 2 arriba | 1.96 por 50: el margen, en puntos, de una sola persona
-3 abajo | las que valen, no las 1000 que hiciste
+3 abajo | la muestra efectiva, en vez de 1000
 :::
 :::
 
 ## Cuándo no vale
-- **Si los pesos van con lo que mides,** la cuenta exagera. Dar más probabilidad a las empresas grandes al medir ventas desiguala los pesos y baja el error.
+- **Si los pesos van con lo que mides,** la fórmula sobrestima el efecto. Dar más probabilidad a las empresas grandes al medir ventas desiguala los pesos y baja el error.
 - **No incluye los conglomerados.** Para el error completo usa el diseño: [[ultimo|último conglomerado]].
-- **No es una razón para no ponderar.** Quitar los pesos baja el error y puede meter un sesgo mucho mayor.
+- **Ponderar sigue siendo necesario.** Quitar los pesos baja el error, pero puede agregar un sesgo mucho mayor.
 
 :::anota
 $$\text{error total}^2=\n{1}{\text{varianza}}+\n{2}{\text{sesgo}^2}$$
 1 arriba | baja si quitas los pesos
-2 abajo | sube, y no se arregla con más entrevistas
+2 abajo | sube, y no baja con más entrevistas
 :::
 
 ## En R

@@ -1,9 +1,9 @@
 ---
 en: attrition
 simbolos: []
-alias: [atrición, deserción del estudio, pérdida de casos, casos perdidos, pérdida de seguimiento, cotas, bounds]
+alias: [atrición, deserción del estudio, pérdida de casos, casos perdidos, pérdida de seguimiento, cotas, bounds, desgaste]
 preguntas: ["Perdí a parte de la gente en la segunda encuesta, ¿qué hago?", "¿Cuánta pérdida es demasiada?"]
-respuesta: "Son quienes estaban al inicio y no al final. Importa quiénes se fueron de cada grupo, y no solo cuántos."
+respuesta: "Son quienes estaban al inicio y no al final. También se llama desgaste. Importa quiénes se fueron de cada grupo, además de cuántos."
 figura: perdidos
 confunde:
   - [no-responde, "Allí faltan desde el principio. Aquí entraron al sorteo y se fueron después."]
@@ -11,11 +11,11 @@ confunde:
 ## La idea
 Un sorteo forma dos grupos comparables. Si después se va gente, los que quedan pueden ya no serlo. Si del grupo con programa se van los que peor iban, su promedio sube solo, sin que el programa haya hecho nada.
 
-Perder al 10 % de cada lado al azar cuesta un poco de precisión. Perder al 5 % de un solo lado, y justo a los peores, puede inventar un efecto.
+Perder al 10 % de cada lado al azar cuesta un poco de precisión. Perder al 5 % de un solo lado, y justo a los peores, puede aparentar un efecto que no existe.
 
-**Tres revisiones.** ¿Se fue la misma parte de cada grupo? ¿Se parecen, en lo que mediste al inicio, los que se fueron de cada lado? ¿Cambia la conclusión si supones lo peor?
+**Revisión de las pérdidas.** ¿Se fue la misma parte de cada grupo? ¿Se parecen, en lo que mediste al inicio, los que se fueron de cada lado? ¿Cambia la conclusión si supones lo peor?
 
-**Suponer lo peor** se puede hacer con cuentas cuando el resultado es sí o no. Primero imagina que todos los perdidos del grupo con programa salieron mal y todos los del control, bien. Después, al revés. El efecto real en los sorteados está entre esos dos números.
+**El peor caso** se puede calcular cuando el resultado es sí o no. Primero imagina que todos los perdidos del grupo con programa salieron mal y todos los del control, bien. Después, al revés. El efecto real en los sorteados está entre esos dos números.
 
 ## Un ejemplo resuelto
 Se sortean 100 personas para un curso y 100 para el control. Al final encuentras a 80 y a 90. Trabajan 48 y 45.
@@ -44,7 +44,7 @@ $$\frac{48\n{1}{+20}}{100}-\frac{\n{2}{45}}{100}=23\text{ puntos}$$
 Entre −7 y 23. Con estas pérdidas no se puede asegurar ni siquiera que ayudó, aunque el 10 se vea bien.
 
 ## Problemas
-### El peor caso
+### Diferencia en el peor caso
 De 200 con programa encuentras a 180, y 90 terminaron la escuela. De 200 sin él encuentras a 190, y 76 terminaron. En el peor caso para el programa, ¿de cuántos puntos es la diferencia?
 :::respuesta 2
 Correcto. Aun en el peor caso queda 2 puntos a favor.
@@ -65,7 +65,7 @@ $$\frac{90}{\n{1}{200}}-\frac{76\n{2}{+10}}{200}=2\text{ puntos}$$
 2 arriba | los perdidos sin programa, que terminan
 :::
 :::
-### La misma cantidad de cada lado
+### Pérdidas iguales en los dos grupos
 Se fue el 15 % de cada grupo. ¿Ya no hay problema?
 :::opciones
 - Puede haberlo, si son personas distintas en cada grupo :: Correcto. Del curso se pudieron ir los que consiguieron trabajo, y del control, los que se desanimaron.
@@ -76,11 +76,11 @@ Se fue el 15 % de cada grupo. ¿Ya no hay problema?
 ¿Por qué se iría alguien de cada grupo?
 :::
 :::solución
-Que los porcentajes coincidan es buena señal, y no alcanza. Compara a los que se fueron con lo que sabías de ellos al inicio.
+Que los porcentajes coincidan es buena señal, pero no basta. Compara a los que se fueron con lo que sabías de ellos al inicio.
 :::
 
 ## Cuándo no vale
-- **Las cotas del peor caso suelen ser muy anchas.** Hay otras más angostas, como las de Lee, que piden suponer que el programa solo empuja la pérdida hacia un lado.
+- **Las cotas del peor caso suelen ser muy anchas.** Hay otras más angostas, como las de Lee, que suponen que el programa afecta la pérdida en una sola dirección.
 - **Ponderar por lo que mediste al inicio** ayuda solo si eso explica por qué se fueron.
 
 ## Para el informe

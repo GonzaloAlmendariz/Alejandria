@@ -1,7 +1,7 @@
 ---
 en: p-value and permutation test
 simbolos: [p, "p-value"]
-alias: [p valor, pvalue, significativo, significancia estadística, significación, prueba de hipótesis, hipótesis nula, prueba de permutación, randomization inference, "0.05", "p < 0.05", "* ** ***", asterisco]
+alias: [p valor, pvalue, significativo, significancia estadística, significación, prueba de hipótesis, hipótesis nula, prueba de permutación, randomization inference, "0.05", "p < 0.05", "* ** ***", asterisco, null hypothesis]
 preguntas: ["¿Mi resultado pudo salir por casualidad?", "¿Qué significa el asterisco de la tabla?", "¿Qué significa p menor que 0.05?"]
 respuesta: "Es qué tan seguido saldría una diferencia como la tuya, o mayor, si el programa no hubiera hecho nada."
 formula: |
@@ -28,7 +28,7 @@ $$\n{1}{\frac{5+6}2}-\n{2}{\frac{6+8}2}=\n{3}{-1.5}$$
 - $Z$ | **El reparto que salió:** quién recibió el programa. | A y B
 - $Y_i$ | **El gasto que viste** en cada casa. | $5,6,6,8$
 - $T(Z)$ | **Lo que mides con ese reparto,** aquí la diferencia de promedios. | $5.5-7=-1.5$
-- $H_0$ | **La hipótesis que pones a prueba:** el programa no cambió el gasto de nadie. Se llama hipótesis nula. | cada casa gastaría lo mismo
+- $H_0$ | **La hipótesis nula** (*null hypothesis*), la que pones a prueba: el programa no cambió el gasto de nadie. | cada casa gastaría lo mismo
 - $M$ | **Cuántos repartos eran posibles.** | $\binom42=6$
 - $\alpha$ | **El corte** que eliges antes de mirar, casi siempre 0.05. |
 
@@ -44,19 +44,19 @@ Se supone que:
 1. Las etiquetas se repartieron por sorteo y todos los repartos eran igual de probables.
 1. Bajo $H_0$, el gasto de cada casa sería el mismo con la otra etiqueta. Por eso se puede calcular $T(z)$ para repartos que no ocurrieron.
 
-No se supone ninguna campana ni una muestra grande.
+No hace falta que los datos tengan forma de campana ni que la muestra sea grande.
 
 ## Teorema
-### a. Se puede contar
+### a. Cálculo exacto por conteo
 Si $H_0$ es cierta, conoces $T(z)$ para los $M$ repartos, y cada uno tenía probabilidad $1/M$.
-### b. Las falsas alarmas están controladas
+### b. Límite de las falsas alarmas
 Si $H_0$ es cierta, para cualquier corte $\alpha$
 :::anota
 $$P(\n{1}{p\le\alpha})\le\n{2}{\alpha}$$
 1 arriba | suena la alarma
 2 abajo | con corte de 0.05, como mucho 5 de cada 100
 :::
-### c. Hay un mínimo
+### c. Valor p mínimo
 Con dos grupos de $m$ casas y contando los dos lados,
 :::anota
 $$p\ge\frac{{\n{1}{2}}}{\n{2}{\binom{2m}m}}$$
@@ -65,17 +65,17 @@ $$p\ge\frac{{\n{1}{2}}}{\n{2}{\binom{2m}m}}$$
 :::
 
 ## Demostración
-### 1. Completar la tabla
+### 1. Tabla completa bajo $H_0$
 Del capítulo 3: cada casa tiene dos gastos posibles y solo ves uno. $H_0$ dice que los dos son iguales. Entonces el que no viste es igual al que viste, y la tabla queda completa.
 
 Con la tabla completa puedes calcular la diferencia que habría salido con cualquier reparto. El sorteo hizo que todos fueran igual de probables. **Queda probado (a).**
 :::usa contrafactual
-Lo que nunca se ve se puede llenar solo porque supones que no hubo efecto.
+El dato que falta se puede completar solo porque supones que no hubo efecto.
 :::
 :::cuenta En las cuatro casas
 Los seis repartos dan $-1.5,-1.5,0.5,-0.5,1.5,1.5$. Cuatro llegan a 1.5 o más, así que $p=4/6\approx0.67$. Una diferencia así es lo normal.
 :::
-### 2. Ordenar los repartos
+### 2. Orden de los repartos
 Ordena los $M$ repartos del más extremo al menos extremo, según $|T|$. El valor p de un reparto cuenta cuántos hay al menos tan extremos como él, dividido entre $M$.
 
 Junta los repartos con $p\le\alpha$ y llama $k$ a cuántos son. Toma el menos extremo de ellos, $z^*$. Los $k$ son al menos tan extremos como $z^*$, así que
@@ -84,10 +84,10 @@ $$\n{1}{k}\le M\cdot p(z^*)\le \n{2}{M\alpha}$$
 1 arriba | los repartos que hacen sonar la alarma
 2 abajo | con corte de 0.05, 5 de cada 100 repartos
 :::
-:::nota Por qué funciona con empates
+:::nota Empates
 Los empates solo agregan repartos a la cuenta de $z^*$. La desigualdad se mantiene.
 :::
-### 3. De contar a probabilidad
+### 3. Del conteo a la probabilidad
 Todos los repartos eran igual de probables. La probabilidad de que salga uno de esos $k$ es
 :::anota
 $$P(p\le\alpha)=\n{1}{\frac kM}\le\n{2}{\alpha}$$
@@ -95,12 +95,12 @@ $$P(p\le\alpha)=\n{1}{\frac kM}\le\n{2}{\alpha}$$
 2 abajo | el corte que elegiste
 :::
 **Queda probado (b).** Si usas 0.05 y el programa no hace nada, darás una falsa alarma en 5 de cada 100 estudios como mucho.
-### 4. El mínimo
+### 4. Valor mínimo
 Con grupos iguales, cada reparto tiene su espejo: intercambia las dos etiquetas de todos y la diferencia cambia solo de signo. Los dos son igual de extremos. Entonces siempre hay al menos dos repartos tan extremos como el tuyo, entre los $\binom{2m}m$ posibles. **Queda probado (c).**
 :::usa contar-muestras
 $\binom{2m}m$ cuenta las maneras de elegir a los $m$ que llevan la etiqueta.
 :::
-:::cuenta Cuánta gente hace falta
+:::cuenta Tamaño necesario
 Con 3 y 3, $2/20=0.10$. Con 4 y 4, $2/70\approx0.029$. Con menos de cuatro por grupo no se llega a 0.05.
 :::
 
@@ -115,13 +115,13 @@ $$p=\frac{{\n{1}{4}}}{\n{2}{70}}\approx0.057$$
 1 arriba | repartos con 5 soles o más de diferencia
 2 abajo | maneras de repartir el programa entre ocho hogares
 :::
-La prueba t con los mismos datos da 0.034. No coinciden porque la t aproxima la cuenta de repartos con una campana, y con ocho hogares la aproximación todavía es tosca. Con más casos se juntan.
-:::nota Cuando son demasiados repartos
+La prueba t con los mismos datos da 0.034. No coinciden porque la t aproxima la cuenta de repartos con una campana, y con ocho hogares la aproximación todavía es poco precisa. Con más casos los dos valores se acercan.
+:::nota Muchos repartos posibles
 Con 50 y 50 hay más de $10^{28}$ repartos y no se pueden recorrer. Se baraja 10 000 veces y se reporta $(1+\text{extremas})/(1+10\,000)$. El 1 es el reparto que te tocó. Así nunca sale $p=0$, que es imposible.
 :::
 
 ## Problemas
-### Diez casas
+### Valor p mínimo con diez casas
 Repartes un programa entre diez casas, cinco y cinco. ¿Cuál es el valor p más chico que puede salir, a dos lados?
 :::respuesta 0.00794 0.0001
 Correcto: 2/252.
@@ -142,13 +142,13 @@ $$\frac{\n{1}{2}}{\n{2}{252}}\approx0.0079$$
 2 abajo | maneras de elegir 5 casas de 10
 :::
 :::
-### Diez mil barajadas
+### Valor p con 10 000 barajadas
 Barajaste 10 000 veces y 560 diferencias fueron tan extremas como la tuya. ¿Qué valor p reportas?
 :::respuesta 0.0561 0.00005
 Correcto: 561/10 001.
 :::
 :::si 0.056
-Falta contar tu propio reparto, arriba y abajo. Aquí casi no cambia; con 0 extremas, evita decir que p es 0.
+Falta contar tu propio reparto, arriba y abajo. Aquí casi no cambia. Con 0 extremas, evita decir que p es 0.
 :::
 :::pista
 Tu resultado también es uno de los repartos posibles.
@@ -160,7 +160,7 @@ $$\frac{\n{1}{1}+560}{\n{2}{1}+10\,000}\approx0.0561$$
 2 abajo | que también es uno de los posibles
 :::
 :::
-### ¿Qué dice 0.03?
+### Interpretación de un valor p de 0.03
 La diferencia entre dos grupos sale con p = 0.03. ¿Qué puedes afirmar?
 :::opciones
 - Si no hubiera diferencia real, algo así o más extremo saldría 3 de cada 100 veces :: Correcto. Es una frase sobre los datos, suponiendo que no hay diferencia.
@@ -173,7 +173,7 @@ La diferencia entre dos grupos sale con p = 0.03. ¿Qué puedes afirmar?
 :::solución
 La primera. Es $P(\text{datos así de extremos}\mid H_0)$.
 :::
-### En monedas
+### Valor p en caras seguidas
 ¿Cuántas caras seguidas son tan raras como un p de 0.05? Usa $p=(1/2)^s$.
 :::respuesta 4.32 0.03
 Correcto: apenas más raro que sacar cuatro caras seguidas.
@@ -187,10 +187,10 @@ $s=\log_2(1/0.05)$.
 :::solución
 $\log_2 20\approx4.32$. Un p de 0.01 equivale a 6.6 caras.
 :::
-### Por manzanas
+### Sorteo por manzanas
 Un programa se sorteó entre 6 manzanas, 3 y 3, con 50 hogares en cada una. Alguien baraja los 300 hogares y obtiene p = 0.001. Explica qué está mal y cuál es el p más chico posible.
 :::pista
-¿Qué repartos eran posibles de verdad?
+¿Qué repartos eran posibles con ese sorteo?
 :::
 :::solución
 Nunca pudo pasar que dos hogares de la misma manzana quedaran en grupos distintos. Hay que barajar lo que se sorteó, que son manzanas. Hay $\binom63=20$ repartos, y el mínimo es $2/20=0.10$. Por muchos hogares que tenga cada manzana, este estudio no puede dar menos.
@@ -199,8 +199,8 @@ Nunca pudo pasar que dos hogares de la misma manzana quedaran en grupos distinto
 ## Cuándo no vale
 - **Si no hubo sorteo.** Puedes barajar igual, pero un p chico solo dice que los grupos son distintos. No dice que el programa sea la causa.
 - **Si barajas otra cosa que lo que se sorteó.** Con un sorteo por manzanas se barajan manzanas.
-- **Un p chico puede venir de otro supuesto roto:** datos mal cargados, gente que se fue o una muestra mal sacada. Se prueba el paquete completo.
-- **Si elegiste qué comparar después de mirar:** ve [[muchas|muchas comparaciones]].
+- **Un p chico puede venir de otro supuesto que no se cumple:** datos mal cargados, gente que se fue o una muestra mal sacada. La prueba depende de todos los supuestos a la vez.
+- **Si elegiste qué comparar después de mirar:** ve [[muchas|comparaciones múltiples]].
 
 ## En R
 ```r

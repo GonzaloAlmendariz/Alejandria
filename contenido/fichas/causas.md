@@ -10,11 +10,11 @@ apuesta:
   o: [Que los de mejores notas son peores en deporte, Que no hay relación, Que los de mejores notas son mejores en deporte]
   x: "Quien entró con malas notas entró por el deporte. Mirar solo a los admitidos es controlar un efecto común, y eso fabrica una relación."
 confunde:
-  - [omitida, "Esa ficha calcula cuánto se tuerce una regresión al dejar fuera una causa común."]
+  - [omitida, "Esa ficha calcula el sesgo de una regresión que deja fuera una causa común."]
   - [malos, "Esa ficha muestra en una regresión lo que pasa al agregar un mediador o un efecto común."]
 ---
 ## Notación
-Una flecha se lee "influye en". Tres letras alcanzan para todo:
+Una flecha se lee "influye en". Los diagramas usan tres letras:
 :::anota
 $$\n{1}{T}\to\n{2}{Y}\qquad\n{3}{X}$$
 1 arriba | lo que haces: el programa
@@ -29,18 +29,18 @@ $$\n{1}{T}\to\n{2}{Y}\qquad\n{3}{X}$$
 - controlar $X$ | **Comparar solo a quienes tienen el mismo $X$.** También si lo haces sin querer, al filtrar la base. | mirar solo a los que contestaron
 
 ## Definición y supuestos
-Un diagrama es una lista de creencias puesta en dibujo. Cada flecha dice "esto influye en aquello". **Cada flecha que falta es una afirmación más fuerte:** dice que no influye nada.
+Un diagrama muestra lo que supones sobre las causas. Cada flecha dice "esto influye en aquello". **Cada flecha que falta es una afirmación más fuerte:** dice que no influye nada.
 
 Para las cuentas se usan relaciones en línea recta, con ruidos $U$, $V$ y $W$ independientes entre sí y de lo demás. La conclusión sobre qué controlar no depende de eso, pero la línea recta deja verla con álgebra.
 
-Los datos no dicen cuál diagrama es el correcto. Los tres pueden dar la misma nube de puntos. Lo tienes que decidir con lo que sabes del tema.
+Los datos no dicen cuál diagrama es el correcto. Los tres pueden dar la misma nube de puntos. La decisión depende de lo que sabes del tema.
 
 ## Teorema
 ### a. Causa común
 Las ganas $X$ influyen en las otras dos:
 :::anota
 $$\begin{aligned}T&=\n{1}{aX}+\n{2}{U}\\Y&=\n{3}{\tau T}+bX+V\end{aligned}$$
-1 arriba | las ganas empujan a inscribirse
+1 arriba | las ganas llevan a inscribirse
 2 arriba | todo lo demás
 3 abajo | lo que hace el programa
 :::
@@ -62,7 +62,7 @@ $$\operatorname{Cov}\bigl(\n{1}{T-\tfrac12X},\,Y-\tfrac12X\bigr)=\n{2}{-\frac{\s
 :::
 
 ## Demostración
-### 1. La causa común
+### 1. Demostración para la causa común
 La covarianza se reparte, y $T$ no tiene relación con $V$:
 :::anota
 $$\operatorname{Cov}(T,Y)=\n{1}{\tau V(T)}+\n{2}{b\operatorname{Cov}(T,X)}$$
@@ -76,28 +76,28 @@ La covarianza se reparte en las sumas, y una constante no covaría con nada.
 :::cuenta Con números
 $\tau=0$, $a=b=1$, $V(X)=V(U)=1$. Entonces $V(T)=2$ y la pendiente es $\tfrac12$. No hay ningún efecto y parece que sí.
 :::
-### 2. El paso intermedio
+### 2. Demostración para el paso intermedio
 Reemplaza $X$ en la segunda ecuación:
 :::anota
 $$Y=cT+b(\n{1}{aT+U})+V=(\n{2}{c+ab})T+bU+V$$
 1 arriba | esto es $X$
 2 abajo | camino directo más el que pasa por $X$
 :::
-Subir $T$ en 1 sube $Y$ en $c+ab$. Si fijas $X$, el camino que pasa por $X$ queda tapado y solo se ve $c$. **Queda probado (b).**
+Subir $T$ en 1 sube $Y$ en $c+ab$. Si fijas $X$, el camino que pasa por $X$ queda bloqueado y solo se ve $c$. **Queda probado (b).**
 :::usa contrafactual
 Un efecto es lo que cambia en $Y$ cuando cambias $T$.
 :::
 :::cuenta Con números
 Un curso sube 2 puntos el conocimiento ($a=2$), y cada punto da 3 soles ($b=3$). Si no actúa por otra vía ($c=0$), el efecto es 6. Controlando el conocimiento sale 0.
 :::
-### 3. El efecto común
+### 3. Demostración para el efecto común
 Abre el producto. $\operatorname{Cov}(T,Y)=0$, $\operatorname{Cov}(T,X)=\operatorname{Cov}(Y,X)=\sigma^2$ y $V(X)=2\sigma^2$:
 :::anota
 $$\begin{aligned}&\n{1}{0}-\tfrac12\sigma^2-\tfrac12\sigma^2+\tfrac14\cdot2\sigma^2\\[4pt]&\quad=\n{2}{-\tfrac12\sigma^2}\end{aligned}$$
 1 arriba | solas, no tenían relación
-2 abajo | la fabricó el control
+2 abajo | la produjo el control
 :::
-**Queda probado (c).** No había ninguna relación y controlar la creó. Se entiende sin cuentas: si sabes la suma, más de uno obliga a menos del otro.
+**Queda probado (c).** No había ninguna relación y controlar la creó. El motivo es simple: si sabes la suma, más de uno obliga a menos del otro.
 :::usa covarianza
 La covarianza se reparte en las sumas.
 :::
@@ -113,12 +113,12 @@ Quieres saber si un programa de becas mejora las notas. Tienes, por alumno: ingr
 **Las horas de estudio después de la beca.** La beca pudo darle tiempo para estudiar. Es un paso intermedio: si lo controlas, borras parte del efecto.
 
 **Haber respondido la encuesta.** Los becados responden más, y los de buenas notas también. Es un efecto común. Si analizas solo a los que respondieron, ya lo controlaste sin querer.
-:::nota Una regla que ayuda
-Desconfía de controlar cualquier cosa que se midió después del programa.
+:::nota Variables medidas después del programa
+Una variable medida después del programa casi nunca se debe controlar.
 :::
 
 ## Problemas
-### ¿Qué papel tiene?
+### Papel de la edad
 Estudias si ver noticias aumenta la participación electoral. La edad hace que la gente vea más noticias y que vote más. ¿Qué haces con la edad?
 :::opciones
 - La controlo, es una causa común :: Correcto. Sin ella, parte de lo que ves es edad.
@@ -131,7 +131,7 @@ Dibuja las flechas que salen de la edad.
 :::solución
 De la edad salen dos flechas. Es causa común y se controla.
 :::
-### El sesgo con números
+### Pendiente con una causa común
 $T=2X+U$, $Y=3X+V$ y el programa no tiene ningún efecto. $V(X)=1$ y $V(U)=4$. ¿Qué pendiente sale al relacionar $Y$ con $T$ sin controlar $X$?
 :::respuesta 0.75
 Correcto. Todo ese 0.75 es de X.
@@ -143,7 +143,7 @@ Falta dividir entre la varianza de T.
 La varianza de T es 4 × 1 + 4 = 8, no 4.
 :::
 :::si 0
-Ese es el efecto real. Te pido lo que verías.
+Ese es el efecto real. Se pide la pendiente que verías.
 :::
 :::pista
 Usa (a) con $\tau=0$, $a=2$, $b=3$.
@@ -157,7 +157,7 @@ $$\n{1}{0}+\n{2}{2\cdot3}\cdot\frac{\n{3}{1}}{\n{4}{8}}=0.75$$
 4 abajo | $V(T)$: 4 por 1, más 4
 :::
 :::
-### Dos monedas
+### Probabilidad con dos monedas
 Lanzas dos monedas. Alguien te dice que salió al menos una cara. ¿Cuál es la probabilidad de que la primera sea cara?
 :::respuesta 0.6667
 Correcto: 2 de los 3 casos que quedan.
@@ -179,7 +179,7 @@ $$P(\text{primera cara}\mid\text{al menos una})=\frac{\n{1}{2}}{\n{2}{3}}$$
 :::
 Y si además te dicen que la segunda fue cara, baja a $\tfrac12$. Entonces, dado "al menos una", las monedas ya no son independientes.
 :::
-### Por qué el sorteo corta las flechas
+### Diagrama con sorteo
 Explica con el diagrama por qué, si $T$ se decide por sorteo, no hace falta controlar ninguna causa común. Después demuestra que en (a) el sesgo vale cero.
 :::pista
 ¿Qué flechas pueden llegar a $T$ si la decide una moneda?
@@ -206,7 +206,7 @@ cor(nota[entra], deporte[entra])   # claramente negativa
 :::anota
 "{1:Se controla por edad, sexo e ingreso previo}, que influyen en la inscripción y en el resultado. No se controla por horas de estudio, {2:que el programa pudo cambiar}."
 1 arriba | causas comunes: ya estaban antes del programa
-2 abajo | paso intermedio: se deja quieto
+2 abajo | paso intermedio: no se controla
 :::
 
 ## Dónde leerlo

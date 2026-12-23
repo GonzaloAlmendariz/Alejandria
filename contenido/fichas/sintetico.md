@@ -3,7 +3,7 @@ en: synthetic control method
 simbolos: [w]
 alias: [control sintético, una política en una sola región, synthetic control, abadie, donantes, donor pool, placebo en el espacio, un solo caso tratado, estudio de caso comparado, perú sintético, velasco]
 preguntas: ["¿Cómo evalúo una política que se aplicó en un solo lugar?", "¿Qué es un control sintético?"]
-respuesta: "Si ningún lugar se parece al tuyo, arma uno con pedazos de otros: el promedio ponderado que mejor copió su historia antes del cambio."
+respuesta: "Es un promedio ponderado de otros lugares, con los pesos que mejor reproducen la historia del tuyo antes del cambio."
 formula: |
   $$\hat\tau_t=\n{1}{Y_{1t}}-\n{2}{\sum_j}\n{3}{w_j}\n{4}{Y_{jt}}$$
   1 arriba | tu región, en el año $t$
@@ -14,9 +14,9 @@ figura: sintetico
 apuesta:
   p: "Una política se aplicó en una sola región. Hay 14 regiones para comparar. ¿Cuál es el valor p más chico que puedes obtener repitiendo el cálculo con cada una?"
   o: ["0.067", "0.05", "Tan chico como quieras, si el efecto es enorme"]
-  x: "Son 15 regiones contando la tuya. Lo mejor que puede pasar es que la tuya sea la más extrema: 1 de 15."
+  x: "Son 15 regiones contando la tuya. El valor más chico sale si la tuya es la más extrema: 1 de 15."
 confunde:
-  - [did, "Allá el grupo de comparación se elige y pesa parejo. Aquí los pesos se buscan para copiar el pasado."]
+  - [did, "Allá el grupo de comparación se elige y todos pesan igual. Aquí los pesos se buscan para copiar el pasado."]
   - [emparejar, "Emparejar busca personas parecidas en variables. Aquí se busca copiar una trayectoria."]
 ---
 ## Notación
@@ -32,7 +32,7 @@ $$\n{1}{\hat Y}^{\,\n{2}{0}}_{\n{3}{1t}}$$
 - $w_j$ | **El peso del donante $j$.** Ninguno es negativo y suman 1. | $\tfrac12$ y $\tfrac12$
 - $\hat Y^0_{1t}=\sum_jw_jY_{jt}$ | **La región sintética.** |
 - $\hat\tau_t$ | **La brecha:** el efecto estimado en $t$. |
-- $\delta_t,\;\lambda_t,\;\mu_j$ | **Lo que afecta a todas, un factor que cambia en el tiempo y cuánto le pega a cada una.** |
+- $\delta_t,\;\lambda_t,\;\mu_j$ | **Lo que afecta a todas, un factor que cambia en el tiempo y cuánto afecta a cada una.** |
 
 ## Definición y supuestos
 Los pesos se eligen para que la sintética copie a la real **antes** de la política. Después se comparan.
@@ -41,26 +41,26 @@ Para entender cuándo funciona, se supone que sin política
 :::anota
 $$Y_{jt}(0)=\n{1}{\delta_t}+\n{2}{\lambda_t}\,\n{3}{\mu_j}+\n{4}{\varepsilon_{jt}}$$
 1 arriba | lo que les pasa a todas ese año
-2 abajo | un golpe, como el precio del cobre
-3 arriba | cuánto le pega a esta región
-4 abajo | ruido, que en promedio es cero
+2 abajo | un cambio externo, como el precio del cobre
+3 arriba | cuánto afecta a esta región
+4 abajo | variación al azar, cero en promedio
 :::
-Los $\varepsilon$ son independientes y tienen varianza $\sigma^2$. Si $\lambda_t$ no cambiara, serían tendencias paralelas. Aquí un mismo golpe puede afectar más a unas que a otras.
+Los $\varepsilon$ son independientes y tienen varianza $\sigma^2$. Si $\lambda_t$ no cambiara, serían tendencias paralelas. Aquí un mismo cambio externo puede afectar más a unas que a otras.
 
 Se supone además que la política no tocó a los donantes.
 
 ## Teorema
-### a. Qué debe calzar
+### a. Composición de la brecha
 Si los pesos suman 1,
 :::anota
 $$\begin{aligned}\hat\tau_t&=\n{1}{\tau_t}+\lambda_t\Bigl(\n{2}{\mu_1-\sum_jw_j\mu_j}\Bigr)\\&\quad+\n{3}{\varepsilon_{1t}-\sum_jw_j\varepsilon_{jt}}\end{aligned}$$
 1 arriba | el efecto
 2 arriba | cero, si la mezcla reacciona como tu región
-3 abajo | ruido, que no se va
+3 abajo | variación al azar, que no desaparece
 :::
-### b. Copiar el pasado sirve
-Si no hubiera ruido, calzar **un** año con $\lambda_t\ne0$ bastaría para que el paréntesis sea cero, y la brecha sería exactamente el efecto.
-### c. El ruido que queda
+### b. Ajuste del pasado
+Si no hubiera variación al azar, igualar **un** año con $\lambda_t\ne0$ bastaría para que el paréntesis sea cero, y la brecha sería exactamente el efecto.
+### c. Varianza de la brecha
 Con pesos fijos y el paréntesis en cero,
 :::anota
 $$V(\hat\tau_t)=\sigma^2\Bigl(\n{1}{1}+\n{2}{\sum_jw_j^2}\Bigr)$$
@@ -69,7 +69,7 @@ $$V(\hat\tau_t)=\sigma^2\Bigl(\n{1}{1}+\n{2}{\sum_jw_j^2}\Bigr)$$
 :::
 
 ## Demostración
-### 1. Restar
+### 1. Resta de la región sintética
 :::anota
 $$\begin{aligned}Y_{1t}-\sum_jw_jY_{jt}&=\tau_t+\n{1}{\delta_t\Bigl(1-\sum_jw_j\Bigr)}\\&\quad+\lambda_t\Bigl(\mu_1-\sum_jw_j\mu_j\Bigr)\\&\quad+\varepsilon_{1t}-\sum_jw_j\varepsilon_{jt}\end{aligned}$$
 1 arriba | los pesos suman 1: esto es cero
@@ -78,25 +78,25 @@ $$\begin{aligned}Y_{1t}-\sum_jw_jY_{jt}&=\tau_t+\n{1}{\delta_t\Bigl(1-\sum_jw_j\
 :::usa did
 Con un solo donante y $\lambda_t$ fija es la doble resta.
 :::
-### 2. Un año sin ruido
-Antes de la política $\tau_t=0$. Si la brecha es cero y no hay ruido:
+### 2. Un año sin variación al azar
+Antes de la política $\tau_t=0$. Si la brecha es cero y no hay variación al azar:
 :::anota
 $$\n{1}{\lambda_t}\,\Bigl(\n{2}{\mu_1-\sum_jw_j\mu_j}\Bigr)=0$$
 1 arriba | no es cero
 2 abajo | entonces lo es esto, y en todos los años
 :::
 El paréntesis no depende de $t$. **Queda probado (b).**
-:::nota Con ruido hacen falta muchos años
-En pocos años se puede calzar el ruido por casualidad. Por eso el método pide un pasado largo y bien copiado.
+:::nota Número de años previos
+En pocos años los pesos pueden ajustarse a la variación al azar. Por eso el método pide un pasado largo y bien reproducido.
 :::
-### 3. La varianza
+### 3. Varianza
 Los $\varepsilon$ son independientes y sus varianzas se suman:
 :::anota
 $$V(\hat\tau_t)=\n{1}{\sigma^2}+\sum_j\n{2}{w_j^2\,\sigma^2}$$
 1 arriba | la de tu región
 2 abajo | la de un donante, con su peso al cuadrado
 :::
-**Queda probado (c).** Repartir entre varios donantes baja el ruido, pero nunca de $\sigma^2$: hay una sola región con política.
+**Queda probado (c).** Repartir entre varios donantes baja la varianza, pero nunca a menos de $\sigma^2$: hay una sola región con política.
 :::usa varianzas
 Constantes al cuadrado y suma de varianzas.
 :::
@@ -121,21 +121,21 @@ $$\n{1}{23}-\bigl(\n{2}{\tfrac12\cdot26+\tfrac12\cdot32}\bigr)=\n{3}{-6}$$
 3 arriba | lo que se le atribuye a la política
 :::
 
-**¿Y si comparabas con el promedio de los tres?** Daba 17.3, 19 y 21 antes: ni el nivel ni la subida.
+**Comparación con el promedio simple de los tres.** Daba 17.3, 19 y 21 antes: ni el nivel ni la subida.
 
-**¿Es azar?** Repite todo como si la política hubiera sido en A, luego en B, luego en C. Si las otras brechas son mucho más chicas, la tuya llama la atención. Con 3 donantes, el valor p más chico posible es:
+**Significancia.** Repite todo como si la política hubiera sido en A, luego en B, luego en C. Si las otras brechas son mucho más chicas, la tuya es difícil de atribuir al azar. Con 3 donantes, el valor p más chico posible es:
 :::anota
 $$\frac{\n{1}{1}}{\n{2}{4}}$$
 1 arriba | la tuya, si es la más extrema
 2 abajo | tu región y los tres donantes
 :::
 
-:::nota El Perú sintético
+:::nota Un caso peruano
 Martinelli y Vega (2019) armaron un Perú con otros países de la región para estudiar el gobierno de Velasco. La brecha del PIB por habitante es de 10 % en 1975 y 30 % en 1980. Estiman en 0.13 la probabilidad de ver algo así por azar.
 :::
 
 ## Problemas
-### Una brecha
+### Brecha con dos donantes
 Los pesos son 0.6 y 0.4. En el año 5 los donantes valen 50 y 40, y la región, 52. ¿Cuál es la brecha?
 :::respuesta 6
 Correcto.
@@ -149,8 +149,8 @@ La sintética vale $30+16$.
 :::solución
 $52-46=6$.
 :::
-### Encontrar el peso
-Antes de la política la región valía 34. Los donantes valían 30 y 40. ¿Qué peso le toca al primero para calzar?
+### Peso del primer donante
+Antes de la política la región valía 34. Los donantes valían 30 y 40. ¿Qué peso le toca al primero para igualarla?
 :::respuesta 0.6
 Correcto.
 :::
@@ -169,7 +169,7 @@ $$30\,\n{1}{w}+40\,\n{2}{(1-w)}=34$$
 
 $40-10w=34$, $w=0.6$.
 :::
-### El ruido
+### Error estándar de la brecha
 $\sigma=2$ y hay cuatro donantes con peso 0.25 cada uno. ¿Cuál es el error estándar de la brecha de un año?
 :::respuesta 2.236 0.01
 Correcto. Con un solo donante sería 2.83.
@@ -183,7 +183,7 @@ $4\,(1+4\cdot0.0625)$.
 :::solución
 $\sqrt{4\cdot1.25}=\sqrt5=2.24$.
 :::
-### La región más rica
+### Región fuera del rango de los donantes
 Tu región siempre fue más rica que cualquier donante. ¿Puede el control sintético copiarla?
 :::opciones
 - No, un promedio con pesos positivos queda entre los donantes :: Correcto. Se puede intentar con los cambios, en vez de los niveles, y decirlo.
@@ -196,17 +196,17 @@ Tu región siempre fue más rica que cualquier donante. ¿Puede el control sint�
 :::solución
 La primera.
 :::
-### Adelantar la fecha
+### Placebo con una fecha anterior
 ¿Cómo usarías solo los años previos para revisar si el método sirve en tu caso?
 :::pista
 Finge que la política ocurrió antes.
 :::
 :::solución
-Supón que la política fue en la mitad del período previo. Busca los pesos con la primera mitad y mira la brecha en la segunda. Como no hubo política, debe quedar cerca de cero. Si no, tampoco le creas a la brecha verdadera. Otra revisión: quita los donantes de uno en uno y mira si el resultado depende de alguno.
+Supón que la política fue en la mitad del período previo. Busca los pesos con la primera mitad y mira la brecha en la segunda. Como no hubo política, debe quedar cerca de cero. Si no, la brecha posterior tampoco es confiable. Otra revisión: quita los donantes de uno en uno y mira si el resultado depende de alguno.
 :::
 
 ## Cuándo no vale
-- **Si el pasado no se copia bien,** no hay nada que comparar después. No sigas.
+- **Si el pasado no se copia bien,** la comparación posterior no es válida.
 - **Si a un donante le pasó algo grande** en los mismos años, la brecha también lo recoge.
 - **Hay un solo caso.** Si en tu región pasó otra cosa el mismo año, el método no puede separarla.
 

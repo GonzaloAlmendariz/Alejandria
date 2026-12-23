@@ -24,7 +24,7 @@ $$\bar y=\n{1}{\frac1n}{\n{2}{\sum_{i=1}^{N}}}{\n{3}{Z_i\,}}{\n{4}{y_i}}$$
 4 arriba | lo que gasta: no depende del sorteo
 lee | suma el gasto de cada casa por su etiqueta y divide entre las que visitaste.
 :::
-Los ceros borran a quienes no salieron. Es un rodeo que deja todo el azar en $Z_i$. Casi toda la teoría del muestreo se apoya en él.
+Los ceros borran a quienes no salieron. Así todo el azar queda en $Z_i$, y casi toda la teoría del muestreo se apoya en esa idea.
 
 En una **muestra aleatoria simple** cada conjunto de $n$ unidades tiene la misma probabilidad de salir. Entonces cada unidad sale con la misma probabilidad:
 :::anota
@@ -35,7 +35,7 @@ $$P(\n{1}{Z_i=1})=\frac{\n{2}{n}}{\n{3}{N}}$$
 :::
 
 ## Problemas
-### Con otra pareja
+### Media con las casas B y C
 En el pueblo de las cuatro casas salieron B y C. ¿Cuánto vale $\frac12\sum Z_iy_i$? Los gastos son 2, 4, 6 y 8.
 :::respuesta 5
 Correcto: (4 + 6)/2 = 5.
@@ -57,7 +57,7 @@ $$\frac{\n{1}{0\cdot2}+\n{2}{1\cdot4}+1\cdot6+0\cdot8}{\n{3}{2}}=5$$
 3 abajo | visitaste dos casas
 :::
 :::
-### Igual probabilidad no alcanza
+### Sorteo de filas completas
 Un aula tiene 20 filas de 5 alumnos. Sorteas dos filas y entrevistas a los 10. ¿Es una muestra aleatoria simple de 10 alumnos?
 :::opciones
 - No, porque la mayoría de los grupos de 10 no puede salir :: Correcto. Solo pueden salir grupos formados por dos filas completas.
@@ -72,8 +72,8 @@ No. Hay solo $\binom{20}{2}=190$ muestras posibles, frente a los millones de mil
 :::
 
 ## Cuándo no vale
-- Si alguien elige a quién entrevistar, no hay $Z_i$ con probabilidad conocida y la teoría de esta app no se aplica tal cual. Ve [[mal-elegidos|muchos datos mal elegidos]].
-- Si la persona sorteada no contesta, su $Z_i$ vale 1 pero su dato falta. Ese es otro azar, que no controlas: [[no-responde|cuándo sesga no contestar]].
+- Si alguien elige a quién entrevistar, no hay $Z_i$ con probabilidad conocida y la teoría de esta app no se aplica directamente. Ve [[mal-elegidos|muestras grandes sin sorteo]].
+- Si la persona sorteada no contesta, su $Z_i$ vale 1 pero su dato falta. Ese es otro azar, que no controlas: [[no-responde|sesgo por falta de respuesta]].
 
 ## En R
 ```r

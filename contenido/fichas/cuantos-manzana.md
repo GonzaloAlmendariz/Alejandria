@@ -6,13 +6,13 @@ preguntas: ["¿Cuántas encuestas hago por manzana?", "¿Cuántos alumnos por au
 respuesta: "Depende de cuánto cuesta llegar y de cuánto se parecen los vecinos. En hogares suele estar entre 5 y 15 por manzana."
 formula: |
   $$\n{1}{b^*}=\sqrt{\n{2}{\frac{c_1}{c_2}}\cdot\n{3}{\frac{1-\rho}\rho}}$$
-  1 abajo | las entrevistas por manzana que más rinden
+  1 abajo | las entrevistas por manzana que convienen
   2 arriba | cuántas entrevistas cuesta llegar
   3 abajo | grande si los vecinos se parecen poco
-  lee | si llegar es caro, quédate más; si los vecinos se parecen, quédate menos.
+  lee | si llegar es caro, haz más entrevistas por manzana, y si los vecinos se parecen, menos.
 figura: cuantos-manzana
 confunde:
-  - [deff, "El efecto de diseño dice cuánto pierdes con un $b$ dado. Aquí se elige el $b$ con el costo en la mano."]
+  - [deff, "El efecto de diseño dice cuánto pierdes con un $b$ dado. Aquí se elige el $b$ según el costo."]
 ---
 ## La idea
 Llegar a una manzana cuesta $c_1$: pasajes, permisos, el tiempo de ubicarse. Cada entrevista cuesta $c_2$. Pocas entrevistas por manzana gastan todo en pasajes. Muchas repiten información.
@@ -21,7 +21,7 @@ Con $c$ manzanas y $b$ entrevistas en cada una:
 :::anota
 $$\n{1}{c(c_1+bc_2)}\qquad\n{2}{\frac{\sigma^2[1+(b-1)\rho]}{cb}}$$
 1 arriba | lo que gastas
-2 abajo | lo que se mueve tu promedio
+2 abajo | lo que varía tu promedio
 :::
 
 Multiplícalos: la $c$ se cancela. Con un presupuesto fijo basta con hacer lo más chico posible ese producto, que sin la $\sigma^2$ es
@@ -38,7 +38,7 @@ $$\n{1}{bc_2\rho}=\n{2}{\frac{c_1(1-\rho)}b}\;\Rightarrow\;b^2=\frac{c_1}{c_2}\c
 2 arriba | lo que pierdes en pasajes
 :::
 
-La curva es plana cerca del mínimo. No hace falta acertar: importa no estar lejísimos.
+La curva es plana cerca del mínimo. No hace falta usar el valor exacto: basta con estar cerca.
 
 ## Un ejemplo resuelto
 La ICC es 0.08.
@@ -52,10 +52,10 @@ $$\sqrt{\n{1}{10}\cdot\frac{\n{2}{0.92}}{\n{3}{0.08}}}=10.7$$
 3 abajo | lo que tiene de parecido
 :::
 
-Con las mismas 500 encuestas en aulas, 20 de 25 valen por 171 y 50 de 10 valen por 291. Lo que hay que cuidar es el número de aulas.
+Con las mismas 500 encuestas en aulas, 20 de 25 equivalen a 171 y 50 de 10 equivalen a 291. La diferencia viene del número de aulas.
 
 ## Problemas
-### Tu presupuesto
+### Entrevistas por comunidad
 Llegar a una comunidad cuesta 180 soles y cada entrevista, 20. La ICC es 0.10. ¿Cuántas entrevistas por comunidad convienen?
 :::respuesta 9
 Correcto.
@@ -76,11 +76,11 @@ $$\sqrt{\n{1}{\frac{180}{20}}\cdot\n{2}{\frac{0.9}{0.1}}}=\sqrt{9\cdot9}=9$$
 2 abajo | nueve partes distintas por una parecida
 :::
 :::
-### Si se parecen más
+### Cambio en la correlación intraclase
 Los costos son los mismos y la ICC pasa de 0.05 a 0.30. ¿Qué haces?
 :::opciones
 - Menos entrevistas por manzana y más manzanas :: Correcto. Cada vecino más aporta menos información nueva.
-- Más entrevistas por manzana, para compensar :: Eso repite lo que ya sabes. El techo es $c/\rho$.
+- Más entrevistas por manzana, para compensar :: Eso repite lo que ya sabes. El límite es $c/\rho$.
 - Nada, el costo no cambió :: La fórmula también depende de $\rho$.
 :::
 :::pista
@@ -92,7 +92,7 @@ Baja de 19 a 2.3, y $b^*$ se divide entre 2.9.
 
 ## Cuándo no vale
 - **Con varias variables** cada una pide su propio $b$. Se elige uno intermedio.
-- **Si solo puedes ir a muy pocas manzanas,** el problema no es $b$. Con menos de unas 30, el error mismo se estima mal.
+- **Si solo puedes ir a muy pocas manzanas,** cambiar $b$ no basta. Con menos de unas 30, el error mismo se estima mal.
 - **El costo no siempre es una recta.** Un equipo que ya viajó tiene que terminar el día.
 
 :::anota

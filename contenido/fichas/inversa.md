@@ -3,7 +3,7 @@ en: matrix inverse, variance inflation factor
 simbolos: [A⁻¹, VIF]
 alias: [matriz inversa, inversa, inverse, solve, factor de inflación de varianza, vif, multicolinealidad, matriz invertible, deshacer una matriz]
 preguntas: ["¿Qué es la inversa de una matriz?", "¿Qué es el VIF?"]
-respuesta: "La matriz que deshace lo que hizo otra. Existe solo si nada quedó aplastado. Si casi se aplasta, sus números son enormes."
+respuesta: "Es la matriz que deshace lo que hizo otra. Existe solo si el espacio no quedó aplastado. Si casi se aplasta, sus números son enormes."
 formula: |
   $$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{\n{1}{-1}}=\frac1{\n{2}{ad-bc}}\begin{pmatrix}\n{3}{d}&-b\\[14pt]-c&\n{3}{a}\end{pmatrix}$$
   1 arriba | no es una potencia: quiere decir deshacer
@@ -24,17 +24,17 @@ $$\n{1}{A^{-1}}\n{2}{A}=AA^{-1}=\n{3}{I}$$
 :::
 Con ella, $A\mathbf x=\mathbf b$ se resuelve como $\mathbf x=A^{-1}\mathbf b$. Existe cuando la hoja no quedó aplastada, es decir, con determinante distinto de cero.
 
-**Para deshacer dos movimientos,** se empieza por el último, como con los zapatos y las medias:
+**Para deshacer dos movimientos,** se empieza por el último, igual que uno se quita los zapatos antes que las medias:
 :::anota
 $$(AB)^{-1}=\n{1}{B^{-1}}\n{2}{A^{-1}}$$
 1 arriba | después, las medias
 2 abajo | primero, los zapatos
 :::
 
-**Cuando casi se aplasta.** Volver de una hoja muy delgada obliga a estirar muchísimo. Un cambio pequeño en $\mathbf b$ se vuelve enorme en $\mathbf x$. Eso les pasa a los coeficientes cuando dos variables dicen casi lo mismo.
+**Determinante cercano a cero.** Volver de una hoja muy delgada obliga a estirar mucho. Un cambio pequeño en $\mathbf b$ se vuelve enorme en $\mathbf x$. Eso les pasa a los coeficientes cuando dos variables dicen casi lo mismo.
 
 ## Demostración
-### La fórmula de dos por dos
+### Fórmula de dos por dos
 Multiplica, fila por columna:
 :::anota
 $$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\begin{pmatrix}\n{1}{ad-bc}&0\\\n{2}{0}&ad-bc\end{pmatrix}$$
@@ -42,7 +42,7 @@ $$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\be
 2 abajo | $cd-dc$: se cancela
 :::
 Dividido entre $ad-bc$, queda la identidad. En el otro orden sale lo mismo.
-### El factor de inflación
+### Factor de inflación de la varianza
 La varianza del primer coeficiente es $\sigma^2$ por la primera casilla de $(X'X)^{-1}$. Con dos variables sin su promedio, $X'X=\begin{pmatrix}s_1&c\\c&s_2\end{pmatrix}$, y por la fórmula esa casilla es
 :::anota
 $$\frac{s_2}{s_1s_2-c^2}=\frac1{\n{1}{s_1}}\cdot\n{2}{\frac1{1-r^2}}$$
@@ -76,7 +76,7 @@ $$\frac{\n{1}{-6\cdot24}+\n{2}{3\cdot54}}{\n{3}{6}}=3$$
 La casilla de la pendiente es $3/6=0.5$: su varianza es $0.5\,\sigma^2$, lo mismo que $\sigma^2/\sum u_i^2=\sigma^2/2$.
 
 ## Problemas
-### Una casilla
+### Casilla de una inversa
 ¿Qué número va arriba a la izquierda en la inversa de $\begin{pmatrix}4&1\\2&3\end{pmatrix}$?
 :::respuesta 0.3
 Correcto.
@@ -97,7 +97,7 @@ $$\frac{\n{1}{3}}{\n{2}{4\cdot3-1\cdot2}}=0.3$$
 2 abajo | el determinante, 10
 :::
 :::
-### Inflación
+### Error estándar con correlación de 0.8
 Dos variables tienen correlación de 0.8. ¿Por cuánto se multiplica el error estándar de cada coeficiente?
 :::respuesta 1.67
 Correcto.
@@ -115,7 +115,7 @@ $$\sqrt{\frac1{1-\n{1}{0.8^2}}}=\sqrt{\n{2}{2.78}}=1.67$$
 2 arriba | el VIF
 :::
 :::
-### ¿Cuál no tiene inversa?
+### Matriz sin inversa
 :::opciones
 - Las columnas (2, 1) y (4, 2) :: Correcto. La segunda es el doble de la primera.
 - Las columnas (0, 1) y (1, 0) :: Intercambia los ejes. Se deshace repitiéndola.

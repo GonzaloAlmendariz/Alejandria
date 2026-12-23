@@ -3,7 +3,7 @@ en: determinant
 simbolos: [det, "ad−bc"]
 alias: [determinante, área de un paralelogramo, volumen, matriz singular, aplastar, ad menos bc, varianza generalizada]
 preguntas: ["¿Qué mide el determinante?", "¿Qué significa que el determinante sea cero?"]
-respuesta: "Cuántas veces crece el área o el volumen al aplicar una matriz. Si es cero, el espacio quedó aplastado y no hay vuelta atrás."
+respuesta: "Es cuántas veces crece el área o el volumen al aplicar una matriz. Si es cero, el espacio quedó aplastado y no se puede deshacer."
 formula: |
   $$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=\n{1}{ad}-\n{2}{bc}$$
   1 arriba | una diagonal
@@ -19,7 +19,7 @@ confunde:
 Al mover la hoja, todos los cuadraditos cambian de tamaño en la misma proporción. Esa proporción es el determinante. Si vale 3, cualquier dibujo ocupa el triple.
 
 - **Entre 0 y 1:** se encoge.
-- **Negativo:** además, la hoja quedó dada vuelta, como en un espejo. El área es el número sin signo.
+- **Negativo:** además, la hoja quedó reflejada, como en un espejo. El área es el número sin signo.
 - **Cero:** la hoja cayó entera en una línea o en un punto. Muchos puntos distintos terminaron en el mismo lugar, y ya no se sabe de dónde vino cada uno.
 
 **Hacer dos movimientos multiplica los factores:** $\det(AB)=\det A\cdot\det B$.
@@ -33,7 +33,7 @@ $$\n{1}{S_1^2\,S_2^2}\,(\n{2}{1-r^2})$$
 Mide cuánto espacio ocupa la nube. Si $r=1$, la nube es una línea.
 
 ## Demostración
-### De dónde sale ad menos bc
+### Origen de ad menos bc
 El cuadradito se convierte en un paralelogramo con lados $(a,c)$ y $(b,d)$. Toma todos los números positivos y $ad>bc$.
 
 :::boceto rectangulo 2 0.5 0.5 1.5
@@ -52,7 +52,7 @@ $$\n{1}{(a+b)(c+d)}-\n{2}{ac}-\n{3}{bd}-\n{4}{2bc}=ad-bc$$
 :::cuenta En la figura
 Lados $(2,\,0.5)$ y $(0.5,\,1.5)$. Rectángulo: $2.5\cdot2=5$. Sobran $1+0.75+0.5=2.25$. Queda $2.75$, que es $3-0.25$.
 :::
-:::nota Con otros signos
+:::nota Caso con otros signos
 El dibujo cambia, y la fórmula es la misma. Si las flechas intercambian lugares, el resultado cambia de signo.
 :::
 
@@ -68,7 +68,7 @@ La correlación es $3/5=0.6$. Por la otra fórmula: $5\cdot5\cdot(1-0.36)=16$.
 Con correlación de 0.99, el determinante sería $25\cdot0.0199=0.5$. La nube casi es una línea.
 
 ## Problemas
-### Calcular
+### Determinante de dos por dos
 Las columnas son $(3,1)$ y $(1,2)$. ¿Cuánto vale el determinante?
 :::respuesta 5
 Correcto.
@@ -86,7 +86,7 @@ $$\n{1}{3\cdot2}-\n{2}{1\cdot1}=5$$
 2 abajo | menos la otra
 :::
 :::
-### ¿Cuándo se aplasta?
+### Valor que anula el determinante
 Las columnas son $(2,1)$ y $(6,k)$. ¿Qué valor de $k$ aplasta la hoja?
 :::respuesta 3
 Correcto. La segunda columna es tres veces la primera.
@@ -100,7 +100,7 @@ Iguala el determinante a cero.
 :::solución
 $2k-6=0$, así que $k=3$.
 :::
-### En tres dimensiones
+### Volumen en tres dimensiones
 Una matriz estira el largo por 2, el ancho por 3 y el alto por 0.5, sin inclinar nada. ¿Cuántas veces crece el volumen?
 :::respuesta 3
 Correcto.
@@ -117,7 +117,7 @@ $2\cdot3\cdot0.5$.
 
 ## Cuándo no vale
 - **Solo existe en matrices cuadradas.** Tu base, con más filas que columnas, no tiene determinante. $X'X$ sí.
-- **Cerca de cero no quiere decir "casi aplastada".** Depende de las unidades: dividir una columna entre 1000 divide el determinante entre 1000. Para eso se mira la correlación o el VIF.
+- **Un determinante cercano a cero no indica por sí solo que falte información.** Depende de las unidades: dividir una columna entre 1000 divide el determinante entre 1000. Para eso se mira la correlación o el VIF.
 - **Casi nadie lo calcula a mano con más de tres columnas.** La computadora usa eliminación.
 
 ## En R

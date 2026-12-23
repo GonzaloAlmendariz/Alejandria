@@ -2,20 +2,20 @@
 en: when the bootstrap fails
 simbolos: [B]
 alias: [bootstrap, remuestreo, resampling, bootstrap percentil, intervalo de percentiles, block bootstrap, cluster bootstrap]
-preguntas: ["¿El bootstrap arregla una muestra chica?", "¿Cómo hago bootstrap con una encuesta por manzanas?", "¿Cuántas repeticiones de bootstrap?"]
-respuesta: "No inventa información. Con pocos datos sale angosto, y si remuestreas distinto de como sorteaste, mide otro error."
+preguntas: ["¿El bootstrap corrige una muestra chica?", "¿Cómo hago bootstrap con una encuesta por manzanas?", "¿Cuántas repeticiones de bootstrap?"]
+respuesta: "No conviene con pocos datos, porque subestima el error, ni cuando el remuestreo no sigue el diseño con que se sorteó."
 formula: |
   $$\operatorname{SE}_{\text{boot}}=\n{1}{\sqrt{\frac{n-1}n}}\cdot\n{2}{\frac s{\sqrt n}}$$
   1 arriba | siempre menor que 1: encoge el error
-  2 abajo | el error estándar de siempre
+  2 abajo | el error estándar usual
 figura: boot-no
 confunde:
   - [replicas, "Allí el bootstrap está adaptado al diseño de la encuesta, con pesos."]
 ---
 ## La idea
-El bootstrap trata a tu muestra como si fuera la población: saca de ella muestras nuevas, con reposición, y mira cuánto cambia el resultado. Funciona muy bien cuando la muestra es grande y se parece a la población. Falla en cuatro casos.
+El bootstrap trata a tu muestra como si fuera la población: saca de ella muestras nuevas, con reemplazo, y mira cuánto cambia el resultado. Funciona muy bien cuando la muestra es grande y se parece a la población. Falla en cuatro casos.
 
-**Con pocos datos sale angosto.** Al sortear de tus $n$ datos, la varianza que manda es la de esa población chica, que divide entre $n$ y no entre $n-1$. Por eso el error queda multiplicado por $\sqrt{(n-1)/n}$. Con 8 casos:
+**Con pocos datos subestima el error.** Al sortear de tus $n$ datos, se usa la varianza de esa población chica, que divide entre $n$ y no entre $n-1$. Por eso el error queda multiplicado por $\sqrt{(n-1)/n}$. Con 8 casos:
 :::anota
 $$\sqrt{\frac{\n{1}{7}}{\n{2}{8}}}\approx\n{3}{0.94}$$
 1 arriba | uno menos
@@ -23,9 +23,9 @@ $$\sqrt{\frac{\n{1}{7}}{\n{2}{8}}}\approx\n{3}{0.94}$$
 3 arriba | falta un 6 %
 :::
 
-**Se centra en tu resultado, no en el valor real.** Repetirlo 100 000 veces quita el ruido del propio bootstrap, pero no te acerca a la verdad.
+**Se centra en tu resultado.** Repetirlo 100 000 veces reduce la variación del propio bootstrap, pero no te acerca al valor real.
 
-**Si no copia tu diseño, mide otra cosa.** Si sorteaste manzanas, hay que remuestrear manzanas enteras.
+**Si no sigue tu diseño, mide otro error.** Si sorteaste manzanas, hay que remuestrear manzanas enteras.
 
 **No sirve para el máximo** ni para otras cifras que dependen de un solo dato. Ningún remuestreo puede tener un valor mayor que el más grande de tu muestra.
 
@@ -45,7 +45,7 @@ $$\sqrt{\frac{1+\n{1}{9\cdot0.10}}{\n{2}{300}}}=0.080$$
 El primero se queda corto en 27 %. La fórmula del error real se demuestra en [[deff|efecto de diseño]].
 
 ## Problemas
-### Cuánto falta
+### Error con 5 casos
 Con 5 casos, ¿qué parte del error estándar usual obtiene el bootstrap? Responde en porcentaje.
 :::respuesta 89.4 0.5
 Correcto: falta más del 10 %.
@@ -63,11 +63,11 @@ $$\sqrt{\frac{\n{1}{4}}{\n{2}{5}}}\approx0.894$$
 2 abajo | tus casos
 :::
 :::
-### ¿Qué remuestreas?
+### Remuestreo de aulas
 Encuestaste a todos los alumnos de 40 aulas elegidas al azar. ¿Cómo haces el bootstrap?
 :::opciones
-- Sorteas 40 aulas con reposición y te quedas con todos sus alumnos :: Correcto. Así copias lo que hiciste en campo.
-- Sorteas alumnos de toda la lista :: Rompes las aulas, y con ellas el parecido entre compañeros.
+- Sorteas 40 aulas con reemplazo y te quedas con todos sus alumnos :: Correcto. Así repites lo que hiciste en campo.
+- Sorteas alumnos de toda la lista :: Separas las aulas y se pierde el parecido entre compañeros.
 - Sorteas alumnos dentro de cada aula :: Dejas fijas las aulas. Falta lo que cambiaría si te hubieran tocado otras, que suele ser lo más importante.
 :::
 :::pista

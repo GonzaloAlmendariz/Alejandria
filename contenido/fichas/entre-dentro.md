@@ -27,7 +27,7 @@ $$y_{\n{1}{g}\n{2}{j}}\qquad\qquad\bar y_{\n{3}{g}}$$
 :::
 
 El pueblo sigue dividido en dos barrios: abajo A y B, con 2 y 4; arriba C y D, con 6 y 8.
-- $g$ | **Un grupo.** Hay varios y no se pisan. | abajo, arriba
+- $g$ | **Un grupo.** Hay varios y no se superponen. | abajo, arriba
 - $N_g$ | **Cuántas unidades tiene.** | $2$ y $2$
 - $y_{gj}$ | **El valor de la unidad $j$ del grupo $g$.** | $y_{\text{abajo},1}=2$
 - $\bar y_g$ | **El promedio del grupo.** | $3$ y $7$
@@ -43,7 +43,7 @@ $$\n{1}{y_{gj}-\bar y_{\mathcal U}}=\n{2}{(y_{gj}-\bar y_g)}+\n{3}{(\bar y_g-\ba
 2 abajo | de la persona a su grupo
 3 arriba | del grupo al promedio de todos
 :::
-Lo sorprendente es que, al elevar al cuadrado y sumar, los tramos no se mezclan.
+Al elevar al cuadrado y sumar, los productos entre los dos tramos se cancelan.
 
 Solo se supone que cada unidad está en un grupo y en uno solo. No importa el tamaño de los grupos ni la forma de los datos.
 :::casas
@@ -52,23 +52,23 @@ $$-3=-1+(-2)$$
 :::
 
 ## Teorema
-### a. Con sumas de cuadrados
+### a. Sumas de cuadrados
 :::anota
 $$\begin{aligned}&\n{1}{\sum_g\sum_j(y_{gj}-\bar y_{\mathcal U})^2}=\\[4pt]&\quad\sum_g\sum_j(y_{gj}-\bar y_g)^2\\[4pt]&\quad+\n{2}{\sum_gN_g(\bar y_g-\bar y_{\mathcal U})^2}\end{aligned}$$
 1 arriba | todo: cada persona contra el promedio general
 2 abajo | entre: los grupos; el renglón de arriba es lo de dentro
 :::
-### b. Con una variable aleatoria
+### b. Variable aleatoria
 :::anota
 $$\begin{aligned}V(Y)&=\n{1}{E\bigl[V(Y\mid G)\bigr]}\\&\quad+\n{2}{V\bigl[E(Y\mid G)\bigr]}\end{aligned}$$
 1 arriba | dentro: la varianza de un grupo típico
 2 abajo | entre: cuánto varían los promedios
 :::
-### c. Partir más fino
-Si divides los grupos en otros más chicos, la parte de entre no baja y la de dentro no sube.
+### c. Subdivisión de los grupos
+Si divides los grupos en otros más chicos, la variación entre grupos no baja y la de dentro no sube.
 
 ## Demostración
-### 1. Abrir el cuadrado
+### 1. Desarrollo del cuadrado
 Con los dos tramos de la definición, el cuadrado tiene tres partes. La del medio, dentro de un grupo $g$, es
 :::anota
 $$\n{1}{2(\bar y_g-\bar y_{\mathcal U})}{\n{2}{\sum_j(y_{gj}-\bar y_g)}}=0$$
@@ -82,7 +82,7 @@ Una constante sale de la suma, y las distancias a la media suman cero.
 :::casas
 Abajo: $2\cdot(-2)\cdot(-1+1)=0$.
 :::
-### 2. Juntar lo que queda
+### 2. Suma de los dos cuadrados
 El primer cuadrado es la suma de dentro. El segundo vale lo mismo para las $N_g$ unidades del grupo, así que sale multiplicado por $N_g$. **Queda probado (a).**
 :::casas
 Total: $9+1+1+9=20$.
@@ -91,7 +91,7 @@ Dentro: $1+1+1+1=4$.
 
 Entre: $2\cdot4+2\cdot4=16$.
 :::
-### 3. La misma cuenta con esperanzas
+### 3. Cálculo con esperanzas
 Llama $m(G)=E(Y\mid G)$ y $R=Y-m(G)$. Entonces $Y=m(G)+R$ y, por la ficha anterior, las dos partes tienen covarianza cero:
 :::anota
 $$V(Y)=\n{1}{V\bigl[m(G)\bigr]}+\n{2}{V(R)}$$
@@ -112,13 +112,13 @@ Lo que sobra al quitar el promedio del grupo no tiene covarianza con nada que de
 $$5=1+4$$
 Son las sumas del paso 2 divididas entre 4.
 :::
-### 4. Partir un grupo
+### 4. División de un grupo
 Divide el grupo $g$ en subgrupos y aplica (a) solo dentro de él. Su suma de dentro se parte en dos: lo que queda dentro de los subgrupos y lo que hay entre ellos, que no es negativo. Entonces la suma de dentro nueva no es mayor que la de antes. Como el total no cambia, lo que perdió la parte de dentro lo ganó la de entre. **Queda probado (c).**
 :::casas
 Si cada casa es su propio grupo, dentro queda 0 y entre queda 20.
 :::
 
-## Figura ciudad-grupos | La Ciudad, agrupada de tres maneras
+## Figura ciudad-grupos | Variación según el agrupamiento
 La varianza de los hogares es la misma siempre. Lo que cambia es de qué lado cae según cómo los agrupes.
 
 ## Un ejemplo resuelto
@@ -139,13 +139,13 @@ $$\n{1}{\text{SSB}}=\n{2}{3\cdot9}+3\cdot0+3\cdot9=54$$
 2 abajo | tres alumnos, a 3 puntos del total
 :::
 **El total** es $24+54=78$, y la parte de entre es $54/78\approx69$ %.
-:::nota Compruébalo
+:::nota Comprobación
 Suma directamente los nueve cuadrados de las distancias a 15: $25+9+1+4+0+4+1+9+25=78$.
 :::
 
 ## Problemas
-### Dos distritos iguales
-Dos distritos tienen la misma cantidad de hogares. Uno promedia 20 con varianza 16; el otro, 26 con varianza 36. Sorteas un hogar de los dos juntos. ¿Cuál es la varianza de su gasto?
+### Varianza de dos distritos juntos
+Dos distritos tienen la misma cantidad de hogares. Uno promedia 20 con varianza 16 y el otro, 26 con varianza 36. Sorteas un hogar de los dos juntos. ¿Cuál es la varianza de su gasto?
 :::respuesta 35
 Correcto: 26 dentro y 9 entre.
 :::
@@ -168,7 +168,7 @@ $$\n{1}{\tfrac12(16+36)}+\n{2}{\tfrac12(9+9)}=35$$
 2 abajo | entre: cada promedio está a 3 del general
 :::
 :::
-### Cuánto dice el aula
+### Proporción entre aulas
 En una escuela, la suma total de cuadrados de las notas es 500 y la de dentro de las aulas, 380. ¿Qué proporción está entre aulas?
 :::respuesta 0.24
 Correcto. Conocer el aula explica el 24 % de la variación.
@@ -190,7 +190,7 @@ $$\frac{\n{1}{500-380}}{\n{2}{500}}=0.24$$
 :::
 En una regresión, este número es el $R^2$ de predecir la nota con el aula.
 :::
-### ¿Para qué sirve cada una?
+### Estratos o conglomerados
 Puedes usar los distritos de dos maneras: sortear hogares dentro de todos, o sortear unos pocos distritos y entrevistarlos completos. Los distritos son muy distintos entre sí. ¿Qué conviene?
 :::opciones
 - Sortear dentro de todos :: Correcto. Así la parte de entre deja de ser azar, porque todos están representados.
@@ -201,9 +201,9 @@ Puedes usar los distritos de dos maneras: sortear hogares dentro de todos, o sor
 ¿Qué parte de la varianza sigue siendo cuestión de suerte en cada diseño?
 :::
 :::solución
-Con los distritos como [[estratos|estratos]], solo queda el azar de dentro. Con los distritos como [[conglomerados|conglomerados]], queda sobre todo el de entre. Los mismos grupos ayudan en un caso y estorban en el otro.
+Con los distritos como [[estratos|estratos]], solo queda el azar de dentro. Con los distritos como [[conglomerados|conglomerados]], queda sobre todo el de entre. Los mismos grupos reducen el error en un caso y lo aumentan en el otro.
 :::
-### El mejor pronóstico
+### Predicción con error mínimo
 Conoces el grupo de una persona y quieres adivinar su $Y$ con un número $h(G)$. Demuestra que el error cuadrático $E[(Y-h(G))^2]$ es mínimo cuando $h(G)=E(Y\mid G)$, y di cuánto vale entonces.
 :::pista
 Suma y resta $E(Y\mid G)$ y usa que lo que sobra no tiene covarianza con el grupo.
@@ -219,7 +219,7 @@ porque $E[R\,d(G)]=0$. El segundo término se hace cero con $h(G)=E(Y\mid G)$, y
 :::
 
 ## Cuándo no vale
-- **Con una muestra, los promedios de los grupos traen su propio error.** La parte de entre sale inflada, sobre todo con grupos chicos. Aunque los grupos fueran iguales, no daría cero.
+- **Con una muestra, los promedios de los grupos traen su propio error.** La variación entre grupos se sobrestima, sobre todo con grupos chicos. Aunque los grupos fueran iguales, no daría cero.
 - **Que el grupo explique mucho no dice por qué.** Un aula puede tener mejores notas por su docente o porque ahí pusieron a los mejores alumnos.
 
 ## En R
@@ -246,4 +246,4 @@ Di cuántos grupos hay y de qué tamaño.
 ## Explícalo sin mirar
 1. Por qué al elevar al cuadrado no queda un término mezclado.
 1. Qué pasa con cada parte si cada persona es su propio grupo.
-1. Por qué los mismos distritos ayudan como estratos y estorban como conglomerados.
+1. Por qué los mismos distritos reducen el error como estratos y lo aumentan como conglomerados.

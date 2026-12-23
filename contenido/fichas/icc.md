@@ -48,19 +48,19 @@ lee | cuando un vecino está por encima del promedio, qué tan seguido y qué ta
 Se supone que todos los grupos tienen el mismo tamaño $B\ge2$ y que no todos los datos son iguales. Es una propiedad de la población y de cómo está repartida, no de tu muestra.
 
 ## Teorema
-### a. Una cuenta corta
+### a. Fórmula con la variación dentro
 :::anota
 $$\text{ICC}=1-\frac B{B-1}\cdot\frac{\n{1}{\text{SC}_{\text{dentro}}}}{\n{2}{\text{SC}_{\text{total}}}}$$
 1 arriba | diferencias entre vecinos
 2 abajo | diferencias entre todos
 :::
-### b. Sus límites
+### b. Valores posibles
 :::anota
 $$\n{1}{-\frac1{B-1}}\le\text{ICC}\le\n{2}{1}$$
 1 arriba | vecinos lo más distintos que se puede
 2 abajo | vecinos idénticos
 :::
-### c. Fija la distancia entre grupos
+### c. Relación con la variación entre grupos
 :::anota
 $$\n{1}{\frac{\text{SC}_{\text{entre}}}{\text{SC}_{\text{total}}}}=\frac{\n{2}{1}+\n{3}{(B-1)\,\text{ICC}}}B$$
 1 abajo | la parte que es diferencia entre manzanas
@@ -69,7 +69,7 @@ $$\n{1}{\frac{\text{SC}_{\text{entre}}}{\text{SC}_{\text{total}}}}=\frac{\n{2}{1
 :::
 
 ## Demostración
-### 1. Elevar al cuadrado la suma de un grupo
+### 1. Cuadrado de la suma de un grupo
 En un grupo, la suma de los $d$ es $B(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})$. Al cuadrado, una suma da sus cuadrados más todos los productos de parejas:
 :::anota
 $$\n{1}{B^2(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2}=\n{2}{\sum_jd_{gj}^2}+\n{3}{\sum_{j\ne k}d_{gj}d_{gk}}$$
@@ -83,7 +83,7 @@ $(a+b)^2=a^2+b^2+2ab$, con cualquier número de sumandos.
 :::cuenta En las cuatro casas
 Primera manzana: $(-4)^2=16=(9+1)+2\cdot3$.
 :::
-### 2. Juntar los grupos
+### 2. Suma de los grupos
 Suma sobre $g$. A la izquierda queda $B\cdot\text{SC}_{\text{entre}}$, porque $\text{SC}_{\text{entre}}=\sum_gB(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2$. A la derecha, la suma de cuadrados total más todos los productos:
 :::anota
 $$\n{1}{\sum_g\sum_{j\ne k}d_{gj}d_{gk}}=\n{2}{B\,\text{SC}_{\text{entre}}}-\n{3}{\text{SC}_{\text{total}}}$$
@@ -94,7 +94,7 @@ $$\n{1}{\sum_g\sum_{j\ne k}d_{gj}d_{gk}}=\n{2}{B\,\text{SC}_{\text{entre}}}-\n{3
 :::cuenta En las cuatro casas
 $2\cdot16-20=12$. Los productos son $3,3,3,3$.
 :::
-### 3. Pasar a promedios
+### 3. Número de parejas
 Son $C$ manzanas de $B$ casas, y cada casa tiene $B-1$ vecinas:
 :::anota
 $$\text{ICC}=\frac{\bigl(B\,\text{SC}_{\text{entre}}-\text{SC}_{\text{total}}\bigr)/\n{1}{CB(B-1)}}{\text{SC}_{\text{total}}/\n{2}{CB}}$$
@@ -109,7 +109,7 @@ Despeja $\text{SC}_{\text{entre}}/\text{SC}_{\text{total}}$ y sale **(c)**.
 :::cuenta En las cuatro casas
 $12/(1\cdot20)=0.6$.
 :::
-### 4. Usar lo de dentro
+### 4. Sustitución de la variación dentro
 Lo de entre es el total menos lo de dentro. Reemplaza:
 :::anota
 $$\text{ICC}=\frac{\n{1}{(B-1)\,\text{SC}_{\text{total}}}-\n{2}{B\,\text{SC}_{\text{dentro}}}}{(B-1)\,\text{SC}_{\text{total}}}$$
@@ -121,9 +121,9 @@ $$\text{ICC}=\frac{\n{1}{(B-1)\,\text{SC}_{\text{total}}}-\n{2}{B\,\text{SC}_{\t
 :::usa entre-dentro
 El total es lo de entre más lo de dentro.
 :::
-### 5. Los extremos
+### 5. Valores extremos
 $\text{SC}_{\text{dentro}}$ está entre 0 y el total. Si es 0, todos los del grupo son idénticos y la ICC es 1. Si es todo el total, los grupos tienen el mismo promedio y sale $1-\tfrac B{B-1}=-\tfrac1{B-1}$. **Queda probado (b).**
-:::nota Una correlación negativa
+:::nota Correlación negativa
 Aparece cuando los grupos son más variados que la población al azar, como hogares donde siempre hay un adulto y un niño. Con grupos grandes, el límite de abajo es casi cero.
 :::
 
@@ -143,12 +143,12 @@ Es enorme. Está así para que el efecto se vea. En la realidad:
 | Consumo mensual, Laos y Camboya | 0.07 a 0.21 |
 | Logro escolar en primaria, Perú | 0.35 a 0.45 |
 
-:::nota Dónde se ve la diferencia
+:::nota Valores de la figura
 En el control de la figura, 0.28 se parece a un colegio y 0.05, a un barrio. Desde el capítulo 7, la Ciudad usa 0.28.
 :::
 
 ## Problemas
-### Tres manzanas
+### ICC con tres manzanas
 Tres manzanas de dos hogares gastan (10, 12), (14, 16) y (18, 20). El promedio es 15. ¿Cuánto vale la ICC?
 :::respuesta 0.8286 0.005
 Correcto: los vecinos se parecen mucho.
@@ -170,7 +170,7 @@ $$1-\n{1}{2}\cdot\frac{\n{2}{6}}{\n{3}{70}}\approx0.829$$
 3 abajo | $25+9+1+1+9+25$
 :::
 :::
-### El límite de abajo
+### Valor mínimo de la ICC
 ¿Cuál es el valor más bajo que puede tener la ICC con grupos de 5?
 :::respuesta -0.25
 Correcto: −1/4.
@@ -187,7 +187,7 @@ $-1/(B-1)$.
 :::solución
 $-1/4=-0.25$.
 :::
-### ¿Qué ICC es mayor?
+### Comparación de la ICC de tres variables
 En una encuesta por manzanas, ¿cuál de estas variables tendrá la ICC más alta?
 :::opciones
 - Si la vivienda tiene desagüe :: Correcto. La red llega a toda la manzana o no llega.
@@ -200,7 +200,7 @@ En una encuesta por manzanas, ¿cuál de estas variables tendrá la ICC más alt
 :::solución
 La primera. Por eso cada variable tiene su propio efecto de diseño.
 :::
-### De la ICC a los promedios
+### Variación entre grupos a partir de la ICC
 Con grupos de 10 y una ICC de 0.2, ¿qué porcentaje de la suma de cuadrados total está entre grupos?
 :::respuesta 28
 Correcto. Aunque la ICC fuera cero, sería 10 %: los promedios de grupos armados al azar también difieren.
@@ -218,7 +218,7 @@ $$\frac{\n{1}{1}+\n{2}{9\cdot0.2}}{10}=0.28$$
 2 abajo | nueve compañeros, cada uno parecido en 0.2
 :::
 :::
-### Mudarse no cambia el total
+### Efecto de la mudanza en la ICC
 Explica con (c) por qué, si mudas hogares sin cambiar su gasto, $\text{SC}_{\text{total}}$ queda igual y la ICC baja solo si los promedios de manzana se acercan.
 :::pista
 ¿De qué depende $\text{SC}_{\text{total}}$?
@@ -229,8 +229,8 @@ $\text{SC}_{\text{total}}$ usa los datos y su promedio general, sin mirar en qu�
 
 ## Cuándo no vale
 - **Con grupos de distinto tamaño** hay varias versiones y no coinciden del todo. Los programas suelen estimarla con un [[multinivel|modelo multinivel]].
-- **Estimada con pocos grupos es muy insegura.** Con 10 manzanas puede salir 0.02 o 0.20 por casualidad.
-- **No viaja intacta de un país a otro,** ni de una variable a otra.
+- **Con pocos grupos se estima con mucho error.** Con 10 manzanas puede salir 0.02 o 0.20 por casualidad.
+- **Cambia de un país a otro,** y de una variable a otra.
 
 :::anota
 $$\text{ICC con 10 manzanas}:\;\n{1}{0.02}\;\text{o}\;\n{2}{0.20}$$

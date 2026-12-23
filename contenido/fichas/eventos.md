@@ -2,7 +2,7 @@
 en: event study, dynamic effects
 simbolos: ["θₖ", k]
 alias: [estudio de eventos, event study, efectos dinámicos, dynamic effects, leads and lags, adelantos y rezagos, gráfico de eventos, período de referencia, tiempo relativo, coeficientes previos]
-preguntas: ["¿Cómo leo un gráfico de estudio de eventos?", "¿El efecto aparece de golpe o crece?"]
+preguntas: ["¿Cómo leo un gráfico de estudio de eventos?", "¿El efecto aparece desde el inicio o crece?"]
 respuesta: "Repite la doble resta para cada período contra el justo anterior al programa. Antes debería dar cero y después muestra cómo crece el efecto."
 formula: |
   $$\theta_k=(\n{1}{\bar Y_{1,k}-\bar Y_{1,-1}})-(\n{2}{\bar Y_{0,k}-\bar Y_{0,-1}})$$
@@ -20,7 +20,7 @@ confunde:
 ## Notación
 :::anota
 $$\n{1}{\theta}_{\n{2}{k}}=\n{3}{D_k}-\n{4}{D_{-1}}$$
-1 arriba | cuánto se movió la brecha
+1 arriba | cuánto cambió la brecha
 2 abajo | períodos desde el programa; negativo es antes
 3 arriba | la brecha en ese momento
 4 abajo | la brecha justo antes de empezar
@@ -29,7 +29,7 @@ $$\n{1}{\theta}_{\n{2}{k}}=\n{3}{D_k}-\n{4}{D_{-1}}$$
 - $k$ | **El período, contado desde el programa.** $k=0$ es el primero con programa. | $-3,\dots,2$
 - $D_k=\bar Y_{1,k}-\bar Y_{0,k}$ | **La brecha entre los dos grupos** en $k$. |
 - $-1$ | **El período de referencia,** el último sin programa. | $\theta_{-1}=0$ siempre
-- $\theta_k=D_k-D_{-1}$ | **Cuánto se movió la brecha** desde la referencia. |
+- $\theta_k=D_k-D_{-1}$ | **Cuánto cambió la brecha** desde la referencia. |
 - $s^2$ | **La varianza de cada $D_k$.** |
 
 ## Definición y supuestos
@@ -40,11 +40,11 @@ $$\n{1}{\theta}_{\n{2}{k}}=\n{3}{D_k}-\n{4}{D_{-1}}$$
 Para (c) se supone, además, que las brechas de períodos distintos son independientes y de igual varianza, como cuando se encuesta a gente nueva cada vez.
 
 ## Teorema
-### a. Qué estima cada punto
+### a. Efecto en cada período
 Si $k\ge0$, $E(\theta_k)$ es el efecto en los que recibieron, tras $k$ períodos. Si $k<0$, es cero.
-### b. Es una regresión
+### b. Regresión equivalente
 Con una constante por grupo, una por período y una variable $G\cdot\mathbf 1(\text{período}=k)$ para cada $k\ne-1$, los coeficientes son los $\theta_k$.
-### c. Los puntos se mueven juntos
+### c. Correlación entre los puntos
 :::anota
 $$V(\hat\theta_k)=\n{1}{2}\,\n{2}{s^2}\quad\operatorname{Corr}(\hat\theta_j,\hat\theta_k)=\n{3}{\tfrac12}$$
 1 arriba | dos brechas, dos errores
@@ -53,18 +53,18 @@ $$V(\hat\theta_k)=\n{1}{2}\,\n{2}{s^2}\quad\operatorname{Corr}(\hat\theta_j,\hat
 :::
 
 ## Demostración
-### 1. Cada punto es una doble resta
-Es la doble resta de siempre:
+### 1. Doble resta en cada punto
+Es una doble resta:
 :::anota
 $$\theta_k=\n{1}{D_k}-\n{2}{D_{-1}}$$
-1 arriba | hace de "después"
-2 abajo | hace de "antes"
+1 arriba | el "después"
+2 abajo | el "antes"
 :::
 Para $k\ge0$, da el efecto en ese período. Para $k<-1$ no hay programa en ninguno de los dos momentos: el efecto es cero y, con tendencias paralelas, también la resta. **Queda probado (a).**
 :::usa did
 $E(\text{DD})=\text{ATT}$.
 :::
-### 2. La regresión calza todo
+### 2. Coeficientes de la regresión
 Con $K$ períodos y dos grupos hay $2K$ promedios. Los parámetros son otros tantos:
 :::anota
 $$\n{1}{K}+\n{2}{1}+\n{3}{(K-1)}=2K$$
@@ -72,11 +72,11 @@ $$\n{1}{K}+\n{2}{1}+\n{3}{(K-1)}=2K$$
 2 abajo | una por el grupo
 3 arriba | una por período, menos la referencia
 :::
-Calzan sin error. En $-1$ la brecha es la constante de grupo, y en $k$ es esa constante más el coeficiente. Resta: el coeficiente es $D_k-D_{-1}$. **Queda probado (b).**
+La regresión reproduce los promedios sin error. En $-1$ la brecha es la constante de grupo, y en $k$ es esa constante más el coeficiente. Resta: el coeficiente es $D_k-D_{-1}$. **Queda probado (b).**
 :::usa interaccion
 Tantos coeficientes como promedios.
 :::
-### 3. Lo que comparten
+### 3. Referencia compartida
 $V(D_k-D_{-1})=2s^2$, por independencia. Para dos puntos distintos,
 :::anota
 $$\operatorname{Cov}(\n{1}{D_j}-\n{2}{D_{-1}},\;\n{1}{D_k}-\n{2}{D_{-1}})=\n{3}{V(D_{-1})}=s^2$$
@@ -86,9 +86,9 @@ $$\operatorname{Cov}(\n{1}{D_j}-\n{2}{D_{-1}},\;\n{1}{D_k}-\n{2}{D_{-1}})=\n{3}{
 :::
 Divide entre $2s^2$. **Queda probado (c).**
 :::usa covarianza
-Solo el pedazo común aporta covarianza.
+Solo la parte común aporta covarianza.
 :::
-:::nota Cómo mirar el gráfico
+:::nota Lectura del gráfico
 Todos los puntos previos arriba, planos, es lo que hace una referencia que salió baja. Lo preocupante es una **pendiente**: puntos previos que van subiendo y siguen subiendo después.
 :::
 
@@ -112,12 +112,12 @@ $$\theta_2=\n{1}{(62-61)}-\n{2}{(53-57)}=5$$
 **Antes:** 0, 1 y 0. No se ve pendiente.
 **Después:** 3, 4 y 5. El efecto aparece enseguida y crece.
 
-Un solo número, "después menos antes", daría $\tfrac{-1+0+1}3-\tfrac{-4-3-4}3=3.67$. Es correcto y esconde que el efecto crece.
+Un solo número, "después menos antes", daría $\tfrac{-1+0+1}3-\tfrac{-4-3-4}3=3.67$. Es correcto, pero no muestra que el efecto crece.
 
 **Al revés,** si los previos fueran −2, −1, 0 y los de después 1, 2, 3, no hay programa que explicar: es una recta que venía de antes.
 
 ## Problemas
-### Un punto
+### Valor de un punto
 En $k=2$, el grupo con programa promedia 71 y el otro 66. En $k=-1$ promediaban 60 y 59. ¿Cuánto vale $\theta_2$?
 :::respuesta 4
 Correcto.
@@ -134,7 +134,7 @@ $D_2-D_{-1}$.
 :::solución
 $5-1=4$.
 :::
-### El intervalo de un punto
+### Error estándar de un punto
 Cada brecha tiene error estándar de 1.5, con encuestas independientes en cada período. ¿Cuál es el error estándar de $\hat\theta_1$?
 :::respuesta 2.121 0.01
 Correcto.
@@ -148,7 +148,7 @@ $\sqrt{2\cdot1.5^2}$.
 :::solución
 $1.5\sqrt2=2.12$.
 :::
-### Promediar los de después
+### Error estándar del promedio posterior
 Con los mismos números, promedias $\hat\theta_0,\hat\theta_1$ y $\hat\theta_2$. ¿Cuál es el error estándar del promedio?
 :::respuesta 1.732 0.01
 Correcto. No baja como $1/\sqrt3$, porque los tres comparten la referencia.
@@ -168,7 +168,7 @@ $$V=\frac{\n{1}{2.25}}{3}+\n{2}{2.25}=3$$
 
 La raíz es 1.73.
 :::
-### ¿Qué dibujo preocupa?
+### Tendencia previa en tres estudios
 Tres estudios. ¿Cuál tiene el peor pasado?
 :::opciones
 - Previos −3, −1.5, 0 y después 1.5, 3 :: Correcto. Es la misma recta antes y después.
@@ -176,24 +176,24 @@ Tres estudios. ¿Cuál tiene el peor pasado?
 - Previos −0.5, 0.4, 0 y después 2, 4 :: Sin pendiente antes y con efecto que crece después.
 :::
 :::pista
-Busca una pendiente que no se entera del programa.
+Busca una pendiente que no cambia con el programa.
 :::
 :::solución
 La primera.
 :::
-### Cambiar la referencia
+### Cambio del período de referencia
 Un colega usa $-2$ como referencia en vez de $-1$. ¿Cómo cambian los puntos? ¿Cambia la forma del dibujo?
 :::pista
 Resta $\theta_k-\theta_{-2}$.
 :::
 :::solución
-Cada punto nuevo es $D_k-D_{-2}=\theta_k-\theta_{-2}$. Todo el dibujo sube o baja en bloque y la forma es idéntica. Cambian los intervalos y qué punto queda clavado en cero. Si las conclusiones dependen de eso, son frágiles.
+Cada punto nuevo es $D_k-D_{-2}=\theta_k-\theta_{-2}$. Todo el dibujo sube o baja en bloque y la forma es idéntica. Cambian los intervalos y qué punto queda fijo en cero. Si las conclusiones dependen de eso, son poco sólidas.
 :::
 
 ## Cuándo no vale
 - **Con fechas de entrada distintas,** la regresión de (b) mezcla efectos de un período con los de otro. Usa los métodos de [[prohibidas|la ficha que sigue]].
-- **Los paquetes nuevos no dibujan lo mismo antes y después.** Algunos miden cada punto previo contra el período inmediatamente anterior. Un quiebre en cero puede venir del cálculo. Lee la ayuda.
-- **Los extremos** se estiman con pocos grupos y tiemblan más.
+- **Los paquetes nuevos no dibujan lo mismo antes y después.** Algunos miden cada punto previo contra el período inmediatamente anterior. Un cambio brusco en cero puede venir del cálculo. Revisa la ayuda del paquete.
+- **Los extremos** se estiman con pocos grupos y varían más.
 
 ## En R
 ```r
@@ -207,7 +207,7 @@ iplot(m)
 
 ## Para el informe
 :::anota
-"La figura muestra la diferencia entre grupos {1:respecto del año previo} al programa, con intervalos de 95 %. Antes no se observa una tendencia; el efecto llega a {2:5 puntos en el tercer año}."
+"La figura muestra la diferencia entre grupos {1:respecto del año previo} al programa, con intervalos de 95 %. Antes no se observa una tendencia. El efecto llega a {2:5 puntos en el tercer año}."
 1 arriba | la referencia, $k=-1$
 2 abajo | el punto de $k=2$
 :::
@@ -219,5 +219,5 @@ iplot(m)
 ## Explícalo sin mirar
 1. Qué es cada punto, cada intervalo y el punto sin intervalo.
 1. Por qué los puntos previos suben o bajan en bloque.
-1. Un dibujo que te tranquiliza y otro que te preocupa.
+1. Un gráfico que apoya las tendencias paralelas y otro que las pone en duda.
 1. Qué se pierde al reportar un solo número.

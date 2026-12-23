@@ -3,7 +3,7 @@ en: difference in differences, DiD
 simbolos: [DiD, ATT, DD]
 alias: [diferencias en diferencias, dif en dif, doble diferencia, did, difference in differences, antes y después, línea de base, grupo de comparación, att, efecto en los tratados]
 preguntas: ["Tengo antes y después en dos grupos, ¿cómo mido el efecto?", "¿Por qué no basta comparar antes y después?"]
-respuesta: "Al cambio de quienes recibieron el programa le restas el cambio de quienes no. Ese segundo cambio hace de contrafactual."
+respuesta: "Al cambio de quienes recibieron el programa le restas el cambio de quienes no. Ese segundo cambio sirve de contrafactual."
 formula: |
   $$(\n{1}{\bar Y_{1,\text{desp}}-\bar Y_{1,\text{antes}}})-(\n{2}{\bar Y_{0,\text{desp}}-\bar Y_{0,\text{antes}}})$$
   1 arriba | cuánto cambiaron los que recibieron
@@ -58,9 +58,9 @@ $$\begin{aligned}&\n{1}{E[Y_{i1}(0)-Y_{i0}(0)\mid G=1]}\\&\quad=\n{2}{E[Y_{i1}(0
 **No** se supone que los grupos sean iguales. Pueden partir de lugares muy distintos.
 
 ## Teorema
-### a. La doble resta es el efecto
+### a. Doble resta y efecto
 Bajo 1, 2 y 3, $E(\text{DD})=\text{ATT}$.
-### b. Es una interacción
+### b. Doble resta como interacción
 En la regresión
 :::anota
 $$y=\n{1}{\beta_0}+\n{2}{\beta_1}G+\n{3}{\beta_2}t+\n{4}{\beta_3}\,G\,t$$
@@ -70,7 +70,7 @@ $$y=\n{1}{\beta_0}+\n{2}{\beta_1}G+\n{3}{\beta_2}t+\n{4}{\beta_3}\,G\,t$$
 4 arriba | cuánto más cambió el otro
 :::
 el coeficiente $\hat\beta_3$ es exactamente $\text{DD}$.
-### c. Su error estándar
+### c. Error estándar
 Con $n$ personas por grupo, varianza $\sigma^2$ y correlación $r$ entre las dos medidas de cada persona:
 :::anota
 $$V(\text{DD})=\frac{\n{1}{4\sigma^2}}{\n{2}{n}}\,\n{3}{(1-r)}$$
@@ -81,7 +81,7 @@ $$V(\text{DD})=\frac{\n{1}{4\sigma^2}}{\n{2}{n}}\,\n{3}{(1-r)}$$
 Si encuestas a **otras personas** cada vez, $r=0$ y queda $4\sigma^2/n$.
 
 ## Demostración
-### 1. Sumar y restar lo que no se ve
+### 1. Cambio del grupo con programa
 En el grupo 1, el cambio esperado es $E[Y_{i1}(1)-Y_{i0}(0)\mid G=1]$, por el supuesto 2. Suma y resta $Y_{i1}(0)$:
 :::anota
 $$\begin{aligned}&\n{1}{E[Y_{i1}(1)-Y_{i1}(0)\mid G=1]}\\&\quad+\n{2}{E[Y_{i1}(0)-Y_{i0}(0)\mid G=1]}\end{aligned}$$
@@ -91,23 +91,23 @@ $$\begin{aligned}&\n{1}{E[Y_{i1}(1)-Y_{i1}(0)\mid G=1]}\\&\quad+\n{2}{E[Y_{i1}(0
 :::usa contrafactual
 $Y_{i1}(0)$ existe para quien recibió el programa, aunque nadie lo haya visto.
 :::
-### 2. Restar el otro grupo
+### 2. Resta del otro grupo
 El cambio esperado del grupo 0 es $E[Y_{i1}(0)-Y_{i0}(0)\mid G=0]$. Por el supuesto 1 es igual al segundo término de arriba. Llama $\Delta$ a los dos:
 :::anota
 $$E(\text{DD})=\bigl(\text{ATT}+\n{1}{\Delta}\bigr)-\n{2}{\Delta}=\text{ATT}$$
 1 arriba | lo que habría cambiado el grupo 1
-2 abajo | lo que cambió el grupo 0: es igual y se va
+2 abajo | lo que cambió el grupo 0: es igual y se cancela
 :::
 **Queda probado (a).**
 :::cuenta Con los cuatro promedios
 Sin programa, el grupo 1 habría pasado de 10 a 12. Pasó a 15. El efecto es 3.
 :::
-### 3. Cuatro promedios, cuatro coeficientes
-La regresión puede calzar los cuatro promedios sin error: $\beta_0=\bar Y_{00}$, $\beta_1=\bar Y_{10}-\bar Y_{00}$, $\beta_2=\bar Y_{01}-\bar Y_{00}$, y lo que falta para $\bar Y_{11}$ es $\beta_3$. **Queda probado (b).**
+### 3. Coeficientes de la regresión
+La regresión puede reproducir los cuatro promedios sin error: $\beta_0=\bar Y_{00}$, $\beta_1=\bar Y_{10}-\bar Y_{00}$, $\beta_2=\bar Y_{01}-\bar Y_{00}$, y lo que falta para $\bar Y_{11}$ es $\beta_3$. **Queda probado (b).**
 :::usa interaccion
 Con dos variables de sí o no, la interacción es una diferencia de diferencias.
 :::
-### 4. La varianza
+### 4. Varianza
 Con personas distintas son cuatro promedios independientes, y cada uno aporta $\sigma^2/n$. Con las mismas personas, el cambio de cada una tiene varianza $2\sigma^2-2r\sigma^2$, y se restan dos promedios de cambios:
 :::anota
 $$V(\text{DD})=\n{1}{2}\cdot\frac{\n{2}{2\sigma^2(1-r)}}{\n{3}{n}}$$
@@ -117,7 +117,7 @@ $$V(\text{DD})=\n{1}{2}\cdot\frac{\n{2}{2\sigma^2(1-r)}}{\n{3}{n}}$$
 :::
 **Queda probado (c).**
 :::usa covarianza
-La varianza de una resta baja cuando las dos cosas van juntas.
+La varianza de una resta baja cuando las dos medidas tienen covarianza positiva.
 :::
 
 ## Un ejemplo resuelto
@@ -141,13 +141,13 @@ $$\n{1}{(58-46)}-\n{2}{(55-50)}=\n{3}{7}$$
 $$7\pm\n{1}{1.96}\cdot\n{2}{4.97}=\n{3}{-2.7\text{ a }16.7}$$
 1 arriba | para acertar 95 de cada 100 veces
 2 abajo | el error estándar, en puntos
-3 arriba | el cero está adentro
+3 arriba | el cero está dentro
 :::
 
-Con 1600 encuestas todavía no se distingue de cero. **Restar dos veces cuesta:** cada resta suma varianza. Si se sortearon distritos, hay que agrupar por distrito y el intervalo es aún más ancho.
+Con 1600 encuestas todavía no se distingue de cero. **La doble resta es menos precisa:** cada resta suma varianza. Si se sortearon distritos, hay que agrupar por distrito y el intervalo es aún más ancho.
 
 ## Problemas
-### Las mismas personas
+### Error estándar con las mismas personas
 $\sigma=20$, 200 personas por grupo y una correlación de 0.6 entre sus dos medidas. ¿Cuál es el error estándar?
 :::respuesta 1.789 0.01
 Correcto. Con personas distintas sería 2.83.
@@ -169,7 +169,7 @@ $$\sqrt{\frac{4\cdot\n{1}{20^2}\cdot\n{2}{(1-0.6)}}{\n{3}{200}}}=\sqrt{3.2}=1.79
 3 abajo | personas por grupo
 :::
 :::
-### Lo que habría pasado
+### Valor contrafactual
 Una zona pasa de 20 a 26 y otra, sin programa, de 18 a 21. ¿Cuánto habría valido la primera después, sin programa?
 :::respuesta 23
 Correcto. El efecto es 3.
@@ -183,7 +183,7 @@ A 20 súmale el cambio de la otra.
 :::solución
 $20+3=23$.
 :::
-### ¿Qué hace falta?
+### Grupos con distinto nivel inicial
 Los distritos con programa son mucho más pobres que los otros. ¿Invalida eso la comparación?
 :::opciones
 - No por sí solo: lo que importa es que hubieran cambiado igual :: Correcto. Pero si los pobres venían recuperándose más rápido, sí hay un problema.
@@ -196,7 +196,7 @@ Lee el supuesto 1: ¿habla de niveles o de cambios?
 :::solución
 La primera.
 :::
-### Se anticiparon
+### Anticipación del programa
 Las familias sabían que el programa venía y postergaron el control para recibir el bono. ¿Qué le pasa a la doble resta?
 :::opciones
 - Sale de más, porque el "antes" bajó por el propio programa :: Correcto. Parte de la subida es recuperar lo postergado.
@@ -209,7 +209,7 @@ Las familias sabían que el programa venía y postergaron el control para recibi
 :::solución
 La primera. Ayuda tomar como "antes" un momento previo al anuncio.
 :::
-### La cuenta no depende del orden
+### Orden de las dos restas
 Demuestra que restar primero entre grupos y después entre momentos da lo mismo. ¿Qué nombre tendría cada resta?
 :::pista
 Escribe las dos con los cuatro promedios.
@@ -220,8 +220,8 @@ $(\bar Y_{11}-\bar Y_{01})-(\bar Y_{10}-\bar Y_{00})$ tiene los mismos cuatro t�
 
 ## Cuándo no vale
 - **Si los grupos no iban a cambiar igual.** Es lo que hay que defender. Mira [[paralelas|tendencias paralelas]].
-- **Si el programa llegó en fechas distintas.** La regresión habitual puede dar cualquier cosa. Mira [[prohibidas|comparaciones prohibidas]].
-- **Con pocos grupos.** Dos distritos son dos datos, por más personas que encuestes en ellos.
+- **Si el programa llegó en fechas distintas.** La regresión habitual puede dar un resultado muy equivocado. Mira [[prohibidas|comparaciones prohibidas]].
+- **Con pocos grupos.** Dos distritos son dos datos, aunque encuestes a muchas personas en ellos.
 
 ## En R
 ```r
@@ -246,5 +246,5 @@ lm_robust(y ~ g * t, data = base, clusters = distrito, weights = w)
 ## Explícalo sin mirar
 1. Qué quita cada una de las dos restas.
 1. Por qué los grupos pueden partir de niveles distintos.
-1. Cuánto cuesta restar dos veces.
+1. Cuánto aumenta la varianza al restar dos veces.
 1. Un programa que conozcas: quién sería el grupo de comparación.

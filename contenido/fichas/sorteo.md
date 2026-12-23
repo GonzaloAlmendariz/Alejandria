@@ -8,13 +8,13 @@ formula: |
   $$\n{1}{\hat\tau}=\n{2}{\bar y_1-\bar y_0}\qquad\widehat V(\hat\tau)=\n{3}{\frac{s_1^2}{n_1}}+\n{4}{\frac{s_0^2}{n_0}}$$
   1 arriba | el efecto estimado: por eso el sombrero
   2 abajo | promedio con programa menos promedio sin él
-  3 arriba | lo que duda un promedio
-  4 abajo | más lo que duda el otro
+  3 arriba | la varianza de un promedio
+  4 abajo | más la del otro
 figura: seis-sorteos
 apuesta:
   p: "Hiciste bien el sorteo y el grupo con programa salió con bastantes más mujeres. ¿Qué pasó?"
   o: [Nada raro. Puede pasar en un sorteo correcto, El sorteo falló y hay que repetirlo, El resultado ya no sirve]
-  x: "El sorteo no promete grupos iguales. Promete que ninguna diferencia previa tiene preferencia por un lado. Repetirlo hasta que te guste rompe esa promesa, salvo que lo planifiques y lo tomes en cuenta."
+  x: "El sorteo no garantiza grupos iguales. Garantiza que ninguna diferencia previa favorezca siempre a un lado. Repetirlo hasta obtener el resultado que prefieres anula esa garantía, salvo que lo planifiques y lo tomes en cuenta."
 confunde:
   - [dos-sorteos, "Este sorteo decide quién recibe el programa. El otro decide a quién encuestas. Sirven para cosas distintas."]
   - [error-estandar, "Es la misma teoría: una parte de la población, sacada al azar. Ahora se restan dos promedios."]
@@ -41,25 +41,25 @@ $$\n{1}{\hat\tau}=\bar y_{\n{2}{1}}-\bar y_{\n{3}{0}}$$
 
 Se supone que:
 1. Los dos resultados posibles de cada unidad están fijos. Solo es aleatorio $T_i$.
-1. Todos reciben lo que les tocó. Si no, ve [[ofrecido|lo ofrecido y lo recibido]].
+1. Todos reciben lo que les tocó. Si no, ve [[ofrecido|efecto de ofrecer y de recibir]].
 1. No hay derrames ni casos perdidos.
 
 No hace falta que los efectos sean iguales, ni que los datos tengan forma de campana, ni que las $N$ unidades vengan de una población mayor.
 
 ## Teorema
-### a. Es insesgada
+### a. Diferencia insesgada
 :::anota
 $$\n{1}{E(\hat\tau)}=\n{2}{\tau}$$
 1 arriba | el promedio de todos los sorteos posibles
 2 abajo | el efecto verdadero
 :::
-### b. Su varianza
+### b. Varianza de la diferencia
 :::anota
 $$V(\hat\tau)=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}}-\n{2}{\frac{S_\tau^2}N}$$
-1 arriba | la duda de cada promedio, sumadas
+1 arriba | la varianza de cada promedio, sumadas
 2 abajo | cuánto cambia el efecto entre personas: no se ve
 :::
-### c. La cuenta usual no se queda corta
+### c. Estimador usual de la varianza
 :::anota
 $$E\Bigl[\n{1}{\frac{s_1^2}{n_1}+\frac{s_0^2}{n_0}}\Bigr]=V(\hat\tau)+\n{2}{\frac{S_\tau^2}N}$$
 1 arriba | la cuenta que haces con tus datos
@@ -67,21 +67,21 @@ $$E\Bigl[\n{1}{\frac{s_1^2}{n_1}+\frac{s_0^2}{n_0}}\Bigr]=V(\hat\tau)+\n{2}{\fra
 :::
 
 ## Demostración
-### 1. Dos muestras de una misma población
+### 1. Dos muestras de una población
 El grupo con programa es una muestra aleatoria simple de los $Y_i(1)$. El de control lo es de los $Y_i(0)$. Por el capítulo 1, cada promedio es insesgado:
 :::anota
 $$E(\hat\tau)=\n{1}{\bar Y(1)}-\n{2}{\bar Y(0)}=\tau$$
-1 arriba | el promedio del grupo con programa apunta aquí
-2 abajo | el del control, aquí
+1 arriba | la esperanza del grupo con programa
+2 abajo | la del control
 :::
-**Queda probado (a).** No se usó nada sobre cómo son las personas. El sorteo hizo todo el trabajo.
+**Queda probado (a).** La demostración solo usa el sorteo, y no supone nada sobre las personas.
 :::usa error-estandar
 La media de una muestra aleatoria simple es insesgada.
 :::
 :::cuenta En las cuatro casas
 Las seis diferencias son −1.5, 0, 1.5, 1.5, 3 y 4.5. Promedian 1.5.
 :::
-### 2. Convertir una resta en un promedio
+### 2. Resta escrita como promedio
 Los dos promedios vienen del mismo sorteo, así que no son independientes. Conviene juntarlos. Usa que $1-T_i$ marca al control:
 :::anota
 $$\begin{aligned}\hat\tau&=\frac1{n_1}\sum_{i=1}^{N}T_iY_i(1)-\frac1{n_0}\sum_{i=1}^{N}{\n{1}{(1-T_i)}}Y_i(0)\\[16pt]&=\frac1{n_1}\sum_{i=1}^{N}{\n{2}{T_i\,u_i}}-\frac1{n_0}\sum_{i=1}^{N}Y_i(0)\end{aligned}$$
@@ -95,11 +95,11 @@ Qué resultado se observa en cada unidad.
 :::cuenta En las cuatro casas
 Con $n_1=n_0$, $u_i$ es 7, 10, 13 y 16.
 :::
-### 3. Usar la varianza de siempre
+### 3. Varianza de un promedio
 :::anota
 $$V(\hat\tau)=\Bigl(\n{1}{1-\frac{n_1}N}\Bigr)\n{2}{\frac{S_u^2}{n_1}}=\n{3}{\frac{n_0}{N\,n_1}}\,S_u^2$$
 1 arriba | la corrección por no repetir
-2 abajo | la varianza de un promedio, la de siempre
+2 abajo | la varianza de un promedio
 3 arriba | lo mismo, porque $N-n_1$ es $n_0$
 :::
 Falta $S_u^2$. Es la varianza de una suma:
@@ -116,7 +116,7 @@ La varianza de la media de una muestra sin reemplazo.
 :::cuenta En las cuatro casas
 $S_u^2=15$ y $V(\hat\tau)=\tfrac12\cdot\tfrac{15}2=3.75$.
 :::
-### 4. Cambiar la covarianza por los efectos
+### 4. Covarianza en función de los efectos
 Como $\tau_i=Y_i(1)-Y_i(0)$, la varianza de una resta da $2S_{10}=S_1^2+S_0^2-S_\tau^2$. Al ponerlo y juntar lo que acompaña a cada una:
 :::anota
 $$\begin{aligned}V(\hat\tau)&=S_1^2\Bigl[\n{1}{\frac{n_0}{Nn_1}+\frac1N}\Bigr]\\[16pt]&\quad+S_0^2\Bigl[\n{2}{\frac{n_1}{Nn_0}+\frac1N}\Bigr]-\frac{S_\tau^2}N\end{aligned}$$
@@ -130,10 +130,10 @@ La varianza de una suma y la de una resta.
 :::cuenta En las cuatro casas
 $$\tfrac56+\tfrac{10}3-\tfrac5{12}=3.75$$
 :::
-### 5. Lo que sí puedes calcular
+### 5. Sesgo del estimador usual
 Cada grupo es una muestra aleatoria simple, así que $E(s_1^2)=S_1^2$ y $E(s_0^2)=S_0^2$. La cuenta usual estima, en promedio, los dos primeros términos de (b). Le sobra $S_\tau^2/N$, que nunca es negativo. **Queda probado (c).**
 
-Es un error hacia el lado prudente: el intervalo sale igual o más ancho de lo necesario. Solo es exacto si el efecto es el mismo para todos.
+El error es conservador: el intervalo sale igual o más ancho de lo necesario. Solo es exacto si el efecto es el mismo para todos.
 :::usa n-1
 La varianza de una muestra es insesgada.
 :::
@@ -150,7 +150,7 @@ Se sortean 400 hogares: 200 reciben una visita y 200 no. Tres meses después, lo
 :::anota
 $$\sqrt{\n{1}{\frac{180}{200}}+\n{2}{\frac{220}{200}}}=\sqrt2\approx1.41$$
 1 arriba | los visitados
-2 abajo | los demás: las dudas se suman
+2 abajo | los demás: las varianzas se suman
 :::
 **El intervalo del 95 %:**
 :::anota
@@ -161,12 +161,12 @@ $$\n{1}{-4}\pm\n{2}{1.96\cdot1.41}\;\Rightarrow\;\n{3}{(-6.8,\;-1.2)}$$
 :::
 
 La visita bajó el gasto. Cuánto, con esta muestra, solo se sabe a grandes rasgos: entre 1 y 7 soles.
-:::nota Sin corrección
+:::nota Ausencia de la corrección finita
 Aquí no va $1-n/N$. Cada unidad solo muestra uno de sus dos resultados, así que nunca "entrevistaste a todos".
 :::
 
 ## Problemas
-### Error estándar de una diferencia
+### Error estándar de la diferencia
 Con programa: 100 personas y varianza 25. Sin él: 400 personas y varianza 36. ¿Cuál es el error estándar de la diferencia?
 :::respuesta 0.583
 Correcto: √(0.25 + 0.09).
@@ -186,11 +186,11 @@ Suma $s^2/n$ de cada grupo.
 :::solución
 :::anota
 $$\sqrt{\n{1}{\frac{25}{100}}+\n{2}{\frac{36}{400}}}=0.583$$
-1 arriba | 0.25: pocos, así que dudan más
+1 arriba | 0.25: menos gente, más varianza
 2 abajo | 0.09: cuatro veces más gente
 :::
 :::
-### Cómo repartir 400
+### Reparto de 400 personas
 Las dos varianzas son iguales. ¿Qué reparto de 400 personas da el error más chico?
 :::opciones
 - 200 y 200 :: Correcto. Cada persona de más en un grupo ayuda menos que la primera que falta en el otro.
@@ -203,7 +203,7 @@ Compara $\tfrac1{n_1}+\tfrac1{n_0}$ en cada caso.
 :::solución
 $\tfrac1{200}+\tfrac1{200}=0.010$ y $\tfrac1{100}+\tfrac1{300}=0.0133$. Si un grupo variara más o costara menos, el mejor reparto ya no sería mitad y mitad.
 :::
-### El reparto óptimo
+### Demostración del reparto óptimo
 Demuestra que, con $n_1+n_0=N$ fijo y varianzas iguales, $\tfrac1{n_1}+\tfrac1{n_0}$ es mínimo cuando $n_1=n_0$.
 :::pista
 Súmalas y mira qué queda en el denominador.
@@ -216,7 +216,7 @@ $$\frac1{n_1}+\frac1{n_0}=\frac {\n{1}{N}}{\n{2}{n_1n_0}}$$
 :::
 Es mínima cuando el producto es máximo. Con $n_1=\tfrac N2+d$ y $n_0=\tfrac N2-d$, el producto es $\tfrac{N^2}4-d^2$, que es máximo con $d=0$.
 :::
-### El mismo efecto para todos
+### Varianza con efecto constante
 Demuestra que si $\tau_i$ es igual para todas las unidades, entonces $S_1^2=S_0^2$ y la varianza de $\hat\tau$ es $S_0^2\bigl(\tfrac1{n_1}+\tfrac1{n_0}\bigr)$.
 :::pista
 Sumar una constante no cambia la varianza.
@@ -224,7 +224,7 @@ Sumar una constante no cambia la varianza.
 :::solución
 $Y_i(1)=Y_i(0)+\tau$, así que tienen la misma varianza. Además $S_\tau^2=0$. Se pone en (b) y sale lo pedido. Es la fórmula clásica con varianza común.
 :::
-### Emparejar antes de sortear
+### Sorteo dentro de parejas
 Se forman dos parejas parecidas: A con B, y C con D. Dentro de cada una se sortea quién recibe. Haz los cuatro sorteos posibles y calcula la varianza de $\hat\tau$.
 :::respuesta 1.125
 Correcto. Baja de 3.75 a 1.125 con las mismas cuatro casas.
@@ -245,10 +245,10 @@ $$\frac{\n{1}{2.25}+\n{2}{0+0}+2.25}4=1.125$$
 :::
 
 ## Cuándo no vale
-- **Si se sortearon escuelas o distritos,** $n$ es el número de escuelas, no el de alumnos: [[sortear-manzanas|sortear un programa por manzanas]].
+- **Si se sortearon escuelas o distritos,** $n$ es el número de escuelas, no el de alumnos: [[sortear-manzanas|asignación por manzanas]].
 - **Si se analizan solo los que cumplieron,** se rompe el sorteo.
 - **Si un grupo se enteró y el otro se desanimó,** mides también ese desánimo.
-- **No dice nada de otro lugar.** Ve [[otro-lugar|¿serviría en otro lugar?]].
+- **No dice nada de otro lugar.** Ve [[otro-lugar|validez externa]].
 
 ## En R
 ```r

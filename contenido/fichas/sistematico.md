@@ -17,7 +17,7 @@ confunde:
 ## La idea
 Tienes una lista de $N$ casas y quieres una de cada $k$. Sorteas un número entre 1 y $k$ y avanzas de $k$ en $k$. Cada casa pertenece a un solo arranque, así que sale con probabilidad $1/k$. El peso es $k$, y con $N$ múltiplo de $k$, el promedio es insesgado.
 
-**Lo que cambia es cuántas muestras hay.** Una muestra simple de 36 entre 900 tiene una cantidad astronómica de resultados posibles. Un salto de 25 tiene 25. El error depende de cuánto se parecen esos 25 promedios:
+**Número de muestras posibles.** Una muestra simple de 36 entre 900 tiene muchísimos resultados posibles. Un salto de 25 tiene 25. El error depende de cuánto se parecen esos 25 promedios:
 :::anota
 $$V=\n{1}{\frac1k}\n{2}{\sum_{r=1}^k}(\n{3}{\bar y_r}-\n{4}{\bar y_{\mathcal U}})^2$$
 1 abajo | todos los arranques son igual de probables
@@ -30,7 +30,7 @@ lee | qué tan lejos queda cada arranque del promedio real, al cuadrado, en prom
 
 - **Lista ordenada** por algo que va con lo que mides: cada arranque recorre de menor a mayor y todos dan casi lo mismo. El error baja mucho.
 - **Lista revuelta:** se parece a una muestra simple.
-- **Lista con un patrón que se repite cada $k$:** cada arranque cae siempre en el mismo tipo de casa. El error se dispara.
+- **Lista con un patrón que se repite cada $k$:** cada arranque cae siempre en el mismo tipo de casa. El error aumenta mucho.
 
 ## Un ejemplo resuelto
 En la Ciudad, haz que las casas de esquina gasten 12 soles más. La lista va manzana por manzana, y cada manzana tiene 25 casas.
@@ -46,7 +46,7 @@ $$1,\;\n{1}{1+25},\;1+50,\ldots\qquad1,\;\n{2}{1+24},\;1+48,\ldots$$
 Sin las esquinas ricas, el salto de 25 da 0.67 y le gana a la muestra simple, que da 1.47.
 
 ## Problemas
-### Tres arranques
+### Error con tres arranques
 Una lista tiene seis casas que gastan, en orden, 3, 5, 10, 5, 7, 12. Tomas una de cada tres. ¿Cuánto vale el error estándar del promedio?
 :::respuesta 2.944 0.02
 Correcto.
@@ -68,7 +68,7 @@ $$\sqrt{\frac{\n{1}{(4-7)^2}+(6-7)^2+(11-7)^2}{\n{2}{3}}}=\sqrt{8.667}\approx2.9
 2 abajo | son todos los arranques que hay, no una muestra
 :::
 :::
-### ¿Dónde está el peligro?
+### Listas con un patrón
 ¿En cuál de estas listas es riesgoso tomar uno de cada siete?
 :::opciones
 - Las ventas diarias de una tienda :: Correcto. Siempre caerías en el mismo día de la semana.
@@ -83,8 +83,8 @@ La primera.
 :::
 
 ## Cuándo no vale
-- **No hay una estimación insesgada del error con un solo arranque.** Se suele usar la fórmula simple, que exagera si la lista está ordenada. También se pueden usar varios arranques, o tratar cada par de casas seguidas como un estrato.
-- **En la calle, el salto se rompe fácil.** Si el encuestador reemplaza a quien no abre por el vecino, ya no es sistemático.
+- **No hay una estimación insesgada del error con un solo arranque.** Se suele usar la fórmula simple, que sobrestima el error si la lista está ordenada. También se pueden usar varios arranques, o tratar cada par de casas seguidas como un estrato.
+- **En campo, el salto se pierde con facilidad.** Si el encuestador reemplaza a quien no abre por el vecino, ya no es sistemático.
 
 :::anota
 $$s^2_{\text{entre arranques}}=\frac{\n{1}{0}}{\n{2}{1-1}}$$
@@ -102,7 +102,7 @@ sqrt(mean((m - mean(y))^2))      # 2.94
 ## Para el informe
 :::anota
 "En cada manzana se eligió {1:una de cada ocho} viviendas, con {2:arranque aleatorio} y recorrido fijo."
-1 arriba | el salto: cada una habla por ocho
+1 arriba | el salto: cada una representa a ocho
 2 abajo | el único sorteo que hubo
 :::
 

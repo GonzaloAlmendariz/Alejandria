@@ -3,30 +3,30 @@ en: weight trimming
 simbolos: [ECM, MSE]
 alias: [recortar pesos, trimming, pesos extremos, peso máximo, tope de pesos, winsorizar pesos, weight trimming, limitar pesos]
 preguntas: ["¿Puedo ponerle un tope a los pesos?", "¿Qué hago con un peso enorme?"]
-respuesta: "Ponerle un tope a los pesos cambia un poco de sesgo por mucha menos varianza. A veces conviene, y siempre se declara."
+respuesta: "Ponerles un tope a los pesos agrega algo de sesgo y reduce la varianza. A veces conviene, y siempre se declara."
 formula: |
   $$\n{1}{\text{ECM}}=\n{2}{\text{varianza}}+\n{3}{\text{sesgo}^2}$$
   1 abajo | error cuadrático medio: todo lo que puedes fallar
-  2 arriba | lo que salta tu resultado de una muestra a otra
-  3 abajo | lo que te desvías siempre, al cuadrado
+  2 arriba | lo que varía tu resultado de una muestra a otra
+  3 abajo | el sesgo, al cuadrado
 figura: recorte
 confunde:
-  - [desiguales, "Allí se mide cuánto cuestan los pesos desiguales. Aquí se decide si aceptar un sesgo para pagar menos."]
+  - [desiguales, "Allí se mide cuánto aumentan la varianza los pesos desiguales. Aquí se decide si aceptar un sesgo para reducirla."]
 ---
 ## La idea
-Diez entrevistas que pesan 50 cada una pueden decidir el promedio de cien. Si una de esas diez personas es rara, tu resultado salta.
+Diez entrevistas que pesan 50 cada una pueden decidir el promedio de cien. Si una de esas diez personas tiene un valor extremo, tu resultado cambia mucho.
 
 Un **recorte** baja los pesos más grandes a un tope y reparte lo que sobra entre los demás, para que el total no cambie. El grupo que pesaba mucho queda por debajo de su parte real, y eso es un sesgo. A cambio, el resultado depende menos de esas diez personas.
 
-Conviene cuando ahorras más de lo que pagas. Con el tope de 40 del ejemplo:
+Conviene cuando la varianza baja más de lo que aumenta el sesgo al cuadrado. Con el tope de 40 del ejemplo:
 :::anota
 $$\n{1}{2.78-2}\;>\;\n{2}{0.5^2}$$
-1 arriba | la varianza que te ahorras: 0.78
-2 abajo | el sesgo que aceptas: 0.25
+1 arriba | lo que baja la varianza: 0.78
+2 abajo | el sesgo que aceptas, al cuadrado: 0.25
 :::
-El sesgo depende de cuánto se distingue en verdad ese grupo, y eso tus datos lo dicen mal: son solo diez personas.
+El sesgo depende de cuánto se diferencia ese grupo en la población, y con solo diez personas eso se estima mal.
 
-**Antes de recortar,** mira de dónde viene el peso. Un peso de 50 por el diseño es legítimo. Un peso de 50 porque quedó una sola persona en una celda se arregla juntando celdas.
+**Antes de recortar,** mira de dónde viene el peso. Un peso de 50 por el diseño es legítimo. Un peso de 50 porque quedó una sola persona en una celda se corrige juntando celdas.
 
 ## Un ejemplo resuelto
 Mil personas en dos mitades. Entrevistaste a 90 de la primera y a 10 de la segunda, con pesos 5.56 y 50. La desviación es 10 en las dos, y los promedios se diferencian en 5.
@@ -41,13 +41,13 @@ La segunda fila sale así:
 :::anota
 $$\text{sesgo}=(\n{1}{0.4}-\n{2}{0.5})\cdot\n{3}{5}=-0.5$$
 1 arriba | lo que pesa la segunda mitad con el tope
-2 abajo | lo que es de verdad
+2 abajo | su parte real en la población
 3 arriba | lo que separa a las dos mitades
 :::
 Con tope de 40 el error total baja de 1.67 a 1.50. Con tope de 20 sube a 1.83: ya no compensa.
 
 ## Problemas
-### Con el tope de 40
+### Error cuadrático medio con tope de 40
 Rehaz la fila del medio. La varianza es $S^2\bigl[\tfrac{0.6^2}{90}+\tfrac{0.4^2}{10}\bigr]$ con $S=10$. ¿Cuánto vale el error cuadrático medio?
 :::respuesta 2.25
 Correcto: 2 de varianza y 0.25 de sesgo al cuadrado.
@@ -70,10 +70,10 @@ $$100\Bigl(\n{1}{\frac{0.6^2}{90}}+\n{2}{\frac{0.4^2}{10}}\Bigr)+\n{3}{(-0.5)^2}
 :::
 Sin tope era 2.78.
 :::
-### ¿Y si los grupos son muy distintos?
+### Recorte con grupos muy distintos
 Con las mismas entrevistas, la diferencia entre las mitades es 20 en vez de 5. ¿Conviene el tope de 40?
 :::opciones
-- No, el sesgo de 2 cuesta más de lo que ahorra :: Correcto. El ECM sería $2+4=6$, contra 2.78 sin tope.
+- No, el sesgo de 2 suma más de lo que baja la varianza :: Correcto. El ECM sería $2+4=6$, contra 2.78 sin tope.
 - Sí, la varianza baja igual que antes :: La varianza sí baja igual. El sesgo ahora es cuatro veces mayor.
 - Da igual :: El error cuadrático medio se duplica.
 :::
@@ -92,7 +92,7 @@ Donde los grupos se distinguen mucho, los pesos hacen falta.
 
 ## Cuándo no vale
 - **No elijas el tope mirando qué resultado sale.** Fija la regla antes, por ejemplo la mediana más seis veces la distancia entre cuartiles.
-- **Después de recortar, los totales ya no calzan.** Hay que volver a calibrar, y a veces repetir.
+- **Después de recortar, los totales ya no coinciden.** Hay que volver a calibrar, y a veces repetir.
 - **El tope sirve para unas variables y no para otras.** Un peso es uno solo para toda la encuesta.
 
 ## En R
@@ -109,7 +109,7 @@ sqrt(ecm(c(.5, .4, .2), D = 5))    # 1.67 1.50 1.83
 :::anota
 "Los pesos se limitaron a {1:un máximo de seis veces la mediana} y {2:se calibraron de nuevo}. El recorte afectó a {3:14 entrevistas}."
 1 arriba | la regla, fijada antes de ver resultados
-2 abajo | porque el tope descuadra los totales
+2 abajo | porque el tope cambia los totales
 3 abajo | para que se vea que fueron pocas
 :::
 

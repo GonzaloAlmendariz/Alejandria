@@ -3,7 +3,7 @@ en: weight share method, multiplicity
 simbolos: ["Lᵢ"]
 alias: [multiplicidad, muestreo indirecto, indirect sampling, weight share method, método del peso compartido, un alumno en varios cursos, encuesta en aulas, varias aulas, duplicados en el marco, alumnos matriculados en varios cursos]
 preguntas: ["Un alumno lleva seis cursos y puede caer por seis aulas, ¿cómo lo peso?", "¿Qué pregunta debo agregar si encuesto en aulas?"]
-respuesta: "Quien está en más aulas tiene más puertas para entrar a tu muestra. Divide su peso entre el número de aulas donde pudo salir."
+respuesta: "Quien está en más aulas tiene más opciones de entrar a tu muestra. Divide su peso entre el número de aulas donde pudo salir."
 formula: |
   $$\hat t=\n{1}{\sum_{g\in\mathcal S}}\n{2}{\frac1{\pi_g}}\sum_{i\in g}\frac{\n{3}{y_i}}{\n{4}{L_i}}$$
   1 abajo | recorre las aulas que salieron
@@ -13,7 +13,7 @@ formula: |
   lee | cada alumno se reparte entre sus aulas, y cada aula pesa según su sorteo.
 figura: varias-aulas
 apuesta:
-  p: "Sorteas clases y encuestas a todos los presentes. Quienes llevan más cursos están más satisfechos. ¿Hacia dónde se va tu porcentaje de satisfechos?"
+  p: "Sorteas clases y encuestas a todos los presentes. Quienes llevan más cursos están más satisfechos. ¿Qué sesgo tiene tu porcentaje de satisfechos?"
   o: [Hacia arriba, Hacia abajo, "Queda bien, porque las aulas se sortearon"]
   x: "Las aulas se sortearon por igual, los alumnos no. Quien lleva seis cursos tiene seis maneras de aparecer."
 confunde:
@@ -49,14 +49,14 @@ Se supone que:
 Si alguien aparece por dos aulas de la muestra, se cuenta en las dos.
 
 ## Teorema
-### a. Repartir el peso
+### a. Total con el peso repartido
 :::anota
 $$\n{1}{E}\Bigl(\sum_{g\in\mathcal S}\frac{\n{2}{z_g}}{\pi_g}\Bigr)=\n{3}{t}$$
 1 abajo | en promedio, si repites el sorteo
 2 arriba | el aula, con sus alumnos ya repartidos
 3 abajo | el total real: cada persona una vez
 :::
-### b. Qué pasa si no repartes
+### b. Sesgo sin repartir
 Con aulas de igual probabilidad, el promedio de todos los cuestionarios tiende a
 :::anota
 $$\frac{\sum_i\n{1}{L_i}y_i}{\sum_iL_i}=\n{2}{\bar y_{\mathcal U}}+\n{3}{\frac{\operatorname{Cov}(L,y)}{\bar L}}$$
@@ -66,7 +66,7 @@ $$\frac{\sum_i\n{1}{L_i}y_i}{\sum_iL_i}=\n{2}{\bar y_{\mathcal U}}+\n{3}{\frac{\
 :::
 
 ## Demostración
-### 1. Sumar por aulas es sumar por personas
+### 1. Suma por aulas y suma por personas
 Suma $z_g$ sobre **todas** las aulas del marco. La persona $i$ aparece en $L_i$ de ellas, y en cada una aporta $y_i/L_i$. En total aporta $y_i$:
 :::anota
 $$\sum_gz_g=\sum_i\n{1}{L_i}\cdot\n{2}{\frac{y_i}{L_i}}=\sum_iy_i=t$$
@@ -76,7 +76,7 @@ $$\sum_gz_g=\sum_i\n{1}{L_i}\cdot\n{2}{\frac{y_i}{L_i}}=\sum_iy_i=t$$
 :::cuenta Con las dos aulas
 Aula 1: $\tfrac62+2=5$. Aula 2: $\tfrac62+4=7$. Suman 12.
 :::
-### 2. Las aulas se sortearon bien
+### 2. Horvitz-Thompson con aulas
 Es el estimador que ya conoces, aplicado a las aulas:
 :::anota
 $$E\Bigl(\sum_{g\in\mathcal S}\frac{z_g}{\pi_g}\Bigr)=\sum_g\n{1}{\pi_g}\,\frac{z_g}{\n{2}{\pi_g}}=\sum_gz_g=t$$
@@ -87,15 +87,15 @@ $$E\Bigl(\sum_{g\in\mathcal S}\frac{z_g}{\pi_g}\Bigr)=\sum_g\n{1}{\pi_g}\,\frac{
 :::usa horvitz
 Cada unidad sorteada, entre su probabilidad.
 :::
-:::nota No hizo falta la probabilidad de la persona
+:::nota Probabilidad de cada persona
 Calcularla sería difícil: habría que saber qué aulas pueden salir juntas. Repartir el peso lo evita.
 :::
-### 3. Sin repartir
-Si todas las aulas tienen la misma probabilidad, cada persona aparece en promedio un número de veces proporcional a $L_i$. Es la cuenta de la no respuesta con otra letra:
+### 3. Promedio sin repartir
+Si todas las aulas tienen la misma probabilidad, cada persona aparece en promedio un número de veces proporcional a $L_i$. Es la fórmula de la no respuesta con otra letra:
 :::anota
 $$\frac{\sum\n{1}{\varphi_i}\,y_i}{\sum\varphi_i}\;\longrightarrow\;\frac{\sum\n{2}{L_i}\,y_i}{\sum L_i}$$
 1 arriba | allá, qué tanto abre la puerta
-2 arriba | acá, cuántas puertas tiene
+2 arriba | aquí, en cuántas aulas está
 :::
 **Queda probado (b).**
 :::usa no-responde
@@ -121,12 +121,12 @@ $$\frac{\n{1}{3600\cdot\frac16}\cdot70+\n{2}{1200\cdot\frac13}\cdot40}{\n{3}{600
 3 abajo | mil alumnos otra vez
 :::
 
-:::nota La pregunta que falta en el cuestionario
+:::nota Pregunta para el cuestionario
 "¿Cuántos cursos llevas este ciclo?" O pídelo al registro. Cuenta solo los cursos que estaban en tu lista de aulas.
 :::
 
 ## Problemas
-### Su peso
+### Peso de un alumno con cinco cursos
 Las aulas tienen probabilidad $\tfrac1{20}$ y se encuesta a todos. Un alumno lleva 5 cursos del marco. ¿Cuánto pesa su cuestionario?
 :::respuesta 4
 Correcto.
@@ -135,7 +135,7 @@ Correcto.
 Ese es el peso del aula. Falta repartirlo.
 :::
 :::si 100
-Multiplicaste. Tiene más puertas de entrada, así que pesa menos.
+Multiplicaste. Tiene más opciones de salir, así que pesa menos.
 :::
 :::pista
 $\dfrac1{\pi_g}\cdot\dfrac1{L_i}$.
@@ -144,10 +144,10 @@ $\dfrac1{\pi_g}\cdot\dfrac1{L_i}$.
 :::anota
 $$\n{1}{20}\cdot\n{2}{\frac15}=4$$
 1 arriba | lo que pesa el aula
-2 abajo | tiene cinco puertas: un quinto en cada una
+2 abajo | está en cinco aulas: un quinto en cada una
 :::
 :::
-### Cuánto se desvía
+### Promedio de horas sin repartir
 La mitad de los alumnos lleva 2 cursos y la otra mitad, 6. Trabajan 30 y 10 horas por semana. El promedio real es 20. ¿A cuánto tiende el promedio de los cuestionarios sin repartir?
 :::respuesta 15
 Correcto.
@@ -169,7 +169,7 @@ $$\frac{\n{1}{2\cdot30}+\n{2}{6\cdot10}}{\n{3}{2+6}}=15$$
 3 abajo | ocho cuestionarios por cada dos alumnos
 :::
 :::
-### El que sale dos veces
+### Alumno en dos aulas sorteadas
 Un alumno está en dos de las aulas sorteadas y contesta el mismo cuestionario en la primera. En la segunda ya no lo llena. ¿Qué haces?
 :::opciones
 - Lo cuentas en las dos, copiando sus respuestas :: Correcto. La demostración necesita que aporte en cada aula sorteada donde está.
@@ -182,10 +182,10 @@ En el paso 1, ¿cuántas veces aparece cada persona?
 :::solución
 La primera. Para eso hace falta un código que lo identifique sin revelar quién es.
 :::
-### Faltaron alumnos
+### Alumnos ausentes
 El día de la encuesta faltó el 30 % de los matriculados. ¿Repartir el peso lo corrige?
 :::opciones
-- No, eso es falta de respuesta y necesita otro ajuste :: Correcto. Repartir corrige las puertas de entrada, no a quien no estaba.
+- No, eso es falta de respuesta y necesita otro ajuste :: Correcto. Repartir corrige las opciones de salir, pero no la ausencia.
 - Sí, porque el peso considera todos sus cursos :: Considera los cursos, no la asistencia.
 - Solo si faltaron al azar :: Si faltaron al azar no hay nada que corregir.
 :::
@@ -195,7 +195,7 @@ El día de la encuesta faltó el 30 % de los matriculados. ¿Repartir el peso lo
 :::solución
 La primera. Va después el ajuste por celdas.
 :::
-### También con hogares
+### Hogares con varias líneas telefónicas
 En una encuesta que parte de una lista de teléfonos, un hogar puede tener varias líneas. Escribe $L_i$, el marco y la población, y el peso de un hogar con 3 líneas si cada línea sale con probabilidad $\tfrac1{500}$.
 :::pista
 Las líneas hacen el papel de las aulas.
@@ -211,9 +211,9 @@ Hay que preguntar cuántas líneas tiene, sin contar las que no están en la lis
 :::
 
 ## Cuándo no vale
-- **Si $L_i$ está mal informado,** el sesgo vuelve. La gente olvida cursos; el registro, no.
+- **Si $L_i$ está mal informado,** el sesgo vuelve. La gente olvida cursos, y el registro no.
 - **Si solo encuestas a parte del aula,** multiplica además por el inverso de esa segunda probabilidad.
-- **Quien no está en ningún aula no existe para tu encuesta.** Los que dejaron el ciclo, por ejemplo.
+- **Quien no está en ningún aula queda fuera de tu encuesta.** Los que dejaron el ciclo, por ejemplo.
 
 ## En R
 ```r
