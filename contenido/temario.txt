@@ -64,31 +64,31 @@ calibracion|8|C|Calibración|no-responde,estratos|lagrange
 varias-aulas|8|C|Un alumno en varias aulas|dos-etapas,peso|
 recorte|8|B|Recortar pesos|calibracion,desiguales|
 segunda-visita|8|B|La segunda visita|no-responde|
-error-total|9|C|El mapa del error total|error-estandar,no-responde|
-sesgo-varianza|9|C|Sesgo contra varianza|esperanza,varianzas|
+error-total|9|C|Error total de una encuesta|error-estandar,no-responde|
+sesgo-varianza|9|C|Sesgo y varianza|esperanza,varianzas|
 fiabilidad|9|C|Fiabilidad|covarianza,entre-dentro|
 validez|9|B|Validez de un índice|fiabilidad|
 modo|9|B|Modo y encuestador|error-total|icc
 sensible|9|B|Preguntas sensibles|sorteo,error-total|
-mal-elegidos|10|C|Muchos datos mal elegidos|covarianza,no-responde,sesgo-varianza|
-combinar|10|C|Combinar con una muestra sorteada|mal-elegidos,calibracion|
+mal-elegidos|10|C|Muestras grandes sin sorteo|covarianza,no-responde,sesgo-varianza|
+combinar|10|C|Combinación con una muestra sorteada|mal-elegidos,calibracion|
 cuotas|10|B|Cuotas|mal-elegidos,estratos|
-referidos|10|B|Redes de referidos|inclusion,mal-elegidos|
+referidos|10|B|Muestreo por referidos|inclusion,mal-elegidos|
 recta|11|C|La regresión como promedio condicional|promedio-grupo,covarianza|
-residuos|11|C|Controlar es comparar residuos|recta|proyeccion
+residuos|11|C|Control por residuos|recta|proyeccion
 omitida|11|C|Variable omitida|residuos|causas
 malos|11|C|Malos controles|omitida,causas|
-coeficiente|11|B|Qué coeficiente se puede leer|malos|
+coeficiente|11|B|Coeficientes que se interpretan|malos|
 robusto|11|C|Error robusto|recta,error-estandar|
 interaccion|11|B|Interacción|residuos|parcial
 log|11|B|Logaritmo y porcentaje|recta|
 agrupados|12|C|Errores por conglomerado|robusto,deff|ultimo
 pesos-regresion|12|C|Pesos en una regresión|recta,peso|
-si-no|12|C|Sí o no como respuesta|recta,log|
-likert|12|C|Respuestas ordenadas, tipo Likert|si-no|
-multinivel|12|C|Multinivel|agrupados,entre-dentro|
-tabla|12|B|Leer una tabla publicada|agrupados,coeficiente|
-areas|12|B|Áreas pequeñas|multinivel|calibracion
+si-no|12|C|Regresión logística|recta,log|
+likert|12|C|Escalas de tipo Likert|si-no|
+multinivel|12|C|Modelos multinivel|agrupados,entre-dentro|
+tabla|12|B|Lectura de una tabla de regresión|agrupados,coeficiente|
+areas|12|B|Estimación en áreas pequeñas|multinivel|calibracion
 did|13|C|Dos grupos, dos momentos|sesgo-seleccion,interaccion|
 panel|13|B|Panel y efectos fijos|residuos,entre-dentro|
 paralelas|13|C|Tendencias paralelas|did|
@@ -118,34 +118,34 @@ nucleo|16|C|Núcleo, o el cubo de las muestras|sistemas|cubo
 var-combinacion|16|C|Varianza de una combinación|producto,covarianza|
 regresion-sombra|16|B|La regresión como sombra|proyeccion,residuos|inversa
 altura|17|C|Altura y pendiente||
-derivada|17|C|La derivada, de cerca|altura|error-estandar
-reglas|17|B|Las reglas que vas a usar|derivada|
-siguiente|17|C|La siguiente entrevista|derivada,error-estandar|
+derivada|17|C|Derivada en un punto|altura|error-estandar
+reglas|17|B|Reglas de derivación|derivada|
+siguiente|17|C|Aporte de una entrevista más|derivada,error-estandar|
 minimo|17|C|Derivada y mínimo|derivada,varianzas|
-optimo-manzana|17|C|Cuántas encuestas por manzana|minimo,deff|
+optimo-manzana|17|C|Número óptimo por manzana|minimo,deff|
 parcial|17|C|Derivada parcial|derivada|interaccion
-dos-mandos|17|B|Mínimos cuadrados con dos mandos|parcial,minimo,recta|
+dos-mandos|17|B|Mínimos cuadrados con derivadas|parcial,minimo,recta|
 gradiente|17|B|Gradiente y mapa de curvas|parcial|dos-maneras
-lagrange|17|C|Dos zonas y un presupuesto|gradiente,reparto|
-taylor|17|C|Taylor: recta y parábola|derivada,reglas|
+lagrange|17|C|Reparto óptimo con costos|gradiente,reparto|
+taylor|17|C|Aproximación de Taylor|derivada,reglas|
 delta|17|C|Método delta y linealización|taylor,razon|parcial
-pedacitos|18|C|Sumar pedacitos|altura|
-altura-prob|18|C|La altura no es la probabilidad|pedacitos|
+pedacitos|18|C|Integral como suma|altura|
+altura-prob|18|C|Altura y probabilidad|pedacitos|
 densidad|18|C|Densidad y acumulada|altura-prob,derivada|
 gini|18|C|Lorenz y Gini|pedacitos|
 esperanza-cont|18|B|Esperanza y varianza continuas|densidad,esperanza|
 cambio|18|B|Cambio de variable|densidad,reglas|
-conjunta|18|B|Dos variables a la vez|densidad,parcial|
-propios|19|C|Direcciones que no giran|matriz,inversa|determinante
+conjunta|18|B|Distribución conjunta|densidad,parcial|
+propios|19|C|Valores y vectores propios|matriz,inversa|determinante
 componentes|19|C|Componentes principales|propios,proyeccion,var-combinacion|validez
-espectral|19|B|Simétricas y teorema espectral|propios,perpendicular|
-rao-dentro|19|B|Rao-Scott por dentro|propios,rao-scott|
-svd|19|B|SVD|espectral,rango|
-maximo-curva|20|C|El máximo de la curva|verosimilitud,minimo|
-curvatura|20|C|La curvatura es el error estándar|maximo-curva,taylor|
-buen-estimador|20|B|Qué hace bueno a un estimador|sesgo-varianza,limite-central|
+espectral|19|B|Teorema espectral|propios,perpendicular|
+rao-dentro|19|B|Demostración de Rao-Scott|propios,rao-scott|
+svd|19|B|Descomposición SVD|espectral,rango|
+maximo-curva|20|C|Máxima verosimilitud|verosimilitud,minimo|
+curvatura|20|C|Curvatura y error estándar|maximo-curva,taylor|
+buen-estimador|20|B|Propiedades de un estimador|sesgo-varianza,limite-central|
 cramer|20|B|Cota de Cramér-Rao|curvatura,covarianza,esperanza-cont|
-tres-pruebas|20|B|Tres pruebas sobre una curva|curvatura,valor-p|
-np|20|B|La mejor prueba|maximo-curva,poder|
-tcl-demo|20|B|Límite central, demostrado|limite-central,taylor,esperanza-cont|
-conjugados|20|B|Bayes completo|verosimilitud,densidad|
+tres-pruebas|20|B|Tres pruebas con la verosimilitud|curvatura,valor-p|
+np|20|B|Lema de Neyman y Pearson|maximo-curva,poder|
+tcl-demo|20|B|Demostración del límite central|limite-central,taylor,esperanza-cont|
+conjugados|20|B|Distribuciones conjugadas|verosimilitud,densidad|

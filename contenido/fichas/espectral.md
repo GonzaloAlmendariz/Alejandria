@@ -35,8 +35,8 @@ $$S^{-1}=Q\n{1}{\Lambda^{-1}}Q'\qquad S^{1/2}=Q\n{2}{\Lambda^{1/2}}Q'$$
 - $\mathbf a'S\mathbf a\ge0$ siempre, si ningún valor es negativo. Es lo que pasa con las covarianzas, porque ninguna varianza es negativa.
 
 ## Demostración
-### Encontrar la primera
-Busca el mayor valor de $\mathbf u'S\mathbf u$ entre las flechas de largo 1. Ese máximo existe, porque la función no da saltos y el conjunto es cerrado y acotado. Llama $\mathbf v_1$ a la flecha que lo alcanza y $\lambda_1$ al valor.
+### Primera dirección propia
+Busca el mayor valor de $\mathbf u'S\mathbf u$ entre las flechas de largo 1. Ese máximo existe, porque la función es continua y el conjunto es cerrado y acotado. Llama $\mathbf v_1$ a la flecha que lo alcanza y $\lambda_1$ al valor.
 
 Muévete un poco desde $\mathbf v_1$ hacia una $\mathbf w$ perpendicular de largo 1:
 :::anota
@@ -48,14 +48,14 @@ La derivada en $t=0$ es $2\,\mathbf w'S\mathbf v_1$, y en un máximo vale cero. 
 :::usa minimo
 En un máximo de adentro, la pendiente es cero.
 :::
-### Repetir con lo que queda
+### Direcciones siguientes
 Si $\mathbf w$ es perpendicular a $\mathbf v_1$:
 :::anota
 $$S\mathbf w\cdot\mathbf v_1=\mathbf w\cdot\n{1}{S\mathbf v_1}=\lambda_1\,\n{2}{\mathbf w\cdot\mathbf v_1}=0$$
 1 arriba | $S$ pasa al otro lado porque es simétrica
 2 abajo | ángulo recto: cero
 :::
-$S$ no saca a nadie del espacio perpendicular a $\mathbf v_1$. Ahí adentro repite el primer paso, con una dimensión menos, hasta terminar. **Queda probado.**
+$S$ no saca ninguna flecha del espacio perpendicular a $\mathbf v_1$. Ahí adentro repite el primer paso, con una dimensión menos, hasta terminar. **Queda probado.**
 
 ## Un ejemplo resuelto
 $S=\bigl(\begin{smallmatrix}5&3\\3&5\end{smallmatrix}\bigr)$, con $\mathbf v_1=\tfrac{1}{\sqrt2}(1,1)$, $\lambda_1=8$, $\mathbf v_2=\tfrac1{\sqrt2}(1,-1)$, $\lambda_2=2$.
@@ -68,7 +68,7 @@ $$\n{1}{8}\cdot\begin{pmatrix}0.5&0.5\\0.5&0.5\end{pmatrix}+\n{2}{2}\cdot\begin{
 **La raíz de $S$,** con $\sqrt8=2.83$ y $\sqrt2=1.41$, es $\bigl(\begin{smallmatrix}2.12&0.71\\0.71&2.12\end{smallmatrix}\bigr)$. Multiplicada por sí misma da $S$.
 
 ## Problemas
-### La inversa por este camino
+### Valores propios de la inversa
 ¿Cuál es el valor propio más grande de $S^{-1}$ en el ejemplo?
 :::respuesta 0.5
 Correcto. Es el de la dirección que menos varía.
@@ -82,7 +82,7 @@ Los valores se invierten.
 :::solución
 $1/2$.
 :::
-### Elevar al cuadrado
+### Traza del cuadrado
 ¿Cuál es la traza de $S^2$?
 :::respuesta 68
 Correcto.
@@ -100,11 +100,11 @@ $$\n{1}{8^2}+\n{2}{2^2}=68$$
 2 abajo | estirar 2 veces, dos veces seguidas
 :::
 :::
-### ¿Es una matriz de covarianzas?
+### Matriz con un valor propio negativo
 Una matriz simétrica tiene valores propios 6, 1 y $-0.5$. ¿Puede ser de covarianzas?
 :::opciones
 - No :: Correcto. En la tercera dirección la varianza sería negativa.
-- Sí, porque es simétrica :: Hace falta, pero no alcanza.
+- Sí, porque es simétrica :: Es necesario, pero no suficiente.
 - Sí, si la traza es positiva :: Cada dirección tiene que cumplir por separado.
 :::
 :::pista

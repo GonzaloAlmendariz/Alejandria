@@ -3,7 +3,7 @@ import { useAvance } from "../avance/almacen";
 import { avanceDe, dia, guardadas, paraHoy } from "../avance/eventos";
 import { CAPITULOS, fichas, guias, lista, PARTES, porId } from "../catalogo";
 import { Faro } from "../comun/faro";
-import { Boton, Html, Portada as Lamina, ve } from "../comun/piezas";
+import { Boton, Portada as Lamina, ve } from "../comun/piezas";
 
 const RUTAS: [string, number[], string][] = [
   ["Evaluación de impacto", [1, 2, 3, 11, 13, 14], "Para calcular poder hace falta también el capítulo 4."],
@@ -26,12 +26,13 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
       <div className="sigue"><Lamina n={f.cap} /><div><h3>{f.titulo}</h3><p className="menor">{ultima ? "Última ficha abierta" : "Para empezar"}, capítulo {f.cap}: {CAPITULOS[f.cap - 1].titulo}</p><Boton principal={hoy.length === 0} onClick={() => ve(`/ficha/${f.id}`)}>{ultima ? "Seguir" : "Abrir la ficha"}</Boton></div></div>
     </div>
       <div className="cartel"><div className="marco"><Faro encendido={encendido} />{([["9.5%", "La luz", "Laboratorio"], ["23.5%", "El cilindro", "Evaluación de impacto"], ["37.5%", "El octágono", "Encuestas"], ["54%", "El cuadrado", "Estadística"], ["75%", "La roca", "Matemática"]] as const).map(([y, a, b]) => <p key={a} className="rot" style={{ top: y }}><b>{a}</b>{b}</p>)}</div></div></div>
-    {guias.length > 0 && <div className="banda"><div className="ancho"><h2>Guías de trabajo</h2><p className="leer" style={{ marginTop: 12 }}>Pasos para tareas frecuentes de una encuesta o una evaluación, con enlaces a las fichas que los explican.</p><div className="fila" style={{ marginTop: 20 }}>{guias.map((g) => <Boton key={g.id} onClick={() => ve(`/guia/${g.id}`)}>{g.titulo}</Boton>)}</div></div></div>}
+    {guias.length > 0 && <div className="banda"><div className="ancho"><h2>Guías de trabajo</h2><p className="leer" style={{ marginTop: 12 }}>Pasos para tareas frecuentes de una encuesta o una evaluación, con enlaces a las fichas que los explican.</p><div className="guias">{guias.map((g) => <a key={g.id} href={`#/guia/${g.id}`}>{g.titulo}</a>)}</div></div></div>}
     {guardo.length > 0 && <div className="banda"><div className="ancho"><h2>Fichas guardadas</h2><div className="fila" style={{ marginTop: 20 }}>{guardo.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{porId.get(x)!.titulo}</Boton>)}</div></div></div>}
     <div className="banda" id="temario"><div className="ancho"><h2>Temario</h2><p className="leer" style={{ marginTop: 12 }}>Veinte capítulos en cuatro partes. Ninguno necesita contenidos de un capítulo posterior. Los tres últimos son opcionales.</p>
       <div className="partes">{PARTES.map((p) => <article key={p.clave}><Lamina n={p.caps[0]} /><h3 style={{ marginTop: 16 }}>{p.titulo}</h3><Caps ns={p.caps} /></article>)}</div>
-      <h2 style={{ marginTop: 64 }}>Recorridos por objetivo</h2><p className="leer" style={{ marginTop: 12 }}>Cada recorrido reúne solo los capítulos que hacen falta para ese objetivo.</p>
-      <div className="partes" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))" }}>{RUTAS.map(([t, ns, x]) => <article key={t}><h3>{t}</h3><Html html={x} clase="menor" como="p" /><div style={{ height: 12 }} /><Caps ns={ns} /></article>)}</div>
+    </div></div>
+    <div className="banda recorridos"><div className="ancho"><h2>Recorridos por objetivo</h2><p className="leer" style={{ marginTop: 12 }}>Cada recorrido reúne solo los capítulos que hacen falta para ese objetivo.</p>
+      <div className="partes">{RUTAS.map(([t, ns, x]) => <article key={t}><h3>{t}</h3><p className="menor" style={{ marginBottom: 12 }}>{x}</p><Caps ns={ns} /></article>)}</div>
     </div></div>
   </>;
 }

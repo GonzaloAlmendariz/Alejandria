@@ -45,7 +45,7 @@ Si todos ganaran igual, $L(p)=p$: la diagonal.
 El **Gini** compara dos áreas:
 :::anota
 $$G=\frac{\n{1}{\tfrac12-\int_0^1L}}{\n{2}{\tfrac12}}=1-2\int_0^1L(p)\,dp$$
-1 arriba | la panza entre la diagonal y la curva
+1 arriba | el área entre la diagonal y la curva
 2 abajo | todo el triángulo debajo de la diagonal
 lee | qué parte del triángulo ocupa la desigualdad.
 :::
@@ -53,9 +53,9 @@ lee | qué parte del triángulo ocupa la desigualdad.
 Supuestos: nadie tiene ingreso negativo y el total es mayor que cero.
 
 ## Teorema
-### a. La forma de la curva
+### a. Forma de la curva de Lorenz
 $L$ empieza en 0, termina en 1, nunca pasa de la diagonal y cada vez es más empinada. Su pendiente es $L'(p)=q(p)/\mu$.
-### b. Es una distancia entre personas
+### b. Gini como diferencia promedio
 Con $n$ ingresos,
 :::anota
 $$G=\frac{\n{1}{\sum_i\sum_j}\,\n{2}{|x_i-x_j|}}{\n{3}{2n^2}\,\n{4}{\bar x}}$$
@@ -65,19 +65,19 @@ $$G=\frac{\n{1}{\sum_i\sum_j}\,\n{2}{|x_i-x_j|}}{\n{3}{2n^2}\,\n{4}{\bar x}}$$
 4 abajo | el promedio, para que la moneda no importe
 :::
 La diferencia promedio entre dos personas al azar, dividida entre dos promedios.
-### c. Multiplicar y sumar
+### c. Cambios en todos los ingresos
 Multiplicar todos los ingresos no cambia $G$. Darle $c$ soles a cada uno lo baja a $G\cdot\dfrac{\bar x}{\bar x+c}$.
 
 ## Demostración
-### 1. La pendiente
+### 1. Pendiente de la curva
 La derivada de una integral respecto de su final es lo que está adentro: $L'(p)=q(p)/\mu$. Los percentiles suben, así que la pendiente también. Una curva que va de 0 a 1 y se hace cada vez más empinada queda por debajo de la recta que une sus extremos. **Queda probado (a).**
 :::usa pedacitos
 Es el teorema fundamental, leído al revés.
 :::
-:::nota Dónde está el promedio
+:::nota Punto donde está el promedio
 La curva tiene pendiente 1 justo en quien gana el promedio. En ese punto está más lejos de la diagonal.
 :::
-### 2. El área, con trapecios
+### 2. Área con trapecios
 Ordena $x_1\le\dots\le x_n$, y llama $T$ al total. Entre un punto y el siguiente, la curva es una recta. El área es una suma de trapecios de ancho $1/n$. En esa suma, $x_i$ aparece en la altura de su punto y de todos los que siguen:
 :::anota
 $$2\!\int_0^1\!L=\frac1{nT}\sum_ix_i\,\n{1}{(2n-2i+1)}$$
@@ -88,7 +88,7 @@ Al restarlo de 1, con $T=\sum x_i$:
 $$G=\frac1{nT}\sum_ix_i\,\n{1}{(2i-n-1)}$$
 1 arriba | negativo para los pobres, positivo para los ricos
 :::
-### 3. Contar las diferencias
+### 3. Suma de las diferencias
 En la suma de $x_j-x_i$ sobre las parejas con $i<j$, el ingreso $x_i$ suma $i-1$ veces y resta $n-i$ veces: queda $x_i(2i-n-1)$. Cada pareja se cuenta dos veces en $\sum\sum|x_i-x_j|$. Entonces
 :::anota
 $$G=\frac{\n{1}{\tfrac12}\sum\sum|x_i-x_j|}{\n{2}{nT}}=\frac{\sum\sum|x_i-x_j|}{2n^2\bar x}$$
@@ -105,7 +105,7 @@ $$G=\frac{\n{1}{2\cdot20}}{\n{2}{2\cdot16}\cdot\n{3}{5}}=0.25$$
 3 abajo | el gasto promedio
 :::
 :::
-### 4. Multiplicar o sumar
+### 4. Multiplicación y suma
 Si todo se multiplica por $k$, arriba y abajo salen multiplicados por $k$. Si a todos les sumas $c$, las diferencias no cambian y el promedio pasa a $\bar x+c$. **Queda probado (c).**
 
 ## Un ejemplo resuelto
@@ -126,7 +126,7 @@ El área debajo es $\tfrac14\bigl(\tfrac{0+0.1}2+\tfrac{0.1+0.3}2+\tfrac{0.3+0.6
 
 La segunda es $L(p)=1-(1-p)^{1-1/\alpha}$, y su Gini vale $\dfrac1{2\alpha-1}$.
 
-**Un bono parejo.** Le das 5 a cada una de las cuatro casas:
+**Un bono igual para todos.** Le das 5 a cada una de las cuatro casas:
 :::anota
 $$\n{1}{0.25}\cdot\frac{\n{2}{5}}{\n{3}{5+5}}=0.125$$
 1 arriba | el Gini de antes
@@ -135,7 +135,7 @@ $$\n{1}{0.25}\cdot\frac{\n{2}{5}}{\n{3}{5+5}}=0.125$$
 :::
 
 ## Problemas
-### Tres hogares
+### Gini de tres hogares
 Ingresos de 1, 2 y 3. ¿Cuánto vale el Gini?
 :::respuesta 0.222 0.002
 Correcto.
@@ -157,7 +157,7 @@ $$\frac{\n{1}{2\,(1+1+2)}}{\n{2}{2\cdot9}\cdot\n{3}{2}}=\frac8{36}=0.222$$
 3 abajo | el promedio
 :::
 :::
-### Leer la curva
+### Ingreso de la mitad más rica
 Con $L(p)=p^2$, ¿qué porcentaje del ingreso tiene la mitad más rica?
 :::respuesta 75
 Correcto.
@@ -171,7 +171,7 @@ $1-L(0.5)$.
 :::solución
 75 %.
 :::
-### Otra curva
+### Gini de una curva cúbica
 Si $L(p)=p^3$, ¿cuánto vale el Gini?
 :::respuesta 0.5
 Correcto.
@@ -185,12 +185,12 @@ $\int_0^1p^3dp=\tfrac14$.
 :::solución
 $1-\tfrac12=0.5$.
 :::
-### El mismo Gini
+### Dos regiones con el mismo Gini
 Dos regiones tienen Gini de 0.45. ¿Son igual de desiguales?
 :::opciones
 - No necesariamente :: Correcto. Las curvas pueden cruzarse: en una pesan mucho los muy ricos y en la otra, los muy pobres.
 - Sí, para eso es un índice :: Un número resume, y al resumir se pierde la forma.
-- Sí, si tienen el mismo promedio :: El promedio no arregla que las curvas se crucen.
+- Sí, si tienen el mismo promedio :: Con el mismo promedio, las curvas también pueden cruzarse.
 :::
 :::pista
 Dos curvas distintas pueden dejar la misma área.
@@ -198,20 +198,20 @@ Dos curvas distintas pueden dejar la misma área.
 :::solución
 No necesariamente. Mira también qué parte tiene el 10 % de arriba y el 40 % de abajo.
 :::
-### Una encuesta y los ricos
+### Hogares ricos en la encuesta
 El Gini de tu encuesta de hogares sale más bajo que el de los datos de impuestos. ¿Por qué puede pasar?
 :::pista
-¿Quiénes no abren la puerta?
+¿Quiénes contestan menos?
 :::
 :::solución
-Los hogares muy ricos son pocos, contestan menos y declaran de menos. Como tienen una parte grande del total, perderlos baja mucho el Gini. Es un sesgo de no respuesta y de medición: no se arregla con más entrevistas. Algunos estudios combinan la encuesta con registros de impuestos.
+Los hogares muy ricos son pocos, contestan menos y declaran de menos. Como tienen una parte grande del total, perderlos baja mucho el Gini. Es un sesgo de no respuesta y de medición: no se corrige con más entrevistas. Algunos estudios combinan la encuesta con registros de impuestos.
 :::
 
 ## Cuándo no vale
 - **Con ingresos negativos,** como las pérdidas de un negocio, la curva baja al principio y $G$ puede pasar de 1.
 - **Compara lo comparable.** El Gini del consumo suele ser menor que el del ingreso, y el de personas no es el de hogares.
 - **Con pesos,** cada persona entra con el suyo. Y su error estándar necesita linealización o réplicas.
-- **Con muestras chicas** la fórmula queda un poco corta. Se corrige con $\tfrac n{n-1}$.
+- **Con muestras chicas** la fórmula subestima un poco. Se corrige con $\tfrac n{n-1}$.
 
 ## En R
 ```r
@@ -228,8 +228,8 @@ library(convey)   # con el diseño de la encuesta
 ## Para el informe
 :::anota
 "El Gini del {1:ingreso por persona} es de 0.41 ({2:EE = 0.01, por linealización}).
-1 arriba | di siempre de qué: ingreso o gasto, persona u hogar
-2 abajo | cuánto puede moverse por el sorteo
+1 arriba | indica siempre de qué: ingreso o gasto, persona u hogar
+2 abajo | cuánto puede variar por el sorteo
 :::
 Como la encuesta capta mal a los hogares de mayores ingresos, es probable que la desigualdad real sea mayor."
 

@@ -17,7 +17,7 @@ Se refiere al método y no a una encuesta en particular: "De cada 100 encuestas 
 ## Frases incorrectas
 - "Hay 95 % de probabilidad de que el valor esté ahí." El valor real es fijo y el rango cambia de una muestra a otra.
 - "El 95 % de la gente está entre 41 y 47." El rango es del promedio, no de las personas.
-- "Es exacto con 3 puntos de error." El margen no incluye el error por quienes no contestaron ni por una pregunta mal formulada: [[error-total|el mapa del error total]].
+- "Es exacto con 3 puntos de error." El margen no incluye el error por quienes no contestaron ni por una pregunta mal formulada: [[error-total|error total de una encuesta]].
 
 ## Consecuencia para la decisión
 Explica qué se puede afirmar en todo el rango. "En cualquier punto de ese rango, el apoyo no llega a la mitad" informa más que el margen solo.

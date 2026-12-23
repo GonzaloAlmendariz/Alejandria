@@ -10,6 +10,15 @@ Lo impreso se puede citar en un informe. Lo escrito a lápiz acompaña la lectur
 ## Color
 Un color quiere decir lo mismo en toda la app. Si en una figura algo es azul, es una estimación.
 
+## Retícula
+Todo empieza y termina en las mismas dos líneas: la barra, la figura, el texto y las secciones. Solo un fondo de color llega hasta el borde de la ventana.
+
+- **Doce columnas, en tres zonas.** El título ocupa tres, la lectura seis y los apuntes tres. En una ventana angosta todo va en una columna.
+- **La lectura mide 592 píxeles,** unos 66 caracteres por renglón, y no se ensancha para llenar la página.
+- **La figura decide el alto.** El amarillo mide lo que mide su figura. Si es alta, a su lado suben la calculadora, la fórmula y las fichas vecinas.
+- **64 píxeles entre secciones** y entre 16 y 32 dentro de cada una.
+- **Los grupos llenan su fila.** Cuatro botones van en dos por dos, y ocho guías en dos filas de cuatro.
+
 ## Letras
 Hay tres familias, cada una con un uso. La letra a mano nunca lleva un dato que haga falta citar, y nunca baja de 17 píxeles.
 

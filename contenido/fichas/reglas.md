@@ -40,27 +40,27 @@ $$(x^{\n{1}{k}})'=\n{2}{k}\,x^{\n{3}{k-1}}$$
 3 arriba | y arriba queda uno menos
 :::
 
-**El número $e$,** 2.718, se elige justamente para que $e^x$ sea su propia derivada. Es una definición, no un milagro.
+**El número $e$,** 2.718, se elige justamente para que $e^x$ sea su propia derivada. Es una definición.
 
 ## Demostración
-### El producto
-Piensa en un terreno de lados $u$ y $v$. Al avanzar $h$, un lado crece $\Delta u$ y el otro $\Delta v$. El área crece en tres pedazos:
+### Regla del producto
+Piensa en un terreno de lados $u$ y $v$. Al avanzar $h$, un lado crece $\Delta u$ y el otro $\Delta v$. El área crece en tres partes:
 :::anota
 $$\Delta(uv)=\n{1}{u\,\Delta v}+\n{2}{v\,\Delta u}+\n{3}{\Delta u\,\Delta v}$$
 1 arriba | una franja a lo largo de $u$
 2 abajo | otra franja a lo largo de $v$
-3 arriba | la esquina: chico por chico, casi nada
+3 arriba | la esquina: el producto de dos cambios chicos
 :::
 Divide entre $h$. Los dos primeros dan $uv'+vu'$. El último es $\tfrac{\Delta u}h\cdot\Delta v$, y $\Delta v\to0$. **Queda probado.**
 :::cuenta En la figura
 $u=6$ y $v=4$ crecen 0.5 y 0.3. Las dos franjas: $1.8+2=3.8$. La esquina: 0.15.
 :::
-### La cadena
+### Regla de la cadena
 Cerca de $x$, $g$ cambia en $g'(x)h$ más algo mucho menor. Ese cambio entra en $f$, que lo multiplica por $f'(g(x))$, más algo mucho menor. En total, $f'(g(x))\,g'(x)\,h$ más restos que desaparecen al dividir entre $h$. **Queda probado.**
 :::usa derivada
 La recta que mejor aproxima deja un resto mucho menor que el paso.
 :::
-### El logaritmo
+### Derivada del logaritmo
 Como $e^{\ln x}=x$, deriva los dos lados con la cadena:
 :::anota
 $$\n{1}{e^{\ln x}}\,\n{2}{(\ln x)'}=\n{3}{1}$$
@@ -69,11 +69,11 @@ $$\n{1}{e^{\ln x}}\,\n{2}{(\ln x)'}=\n{3}{1}$$
 3 abajo | la derivada de $x$: sube uno por cada uno
 :::
 Entonces $(\ln x)'=1/x$.
-### El logaritmo nunca pasa de su tangente en 1
+### Cota del logaritmo
 Sea $g(x)=x-1-\ln x$. Su derivada es $1-1/x$: negativa antes de 1 y positiva después. Baja hasta $x=1$ y luego sube, así que lo menor es $g(1)=0$. Entonces $\ln x\le x-1$, con igualdad solo en 1. **Es lo que usó la ficha de [[verosimilitud]].**
 
 ## Un ejemplo resuelto
-**El peor caso del margen.** $f(p)=p(1-p)$. Por la regla del producto:
+**Valor de $p$ con más margen.** $f(p)=p(1-p)$. Por la regla del producto:
 :::anota
 $$f'(p)=\n{1}{1\cdot(1-p)}+\n{2}{p\cdot(-1)}=\n{3}{1-2p}$$
 1 arriba | se mueve $p$
@@ -84,10 +84,10 @@ $$f'(p)=\n{1}{1\cdot(1-p)}+\n{2}{p\cdot(-1)}=\n{3}{1-2p}$$
 **El logit.** $\ln\dfrac p{1-p}=\ln p-\ln(1-p)$. Su derivada, con la cadena en el segundo término:
 $$\frac1p+\frac1{1-p}=\frac1{p(1-p)}$$
 
-**El desvío estándar.** $\sqrt{p(1-p)}$ es una raíz con algo adentro: $\dfrac{1-2p}{2\sqrt{p(1-p)}}$.
+**La desviación estándar.** $\sqrt{p(1-p)}$ es una raíz con algo adentro: $\dfrac{1-2p}{2\sqrt{p(1-p)}}$.
 
 ## Problemas
-### Potencia
+### Derivada de una potencia
 ¿Cuánto vale la derivada de $1/x^2$ en $x=2$?
 :::respuesta -0.25
 Correcto.
@@ -104,7 +104,7 @@ $x^{-2}$ da $-2x^{-3}$.
 :::solución
 $-2/8=-0.25$.
 :::
-### Cadena
+### Derivada con la cadena
 ¿Cuánto vale la derivada de $(3x+1)^2$ en $x=1$?
 :::respuesta 24
 Correcto.
@@ -122,7 +122,7 @@ $$\n{1}{2\,(3\cdot1+1)}\cdot\n{2}{3}=24$$
 2 abajo | la de adentro: $3x+1$ sube 3 por paso
 :::
 :::
-### Logit
+### Derivada del logit
 ¿Cuánto vale la derivada del logit en $p=0.2$?
 :::respuesta 6.25
 Correcto. En 0.5 vale 4: el logit sube más rápido en las puntas.
