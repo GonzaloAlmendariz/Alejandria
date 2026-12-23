@@ -141,7 +141,9 @@ input[type=range]::-moz-range-track{height:4px;background:currentColor}input[typ
 .borrador b{font:var(--t-control);display:block}
 @media (max-width:960px){.fic{grid-template-columns:minmax(0,1fr)}.fic .txt{order:-1}}
 
-.nota>div{display:grid;grid-template-columns:120px minmax(0,1fr) 260px;gap:4px 32px;padding:16px 0;border-bottom:1px solid var(--linea);align-items:baseline}
+/* La primera columna crece hasta el símbolo más largo de la ficha; en el teléfono, el símbolo va encima. */
+.nota{display:grid;grid-template-columns:minmax(120px,max-content) minmax(0,1fr) 260px;column-gap:32px}
+.nota>div{display:grid;grid-column:1/-1;grid-template-columns:subgrid;row-gap:4px;padding:16px 0;border-bottom:1px solid var(--linea);align-items:baseline}
 .nota{border-top:var(--filete) solid var(--tinta);margin-top:24px}
 .nota dt{font:400 24px/32px var(--lectura)}.nota dd{font:400 18px/28px var(--lectura)}.nota dd strong{font-weight:600}.nota .ec{margin:8px 0 0}
 .paso{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:20px 72px;padding:32px 0;border-top:1px solid var(--linea)}
@@ -176,8 +178,8 @@ textarea{width:100%;min-height:120px;border:var(--filete) solid var(--linea-cont
 .notas li{padding:12px 0;border-top:1px solid var(--linea);display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:start}
 .notas li p{font:400 18px/28px var(--lectura);white-space:pre-wrap}
 .pasos-estudio{display:flex;gap:4px;margin:0 0 24px;max-width:var(--ancho)}.pasos-estudio i{height:8px;flex:1;background:var(--papel-2)}.pasos-estudio i.hecho{background:var(--tinta)}
-@media (max-width:1000px){.paso{grid-template-columns:minmax(0,1fr)}.paso aside{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.nota>div{grid-template-columns:96px minmax(0,1fr)}.nota dd:last-child{grid-column:2;color:var(--tinta-2)}.cuatro{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.nota dt{font-size:21px}.nota>div{grid-template-columns:64px minmax(0,1fr);gap:4px 12px}.pro>li{grid-template-columns:minmax(0,1fr);gap:8px}.ec{font-size:.88em}.notas li{grid-template-columns:minmax(0,1fr)}.calc .campos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.paso{grid-template-columns:minmax(0,1fr)}.paso aside{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.nota{grid-template-columns:minmax(96px,max-content) minmax(0,1fr)}.nota dd:last-child{grid-column:2;color:var(--tinta-2)}.cuatro{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.nota dt{font-size:21px}.nota{grid-template-columns:minmax(0,1fr)}.nota dd:last-child{grid-column:1}.pro>li{grid-template-columns:minmax(0,1fr);gap:8px}.ec{font-size:.88em}.notas li{grid-template-columns:minmax(0,1fr)}.calc .campos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 dialog{border:var(--filete) solid var(--tinta);border-radius:var(--radio);background:var(--papel);color:var(--tinta);padding:0;width:min(720px,calc(100vw - 32px));max-height:min(80vh,720px)}
 dialog::backdrop{background:rgba(21,23,27,.55)}
@@ -261,7 +263,7 @@ nota-formula.numerada p>[data-n]{background:var(--marcador)}.anota-num.seguido{p
 :root{color-scheme:light;--t-lectura:400 16px/25px var(--lectura);--t-entrada:400 21px/28px var(--lectura);--t-h3:500 21px/26px var(--lectura);--t-h2:500 28px/32px var(--lectura);--t-h1:500 40px/44px var(--lectura)}
 body{padding:0;font-size:12pt}/* Safari mide los cortes de pantalla con la ventana y no con la hoja: aquí se dice el orden del papel sin depender de ellos. */
 .fic,.paso,.paso aside,.cuatro,.sec,.tres,.cap-ab .ancho,.lamina .ancho,.item,.item.libro{display:block}.tres>div+div{margin-top:16px}.lado+.lado{margin-top:12px}
-.nota>div{grid-template-columns:96px minmax(0,1fr)}.nota dd:last-child{grid-column:2;color:var(--tinta-2)}.margen{max-width:none;margin-top:12px}.anio{font-size:88px}.cap-ab svg{max-width:480px;margin-top:16px}.item b{display:block}
+.nota{grid-template-columns:minmax(96px,max-content) minmax(0,1fr)}.nota dd:last-child{grid-column:2;color:var(--tinta-2)}.margen{max-width:none;margin-top:12px}.anio{font-size:88px}.cap-ab svg{max-width:480px;margin-top:16px}.item b{display:block}
 .banda,.fic .txt{padding:12px 0}.paso{padding:16px 0}
 .teorema,.lamina,.cap-ab{color:var(--p-tinta)!important;background:none!important}.teorema,.lamina{border:2px solid var(--p-tinta);padding:0 16px}
 .teorema .marca{fill:var(--marcador)!important}.tres>div{border-color:var(--p-tinta)}.teorema .leer ul li::before{background:var(--p-tinta)!important}
