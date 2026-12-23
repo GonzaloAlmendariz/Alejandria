@@ -84,12 +84,11 @@ Con $d(t)=f(x+t)-T_1(t)+\tfrac12Mt^2$ sale igual, con los signos al revés, y da
 :::cuenta De 100 a 121
 Lo mayor de $f''$ en el tramo es 0.0000075, en 100. La cota:
 :::anota
-$$\tfrac12\cdot\n{1}{0.0000075}\cdot\n{2}{441}=\n{3}{0.00165}$$
+$$\tfrac12\cdot\n{1}{0.0000075}\cdot\n{2}{441}$$
 1 arriba | lo que dobla en 100
 2 abajo | 21 al cuadrado
-3 arriba | lo más que puede fallar
 :::
-La falla real es $0.0909-0.0895=0.0014$. Cabe.
+Son 0.00165, lo más que puede fallar. La falla real es $0.0909-0.0895=0.0014$. Cabe.
 :::
 ### 4. El lado
 Si $f''\ge0$, usa el paso 3 con $M=0$: $f(x+h)-T_1(h)\ge0$. Si $f''\le0$, el paso 2 con $M=0$. **Queda probado (c).**

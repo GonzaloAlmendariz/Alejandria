@@ -33,7 +33,7 @@ $$\frac{\n{1}{\partial}f}{\partial x}\qquad\frac{\n{2}{d}f}{dx}$$
 :::anota
 $$\frac{\partial f}{\partial x}=\lim_{h\to0}\frac{f(\n{1}{x+h},\,\n{2}{z})-f(x,\,\n{2}{z})}h$$
 1 arriba | un año más de estudios
-2 abajo | la misma edad las dos veces
+2 arriba | la misma edad las dos veces
 lee | compara a dos personas de la misma edad que solo se diferencian en los estudios.
 :::
 Se calcula como una derivada común, y $z$ se trata como un número fijo.

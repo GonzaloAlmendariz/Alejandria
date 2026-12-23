@@ -38,7 +38,7 @@ Una **encuesta efectiva** vale lo que una de muestra simple. Con $c$ manzanas y 
 :::anota
 $$g(b)=\frac{(\n{1}{c_1}+\n{2}{c_2b})\,\n{3}{\bigl[1+(b-1)\rho\bigr]}}{\n{4}{b}}$$
 1 arriba | llegar, una vez
-2 abajo | las encuestas, una por una
+2 arriba | las encuestas, una por una
 3 arriba | el castigo por preguntar a vecinos parecidos
 4 abajo | repartido entre las que hiciste
 lee | lo que cuesta una manzana, agrandado por lo que se repite, entre las encuestas que trajiste.
