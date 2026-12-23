@@ -46,7 +46,7 @@ Si $k\ge0$, $E(\theta_k)$ es el efecto en los que recibieron, tras $k$ períodos
 Con una constante por grupo, una por período y una variable $G\cdot\mathbf 1(\text{período}=k)$ para cada $k\ne-1$, los coeficientes son los $\theta_k$.
 ### c. Los puntos se mueven juntos
 :::anota
-$$V(\hat\theta_k)=\n{1}{2}\,\n{2}{s^2}\qquad\operatorname{Corr}(\hat\theta_j,\hat\theta_k)=\n{3}{\tfrac12}$$
+$$V(\hat\theta_k)=\n{1}{2}\,\n{2}{s^2}\quad\operatorname{Corr}(\hat\theta_j,\hat\theta_k)=\n{3}{\tfrac12}$$
 1 arriba | dos brechas, dos errores
 2 abajo | lo que varía una brecha
 3 arriba | la mitad de su error es la misma

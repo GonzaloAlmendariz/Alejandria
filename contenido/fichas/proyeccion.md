@@ -66,10 +66,10 @@ $$b=\frac{\n{1}{\mathbf x\cdot\mathbf y}}{\n{2}{\mathbf x\cdot\mathbf x}}$$
 ### c. Pitágoras y el R²
 Si hay columna de unos,
 :::anota
-$$\n{1}{\sum(y_i-\bar y)^2}=\n{2}{\sum(\hat y_i-\bar y)^2}+\n{3}{\sum e_i^2}$$
+$$\begin{aligned}&\n{1}{\sum(y_i-\bar y)^2}\\&\quad=\n{2}{\sum(\hat y_i-\bar y)^2}+\n{3}{\sum e_i^2}\end{aligned}$$
 1 arriba | cuánto varía el gasto
 2 abajo | lo que explica la recta
-3 arriba | lo que no
+3 abajo | lo que no explica
 :::
 y $R^2=\cos^2\theta$, con $\theta$ el ángulo entre $\mathbf y$ y $\hat{\mathbf y}$ sin su promedio.
 
