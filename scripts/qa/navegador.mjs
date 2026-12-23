@@ -1,6 +1,6 @@
 // Recorre la app en Chromium: cada ficha escrita, cada capítulo, en escritorio y teléfono, de día y de noche.
 // Toca todos los botones y mandos de cada figura y responde los problemas. Falla si hay un error en consola,
-// si la página se desborda, si una fórmula se sale o si una respuesta correcta no se acepta.
+// si la página se desborda, si algo se sale del borde común, si queda un hueco grande junto a la figura, si una fórmula se sale o si una respuesta correcta no se acepta.
 // Uso: npm run qa:navegador  |  node scripts/qa/navegador.mjs --solo=cap01 (o el id de una ficha)
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -40,8 +40,24 @@ async function mide(p) {
       if (!m.width) continue;
       l.forEach(([e, c], i) => { if (c.left < m.left - 3 || c.right > m.right + 3) fuera.push(`nota fuera de su sitio: ${e.textContent.slice(0, 40)}`); for (const [g, d] of l.slice(i + 1)) if (c.left < d.right - 2 && d.left < c.right - 2 && c.top < d.bottom - 4 && d.top < c.bottom - 4) fuera.push(`dos notas se pisan: ${e.textContent.slice(0, 30)} / ${g.textContent.slice(0, 30)}`); });
     }
+    // Retícula: toda sección empieza y termina en las mismas dos líneas.
+    const borde = Math.max(20, ancho * 0.05, ancho / 2 - 608);
+    for (const e of document.querySelectorAll("main .ancho, .cab > div > :first-child")) { const c = e.getBoundingClientRect(); if (c.width && Math.abs(c.left - borde) > 1.5) fuera.push(`empieza en ${Math.round(c.left)} y el borde común está en ${Math.round(borde)}: ${e.textContent.slice(0, 30)}`); if (c.width && e.matches(".ancho") && Math.abs(ancho - c.right - borde) > 1.5) fuera.push(`termina fuera del borde común: ${e.textContent.slice(0, 30)}`); }
     for (const h of document.querySelectorAll(".katex-error")) fuera.push(`fórmula rota: ${h.textContent}`);
     return fuera;
+  });
+  r.forEach((x) => falla(p.donde, x));
+}
+/** El vacío junto a la figura o en la columna del texto, al abrir la ficha. */
+async function huecos(p) {
+  await p.waitForFunction(() => { const f = document.querySelector(".fic>.escena>.figura"); return !f || f.offsetHeight > 80; }).catch(() => {});
+  await p.waitForTimeout(150); // el reparto se decide en el cuadro siguiente a dibujarse la figura
+  const r = await p.evaluate(() => {
+    const e = document.querySelector(".fic>.escena"); if (!e) return [];
+    const m = e.getBoundingClientRect(), l = [...document.querySelectorAll(".fic>.txt>*")].map((x) => x.getBoundingClientRect()).filter((c) => c.height && c.left >= m.right - 1 && c.top < m.bottom).sort((a, b) => a.top - b.top);
+    let texto = 0, fin = l[0]?.bottom ?? 0;
+    for (const c of l.slice(1)) { texto = Math.max(texto, c.top - fin - 32); fin = Math.max(fin, c.bottom); }
+    return [["junto a la figura", e.clientHeight - 64 - e.firstElementChild.offsetHeight], ["en la columna del texto", texto]].filter(([, n]) => n > 240).map(([d, n]) => `quedan ${Math.round(n)}px vacíos ${d}`);
   });
   r.forEach((x) => falla(p.donde, x));
 }
@@ -63,6 +79,7 @@ try {
   b = await chromium.launch();
   const trabajos = van.map((f) => async (p, tel) => {
     await abre(p, `/ficha/${f.id}`, `[data-ficha="${f.id}"]`);
+    if (!tel) await huecos(p);
     await mueve(p);
     await mide(p);
     if (fotos) await p.screenshot({ path: path.join(fotos, `${f.id}-${tel ? "tel" : "esc"}.png`), fullPage: true });
