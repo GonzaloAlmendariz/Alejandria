@@ -39,14 +39,14 @@ export const componentes: Figura = (c) => {
     e.pon(({ P: centro, g, W }) => {
       // La escena baja un poco para dejar sitio a las notas.
       const P = (v: readonly number[]): P2 => { const p = centro(v); return [p[0], p[1] + 34]; };
-      let s = ([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as V3[]).map((a, i) => { const f = P(a.map((x) => x * 2.7)), q = P(a.map((x) => x * (i ? -2.85 : 2.95))); return lin(P(a.map((x) => x * -2.6)), f, C.tinta, 1.6) + txt(q[0], q[1] + 5, ["pregunta 1", "pregunta 2", "pregunta 3"][i], { a: "middle", t: 14, halo: "var(--escena)" }); }).join("");
+      let letras = "", s = ([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as V3[]).map((a, i) => { const f = P(a.map((x) => x * 2.7)), q = P(a.map((x) => x * (i ? -2.85 : 2.95))); letras += txt(Math.max(40, Math.min(W - 40, q[0])), q[1] + 5, ["pregunta 1", "pregunta 2", "pregunta 3"][i], { a: "middle", t: 14, halo: "var(--escena)" }); return lin(P(a.map((x) => x * -2.6)), f, C.tinta, 1.6); }).join("");
       if (m === 2) s += pol([[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([a, b]) => P(v[0].map((x, i) => (x * a + v[1][i] * b) * 2.2))), "#fff", 'opacity=".5"');
       const som = pt.map((p) => { let q: number[] = [...p]; for (let j = m; j < 3; j++) { const k = pun(p, v[j]) * u; q = q.map((x, i) => x - k * v[j][i]); } return q; });
       s += pt.map((p, i) => (m < 3 ? lin(P(p), P(som[i]), C.tinta, 1, 'opacity=".5"') : "")).join("");
       s += som.map((q) => ({ q, z: g(q)[2] })).sort((a, b) => b.z - a.z).map(({ q }) => circ(...P(q), 4.6, C.muestra, 'stroke="#fff" stroke-width=".8"')).join("");
       for (let j = 0; j < Math.min(m, 3); j++) { const L = 1.9 * Math.sqrt(l[j]); s += j === 0 ? real(P(v[0].map((x) => -x * L)), P(v[0].map((x) => x * L)), 5) : lin(P(v[j].map((x) => -x * L)), P(v[j].map((x) => x * L)), C.estimacion, 4); }
       const pta = (j: number, z = 1): P2 => { const L = 1.9 * Math.sqrt(l[j]), a = P(v[j].map((x) => -x * L * z)), b = P(v[j].map((x) => x * L * z)); return a[1] < b[1] ? a : b; };
-      return s + encima(W, [{ q: pta(0), t: m === 1 ? "cada hogar cae en esta línea" : "por aquí la nube es más larga" }, m > 1 && { q: pta(1), t: m === 2 ? "la segunda, en ángulo recto" : "de costado queda poco que ver" }]);
+      return s + letras + encima(W, [{ q: pta(0), t: m === 1 ? "cada hogar cae en esta línea" : "por aquí la nube es más larga" }, m > 1 && { q: pta(1), t: m === 2 ? "la segunda, en ángulo recto" : "de costado queda poco que ver" }]);
     });
     const T = l.reduce((a, b) => a + b, 0), q = l.slice(0, m).reduce((a, b) => a + b, 0) / T;
     nota.textContent = `Valores propios: ${l.map((x) => num(x)).join(", ")}. ${m === 3 ? `La línea roja es la primera dirección: junta ${fijo((100 * l[0]) / T, 0)} % de la varianza.` : `${m === 2 ? "Los hogares cayeron en un plano" : "Cada hogar quedó en un solo número"} y se conserva ${fijo(100 * q, 0)} % de la varianza.`}${ro === 0 ? " Sin correlación, ninguna dirección es mejor: la que se dibuja es una cualquiera." : ""}`;
