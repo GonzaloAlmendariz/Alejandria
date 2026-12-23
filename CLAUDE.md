@@ -25,7 +25,7 @@ App personal de Gonzalo para aprender estadística, muestreo y evaluación de im
 - Las figuras acompañan a la teoría, no la reemplazan. Cada una dice en una frase qué está pasando.
 
 ## Anotaciones
-Quien lee no conoce la notación matemática. Cada sección de una ficha con una fórmula o un cálculo lleva notas a mano con flechas. Las reglas están en `contenido/diseno.md` (en la app, `#/diseno`), cómo escribirlas en `docs/formato.md`, y el modelo es `contenido/fichas/varianzas.md`.
+Quien lee no conoce la notación matemática. Cada sección de una ficha con una fórmula o un cálculo lleva notas a mano con flechas. Las reglas están en `contenido/diseno.md` (en la app, `#/diseno`), los términos en `docs/investigacion/glosario.md`, cómo escribirlas en `docs/formato.md`, y el modelo es `contenido/fichas/varianzas.md`.
 
 ## Dónde está cada cosa
 - `contenido/temario.txt`: las fichas, su capítulo, su clase y qué necesitan. Única fuente del título y del orden.

@@ -45,6 +45,9 @@ apuesta:
 ```
 El cuerpo es el encargo. Después van `## Después` (la explicación), `## Se nota que lo aprendiste cuando` y `## Gemelo`, con un solo problema en el formato de las fichas. La figura se llama igual que el archivo en `JUEGOS`, dentro de `src/laboratorio/juegos.ts`, y sus números se rehacen en `verificacion/laboratorio.py`.
 
+## Capítulos, `contenido/capitulos/NN.md`
+Cabecera: `pregunta` (va bajo el título), `entrada` (la prueba de entrada) y `texto: |`, los párrafos que presentan el tema. Salen antes de la lista de fichas, con el título "De qué trata". Mientras no haya `texto`, la app no muestra esa parte. El cuerpo son secciones con `##`.
+
 ## Notas a mano con flechas
 Las reglas de estilo están en `contenido/diseno.md`. El modelo completo es `contenido/fichas/varianzas.md`. Sirven en cualquier parte del texto: secciones, pasos de una demostración, soluciones, guías y capítulos.
 

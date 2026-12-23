@@ -18,7 +18,13 @@ Seis preguntas, en este orden:
 1. **¿Cómo se calculó el error?** "Agrupados por aula (40)". Cuenta los grupos.
 1. **¿Qué cambia de una columna a otra?** Los controles que se agregan. Si el coeficiente se mueve mucho, algo se estaba colando. Revisa también si cambió $N$.
 
-Recién ahí, los asteriscos. Dicen si el valor p baja de cierto umbral. No dicen si el efecto es grande.
+Recién ahí, los asteriscos. Una casilla, por partes:
+:::anota
+$$\n{1}{3.1}\;(\n{2}{1.6})\;\n{3}{*}$$
+1 arriba | el coeficiente, en las unidades de $y$
+2 abajo | su error estándar
+3 arriba | el valor p bajó de un umbral; no dice si es grande
+:::
 
 ## Un ejemplo resuelto
 Nota de matemática, de 0 a 100.
@@ -35,11 +41,18 @@ Nota de matemática, de 0 a 100.
 
 Errores agrupados por aula (40). * p < 0.10, ** p < 0.05, *** p < 0.01. Educación de la madre: la referencia es primaria.
 
-- **El programa,** con controles: 3.1 puntos, con intervalo de $3.1\pm3.2$. Va de casi nada a 6.
+- **El programa,** con controles: 3.1 puntos. El intervalo va de casi nada a 6.
 - **El coeficiente bajó de 4.8 a 3.1,** pero también se perdieron 60 alumnos. No se sabe cuánto es por los controles y cuánto por ellos.
 - **Superior contra secundaria:** $6.0-2.5=3.5$ puntos. Su error no está en la tabla.
 - **54.0** es la nota predicha para un varón, con madre de primaria y sin programa.
 - **R² de 0.11** no es malo. Dice que las notas varían por muchas otras cosas.
+
+El intervalo del programa:
+:::anota
+$$\n{1}{3.1}\pm\n{2}{2\cdot1.6}=3.1\pm3.2$$
+1 arriba | lo que se estimó
+2 abajo | dos errores estándar
+:::
 
 ## Problemas
 ### Una persona concreta
@@ -57,7 +70,13 @@ Faltó la constante.
 Suma la constante y las tres filas.
 :::
 :::solución
-$54.0+3.1+1.2+2.5=60.8$.
+:::anota
+$$\n{1}{54.0}+\n{2}{3.1}+\n{3}{1.2}+\n{4}{2.5}=60.8$$
+1 arriba | la constante
+2 abajo | recibió el programa
+3 arriba | es mujer
+4 abajo | madre con secundaria
+:::
 :::
 ### El intervalo
 En la columna (1), ¿cuál es el límite inferior del intervalo de 95 % del programa? Usa 1.96.
@@ -71,7 +90,12 @@ Restaste un solo error estándar.
 $4.8-1.96\cdot1.9$.
 :::
 :::solución
-$4.8-3.72=1.08$.
+:::anota
+$$\n{1}{4.8}-\n{2}{1.96}\cdot\n{3}{1.9}=1.08$$
+1 arriba | el coeficiente
+2 abajo | para un 95 %
+3 arriba | el número entre paréntesis
+:::
 :::
 
 ## Cuándo no vale
@@ -87,7 +111,11 @@ modelsummary(list(m1, m2), stars = FALSE, statistic = "conf.int",
 ```
 
 ## Para el informe
-"El programa se asocia con 3.1 puntos más en matemática (IC 95 %: −0.1 a 6.3; 940 alumnos en 40 aulas)."
+:::anota
+"El programa {1:se asocia con 3.1 puntos más en matemática} (IC 95 %: −0.1 a 6.3; {2:940 alumnos en 40 aulas})."
+1 arriba | el tamaño, con sus unidades
+2 abajo | las 40 aulas dicen cuánto creerle
+:::
 
 ## Dónde leerlo
 @lohr(11.4) sobre qué preguntarle a una regresión hecha con datos de encuesta.

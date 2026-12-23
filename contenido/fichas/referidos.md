@@ -4,7 +4,12 @@ simbolos: [RDS, "dᵢ"]
 alias: [bola de nieve, muestreo por referidos, RDS, respondent driven sampling, snowball, poblaciones ocultas, población difícil, cupones, semillas, migrantes, población escondida]
 preguntas: ["¿Cómo encuesto a una población sin lista?", "¿La bola de nieve sirve para estimar porcentajes?"]
 respuesta: "Cada entrevistado trae a otros. Los que conocen a más gente aparecen de más, y se corrige pesando por el inverso de sus contactos."
-formula: '\hat p=\frac{\sum_i y_i/d_i}{\sum_i 1/d_i}'
+formula: |
+  $$\hat p=\frac{\sum_i \n{1}{y_i}/\n{2}{d_i}}{\n{3}{\sum_i 1/d_i}}$$
+  1 arriba | 1 si dice que sí, 0 si no
+  2 arriba | sus contactos: quien tiene muchos pesa poco
+  3 abajo | la suma de todos los pesos
+  lee | de todo el peso, qué parte dijo que sí. Quien conoce a mucha gente pesa menos.
 figura: referidos
 confunde:
   - [varias-aulas, "La corrección es la misma. Allá el número de cursos se conoce y las aulas se sortean. Aquí nada de eso está asegurado."]
@@ -26,9 +31,15 @@ Si la cadena camina al azar por la red durante mucho tiempo, la probabilidad de 
 Cinco personas tienen 2, 5, 10, 20 y 3 contactos. Dicen que sí la primera, la segunda y la quinta.
 
 - **Sin ponderar:** 3 de 5, 60 %.
-- **Con $1/d_i$:** los pesos son 0.5, 0.2, 0.1, 0.05 y 0.333. $\dfrac{1.033}{1.183}=87\,\%$.
+- **Con $1/d_i$:** los que tienen pocos contactos pesan más.
 
-Los dos muy conectados contaban de más.
+:::anota
+$$\frac{\n{1}{0.5+0.2+0.333}}{\n{2}{0.5+0.2+0.1+0.05+0.333}}=\frac{1.033}{1.183}=87\,\%$$
+1 arriba | los tres que dicen sí: 1/2, 1/5 y 1/3
+2 abajo | los cinco; quien tiene 20 contactos pesa 0.05
+:::
+
+Los dos muy conectados dijeron que no, y contaban de más.
 
 :::nota Un caso de Lima
 En 2011 se probó con hombres que tienen sexo con hombres y mujeres trans. Con 24 semillas se llegó a 103 personas, la mitad de las cadenas no pasó de una ola y dos cadenas juntaron el 52 % de los casos. Los autores decidieron no aplicar el estimador.
@@ -50,7 +61,12 @@ Ponderaste por los contactos y no por su inverso.
 Los pesos suman $40/4=10$ y $60/12=5$.
 :::
 :::solución
-$\dfrac{10\cdot50+5\cdot20}{15}=40$.
+:::anota
+$$\frac{\n{1}{10}\cdot50+\n{2}{5}\cdot20}{\n{3}{15}}=40$$
+1 arriba | 40 personas entre 4 contactos
+2 arriba | 60 personas entre 12 contactos
+3 abajo | todo el peso
+:::
 :::
 ### ¿Cuántas valen?
 Tienes 300 entrevistas por referidos y el efecto de diseño es 6. ¿Cuántas personas sorteadas valen?
@@ -81,7 +97,11 @@ weighted.mean(y, 1 / d)       # 0.87
 ```
 
 ## Para el informe
-"Se usó muestreo por referidos con 12 semillas y hasta 6 olas. Los porcentajes se ponderaron por el inverso del número de contactos declarado y no deben leerse como una muestra probabilística."
+:::anota
+"Se usó muestreo por referidos con {1:12 semillas y hasta 6 olas}. Los porcentajes se ponderaron por el inverso del número de contactos declarado y {2:no deben leerse como una muestra probabilística}."
+1 arriba | cuánto caminó la cadena
+2 abajo | hay mucho que creer, y se avisa
+:::
 
 ## Dónde leerlo
 - @lohr(14.1) reúne maneras de llegar a poblaciones poco frecuentes.

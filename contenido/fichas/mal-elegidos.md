@@ -4,7 +4,13 @@ simbolos: ["ρ", f]
 alias: [big data, muestra no probabilística, muestra voluntaria, encuesta abierta, encuesta por internet, encuesta en redes, meng, opt-in, conveniencia, data defect correlation, representatividad, paradoja de los datos grandes]
 preguntas: ["¿Diez mil respuestas en redes valen más que mil sorteadas?", "¿Una muestra muy grande compensa que no sea aleatoria?"]
 respuesta: "Una muestra enorme de voluntarios puede valer menos que veinte personas sorteadas. Lo que importa es cuánto se relaciona participar con lo que preguntas."
-formula: '\bar y_{\mathcal R}-\bar y_{\mathcal U}=\rho\cdot\sqrt{\frac{1-f}f}\cdot\sigma'
+formula: |
+  $$\n{1}{\bar y_{\mathcal R}-\bar y_{\mathcal U}}=\n{2}{\rho}\cdot\n{3}{\sqrt{\frac{1-f}f}}\cdot\n{4}{\sigma}$$
+  1 arriba | el error: quienes participan, menos todos
+  2 abajo | cuánto va participar con opinar
+  3 arriba | cuántos faltan por cada uno que participó, en raíz
+  4 abajo | qué tan distinta es la gente
+  lee | el error es la relación entre participar y opinar, por los que faltan, por lo distinta que es la gente.
 figura: mal-elegidos
 calculadora: mal-elegidos
 apuesta:
@@ -17,6 +23,12 @@ confunde:
 ---
 ## Notación
 En las cuatro casas, solo C y D contestan por su cuenta. Gastan 6 y 8.
+:::anota
+$$\n{1}{\bar y}_{\n{2}{\mathcal R}}$$
+1 arriba | la raya: es un promedio
+2 abajo | de quiénes: $\mathcal R$, los que respondieron
+:::
+
 - $R_i$ | **Vale 1 si la persona $i$ participa.** | $0,0,1,1$
 - $f=n/N$ | **Qué parte de la población participa.** | $\tfrac12$
 - $\bar y_{\mathcal R}$ | **El promedio de quienes participan.** | $7$
@@ -32,29 +44,62 @@ La correlación $\rho$ se llama a veces **correlación del defecto de los datos*
 
 ## Teorema
 ### a. El error es un producto
-$$\bar y_{\mathcal R}-\bar y_{\mathcal U}=\rho\cdot\sqrt{\frac{1-f}f}\cdot\sigma$$
+:::anota
+$$\bar y_{\mathcal R}-\bar y_{\mathcal U}=\n{1}{\rho}\cdot\n{2}{\sqrt{\frac{1-f}f}}\cdot\sigma$$
+1 arriba | esto lo controla un sorteo
+2 abajo | esto baja con más respuestas, y despacio
+:::
+
 Es exacto, para cualquier muestra.
 ### b. Lo que logra un sorteo
 En una muestra aleatoria simple,
-$$E(\rho)=0,\qquad E(\rho^2)=\frac1{N-1}$$
+:::anota
+$$\n{1}{E(\rho)=0},\quad\n{2}{E(\rho^2)}=\frac1{\n{3}{N-1}}$$
+1 arriba | en promedio, salir sorteado no va con opinar
+2 abajo | su tamaño típico, al cuadrado
+3 abajo | en un país es enorme: queda casi nada
+:::
+
 ### c. Cuántas valen
-$$n_{\text{ef}}\approx\frac f{1-f}\cdot\frac1{\rho^2}$$
+:::anota
+$$n_{\text{ef}}\approx\n{1}{\frac f{1-f}}\cdot\n{2}{\frac1{\rho^2}}$$
+1 arriba | cuántos participaron por cada uno que no
+2 abajo | el doble de relación divide entre cuatro
+:::
 
 ## Demostración
 ### 1. La covarianza con quien participa
-El promedio de $R_iy_i$ en la población es $\tfrac1N\sum_{\mathcal R}y_i=f\,\bar y_{\mathcal R}$. Entonces
-$$\operatorname{Cov}(R,y)=f\,\bar y_{\mathcal R}-f\,\bar y_{\mathcal U}=f\,(\bar y_{\mathcal R}-\bar y_{\mathcal U})$$
+Multiplicar por $R_i$ borra a quienes no participan. Por eso el promedio de $R_iy_i$ en la población es $\tfrac1N\sum_{\mathcal R}y_i=f\,\bar y_{\mathcal R}$.
+:::anota
+$$\operatorname{Cov}(R,y)=\n{1}{f\,\bar y_{\mathcal R}}-\n{2}{f\,\bar y_{\mathcal U}}=f\,\n{3}{(\bar y_{\mathcal R}-\bar y_{\mathcal U})}$$
+1 arriba | el promedio del producto
+2 abajo | el producto de los promedios
+3 arriba | el error que buscas
+:::
+
 :::usa covarianza
 $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$.
 :::
 ### 2. Pasar a correlación
-$R$ solo vale 0 o 1, y su desviación es $\sqrt{f(1-f)}$. Por definición, $\operatorname{Cov}(R,y)=\rho\,\sqrt{f(1-f)}\;\sigma$. Iguala, divide entre $f$ y usa que $\tfrac{\sqrt{f(1-f)}}f=\sqrt{\tfrac{1-f}f}$. **Queda probado (a).**
+Una covarianza es la correlación por las dos desviaciones:
+:::anota
+$$\n{1}{f\,(\bar y_{\mathcal R}-\bar y_{\mathcal U})}=\rho\,\n{2}{\sqrt{f(1-f)}}\,\sigma$$
+1 arriba | la covarianza del paso 1
+2 abajo | la desviación de una columna de ceros y unos
+:::
+
+Divide entre $f$ y usa que $\tfrac{\sqrt{f(1-f)}}f=\sqrt{\tfrac{1-f}f}$. **Queda probado (a).**
 :::cuenta En las cuatro casas
 $0.894\cdot1\cdot2.236=2$, y $7-5=2$.
 :::
 ### 3. Con un sorteo
 La esperanza del error es cero, así que la de $\rho$ también. Eleva (a) al cuadrado y promedia: a la izquierda queda la varianza que ya conoces, $(1-f)\tfrac{S^2}n$. Como $S^2=\tfrac N{N-1}\sigma^2$ y $n=fN$,
-$$E(\rho^2)\cdot\frac{1-f}f\,\sigma^2=\frac{1-f}f\cdot\frac{\sigma^2}{N-1}$$
+:::anota
+$$E(\rho^2)\cdot\n{1}{\frac{1-f}f\,\sigma^2}=\n{1}{\frac{1-f}f\,\sigma^2}\cdot\n{2}{\frac1{N-1}}$$
+1 arriba | está en los dos lados: se cancela
+2 abajo | lo que queda
+:::
+
 **Queda probado (b).**
 :::usa error-estandar
 La varianza del promedio con sorteo simple.
@@ -63,10 +108,23 @@ La varianza del promedio con sorteo simple.
 Con 25 millones de personas, deja un $\rho$ típico de 0.0002. Ningún voluntariado lo consigue por casualidad.
 :::
 ### 4. Igualar los errores
-Busca el $n$ de un sorteo cuyo error típico al cuadrado, cerca de $\sigma^2/n$, sea igual a $\rho^2\tfrac{1-f}f\sigma^2$. Despeja. **Queda probado (c),** con la aproximación de que $n_{\text{ef}}$ es chico comparado con $N$.
+¿Qué sorteo se equivoca lo mismo?
+:::anota
+$$\n{1}{\frac{\sigma^2}{n_{\text{ef}}}}=\n{2}{\rho^2\,\frac{1-f}f\,\sigma^2}$$
+1 arriba | el error al cuadrado con $n_{\text{ef}}$ sorteados
+2 abajo | el de los voluntarios, también al cuadrado
+:::
+
+Despeja $n_{\text{ef}}$. **Queda probado (c),** con la aproximación de que $n_{\text{ef}}$ es chico comparado con $N$.
 
 ## Un ejemplo resuelto
-Un porcentaje cercano a 50 tiene $\sigma=50$ puntos. La población es de 25 millones.
+Un porcentaje cercano a 50 tiene $\sigma=50$ puntos. La población es de 25 millones. Con 10 000 respuestas y $\rho=0.005$:
+:::anota
+$$\n{1}{0.005}\cdot\n{2}{\sqrt{2499}}\cdot\n{3}{50}\approx12.5$$
+1 arriba | una relación que nadie notaría
+2 abajo | 2499 ausentes por cada respuesta
+3 arriba | la desviación de un porcentaje cerca de 50
+:::
 
 | Respuestas | $\rho$ | Error | Valen por |
 |---|---|---|---|
@@ -97,7 +155,11 @@ Falta el factor de la fracción que participó.
 $f=0.25$ y $\sqrt{0.75/0.25}=1.732$.
 :::
 :::solución
-$0.05\cdot1.732\cdot50=4.33$.
+:::anota
+$$\n{1}{0.05}\cdot\n{2}{\sqrt{\tfrac{0.75}{0.25}}}\cdot50=4.33$$
+1 arriba | la relación entre contestar y estar satisfecho
+2 abajo | tres ausentes por cada uno que contestó
+:::
 :::
 ### Cuántas valen
 En esa misma encuesta, ¿a cuántos alumnos sorteados equivalen las 5000 respuestas?
@@ -164,7 +226,11 @@ n_ef(0.005, c(1e4, 1e5, 1e6), 25e6)       # 16 161 1667
 ```
 
 ## Para el informe
-"Los participantes se inscribieron por su cuenta. Los resultados describen a quienes respondieron, y no se informa margen de error porque no hubo selección aleatoria."
+:::anota
+"Los participantes {1:se inscribieron por su cuenta}. Los resultados describen a quienes respondieron, y no se informa margen de error {2:porque no hubo selección aleatoria}."
+1 arriba | dice cómo llegaron
+2 abajo | la fórmula del margen supone un sorteo
+:::
 
 ## Dónde leerlo
 - @lohr(15.2) compara el error de una muestra elegida sin sorteo con el de una sorteada.

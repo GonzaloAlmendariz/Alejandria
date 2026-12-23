@@ -21,8 +21,21 @@ El problema está adentro del casillero. Se llena con quien está a la mano, ace
 ## Un ejemplo resuelto
 En cada casillero, el 60 % de la gente está en casa de día y el 30 % de ellos trabaja. El 40 % está fuera y de ellos trabaja el 80 %.
 
-- **Valor real:** $0.6\cdot30+0.4\cdot80=50\,\%$.
-- **Con visitas de día,** 9 de cada 10 entrevistas son a quienes están en casa: $0.9\cdot30+0.1\cdot80=35\,\%$.
+**El valor real:**
+:::anota
+$$\n{1}{0.6}\cdot\n{2}{30}+\n{3}{0.4}\cdot\n{4}{80}=50\,\%$$
+1 arriba | los que están en casa
+2 abajo | de ellos, cuántos trabajan
+3 arriba | los que están fuera
+4 abajo | de ellos, cuántos trabajan
+:::
+
+**Con visitas de día:**
+:::anota
+$$\n{1}{0.9}\cdot30+\n{2}{0.1}\cdot80=35\,\%$$
+1 arriba | 9 de cada 10 entrevistas
+2 abajo | los de afuera, casi borrados
+:::
 
 La muestra tiene exactamente las mujeres, los hombres, los jóvenes y los mayores que debía tener. Se equivoca en 15 puntos.
 
@@ -39,7 +52,13 @@ Ese es el real. Todavía hay de más de quienes están en casa.
 $0.7\cdot30+0.3\cdot80$.
 :::
 :::solución
-$21+24=45$. Si en el casillero agregas una cuota por situación laboral, llegas a 50, pero necesitas saber cuántos trabajan, que es lo que querías averiguar.
+:::anota
+$$\n{1}{0.7}\cdot30+\n{2}{0.3}\cdot80=45$$
+1 arriba | más cerca del 0.6 real
+2 abajo | más cerca del 0.4 real
+:::
+
+Si en el casillero agregas una cuota por situación laboral, llegas a 50, pero necesitas saber cuántos trabajan, que es lo que querías averiguar.
 :::
 ### ¿Qué frase es correcta?
 Tu encuesta sorteó 120 manzanas y eligió a las personas con cuotas de sexo y edad.
@@ -72,7 +91,11 @@ d <- calibrate(d, ~sexo + edad, totales)
 ```
 
 ## Para el informe
-"La persona entrevistada en cada vivienda se eligió por cuotas de sexo y edad. El margen de error es referencial y supone selección aleatoria en esa etapa."
+:::anota
+"La persona entrevistada en cada vivienda {1:se eligió por cuotas} de sexo y edad. El margen de error es referencial y {2:supone selección aleatoria en esa etapa}."
+1 arriba | dice que la última etapa no fue un sorteo
+2 abajo | y no la hubo: por eso es solo referencial
+:::
 
 ## Dónde leerlo
 @lohr(15.1) describe las cuotas junto a otras muestras sin sorteo.

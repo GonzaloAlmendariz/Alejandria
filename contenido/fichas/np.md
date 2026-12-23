@@ -4,7 +4,11 @@ simbolos: ["L(θ₁)/L(θ₀)"]
 alias: [lema de neyman-pearson, neyman pearson, prueba más potente, most powerful test, región de rechazo, mejor prueba]
 preguntas: ["¿Cuál es la mejor prueba posible?", "¿Por qué se rechaza en las colas?"]
 respuesta: "La que rechaza donde los datos se explican mucho mejor con la otra hipótesis. Con las mismas falsas alarmas, ninguna detecta más."
-formula: '\frac{L(\theta_1)}{L(\theta_0)}\ge k'
+formula: |
+  $$\frac{\n{1}{L(\theta_1)}}{\n{2}{L(\theta_0)}}\ge\n{3}{k}$$
+  1 arriba | qué tan bien explica los datos la otra hipótesis
+  2 abajo | qué tan bien los explica la primera
+  3 arriba | el corte: desde aquí rechazas
 figura: np
 confunde:
   - [poder, "Allá se calcula cuánto detecta una prueba. Aquí se elige la que más detecta."]
@@ -16,6 +20,14 @@ Hay dos explicaciones, $\theta_0$ y $\theta_1$. Tienes que decidir con qué resu
 
 Tienes un presupuesto de falsas alarmas, por ejemplo 5 %. Como en cualquier compra, conviene empezar por lo que más rinde por cada unidad que cuesta. Esa relación es la **razón de verosimilitud**.
 
+Con 9 síes de 10, si la primera hipótesis es 50 % y la otra, 70 %:
+:::anota
+$$\frac{\n{1}{0.121}}{\n{2}{0.010}}\approx\n{3}{12.4}$$
+1 arriba | cada cuánto sale con 70 %: lo que rinde
+2 abajo | cada cuánto sale con 50 %: lo que cuesta
+3 arriba | veces más creíble con 70 %
+:::
+
 **Lema de Neyman y Pearson.** Rechazar cuando $L(\theta_1)/L(\theta_0)\ge k$ da más poder que cualquier otra regla con las mismas falsas alarmas, o menos.
 
 ## Demostración
@@ -24,7 +36,14 @@ Llama $A$ a la zona del lema y $B$ a otra cualquiera, que no tenga más falsas a
 - **Solo en $B$:** ahí $f_1<k\,f_0$. Al sumar, $P_1(\text{solo }B)\le k\,P_0(\text{solo }B)$.
 
 Como $B$ no tiene más falsas alarmas, $P_0(\text{solo }B)\le P_0(\text{solo }A)$. Entonces
-$$P_1(\text{solo }B)\le k\,P_0(\text{solo }B)\le k\,P_0(\text{solo }A)\le P_1(\text{solo }A)$$
+:::anota
+$$\n{1}{P_1(\text{solo }B)}\le k\,\n{2}{P_0(\text{solo }B)}\le k\,\n{3}{P_0(\text{solo }A)}\le\n{4}{P_1(\text{solo }A)}$$
+1 arriba | lo que detecta $B$ por su cuenta
+2 abajo | lo que le cuesta
+3 arriba | lo que le cuesta a $A$, que gasta igual o más
+4 abajo | lo que detecta $A$ por su cuenta
+lee | con el mismo gasto en falsas alarmas, $A$ detecta igual o más.
+:::
 Al devolver lo que comparten, el poder de $A$ es igual o mayor. **Queda probado.**
 :::usa poder
 El poder es la probabilidad de rechazar cuando la otra hipótesis es cierta.
@@ -46,6 +65,13 @@ Entrevistas a 10 personas. La hipótesis es que 50 % conoce un programa. La otra
 La razón crece con los síes. Por eso se rechaza de arriba hacia abajo.
 - **Con 8 o más:** falsas alarmas de 5.5 % y poder de 38 %.
 - **Con 2 o menos:** las mismas falsas alarmas y un poder de 0.2 %.
+
+:::anota
+$$\n{1}{0.028}+\n{2}{0.121}+\n{3}{0.233}=0.38$$
+1 arriba | 10 síes
+2 abajo | 9 síes
+3 arriba | 8 síes: la suma es el poder
+:::
 
 Con 10 personas, ni la mejor prueba detecta mucho. El lema dice cuál es la mejor, no que sea buena.
 
@@ -73,10 +99,14 @@ Correcto.
 Es una división, no una resta.
 :::
 :::pista
-$0.10/0.02$.
+Lo que rinde entre lo que cuesta.
 :::
 :::solución
-5.
+:::anota
+$$\frac{\n{1}{0.10}}{\n{2}{0.02}}=5$$
+1 arriba | poder que ganas
+2 abajo | falsas alarmas que gastas
+:::
 :::
 ### ¿Una cola o dos?
 La otra hipótesis ya no es 70 %, sino "distinto de 50 %". ¿Hay una prueba que sea la mejor contra todo?

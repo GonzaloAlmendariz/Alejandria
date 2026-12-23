@@ -4,7 +4,11 @@ simbolos: ["x̃"]
 alias: [variable de control, controlar, control estadístico, regresión múltiple, ajustar por, frisch waugh lovell, fwl, manteniendo constante, partialling out, variables dummy, colinealidad, multicolinealidad, vif]
 preguntas: ["¿Qué significa controlar por otra variable?", "¿Qué quiere decir manteniendo lo demás constante?"]
 respuesta: "Controlar es quitarle a x lo que las otras variables ya explican y mirar si lo que sobra se mueve con y."
-formula: '\hat\beta=\frac{\sum\tilde x_iy_i}{\sum\tilde x_i^2}'
+formula: |
+  $$\hat\beta=\frac{\sum\n{1}{\tilde x_i}y_i}{\n{2}{\sum\tilde x_i^2}}$$
+  1 arriba | lo que sobra de $x$ al quitarle el control
+  2 abajo | cuánta diferencia de $x$ queda para comparar
+  lee | la misma pendiente de siempre, hecha solo con lo que el control no explica.
 figura: residuos
 apuesta:
   p: "Agregas el distrito a la regresión de gasto y estudios, y el coeficiente de estudios baja a la mitad. ¿Qué cambió?"
@@ -24,6 +28,12 @@ Cuatro casas, dos en la periferia y dos en el centro.
 | C | 10 | 1 | 28 |
 | D | 14 | 1 | 32 |
 
+:::anota
+$$\n{1}{\tilde x}_{\n{2}{i}}$$
+1 arriba | la onda: ya le quitaste lo que $z$ explica
+2 abajo | de la casa número $i$
+:::
+
 - $y=\hat\alpha+\hat\beta x+\hat\gamma z+e$ | **La regresión con control,** o larga. | $10+1x+8z$
 - $\tilde x_i$ | **El residuo de $x$.** Lo que sobra al predecir $x$ con $z$. | $-2,2,-2,2$
 - $\tilde y_i$ | **El residuo de $y$** al predecirla con $z$. | $-2,2,-2,2$
@@ -36,27 +46,53 @@ Se supone una sola cosa: que $\tilde x$ no sea cero en todos los casos. Si $z$ p
 
 ## Teorema
 ### a. Controlar es usar lo que sobra
-$$\hat\beta=\frac{\sum\tilde x_iy_i}{\sum\tilde x_i^2}=\frac{\sum\tilde x_i\tilde y_i}{\sum\tilde x_i^2}$$
+:::anota
+$$\hat\beta=\frac{\n{1}{\sum\tilde x_iy_i}}{\sum\tilde x_i^2}=\frac{\n{2}{\sum\tilde x_i\tilde y_i}}{\sum\tilde x_i^2}$$
+1 arriba | con limpiar $x$ basta
+2 arriba | limpiar también $y$ da lo mismo
+:::
+
 ### b. Si $z$ son grupos
-$\tilde x_i=x_i-\bar x_{g(i)}$: a cada caso se le resta el promedio de su grupo.
+:::anota
+$$\tilde x_i=x_i-\n{1}{\bar x_{g(i)}}$$
+1 abajo | el promedio de su propio grupo
+:::
 ### c. Cuánta información queda
-$$\sum\tilde x_i^2=(1-R^2_{x\mid z})\sum(x_i-\bar x)^2$$
+:::anota
+$$\n{1}{\sum\tilde x_i^2}=\n{2}{(1-R^2_{x\mid z})}\sum(x_i-\bar x)^2$$
+1 arriba | lo que queda para comparar
+2 abajo | la parte de $x$ que $z$ no explica
+:::
 
 ## Demostración
 ### 1. Cómo son los residuos de cualquier regresión
 Cambia un coeficiente en $t$. Los residuos pasan de $e_i$ a $e_i-tw_i$, donde $w$ es su variable (o puros unos, si es el intercepto). La suma pasa a
-$$\sum e_i^2-2t\sum e_iw_i+t^2\sum w_i^2$$
+:::anota
+$$\sum e_i^2-\n{1}{2t\sum e_iw_i}+\n{2}{t^2\sum w_i^2}$$
+1 arriba | con un $t$ chico, esto baja la suma
+2 abajo | y esto casi no la sube
+:::
+
 Si $\sum e_iw_i$ no fuera cero, un $t$ chico con su mismo signo la bajaría. Como ya era la menor, **$\sum e_iw_i=0$ para cada variable incluida.**
 :::usa recta
 Lo mismo que $\sum e_i=0$ y $\sum e_ix_i=0$ en la recta, ahora con más variables.
 :::
 ### 2. Qué sabemos de lo que sobra
-$\tilde x$ es el residuo de predecir $x$ con $z$. Por el paso 1, $\sum\tilde x_i=0$ y $\sum\tilde x_iz_i=0$. Además $x=\hat x+\tilde x$, donde $\hat x$ se arma solo con unos y $z$. Entonces $\sum\tilde x_i\hat x_i=0$ y
-$$\sum\tilde x_ix_i=\sum\tilde x_i^2$$
+$\tilde x$ es el residuo de predecir $x$ con $z$. Por el paso 1, $\sum\tilde x_i=0$ y $\sum\tilde x_iz_i=0$. Además $x=\hat x+\tilde x$, donde $\hat x$ se arma solo con unos y $z$. Entonces
+:::anota
+$$\sum\tilde x_ix_i=\n{1}{\sum\tilde x_i\hat x_i}+\sum\tilde x_i^2=\sum\tilde x_i^2$$
+1 abajo | cero: $\hat x$ está hecho de unos y $z$
+:::
+
 ### 3. Multiplicar la regresión larga
 Multiplica $y_i=\hat\alpha+\hat\beta x_i+\hat\gamma z_i+e_i$ por $\tilde x_i$ y suma:
-$$\begin{aligned}\sum\tilde x_iy_i&=\hat\alpha\cdot0+\hat\beta\sum\tilde x_i^2\\&\quad+\hat\gamma\cdot0+\sum\tilde x_ie_i\end{aligned}$$
-El último también es cero, porque $\tilde x=x-\hat x$ se arma con unos, $z$ y $x$, y $e$ suma cero con cada una. Despeja $\hat\beta$. Cambiar $y$ por $\tilde y$ no altera nada, pues difieren en algo hecho de unos y $z$. **Queda probado (a).**
+:::anota
+$$\begin{aligned}\sum\tilde x_iy_i&=\n{1}{\hat\alpha\sum\tilde x_i}+\hat\beta\sum\tilde x_ix_i\\[6pt]&\quad+\n{2}{\hat\gamma\sum\tilde x_iz_i+\sum\tilde x_ie_i}\end{aligned}$$
+1 arriba | cero: lo que sobra suma cero
+2 abajo | cero los dos
+:::
+
+Queda $\sum\tilde x_iy_i=\hat\beta\sum\tilde x_i^2$. El de $e$ es cero porque $\tilde x=x-\hat x$ se arma con unos, $z$ y $x$, y $e$ suma cero con cada una. Despeja $\hat\beta$. Cambiar $y$ por $\tilde y$ no altera nada, pues difieren en algo hecho de unos y $z$. **Queda probado (a).**
 :::cuenta Las cuatro casas
 $\sum\tilde xy=-32+40-56+64=16$ y $\sum\tilde x^2=16$. Sale $\hat\beta=1$.
 :::
@@ -72,7 +108,13 @@ $\sum(x-\bar x)^2=16+0+0+16=32$. Quedan 16, la mitad.
 :::
 
 ## Un ejemplo resuelto
-**Sin controlar.** $\bar x=10$. $\sum uy=(-4)(16)+(4)(32)=64$ y $\sum u^2=32$. Pendiente: **2**.
+**Sin controlar.** El promedio de estudios es 10.
+:::anota
+$$\frac{\n{1}{(-4)(16)+(4)(32)}}{\n{2}{16+16}}=\frac{64}{32}=\n{3}{2}$$
+1 arriba | A y D; las otras dos están justo en el promedio
+2 abajo | las dos distancias, al cuadrado
+3 arriba | soles por año, entre todas las casas
+:::
 
 **Controlando la zona.** Resta a cada casa el promedio de su zona. En estudios, los promedios son 8 y 12. En gasto, 18 y 30.
 
@@ -83,7 +125,14 @@ $\sum(x-\bar x)^2=16+0+0+16=32$. Quedan 16, la mitad.
 | C | −2 | −2 |
 | D | 2 | 2 |
 
-Pendiente entre lo que sobra: $16/16=$ **1**. De A a B hay 4 años más y 4 soles más, y de C a D también.
+:::anota
+$$\frac{\n{1}{4+4+4+4}}{\n{2}{4+4+4+4}}=\n{3}{1}$$
+1 arriba | $\tilde x$ por $\tilde y$, casa por casa
+2 abajo | $\tilde x$ al cuadrado
+3 arriba | soles por año, entre casas de la misma zona
+:::
+
+De A a B hay 4 años más y 4 soles más, y de C a D también.
 
 El 2 mezclaba dos cosas: estudiar más y vivir en el centro. Las dos pendientes son ciertas. Responden preguntas distintas.
 
@@ -100,7 +149,12 @@ Esa es sin controlar. El aula que estudia más tiene notas algo menores.
 En las dos aulas, $\tilde x=-2,0,2$.
 :::
 :::solución
-$\sum\tilde xy=(-20+30)+(-16+26)=20$ y $\sum\tilde x^2=16$. Da 1.25.
+:::anota
+$$\frac{\n{1}{(-20+30)}+\n{2}{(-16+26)}}{\n{3}{16}}=1.25$$
+1 arriba | la primera aula
+2 arriba | la segunda aula
+3 abajo | $\tilde x^2$ de los seis alumnos
+:::
 :::
 ### Lo que queda por comparar
 La educación de la madre explica el 80 % de la del hijo en tu base de 1000. ¿A cuántos casos equivale la variación que queda después de controlarla?
@@ -169,7 +223,11 @@ coef(lm(y ~ sobra, casas))["sobra"]      # 1
 ```
 
 ## Para el informe
-"Entre hogares del mismo distrito, cada año adicional de estudios se asocia con 1.1 soles más de gasto diario."
+:::anota
+"{1:Entre hogares del mismo distrito}, cada año adicional de estudios se asocia con {2:1.1 soles más} de gasto diario."
+1 arriba | el control, dicho en palabras
+2 abajo | sin el control eran 1.9
+:::
 
 ## De vuelta a Lohr
 @lohr(11.1) repasa la regresión con sus supuestos habituales. Esta lectura por residuos ayuda a entender qué dice cada coeficiente en @lohr(11.4).

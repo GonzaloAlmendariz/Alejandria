@@ -4,34 +4,66 @@ simbolos: ["∫x f(x)dx"]
 alias: [esperanza continua, varianza continua, media de una densidad, varianza de la uniforme, valor esperado con integral, promedio de una densidad]
 preguntas: ["¿Cómo se calcula el promedio de una densidad?"]
 respuesta: "La misma cuenta de siempre, valor por probabilidad, con una integral en lugar de la suma. Es el punto donde la densidad se equilibra."
-formula: 'E(X)=\int x\,f(x)\,dx'
+formula: |
+  $$\n{1}{E(X)}=\n{2}{\int}\n{3}{x}\,\n{4}{f(x)\,dx}$$
+  1 arriba | el promedio
+  2 abajo | suma de todos los pedacitos
+  3 arriba | el valor
+  4 abajo | la probabilidad de caer en ese pedacito
 figura: esperanza-cont
 confunde:
   - [esperanza, "Es la misma idea. Allá los valores se pueden contar, y aquí llenan un tramo."]
 ---
 ## La idea
-Corta en tramos finos. Cada tramo tiene probabilidad $f(x)\,dx$. Valor por probabilidad, y a sumar:
-$$E(X)=\int x\,f(x)\,dx$$
-$$V(X)=\int(x-\mu)^2f(x)\,dx=E(X^2)-\mu^2$$
+Corta en tramos finos. Cada uno tiene probabilidad $f(x)\,dx$. Valor por probabilidad, y a sumar. Para la varianza, el "valor" es la distancia al centro, al cuadrado:
+:::anota
+$$V(X)=\int\n{1}{(x-\mu)^2}\,\n{2}{f(x)\,dx}=\n{3}{E(X^2)-\mu^2}$$
+1 arriba | qué tan lejos cae del promedio, al cuadrado
+2 abajo | cada cuánto cae ahí
+3 arriba | la forma corta, igual que con sumas
+:::
 
 Todo lo que valía con sumas sigue valiendo: $E(aX+bY)=aE(X)+bE(Y)$ y $V(aX)=a^2V(X)$, porque las integrales también se separan.
 
 **La uniforme entre $a$ y $b$** se usa todo el tiempo:
-$$E(X)=\frac{a+b}2,\qquad V(X)=\frac{(b-a)^2}{12}$$
+:::anota
+$$E(X)=\n{1}{\frac{a+b}2}\qquad V(X)=\frac{\n{2}{(b-a)^2}}{\n{3}{12}}$$
+1 abajo | justo el medio
+2 arriba | el ancho del tramo, al cuadrado
+3 abajo | sale de la integral de abajo
+:::
 
 ## Demostración
 ### La varianza de una uniforme
 Mide desde el centro y llama $w=b-a$. La densidad es $1/w$ entre $-w/2$ y $w/2$. El promedio es 0, por simetría. Entonces
-$$V=\int_{-w/2}^{w/2}\frac{x^2}w\,dx=\frac1w\cdot\frac{2}{3}\Bigl(\frac w2\Bigr)^3=\frac{w^2}{12}$$
+:::anota
+$$V=\int_{\n{1}{-w/2}}^{w/2}\frac{\n{2}{x^2}}w\,dx=\frac1w\cdot\n{3}{\frac23\Bigl(\frac w2\Bigr)^3}=\frac{w^2}{12}$$
+1 abajo | de un borde al otro, con el cero al medio
+2 arriba | la distancia al centro, al cuadrado
+3 abajo | $x^3/3$ en los dos bordes, que suman igual
+:::
 **Queda probado.**
 :::usa pedacitos
 La antiderivada de $x^2$ es $x^3/3$.
 :::
 ### La varianza, en dos pedazos
-$\int(x-\mu)^2f=\int x^2f-2\mu\int xf+\mu^2\int f=E(X^2)-2\mu^2+\mu^2$. **Queda probado.**
+:::anota
+$$V(X)=\int x^2f-2\mu\n{1}{\int xf}+\mu^2\n{2}{\int f}=E(X^2)\n{3}{-2\mu^2+\mu^2}$$
+1 abajo | esto es el promedio, $\mu$
+2 arriba | toda el área: vale 1
+3 abajo | queda $-\mu^2$
+:::
+**Queda probado.**
 
 ## Un ejemplo resuelto
 **Una densidad que crece:** $f(x)=2x$ entre 0 y 1.
+:::anota
+$$E(X)=\int_0^1\n{1}{x}\cdot\n{2}{2x}\,dx=\n{3}{\tfrac23}$$
+1 arriba | el valor
+2 abajo | la altura de la densidad ahí
+3 arriba | pasado el medio: hay más gente a la derecha
+:::
+
 1. $E(X)=\int_0^12x^2\,dx=\tfrac23$.
 1. $E(X^2)=\int_0^12x^3\,dx=\tfrac12$.
 1. $V(X)=\tfrac12-\tfrac49=\tfrac1{18}=0.056$.
@@ -72,7 +104,11 @@ Ese es el promedio.
 $15/\sqrt{12}$.
 :::
 :::solución
-4.33 minutos.
+:::anota
+$$\frac{\n{1}{15}}{\n{2}{\sqrt{12}}}=4.33$$
+1 arriba | la espera va de 0 a 15 minutos
+2 abajo | la raíz del 12 de la uniforme
+:::
 :::
 
 ## Cuándo no vale

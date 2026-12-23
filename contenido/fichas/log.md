@@ -4,7 +4,12 @@ simbolos: [ln, log, e]
 alias: [logaritmo, logaritmo natural, exponencial, elasticidad, log-log, semilogarítmica, cambio porcentual, puntos logarítmicos, ln del ingreso, media geométrica, transformación logarítmica]
 preguntas: ["¿Cómo leo un coeficiente si y está en logaritmo?", "¿Por qué se usa el logaritmo del ingreso?"]
 respuesta: "El logaritmo convierte multiplicar en sumar. Un coeficiente chico sobre ln(y) se lee como un cambio en porcentaje."
-formula: '\%\Delta y=100\,(e^{\,b}-1)\approx100\,b'
+formula: |
+  $$\%\Delta y=100\,(\n{1}{e^{\,b}}-\n{2}{1})\approx\n{3}{100\,b}$$
+  1 arriba | por cuánto se multiplica $y$
+  2 abajo | quitas lo que ya tenías
+  3 arriba | el atajo, si $b$ es chico
+  lee | el porcentaje de cambio es lo que se multiplica, menos uno, por cien.
 figura: logaritmo
 calculadora: log
 confunde:
@@ -12,9 +17,21 @@ confunde:
 ---
 ## La idea
 $\ln y$ es el número al que hay que elevar $e\approx2.718$ para obtener $y$. Lo que lo hace útil es una sola propiedad:
-$$\ln(ab)=\ln a+\ln b$$
 
-Pasar de 1000 a 1100 y de 5000 a 5500 son dos subidas del 10 %. En soles son 100 y 500. En logaritmos son lo mismo: $\ln1.1=0.095$ en los dos casos. **El logaritmo mide distancias en proporción.** Con ingresos suele ser lo que interesa, y además recoge la cola larga de los más ricos.
+:::anota
+$$\ln(\n{1}{ab})=\n{2}{\ln a+\ln b}$$
+1 arriba | multiplicar adentro
+2 abajo | es sumar afuera
+:::
+
+:::anota
+$$\n{1}{\ln\frac{1100}{1000}}=\n{2}{\ln\frac{5500}{5000}}=\n{3}{0.095}$$
+1 arriba | 100 soles más
+2 abajo | 500 soles más
+3 arriba | el mismo paso: 10 % en los dos casos
+:::
+
+**El logaritmo mide distancias en proporción.** Con ingresos suele ser lo que interesa, y además recoge la cola larga de los más ricos.
 
 **De dónde sale la lectura.** Si $\ln y=a+bx$, al subir $x$ en 1 el logaritmo sube $b$. Entonces $y$ se multiplica por $e^b$, y el cambio en porcentaje es exactamente $100(e^b-1)$. Con $b$ chico, $e^b\approx1+b$, y basta leer $100b$.
 
@@ -29,8 +46,15 @@ Pasar de 1000 a 1100 y de 5000 a 5500 son dos subidas del 10 %. En soles son 100
 En una regresión del logaritmo del ingreso, tener empleo formal lleva un coeficiente de 0.40 y un año más de estudios, 0.08.
 
 - **Estudios:** $e^{0.08}-1=8.3\,\%$. Leer "8 %" está bien.
-- **Empleo formal:** $e^{0.40}-1=49\,\%$. Leer "40 %" ya no.
+- **Empleo formal:** leer "40 %" ya no. Es 49 %.
 - **Al revés,** perder el empleo formal: $e^{-0.40}-1=-33\,\%$. No es simétrico, porque el porcentaje se toma sobre otra base.
+
+:::anota
+$$\n{1}{e^{0.40}}-1=1.49-\n{2}{1}=\n{3}{49\,\%}$$
+1 arriba | con empleo formal, el ingreso se multiplica por esto
+2 abajo | el ingreso que ya había
+3 arriba | lo que se agrega
+:::
 
 ## Problemas
 ### Un coeficiente grande
@@ -65,7 +89,13 @@ Los dos están en logaritmo: el 0.6 se aplica al 10 %.
 Aproximado, $0.6\cdot10$. Exacto, $1.1^{0.6}$.
 :::
 :::solución
-$1.1^{0.6}=1.0589$: 5.9 %.
+:::anota
+$$\n{1}{1.1}^{\n{2}{0.6}}=1.0589$$
+1 abajo | el ingreso sube 10 %
+2 arriba | la elasticidad
+:::
+
+Sube 5.9 %.
 :::
 
 ## Cuándo no vale
@@ -82,7 +112,11 @@ lm(log(ingreso) ~ estudios + formal, base)
 ```
 
 ## Para el informe
-"Tener empleo formal se asocia con un ingreso 49 % mayor (coeficiente de 0.40 sobre el logaritmo del ingreso)."
+:::anota
+"Tener empleo formal se asocia con {1:un ingreso 49 % mayor} ({2:coeficiente de 0.40} sobre el logaritmo del ingreso)."
+1 arriba | ya traducido
+2 abajo | para quien quiera rehacer la cuenta
+:::
 
 ## Dónde leerlo
 @lohr(11.5) usa el logaritmo de otra manera, con respuestas de sí o no.
