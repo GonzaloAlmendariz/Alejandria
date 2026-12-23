@@ -1,0 +1,186 @@
+---
+en: selection bias
+simbolos: []
+alias: [sesgo de selección, autoselección, selección, confusión, grupos no comparables, self-selection]
+preguntas: ["¿El programa funcionó o ya eran mejores alumnos?", "Los que participaron están peor, ¿entonces no sirve?"]
+respuesta: "Es la distancia que ya había entre quienes entraron al programa y quienes no, y que se confunde con el efecto."
+formula: '\underbrace{\text{lo que ves}}_{\text{diferencia}}=\underbrace{\tau_T}_{\text{efecto}}+\underbrace{E[Y(0)\mid T=1]-E[Y(0)\mid T=0]}_{\text{sesgo}}'
+figura: sesgo
+ejercicios: [c04-sesgo-14]
+apuesta:
+  p: "Un programa suma 3 soles a cada hogar y se entrega a los 450 más pobres de La Ciudad. ¿Qué ves si los comparas con los otros 450?"
+  o: [Que gastan mucho menos, Que gastan 3 soles más, Que gastan un poco más]
+  x: "Ves unos 12 soles menos. Los 3 del programa están ahí, tapados por los 15 que ya los separaban."
+confunde:
+  - [contrafactual, "El contrafactual es el dato que falta. El sesgo es lo que te equivocas al reemplazarlo."]
+  - [no-responde, "En una encuesta también hay selección: quién contesta. La cuenta se parece y el problema es otro."]
+---
+## Notación
+- $E[Y\mid T=1]$ | **Lo que se ve en quienes recibieron.** | A y B: $5.5$
+- $E[Y\mid T=0]$ | **Lo que se ve en los demás.** | C y D: $7$
+- $E[Y(0)\mid T=1]$ | **Lo que habrían tenido los que recibieron, sin el programa.** No se ve. | $3$
+- $\tau_T$ | **El efecto en quienes recibieron.** | $2.5$
+- $\tau_C$ | **El efecto que habría tenido en los demás.** Tampoco se ve. | $0.5$
+- $p$ | **La parte que recibió.** | $\tfrac12$
+
+## Definición y supuestos
+El **sesgo de selección** es la diferencia entre los dos grupos en un mundo donde nadie recibió el programa:
+$$E[Y(0)\mid T=1]-E[Y(0)\mid T=0]$$
+Aparece porque alguien decidió quién entraba: la persona, un funcionario o una regla. Si esa decisión tiene que ver con el resultado, los grupos ya eran distintos.
+
+Lo que sigue no supone nada sobre cómo se eligió. Vale siempre, y por eso sirve para ver qué falta.
+:::cuenta En las cuatro casas
+Si reciben A y B, sin programa ellas gastarían 3 y las otras 7. El sesgo es $-4$.
+:::
+
+## Teorema
+### a. Efecto en quienes recibieron
+$$\begin{aligned}&E[Y\mid T=1]-E[Y\mid T=0]\\&\quad=\tau_T+\text{sesgo}\end{aligned}$$
+### b. Efecto en todos
+$$\text{lo que ves}=\tau+\text{sesgo}+(1-p)(\tau_T-\tau_C)$$
+### c. Cuándo desaparece
+Si $T$ es independiente de $Y(0)$ y de $Y(1)$, lo que ves es $\tau$.
+
+## Demostración
+### 1. Sumar y restar lo que falta
+En quienes recibieron, $Y=Y(1)$. En los demás, $Y=Y(0)$. Suma y resta $E[Y(0)\mid T=1]$:
+$$\begin{aligned}&E[Y(1)\mid T=1]-E[Y(0)\mid T=0]\\[6pt]&\quad=E[Y(1)\mid T=1]-E[Y(0)\mid T=1]\\[4pt]&\qquad+E[Y(0)\mid T=1]-E[Y(0)\mid T=0]\end{aligned}$$
+La primera línea del resultado es $\tau_T$ y la segunda, el sesgo. **Queda probado (a).** El número que se sumó y se restó es justo el contrafactual.
+:::usa contrafactual
+Qué se observa en cada grupo.
+:::
+:::cuenta En las cuatro casas
+$$5.5-7=2.5+(-4)=-1.5$$
+:::
+### 2. Pasar al efecto en todos
+Como $\tau=p\,\tau_T+(1-p)\,\tau_C$, el efecto en quienes recibieron se puede escribir así:
+$$\tau_T=\tau+(1-p)(\tau_T-\tau_C)$$
+Se pone en (a). **Queda probado (b).** Hay dos maneras de equivocarse sobre el efecto en todos: que los grupos fueran distintos desde antes, o que el programa le sirva más a quienes entraron.
+:::usa promedio-grupo
+Un promedio partido en dos grupos.
+:::
+:::cuenta En las cuatro casas
+$$1.5-4+\tfrac12(2.5-0.5)=-1.5$$
+:::
+### 3. Si la elección no tiene que ver
+Si $T$ es independiente de $Y(0)$, su promedio es el mismo en los dos grupos y el sesgo vale cero. Si además lo es de $Y(1)$, el efecto promedio también es el mismo: $\tau_T=\tau_C$. Los dos términos que sobran en (b) desaparecen. **Queda probado (c).** Un sorteo es la manera de garantizar esa independencia.
+:::usa independencia
+Si son independientes, condicionar no cambia el promedio.
+:::
+:::cuenta En las cuatro casas
+Con A y D, el sesgo es $5-5=0$ y ves $6.5-5=1.5$. Fue suerte: un sorteo no garantiza cero cada vez, sino en promedio.
+:::
+
+## Comprobarlo a mano
+Hay seis maneras de entregar el programa a dos casas. Tapa las dos últimas columnas y calcúlalas.
+
+| Reciben | Lo que ves | Efecto en ellas | Sesgo |
+|:--|--:|--:|--:|
+| A y B | −1.5 | 2.5 | −4 |
+| A y C | 0 | 2 | −2 |
+| A y D | 1.5 | 1.5 | 0 |
+| B y C | 1.5 | 1.5 | 0 |
+| B y D | 3 | 1 | 2 |
+| C y D | 4.5 | 0.5 | 4 |
+
+En la primera fila el programa ayudó a las dos y parece que las perjudicó. En la última casi no hizo nada y parece un éxito. Pero la columna de lo que ves promedia 1.5, el efecto real. De ahí sale la ficha siguiente.
+
+## Un ejemplo resuelto
+Una capacitación laboral atrae a gente con más ganas de trabajar. Sin ella, el 50 % de los inscritos tendría empleo, contra el 40 % de los no inscritos. Un año después trabaja el 58 % de los inscritos y el 40 % de los demás.
+
+**Lo que ves:** $58-40=18$ puntos.
+
+**El efecto en los inscritos:** $58-50=8$ puntos.
+
+**El sesgo:** $50-40=10$ puntos. Más de la mitad de la diferencia ya estaba ahí.
+
+:::nota El dato que no tendrías
+En la vida real nadie te da el 50 %. Todo el trabajo de una evaluación consiste en encontrar una forma creíble de reemplazarlo.
+:::
+
+## Problemas
+### Efecto y sesgo al revés
+Una beca se da a los mejores alumnos. Los becados promedian 16 y los demás, 12. Un registro permite calcular que, sin la beca, los becados habrían sacado 15.5. ¿Cuánto vale el sesgo?
+:::respuesta 3.5
+Correcto. De los 4 puntos, solo 0.5 son de la beca.
+:::
+:::si 0.5
+Ese es el efecto en los becados.
+:::
+:::si 4
+Esa es la diferencia completa.
+:::
+:::pista
+Compara a los dos grupos en un mundo sin beca.
+:::
+:::solución
+$15.5-12=3.5$.
+:::
+### Hacia dónde se tuerce
+Un comedor popular se instala en las zonas con más hambre. Comparas la desnutrición de esas zonas con la de las demás. ¿Hacia dónde te equivocas?
+:::opciones
+- El comedor parece peor de lo que es :: Correcto. Esas zonas ya tenían más desnutrición, y eso se le carga al comedor.
+- El comedor parece mejor de lo que es :: Eso pasaría si lo hubieran puesto donde había menos hambre.
+- No hay error si las zonas son muchas :: Con más zonas el error se mide con más precisión, pero sigue ahí.
+:::
+:::pista
+¿Cómo estaban esas zonas antes del comedor?
+:::
+:::solución
+El sesgo es positivo en desnutrición, así que el comedor puede ayudar mucho y parecer dañino. Es lo habitual en los programas sociales bien enfocados.
+:::
+### ¿Controlar lo arregla?
+Dentro de cada nivel de ingreso, entrar al programa no depende de $Y(0)$ ni de $Y(1)$. Demuestra que comparar dentro de cada nivel y promediar las diferencias con el peso de cada nivel en la población da $\tau$.
+:::pista
+Aplica (c) dentro de cada nivel y después la esperanza total.
+:::
+:::solución
+Sea $X$ el nivel. Por (c), dentro de $X=x$ la diferencia que ves es $\tau(x)=E[Y(1)-Y(0)\mid X=x]$. Entonces
+$$\sum_xP(X=x)\,\tau(x)=E\bigl[E(Y(1)-Y(0)\mid X)\bigr]=\tau$$
+Hace falta que en cada nivel haya gente con programa y gente sin él. Y todo depende de la primera frase del enunciado, que los datos no pueden confirmar: siempre puede faltar una variable.
+:::
+### Un efecto igual para todos no basta
+Todas las casas ganan 2 soles con el programa y lo reciben A y B. ¿Qué diferencia ves?
+:::respuesta -2
+Correcto. El sesgo sigue siendo −4: depende de quién entra, no de cuánto ayuda.
+:::
+:::si 2
+Ese es el efecto. Falta el sesgo.
+:::
+:::si -4
+Ese es solo el sesgo.
+:::
+:::pista
+Sin programa gastan 2, 4, 6 y 8.
+:::
+:::solución
+A y B pasan a 4 y 6, que promedian 5. C y D promedian 7. La diferencia es $-2=2-4$.
+:::
+
+## Cuándo no vale
+- **La descomposición vale siempre, pero no se puede calcular.** Uno de sus números no se observa nunca.
+- **Que los grupos se parezcan en edad e ingreso no prueba que se parezcan en todo.** Las ganas o el apoyo de la familia casi nunca se miden.
+- **Quitar gente también selecciona.** Analizar solo a quienes terminaron el programa crea un sesgo nuevo.
+
+## En R
+```r
+y0 <- c(2, 4, 6, 8); y1 <- c(5, 6, 7, 8)
+t  <- c(1, 1, 0, 0)
+y  <- ifelse(t == 1, y1, y0)
+mean(y[t == 1]) - mean(y[t == 0])     # -1.5, lo que ves
+mean((y1 - y0)[t == 1])               #  2.5, el efecto en ellas
+mean(y0[t == 1]) - mean(y0[t == 0])   # -4, el sesgo
+```
+
+## Para el informe
+"Los participantes eran más pobres que los no participantes antes del programa. La diferencia simple entre ambos no se interpreta como su efecto."
+
+## Dónde leerlo
+- La evaluación de impacto en la práctica, capítulo 3, sobre las comparaciones que engañan.
+- Angrist y Pischke, <i lang="en">Mastering 'Metrics</i>, capítulo 1.
+
+## Explícalo sin mirar
+1. Qué número se suma y se resta en la demostración, y por qué.
+1. Un programa que funciona y parece dañino.
+1. Por qué una muestra enorme no reduce este sesgo.
+1. Qué tendría que ser cierto para que controlar por ingreso lo arregle.
