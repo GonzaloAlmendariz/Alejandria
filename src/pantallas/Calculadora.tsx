@@ -129,6 +129,25 @@ export const CUENTAS: Record<string, Cuenta> = {
     const q = (Math.abs(e) - 1.96 * s) / d;
     return q <= 0 ? { valor: "0", dice: "Ya con tendencias paralelas el intervalo contiene el cero." } : { valor: num(q), dice: "Es el valor de quiebre: cuántas veces el peor salto previo tendría que torcerse la tendencia para que el intervalo toque el cero." };
   } },
+  rd: { campos: [["a", "Recta de quienes reciben, en el corte", "19.0"], ["e", "Su error", "0.8"], ["b", "Recta de quienes no, en el corte", "16.5"], ["f", "Su error", "0.9"]], hace: ({ a, e, b, f }) => {
+    if (!(e >= 0 && f >= 0 && e + f > 0)) return "Los errores no pueden ser negativos.";
+    const d = a - b, s = Math.sqrt(e * e + f * f);
+    return { valor: num(d), dice: `Es el efecto en el corte. Intervalo de 95 %: de ${num(d - 1.96 * s)} a ${num(d + 1.96 * s)}.` };
+  } },
+  filtraciones: { campos: [["y", "Salto en el resultado", "40"], ["a", "Participan bajo el corte, en %", "15"], ["b", "Participan sobre el corte, en %", "65"]], hace: ({ y, a, b }) => a === b ? "Si la participación no salta, no se puede dividir." : { valor: num((100 * y) / (b - a)), dice: `Es el efecto de participar en quienes entraron por cruzar la raya, que son ${num(Math.abs(b - a))} de cada 100.` } },
+  iv: { campos: [["y", "Resultado con empujón", "1060"], ["x", "Resultado sin empujón", "1000"], ["d", "Participan con empujón, en %", "60"], ["c", "Participan sin empujón, en %", "20"]], hace: ({ y, x, d, c }) => {
+    const p = (d - c) / 100;
+    return p === 0 ? "El empujón no movió a nadie: no hay instrumento." : { valor: num((y - x) / p), dice: `El empujón cambia el resultado en ${num(y - x)} y la participación en ${num(p)}. Si por otra puerta sumara 1, el cociente se equivocaría en ${num(1 / Math.abs(p))}.` };
+  } },
+  debil: { campos: [["p", "Primera etapa", "0.08"], ["e", "Su error estándar", "0.025"]], hace: ({ p, e }) => {
+    if (!(e > 0)) return "El error debe ser mayor que cero.";
+    const f = (p / e) ** 2;
+    return { valor: num(f), dice: `Es el F de la primera etapa. ${f < 10 ? "El instrumento es débil: usa Anderson-Rubin." : f < 104.7 ? "Pasa de 10, y el intervalo con 1.96 todavía es demasiado angosto. Usa Anderson-Rubin." : "Es bastante fuerte para el intervalo habitual."}` };
+  } },
+  emparejar: { campos: [["a", "Efecto en el grupo 1", "2"], ["n", "Participantes", "80"], ["m", "No participantes", "20"], ["b", "Efecto en el grupo 2", "4"], ["k", "Participantes", "20"], ["l", "No participantes", "80"]], hace: ({ a, n, m, b, k, l }) => {
+    if (!(n > 0 && m > 0 && k > 0 && l > 0)) return "En cada grupo hacen falta participantes y no participantes. Si no, no hay traslape.";
+    return { valor: num((a * n + b * k) / (n + k)), dice: `Es el efecto en los que participaron. En todos, el promedio es ${num((a * (n + m) + b * (k + l)) / (n + m + k + l))}. Un participante del grupo 1 pesa ${num((n + m) / n)}, y uno del grupo 2, ${num((k + l) / k)}.` };
+  } },
   desiguales: { campos: [["a", "Entrevistas del grupo 1", "70"], ["v", "Peso de cada una", "3.21"], ["b", "Entrevistas del grupo 2", "30"], ["w", "Peso de cada una", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
     const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);

@@ -1,0 +1,79 @@
+---
+en: geographic regression discontinuity, spatial autocorrelation
+simbolos: []
+alias: [mita, melissa dell, discontinuidad geográfica, frontera, geographic discontinuity, correlación espacial, autocorrelación espacial, conley, efectos persistentes, historia económica, potosí, huancavelica]
+preguntas: ["¿Se puede usar una frontera como corte?", "¿Qué encontró Dell sobre la mita?"]
+respuesta: "Una frontera antigua sirve de corte: compara pueblos a cada lado. Pero los vecinos se parecen, y eso agranda el error."
+figura: mita
+confunde:
+  - [rd, "Allá la distancia al corte es un puntaje. Aquí es un mapa, con dos dimensiones y vecinos parecidos."]
+  - [agrupados, "Los pueblos cercanos son como alumnos de un aula sin paredes: no se sabe dónde termina el grupo."]
+---
+## La idea
+Entre 1573 y 1812, ciertas comunidades del sur andino tuvieron que mandar a parte de sus hombres a las minas de Potosí y Huancavelica. Otras, al otro lado de una línea, no. Melissa Dell (2010) comparó hoy a los hogares cerca de esa línea.
+
+**Es una discontinuidad en un mapa.** A pocos kilómetros, el clima, la altura y la lengua casi no cambian. La obligación, sí. Encontró dentro un consumo cerca de 25 % menor y más desnutrición crónica en niños, unos 6 puntos.
+
+**Hay que creer** que la línea no separaba lugares que ya eran distintos, y que la gente no se cambió de lado. Dell lo revisa con altura, pendiente e impuestos de la época.
+
+**Dónde está la discusión.** Los pueblos cercanos se parecen por mil razones que no son la mita. Cuando las observaciones vecinas se parecen, valen por menos, igual que los alumnos de un aula. Conley y Kelly rehicieron 30 estudios de este tipo tomando eso en cuenta. En el de la mita, el valor p pasa de 0.001 a entre 0.06 y 0.19, según en cuántos grupos se divida el mapa. Un trabajo posterior, aún sin publicar cuando se leyó, encuentra efectos mayores.
+
+Lo honesto es contarlo así: una idea brillante, una evidencia que se está discutiendo y un mecanismo plausible.
+
+## Un ejemplo resuelto
+Tienes 200 pueblos, 100 a cada lado, y una diferencia de 0.30 desviaciones en consumo.
+
+- **Como si fueran independientes:** error de $\sqrt{\tfrac2{100}}=0.141$. El cociente es 2.1, con p de 0.03.
+- **Si cada 10 pueblos vecinos se parecen** con correlación de 0.3: el factor es $1+9\cdot0.3=3.7$. El error sube a $0.141\cdot1.92=0.272$. El cociente es 1.1.
+
+La diferencia de 0.30 no se movió. Los 200 pueblos valen por 54.
+
+## Problemas
+### Con menos parecido
+En el mismo caso, la correlación entre vecinos es 0.1. ¿Cuánto vale el error estándar?
+:::respuesta 0.195 0.003
+Correcto. El cociente queda en 1.5.
+:::
+:::si 0.141
+Ese es sin tomar en cuenta a los vecinos.
+:::
+:::pista
+El factor de la varianza es $1+9\cdot0.1$.
+:::
+:::solución
+$0.141\cdot\sqrt{1.9}=0.195$.
+:::
+### Otra frontera
+Quieres comparar escuelas a los dos lados del límite entre dos regiones. ¿Qué objeción es más seria?
+:::opciones
+- En ese límite cambian muchas políticas a la vez :: Correcto. El escalón sería la suma de todas.
+- Hay pocas escuelas pegadas al límite :: Es un problema de precisión, que se puede resolver con más ancho.
+- Las regiones tienen tamaños distintos :: No afecta a quienes están cerca del límite.
+:::
+:::pista
+¿Qué más cambia en la raya?
+:::
+:::solución
+La primera.
+:::
+
+## Cuándo no vale
+- **La distancia sola no basta.** Dos pueblos a 5 km de la línea pueden estar a 300 km entre sí. Se comparan los que están frente a frente.
+- **Persistencia no es mecanismo.** Que haya una diferencia hoy no dice por qué camino llegó.
+- **Un mapa con patrón suave** cruza cualquier línea que dibujes con alguna diferencia. Prueba con líneas falsas.
+
+## En R
+```r
+library(fixest)                                     # errores que decaen con la distancia
+feols(consumo ~ mita + altura + pendiente, data = base,
+      vcov = conley(50, distance = "spherical"))
+
+0.141 * sqrt(1 + 9 * c(0.1, 0.3))                   # 0.19 0.27
+```
+
+## Para el informe
+"Se comparó a comunidades a menos de 50 km de la frontera. Los errores estándar toman en cuenta la correlación entre comunidades cercanas, y se muestran con tres distancias."
+
+## Dónde leerlo
+- Dell (2010), <a href="https://econometricsociety.org/publications/econometrica/2010/11/01/persistent-effects-perus-mining" target="_blank" rel="noreferrer">The Persistent Effects of Peru's Mining Mita</a>.
+- Conley y Kelly, <a href="https://www.ucd.ie/economics/t4media/WP2024_17.pdf" target="_blank" rel="noreferrer">sobre los errores estándar de los estudios de persistencia</a>. Los dos en inglés.
