@@ -35,6 +35,11 @@ async function mide(p) {
     for (const t of document.querySelectorAll(".lienzo text")) { const c = t.getBoundingClientRect(), s = t.ownerSVGElement.getBoundingClientRect(); if (c.width && (c.left < s.left - 6 || c.right > s.right + 6)) fuera.push(`letrero cortado en la figura: ${t.textContent}`); }
     if (ancho > 900) for (const h of document.querySelectorAll(".ec, .ec .katex-display, .ec .katex")) if (h.scrollWidth > h.clientWidth + 3) fuera.push(`fórmula cortada: ${h.textContent.slice(0, 40)}`);
     for (const h of document.querySelectorAll(".nota dt")) { const d = h.getBoundingClientRect(); for (const b of h.querySelectorAll(".katex-html .base")) if (b.getBoundingClientRect().right > d.right + 9) { fuera.push(`símbolo encimado: ${h.textContent.slice(0, 30)}`); break; } }
+    for (const f of document.querySelectorAll("nota-formula.flechas")) {
+      const m = f.getBoundingClientRect(), l = [...f.querySelectorAll(".anota-notas>li,.anota-lee,.anota-ec>*")].map((e) => [e, e.getBoundingClientRect()]).filter(([, c]) => c.width);
+      if (!m.width) continue;
+      l.forEach(([e, c], i) => { if (c.left < m.left - 3 || c.right > m.right + 3) fuera.push(`nota fuera de su sitio: ${e.textContent.slice(0, 40)}`); for (const [g, d] of l.slice(i + 1)) if (c.left < d.right - 2 && d.left < c.right - 2 && c.top < d.bottom - 4 && d.top < c.bottom - 4) fuera.push(`dos notas se pisan: ${e.textContent.slice(0, 30)} / ${g.textContent.slice(0, 30)}`); });
+    }
     for (const h of document.querySelectorAll(".katex-error")) fuera.push(`fórmula rota: ${h.textContent}`);
     return fuera;
   });
@@ -76,7 +81,7 @@ try {
     await p.getByText("Empezar la mezcla").click(); await p.waitForSelector("#mezcla .pro > li"); await mide(p);
     if (!/^Problema 1 de [3-6]$/.test(await p.locator("#mezcla p.menor").first().innerText())) falla(p.donde, "la mezcla salió corta");
   });
-  if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });
+  if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });
   // El laboratorio se juega entero: mandos, apuesta, revelar, explicar y el gemelo.
   if (!solo || solo === "laboratorio") {
     trabajos.push(async (p) => { await abre(p, "/laboratorio", "[data-figura] .ciudad"); await mueve(p); await mide(p); });

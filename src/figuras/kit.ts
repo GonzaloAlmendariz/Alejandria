@@ -34,6 +34,19 @@ export function flecha(p: P2, q: P2, color: string, w = 6) {
   return lin(p, [q[0] - u[0] * h * 0.9, q[1] - u[1] * h * 0.9], color, w) + pol([q, [m[0] - u[1] * a, m[1] + u[0] * a], [m[0] + u[1] * a, m[1] - u[0] * a]], color);
 }
 
+/** Flecha de cuaderno: un arco con la punta abierta. `curva` es cuánto se dobla y hacia qué lado, o el punto hacia el que tira. */
+export function flechita(p: P2, q: P2, curva: number | P2 = 0.18, color = "currentColor") {
+  const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, c: P2 = typeof curva !== "number" ? [curva[0], curva[1]] : [(p[0] + q[0]) / 2 - dy * curva, (p[1] + q[1]) / 2 + dx * curva], a = Math.atan2(q[1] - c[1], q[0] - c[0]), k = Math.min(11, L * 0.4);
+  const ala = (g: number) => `${r1(q[0] - k * Math.cos(a + g))} ${r1(q[1] - k * Math.sin(a + g))}`;
+  return `<path class="flechita" d="M${r1(p[0])} ${r1(p[1])}Q${r1(c[0])} ${r1(c[1])} ${r1(q[0])} ${r1(q[1])}M${ala(0.5)}L${r1(q[0])} ${r1(q[1])}L${ala(-0.42)}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+/** Una nota a mano con su flecha. `p` es donde empieza el texto; `debajo`, si la flecha sale hacia arriba. */
+export function apunta(p: P2, q: P2, lineas: string[], o: { a?: "start" | "middle" | "end"; curva?: number; debajo?: boolean; color?: string; t?: number } = {}) {
+  const { a = "middle", debajo = false, color = "currentColor", t = 17 } = o, alto = t * 1.25, largo = Math.max(...lineas.map((l) => l.length)) * t * 0.52, cx = a === "middle" ? p[0] : a === "start" ? p[0] + Math.min(largo * 0.4, 60) : p[0] - Math.min(largo * 0.4, 60);
+  const letras = lineas.map((l, i) => `<text class="mano" x="${r1(p[0])}" y="${r1(p[1] + i * alto)}" text-anchor="${a}" font-size="${t}" fill="${color}">${l}</text>`).join("");
+  return letras + flechita([cx, debajo ? p[1] - t - 2 : p[1] + (lineas.length - 1) * alto + 7], q, o.curva ?? (cx < q[0] ? -0.16 : 0.16), color);
+}
+
 export function el<K extends keyof HTMLElementTagNameMap>(etiqueta: K, clase = "", dentro: string | Node[] = "", padre?: HTMLElement) {
   const e = document.createElement(etiqueta);
   if (clase) e.className = clase;

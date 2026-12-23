@@ -24,6 +24,9 @@ App personal de Gonzalo para aprender estadística, muestreo y evaluación de im
 - Contraste AA de día y de noche. Todo se puede usar con teclado y respeta "reducir movimiento".
 - Las figuras acompañan a la teoría, no la reemplazan. Cada una dice en una frase qué está pasando.
 
+## Anotaciones
+Quien lee no conoce la notación matemática. Cada sección de una ficha con una fórmula o un cálculo lleva notas a mano con flechas. Las reglas están en `contenido/diseno.md` (en la app, `#/diseno`), cómo escribirlas en `docs/formato.md`, y el modelo es `contenido/fichas/varianzas.md`.
+
 ## Dónde está cada cosa
 - `contenido/temario.txt`: las fichas, su capítulo, su clase y qué necesitan. Única fuente del título y del orden.
 - `contenido/fichas/<id>.md`, `contenido/capitulos/NN.md`, `contenido/guias/<id>.md`, `contenido/historias/<id>.md`, `contenido/laboratorio/<id>.md`. El formato está en `docs/formato.md`.

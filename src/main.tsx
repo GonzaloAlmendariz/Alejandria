@@ -2,15 +2,19 @@ import "@fontsource-variable/newsreader/opsz.css";
 import "@fontsource-variable/newsreader/opsz-italic.css";
 import "@fontsource-variable/schibsted-grotesk/index.css";
 import "katex/dist/katex.min.css";
+import "@fontsource/architects-daughter/index.css";
+import "./estilos/mano.css";
 import "./estilos/variables.css";
 import "./estilos/app.css";
 import { Component, StrictMode, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import "./comun/anotada";
 import { inicia, useAvance } from "./avance/almacen";
 import { Buscador } from "./buscador/Buscador";
 import { CAPITULOS, dinamicas, guias, historias, porId } from "./catalogo";
 import { VistaBreve } from "./comun/piezas";
 import { Capitulo } from "./pantallas/Capitulo";
+import { Diseno } from "./pantallas/Diseno";
 import { Ficha } from "./pantallas/Ficha";
 import { Historia } from "./pantallas/Historias";
 import { Indice } from "./pantallas/Indice";
@@ -49,7 +53,7 @@ function App() {
       <nav className="nav" aria-label="Pantallas">{MENU.map(([k, t]) => <a key={k} href={`#/${k}`} aria-current={p === k ? "page" : undefined}>{t}</a>)}</nav>
       <button type="button" className="buscar-b" onClick={() => ponBusca(true)}>Buscar <kbd>{/Mac/.test(navigator.userAgent) ? "Cmd K" : "Ctrl K"}</kbd></button>
     </div></header>
-    <main>{p === "ficha" ? <Ficha id={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={() => ponBusca(true)} />}</main>
+    <main>{p === "ficha" ? <Ficha id={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={() => ponBusca(true)} />}</main>
     {a.problema && <p className="aviso-guardado" role="status">Tu avance está a salvo en este navegador, pero no se pudo copiar a la carpeta. {a.problema}</p>}
     <Buscador abierto={busca} cierra={() => ponBusca(false)} /><VistaBreve />
   </>;

@@ -9,6 +9,8 @@ import { Calculadora, CUENTAS } from "./Calculadora";
 import { seMuestra } from "../ejercicios/variantes";
 import { ConVariantes, UnProblema } from "./Problemas";
 
+/** El texto para el informe, sin las notas a mano. */
+const sinNotas = (html: string) => { const b = new DOMParser().parseFromString(html, "text/html").body; b.querySelectorAll(".anota-notas,.anota-lee").forEach((x) => x.remove()); return b.textContent!.trim(); };
 const nombre = (id: string) => porId.get(id)?.titulo ?? id;
 
 const Lados = ({ l }: { l: Lado[] }) => <aside>{l.map((x, i) => <div key={i} className={`lado l-${x.tipo}`}><Html html={x.titulo} como="h4" clase="" /><Html html={x.html} clase="" />{x.ficha && <Boton onClick={() => ve(`/ficha/${x.ficha}`)}>{nombre(x.ficha)}</Boton>}</div>)}</aside>;
@@ -33,7 +35,7 @@ function UnaSeccion({ s, f }: { s: Seccion; f: F }) {
     {s.partes?.map((p, i) => <Paso key={i} p={p} />)}</div></section>;
 }
 
-const Bloque = ({ s, codigo }: { s: Seccion; codigo?: boolean }) => <section id={`s-${s.tipo}`}><h2>{s.titulo}</h2><Html html={s.html} />{codigo && <Copiable rotulo="Copiar el código" texto={[...new DOMParser().parseFromString(s.html, "text/html").querySelectorAll("pre")].map((p) => p.textContent).join("\n\n")} />}{s.tipo === "informe" && <Copiable rotulo="Copiar el texto" texto={new DOMParser().parseFromString(s.html, "text/html").body.textContent!.trim()} />}</section>;
+const Bloque = ({ s, codigo }: { s: Seccion; codigo?: boolean }) => <section id={`s-${s.tipo}`}><h2>{s.titulo}</h2><Html html={s.html} />{codigo && <Copiable rotulo="Copiar el código" texto={[...new DOMParser().parseFromString(s.html, "text/html").querySelectorAll("pre")].map((p) => p.textContent).join("\n\n")} />}{s.tipo === "informe" && <Copiable rotulo="Copiar el texto" texto={sinNotas(s.html)} />}</section>;
 
 const CLASES = { duda: "Duda", ejemplo: "Ejemplo mío", correccion: "Corrección", explicacion: "Con mis palabras" } as const;
 export function Notas({ ficha, clase }: { ficha: string; clase?: keyof typeof CLASES }) {

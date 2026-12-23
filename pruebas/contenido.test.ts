@@ -85,3 +85,17 @@ describe("banco de ejercicios", () => {
     for (let s = 1; s < 30; s++) { const v = variante(id, s); expect(Number.isFinite(v.valor)).toBe(true); expect(v.enunciado + v.plantilla.solucion(v.p, v.c).join(" ")).not.toMatch(/undefined|NaN|\[object/); }
   });
 });
+
+it("las notas a mano son pocas y cortas", () => {
+  const raizContenido = path.resolve(import.meta.dirname, "../contenido"), malas: string[] = [];
+  for (const a of fs.readdirSync(raizContenido, { recursive: true }) as string[]) {
+    if (!a.endsWith(".md")) continue;
+    const t = fs.readFileSync(path.join(raizContenido, a), "utf8");
+    for (const [, b] of t.matchAll(/^(?::::anota|formula: \|)\n([\s\S]*?)^(?::::|\w+:)/gm)) {
+      const notas = [...b.matchAll(/^\s*\d (?:arriba|abajo|derecha) \| (.+)$/gm)].map((m) => m[1]);
+      if (notas.length > 5) malas.push(`${a}: ${notas.length} notas juntas`);
+      for (const n of notas) if (n.replace(/\$[^$]+\$/g, "x").split(/\s+/).length > 12 || /[.]$/.test(n)) malas.push(`${a}: "${n}"`);
+    }
+  }
+  expect(malas).toEqual([]);
+});

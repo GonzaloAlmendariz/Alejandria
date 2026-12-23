@@ -4,7 +4,12 @@ simbolos: ["S²", "s²", "σ²", "V(ȳ)", "V̂(ȳ)", S, s]
 alias: [varianza, variancia, desviación estándar, desviación típica, desvío estándar, dispersión, standard deviation, variance]
 preguntas: ["¿Qué tan distintas son las personas entre sí?", "¿Cuál es la diferencia entre S y s?", "¿Cuál varianza uso?"]
 respuesta: "La varianza es el promedio de las distancias al centro, al cuadrado. Hay cuatro: de la población, de tu muestra, del promedio y la estimada del promedio."
-formula: 'V(X)=E\bigl[(X-E(X))^2\bigr]=E(X^2)-[E(X)]^2'
+formula: |
+  $$\n{1}{V(X)}=\n{2}{E}\bigl[(\n{3}{X-E(X)})^{\n{4}{2}}\bigr]$$
+  1 arriba | qué tanto varía $X$
+  2 abajo | el promedio de todo lo que sigue
+  3 abajo | cuánto se aleja del centro
+  4 arriba | al cuadrado, para que el signo no importe
 figura: cuatro-varianzas
 apuesta:
   p: "Entrevistas a 100 hogares en vez de 25. ¿Cuál de estas varianzas se achica?"
@@ -15,17 +20,37 @@ confunde:
   - [n-1, "Dividir entre N − 1, entre n − 1 o entre N son decisiones distintas. Esa ficha explica por qué."]
 ---
 ## Notación
+Una letra mayúscula habla de todas las casas. Una minúscula, de las que visitaste.
+:::anota
+$$\n{1}{\widehat V}(\n{2}{\bar y})$$
+1 arriba | V de varianza; el sombrero avisa que la calculaste con tus datos
+2 abajo | de qué es la varianza: la raya quiere decir promedio
+:::
+
 - $S^2$ | **1. La varianza de la población.** Fija y casi siempre desconocida. $$S^2=\frac1{N-1}\sum_{i=1}^{N}(y_i-\bar y_{\mathcal U})^2$$ | $\tfrac{20}3$
 - $s^2$ | **2. La varianza de tu muestra.** La calculas con tus datos y cambia con cada sorteo. $$s^2=\frac1{n-1}\sum_{i\in\mathcal S}(y_i-\bar y)^2$$ | con $\{A,D\}$: $18$
 - $V(\bar y)$ | **3. La varianza del promedio.** Fija y desconocida: cuánto se dispersan los promedios de todas las muestras. | $\tfrac53$
 - $\widehat V(\bar y)$ | **4. La varianza estimada del promedio.** El sombrero dice que la calculaste con tus datos. | con $\{A,D\}$: $4.5$
 - $\sigma^2$ | **La misma idea que $S^2$, dividiendo entre $N$.** Muchos libros la usan. $$\sigma^2=\frac1N\sum_{i=1}^{N}(y_i-\bar y_{\mathcal U})^2=\frac{N-1}N\,S^2$$ | $5$
-- $S,\;s,\;\operatorname{SE}$ | **Las raíces.** Vuelven a las unidades de los datos. | $S=2.58$
+- $S,\;s$ | **Las raíces, o desviaciones estándar.** Vuelven a las unidades de los datos. | $S=2.58$
 
 ## Definición y supuestos
+:::boceto cuadrados 2 4 6 8
+
+La fórmula dice eso mismo, en el orden en que lo harías a mano:
+:::anota
+$$S^2=\n{1}{\frac1{N-1}}\;\n{2}{\sum_{i=1}^{N}}\bigl(\n{3}{y_i}-\n{4}{\bar y_{\mathcal U}}\bigr)^{\n{5}{2}}$$
+1 abajo | al final, repartes el total
+2 arriba | suma, desde la casa 1 hasta la última, la $N$
+3 abajo | lo que gasta la casa número $i$
+4 arriba | el promedio de todas; la raya quiere decir promedio
+5 abajo | eleva al cuadrado: 3 de más y 3 de menos cuentan igual
+lee | suma las distancias al promedio, cada una al cuadrado, y repártelas entre las casas menos una.
+:::
+
 Para una variable aleatoria $X$, la varianza es la esperanza de su distancia al centro, al cuadrado:
 $$V(X)=E\bigl[(X-E(X))^2\bigr]$$
-Se eleva al cuadrado por dos razones. Las distancias sin cuadrado se cancelan siempre. Y el cuadrado hace que las varianzas se puedan sumar, algo que las distancias en valor absoluto no permiten.
+La $E$ hace aquí el trabajo de $\sum$ y de la división juntas: promedia todo lo que puede salir. Se eleva al cuadrado por dos razones. Las distancias sin cuadrado se cancelan siempre. Y el cuadrado hace que las varianzas se puedan sumar, algo que las distancias en valor absoluto no permiten.
 
 Antes de usar una varianza, responde dos preguntas: **¿varianza de qué?** De hogares o de promedios. **¿Conocida o estimada?** Con mayúscula y sin sombrero, de la población; con minúscula o con sombrero, de tus datos.
 :::nota Una variable y una lista
@@ -35,16 +60,36 @@ $S^2$ y $s^2$ se calculan sobre una lista de números. $V(X)$, sobre un azar. Se
 ## Teorema
 Para una variable aleatoria $X$ y constantes $a$ y $b$:
 ### a. La forma corta
-$$V(X)=E(X^2)-[E(X)]^2$$
+:::anota
+$$V(X)=\n{1}{E(X^2)}-\n{2}{[E(X)]^2}$$
+1 arriba | primero elevas, después promedias
+2 abajo | primero promedias, después elevas
+:::
 ### b. Escalar y mover
-$$V(aX+b)=a^2\,V(X)$$
+:::anota
+$$V(\n{1}{a}X+\n{2}{b})=\n{3}{a^2}\,V(X)$$
+1 arriba | estirar todos los datos
+2 abajo | correrlos todos lo mismo: no cuenta
+3 arriba | lo que estiras sale al cuadrado
+:::
 ### c. Una indicadora con $P(Z=1)=p$
-$$V(Z)=p\,(1-p)$$
+:::anota
+$$V(Z)=\n{1}{p}\,\n{2}{(1-p)}$$
+1 arriba | parte de unos
+2 abajo | parte de ceros
+:::
 
 ## Demostración
 Llama $\mu$ a $E(X)$ para escribir menos. Es una constante.
 ### 1. Abrir el cuadrado
-$$\begin{aligned}V(X)&=E\bigl[X^2-2\mu X+\mu^2\bigr]\\[6pt]&=E(X^2)-2\mu E(X)+\mu^2\\[6pt]&=E(X^2)-2\mu^2+\mu^2\\[6pt]&=E(X^2)-\mu^2\end{aligned}$$
+
+:::anota
+$$\begin{aligned}V(X)&=E\bigl[\n{1}{X^2-2\mu X+\mu^2}\bigr]\\[16pt]&=E(X^2)-2\mu\,\n{2}{E(X)}+\mu^2\\[16pt]&=E(X^2)\n{3}{-2\mu^2+\mu^2}\\[16pt]&=E(X^2)-\mu^2\end{aligned}$$
+1 derecha | es $(X-\mu)^2$ ya multiplicado
+2 derecha | esto es $\mu$: así lo llamamos
+3 derecha | quitas dos y pones uno: queda $-\mu^2$
+:::
+
 **Queda probado (a).** De paso, como una varianza nunca es negativa, $E(X^2)$ nunca es menor que $[E(X)]^2$.
 :::usa esperanza
 La esperanza de una suma es la suma de las esperanzas, y la de una constante es ella misma.
@@ -55,7 +100,14 @@ $$\tfrac{160}6-25=\tfrac53$$
 :::
 ### 2. Escalar y mover
 El centro de $aX+b$ es $a\mu+b$. Al restar, la $b$ desaparece:
-$$\begin{aligned}V(aX+b)&=E\bigl[(aX+b-a\mu-b)^2\bigr]\\[6pt]&=E\bigl[a^2(X-\mu)^2\bigr]\\[6pt]&=a^2\,V(X)\end{aligned}$$
+
+:::anota
+$$\begin{aligned}V(aX+b)&=E\bigl[(aX\n{1}{+b}-a\mu\n{1}{-b})^2\bigr]\\[16pt]&=E\bigl[\n{2}{a^2}(X-\mu)^2\bigr]\\[16pt]&=a^2\,\n{3}{V(X)}\end{aligned}$$
+1 derecha | una $b$ entra y la otra sale
+2 derecha | $a$ estaba en los dos términos; sale del cuadrado como $a^2$
+3 derecha | lo que quedó adentro es la varianza de $X$
+:::
+
 **Queda probado (b).** Mover todos los datos no los separa. Estirarlos al doble cuadruplica la varianza y duplica la desviación estándar.
 :::usa esperanza
 Una constante sale de la esperanza.
@@ -65,7 +117,12 @@ Si cada casa gasta el doble más 3 soles, la varianza pasa de $\tfrac{20}3$ a $\
 :::
 ### 3. Una variable de ceros y unos
 Como $0^2=0$ y $1^2=1$, $Z^2=Z$. Entonces $E(Z^2)=E(Z)=p$, y por (a):
-$$V(Z)=p-p^2=p(1-p)$$
+
+:::anota
+$$V(Z)=\n{1}{p}-\n{2}{p^2}=p(1-p)$$
+1 arriba | $E(Z^2)$, que aquí es lo mismo que $E(Z)$
+2 abajo | $E(Z)$ al cuadrado
+:::
 **Queda probado (c).** Es máxima en $p=\tfrac12$, donde vale $\tfrac14$, y cero cuando el resultado es seguro.
 :::usa sorteado
 La indicadora solo vale 0 o 1.
@@ -75,6 +132,16 @@ $V(Z_A)=\tfrac12\cdot\tfrac12=\tfrac14$.
 :::
 
 ## Comprobarlo a mano
+La primera, casa por casa. El promedio de las cuatro es 5:
+:::anota
+$$S^2=\frac{\n{1}{(2-5)^2}+\n{2}{(4-5)^2}+(6-5)^2+(8-5)^2}{\n{3}{4-1}}=\frac{\n{4}{9+1+1+9}}3=\n{5}{\frac{20}3}$$
+1 arriba | la casa que gasta 2
+2 arriba | la que gasta 4, y así con todas
+3 abajo | cuatro casas menos una
+4 arriba | las áreas del dibujo
+5 abajo | 6.67 soles al cuadrado
+:::
+
 Las cuatro varianzas, en el pueblo de cuatro casas:
 
 | | Se calcula con | Valor |
@@ -90,9 +157,23 @@ La primera y la tercera no cambian nunca. La segunda y la cuarta dependen de qu�
 Cinco trabajadores ganan 9, 11, 12, 14 y 19 cientos de soles. Son una muestra de una empresa enorme. ¿Qué varianzas puedes calcular?
 
 **La media** es $65/5=13$. **Las distancias** son $-4,-2,-1,1$ y $6$, y sus cuadrados suman $16+4+1+1+36=58$.
-$$s^2=\frac{58}4=14.5\qquad s=3.81$$
+
+:::anota
+$$s^2=\frac{\n{1}{58}}{\n{2}{4}}=14.5\qquad s=\n{3}{\sqrt{14.5}}=3.81$$
+1 arriba | las cinco distancias, al cuadrado y sumadas
+2 abajo | cinco trabajadores menos uno
+3 arriba | la raíz deshace el cuadrado y vuelves a cientos de soles
+:::
+
 **La estimada del promedio.** La empresa es enorme, así que no hay corrección:
-$$\widehat V(\bar y)=\frac{14.5}5=2.9\qquad \operatorname{SE}(\bar y)=1.70$$
+
+:::anota
+$$\widehat V(\bar y)=\frac{\n{1}{14.5}}{\n{2}{5}}=2.9\qquad \n{3}{\operatorname{SE}(\bar y)}=\sqrt{2.9}=1.70$$
+1 arriba | la varianza de los trabajadores
+2 abajo | cuántos entrevistaste: con más gente, el promedio se mueve menos
+3 arriba | el error estándar
+:::
+
 Los trabajadores se diferencian en unos 3.81 cientos de soles. El promedio de cinco, en unos 1.70.
 :::nota Las que no puedes calcular
 $S^2$ y $V(\bar y)$ existen, pero hacen falta los sueldos de toda la empresa.
@@ -114,7 +195,13 @@ Esa es la desviación estándar en dólares. Se pedía la varianza.
 En (b), $a=\tfrac14$.
 :::
 :::solución
-$\bigl(\tfrac14\bigr)^2\cdot36=2.25$. La desviación estándar pasa de 6 soles a 1.5 dólares.
+:::anota
+$$\n{1}{\bigl(\tfrac14\bigr)^2}\cdot\n{2}{36}=2.25$$
+1 arriba | dividir entre 4 es por un cuarto, y sale al cuadrado
+2 abajo | la varianza en soles
+:::
+
+La desviación estándar pasa de 6 soles a 1.5 dólares.
 :::
 ### Sin las distancias
 Un cuadro publica que en 50 hogares la suma de gastos es 1000 y la suma de sus cuadrados es 24 900. Calcula $s^2$.
@@ -167,8 +254,13 @@ La igualdad se da en $p=\tfrac12$. Por eso las encuestas calculan su tamaño con
 
 ## Cuándo no vale
 - **La varianza resume mal una lista con pocos valores enormes.** Un solo ingreso altísimo puede multiplicarla. Mira también los cuartiles.
-- **$V(X+Y)=V(X)+V(Y)$ solo si la covarianza es cero.** Si no, falta un término: ve [[covarianza|covarianza]].
 - **Los libros no se ponen de acuerdo con las letras.** Algunos escriben $\sigma^2$ donde Lohr escribe $S^2$. Mira siempre si divide entre $N$ o entre $N-1$.
+- **Las varianzas no siempre se suman.** Si las dos cosas suben juntas, hay que contar también eso, la [[covarianza|covarianza]].
+
+:::anota
+$$V(X+Y)=V(X)+V(Y)+\n{1}{2\operatorname{Cov}(X,Y)}$$
+1 abajo | lo que se olvida: si suben juntas, suma más
+:::
 
 ## En R
 ```r
@@ -179,7 +271,13 @@ var(y) / length(y)    # 2.9, la estimada del promedio
 ```
 
 ## Para el informe
-"Media 13.0, desviación estándar 3.8 (n = 5); error estándar de la media 1.7." Escribe siempre cuál de las dos estás poniendo entre paréntesis.
+:::anota
+"Media 13.0, {1:desviación estándar 3.8} (n = 5); {2:error estándar de la media 1.7}."
+1 arriba | cuánto se diferencian los trabajadores
+2 abajo | cuánto puede moverse el promedio
+:::
+
+Escribe siempre cuál de las dos estás dando.
 
 ## De vuelta a Lohr
 - @lohr(2.2) y @lohr(2.3): $S^2$, $s^2$ y la varianza de un estimador.

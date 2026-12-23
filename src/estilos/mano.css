@@ -1,0 +1,2 @@
+/* Los números de la letra a mano salen de otra: en Architects Daughter el 1 se confunde con una i. */
+@font-face{font-family:'Numeros a Mano';font-display:swap;font-weight:400;src:url('@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2') format('woff2');unicode-range:U+0028-0029,U+002B-0039,U+003D,U+00B1,U+2212}
