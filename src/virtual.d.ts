@@ -1,3 +1,5 @@
+/** Fecha del último cambio de la app, en ISO. Vacía si no se conoce. La pone vite.config.mjs. */
+declare const VERSION_APP: string;
 declare module "virtual:catalogo" {
   import type { Capitulo, Dinamica, Ficha, Guia, Historia, Resumen } from "@tipos";
   export const fichas: Resumen[];

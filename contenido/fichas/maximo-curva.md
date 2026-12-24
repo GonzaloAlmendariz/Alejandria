@@ -97,8 +97,14 @@ La segunda derivada, $-\tfrac k{p^2}-\tfrac{n-k}{(1-p)^2}$, es negativa: es una 
 :::usa minimo
 Pendiente cero y curvatura de un solo signo.
 :::
+:::cuenta Siete de diez
+En $p=0.5$ la pendiente es $\tfrac7{0.5}-\tfrac3{0.5}=8$: hay que subir. En $p=0.7$ es $10-10=0$.
+:::
 ### 2. Modelo normal
 El logaritmo de la densidad normal es una constante menos $\tfrac{(y_i-\mu)^2}{2\sigma^2}$. Sumar y maximizar es lo mismo que minimizar $\sum(y_i-\mu)^2$. Eso da $\bar y$. **Queda probado (a).**
+:::cuenta Las cuatro casas
+Con 2, 4, 6 y 8, la suma de cuadrados es 20 en $\mu=5$ y 24 en $\mu=6$. La cumbre está en 5.
+:::
 ### 3. Pendiente promedio
 Para un dato, las probabilidades suman 1 con cualquier $\theta$: $\sum_yf(y\mid\theta)=1$. Deriva los dos lados: $\sum_yf'(y\mid\theta)=0$. Como $(\ln f)'=f'/f$,
 :::anota
@@ -121,6 +127,9 @@ $$\ell(\theta+h)\approx\n{1}{\ell}+\n{2}{\ell'}h+\n{3}{\tfrac12\ell''}h^2$$
 La derivada respecto de $h$ es $\ell'+\ell''h$. Vale cero en $h=-\ell'/\ell''$. **Queda probado (c).**
 :::usa taylor
 La parábola que copia altura, pendiente y curvatura.
+:::
+:::cuenta El primer paso
+En $\theta=0$, la pendiente es 2 y la curvatura, $-2.5$. El paso es $h=-\dfrac2{-2.5}=0.8$.
 :::
 
 ## Un ejemplo resuelto
