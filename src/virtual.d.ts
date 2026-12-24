@@ -12,3 +12,7 @@ declare module "virtual:catalogo" {
   export const edicionLohr: number;
   export const cargas: Record<string, () => Promise<{ default: Ficha }>>;
 }
+declare module "virtual:simbolos" {
+  const simbolos: import("./buscador/filtro").Simbolo[];
+  export default simbolos;
+}

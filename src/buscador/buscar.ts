@@ -2,8 +2,8 @@ import MiniSearch from "minisearch";
 import type { Resumen } from "../tipos";
 
 export const llano = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
-const VACIAS = new Set("a al ante con como cual cuales cuando de del desde donde el ella en entre es esa ese eso esta este esto fue ha hay la las le les lo los me mi mis muy ni o para pero por porque pues que se ser si sin sobre solo son su sus te tengo tu tus un una uno y ya the of in for and to is an".split(" "));
-const raiz = (p: string) => {
+export const VACIAS = new Set("a al ante con como cual cuales cuando de del desde donde el ella en entre es esa ese eso esta este esto fue ha hay la las le les lo los me mi mis muy ni o para pero por porque pues que se ser si sin sobre solo son su sus te tengo tu tus un una uno y ya the of in for and to is an".split(" "));
+export const raiz = (p: string) => {
   let t = p;
   if (t.length < 5 || /\d/.test(t)) return t;
   t = t.replace(/(aciones|acion)$/, "a").replace(/(iciones|icion|uciones|ucion)$/, "i").replace(/(siones|sion|ciones|cion)$/, "c").replace(/mente$/, "");
@@ -11,7 +11,7 @@ const raiz = (p: string) => {
   if (t.length >= 5) t = t.replace(/[aoe]$/, "");
   return t;
 };
-const corta = (s: string) => llano(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+export const corta = (s: string) => llano(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const GRIEGAS: Record<string, string> = { sigma: "σ", mu: "μ", rho: "ρ", pi: "π", beta: "β", lambda: "λ", alfa: "α", alpha: "α", nabla: "∇", chi: "χ" };
 /** Los símbolos distinguen S de s; "S2", "S^2" y "S²" son lo mismo. */
 export const signo = (x: string) => {
