@@ -7,7 +7,8 @@ import { guardadas } from "../avance/eventos";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
 import { ajustaFormulas } from "../comun/cabe";
 import { SeccionSiguiente } from "../comun/FichaSiguiente";
-import { abreBuscador, baja, Boton, Copiable, Html, ve } from "../comun/piezas";
+import { abreBuscador, Boton, Copiable, Html, ve } from "../comun/piezas";
+import { baja } from "../comun/salto";
 import { usePorPartes, useRecuerdo } from "../comun/ritmo";
 import { Figura } from "../figuras";
 import type { Ficha as F, Seccion } from "../tipos";
@@ -18,6 +19,7 @@ import { CodigoR } from "./CodigoR";
 import { FRASES } from "../comun/frases";
 import { FraseViva } from "./FraseViva";
 import { Notas } from "./Notas";
+import { Partes } from "./Partes";
 import { useReparto } from "./reparto";
 import { grupoDe, MismoCaso } from "./MismoCaso";
 import { nombre, UnaSeccion } from "./Secciones";
@@ -29,7 +31,6 @@ const sinNotas = (html: string) => { const b = new DOMParser().parseFromString(h
 const Bloque = ({ s }: { s: Seccion }) => <section id={`s-${s.tipo}`}><h2>{s.titulo}</h2><Html html={s.html} />{s.tipo === "informe" && <Copiable rotulo="Copiar el texto" texto={sinNotas(s.html)} />}</section>;
 
 const TEORIA = ["idea", "notacion", "figura", "supuestos", "teorema", "demostracion", "amano", "ejemplo"];
-const ATAJOS: Record<string, string> = { notacion: "Notación", supuestos: "Definición", teorema: "Teorema", demostracion: "Demostración", amano: "A mano", ejemplo: "Ejemplo", problemas: "Problemas", idea: "La idea" };
 
 export function Ficha({ id }: { id: string }) {
   const base = porId.get(id), [f, pon] = useState<F | null>(() => abiertas.get(id) ?? null), [modo, ponModo] = useRecuerdo<"consultar" | "estudiar">("modo", /\/estudiar$/.test(location.hash) ? "estudiar" : "consultar"), hoja = useRef<HTMLElement>(null), [falla, ponFalla] = useState(false), [vez, ponVez] = useState(0);
@@ -65,7 +66,7 @@ export function Ficha({ id }: { id: string }) {
         {f.calculadora && CUENTAS[f.calculadora] && <Calculadora key={f.calculadora} cual={f.calculadora} />}
       </div>
     </Entrada>
-    <nav className="salta" aria-label="Partes de la ficha"><div className="fila">{f.secciones.filter((x) => ATAJOS[x.tipo]).map((x) => <Boton key={x.tipo} className="chico" onClick={() => baja(`s-${x.tipo}`)}>{ATAJOS[x.tipo]}</Boton>)}<Boton className="chico" onClick={() => baja("s-uso")}>Uso</Boton></div></nav>
+    <Partes key={id} f={f} />
     {teoria.map((x, i) => <UnaSeccion key={i} s={x} f={f} />)}
     {f.calculadora && FRASES[f.calculadora] && <FraseViva key={id} cual={f.calculadora} />}
     {s("problemas") && <UnaSeccion s={s("problemas")!} f={f} />}

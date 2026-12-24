@@ -50,7 +50,15 @@
 /* Las partes de la ficha son enlaces de lectura: sin caja, con la primera letra en el borde. */
 .salta .fila{gap:0 24px}
 .salta .b.dos.chico{background:none;border:0;padding:12px 0;min-height:48px}
-.salta .b.dos.chico:hover{box-shadow:inset 0 -4px 0 var(--tinta)}
+.salta .b.dos.chico:is(:hover,[aria-current]){box-shadow:inset 0 -4px 0 var(--tinta)}
+.salta .trabajo{display:flex;gap:0 24px;padding-left:24px;border-left:1px solid var(--linea)}
+/* Después de un salto: volver al renglón que se leía. */
+.regreso{position:fixed;right:var(--borde);bottom:24px;z-index:12;animation:llega var(--m-estado) var(--curva-entra)}.regreso .b.dos{background:var(--papel);border-color:var(--tinta)}
+@media (max-width:860px){.regreso{bottom:calc(73px + env(safe-area-inset-bottom,0px))}}
+@media print{.regreso{display:none}}
+[data-ficha] :is(section,.paso,#s-uso):focus,[data-ficha] :is(h2,h3,p,li,dt,tr,pre)[tabindex="-1"]:focus:not(:focus-visible){outline:0}
+@keyframes remate{from{transform:scaleX(0)}}
+.llegada{animation:entra var(--m-pantalla) var(--curva-entra)}.llegada .ancho>h2::before{transform-origin:left;animation:remate var(--m-estado) var(--curva-cambia)}
 /* Secciones de la ficha: 64 px entre una y otra, y una línea que cruza la página. */
 [data-ficha] section.banda,[data-ficha] section>.banda{padding-block:0 64px}
 [data-ficha] .salta+section.banda{padding-top:48px}

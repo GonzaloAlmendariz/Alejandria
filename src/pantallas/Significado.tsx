@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Boton, Html, quieto } from "../comun/piezas";
 import { useDespues } from "../comun/ritmo";
+import { llega } from "../comun/salto";
 import { definidos, tabla } from "../comun/simbolos";
 import type { Ficha } from "../tipos";
 
@@ -101,5 +102,5 @@ export function Pasos({ titulos }: { titulos: string[] }) {
     f(); addEventListener("scroll", f, { passive: true }); addEventListener("resize", f);
     return () => { titulo.disconnect(); cancelAnimationFrame(n); removeEventListener("scroll", f); removeEventListener("resize", f); };
   }, []);
-  return <nav ref={ref} className="al-margen pasos" aria-label="Pasos de la demostración"><ol>{titulos.map((t, i) => <li key={i}><button type="button" aria-current={i === aqui ? "step" : undefined} onClick={() => pasos()[i].scrollIntoView({ block: "start", behavior: quieto() ? "auto" : "smooth" })}><span>{i + 1}</span><Html html={t.replace(/^\s*\d+\.\s*/, "")} como="span" clase="" /></button></li>)}</ol></nav>;
+  return <nav ref={ref} className="al-margen pasos" aria-label="Pasos de la demostración"><ol>{titulos.map((t, i) => <li key={i}><button type="button" aria-current={i === aqui ? "step" : undefined} onClick={() => llega(pasos()[i])}><span>{i + 1}</span><Html html={t.replace(/^\s*\d+\.\s*/, "")} como="span" clase="" /></button></li>)}</ol></nav>;
 }
