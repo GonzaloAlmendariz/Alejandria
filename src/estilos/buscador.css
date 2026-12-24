@@ -27,3 +27,20 @@
 }
 @media (max-width:600px),(pointer:coarse){.buscador .cerrar{display:block}}
 .buscador .solo-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* La cuenta escrita en el campo, con su resultado. El rótulo de arriba reemplaza al título de la calculadora. */
+.cuenta{padding:16px 20px 20px;background:var(--papel-2);border-bottom:1px solid var(--linea)}
+.cuenta .rotulo{font:600 14px/20px var(--interfaz);color:var(--tinta-2)}
+.cuenta.duda .calc [aria-live]{display:none}.cuenta .aviso{margin:4px 0 0}
+.cuenta .b.dos{background:var(--papel)}
+.cuenta .calc{margin-top:4px;display:flex;flex-direction:column-reverse;gap:16px}
+.cuenta .calc h3{display:none}
+.cuenta .calc .campos{align-items:start}
+.cuenta .calc .dato{margin:0}
+.cuenta .calc .aviso{margin-top:0!important}
+.cuenta .fila{margin-top:16px;gap:12px}.cuenta .fila .fila{margin-top:0!important}
+.calc .ejemplo input{border-style:dashed}
+.calc .ejemplo .menor{display:block;margin-top:4px}
+/* Se abre donde está el campo que se tocó. En el teléfono y el iPad sube hasta su sitio, para que el teclado no tape los resultados. */
+.buscador.en-campo{position:fixed;inset:var(--y) auto auto var(--x);margin:0;width:var(--w);max-height:min(720px,calc(100vh - var(--y) - 24px))}
+.buscador.sube{animation:sube var(--m-pantalla) ease-out}
+@keyframes sube{from{transform:translateY(var(--desde))}}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { propios } from "../comun/algebra";
 import { cuantil, fijo, lee, leeLista, media, Phi, S2, Sxy, tCuantil } from "../comun/numeros";
 
@@ -323,16 +323,27 @@ export const inicio = (cual: string, datos: Record<string, string> = {}): Record
 /** Los números de los campos. Uno vacío es NaN. */
 export const numeros = (cual: string, x: Record<string, string>): Record<string, number> => Object.fromEntries(CUENTAS[cual].campos.map(([k, r]) => [k, lee(x[k], comoSeLee(r))]));
 
-/** Quien la usa puede llevar los valores, con `x` y `alCambiar`. Si no, los lleva la calculadora. */
-export function Calculadora({ cual, x: dados, alCambiar }: { cual: string; x?: Record<string, string>; alCambiar?: (x: Record<string, string>, campo: string) => void }) {
-  const c = CUENTAS[cual], [propios, pon] = useState(() => inicio(cual)), x = dados ?? propios;
-  const v = numeros(cual, x), es = (k: string) => c.listas?.includes(k), listas = Object.fromEntries((c.listas ?? []).map((k) => [k, leeLista(x[k], comoSeLee(c.campos.find(([z]) => z === k)![1]))]));
+/** Lo que da con esos textos en sus campos: el resultado, o lo que falta o está mal escrito. */
+export function resultado(cual: string, x: Record<string, string>) {
+  const c = CUENTAS[cual], v = numeros(cual, x), es = (k: string) => c.listas?.includes(k), listas = Object.fromEntries((c.listas ?? []).map((k) => [k, leeLista(x[k], comoSeLee(c.campos.find(([z]) => z === k)![1]))]));
   const malo = c.campos.find(([k]) => x[k].trim() && (es(k) ? listas[k].some(Number.isNaN) : Number.isNaN(v[k]))), falta = c.campos.find(([k]) => !x[k].trim() && !c.opcionales?.includes(k));
   const r = malo ? (es(malo[0]) ? `En "${malo[1]}" hay un valor que no es un número.` : `"${x[malo[0]]}" no es un número.`) : falta ? `Falta: ${falta[1]}.` : c.hace(v, listas);
+  return { r, v, listas, malo };
+}
+
+/** Los datos con los que se abre una calculadora desde el buscador. Quedan hasta cerrar la app; no son parte del avance. */
+const dadas = new Map<string, Record<string, string>>(), LLENA = "llena-calculadora";
+export const llenaCalculadora = (cual: string, x: Record<string, string>) => { dadas.set(cual, x); dispatchEvent(new CustomEvent(LLENA, { detail: cual })); };
+
+/** Quien la usa puede llevar los valores, con `x` y `alCambiar`. Si no, los lleva la calculadora. En `ejemplos` van los campos que nadie llenó. */
+export function Calculadora({ cual, x: dados, alCambiar, ejemplos = [] }: { cual: string; x?: Record<string, string>; ejemplos?: string[]; alCambiar?: (x: Record<string, string>, campo: string) => void }) {
+  const c = CUENTAS[cual], [propios, pon] = useState(() => dadas.get(cual) ?? inicio(cual)), x = dados ?? propios;
+  useEffect(() => { const f = (e: Event) => { if ((e as CustomEvent).detail === cual) pon(dadas.get(cual)!); }; addEventListener(LLENA, f); return () => removeEventListener(LLENA, f); }, [cual]);
+  const { r, v, listas, malo } = resultado(cual, x), es = (k: string) => c.listas?.includes(k);
   // Con comas, puntos de miles, fracciones o % se dice qué número se usó.
   const dudosos = malo ? [] : c.campos.filter(([k]) => (es(k) ? /\d[,'’]\d|\.\d{3}(?!\d)|[/%]/ : /[,'’/%]|\d \d|^\s*[1-9]\d{0,2}\.\d{3}\s*$/).test(x[k]) || (!es(k) && x[k].trim() && v[k] !== lee(x[k])));
   return <section className="calc" aria-label="Calculadora"><h3>Calculadora</h3>
-    <div className="campos">{c.campos.map(([k, r]) => <label key={k}>{r}<input value={x[k]} inputMode={es(k) || NEGATIVOS.test(cual) ? "text" : "decimal"} autoComplete="off" placeholder={k === "N" ? "enorme" : ""} onChange={(e) => { const y = { ...x, [k]: e.target.value }; if (alCambiar) alCambiar(y, k); else pon(y); }} /></label>)}</div>
+    <div className="campos">{c.campos.map(([k, r]) => <label key={k} className={ejemplos.includes(k) ? "ejemplo" : undefined}>{r}<input value={x[k]} inputMode={es(k) || NEGATIVOS.test(cual) ? "text" : "decimal"} autoComplete="off" placeholder={k === "N" ? "enorme" : ""} onChange={(e) => { const y = { ...x, [k]: e.target.value }; if (alCambiar) alCambiar(y, k); else pon(y); }} />{ejemplos.includes(k) && <span className="menor">Valor de ejemplo</span>}</label>)}</div>
     <div aria-live="polite">{typeof r === "string" ? <p className="aviso" style={{ marginTop: 16 }}>{r}</p> : <><div className={`dato${r.valor.length > 13 ? " larga" : ""}`}>{r.valor}</div><p className="aviso">{r.dice}</p></>}
       {dudosos.length > 0 && <p className="menor" style={{ marginTop: 8 }}>{dudosos.map(([k, r]) => `${r}: se usa ${(es(k) ? listas[k] : [v[k]]).map((n) => String(Number(n.toPrecision(6))).replace("-", "−")).join("; ")}.`).join(" ")}</p>}</div>
   </section>;
