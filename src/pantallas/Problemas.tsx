@@ -20,14 +20,13 @@ const abreAyuda = (clave: string, cual: "pista" | "solucion") => { abiertaHoy.se
 /** ¿Se pide un porcentaje? Entonces "70.5 %" es 70.5. Si lo pedido es una proporción, sigue siendo 0.705. */
 const pidePorcentaje = (p: Problema) => Math.abs(p.respuesta!.valor) >= 1 && /%|porcentaje|por ciento|puntos|de cada (100|cien)/i.test(p.html);
 
-/** Un problema escrito en la ficha. La primera respuesta del intento es la que cuenta. */
 /** Un estado que se conserva al salir de la pantalla y volver, si `guarda`. */
 function useSigue<T>(guarda: boolean, nombre: string, inicial: T): readonly [T, (x: T) => void] {
   const r = useRecuerdo(nombre, inicial, true), s = useState(inicial);
   return guarda ? r : s;
 }
 
-/** Con `de`, la ficha de origen, muestra los datos que ahí se dan por sabidos. */
+/** Un problema escrito en la ficha. La primera respuesta del día es la que cuenta. Con `de`, la ficha de origen, muestra los datos que ahí se dan por sabidos. */
 export function UnProblema({ p, n, ficha, clave, alResponder, de }: { de?: Ficha; p: Problema; n: number; ficha: string; clave: string; alResponder?: (r: Anota) => void }) {
   // Dentro de la ficha, lo respondido hoy sigue ahí al cambiar de paso. En el Repaso y en los mezclados cada pregunta empieza vacía.
   const { eventos } = useAvance(), hoy = dia(Date.now()), marca = `problema-${hoy}-${clave}`;

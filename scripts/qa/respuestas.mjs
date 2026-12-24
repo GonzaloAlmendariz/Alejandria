@@ -112,9 +112,9 @@ try {
     assert.deepEqual(lineas().filter((e) => e.tipo === "busqueda").map((e) => e.texto), ["zzzzqq"]);
   });
   await paso("un problema de la ficha conserva su respuesta y cuenta un solo intento al día", async () => {
-    assert.equal(await responde("deff", 1, "998"), "Todavía no"); const cuantas = () => lineas().filter((e) => e.tipo === "respuesta" && e.ejercicio === "deff-p1").length;
-    await espera(() => cuantas() === 1, "no llegó"); await p.evaluate(() => { location.hash = "/ficha/icc"; }); await p.getByRole("heading", { level: 1, name: /intraclase/ }).waitFor();
-    await p.evaluate(() => { location.hash = "/ficha/deff"; }); await p.getByRole("heading", { level: 1, name: /Efecto de diseño/ }).waitFor(); await espera(async () => (await problema(1).locator("input").inputValue()) === "998", "perdió la respuesta");
+    assert.equal(await responde("icc", 1, "998"), "Todavía no"); const cuantas = () => lineas().filter((e) => e.tipo === "respuesta" && e.ejercicio === "icc-p1").length;
+    await espera(() => cuantas() === 1, "no llegó"); await p.evaluate(() => { location.hash = "/ficha/deff"; }); await p.getByRole("heading", { level: 1, name: /Efecto de diseño/ }).waitFor();
+    await p.evaluate(() => { location.hash = "/ficha/icc"; }); await p.getByRole("heading", { level: 1, name: /intraclase/ }).waitFor(); await espera(async () => (await problema(1).locator("input").inputValue()) === "998", "perdió la respuesta");
     await problema(1).locator("input").fill("997"); assert.equal(await problema(1).locator(".dicho").count(), 0, "el mensaje anterior sigue"); await problema(1).getByRole("button", { name: "Comprobar" }).click(); await problema(1).getByText("997 no es el resultado").waitFor(); await p.waitForTimeout(500); assert.equal(cuantas(), 1);
   });
   await paso("una nota quitada se recupera", async () => {
