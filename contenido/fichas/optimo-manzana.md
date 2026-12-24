@@ -174,7 +174,7 @@ El fondo es plano. Usa $(k+1/k)/2$.
 $(2+0.5)/2$.
 :::
 :::solución
-$1.25$: 25 % más.
+La parte que depende de $b$ tiene dos mitades iguales en el óptimo. Al duplicar $b$, una se duplica y la otra baja a la mitad: $(2+0.5)/2=1.25$, un 25 % más.
 :::
 ### Aumento del costo de llegada
 Llegar a una manzana pasa a costar cuatro veces más. ¿Qué le pasa al óptimo?

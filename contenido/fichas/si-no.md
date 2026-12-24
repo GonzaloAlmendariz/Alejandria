@@ -124,7 +124,7 @@ $$p_0=\frac1{1+\n{1}{e^{1.2}}}=0.231\qquad p_1=\frac1{1+\n{2}{e^{0.5}}}=0.378$$
 
 - **Razón de momios:** $e^{0.7}=2.01$. "Los momios se duplican."
 - **En puntos:** 14.6 más. "De cada 100 personas visitadas, votan 15 más."
-- **En porcentaje:** $0.378/0.231=1.63$. La probabilidad sube 63 %, **no se duplica**.
+- **En porcentaje:** $0.3775/0.2315=1.63$. La probabilidad sube 63 %, **no se duplica**.
 
 Un error frecuente es leer el 2.01 como "el doble de probable". Solo se parece cuando la probabilidad es chica.
 

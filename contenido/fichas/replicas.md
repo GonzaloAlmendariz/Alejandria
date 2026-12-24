@@ -256,7 +256,7 @@ $$\text{mediana de }\{10,\,12,\,\n{1}{20},\,\n{2}{31},\,35\}$$
 ## En R
 ```r
 library(survey)
-d  <- svydesign(ids = ~aula, weights = ~1, data = base)
+d  <- svydesign(ids = ~aula, weights = ~peso, data = base)
 jk <- as.svrepdesign(d, type = "JK1")
 svymean(~si, jk)
 bt <- as.svrepdesign(d, type = "subbootstrap", replicates = 500)

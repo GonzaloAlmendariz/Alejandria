@@ -95,6 +95,7 @@ assert [round(v, 1) for v in vs] == [26.2, 24.2, 26.6, 28.6] and round(sum(vs) /
 V = 8 / 9 * sum(vs) / 400
 assert round(sqrt(V), 2) == 0.48 and round(var(ciudad) / (V + var(ciudad) / 900)) == 250
 assert round(sum(n * med(d) for n, d in zip((10, 10, 10, 70), D)) / 100, 1) == 27.7 and round(med(D[0] + D[1] + D[2]), 1) == 18.2
+assert round(sqrt(100 / 50 + 300 / 50), 3) == 2.828 and sqrt((100 / 50 + 300 / 50) / 2) == 2  # las causas que nombran los errores previstos
 comprueba("estratos", sqrt(0.25 * 2 + 0.25 * 6), F(600 * 50, 30))
 
 S = [2, 4, 6, 12]

@@ -151,7 +151,7 @@ La pendiente es $2\cdot10$.
 $20\cdot0.5$.
 :::
 :::solución
-10.
+La pendiente de $\theta^2$ en 10 es $2\cdot10=20$. El error se multiplica por ella: $20\cdot0.5=10$.
 :::
 ### Error al volver de un logaritmo
 Un coeficiente en logaritmo es 0.20 con error de 0.05. ¿Cuál es el error estándar de $e^{0.20}$?
@@ -165,7 +165,7 @@ Falta multiplicar por la pendiente, que es $e^{0.20}$.
 $1.221\cdot0.05$.
 :::
 :::solución
-0.061.
+La pendiente de $e^x$ es la propia $e^x$. En 0.20 vale 1.221, y $1.221\cdot0.05=0.061$.
 :::
 ### Error de una razón
 Diez conglomerados tienen en promedio 40 personas. Los residuos $e$ tienen varianza de 160. ¿Cuál es el error estándar de la razón?

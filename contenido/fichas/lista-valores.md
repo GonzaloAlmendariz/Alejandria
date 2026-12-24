@@ -21,7 +21,7 @@ confunde:
 ## Notación
 Sorteas dos de las cuatro casas y salen A y C, que gastan 2 y 6. ¿Puede ser 7 el promedio de las cuatro?
 :::anota
-$$\frac{\n{1}{4-7}}{\n{2}{1.29}}=\n{3}{-2.32}$$
+$$\frac{\n{1}{4-7}}{\n{2}{1.291}}=\n{3}{-2.32}$$
 1 arriba | tu promedio menos el que supones
 2 abajo | tu error estándar
 3 arriba | más de dos errores de distancia: es raro
@@ -30,7 +30,7 @@ $$\frac{\n{1}{4-7}}{\n{2}{1.29}}=\n{3}{-2.32}$$
 - $\hat\theta$ | **Tu estimación.** | $4$
 - $\operatorname{SE}$ | **Su error estándar.** | $1.29$
 - $\theta_0$ | **Un valor que supones** para ponerlo a prueba. | por ejemplo, $7$
-- $z(\theta_0)$ | **A cuántos errores estándar** queda tu estimación de lo que supones. | $\tfrac{4-7}{1.29}=-2.32$
+- $z(\theta_0)$ | **A cuántos errores estándar** queda tu estimación de lo que supones. | $\tfrac{4-7}{1.291}=-2.32$
 - $z_{\alpha/2}$ | **El corte.** Es 1.96 si $\alpha=0.05$. | $1.96$
 
 ## Definición y supuestos

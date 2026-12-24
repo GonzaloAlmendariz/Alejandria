@@ -149,7 +149,7 @@ Faltaron los signos: hay dos productos negativos.
 $8-3-2$.
 :::
 :::solución
-3.
+Se multiplica lugar por lugar y se suma: $2\cdot4+3\cdot(-1)+(-1)\cdot2=8-3-2=3$.
 :::
 ### Ángulo entre dos flechas
 Las flechas miden 3 y 4, y su producto punto es 6. ¿Cuántos grados hay entre ellas?
@@ -185,7 +185,7 @@ Ese es el de la resta. En la suma, el doble producto se suma.
 $9+16+2\cdot6$.
 :::
 :::solución
-37. Es el mismo cálculo que la varianza de una suma.
+Sale 37. Es el mismo cálculo que la varianza de una suma.
 :::
 ### Ángulo de una correlación negativa
 Dos preguntas tienen correlación de $-0.5$. ¿Qué ángulo forman, sin sus promedios?

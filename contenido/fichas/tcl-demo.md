@@ -96,7 +96,7 @@ Hay $\sqrt n$ en el denominador.
 $\sqrt{400/100}$.
 :::
 :::solución
-2.
+La cota se divide entre $\sqrt n$. Pasar de 100 a 400 datos la divide entre $\sqrt{400/100}=2$.
 :::
 ### Variable con proporción de 0.1
 $X$ vale 1 con probabilidad 0.1 y 0 con 0.9. Estandarizada, su $E|X|^3$ es $\dfrac{0.9^2+0.1^2}{\sqrt{0.09}}$. ¿Cuánto vale?

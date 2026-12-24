@@ -182,7 +182,7 @@ Falta elevar al cuadrado antes de comparar. Son 16 contra 4.
 $\dfrac{16}{16+4}$.
 :::
 :::solución
-80 %.
+El sesgo al cuadrado es 16 y la varianza, 4. El ECM es $16+4=20$, y $16/20=0.80$, el 80 %.
 :::
 ### Error mínimo con sesgo fijo
 Un sesgo de 3 puntos no se puede corregir. Hoy el error estándar es 4. ¿Hasta cuánto puede bajar, como mínimo, la raíz del ECM si aumentas la muestra sin límite?

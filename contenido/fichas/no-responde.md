@@ -3,7 +3,7 @@ en: nonresponse bias
 simbolos: ["φ", NR]
 alias: [no respuesta, falta de respuesta, tasa de respuesta, sesgo por no respuesta, rechazo, ausentes, no contesta, missing at random, MAR, propensión a responder, ajuste por no respuesta, nonresponse]
 preguntas: ["¿Cuándo sesga que la gente no conteste?", "¿Qué tasa de respuesta es aceptable?", "¿Puedo reemplazar a quien no quiso contestar?"]
-respuesta: "Sesga cuando contestar está relacionado con lo que preguntas. Si no hay relación, solo pierdes casos."
+respuesta: "La falta de respuesta sesga cuando contestar está relacionado con lo que preguntas. Si no hay relación, solo pierdes casos."
 formula: |
   $$\text{sesgo}\approx\frac{\n{1}{\operatorname{Cov}(\varphi,y)}}{\n{2}{\bar\varphi}}$$
   1 arriba | si contestar está relacionado con lo que preguntas
@@ -247,9 +247,10 @@ weighted.mean(si, W)          # 0.42, real
 weighted.mean(si, W * phi)    # 0.45, sin ajustar
 
 # con una base: peso por el inverso de la tasa de su celda
-base |> dplyr::mutate(tasa = weighted.mean(contesto, peso),
-                      peso_nr = peso / tasa, .by = celda) |>
-  dplyr::filter(contesto == 1)
+base <- base |> dplyr::mutate(tasa = weighted.mean(contesto, peso),
+                              peso_nr = peso / tasa, .by = celda)
+stopifnot("Hay celdas sin respuestas: júntalas con otra" = all(base$tasa > 0))
+base <- dplyr::filter(base, contesto == 1)
 ```
 
 ## Para el informe

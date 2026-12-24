@@ -212,6 +212,8 @@ Tres cosas. Si $Z$ se relaciona con características previas, no se repartió al
 ## En R
 ```r
 library(estimatr)
+# las mismas personas en todas las regresiones
+base <- na.omit(base[c("ingreso", "capacitado", "vale")])
 iv_robust(ingreso ~ capacitado | vale, data = base)
 
 m1 <- lm(capacitado ~ vale, base)          # primera etapa

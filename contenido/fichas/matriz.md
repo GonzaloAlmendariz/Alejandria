@@ -160,7 +160,7 @@ Eso es lo que sale. Lo que entra es un coeficiente por columna.
 $X\mathbf b$ es una combinación de las columnas.
 :::
 :::solución
-5.
+Cada columna se multiplica por un número de $b$. Son 5 columnas, así que $b$ tiene 5 números.
 :::
 ### Movimiento que no es lineal
 :::opciones

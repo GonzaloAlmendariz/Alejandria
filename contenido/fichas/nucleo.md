@@ -154,7 +154,7 @@ Eso es el rango.
 $26-25$.
 :::
 :::solución
-1. Es la dirección $(1,-1,-1,\dots,-1)$.
+Las 25 columnas suman la constante, así que una sobra. Hay 26 columnas y 25 aportan algo nuevo: $26-25=1$. La dirección es subir la constante y bajar lo mismo todos los departamentos.
 :::
 ### Dirección que respeta dos totales
 Tres hogares de 2, 3 y 5 personas. Quieres que no cambie ni el número de hogares ni el de personas esperadas.

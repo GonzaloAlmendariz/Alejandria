@@ -88,7 +88,8 @@ library(survey)
 base$peso2 <- base$peso * ifelse(base$vuelta == 2, 400 / 100, 1)
 # o con las dos fases declaradas
 d <- twophase(id = list(~1, ~1), strata = list(NULL, ~vuelta),
-              subset = ~entrevistado, data = base)
+              weights = list(~peso, NULL), subset = ~entrevistado,
+              method = "approx", data = base)
 ```
 
 ## Para el informe

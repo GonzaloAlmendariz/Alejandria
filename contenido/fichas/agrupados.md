@@ -137,7 +137,7 @@ $$\frac{\n{1}{2\cdot15}}{\n{2}{\sqrt{1000}}}=\n{3}{0.95}$$
 | La mitad de cada aula | 0.8 | 0.85 |
 
 :::anota
-$$0.95\cdot\n{1}{\sqrt{5.8}}=\n{2}{2.28}$$
+$$0.9487\cdot\n{1}{\sqrt{5.8}}=\n{2}{2.28}$$
 1 arriba | aulas enteras de 25, con parecido de 0.20
 2 abajo | más del doble de lo que dice el programa
 :::
@@ -229,7 +229,9 @@ library(estimatr)
 lm_robust(nota ~ programa, data = base, clusters = aula)     # CR2
 
 library(survey)                                              # con pesos y estratos
-d <- svydesign(ids = ~manzana, strata = ~estrato, weights = ~w, data = base)
+# nest = TRUE si la numeración se repite entre estratos
+d <- svydesign(ids = ~manzana, strata = ~estrato, weights = ~w,
+               nest = TRUE, data = base)
 svyglm(gasto ~ programa, design = d)
 ```
 

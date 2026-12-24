@@ -130,7 +130,7 @@ const CASOS: { ve: string; falta: string; r: Respuesta; sx?: 1 | -1; porque: str
 const DICEN: [Respuesta, string][] = [["alto", "Sale más alto de lo que es"], ["bajo", "Sale más bajo de lo que es"], ["duda", "No se puede saber"], ["nada", "No se desvía en promedio"], ["malo", "No hay que agregar lo que falta"]];
 export const subeBaja: Juego = (m) => {
   const orden = sortea([...CASOS.keys()], 8, azar(m.semilla)), caja = el("div", "caso", "", m.raiz), habla = dice(m.raiz, "96px"), f = fila(m.raiz);
-  let i = 0, bien = 0, conX = 0, conY = 0;
+  let i = 0, bien = 0, conX = 0, conY = 0, especiales = 0;
   m.mandos.hidden = true;
   const caso = () => {
     const c = CASOS[orden[i]];
@@ -141,14 +141,23 @@ export const subeBaja: Juego = (m) => {
       bs.forEach((b) => { b.disabled = true; }); bs[DICEN.findIndex(([x]) => x === k)].setAttribute("aria-pressed", "true");
       if (k === c.r) { bien++; habla.innerHTML = `<b>Bien.</b> ${c.porque}`; return void sigue(); }
       const cierto = DICEN.find(([x]) => x === c.r)![1].toLowerCase();
-      if (!c.sx) { habla.innerHTML = `<b>No es esa: ${cierto}.</b> ${c.porque}`; return void sigue(); }
-      habla.innerHTML = `No es esa. Para ubicar el error: lo que falta, ¿sube o baja con ${c.x}?`;
-      for (const [v, t2] of [[1, "Sube"], [-1, "Baja"]] as const) boton(f, t2, () => { const okX = v === c.sx; if (okX) conY++; else conX++; f.innerHTML = ""; habla.innerHTML = `${okX ? "Ese signo es correcto. El error está en el otro, el de lo que falta con el resultado." : "El error está en ese signo."} ${c.porque}`; sigue(); });
+      if (!c.sx) { especiales++; habla.innerHTML = `<b>No es esa: ${cierto}.</b> ${c.porque}`; return void sigue(); }
+      // Se preguntan los dos signos antes de decir cuál falló. El sesgo es su producto.
+      const sy = c.r === "alto" ? c.sx : -c.sx;
+      const signo = (pregunta: string, alElegir: (v: 1 | -1) => void) => { f.innerHTML = ""; habla.innerHTML = pregunta; [[1, "Sube"], [-1, "Baja"]].forEach(([v, t2], n) => { const b = boton(f, String(t2), () => alElegir(v as 1 | -1)); if (!n) b.focus({ preventScroll: true }); }); };
+      signo(`No es esa. Para ubicar el error: lo que falta, ¿sube o baja con ${c.x}?`, (vx) => signo("Y el resultado, ¿sube o baja con lo que falta?", (vy) => {
+        const okX = vx === c.sx, okY = vy === sy;
+        if (!okX) conX++;
+        if (!okY) conY++;
+        f.innerHTML = "";
+        habla.innerHTML = `${okX && okY ? "Los dos signos son correctos. Faltó multiplicarlos." : okX ? `El error está en el segundo signo: el resultado ${sy > 0 ? "sube" : "baja"} con lo que falta.` : okY ? `El error está en el primer signo: lo que falta ${c.sx! > 0 ? "sube" : "baja"} con ${c.x}.` : "Los dos signos son los contrarios."} ${c.porque}`;
+        sigue();
+      }));
     }));
   };
   const fin = () => {
     caja.innerHTML = f.innerHTML = ""; el("p", "dato", `${bien} de 8`, caja);
-    habla.innerHTML = conX + conY === 0 ? "Ningún error de signo." : conX > conY ? "El error más frecuente fue el signo de lo que falta con x. Conviene pensar primero quiénes tienen x alto." : conY > conX ? "El error más frecuente fue el signo de lo que falta con el resultado. Conviene pensar cómo cambiaría y si x quedara fijo." : "Los errores se repartieron por igual entre los dos signos. Conviene escribirlos por separado antes de multiplicar.";
+    habla.innerHTML = (conX + conY === 0 ? "Ningún error de signo." : conX > conY ? "El error más frecuente fue el signo de lo que falta con x. Conviene pensar primero quiénes tienen x alto." : conY > conX ? "El error más frecuente fue el signo de lo que falta con el resultado. Conviene pensar cómo cambiaría y si x quedara fijo." : "Los errores se repartieron por igual entre los dos signos. Conviene escribirlos por separado antes de multiplicar.") + (especiales ? ` ${especiales === 1 ? "Falló un caso" : `Fallaron ${especiales} casos`} en que no se trata de signos: falta un dato, hubo sorteo o no conviene agregar lo que falta.` : "");
     m.revela({ real: bien, decision: `x${conX} y${conY}` });
   };
   habla.textContent = "Los casos aparecen después de la apuesta.";
@@ -169,7 +178,7 @@ export const encargo: Juego = (m) => {
     gasto.textContent = `${M} manzanas y ${M * K} encuestas: S/ ${cuesta(M, K)} de ${COSTO.total}.${cabe() ? "" : " Supera el presupuesto."}`;
     ciudad.pon(dosEtapas(M, K, dist, azar(m.semilla)), Y());
     m.listo(cabe());
-    if (cabe()) b.rehace();
+    if (cabe()) b.rehace(); else b.noSimula(`Este diseño cuesta S/ ${cuesta(M, K)}, más de los ${COSTO.total} del presupuesto, y no se simula.`);
   };
   const b = banco(m, {
     rotulo: "Promedios de muchas encuestas con este diseño.", eje: () => [Math.floor(MU - 9), Math.ceil(MU + 9)], pie: "Gasto promedio de la encuesta, en soles",
@@ -240,8 +249,8 @@ export const multa: Juego = (m) => {
     METODOS.slice(0, k).forEach((x, i) => { const y = 34 + i * (corta ? 58 : 40); d += txt(0, corta ? y + 14 : y + 20, x.n) + rec(x0, corta ? y + 20 : y + 3, (W * x.e) / 0.21, 24, C.estimacion) + txt(x0 + (W * x.e) / 0.21 + 8, corta ? y + 38 : y + 21, x.e, { w: 600 }); });
     let h = 34 + k * (corta ? 58 : 40) + 10;
     if (k === 3) {
-      const tope = Math.max(4, Math.min(30, Math.ceil(Math.abs(ap) * 1.15))), X = (v: number) => 14 + (Math.max(0, Math.min(tope, v)) / tope) * (w - 28), y = h + 84;
-      d += txt(0, h + 26, "Puntos de participación al duplicar la multa", { w: 600 }) + lin([14, y], [w - 14, y]) + marcas(0, tope, 6).map((x) => lin([X(x), y], [X(x), y + 7]) + txt(X(x), y + 25, x, { a: "middle" })).join("") + lin([X(0.1), y - 14], [X(2.1), y - 14], C.estimacion, 8) + circ(X(1.2), y - 14, 9, C.estimacion, filete);
+      const v0 = Number.isFinite(ap) ? ap : 0, tope = Math.max(4, Math.ceil(v0 * 1.15)), piso = Math.min(0, Math.floor(v0 * 1.15)), X = (v: number) => 14 + ((v - piso) / (tope - piso)) * (w - 28), y = h + 84;
+      d += txt(0, h + 26, "Puntos de participación al duplicar la multa", { w: 600 }) + lin([14, y], [w - 14, y]) + marcas(piso, tope, 6).map((x) => lin([X(x), y], [X(x), y + 7]) + txt(X(x), y + 25, String(x).replace("-", "−"), { a: "middle" })).join("") + lin([X(0.1), y - 14], [X(2.1), y - 14], C.estimacion, 8) + circ(X(1.2), y - 14, 9, C.estimacion, filete);
       if (Number.isFinite(ap)) d += lin([X(ap), y], [X(ap), y - 30], C.tinta, 3) + txt(X(ap), y - 36, "Apuesta", { a: X(ap) < 60 ? "start" : X(ap) > w - 60 ? "end" : "middle", w: 600 });
       h = y + 34;
     }
@@ -251,7 +260,7 @@ export const multa: Juego = (m) => {
     const x = METODOS[k++];
     el("div", "", `<h4>${x.n}</h4><p>${x.a}</p><p><b>${x.r}</b></p>`, caja);
     b.textContent = k === 1 ? "Ver el segundo estudio" : "Ver el tercer estudio"; b.hidden = k === 3; pinta();
-    habla.innerHTML = k === 1 ? "Elasticidad 0.21 quiere decir que si la multa cambia 10 %, la participación cambia 2.1 %." : k === 2 ? "Es el mismo país y la misma reforma, y la elasticidad es siete veces menor." : "Cerca de 86 de cada 100 votos que se ganan con más multa son blancos o nulos. Las cifras del segundo estudio salen de su borrador de 2019. La elasticidad del tercero se calculó a partir de sus resultados.";
+    habla.innerHTML = k === 1 ? "Elasticidad 0.21 quiere decir que si la multa cambia 10 %, la participación cambia 2.1 %." : k === 2 ? "Es el mismo país y la misma reforma, y la elasticidad es siete veces menor." : "Según el segundo estudio, cerca de 86 de cada 100 votos que se ganan con más multa son blancos o nulos. Sus cifras salen de su borrador de 2019. La elasticidad del tercero se calculó a partir de sus resultados.";
     if (k === 3) m.revela({ real: 1.2 });
   }, true);
   f.hidden = true;

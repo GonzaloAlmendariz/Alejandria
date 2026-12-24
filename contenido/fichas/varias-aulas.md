@@ -99,7 +99,7 @@ $$\frac{\sum\n{1}{\varphi_i}\,y_i}{\sum\varphi_i}\;\longrightarrow\;\frac{\sum\n
 :::
 **Queda probado (b).**
 :::usa no-responde
-Sesgo igual a covarianza entre promedio.
+El sesgo es la covarianza dividida entre el promedio.
 :::
 
 ## Un ejemplo resuelto

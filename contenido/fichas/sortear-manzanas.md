@@ -5,7 +5,7 @@ alias: [aleatorización por conglomerados, ensayo por conglomerados, sorteo por 
 preguntas: ["¿Cuántas comunidades necesito para evaluar un programa?", "¿Qué pasa si sorteo colegios y no alumnos?"]
 respuesta: "Si el programa se da a manzanas enteras, el error depende de cuántas manzanas hay de cada lado, no de cuántos hogares."
 formula: |
-  $$\n{1}{\text{EMD}}\approx\n{2}{2.8}\sqrt{\frac{S^2\,[\n{3}{1+(b-1)\rho}]}{\n{4}{P(1-P)\,n}}}$$
+  $$\begin{aligned}&\n{1}{\text{EMD}}\approx\\[2pt]&\quad\n{2}{2.8}\sqrt{\frac{S^2\,[\n{3}{1+(b-1)\rho}]}{\n{4}{P(1-P)\,n}}}\end{aligned}$$
   1 arriba | el efecto más chico que casi siempre verías
   2 abajo | 1.96 por la confianza más 0.84 por la potencia
   3 arriba | el efecto de sortear manzanas enteras

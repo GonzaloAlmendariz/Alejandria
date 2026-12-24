@@ -21,5 +21,5 @@ Con 1000 casos, el margen de una muestra aleatoria simple es de ±3.1 puntos. Co
 
 ## Texto de la ficha
 :::copia
-Población: personas de 18 a más años residentes en viviendas particulares de [lugar]. Marco: [lista y año]. Muestra probabilística en tres etapas (manzanas, viviendas y una persona sorteada por vivienda), estratificada por [variable]. Se completaron 1000 entrevistas entre el [fecha] y el [fecha], con una tasa de respuesta de [porcentaje]. Margen de error de ±4.2 puntos para porcentajes cercanos al 50 %, con 95 % de confianza y un efecto de diseño de 1.8. Los datos están ponderados por probabilidad de selección y calibrados por [variables].
+Población: personas de 18 a más años residentes en viviendas particulares de [lugar]. Marco: [lista y año]. Muestra probabilística en tres etapas (manzanas, viviendas y una persona sorteada por vivienda), estratificada por [variable]. Se completaron {entrevistas} entrevistas entre el [fecha] y el [fecha], con una tasa de respuesta de [porcentaje]. Margen de error de ±{margen} puntos para porcentajes cercanos al 50 %, con 95 % de confianza y un efecto de diseño de {deff}. Los datos están ponderados por probabilidad de selección y calibrados por [variables].
 :::

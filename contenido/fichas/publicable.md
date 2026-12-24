@@ -3,7 +3,7 @@ en: publication standards, relative standard error
 simbolos: [CV, RSE]
 alias: [coeficiente de variación, CV, cve, error relativo, dato referencial, referencial, publicable, fiable, relative standard error, tamaño mínimo para publicar, supresión]
 preguntas: ["¿Con cuántos casos puedo publicar un porcentaje?", "¿Qué quiere decir que un dato es referencial?", "¿Qué coeficiente de variación es aceptable?"]
-respuesta: "Cuando su error es chico comparado con el propio dato, y viene de suficientes casos y suficientes lugares."
+respuesta: "Un dato se publica cuando su error es chico comparado con el propio dato, y viene de suficientes casos y suficientes lugares."
 formula: |
   $$\n{1}{\text{CV}}=\frac{\n{2}{\widehat{\operatorname{SE}}(\hat\theta)}}{\n{3}{\hat\theta}}$$
   1 abajo | el error, medido contra el propio dato
@@ -113,6 +113,11 @@ library(survey)
 r <- svyby(~pobre, ~region, d, svymean, vartype = c("se", "ci", "cv"))
 r$aviso <- cut(r$cv, c(0, .15, .30, Inf),
                c("", "referencial", "no fiable"), right = FALSE)
+# si todos responden lo mismo, el error sale cero: se marca, y también los grupos chicos
+r$casos <- c(table(base$region)[as.character(r$region)])
+r$aviso <- as.character(r$aviso)
+r$aviso[r$se == 0] <- "sin variación"
+r$aviso[r$casos < 60] <- "no fiable"      # el mínimo de Chile
 ```
 
 ## Para el informe

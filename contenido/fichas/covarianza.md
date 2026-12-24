@@ -5,7 +5,7 @@ alias: [correlación, coeficiente de correlación, coeficiente de Pearson, corre
 preguntas: ["¿Dos cosas suben y bajan juntas?", "¿Qué pasa con la varianza cuando sumo dos variables?"]
 respuesta: Mide si dos variables se mueven juntas. Es positiva si suben a la vez, negativa si una sube cuando la otra baja.
 formula: |
-  $$\operatorname{Cov}(X,Y)=\n{1}{E}\bigl[(\n{2}{X-E(X)})(\n{3}{Y-E(Y)})\bigr]$$
+  $$\begin{aligned}&\operatorname{Cov}(X,Y)\\[6pt]&\quad=\n{1}{E}\bigl[(\n{2}{X-E(X)})(\n{3}{Y-E(Y)})\bigr]\end{aligned}$$
   1 abajo | el promedio de los productos
   2 arriba | cuánto se aleja $X$ de su centro
   3 abajo | cuánto se aleja $Y$ del suyo

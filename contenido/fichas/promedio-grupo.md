@@ -58,7 +58,7 @@ $$E\bigl[\n{1}{E(Y\mid G)}\bigr]=\n{2}{E(Y)}$$
 :::
 ### b. Factor que depende del grupo
 :::anota
-$$E\bigl[\n{1}{h(G)}\,Y\mid G\bigr]=\n{2}{h(G)}\,E(Y\mid G)$$
+$$\begin{aligned}&E\bigl[\n{1}{h(G)}\,Y\mid G\bigr]\\[4pt]&\quad=\n{2}{h(G)}\,E(Y\mid G)\end{aligned}$$
 1 arriba | algo que solo depende del grupo
 2 abajo | dentro del grupo no cambia: sale
 :::
@@ -143,8 +143,11 @@ Correcto.
 :::si 64
 Supusiste que cada zona pesa la mitad.
 :::
-:::si 54.2
+:::si 82.67
 Intercambiaste los pesos: el 0.3 es de la zona rural.
+:::
+:::si 54.2
+Falta dividir entre 0.7. Los 14 puntos de diferencia, por 0.3, los compensa solo la parte urbana.
 :::
 :::pista
 $50=0.3\cdot36+0.7\cdot u$.

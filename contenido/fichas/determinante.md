@@ -112,7 +112,7 @@ Los factores se multiplican, no se suman.
 $2\cdot3\cdot0.5$.
 :::
 :::solución
-3.
+El volumen se multiplica por los tres estiramientos: $2\cdot3\cdot0.5=3$.
 :::
 
 ## Cuándo no vale

@@ -123,7 +123,7 @@ Ese es el de la columna de unos.
 $\sum x_i^2$ con $x_i$ igual a 0 o 1.
 :::
 :::solución
-480. La diagonal cuenta personas.
+En la diagonal se suman los cuadrados de la columna. Cada mujer aporta $1^2=1$ y los demás, 0. Suman 480.
 :::
 
 ## Cuándo no vale

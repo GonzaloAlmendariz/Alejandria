@@ -6,7 +6,7 @@ capitulos: [6]
 fichas: [deff, conglomerados]
 linea: 'Para saber cuánta gente estaba vacunada bastaban 210 niños. El número sale de un efecto de diseño de 2.'
 ---
-Para estimar qué parte de los niños está vacunada, con una muestra simple y un margen de 10 puntos, bastan 96. Pero nadie tiene una lista de todos los niños de un país, y visitar 96 lugares para ver a un niño en cada uno es muy costoso.
+Para estimar qué parte de los niños está vacunada, con una muestra simple y un margen de 10 puntos, el cálculo da 96.04 y el programa usó 96. Pero nadie tiene una lista de todos los niños de un país, y visitar 96 lugares para ver a un niño en cada uno es muy costoso.
 
 Las encuestas de vacunación contra la viruela en África occidental, en 1968 y 1969, ya iban por conglomerados. El programa de inmunización de la Organización Mundial de la Salud siguió ese camino. Se eligen 30 lugares. En cada uno se sortea una casa y se sigue por la más cercana hasta juntar siete niños.
 

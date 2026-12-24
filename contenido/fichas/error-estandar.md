@@ -656,7 +656,7 @@ svymean(~y, d)
 
 ## Para el informe
 :::anota
-"El gasto promedio es de 14.2 soles al día, con un {1:error estándar de 0.46} ({2:muestra aleatoria simple de 150 hogares entre 1200})."
+"Los estudiantes dedican al estudio 14.2 horas a la semana en promedio, con un {1:error estándar de 0.46} ({2:muestra aleatoria simple de 150 estudiantes entre 1200})."
 1 arriba | cuánto puede moverse el promedio
 2 abajo | de dónde sale ese error
 :::

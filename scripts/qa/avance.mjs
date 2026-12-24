@@ -44,7 +44,19 @@ try {
   await p.reload(); await p.getByText("Mi nota de prueba").waitFor();
   assert(lineas().length >= antes.length + 1);
   console.log("4. Carpeta borrada: se repuso desde la copia local");
+
+  // iCloud Drive falla un momento: en el lugar de la carpeta hay un archivo y no se puede escribir. La copia local sí guarda.
+  const aparte = `${carpeta}-aparte`; fs.renameSync(carpeta, aparte); fs.writeFileSync(carpeta, "");
+  await p.locator(".notas textarea").fill("Escrita sin iCloud"); await p.getByText("Guardar la nota").click();
+  await p.getByText("no se pudo copiar a la carpeta").waitFor();
+  fs.rmSync(carpeta); fs.renameSync(aparte, carpeta);
+  await p.getByText("no se pudo copiar a la carpeta").waitFor({ state: "detached", timeout: 40_000 });
+  assert(lineas().some((e) => e.texto === "Escrita sin iCloud"));
+  await p.locator(".notas textarea").fill("Escrita al volver"); await p.getByText("Guardar la nota").click(); await p.waitForTimeout(500);
+  assert.equal(new Set(lineas().map((e) => e.id)).size, lineas().length);
+  console.log("5. Tras una falla momentánea de la carpeta, el aviso siguió hasta que se copió lo que faltaba");
+
   const ajena = await fetch(`${url}api/avance`, { headers: { Origin: "https://ejemplo.com", "X-Alejandria": "1" } });
   assert.equal(ajena.status, 403);
-  console.log("5. Una página ajena no puede leer el avance");
+  console.log("6. Una página ajena no puede leer el avance");
 } finally { await b.close(); s.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }

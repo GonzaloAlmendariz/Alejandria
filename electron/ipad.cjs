@@ -42,13 +42,13 @@ function creaServidor({ raiz, almacen, acceso, alGuardar = () => {} }) {
     if (no) return contesta(403, { ok: false, mensaje: no });
 
     if (esApi) {
-      const intenta = (f) => { try { contesta(200, { ok: true, ...f() }); } catch (e) { contesta(400, { ok: false, mensaje: e.message }); } };
+      const intenta = async (f) => { try { contesta(200, { ok: true, ...(await f()) }); } catch (e) { contesta(400, { ok: false, mensaje: e.message }); } };
       if (pedido.method === "GET") return intenta(() => almacen().leer());
       if (pedido.method !== "POST") return contesta(405, { ok: false, mensaje: "Operación no permitida." });
       const trozos = [];
       let largo = 0;
       pedido.on("data", (t) => { largo += t.length; if (largo > MAX_CUERPO) pedido.destroy(); else trozos.push(t); });
-      pedido.on("end", () => intenta(() => { const r = almacen().guardar(JSON.parse(Buffer.concat(trozos).toString("utf8"))); alGuardar(); return r; }));
+      pedido.on("end", () => intenta(async () => { const r = await almacen().guardar(JSON.parse(Buffer.concat(trozos).toString("utf8"))); alGuardar(); return r; }));
       return undefined;
     }
 
@@ -67,7 +67,7 @@ const entorno = () => ({ ...process.env, TAILSCALE_BE_CLI: "1" });
 
 function pregunta(programa, args) {
   return new Promise((listo, falla) => execFile(programa, args, { env: entorno(), timeout: 15_000, maxBuffer: 20_000_000 }, (e, salida, error) => {
-    if (e) return falla(new Error((error || e.message).trim()));
+    if (e) return falla(new Error(/not running|failed to connect|is stopped/i.test(error) ? "Tailscale no está abierto en esta Mac. Ábrelo y vuelve a esta pantalla." : (error || e.message).trim()));
     try { return listo(JSON.parse(salida || "{}")); } catch { return falla(new Error("Tailscale dio una respuesta que la app no reconoce.")); }
   }));
 }

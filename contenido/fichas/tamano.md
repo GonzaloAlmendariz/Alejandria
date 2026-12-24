@@ -108,7 +108,7 @@ Eleva $d$ al cuadrado, reemplaza y despeja $n$. **Queda probado (b).**
 El 2.8 de esa ficha es $z+z_\beta$.
 :::
 :::nota Aproximación rápida
-$2.8^2\approx7.85$ y la suma de varianzas no pasa de 0.5. Sale $n\approx4/d^2$ por grupo: 400 para ver 10 puntos y 1600 para ver 5.
+$2.802^2\approx7.85$ y la suma de varianzas no pasa de 0.5. Sale $n\approx4/d^2$ por grupo: 400 para ver 10 puntos y 1600 para ver 5.
 :::
 ### 3. Reparto con menor varianza
 Con $n_1+n_2=n$, la varianza de la diferencia es

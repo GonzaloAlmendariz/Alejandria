@@ -5,10 +5,10 @@ alias: [bayes completo, estimación bayesiana, intervalo creíble, intervalo bay
 preguntas: ["¿Cómo combino una encuesta anterior con una nueva?", "¿Qué es un intervalo creíble?"]
 respuesta: "Lo que creías antes se escribe como si fueran encuestas ya hechas. Se suman a las nuevas, y el resultado es una distribución para el valor real."
 formula: |
-  $$\text{Beta}(\n{1}{a},\n{2}{b})\ \to\ \text{Beta}(a+\n{3}{k},\ b+\n{4}{n-k})$$
+  $$\begin{aligned}&\text{Beta}(\n{1}{a},\n{2}{b})\ \to\\[6pt]&\quad\text{Beta}(a+\n{3}{k},\ b+\n{4}{n-k})\end{aligned}$$
   1 arriba | síes que ya contabas
-  2 abajo | noes que ya contabas
-  3 arriba | síes nuevos
+  2 arriba | noes que ya contabas
+  3 abajo | síes nuevos
   4 abajo | noes nuevos
 figura: conjugados
 confunde:
@@ -111,7 +111,7 @@ Es sobre el total, 200.
 $20/200$.
 :::
 :::solución
-10 %.
+Beta(10, 10) equivale a 20 encuestas. Con las 180 nuevas son 200, y $20/200=0.10$, el 10 %.
 :::
 ### Ningún sí entre 30
 0 de 30 conocen un programa. Empiezas con Beta(1, 1). ¿Qué dice el promedio de después?

@@ -3,7 +3,7 @@ en: when the bootstrap fails
 simbolos: [B]
 alias: [bootstrap, remuestreo, resampling, bootstrap percentil, intervalo de percentiles, block bootstrap, cluster bootstrap]
 preguntas: ["¿El bootstrap corrige una muestra chica?", "¿Cómo hago bootstrap con una encuesta por manzanas?", "¿Cuántas repeticiones de bootstrap?"]
-respuesta: "No conviene con pocos datos, porque subestima el error, ni cuando el remuestreo no sigue el diseño con que se sorteó."
+respuesta: "El bootstrap no agrega información. Con pocos datos da un intervalo angosto, y si remuestreas distinto de como sorteaste, mide otro error."
 formula: |
   $$\operatorname{SE}_{\text{boot}}=\n{1}{\sqrt{\frac{n-1}n}}\cdot\n{2}{\frac s{\sqrt n}}$$
   1 arriba | siempre menor que 1: encoge el error

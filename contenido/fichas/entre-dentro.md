@@ -155,8 +155,11 @@ Esa es solo la parte de dentro. Los promedios también difieren.
 :::si 52
 Sumaste las dos varianzas. Se promedian con sus pesos.
 :::
+:::si 62
+La distancia de cada promedio al general es 3, no 6.
+:::
 :::si 44
-La distancia de cada promedio al general es 3, no 6. Y es la varianza de los promedios lo que se suma.
+Dividiste entre 1 la suma de $3^2$ y $3^2$. Son todos los distritos, no una muestra: se divide entre 2 y sale 9.
 :::
 :::pista
 El promedio general es 23. Usa (b).

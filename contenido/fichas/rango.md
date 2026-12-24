@@ -133,7 +133,7 @@ Solo sobra una.
 ¿Cuántas quedan después de sacar una?
 :::
 :::solución
-4.
+Hay 4 columnas de distritos y una constante. Los distritos suman la constante, así que una sobra: $5-1=4$.
 :::
 ### Coeficientes con otra constante
 En el ejemplo, pon la constante en 5. ¿Cuánto debe valer sur para que la predicción sea la misma?

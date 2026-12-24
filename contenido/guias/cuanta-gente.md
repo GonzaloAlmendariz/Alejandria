@@ -6,7 +6,7 @@ preguntas: ["¿Cuántas personas tengo que entrevistar?", "¿De qué tamaño deb
 Primero se fija el margen de error aceptable. El número de entrevistas se calcula a partir de él.
 
 ## Margen de error aceptable
-Depende de la decisión que se tomará con el dato. Si con 45 % y con 55 % la decisión es la misma, un margen de 5 puntos es suficiente. Para un porcentaje cercano a 50 y 95 % de confianza, ese margen pide 385 respuestas con [[cuanta-gente|muestra aleatoria simple]].
+Depende de la decisión que se tomará con el dato. Si con 45 % y con 55 % la decisión es la misma, un margen de 5 puntos es suficiente. Para un porcentaje cercano a 50 y 95 % de confianza, ese margen pide 385 respuestas con [[cuanta-gente|muestra aleatoria simple]]. En una población de 300 personas bastan 169: el campo de población hace ese cálculo.
 :::calculadora cuanta-gente e=5 p=50
 :::
 
@@ -22,7 +22,7 @@ El margen anterior es para el total. Si el informe da un dato por región, cada 
 Si se espera que responda el 65 %, hay que visitar 860 viviendas para obtener 559 respuestas. Eso repone la cantidad y no corrige las diferencias entre quienes responden y quienes no. Ese problema está en [[no-responde|sesgo por falta de respuesta]].
 
 ## Texto para la propuesta
-El texto indica de dónde sale cada número. Si el presupuesto se reduce, se puede calcular el nuevo margen.
+El texto usa los números de las calculadoras. Si el presupuesto se reduce, escribe las entrevistas posibles en la segunda y el margen se vuelve a calcular.
 :::copia
-Se realizarán 559 entrevistas, con un margen de error de ±5 puntos para porcentajes cercanos al 50 % y 95 % de confianza. El cálculo supone un efecto de diseño de 1.45 (10 entrevistas por manzana y correlación intraclase de 0.05). Con una tasa de respuesta de 65 %, se seleccionarán 860 viviendas.
+Se realizarán {entrevistas} entrevistas{poblacion}, con un margen de error de ±{margen} puntos para porcentajes cercanos al {porcentaje} % y {confianza} % de confianza. El cálculo supone un efecto de diseño de {deff} ({grupo} entrevistas por manzana y correlación intraclase de {icc}). Con una tasa de respuesta de 65 %, se seleccionarán {viviendas} viviendas.
 :::

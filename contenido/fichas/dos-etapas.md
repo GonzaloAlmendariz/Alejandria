@@ -233,7 +233,9 @@ weighted.mean(p, M)       # 50, el real
 weighted.mean(p, M^2)     # 46.7, según tamaño y aula completa sin pesos
 
 library(survey)           # peso = 1 / (prob_aula * prob_alumno)
-d <- svydesign(ids = ~aula, strata = ~facultad, weights = ~peso, data = base)
+# nest = TRUE si la numeración se repite entre estratos
+d <- svydesign(ids = ~aula, strata = ~facultad, weights = ~peso,
+               nest = TRUE, data = base)
 ```
 
 ## Para el informe

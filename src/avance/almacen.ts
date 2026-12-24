@@ -1,13 +1,15 @@
 import { useSyncExternalStore } from "react";
-import { une, vigentes, type Datos, type Evento } from "./eventos";
+import { deOtroDia, reconoce, une, vigentes, type Datos, type Evento } from "./eventos";
 
-type Respuesta = { ok: boolean; mensaje?: string; carpeta?: string; eventos?: Evento[]; guardados?: string[]; danadas?: number; errores?: string[] };
-export type EstadoIpad = Respuesta & { hay?: boolean; activo?: boolean; activando?: "" | "conectando" | "permiso"; direccion?: string; dueno?: string; problema?: string };
+type Respuesta = { ok: boolean; mensaje?: string; carpeta?: string; eventos?: Evento[]; guardados?: string[]; danadas?: number; errores?: string[]; /** La carpeta elegida está al día. Puede fallar ella y no la copia local. */ enCarpeta?: boolean };
+export type EstadoIpad = Respuesta & { hay?: boolean; activo?: boolean; activando?: "" | "conectando" | "permiso"; direccion?: string; /** La que tenía antes, si cambió. */ anterior?: string; dueno?: string; problema?: string };
 type Puente = { leer(): Promise<Respuesta>; guardar(e: Evento[]): Promise<Respuesta>; elegir?(): Promise<Respuesta>; mostrar?(): Promise<Respuesta>; alCambiar?(avisa: () => void): void; ipad?: { estado(): Promise<EstadoIpad>; activar(): Promise<EstadoIpad>; apagar(): Promise<EstadoIpad> } };
 declare global { interface Window { alejandriaEscritorio?: Puente & { escritorio: true } } }
 
 /** La app abierta desde el iPad, por la red privada. La carpeta está en la Mac y a ratos no contesta. */
 export const enIpad = !window.alejandriaEscritorio && location.protocol === "https:" && location.hostname.endsWith(".ts.net");
+/** Abierta desde el ícono de la pantalla de inicio. Safari y el ícono guardan sus datos por separado. */
+export const instalada = matchMedia("(display-mode: standalone)").matches;
 const SIN_MAC = "La Mac no responde.";
 
 /** La carpeta: por Electron en la app, por el servidor local en un navegador, por la red privada en el iPad. */
@@ -24,8 +26,8 @@ function buscaPuente(): Puente | null {
   return { leer: () => pide(), guardar: (e) => pide(e) };
 }
 
-export type Guardado = { eventos: Evento[]; listo: boolean; carpeta: string; pendientes: number; problema: string; enCarpeta: boolean; fragil: boolean };
-let estado: Guardado = { fragil: false, eventos: [], listo: false, carpeta: "", pendientes: 0, problema: "", enCarpeta: false };
+export type Guardado = { eventos: Evento[]; listo: boolean; carpeta: string; pendientes: number; problema: string; enCarpeta: boolean; /** Registros que no están ni en este navegador ni en la carpeta: se pierden al cerrar. */ enRiesgo: number; /** No se pudo leer lo guardado, así que no se sabe si hay avance. */ sinLeer: boolean; futuros: number; danadas: number };
+let estado: Guardado = { enRiesgo: 0, sinLeer: false, futuros: 0, danadas: 0, eventos: [], listo: false, carpeta: "", pendientes: 0, problema: "", enCarpeta: false };
 let todos: Evento[] = [];
 const oyentes = new Set<() => void>();
 const publica = (cambio: Partial<Guardado>) => { estado = { ...estado, ...cambio }; oyentes.forEach((f) => f()); };
@@ -58,8 +60,15 @@ async function enNavegador<T>(hacer: (t: IDBObjectStore) => IDBRequest<T> | void
   }
   return null;
 }
-async function alNavegador(l: Evento[]) {
-  if (l.length) publica({ fragil: !(await enNavegador((t) => { l.forEach((e) => t.put(e)); }, "readwrite")) });
+const sinNavegador = new Map<string, Evento>();
+const cuantos = () => ({ pendientes: puente ? faltan().length : 0, enRiesgo: [...sinNavegador.keys()].filter((id) => !enCarpeta.has(id)).length });
+/** Guarda en el navegador lo nuevo y lo que antes no se pudo. Que uno entre no quiere decir que los anteriores estén a salvo. */
+async function alNavegador(nuevos: Evento[] = []) {
+  const l = [...new Map([...sinNavegador, ...nuevos.map((e) => [e.id, e] as const)]).values()];
+  if (!l.length) return;
+  const bien = await enNavegador((t) => { l.forEach((e) => t.put(e)); }, "readwrite");
+  l.forEach((e) => (bien ? sinNavegador.delete(e.id) : sinNavegador.set(e.id, e)));
+  publica(cuantos());
 }
 
 function aparato() {
@@ -73,24 +82,31 @@ function aparato() {
 let enviando: Promise<void> = Promise.resolve();
 let reintento: ReturnType<typeof setTimeout> | undefined;
 let espera = 15_000, leido = false;
-const faltan = () => todos.filter((e) => !enCarpeta.has(e.id));
+/** La Mac guarda dos copias. Si una falló, aquí queda el motivo hasta que una lectura completa la reponga. */
+let incompleta = "";
+const faltan = () => todos.filter((e) => !enCarpeta.has(e.id) && reconoce(e));
+const lista = () => ({ eventos: vigentes(todos), futuros: todos.filter((e) => deOtroDia(e)).length });
+const motivo = (e: unknown) => (!(e instanceof Error) || !e.message ? "No se pudo escribir en la carpeta." : e instanceof TypeError ? "Alejandría no responde en esta computadora. Ciérrala y vuelve a abrirla." : e.message);
 
 /** Lee la carpeta si hace falta y manda lo que no tenga. Va en fila: nunca hay dos a la vez. */
 function envia() {
   if (!puente) return enviando;
   return (enviando = enviando.then(async () => {
     clearTimeout(reintento);
+    if (sinNavegador.size) void alNavegador();
     try {
       if (!leido) { leido = true; try { await recibe(await puente.leer()); } catch (e) { leido = false; throw e; } }
       while (faltan().length) {
         const r = await puente.guardar(faltan().slice(0, 2000));
         if (!r.ok || !r.guardados?.length) throw new Error(r.mensaje);
         r.guardados.forEach((id) => enCarpeta.add(id));
-        publica({ pendientes: faltan().length, enCarpeta: true, carpeta: r.carpeta ?? estado.carpeta, problema: r.errores?.[0] ?? "" });
+        incompleta = r.errores?.[0] ?? incompleta;
+        publica({ ...cuantos(), enCarpeta: r.enCarpeta ?? true, carpeta: r.carpeta ?? estado.carpeta, problema: incompleta });
       }
-      espera = 15_000;
+      // Leer repone en cada copia lo que le falte: se repite hasta que las dos estén completas.
+      if (incompleta) { leido = false; reintento = setTimeout(envia, espera); espera = Math.min(espera * 2, 300_000); } else espera = 15_000;
     } catch (e) {
-      publica({ pendientes: faltan().length, enCarpeta: false, problema: e instanceof Error && e.message ? e.message : "No se pudo escribir en la carpeta." });
+      publica({ ...cuantos(), enCarpeta: false, problema: motivo(e), sinLeer: !todos.length });
       reintento = setTimeout(envia, espera);
       if (enIpad) espera = Math.min(espera * 2, 300_000);
     }
@@ -104,17 +120,19 @@ async function recibe(r: Respuesta) {
   if (!r.ok || !r.eventos) throw new Error(r.mensaje || "No se pudo leer la carpeta del avance.");
   enCarpeta.clear();
   r.eventos.forEach((e) => enCarpeta.add(e.id));
+  incompleta = r.errores?.[0] ?? "";
   const habia = new Set(todos.map((e) => e.id)), nuevos = r.eventos.filter((e) => !habia.has(e.id));
   todos = une(todos, nuevos);
-  publica({ eventos: nuevos.length ? vigentes(todos) : estado.eventos, carpeta: r.carpeta ?? "", enCarpeta: true, problema: r.errores?.[0] ?? "", pendientes: faltan().length });
+  publica({ ...lista(), danadas: r.danadas ?? 0, sinLeer: !todos.length && r.enCarpeta === false, carpeta: r.carpeta ?? "", enCarpeta: r.enCarpeta ?? true, problema: incompleta, ...cuantos() });
   await alNavegador(nuevos);
 }
 
 const pasan = (ms: number) => new Promise<void>((listo) => { setTimeout(listo, ms); });
 
 export async function inicia() {
-  todos = une(todos, (await enNavegador<Evento[]>((t) => t.getAll(), "readonly"))?.da ?? []);
-  publica({ eventos: vigentes(todos) });
+  const aqui = await enNavegador<Evento[]>((t) => t.getAll(), "readonly");
+  todos = une(todos, aqui?.da ?? []);
+  publica({ ...lista(), sinLeer: !aqui && !puente });
   // El iPad no espera a una Mac dormida: abre con lo suyo y se pone al día cuando conteste.
   await (enIpad ? Promise.race([alDia(), pasan(todos.length ? 1500 : 8000)]) : alDia());
   publica({ listo: true });
@@ -128,7 +146,7 @@ export async function inicia() {
 export function anota(d: Datos): Evento {
   const e = { v: 1, id: crypto.randomUUID(), t: Date.now(), aparato: aparato(), ...d } as Evento;
   todos = [...todos, e];
-  publica({ eventos: vigentes(todos), pendientes: puente ? faltan().length : 0 });
+  publica({ ...lista(), ...cuantos() });
   void alNavegador([e]);
   void envia();
   return e;
@@ -140,16 +158,15 @@ export const puedeElegir = Boolean(puente?.elegir);
 export const ipad = puente?.ipad;
 export const copia = () => todos.map((e) => JSON.stringify(e)).join("\n") + "\n";
 
+/** Carga una copia. Lo que la carpeta no reconocería no entra: detendría la copia de lo demás. */
 export async function trae(texto: string) {
-  const nuevos = texto.split("\n").flatMap((l) => {
-    try { const e = JSON.parse(l) as Evento; return e.v === 1 && typeof e.id === "string" && typeof e.t === "number" && typeof e.tipo === "string" ? [e] : []; } catch { return []; }
-  });
+  const l = texto.split("\n").filter((x) => x.trim()), nuevos = l.flatMap((x) => { try { const e: unknown = JSON.parse(x); return reconoce(e) ? [e] : []; } catch { return []; } });
   const antes = todos.length;
   todos = une(todos, nuevos);
   await alNavegador(todos);
-  publica({ eventos: vigentes(todos) });
+  publica(lista());
   void envia();
-  return todos.length - antes;
+  return { agregados: todos.length - antes, leidos: nuevos.length, sinReconocer: l.length - nuevos.length };
 }
 
 const suscribe = (f: () => void) => { oyentes.add(f); return () => { oyentes.delete(f); }; };

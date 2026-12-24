@@ -11,13 +11,34 @@ export const num = (x: number, d = 2) => {
 };
 export const fijo = (x: number, d = 2) => x.toFixed(d).replace(/^-(?=0\.?0*$)/, "").replace("-", "−");
 
-/** Lee lo que escribe una persona: 0.5, 0,5, 1/2, −3/50, 40 %. */
-export function lee(t: string) {
-  const s = t.trim().replace(/[−–]/g, "-").replace(/\s/g, "").replace(",", ".");
-  const m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/(\d+\.?\d*|\.\d+))?(%)?$/);
-  if (!m) return NaN;
-  return (Number(m[1]) / (m[2] ? Number(m[2]) : 1)) / (m[3] ? 100 : 1);
+/** Lo que puede significar un número con comas, puntos o espacios. Va primero lo más probable.
+ *  Solo hay duda con un separador y tres cifras detrás: "1,200" suele ser mil doscientos y "1.200", uno con dos décimas. */
+function cifras(s: string): number[] {
+  if (/^(\d+\.?\d*|\.\d+)$/.test(s)) return /^[1-9]\d{0,2}\.\d{3}$/.test(s) ? [Number(s), Number(s.replace(".", ""))] : [Number(s)];
+  if (/^[1-9]\d{0,2},\d{3}$/.test(s)) return [Number(s.replace(",", "")), Number(s.replace(",", "."))];
+  if (/^\d*,\d+$/.test(s)) return [Number(s.replace(",", "."))];
+  if (/^\d{1,3}(?:[ ,'’]\d{3})+(?:\.\d+)?$/.test(s)) return [Number(s.replace(/[ ,'’]/g, ""))]; // 1,200,000.5 y 25'000,000
+  if (/^\d{1,3}(?:[ .'’]\d{3})+(?:,\d+)?$/.test(s)) return [Number(s.replace(/[ .'’]/g, "").replace(",", "."))]; // 1.200.000,5
+  return [];
 }
+
+/** Todas las lecturas posibles de lo que escribe una persona: 0.5, 0,5, 1/2, 1 1/2, −3/50, 40 %, 1,200. Vacío si no es un número.
+ *  Con `enPorcentaje`, lo pedido ya está en porcentaje y "40 %" es 40. */
+export function lecturas(t: string, enPorcentaje = false): number[] {
+  const s = t.trim().replace(/[−–]/g, "-").replace(/\s+/g, " ").replace(/ ?([/%+-]) ?/g, "$1"), m = s.match(/^([+-]?)(?:(\d+) (?=\d{1,2}\/))?([^/%+-]+)(?:\/([^/%+-]+))?(%?)$/);
+  if (!m) return [];
+  const [, signo, entero, arriba, abajo, cien] = m, k = (signo === "-" ? -1 : 1) / (cien && !enPorcentaje ? 100 : 1);
+  return cifras(arriba).flatMap((a) => (abajo ? cifras(abajo) : [1]).map((b) => k * (Number(entero ?? 0) + a / b))).filter(Number.isFinite);
+}
+/** La lectura más probable. Al contar personas o casos, "1.200" es mil doscientos.
+ *  Con `proporcion`, un campo que pide porcentaje entiende 0.5 como 50; para medio por ciento se escribe "0.5 %". */
+type Como = { enPorcentaje?: boolean; conteo?: boolean; proporcion?: boolean };
+export const lee = (t: string, { enPorcentaje = false, conteo = false, proporcion = false }: Como = {}) => {
+  const l = lecturas(t, enPorcentaje), v = (conteo ? l.find(Number.isInteger) : undefined) ?? l[0] ?? NaN;
+  return proporcion && v > 0 && v < 1 && !t.includes("%") ? Number((100 * v).toPrecision(12)) : v;
+};
+/** Varios números en un solo campo. Los separan espacios, punto y coma, o comas si no hay otra cosa. */
+export const leeLista = (t: string, como?: Como) => { const s = t.trim().replace(/\s+%/g, "%"); return s.split(/[;\s]/.test(s) ? /\s*;\s*|,?\s+/ : ",").map((x) => x.replace(/,$/, "")).filter(Boolean).map((x) => lee(x, como)); };
 
 /** Azar con semilla: el mismo número da siempre el mismo sorteo. */
 export const azar = (semilla: number) => () => {
@@ -34,6 +55,8 @@ export const sortea = <T,>(lista: readonly T[], n: number, r: Azar) => {
   for (let i = 0; i < n; i++) { const j = i + Math.floor(r() * (l.length - i)); [l[i], l[j]] = [l[j], l[i]]; }
   return l.slice(0, n);
 };
+/** Las posiciones de 0 a n − 1 en un orden al azar, distinto cada vez. */
+export const mezcla = (n: number) => sortea(Array.from({ length: n }, (_, i) => i), n, Math.random);
 export const combina = <T,>(l: readonly T[], n: number): T[][] => n === 0 ? [[]] : l.flatMap((x, i) => combina(l.slice(i + 1), n - 1).map((c) => [x, ...c]));
 
 /** Acumulada de la normal estándar, con error menor a 1e-7 (serie y fracción continua). */
