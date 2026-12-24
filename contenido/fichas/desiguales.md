@@ -110,7 +110,7 @@ $$\frac{1000}{\n{1}{1.6}}=625\qquad\frac{\n{2}{98}}{\sqrt{\n{3}{625}}}=3.92$$
 ## Cuándo no vale
 - **Si los pesos van con lo que mides,** la fórmula sobrestima el efecto. Dar más probabilidad a las empresas grandes al medir ventas desiguala los pesos y baja el error.
 - **No incluye los conglomerados.** Para el error completo usa el diseño: [[ultimo|último conglomerado]].
-- **Ponderar sigue siendo necesario.** Quitar los pesos baja el error, pero puede agregar un sesgo mucho mayor.
+- **Este costo no basta para dejar de ponderar.** Quitar los pesos baja el error, pero puede agregar un sesgo mucho mayor.
 
 :::anota
 $$\text{error total}^2=\n{1}{\text{varianza}}+\n{2}{\text{sesgo}^2}$$

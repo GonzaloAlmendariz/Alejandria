@@ -138,7 +138,7 @@ La primera.
 ## Cuándo no vale
 - **En una encuesta con conglomerados** los errores se relacionan. $\sigma^2(X'X)^{-1}$ ya no es la varianza, y hace falta la [[robusto|robusta]].
 - **Una palanca alta no indica un error.** Indica que ese punto puede cambiar la recta.
-- **Si el modelo es incorrecto,** mínimos cuadrados estima con precisión algo distinto de lo que buscabas.
+- **Si el modelo es incorrecto,** mínimos cuadrados estima algo distinto de lo que buscabas.
 
 ## En R
 ```r
