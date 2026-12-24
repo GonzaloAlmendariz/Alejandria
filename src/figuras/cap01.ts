@@ -88,7 +88,7 @@ export const cuadrados: Figura = (c) => {
   elige(c.raiz, [[0, "Dividir entre n"], [1, "Dividir entre n − 1"]], quita, (v) => { quita = v; pinta(); });
   const s = svg(c.raiz, "Varianza de cada muestra dibujada como un cuadrado"), nota = dice(c.raiz);
   const pinta = () => {
-    const re = S2(CASAS), V = PARES.map((p) => S2(p.map((i) => CASAS[i]), quita)), m = media(V), W = s.ancho(), chico = W < 700, u = (chico ? W / 3 - 14 : W / 9) / Math.sqrt(18), T = 44, H = chico ? 500 : 220;
+    const re = S2(CASAS), V = PARES.map((p) => S2(p.map((i) => CASAS[i]), quita)), m = media(V), W = s.ancho(), chico = W < 800, u = (chico ? Math.min(150, W / 3 - 14) : W / 9) / Math.sqrt(18), T = 44, H = chico ? 500 : 220;
     const q = (x: number, y: number, a: number, f: string, e = "") => rec(x, y - Math.sqrt(a) * u, Math.sqrt(a) * u, Math.sqrt(a) * u, f, e);
     const fx = chico ? 4 : W * 0.76, fy = chico ? H - 60 : 150;
     s.pon(W, H + T, `<g transform="translate(0,${T})">` + V.map((v, k) => { const x = chico ? (k % 3) * (W / 3) + 4 : k * (W / 8.2) + 4, y = chico ? (k > 2 ? 260 : 120) : 150; return q(x, y, v, C.estimacion) + lin([x, y], [x + (chico ? W / 3 - 12 : W / 9), y]) + txt(x, y + 24, `${nombres(PARES[k])}: ${num(v)}`, { t: 16 }); }).join("")
@@ -244,7 +244,7 @@ export const pesoIdea: Figura = (c) => {
   boton(fila(c.raiz), "Sortear otra vez", () => { sem++; pinta(); }, true);
   const pinta = () => {
     const y = [...Array(g).keys()].map((i) => 2 + ((i * 7) % 11)), sel = sortea([...y.keys()], n, azar(sem * 97)), on = new Set(sel), W = s.ancho(), col = 10, u = Math.min(60, W / col), tot = sel.reduce((a, i) => a + y[i], 0), T = 40, una = sel.find((i) => i < col);
-    s.pon(W, u * 4 + 4 + T, y.map((v, i) => { const x = (i % col) * u + 2, t = Math.floor(i / col) * u + 2 + T; return rec(x, t, u - 6, u - 6, on.has(i) ? C.muestra : C.poblacion, filete) + txt(x + (u - 6) / 2, t + u / 2 + 3, v, { a: "middle", t: Math.min(20, u * 0.42), lectura: true, color: on.has(i) ? "#fff" : C.tinta }); }).join("") + (una === undefined ? "" : apunta([Math.max(110, Math.min(W - 110, una * u + u / 2)), 16], [una * u + u / 2 - 1, T - 1], [`esta casa vale por ${num(g / n)}`], {})));
+    s.pon(W, u * 4 + 4 + T, y.map((v, i) => { const x = (i % col) * u + 2, t = Math.floor(i / col) * u + 2 + T; return rec(x, t, u - 6, u - 6, on.has(i) ? C.muestra : C.poblacion, filete) + txt(x + (u - 6) / 2, t + u / 2 + 3, v, { a: "middle", t: Math.min(20, u * 0.42), lectura: true, color: on.has(i) ? "#fff" : C.tinta }); }).join("") + (una === undefined ? "" : apunta([Math.max(110, Math.min(W - 110, una * u + u / 2)), 16], [una * u + u / 2 - 1, T - 1], [`esta casa representa a ${num(g / n)}`], {})));
     nota.textContent = `Cada casa visitada pesa ${g}/${n} = ${num(g / n)}. La muestra suma ${tot}, así que el total estimado es ${num(g / n)} × ${tot} = ${num((g / n) * tot, 1)}. El total real es ${y.reduce((a, b) => a + b, 0)}.`;
   };
   c.dibuja(pinta);

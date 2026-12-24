@@ -75,6 +75,24 @@ async function mueve(p) {
     for (let i = 0; i < n; i++) await f.evaluate((e, i) => e.querySelectorAll("button")[i]?.click(), i);
     const t = await f.innerText();
     if (/NaN|undefined|Infinity|∞/.test(t) || (await f.innerHTML()).includes("NaN")) falla(p.donde, `la figura ${nombre} muestra un valor roto`);
+    // La letra de la figura se lee, y con cada mando en sus extremos ningún rótulo queda fuera del dibujo.
+    const mal = await f.evaluate((e, sinTope) => {
+      const r = new Set(), mira = (cuando) => { for (const s of e.querySelectorAll("svg.lienzo")) {
+        const m = s.getBoundingClientRect(), k = m.width / s.viewBox.baseVal.width;
+        if (!m.width) continue;
+        for (const t of s.querySelectorAll("text")) {
+          const c = t.getBoundingClientRect(), z = parseFloat(getComputedStyle(t).fontSize) * k, q = t.textContent.slice(0, 24);
+          if (!c.width || !q.trim()) continue;
+          if (z < 11.5) r.add(`letra de ${z.toFixed(1)}px: ${q}`);
+          if (!sinTope && (c.left < m.left - 12 || c.right > m.right + 12 || c.top < m.top - 12 || c.bottom > m.bottom + 12)) r.add(`rótulo fuera del dibujo ${cuando}: ${q}`);
+        }
+      } };
+      for (const i of e.querySelectorAll("input[type=range]")) { const antes = i.value; for (const v of [i.min, i.max, antes]) { i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); mira(`con ${i.closest(".regla")?.querySelector("span").textContent} en ${v}`); } }
+      mira("al abrir");
+      return [...r];
+    }, nombre === "inversa"); // Cerca de no tener inversa, las flechas crecen sin límite: eso es lo que muestra.
+    mal.slice(0, 4).forEach((x) => falla(p.donde, `figura ${nombre}, ${x}`));
+    if (await f.evaluate((e) => [...e.querySelectorAll("[aria-live]")].some((x) => x.textContent === "No se pudo copiar."))) falla(p.donde, `la figura ${nombre} no se pudo copiar`);
     const vuelve = await f.evaluate((e) => { const b = [...e.querySelectorAll("button")].find((x) => x.textContent === "Reiniciar la figura"); b?.click(); return Boolean(b); });
     if (vuelve && (await foto()) !== antes) falla(p.donde, `la figura ${nombre} no vuelve a su estado inicial al reiniciarla`);
   }

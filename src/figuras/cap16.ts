@@ -52,8 +52,8 @@ const CANTO: Camara = { y: 0, p: 0.03 }, LIBRE: Camara = { y: -0.5, p: 0.5 };
 export const proyeccion: Figura = (c) => {
   const y = [6, 6, 12];
   let a = 6, b = 1, para = () => {};
-  const p2 = svg(c.raiz, "Tres hogares, una recta y sus tres errores"), v3 = espacio3d(c, c.raiz, "El gasto real, el plano de las rectas posibles y la distancia entre ambos.", { vistas: [[NOMBRE.vista, LIBRE], ["Ver de canto", CANTO]], centro: [1.6, 0, 0.7], alcance: 4.6, H: 280 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  const ma = mando(g, { rotulo: "a, inicio de la recta", min: -4, max: 14, paso: 0.5, valor: a, formato: num, alMover: (v) => { para(); a = v; pinta(); } }), mb = mando(g, { rotulo: "b, pendiente", min: -2, max: 7, paso: 0.5, valor: b, formato: num, alMover: (v) => { para(); b = v; pinta(); } });
+  const p2 = svg(c.raiz, "Tres hogares, una recta y sus tres errores"), v3 = espacio3d(c, c.raiz, "El gasto real, el plano de las rectas posibles y la distancia entre ambos.", { vistas: [[NOMBRE.vista, LIBRE], ["Ver de canto", CANTO]], centro: [1.6, 0, 0], alcance: 6, H: 320 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  const ma = mando(g, { rotulo: "a, inicio de la recta", min: -4, max: 14, paso: 0.5, valor: a, formato: num, alMover: (v) => { para(); a = v; pinta(); } }), mb = mando(g, { rotulo: "b, pendiente", min: -1, max: 7, paso: 0.5, valor: b, formato: num, alMover: (v) => { para(); b = v; pinta(); } });
   boton(fila(c.raiz), "Llevar la distancia a su mínimo", () => { const A = a, B = b; para(); para = anima(FIGURA, (t) => { a = A + (2 - A) * t; b = B + (3 - B) * t; ma.pon(Math.round(a * 2) / 2); mb.pon(Math.round(b * 2) / 2); pinta(); }); }, true);
   const pinta = () => {
     const f = PER.map((x) => a + b * x), e = menos(y, f), q = pun(e, e), W = p2.ancho(), H = 200, X = (v: number) => 30 + ((v - 0.5) / 3) * (W - 60), Y = (v: number) => H - 26 - (Math.max(-1, Math.min(15, v)) / 15) * (H - 36);
@@ -61,7 +61,7 @@ export const proyeccion: Figura = (c) => {
     v3.pon((V) => {
       const P = (v: readonly number[]) => V.P(piso(v)), M: V3 = [8, 8, 8], pl = [[-4, -4], [7, -4], [7, 4], [-4, 4]].map(([x, z]) => V.P([x, z, 0])), best = q < 6.001, fi = menos(f, M), lejos = Math.max(...fi.map(Math.abs)) > 9;
       return pol(pl, "#fff", `opacity=".6" stroke="${C.tinta}" stroke-width="1.5"`) + [-4, -2, 0, 2, 4, 6].map((x) => lin(V.P([x, -4, 0]), V.P([x, 4, 0]), C.tinta, 1, 'opacity=".25"')).join("") + [-4, -2, 0, 2, 4].map((z) => lin(V.P([-4, z, 0]), V.P([7, z, 0]), C.tinta, 1, 'opacity=".25"')).join("") + flecha(P(M), P(y), C.muestra, 6) + (lejos ? "" : lin(P(f), P(y), C.tinta, 3, 'stroke-dasharray="7 5"') + flecha(P(M), P(f), AZUL, 6) + (best ? recto(P, f, menos(M, f), e, 0.7) : "")) + circ(...P(M), 5, C.tinta) + txt(P(y)[0] + 8, P(y)[1] - 10, "gasto real", { w: 600, ...halo }) + (lejos ? "" : txt(P(f)[0] + 10, P(f)[1] + 20, "recta", { w: 600, color: AZUL, halo: "#fff" }) + (largo(e) > 1 ? apunta([V.W - 6, 20], [(P(f)[0] + P(y)[0]) / 2 + 8, (P(f)[1] + P(y)[1]) / 2], ["la distancia"], { a: "end" }) : "")) + apunta([6, V.H - 6], V.P([-3, -3, 0]), [V.W < 560 ? "todas las rectas" : "el plano: todas las rectas posibles"], { a: "start", debajo: true });
-    });
+    }, { alcance: W < 560 ? 7 : 6 });
     nota.textContent = `Errores ${e.map((v) => fijo(v, 1).replace(/\.0$/, "")).join(", ")}. La distancia al cuadrado mide ${fijo(q, 1).replace(/\.0$/, "")}. ${q < 6.001 ? "No se puede acortar más: queda en ángulo recto con el plano. El R² es 18/24 = 0.75." : "El plano son todas las rectas posibles, vistas desde el promedio. La distancia va de la recta elegida al gasto real."}`;
   };
   c.dibuja(pinta);
@@ -168,7 +168,7 @@ export const varCombinacion: Figura = (c) => {
 export const regresionSombra: Figura = (c) => {
   const y = [6, 6, 12];
   let cual = 2, antes = [...y];
-  const e = espacio3d(c, c.raiz, "El gasto, su sombra sobre el piso de las rectas posibles y la altura que falta.", { vistas: [[NOMBRE.vista, { y: 0.5, p: 0.45 }], ["De frente", { y: 0, p: 0.04 }]], centro: [1, 0.6, 1], alcance: 6, H: 320 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  const e = espacio3d(c, c.raiz, "El gasto, su sombra sobre el piso de las rectas posibles y la altura que falta.", { vistas: [[NOMBRE.vista, { y: 0.5, p: 0.45 }], ["De frente", { y: 0, p: 0.04 }]], centro: [0.4, 0.6, 0], alcance: 8.4, H: 380 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   elige(g, [[0, "Hogar de 1"], [1, "Hogar de 2"], [2, "Hogar de 3"]], cual, (v) => { cual = v; antes = [...y]; m.pon(y[v]); m.rotulo(`Gasto del hogar de ${v + 1}`); pinta(); });
   const m = mando(g, { rotulo: "Gasto del hogar de 3", min: 0, max: 16, paso: 1, valor: y[2], alMover: (v) => { y[cual] = v; pinta(); } });
   const aj = (v: number[]) => { const b = (v[2] - v[0]) / 2, a = media(v) - 2 * b; return { a, b, f: PER.map((x) => a + b * x) }; };
@@ -182,7 +182,7 @@ export const regresionSombra: Figura = (c) => {
       for (const [dx, dy] of [[-1.2, 0], [1.2, 0], [0, 0]]) s += lin(P([Y[0] + dx, Y[1] + dy, 6.2]), P([Y[0] + dx, Y[1] + dy, Math.max(Y[2], 0) + 0.4]), "#fff", 2, 'stroke-dasharray="3 5"');
       return s + flecha(P(O), P(S), AZUL, 6) + (Math.abs(Y[2]) > 0.05 ? lin(P(S), P(Y), C.tinta, 3, 'stroke-dasharray="7 5"') + recto(P, S, menos(O, S), [0, 0, Y[2]], 0.7) : "") + flecha(P(O), P(Y), C.muestra, 6) + circ(...P(O), 5, C.tinta) + txt(P(Y)[0] + 10, P(Y)[1] - 8, "gasto", { w: 600, ...halo }) + txt(P(S)[0] + 10, P(S)[1] + 18, "sombra", { w: 600, color: AZUL, halo: "#fff" }) + (Math.abs(Y[2]) > 1 ? apunta([W - 6, 20], [(P(S)[0] + P(Y)[0]) / 2 + 7, (P(S)[1] + P(Y)[1]) / 2], ["lo que falta"], { a: "end" }) : "") + apunta([6, 20], P([-4, 5, 0]), W < 560 ? ["todas las rectas", "posibles"] : ["el piso: todas las rectas posibles"], { a: "start" });
     });
-    nota.textContent = `La sombra es la recta ${num(a)} + ${num(b)} × personas. Altura al cuadrado: ${num(pun(er, er))}. ${d ? `Moviste ${num(d)} el gasto del hogar de ${cual + 1}, y su propia predicción se movió ${num(d * h)}: su palanca es ${fijo(h, 2)}.` : "Al mover un gasto se ve cuánto cambia su propia predicción."}`;
+    nota.textContent = `La sombra es la recta ${num(a)} ${b < 0 ? "−" : "+"} ${num(Math.abs(b))} × personas. Altura al cuadrado: ${num(pun(er, er))}. ${d ? `Moviste ${num(d)} el gasto del hogar de ${cual + 1}, y su propia predicción se movió ${num(d * h)}: su palanca es ${fijo(h, 2)}.` : "Al mover un gasto se ve cuánto cambia su propia predicción."}`;
   };
   pinta();
 };

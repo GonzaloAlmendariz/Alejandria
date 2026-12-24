@@ -1,6 +1,6 @@
 import { azar, combina, cuantil, fijo, media, normal, num, Phi, S2, suma, tCuantil, tFuera } from "../comun/numeros";
 import { GASTO } from "./ciudad3d";
-import { apunta, boton, C, casos, circ, dice, el, elige, fila, filete, flechita, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, apunta, boton, C, CAMBIO, casos, circ, dice, el, elige, FIGURA, fila, filete, flechita, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 
 const punteado = 'stroke-dasharray="7 6"', pct = (v: number) => `${Math.round(v * 100)} %`, eje = (X: (v: number) => number, vs: number[], y: number, f: (v: number) => string = num) => vs.map((v) => txt(X(v), y, f(v), { a: "middle" })).join("");
 const campana = (z: number) => Math.exp((-z * z) / 2);
@@ -15,19 +15,32 @@ const costado = (W: number, a: number, b: number, y: number, t: string) => { con
 
 /** Ocho hogares: las etiquetas se barajan. */
 export const baraja: Figura = (c) => {
-  let y15 = 15, vistas: number[] = [], ahora: number[] | null = null;
+  let y15 = 15, vistas: number[] = [], ahora: number[] | null = null, para = () => {};
   const base = () => [10, 12, 13, 17, y15, 18, 19, 20], SI = [4, 5, 6, 7], TODAS = combina([0, 1, 2, 3, 4, 5, 6, 7], 4), r = azar(41);
   const dif = (m: number[]) => { const v = base(); return suma(m.map((i) => v[i])) / 4 - suma(v.filter((_, i) => !m.includes(i))) / 4; };
   const s = svg(c.raiz, "Ocho hogares y la diferencia de cada barajada"), nota = dice(c.raiz), f = fila(c.raiz);
-  boton(f, "Barajar", () => { if (vistas.length >= 70) vistas = []; ahora = TODAS[Math.floor(r() * 70)]; vistas.push(dif(ahora)); pinta(true); }, true);
-  boton(f, "Ver las 70", () => { ahora = null; vistas = TODAS.map(dif); pinta(); });
-  mando(c.raiz, { rotulo: "Gasto del quinto hogar", min: 11, max: 20, paso: 1, valor: 15, alMover: (v) => { y15 = v; ahora = null; if (vistas.length) vistas = TODAS.map(dif); pinta(); } });
-  const pinta = (cae = false) => {
-    const W = s.ancho(), H = 400, v = base(), m = ahora ?? SI, obs = dif(SI), w = W / 8, X = (d: number) => W / 2 + (d / 8) * (W / 2 - 12), pie = H - 28, cuantas: Record<string, number> = {}, extremo = (d: number) => Math.abs(d) >= Math.abs(obs) - 1e-9;
-    const casas = v.map((g, i) => rec(i * w + w * 0.16, 150 - g * 6, w * 0.68, g * 6, m.includes(i) ? C.muestra : C.poblacion, filete) + txt(i * w + w / 2, 142 - g * 6, g, { a: "middle", t: 17, lectura: true })).join("");
-    const u = Math.min(20, 150 / 9), a = Math.max(7, (W - 24) / 34);
-    const pila = vistas.map((d, i) => { const k = d.toFixed(2), n = (cuantas[k] = (cuantas[k] ?? 0) + 1); return rec(X(d) - a / 2, pie - n * u, a - 1.5, u - 1.5, extremo(d) ? C.estimacion : C.poblacion, `stroke="${C.tinta}" stroke-width="1.2" ${cae && i === vistas.length - 1 ? 'class="cae"' : ""}`); }).join("");
-    s.pon(W, H, casas + lin([0, 150], [W, 150]) + txt(0, 176, 'En negro, los que llevan la etiqueta "con programa"', { w: 600, t: W < 420 ? 14 : 15 }) + lin([X(0), 196], [X(0), pie], C.tinta, 2, punteado) + [obs, -obs].map((d) => lin([X(d), 196], [X(d), pie], C.estimacion, 2)).join("") + pila + lin([0, pie], [W, pie]) + eje(X, [-6, -3, 0, 3, 6], H - 8) + apunta([W - 2, 218], [X(Math.abs(obs)) + 4, 262], ["lo que viste"], { a: "end", curva: 0.14 }));
+  // Primero viajan las etiquetas y después cae la diferencia. Desde la cuarta barajada, el viaje es corto.
+  boton(f, "Barajar", () => {
+    para();
+    if (vistas.length >= 70) vistas = [];
+    const de = ahora ?? SI, a = TODAS[Math.floor(r() * 70)];
+    ahora = a;
+    para = anima(vistas.length < 3 ? FIGURA : CAMBIO, (u) => {
+      if (u < 1) return pinta(1, de, u);
+      vistas.push(dif(a));
+      para = anima(CAMBIO, (v) => pinta(v));
+    });
+  }, true);
+  boton(f, "Ver las 70", () => { para(); ahora = null; vistas = TODAS.map(dif); pinta(); });
+  mando(c.raiz, { rotulo: "Gasto del quinto hogar", min: 11, max: 20, paso: 1, valor: 15, alMover: (v) => { para(); y15 = v; ahora = null; if (vistas.length) vistas = TODAS.map(dif); pinta(); } });
+  const pinta = (cae = 1, de?: number[], u = 1) => {
+    const W = s.ancho(), H = 424, v = base(), m = ahora ?? SI, obs = dif(SI), w = W / 8, X = (d: number) => W / 2 + (d / 8) * (W / 2 - 12), pie = H - 28, cuantas: Record<string, number> = {}, extremo = (d: number) => Math.abs(d) >= Math.abs(obs) - 1e-9;
+    const casas = v.map((g, i) => rec(i * w + w * 0.16, 150 - g * 6, w * 0.68, g * 6, m.includes(i) && (!de || de.includes(i)) ? C.muestra : C.poblacion, filete) + txt(i * w + w / 2, 142 - g * 6, g, { a: "middle", t: 17, lectura: true })).join("");
+    const ficha = (x: number, y: number) => rec(x - 17, y - 11, 34, 22, C.muestra) + txt(x, y + 5, "con", { a: "middle", t: 14, w: 600, color: C.poblacion }), cx = (i: number) => i * w + w / 2, van = de?.filter((i) => !m.includes(i)) ?? [], llegan = de ? m.filter((i) => !de.includes(i)) : [];
+    const etiquetas = m.filter((i) => !llegan.includes(i)).map((i) => ficha(cx(i), 168)).join("") + van.map((i, k) => ficha(cx(i) + (cx(llegan[k]) - cx(i)) * u, 168 + Math.sin(Math.PI * u) * (12 + 8 * k))).join("");
+    const e = Math.min(20, 150 / 9), a = Math.max(7, (W - 24) / 34);
+    const pila = vistas.map((d, i) => { const k = d.toFixed(2), n = (cuantas[k] = (cuantas[k] ?? 0) + 1); return rec(X(d) - a / 2, pie - n * e - (i === vistas.length - 1 ? (1 - cae) * 180 : 0), a - 1.5, e - 1.5, extremo(d) ? C.estimacion : C.poblacion, `stroke="${C.tinta}" stroke-width="1.2"`); }).join("");
+    s.pon(W, H, casas + lin([0, 150], [W, 150]) + txt(0, 206, 'En negro, los que llevan la etiqueta "con programa"', { w: 600, t: W < 420 ? 14 : 15 }) + lin([X(0), 220], [X(0), pie], C.tinta, 2, punteado) + [obs, -obs].map((d) => lin([X(d), 220], [X(d), pie], C.estimacion, 2)).join("") + pila + lin([0, pie], [W, pie]) + eje(X, [-6, -3, 0, 3, 6], H - 8) + etiquetas + apunta([W - 2, 242], [X(Math.abs(obs)) + 4, 286], ["lo que viste"], { a: "end", curva: 0.14 }));
     const n = vistas.filter(extremo).length;
     nota.textContent = !vistas.length ? `Los cuatro con programa gastan ${num(obs)} soles más. Si el programa no tuvo efecto, cada hogar habría gastado lo mismo con la otra etiqueta. Por eso las etiquetas se pueden barajar.` : vistas.length === 70 && !ahora ? `De las 70 maneras de repartir las etiquetas, ${n} dan una diferencia de ${num(Math.abs(obs))} o más hacia algún lado. p = ${n}/70 = ${fijo(n / 70, 3)}.` : `Esta barajada da ${num(vistas.at(-1)!)}. Llevas ${vistas.length} y ${n} ${n === 1 ? "llegó" : "llegaron"} tan lejos como la diferencia observada.`;
   };
@@ -150,7 +163,7 @@ export const noEsNo: Figura = (c) => {
   mando(g, { rotulo: "Menor diferencia que importa", min: 1, max: 6, paso: 0.5, valor: lim, formato: num, alMover: (v) => { lim = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), H = 220, X = (v: number) => W / 2 + (Math.max(-12, Math.min(12, v)) / 12) * (W / 2 - 6), a = m - 1.96 * ee, b = m + 1.96 * ee, a9 = m - 1.645 * ee, b9 = m + 1.645 * ee, sig = a > 0 || b < 0, chico = a9 > -lim && b9 < lim;
-    s.pon(W, H, rec(X(-lim), 34, X(lim) - X(-lim), H - 62, C.poblacion, 'opacity=".6"') + txt(X(0), 22, "aquí no cambia la decisión", { a: "middle", w: 600 }) + lin([X(0), 34], [X(0), 120], C.tinta, 2, punteado) + lin([X(0), 148], [X(0), H - 28], C.tinta, 2, punteado) + lin([X(a), 100], [X(b), 100], C.estimacion, 5) + rec(X(a9), 90, X(b9) - X(a9), 20, C.estimacion) + circ(X(m), 100, 6, "#fff") + txt(X(m), 138, "grueso, 90 %; delgado, 95 %", { a: "middle", t: 14 }) + lin([0, H - 28], [W, H - 28]) + eje(X, [-10, -5, 0, 5, 10], H - 8) + costado(W, X(a), X(b), 100, "los datos"));
+    s.pon(W, H, rec(X(-lim), 34, X(lim) - X(-lim), H - 62, C.poblacion, 'opacity=".6"') + txt(X(0), 22, "aquí no cambia la decisión", { a: "middle", w: 600 }) + lin([X(0), 34], [X(0), 120], C.tinta, 2, punteado) + lin([X(0), 148], [X(0), H - 28], C.tinta, 2, punteado) + lin([X(a), 100], [X(b), 100], C.estimacion, 5) + rec(X(a9), 90, X(b9) - X(a9), 20, C.estimacion) + circ(X(m), 100, 6, "#fff") + txt(Math.max(92, Math.min(W - 92, X(m))), 138, "grueso, 90 %; delgado, 95 %", { a: "middle", t: 14 }) + lin([0, H - 28], [W, H - 28]) + eje(X, [-10, -5, 0, 5, 10], H - 8) + costado(W, X(a), X(b), 100, "los datos"));
     nota.textContent = sig && chico ? "Hay una diferencia y es demasiado pequeña para importar. Las dos conclusiones son compatibles." : sig ? "El intervalo del 95 % no incluye el cero: hay evidencia de una diferencia." : chico ? `El intervalo del 90 % cabe entero en la franja. Si hay una diferencia, es menor que ${num(lim)}.` : "No se puede afirmar que hay diferencia ni que no la hay. El intervalo incluye el cero y también valores que importarían.";
   };
   c.dibuja(pinta);
