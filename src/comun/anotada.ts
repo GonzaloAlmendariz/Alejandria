@@ -44,13 +44,13 @@ class Anotada extends HTMLElement {
     if (!W) return;
     this.querySelector(":scope>svg")?.remove();
     this.classList.remove("numerada"); this.classList.add("flechas");
-    ec.removeAttribute("style"); ec.classList.remove("sigue"); this.querySelectorAll(".anota-num").forEach((x) => x.remove());
+    ec.removeAttribute("style"); ec.classList.remove("hay-mas"); this.querySelectorAll(".anota-num").forEach((x) => x.remove());
     lis.forEach((l) => l.removeAttribute("style"));
     const notas: Nota[] = lis.map((li) => ({ li, lado: li.dataset.lado!, c: { x: 0, y: 0, r: 0, b: 0 }, t: [], x: 0, y: 0, w: 0, h: 0 }));
     const de = (l: string) => notas.filter((n) => n.lado === l), der = de("derecha"), filas = [de("arriba"), de("abajo")], dentro = ec.firstElementChild as HTMLElement;
     let ancho = dentro.getBoundingClientRect().width;
-    const k = dentro.matches("p") ? 1 : escala(ancho, W);
-    if (k < 1) { ec.style.fontSize = `${k * parseFloat(getComputedStyle(ec).fontSize)}px`; ancho = dentro.getBoundingClientRect().width; }
+    const letra = parseFloat(getComputedStyle(ec).fontSize), k = dentro.matches("p") ? 1 : escala(ancho, W, letra);
+    if (k < 1) { ec.style.fontSize = `${k * letra}px`; ancho = dentro.getBoundingClientRect().width; }
     const cabe = Math.min(...filas.map((f) => (f.length ? (W - CALLE * (f.length - 1)) / f.length : 999)), der.length ? W - ancho - 72 : 999);
     if (ancho > W + 1 || cabe < 118) return this.lista(notas);
     if (!der.length) ec.style.marginLeft = `${Math.max(0, Math.min((W - ancho) / 2, 200))}px`;

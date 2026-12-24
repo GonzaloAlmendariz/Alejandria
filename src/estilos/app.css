@@ -23,7 +23,7 @@ button{appearance:none;border:0;background:none;padding:0;cursor:pointer;text-al
 .menor{font:var(--t-nota);color:var(--tinta-2)}
 .dice{font:var(--t-lectura);max-width:70ch}
 .rotulo{font:var(--t-control)}
-@media screen{.ec.sigue,.anota-ec.sigue{-webkit-mask-image:linear-gradient(to left,transparent,#000 40px);mask-image:linear-gradient(to left,transparent,#000 40px)}}
+@media screen{.ec.hay-mas,.anota-ec.hay-mas{-webkit-mask-image:linear-gradient(to left,transparent,#000 40px);mask-image:linear-gradient(to left,transparent,#000 40px)}}
 .ec{overflow-x:auto;overflow-y:hidden;padding:4px 0;max-width:100%}
 .ec .katex-display{margin:0;text-align:left}.ec .katex-display>.katex{text-align:left;white-space:nowrap}
 .katex{font-size:1.04em}
