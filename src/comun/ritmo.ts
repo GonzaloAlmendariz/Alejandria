@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { dia } from "../avance/eventos";
+import { sigueCamino, type Parada } from "./camino";
 import { reabre } from "./reapertura";
 
 /* Lo que hace que leer no se corte: volver a donde ibas y no acomodar una ficha larga de un solo golpe. */
@@ -46,7 +47,22 @@ addEventListener("pagehide", guarda);
 document.addEventListener("visibilitychange", () => { if (document.hidden) guarda(); });
 
 /** Se llama justo antes de cambiar de pantalla. */
-export function cambia(antes: number) { de(aqui).y = antes; aqui = clave(); hash = location.hash; meta = de(aqui).y ?? 0; }
+export function cambia(antes: number) { const de0 = aqui, eraFicha = esFicha(hash); de(aqui).y = antes; aqui = clave(); hash = location.hash; meta = de(aqui).y ?? 0; anda(de0, Boolean(eraFicha) && !deCero); deCero = false; }
+
+/* ---- El camino de la consulta ---- */
+let deCero = false;
+/** La próxima ficha empieza un camino nuevo: se llega a ella desde el buscador o el menú de la Mac. */
+export const nuevoCamino = (r: string) => { deCero = !location.hash.endsWith(r); };
+const esFicha = (h: string) => /^#\/ficha\/([^/]+)/.exec(h)?.[1];
+const suyo = () => (de("camino").l ?? []) as Parada[], lugarEn = (k: string) => (de(k).n ?? 0) as number;
+function anda(antes: string, sigue: boolean) {
+  de(aqui).n ??= antes === aqui ? 0 : lugarEn(antes) + 1;
+  const id = esFicha(hash);
+  if (id) de("camino").l = sigueCamino(suyo(), { id, k: aqui, n: lugarEn(aqui) }, sigue ? antes : null);
+}
+anda(aqui, false);
+/** Las fichas recorridas y el lugar de la actual en el historial. */
+export const camino = () => ({ l: suyo(), n: lugarEn(aqui) });
 
 /** Pone la página donde estaba y la sostiene mientras llegan las figuras, que le cambian el alto. */
 export function ponLugar() {

@@ -3,7 +3,7 @@ import { anota, useAvance } from "../avance/almacen";
 import { asignadas, SIN_ABRIR, sinAbrir } from "../avance/eventos";
 import { fichas, porId } from "../catalogo";
 import { Boton, Copiable, ve } from "../comun/piezas";
-import { useDespues } from "../comun/ritmo";
+import { nuevoCamino, useDespues } from "../comun/ritmo";
 import { armaBuscador, type Respuesta } from "./buscar";
 import { CUENTAS, resultado } from "../comun/cuentas";
 import { llenaCalculadora, Llenada } from "../pantallas/Calculadora";
@@ -52,7 +52,7 @@ export function Buscador({ abierto, cierra }: { abierto: boolean; cierra: () => 
   }, [abierto]);
   useEffect(() => ponI(0), [consulta, filas[0]?.ruta]);
   useEffect(() => { document.getElementById(`h-${i}`)?.scrollIntoView({ block: "nearest" }); }, [i]); // la elegida con las flechas siempre se ve
-  const abre = (r: string) => { cierra(); ve(r); };
+  const abre = (r: string) => { cierra(); nuevoCamino(r); ve(r); };
   const sin = consulta.trim().length > 2 && filas.length === 0;
   // Al cerrar ya no hay resultados a la vista, así que se anota lo último que se vio con el buscador abierto.
   const anotar = useRef<{ texto: string; sin: boolean } | null>(null);

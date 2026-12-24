@@ -25,6 +25,7 @@ import { Partes } from "./Partes";
 import { useReparto } from "./reparto";
 import { grupoDe, MismoCaso } from "./MismoCaso";
 import { nombre, UnaSeccion } from "./Secciones";
+import { Camino } from "./Camino";
 import { Corregida } from "./Corregida";
 import { Cuenta } from "./Cuenta";
 import { Significado } from "./Significado";
@@ -56,8 +57,8 @@ export function Ficha({ id }: { id: string }) {
   const seguir = modo === "consultar" && TITULO_DE_PASO[pasoGuardado(id, eventos)?.nombre ?? ""];
   const modos = <div className="fila modo" role="group" aria-label="Modo"><Boton aria-pressed={modo === "consultar"} onClick={() => ponModo("consultar")}>Consultar</Boton><Boton aria-pressed={modo === "estudiar"} onClick={() => ponModo("estudiar")}>{seguir ? `Seguir en ${seguir}` : "Estudiar"}</Boton></div>;
   const grupo = grupoDe(id);
-  if (modo === "estudiar") return <><Estudiar f={f} modos={modos} migas={migas} /><Significado f={f} modo={modo} /></>;
-  return <><article data-ficha={id} data-por-partes="" ref={hoja}>
+  if (modo === "estudiar") return <><Camino id={id} /><Estudiar f={f} modos={modos} migas={migas} /><Significado f={f} modo={modo} /></>;
+  return <><Camino id={id} /><article data-ficha={id} data-por-partes="" ref={hoja}>
     <Entrada f={f}>
       {f.figura && <div className="escena"><Figura nombre={f.figura} cap={f.cap} /></div>}
       <div className="txt">{migas}
