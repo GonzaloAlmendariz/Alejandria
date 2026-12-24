@@ -8,7 +8,8 @@ apuesta:
   p: "El efecto real es de 5 puntos. ¿Qué efecto publicarán en promedio los equipos que publican?"
   unidad: puntos
   min: -100
-  rangos: []
+  rangos:
+    - [5, 5, "Coincide con el efecto real. Solo se publican los estudios que salieron muy por encima."]
 ---
 Un programa sube la nota 5 puntos. Las notas tienen una desviación de 20. Mil equipos hacen el mismo estudio, cada uno con dos grupos iguales.
 
