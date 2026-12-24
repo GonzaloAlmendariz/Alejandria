@@ -1,6 +1,6 @@
 import { azar, combina, cuantil, fijo, media, normal, num, Phi, S2, suma, tCuantil, tFuera } from "../comun/numeros";
 import { GASTO } from "./ciudad3d";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, flechita, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { apunta, boton, C, casos, circ, dice, el, elige, fila, filete, flechita, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 
 const punteado = 'stroke-dasharray="7 6"', pct = (v: number) => `${Math.round(v * 100)} %`, eje = (X: (v: number) => number, vs: number[], y: number, f: (v: number) => string = num) => vs.map((v) => txt(X(v), y, f(v), { a: "middle" })).join("");
 const campana = (z: number) => Math.exp((-z * z) / 2);
@@ -21,7 +21,6 @@ export const baraja: Figura = (c) => {
   const s = svg(c.raiz, "Ocho hogares y la diferencia de cada barajada"), nota = dice(c.raiz), f = fila(c.raiz);
   boton(f, "Barajar", () => { if (vistas.length >= 70) vistas = []; ahora = TODAS[Math.floor(r() * 70)]; vistas.push(dif(ahora)); pinta(true); }, true);
   boton(f, "Ver las 70", () => { ahora = null; vistas = TODAS.map(dif); pinta(); });
-  boton(f, "Volver al inicio", () => { ahora = null; vistas = []; pinta(); });
   mando(c.raiz, { rotulo: "Gasto del quinto hogar", min: 11, max: 20, paso: 1, valor: 15, alMover: (v) => { y15 = v; ahora = null; if (vistas.length) vistas = TODAS.map(dif); pinta(); } });
   const pinta = (cae = false) => {
     const W = s.ancho(), H = 400, v = base(), m = ahora ?? SI, obs = dif(SI), w = W / 8, X = (d: number) => W / 2 + (d / 8) * (W / 2 - 12), pie = H - 28, cuantas: Record<string, number> = {}, extremo = (d: number) => Math.abs(d) >= Math.abs(obs) - 1e-9;
@@ -74,8 +73,9 @@ const exagera = (k: number, z = 1.959964) => { const f = (x: number) => Math.exp
 export const poder: Figura = (c) => {
   let n = 40, d = 3;
   const s = svg(c.raiz, "Resultados posibles sin efecto y con efecto"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Hogares por grupo", min: 20, max: 400, paso: 10, valor: n, alMover: (v) => { n = v; pinta(); } });
-  mando(g, { rotulo: "Efecto real, en soles", min: 0, max: 6, paso: 0.5, valor: d, formato: num, alMover: (v) => { d = v; pinta(); } });
+  const m1 = mando(g, { rotulo: "Hogares por grupo", min: 20, max: 400, paso: 10, valor: n, alMover: (v) => { n = v; pinta(); } });
+  const m2 = mando(g, { rotulo: "Efecto real, en soles", min: 0, max: 6, paso: 0.5, valor: d, formato: num, alMover: (v) => { d = v; pinta(); } });
+  casos([m1, m2], [["Estudio chico", [40, 3]], ["Estudio bien planeado", [150, 3]], ["Sin efecto real", [40, 0]]]);
   const pinta = () => {
     const ee = 9 * Math.sqrt(2 / n), W = s.ancho(), H = 330, L = 10, X = (v: number) => ((v + L) / (2 * L)) * W, alto = 0.9 * Math.min(1, 1.2 / ee), f = (m: number) => (v: number) => campana((v - m) / ee) * alto, u = 1.959964 * ee, P = poderDe(d / ee), y1 = 140, y2 = H - 28, Y = (y: number) => (v: number) => y - v * 100;
     const mont = (y: number, m: number, color: string) => area(X, Y(y), f(m), -L, L, C.poblacion, filete) + (u < L ? area(X, Y(y), f(m), u, L, color) + area(X, Y(y), f(m), -L, -u, color) : "") + lin([0, y], [W, y]);
@@ -88,7 +88,7 @@ export const poder: Figura = (c) => {
 /** Superficie de poder: encuestas, efecto y altura. */
 export const cerro: Figura = (c) => {
   let giro = 35, corte = true;
-  const s = svg(c.raiz, "Superficie: el poder según encuestas por grupo y efecto"), nota = dice(c.raiz);
+  const s = svg(c.raiz, "Superficie: el poder según entrevistas por grupo y efecto"), nota = dice(c.raiz);
   mando(c.raiz, { rotulo: "Girar", min: 0, max: 90, paso: 1, valor: giro, formato: (v) => `${v}°`, alMover: (v) => { giro = v; pinta(); } });
   const b = boton(fila(c.raiz), "Mostrar solo poder de 80 % o más", () => { corte = !corte; b.setAttribute("aria-pressed", String(corte)); pinta(); }, true);
   b.setAttribute("aria-pressed", "true");
@@ -100,8 +100,8 @@ export const cerro: Figura = (c) => {
     const suelo = pol([P(0, 0, 0), P(K, 0, 0), P(K, K, 0), P(0, K, 0)], "none", `${filete}`), pared = (i: number, j: number, m: number, n: number) => pol([P(i, j, 0), ...[...Array(K + 1).keys()].map((t) => { const x = i + ((m - i) * t) / K, y = j + ((n - j) * t) / K; return P(x, y, pd(x, y)); }), P(m, n, 0)], "#b8a67c", `stroke="${C.tinta}" stroke-width="1"`);
     const letra = (p: P2, t: string) => { const x = Math.min(W - 4, Math.max(4, p[0] + (p[0] > W * 0.5 ? 26 : -16))); return txt(x, p[1] + 44, t, { a: x < W * 0.35 ? "start" : x > W * 0.65 ? "end" : "middle", w: 600 }); };
     const azul = celdas.filter((k) => k.p >= 0.8).flatMap((k) => k.q).reduce((m, q) => (q[0] < m[0] ? q : m));
-    s.pon(W, H + 40, baja(40, suelo + celdas.sort((x, y) => x.h - y.h).map((k) => pol(k.q, corte && k.p >= 0.8 ? C.estimacion : `hsl(42 ${20 + 25 * (1 - k.p)}% ${62 + 36 * k.p}%)`, `stroke="${corte && k.p >= 0.8 ? "#8fa9d6" : C.tinta}" stroke-width=".6"`)).join("") + pared(0, 0, K, 0) + pared(0, 0, 0, K) + letra(P(K * 0.6, 0, 0), "más encuestas") + letra(P(0, K * 0.6, 0), "más efecto")) + apunta([2, 17], [azul[0] - 5, azul[1] + 36], [W < 560 ? "alto: se detecta casi siempre" : "mientras más alto, más seguido se detecta"], { a: "start", curva: 0.1 }));
-    nota.textContent = "La altura es el poder. En azul, lo que llega a 80 %. El borde de lo azul baja en curva: con la mitad del efecto hacen falta cuatro veces más encuestas.";
+    s.pon(W, H + 40, baja(40, suelo + celdas.sort((x, y) => x.h - y.h).map((k) => pol(k.q, corte && k.p >= 0.8 ? C.estimacion : `hsl(42 ${20 + 25 * (1 - k.p)}% ${62 + 36 * k.p}%)`, `stroke="${corte && k.p >= 0.8 ? "#8fa9d6" : C.tinta}" stroke-width=".6"`)).join("") + pared(0, 0, K, 0) + pared(0, 0, 0, K) + letra(P(K * 0.6, 0, 0), "más entrevistas") + letra(P(0, K * 0.6, 0), "más efecto")) + apunta([2, 17], [azul[0] - 5, azul[1] + 36], [W < 560 ? "alto: se detecta casi siempre" : "mientras más alto, más seguido se detecta"], { a: "start", curva: 0.1 }));
+    nota.textContent = "La altura es el poder. En azul, lo que llega a 80 %. El borde de lo azul baja en curva: con la mitad del efecto hacen falta cuatro veces más entrevistas.";
   };
   c.dibuja(pinta);
 };
@@ -111,13 +111,13 @@ export const tamano: Figura = (c) => {
   let modo: "estimar" | "comparar" | "grupos" = "estimar", n = 1200, deff = 1, k = 4;
   elige(c.raiz, [["estimar", "Total"], ["comparar", "Dos mitades"], ["grupos", "Por grupos"]], modo, (v) => { modo = v; pinta(); }, "Uso de la muestra");
   const s = svg(c.raiz, "Encuestas y margen de error"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Encuestas", min: 200, max: 4800, paso: 100, valor: n, alMover: (v) => { n = v; pinta(); } });
+  mando(g, { rotulo: "Entrevistas", min: 200, max: 4800, paso: 100, valor: n, alMover: (v) => { n = v; pinta(); } });
   mando(g, { rotulo: "Efecto de diseño", min: 1, max: 4, paso: 0.1, valor: deff, formato: (v) => num(v, 1), alMover: (v) => { deff = v; pinta(); } });
   const mk = mando(g, { rotulo: "Grupos", min: 2, max: 8, paso: 1, valor: k, alMover: (v) => { k = v; pinta(); } });
   const pinta = () => {
     mk.caja.style.display = modo === "grupos" ? "" : "none";
     const W = s.ancho(), ne = n / deff, partes = modo === "estimar" ? 1 : modo === "comparar" ? 2 : k, mar = 98 * Math.sqrt(1 / (ne / partes)), dif = mar * Math.SQRT2, tot = (n / 4800) * W, X = (v: number) => W / 2 + (v / 24) * (W / 2 - 8), alto = 34, y0 = 128, H = y0 + (modo === "comparar" ? 3 : partes) * alto + 44;
-    const barra = rec(0, 30, tot, 34, C.poblacion, `${filete} stroke-dasharray="5 4"`) + [...Array(partes).keys()].map((i) => rec((tot * i) / partes, 30, tot / partes / deff, 34, C.muestra, partes > 1 ? 'stroke="#fff" stroke-width="2"' : "")).join("") + txt(0, 20, `${n} encuestas, que equivalen a ${Math.round(ne)}`, { w: 600 });
+    const barra = rec(0, 30, tot, 34, C.poblacion, `${filete} stroke-dasharray="5 4"`) + [...Array(partes).keys()].map((i) => rec((tot * i) / partes, 30, tot / partes / deff, 34, C.muestra, partes > 1 ? 'stroke="#fff" stroke-width="2"' : "")).join("") + txt(0, 20, `${n} entrevistas, que equivalen a ${Math.round(ne)}`, { w: 600 });
     const franja = (i: number, m: number, t: string) => { const y = y0 + i * alto; return rec(X(-m), y, X(m) - X(-m), 20, C.estimacion) + txt(X(0), y + 15, `±${num(m, 1)}`, { a: "middle", color: "#fff", w: 600 }) + (W > 480 ? txt(0, y + 15, t, { t: 14, halo: C.escena }) : ""); };
     s.pon(W, H, barra + txt(0, 108, "Margen en puntos, con 95 % de confianza", { w: 600 }) + (modo === "comparar" ? franja(0, mar, "un grupo") + franja(1, mar, "el otro") + franja(2, dif, "la diferencia") : [...Array(partes).keys()].map((i) => franja(i, mar, modo === "estimar" ? "el total" : `grupo ${i + 1}`)).join("")) + lin([0, H - 30], [W, H - 30]) + eje(X, [-20, -10, 0, 10, 20], H - 8) + costado(W, 0, tot, 47, deff > 1.05 ? "lo hueco no agrega" : modo === "estimar" ? "todas cuentan" : `partidas en ${partes}`));
     nota.textContent = (modo === "estimar" ? `Para el total, ±${num(mar, 1)} puntos.` : modo === "comparar" ? `Cada mitad tiene ±${num(mar, 1)} y su diferencia, ±${num(dif, 1)}: el doble del margen del total. Con poder de 80 %, la menor diferencia detectable es de ${num((dif * 2.801585) / 1.959964, 1)} puntos.` : `Cada uno de los ${k} grupos tiene ±${num(mar, 1)}, aunque el total tenga ±${num(98 / Math.sqrt(ne), 1)}.`) + (deff > 1 ? " La parte hueca de la barra son entrevistas que no agregan información." : "");
@@ -129,9 +129,10 @@ export const tamano: Figura = (c) => {
 export const emd: Figura = (c) => {
   let n = 450, P = 0.5, deff = 1;
   const s = svg(c.raiz, "Efecto mínimo detectable según la muestra"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Hogares en el estudio", min: 100, max: 2000, paso: 50, valor: n, alMover: (v) => { n = v; pinta(); } });
-  mando(g, { rotulo: "Reciben el programa", min: 0.1, max: 0.9, paso: 0.05, valor: P, formato: pct, alMover: (v) => { P = v; pinta(); } });
-  mando(g, { rotulo: "Efecto de diseño", min: 1, max: 8, paso: 0.5, valor: deff, formato: num, alMover: (v) => { deff = v; pinta(); } });
+  const m1 = mando(g, { rotulo: "Hogares en el estudio", min: 100, max: 2000, paso: 50, valor: n, alMover: (v) => { n = v; pinta(); } });
+  const m2 = mando(g, { rotulo: "Reciben el programa", min: 0.1, max: 0.9, paso: 0.05, valor: P, formato: pct, alMover: (v) => { P = v; pinta(); } });
+  const m3 = mando(g, { rotulo: "Efecto de diseño", min: 1, max: 8, paso: 0.5, valor: deff, formato: num, alMover: (v) => { deff = v; pinta(); } });
+  casos([m1, m2, m3], [["Muestra chica", [200, 0.5, 1]], ["Muestra grande", [1800, 0.5, 1]], ["Pocos con programa", [450, 0.1, 1]]]);
   const pinta = () => {
     const f = (m: number) => 2.801585 * 9.02 * Math.sqrt(deff / (P * (1 - P) * m)), W = s.ancho(), H = 280, pie = H - 28, X = (m: number) => ((m - 100) / 1900) * (W - 20) + 10, Y = (v: number) => pie - (Math.min(v, 14) / 14) * (pie - 30), e = f(n);
     s.pon(W, H, pol([[X(100), Y(14)], ...[...Array(61).keys()].map((i) => { const m = 100 + (1900 * i) / 60; return [X(m), Y(f(m))] as P2; }), [X(2000), Y(14)]], C.poblacion, 'opacity=".55"') + apunta([X(n) > W * 0.6 ? X(n) - 20 : X(n) + 20, 60], [X(n) + 2, Y(e) - 12], ["tu estudio"], { a: X(n) > W * 0.6 ? "end" : "start", curva: 0.1 }) + curva(X, Y, f, 100, 2000, C.estimacion, 4) + real([0, Y(3)], [W, Y(3)], 3) + txt(W - 24, Y(3) - 12, "el programa da 3 soles", { a: "end", w: 600 }) + circ(X(n), Y(e), 9, C.muestra) + txt(W - 4, 22, "efecto mínimo detectable", { a: "end", w: 600 }) + lin([0, pie], [W, pie]) + eje(X, [500, 1000, 1500], H - 8));
@@ -149,7 +150,7 @@ export const noEsNo: Figura = (c) => {
   mando(g, { rotulo: "Menor diferencia que importa", min: 1, max: 6, paso: 0.5, valor: lim, formato: num, alMover: (v) => { lim = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), H = 220, X = (v: number) => W / 2 + (Math.max(-12, Math.min(12, v)) / 12) * (W / 2 - 6), a = m - 1.96 * ee, b = m + 1.96 * ee, a9 = m - 1.645 * ee, b9 = m + 1.645 * ee, sig = a > 0 || b < 0, chico = a9 > -lim && b9 < lim;
-    s.pon(W, H, rec(X(-lim), 34, X(lim) - X(-lim), H - 62, C.poblacion, 'opacity=".6"') + txt(X(0), 22, "aquí no cambia la decisión", { a: "middle", w: 600 }) + lin([X(0), 34], [X(0), H - 28], C.tinta, 2, punteado) + lin([X(a), 100], [X(b), 100], C.estimacion, 5) + rec(X(a9), 90, X(b9) - X(a9), 20, C.estimacion) + circ(X(m), 100, 6, "#fff") + txt(X(m), 138, "grueso, 90 %; delgado, 95 %", { a: "middle", t: 14 }) + lin([0, H - 28], [W, H - 28]) + eje(X, [-10, -5, 0, 5, 10], H - 8) + costado(W, X(a), X(b), 100, "los datos"));
+    s.pon(W, H, rec(X(-lim), 34, X(lim) - X(-lim), H - 62, C.poblacion, 'opacity=".6"') + txt(X(0), 22, "aquí no cambia la decisión", { a: "middle", w: 600 }) + lin([X(0), 34], [X(0), 120], C.tinta, 2, punteado) + lin([X(0), 148], [X(0), H - 28], C.tinta, 2, punteado) + lin([X(a), 100], [X(b), 100], C.estimacion, 5) + rec(X(a9), 90, X(b9) - X(a9), 20, C.estimacion) + circ(X(m), 100, 6, "#fff") + txt(X(m), 138, "grueso, 90 %; delgado, 95 %", { a: "middle", t: 14 }) + lin([0, H - 28], [W, H - 28]) + eje(X, [-10, -5, 0, 5, 10], H - 8) + costado(W, X(a), X(b), 100, "los datos"));
     nota.textContent = sig && chico ? "Hay una diferencia y es demasiado pequeña para importar. Las dos conclusiones son compatibles." : sig ? "El intervalo del 95 % no incluye el cero: hay evidencia de una diferencia." : chico ? `El intervalo del 90 % cabe entero en la franja. Si hay una diferencia, es menor que ${num(lim)}.` : "No se puede afirmar que hay diferencia ni que no la hay. El intervalo incluye el cero y también valores que importarían.";
   };
   c.dibuja(pinta);
