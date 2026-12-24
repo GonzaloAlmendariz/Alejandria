@@ -10,6 +10,9 @@ apuesta:
   min: -100
   rangos:
     - [5, 5, "Coincide con el efecto real. Solo se publican los estudios que salieron muy por encima."]
+segunda:
+  - [[0], "Ahora cada estudio tiene 50 personas entre los dos grupos."]
+  - [[2], "Ahora cada estudio tiene 200 personas entre los dos grupos."]
 ---
 Un programa sube la nota 5 puntos. Las notas tienen una desviación de 20. Mil equipos hacen el mismo estudio, cada uno con dos grupos iguales.
 

@@ -26,5 +26,7 @@ export type Historia = { id: string; titulo: string; anio: number; cuando: strin
 export type Dinamica = {
   id: string; titulo: string; capitulo: number; fichas: string[]; linea: string; html: string; despues: string; senal: string; gemelo: Problema;
   /** Con `o`, se elige una opción y la primera es la correcta. Sin `o`, se escribe un número. */
+  /** Casos para la segunda apuesta: dónde van los mandos, en su orden, y qué cambia. */
+  segunda: { mandos: (number | null)[]; dice: string }[];
   apuesta: { p: string; unidad: string; o?: string[]; min: number; max?: number; rangos: { de: number; a: number; dice: string; /** Con qué decisiones vale. Si falta, con todas. */ solo?: string[] }[] };
 };
