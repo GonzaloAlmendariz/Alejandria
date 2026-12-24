@@ -278,7 +278,7 @@ svymean(~aprueba, d)
 :::
 
 ## Dónde leerlo
-- @lohr(2.4) introduce los pesos con la muestra simple. @lohr(3.3) los usa con estratos.
+- @lohr(2.4) introduce los pesos con la muestra simple. @lohr(3.3) los usa con estratos y @lohr(7.2) los calcula para una muestra compleja.
 - La ficha técnica de la ENAHO define su factor básico de la misma manera, y luego lo ajusta.
 
 ## Explícalo sin mirar

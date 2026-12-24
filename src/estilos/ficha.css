@@ -97,11 +97,18 @@
 .fic:not(.sola)[data-sube~=formula]>.txt>.formula>nota-formula{width:auto}
 .fic:not(.sola)[data-sube~=calc]>.txt>.calc{grid-row:7;margin-block:0 32px}
 .fic:not(.sola)[data-sube~=calc]:not([data-sube~=formula])>.txt>.formula{grid-area:10/1/11/-1;margin-right:var(--borde)}
+/* data-bajo: la figura es más baja que el texto y deja sitio debajo, sobre papel, a la calculadora, a las fichas vecinas o a los botones. */
+[data-ficha] .fic:not(.sola)[data-bajo]>.escena{padding-bottom:calc(32px + var(--bajo,0px))}
+.fic:not(.sola)[data-bajo~=calc]>.txt>.calc,.fic:not(.sola)[data-bajo~=vecinas]>.txt>.vecinas,.fic:not(.sola)[data-bajo~=acciones]>.txt>.acciones{grid-area:1/1/10/2;align-self:end;margin:0 0 var(--bajo-botones,0px);padding:32px 32px 32px var(--borde);background:var(--papel)}
+.fic:not(.sola)[data-bajo~=acciones]>.txt>.acciones{margin-bottom:0}
+.fic:not(.sola)[data-bajo~=acciones]>.txt>:is(.calc,.vecinas){padding-bottom:0}
+.fic:not(.sola)[data-bajo~=vecinas]>.txt>.vecinas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 32px}
+.fic[data-bajo~=vecinas] .vecinas div+div{margin-top:0}
 /* Calculadora sola en la franja: campos a la izquierda y resultado a la derecha. */
-.fic:not(.sola):not([data-sube~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc{grid-column:1/-1;margin-left:var(--borde);display:grid;grid-template-columns:calc(var(--lado) - 32px) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 64px}
-.fic:not(.sola):not([data-sube~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc>*{grid-area:1/2/4/3;margin-top:0}
-.fic:not(.sola):not([data-sube~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc>h3{grid-area:1/1}
-.fic:not(.sola):not([data-sube~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc>.campos{grid-area:2/1/4/2;align-self:start}
+.fic:not(.sola):not([data-sube~=calc],[data-bajo~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc{grid-column:1/-1;margin-left:var(--borde);display:grid;grid-template-columns:calc(var(--lado) - 32px) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 64px}
+.fic:not(.sola):not([data-sube~=calc],[data-bajo~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc>*{grid-area:1/2/4/3;margin-top:0}
+.fic:not(.sola):not([data-sube~=calc],[data-bajo~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc>h3{grid-area:1/1}
+.fic:not(.sola):not([data-sube~=calc],[data-bajo~=calc]):is([data-sube~=formula],:not(:has(>.txt>.formula)))>.txt>.calc>.campos{grid-area:2/1/4/2;align-self:start}
 :is(.paso .leer,.lado) .ec{font-size:.92em}.fic:not(.sola)[data-sube~=formula]>.txt>.formula:not(:has(nota-formula)){font-size:21px}
 .fic:not(.sola)+.salta{border-top:1px solid var(--linea)}
 /* Mandos y botones comparten renglón cuando caben. */
@@ -127,3 +134,11 @@
 .siguiente summary::before{content:"";width:7px;height:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.siguiente details[open] summary::before{transform:rotate(90deg)}.siguiente summary::-webkit-details-marker{display:none}
 .siguiente li{font:var(--t-nota);margin-top:4px}
 @media print{#s-siguiente{display:none}}
+/* Los números de la frase que se arrastran. */
+.frase-viva>p:first-child{font:400 26px/44px var(--lectura);max-width:760px}
+.frase-viva [role=slider]{padding:0 6px;background:var(--marcador);border-bottom:3px solid var(--azul-texto);font:inherit;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.frase-viva output{font-weight:600;color:var(--azul-texto)}
+.barra-viva{height:28px;max-width:760px;margin:20px 0 8px;border:var(--filete) solid var(--tinta);background:var(--papel)}.barra-viva i{display:block;height:100%;background:var(--dato-estimacion)}
+.frase-viva .b{margin-top:16px}
+@media (max-width:640px){.frase-viva>p:first-child{font-size:22px;line-height:40px}}
+@media print{#s-frase{display:none}}

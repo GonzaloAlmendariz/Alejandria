@@ -1,9 +1,12 @@
 import path from "node:path";
 import { expect, it } from "vitest";
 import { creaBuscador, creaBuscaGuia, creaSentidos, formula } from "../src/buscador/buscar";
+import { creaFiltro, filtraSimbolos, seccionDe, type Simbolo } from "../src/buscador/filtro";
 import type { Resumen, Sentidos } from "../src/tipos";
 // @ts-expect-error módulo de construcción sin tipos
-import { COTIDIANAS, FORMAS, resumen, SENTIDOS, todo } from "../scripts/contenido.mjs";
+import { COTIDIANAS, FORMAS, lohr as LOHR, resumen, SENTIDOS, todo } from "../scripts/contenido.mjs";
+// @ts-expect-error módulo de construcción sin tipos
+import { simbolos } from "../scripts/indice-simbolos.mjs";
 
 const { fichas, guias } = todo(path.resolve(import.meta.dirname, "..")) as { fichas: Parameters<typeof resumen>[0][]; guias: Parameters<typeof creaBuscaGuia>[0] };
 const resumidas = fichas.map(resumen) as Resumen[], completo = creaBuscador(resumidas), busca = (q: string) => completo(q).hallazgos.map((x) => x.id), escritas = new Set((fichas as unknown as { id: string }[]).map((f) => f.id));
@@ -74,4 +77,25 @@ it("la guía sale con una tarea y no con el nombre de una ficha", () => {
   const guia = creaBuscaGuia(guias), arriba = (q: string) => (completo(q).comienza ? undefined : guia(q)?.id);
   expect(arriba("cuantos alumnos entrevisto por aula")).toBe("alumnos-aula"); expect(arriba("que metodo de evaluacion uso")).toBe("funciono");
   for (const f of resumidas) for (let i = 2; i <= f.titulo.length; i += 1) expect(arriba(f.titulo.slice(0, i)), f.titulo.slice(0, i)).toBeUndefined();
+});
+
+it("el filtro del Índice deja la ficha buscada, con pocas fichas de más", () => {
+  const filtra = creaFiltro(resumidas), cuantas: number[] = [];
+  for (const [q, van] of CONSULTAS) {
+    const firmes = filtra(q).map((x) => x.id), l = firmes.length ? firmes : busca(q).slice(0, 7);
+    if (van.some((x) => busca(q).slice(0, 3).includes(x))) expect(l.some((x) => van.includes(x)), `${q}: ${l.join(", ")}`).toBe(true);
+    cuantas.push(l.length);
+  }
+  expect(cuantas.sort((a, b) => a - b)[Math.floor(cuantas.length / 2)]).toBeLessThanOrEqual(2);
+});
+it("cada símbolo sale una vez, con sus significados", () => {
+  const l = simbolos(fichas) as Simbolo[], de = (q: string) => filtraSimbolos(l, q);
+  expect(new Set(l.map((x) => x.k)).size).toBe(l.length);
+  for (const q of ["λ", "lambda"]) expect(de(q)[0].usos.map((u) => u.ficha).sort()).toEqual(["calibracion", "combinar", "lagrange", "propios"]);
+  expect(de("s²").length).toBeGreaterThan(0); expect(de("multiplicador")[0].usos.some((u) => /multiplicador/i.test(u.llano))).toBe(true); expect(l.some((x) => ["DAG", "RCT"].includes(x.k))).toBe(false);
+});
+it("una página de Lohr cae en su sección", () => {
+  const l = Object.keys(LOHR.temas).map((k) => ({ clave: k, ...LOHR.secciones[k] }));
+  expect(l.map((x) => x.clave)).toEqual(Object.keys(LOHR.secciones)); expect(l.map((x) => x.pagina)).toEqual(l.map((x) => x.pagina).sort((a, b) => a - b));
+  expect(seccionDe(l, 87)?.clave).toBe("3.3"); expect(seccionDe(l, 88)?.clave).toBe("3.3"); expect(seccionDe(l, 3)).toBeUndefined();
 });

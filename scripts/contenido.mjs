@@ -6,6 +6,7 @@ import katex from "katex";
 import MarkdownIt from "markdown-it";
 import { load as yaml } from "js-yaml";
 import { BANCO } from "../src/ejercicios/banco.mjs";
+import { simbolos } from "./indice-simbolos.mjs";
 
 const md = new MarkdownIt({ html: true, typographer: false });
 
@@ -307,13 +308,14 @@ export function todo(raiz) {
   return { temario, fichas, capitulos: lista(raiz, "capitulos").map(compilaCapitulo), guias: lista(raiz, "guias").map(compilaGuia).sort((a, b) => a.orden - b.orden), historias: lista(raiz, "historias").map(compilaHistoria).sort((a, b) => a.anio - b.anio), dinamicas: lista(raiz, "laboratorio").map(compilaDinamica).sort((a, b) => a.orden - b.orden), diseno: compilaDiseno(path.join(raiz, "contenido/diseno.md")) };
 }
 
-/** Complemento de Vite: "virtual:catalogo" y cada ficha por separado, para que la app abra rápido. */
+/** Complemento de Vite: "virtual:catalogo", los símbolos del Índice y cada ficha por separado, para que la app abra rápido. */
 export function complementoContenido(raiz) {
-  const CAT = "\0virtual:catalogo", FI = "\0virtual:ficha/";
+  const CAT = "\0virtual:catalogo", FI = "\0virtual:ficha/", SIM = "\0virtual:simbolos";
   return {
     name: "alejandria-contenido",
     resolveId(id) {
       if (id === "virtual:catalogo") return CAT;
+      if (id === "virtual:simbolos") return SIM;
       if (id.startsWith("virtual:ficha/")) return "\0" + id;
     },
     load(id) {
@@ -323,6 +325,7 @@ export function complementoContenido(raiz) {
         const cargas = t.fichas.map((f) => `${JSON.stringify(f.id)}:()=>import(${JSON.stringify("virtual:ficha/" + f.id)})`).join(",");
         return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const dinamicas=${JSON.stringify(t.dinamicas)};export const diseno=${JSON.stringify(t.diseno)};export const sentidos=${JSON.stringify(SENTIDOS)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
       }
+      if (id === SIM) return `export default ${JSON.stringify(simbolos(todo(raiz).fichas))}`;
       if (id.startsWith(FI)) return `export default ${JSON.stringify(compilaFicha(path.join(raiz, "contenido/fichas", id.slice(FI.length) + ".md"), leeTemario(raiz)))}`;
     },
     configureServer(s) { s.watcher.add(path.join(raiz, "contenido")); },

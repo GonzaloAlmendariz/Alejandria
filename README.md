@@ -37,7 +37,7 @@ En la Mac, abre Ajustes y ve a "iPad y iPhone". Ahí aparece el paso que toca, c
 5. Alejandría en el iPad: ábrela en Safari y elige **Agregar a inicio** en el menú Compartir.
 6. La primera copia, desde el ícono. En los Ajustes del iPad dirá "Lista para usar sin internet".
 
-Después puedes estudiar en modo avión. Lo que respondas queda en el iPad y se junta con la Mac cuando los dos estén conectados a Tailscale y Alejandría esté abierta en la Mac, aunque sea con la ventana cerrada. Para dejar de usarlo, pulsa **Desactivar**.
+Después puedes estudiar en modo avión. Lo que respondas queda en el iPad y se junta con la Mac cuando los dos estén conectados a Tailscale y Alejandría esté abierta en la Mac, aunque sea con la ventana cerrada. Ajustes ofrece abrirla sola al iniciar sesión en la Mac. Para dejar de usarlo, pulsa **Desactivar**.
 
 ## Para trabajar en ella
 Las reglas están en [CLAUDE.md](CLAUDE.md), el formato de las fichas en [docs/formato.md](docs/formato.md) y las decisiones de diseño en [docs/diseno](docs/diseno/LEEME-PRIMERO.md).

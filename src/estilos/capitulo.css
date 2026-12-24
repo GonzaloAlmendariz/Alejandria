@@ -6,7 +6,7 @@
 .margen h4{margin-bottom:4px}
 .partida{margin-top:24px}.partida .b{background:#fff;color:var(--p-tinta);border-color:#fff;text-decoration:none;text-align:left}
 .partida .boton{min-height:48px}.partida p{font:400 15px/24px var(--interfaz);margin-top:12px}.partida p+p{margin-top:4px}.partida p a{color:inherit;text-underline-offset:3px}
-.con-marca{display:flex;gap:12px}.con-marca .bloque{flex:none;width:16px;height:20px;margin-top:4px}.con-marca .bloque:is(.en-marcha,.por-afirmar){box-shadow:inset 0 -8px 0 var(--tinta)}
+.con-marca{display:flex;gap:12px}.con-marca .bloque{flex:none;width:16px;height:20px;margin-top:4px}.con-marca .bloque.en-marcha{box-shadow:inset 0 -8px 0 var(--tinta)}
 [data-capitulo] :is(#fichas,#entrada,#recorrido,#mezcla,#sigue):focus{outline:none}
 /* En un teléfono horizontal la barra fija taparía media página. */
 @media (max-height:480px){[data-capitulo]>.salta{position:static}}

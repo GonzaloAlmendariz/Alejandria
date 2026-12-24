@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import portadas from "../figuras/portadas.json";
 import { abiertas, CAPITULOS, porId, traeFicha } from "../catalogo";
+import type { Estado } from "../avance/eventos";
 import { acabaPartes } from "./ritmo";
 
 export const Html = ({ html, clase = "leer", como: E = "div" }: { html: string; clase?: string; como?: "div" | "p" | "span" | "dd" | "dt" | "h3" | "h4" | "b" }) => <E className={clase || undefined} dangerouslySetInnerHTML={{ __html: html }} />;
 export const Portada = ({ n }: { n: number }) => <svg viewBox="0 0 400 283" aria-hidden="true" dangerouslySetInnerHTML={{ __html: portadas[n - 1] }} />;
 export const Boton = ({ children, principal, ...r }: { children: ReactNode; principal?: boolean } & React.ButtonHTMLAttributes<HTMLButtonElement>) => <button type="button" {...r} className={`${principal ? "b" : "b dos"} ${r.className ?? ""}`}>{children}</button>;
+
+/** El avance de una ficha en un cuadro. Siempre va con su nombre escrito al lado o en la misma fila. */
+export const Marca = ({ estado }: { estado: Estado }) => <i className={`bloque ${estado === "vista" ? "abierta" : estado.replace(" ", "-")}`} aria-hidden="true" />;
 
 export function ve(ruta: string) { location.hash = ruta; }
 /** Abre el buscador desde cualquier pantalla. */
