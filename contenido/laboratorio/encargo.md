@@ -9,6 +9,10 @@ apuesta:
   unidad: soles
   rangos:
     - [0.7, 0.8, "Coincide con el error de sortear 132 hogares uno por uno. Aquí están juntos en seis manzanas, y los vecinos se parecen.", mezclados 6x22]
+    - [2.3, 2.6, "Coincide con el error que habría si solo contara el número de encuestas. Aquí pesa más visitar otras manzanas.", mezclados 20x4]
+segunda:
+  - [[1, 20, 4, 0], "Con el mismo presupuesto, ahora son 20 manzanas de 4 hogares. Los vecinos son algo parecidos."]
+  - [[1, 6, 22, 0], "Con el mismo presupuesto, ahora son 6 manzanas de 22 hogares. Los vecinos son algo parecidos."]
 ---
 Tienes que estimar el gasto promedio de La Ciudad con S/ 2400. Llegar a una manzana cuesta S/ 60 y cada encuesta S/ 15. Los precios son inventados.
 
