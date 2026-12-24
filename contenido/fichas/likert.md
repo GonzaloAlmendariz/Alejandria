@@ -35,6 +35,12 @@ $$\n{1}{\theta_3}<\n{2}{A}\le\n{3}{\theta_4}$$
 - $\beta$ | **Cuánto se corre la actitud** al subir $x$ en 1. | $0.8$
 - $P(Y\le k)$ | **Qué parte responde $k$ o menos.** | $P(Y\le3)=0.65$
 - $F(t)=\dfrac1{1+e^{-t}}$ | **La curva logística.** Su inversa es el logit. | $F(0)=0.5$
+- $k$ | **Una de las opciones,** de 1 a 5. | $3$
+- $x$ | **La variable que explica.** | 0 y 1, para dos grupos
+
+### Símbolos de fichas anteriores
+- $p$ | **Una probabilidad cualquiera,** en la regla del logit. |
+- $e^\beta$ | **Por cuánto se multiplican los momios** al subir $x$ en 1. | $2.23$
 
 ## Definición y supuestos
 Se imagina que cada persona tiene una actitud $A=\beta x+\text{ruido}$, donde el ruido cumple $P(\text{ruido}\le t)=F(t)$. Responde $k$ si su actitud cae entre $\theta_{k-1}$ y $\theta_k$.
