@@ -2,7 +2,7 @@
 en: cluster sampling
 simbolos: [C, c, B, b, UPM, PSU]
 alias: [conglomerado, muestreo por conglomerados, cluster, clusters, muestreo por grupos, unidad primaria de muestreo, primary sampling unit, por manzanas, por aulas, segmento]
-preguntas: ["¿Cuánto cambia el error si encuesto manzanas enteras?", "¿Conviene ir a pocas manzanas con muchas encuestas?"]
+preguntas: ["¿Cuánto cambia el error si encuesto manzanas enteras?", "¿Conviene ir a pocas manzanas con muchas entrevistas?"]
 respuesta: "Sorteas grupos y encuestas dentro de los que salieron. Es más barato de recorrer y casi siempre menos preciso, porque los vecinos se parecen."
 formula: |
   $$\n{1}{V(\bar y_{\text{cong}})}=\n{2}{\Bigl(1-\frac cC\Bigr)}\frac{\n{3}{S_b^2}}{\n{4}{c}}$$
@@ -75,18 +75,18 @@ $$\sqrt{\n{1}{\Bigl(1-\frac6{60}\Bigr)}\cdot\frac{\n{2}{90}}{\n{3}{6}}}=\sqrt{0.
 3 abajo | colegios, no alumnos
 :::
 :::
-### Reparto de 600 encuestas
-Puedes hacer 600 encuestas. ¿Qué plan da menos error, si los vecinos se parecen?
+### Reparto de 600 entrevistas
+Puedes hacer 600 entrevistas. ¿Qué plan da menos error, si los vecinos se parecen?
 :::opciones
-- 60 manzanas con 10 encuestas en cada una :: Correcto. Son 60 datos casi independientes.
-- 20 manzanas con 30 encuestas en cada una :: Los vecinos repiten información. Tienes solo 20 lugares distintos.
-- Da igual, son 600 encuestas en los dos casos :: Eso valdría si los vecinos no se parecieran nada.
+- 60 manzanas con 10 entrevistas en cada una :: Correcto. Son 60 datos casi independientes.
+- 20 manzanas con 30 entrevistas en cada una :: Los vecinos repiten información. Tienes solo 20 lugares distintos.
+- Da igual, son 600 entrevistas en los dos casos :: Eso valdría si los vecinos no se parecieran nada.
 :::
 :::pista
 ¿Qué número divide a la varianza entre manzanas?
 :::
 :::solución
-La primera. Cuesta más pasajes, y ese equilibrio está en [[cuantos-manzana|encuestas por manzana]].
+La primera. Cuesta más pasajes, y ese equilibrio está en [[cuantos-manzana|entrevistas por manzana]].
 :::
 
 ## Cuándo no vale

@@ -33,6 +33,9 @@ En la última columna, el pueblo de cuatro casas se divide en dos barrios: abajo
 - $P(G=g)$ | **El peso del grupo $g$.** Su parte de la población. | $\tfrac12$ y $\tfrac12$
 - $E(Y\mid G=g)$ | **El promedio dentro del grupo $g$.** Es un número por grupo. | $3$ y $7$
 - $E(Y\mid G)$ | **El promedio del grupo que toque.** Es una variable aleatoria: vale una cosa u otra según $G$. | $3$ o $7$
+- $h(G)$ | **Un número que solo depende del grupo.** | $1$ abajo y $10$ arriba
+- $R=Y-E(Y\mid G)$ | **El residuo:** la distancia de cada unidad al promedio de su grupo. | $-1,1,-1,1$
+- $y$ | **Un valor posible de $Y$.** | $2,4,6$ u $8$
 
 ## Definición y supuestos
 Se calcula como cualquier esperanza, pero con probabilidades condicionales:

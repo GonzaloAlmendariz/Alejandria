@@ -14,7 +14,7 @@ export type Juego = (m: Mesa) => { alApostar(v: number): void; previo?(v: number
 /** Marcas redondas para un eje. */
 export function marcas(lo: number, hi: number, cuantas = 6) {
   const p = 10 ** Math.floor(Math.log10((hi - lo) / cuantas)), paso = [1, 2, 5, 10].map((k) => k * p).find((k) => (hi - lo) / k <= cuantas)!, r: number[] = [];
-  for (let x = Math.ceil(lo / paso - 1e-9) * paso; x <= hi + 1e-9; x += paso) r.push(Math.round(x / paso) * paso);
+  for (let x = Math.ceil(lo / paso - 1e-9) * paso; x <= hi + 1e-9; x += paso) r.push(Number((Math.round(x / paso) * paso).toPrecision(10)));
   return r;
 }
 
@@ -23,7 +23,11 @@ type Opciones<U extends Uno> = {
   rotulo: string; eje: () => [number, number]; pie: string;
   /** Una repetición. `si` separa los resultados en dos colores. */
   una: (r: Azar) => U; diceUno: (u: U) => string; botones: [string, string];
-  cuenta: (l: U[]) => Salida & { dice: string }; linea: () => [number, string]; apuesta: (v: number) => [number, number];
+  cuenta: (l: U[]) => Salida & { dice: string }; linea: () => [number, string];
+  /** La línea compara dos formas de hacerlo: va en negro, porque el rojo es solo del valor real. */
+  comparada?: boolean;
+  /** Dónde se marca la apuesta sobre la recta. Falta si se apostó sobre otra cosa. */
+  apuesta?: (v: number) => [number, number];
   /** La apuesta se dibuja antes de repetir solo si no delata el valor real. */
   antes?: boolean; veces?: () => number;
   /** De un punto de la recta a la apuesta, si se puede arrastrar. Solo donde la recta no delata la respuesta. */
@@ -59,7 +63,7 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
   const recta = (): [number, number] => {
     const [lo, hi] = o.eje();
     if (fija) return fija;
-    if (apuesta === null || !(o.antes || visto)) return [lo, hi];
+    if (apuesta === null || !o.apuesta || !(o.antes || visto)) return [lo, hi];
     const [p, q] = o.apuesta(apuesta), aire = (Math.max(hi, p, q) - Math.min(lo, p, q)) * 0.04;
     return [Math.min(p, q) < lo ? Math.min(p, q) - aire : lo, Math.max(p, q) > hi ? Math.max(p, q) + aire : hi];
   };
@@ -83,12 +87,12 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
       const debajo = sueltos.slice(0, i).filter((z) => Math.abs(X(z.x) - X(y.x)) < 18).length, fin = base - 10 - 19 * debajo;
       s += circ(X(y.x), i === sueltos.length - 1 ? 40 + (fin - 40) * cae : fin, 9, y.si === false ? "#fff" : C.estimacion, filete);
     });
-    if (apuesta !== null && (o.antes || visto)) {
+    if (apuesta !== null && o.apuesta && (o.antes || visto)) {
       const [p, q] = o.apuesta(apuesta), xp = X(p), xq = X(q), medio = (xp + xq) / 2, ancla = medio < 80 ? "start" : medio > w - 80 ? "end" : "middle";
       s += lin([xp, 26], [xq, 26], C.tinta, 3) + [xp, xq].map((x) => lin([x, 20], [x, base], C.tinta, 2, 'stroke-dasharray="4 5"')).join("") + txt(ancla === "start" ? 12 : ancla === "end" ? w - 12 : medio, 14, "Apuesta", { a: ancla, w: 600 });
       if (o.deRecta && !puesta) s += [...new Set([xp, xq])].map((x, i) => `<g data-asa="${i}" class="tirar" tabindex="0" role="slider" aria-label="Apuesta" aria-valuenow="${apuesta}">${rec(x - 22, 4, 44, base - 4, "transparent")}${circ(x, 26, 11, "#fff", filete)}</g>`).join("");
     }
-    if (visto) { const [x, t] = o.linea(), der = X(x) > w * 0.5; s += real([X(x), base], [X(x), 40]) + txt(X(x) + (der ? -8 : 8), 54, t, { a: der ? "end" : "start", color: C.real, halo: "var(--escena)", w: 600 }); }
+    if (visto) { const [x, t] = o.linea(), der = X(x) > w * 0.5; s += (o.comparada ? lin([X(x), base], [X(x), 40], C.tinta, 3, 'stroke-dasharray="7 5"') : real([X(x), base], [X(x), 40])) + txt(X(x) + (der ? -8 : 8), 54, t, { a: der ? "end" : "start", color: o.comparada ? C.tinta : C.real, halo: "var(--escena)", w: 600 }); }
     lienzo.pon(w, h, s);
   };
   /** Con `pocas`, doscientas repeticiones: es lo que se ve mientras un mando se arrastra. */
@@ -119,7 +123,7 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
   if (o.deRecta) {
     const deX = (x: number) => { const [lo, hi] = recta(), w = lienzo.ancho(); return lo + ((x - 12) / (w - 24)) * (hi - lo); };
     lienzo.s.addEventListener("pointerdown", (e) => { if ((e.target as Element).closest("[data-asa]")) fija = recta(); });
-    arrastra(lienzo.s, (_, [x]) => { const [lo, hi] = recta(); propone(o.deRecta!(Math.max(lo, Math.min(hi, deX(x))))); }, (i, dx, dy) => propone(o.deRecta!(o.apuesta(apuesta!)[i] + (dx || dy) * 0.1)));
+    arrastra(lienzo.s, (_, [x]) => { const [lo, hi] = recta(); propone(o.deRecta!(Math.max(lo, Math.min(hi, deX(x))))); }, (i, dx, dy) => propone(o.deRecta!(o.apuesta!(apuesta!)[i] + (dx || dy) * 0.1)));
     for (const t of ["pointerup", "pointercancel"] as const) lienzo.s.addEventListener(t, () => { if (fija) { fija = null; pinta(); } });
   }
   return {

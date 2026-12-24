@@ -15,13 +15,13 @@ Con una correlación de 0.15, 600 alumnos en 60 aulas valen como 255 elegidos al
 :::campos n b
 :::
 
-## Costo por aula y por encuesta
-Si entrar a un aula cuesta 60 soles y cada encuesta 5, el número óptimo está cerca de 8 alumnos por aula. Entre 6 y 12 la precisión cambia poco. La explicación está en [[cuantos-manzana|encuestas por manzana]].
+## Costo por aula y por entrevista
+Si entrar a un aula cuesta 60 soles y cada entrevista 5, el número óptimo está cerca de 8 alumnos por aula. Entre 6 y 12 la precisión cambia poco. La explicación está en [[cuantos-manzana|entrevistas por manzana]].
 :::campos a q
 :::
 
 ## Aula completa
-A veces entrevistar a todos cuesta casi lo mismo que a ocho, porque el docente cede la hora de todos modos. En ese caso conviene el aula completa. Al calcular el margen, esas encuestas no cuentan como independientes.
+A veces entrevistar a todos cuesta casi lo mismo que a ocho, porque el docente cede la hora de todos modos. En ese caso conviene el aula completa. Al calcular el margen, esas entrevistas no cuentan como independientes.
 
 ## Código del aula
 Guárdalo en la base. Sin él no se puede calcular el error después. Con él basta el [[ultimo|conglomerado último]]. Si un alumno puede salir en dos cursos, lee [[varias-aulas|alumnos en varias aulas]] antes de armar los pesos.

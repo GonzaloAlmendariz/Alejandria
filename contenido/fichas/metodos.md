@@ -34,6 +34,9 @@ $$\n{1}{E}[\,\n{2}{Y(0)}\mid \n{3}{D=1}\,]$$
 - $B$ | **El sesgo de selección.** $$E[Y(0)\mid D=1]-E[Y(0)\mid D=0]$$ | $-15$
 - $X_i$ | **Lo que mediste** antes del programa. |
 - $R_i,\;c$ | **Un puntaje y su corte.** | nota y $14$
+- $x$ | **Un valor de lo que mediste.** $B(x)$ es el sesgo entre quienes tienen ese valor. |
+- $B_{\text{antes}},\;B_{\text{desp}}$ | **El sesgo antes del programa y después.** |
+- $h$ | **Cuánto te alejas del corte** a cada lado. |
 
 ## Definición y supuestos
 Todos los métodos buscan lo mismo: una comparación donde $B$ sea cero, o se pueda restar. Cambia **qué hay que suponer**.
@@ -82,14 +85,23 @@ $$\begin{aligned}&\n{1}{E[Y(1)\mid D=1]-E[Y(0)\mid D=1]}\\&\quad+\n{2}{E[Y(0)\mi
 :::usa sesgo-seleccion
 La misma cuenta, con cuatro casas.
 :::
+:::cuenta En el ejemplo
+La diferencia que se ve es $3+(-15)=-12$. El programa ayuda, y a primera vista parece que perjudica.
+:::
 ### 2. Sorteo
 Si $D$ se sorteó, no guarda relación con $Y(0)$: los dos promedios de $B$ son iguales.
+:::cuenta En el ejemplo
+Con sorteo, $B$ pasa de $-15$ a $0$. La diferencia que se ve es 3, el efecto.
+:::
 ### 3. Doble resta
 :::anota
 $$\begin{aligned}&(\n{1}{\text{ATT}+B_{\text{desp}}})-\n{2}{B_{\text{antes}}}\\[4pt]&\quad=\text{ATT}+(\n{3}{B_{\text{desp}}-B_{\text{antes}}})\end{aligned}$$
 1 arriba | lo que se ve después
 2 arriba | lo que se ve antes: solo sesgo
 3 abajo | cero, si las tendencias son paralelas
+:::
+:::cuenta Si el sesgo cambia
+Con $-15$ antes y después, $3-15+15=3$. Si después es $-13$, sale $3-13+15=5$.
 :::
 :::nota Relación con las tendencias paralelas
 $B_{\text{desp}}-B_{\text{antes}}$ es el cambio sin programa de un grupo menos el del otro.
@@ -105,8 +117,14 @@ Promedia $\text{ATT}(x)$ con la proporción de cada $x$ entre quienes recibieron
 :::usa promedio-grupo
 El promedio general es el promedio de los promedios.
 :::
+:::cuenta Dos zonas
+Si el efecto es 2 en una zona y 4 en la otra, y el 80 % de los participantes es de la primera: $0.8\cdot2+0.2\cdot4=2.4$.
+:::
 ### 5. Comparación cerca del corte
 Aplica (a) a quienes tienen un puntaje entre $c-h$ y $c+h$. Si $E[Y(0)\mid R=r]$ no salta en $c$, los dos lados tienen casi el mismo $Y(0)$, y $B$ se achica con $h$. **Queda probado (b).**
+:::cuenta Una nota y su corte
+Si cada punto de la nota agrega 50 soles sin programa, con $h=2$ el sesgo es $50\cdot2=100$. Con $h=0.5$, $25$.
+:::
 
 ## Un ejemplo resuelto
 En La Ciudad se da un bono que sube el gasto en 3 soles. Se entrega a los 450 hogares más pobres.

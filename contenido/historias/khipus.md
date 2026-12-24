@@ -15,5 +15,5 @@ Todo conteo empieza por definir la unidad que se cuenta.
 La correspondencia es una propuesta, y es el único caso hallado hasta 2017. Son khipus coloniales, no incas.
 
 ## Fuentes
-- [Harvard Gazette](https://news.harvard.edu/gazette/story/2017/08/a-students-mines-voices-from-the-incan-past)
+- [Harvard Gazette](https://news.harvard.edu/gazette/story/2017/08/a-students-mines-voices-from-the-incan-past): propuesta de Urton y trabajo de Medrano
 - [Wikipedia](https://en.wikipedia.org/wiki/Santa_Valley_quipus), que tiene cifras internas que no cuadran

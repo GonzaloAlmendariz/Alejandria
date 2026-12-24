@@ -7,11 +7,21 @@ import { todo } from "../scripts/contenido.mjs";
 import { JUEGOS } from "../src/laboratorio";
 import { apuestas, calibra, cerca, compara, explica, historial, porRevisar, sinResultado, type Apuesta } from "../src/laboratorio/apuestas";
 import type { Dinamica, Ficha } from "../src/tipos";
-import { audita, brecha, cercanos, cuesta, dosEtapas, errorDosEtapas, estudio, mejor, ordenaBien, promedio, repite, reparte, visita, VISITAS, type Medida } from "../src/laboratorio/cuentas";
+import { audita, brecha, cercanos, cuesta, dosEtapas, encuestaRegiones, errorCuatro, errorDosEtapas, estudio, mejor, ordenaBien, PILOTOS, promedio, REGIONES, repite, reparte, segunPiloto, visita, VISITAS, type Medida } from "../src/laboratorio/cuentas";
 
 const desv = (l: number[], c = media(l)) => Math.sqrt(media(l.map((x) => (x - c) ** 2)));
 
 describe("laboratorio", () => {
+  it("seguir una prueba piloto chica empeora el reparto si los distritos se parecen", () => {
+    const prueba = (S: number[]) => { const l = repite(4000, 21, (r) => segunPiloto(S, 5, r)), igual = errorCuatro([25, 25, 25, 25], S); for (const y of l.slice(0, 50)) { expect(y.n.reduce((a, b) => a + b)).toBe(100); expect(Math.min(...y.n)).toBeGreaterThanOrEqual(5); } return [media(l.map((y) => (y.x > igual + 1e-9 ? 100 : 0))), 100 * (media(l.map((y) => y.x)) / igual - 1)]; };
+    const [peor, sube] = prueba(PILOTOS.iguales), [mal, baja] = prueba(PILOTOS.distintos);
+    expect(peor).toBeGreaterThan(86); expect(peor).toBeLessThan(95); expect(sube).toBeGreaterThan(5); expect(sube).toBeLessThan(7);
+    expect(mal).toBeLessThan(5); expect(baja).toBeLessThan(-13); expect(baja).toBeGreaterThan(-17);
+  });
+  it("la región que de verdad está primera sale primera 23 de cada 100 veces", () => {
+    const veces = (n: number) => media(repite(8000, 5, (r) => { const y = encuestaRegiones(n, r); return y.indexOf(Math.max(...y)) === REGIONES.indexOf(48) ? 100 : 0; }));
+    expect(Math.abs(veces(100) - 23)).toBeLessThan(2); expect(Math.abs(veces(1600) - 60)).toBeLessThan(4);
+  });
   it("la fórmula de dos etapas coincide con repetir la encuesta", () => {
     for (const [m, k, d] of [[6, 22, false], [20, 4, false], [20, 4, true]] as const) {
       const Y = PARADAS.mezclados, sim = desv(repite(4000, 5, (r) => promedio(Y, dosEtapas(m, k, d, r))), MU);
@@ -104,7 +114,7 @@ it("la segunda apuesta trae otros datos y sus errores previsibles se explican", 
   expect(explica(r("filtro"), 90, "", false)).toMatch(/^El 90.% es lo que acierta/);
   expect(explica(r("filtro"), 90, "50 0.9 0.15", true)).toBeUndefined();
   expect(explica(r("a-quien"), -12, "hogar", false)).toMatch(/menos gastan/);
-  expect(explica(r("encargo"), 2.5, "mezclados 20x4", false)).toMatch(/número de encuestas/);
+  expect(explica(r("encargo"), 2.5, "mezclados 20x4", false)).toMatch(/número de entrevistas/);
 });
 it("el historial cuenta la primera apuesta de cada pregunta y separa los signos contrarios", () => {
   const e = (t: number, dinamica: string, apuesta: number, real: number, decision: string, cerca = false) => ({ v: 1, id: String(t), t, aparato: "eq-prueba", tipo: "dinamica", dinamica, apuesta, real, decision, cerca, seguridad: "seguro", semilla: t }) as Apuesta;

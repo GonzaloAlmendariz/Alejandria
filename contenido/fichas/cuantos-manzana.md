@@ -2,7 +2,7 @@
 en: optimal cluster size
 simbolos: ["b*"]
 alias: [cuántas encuestas por manzana, entrevistas por punto, tamaño óptimo de conglomerado, submuestra óptima, optimal subsampling, alumnos por aula, costo de campo]
-preguntas: ["¿Cuántas encuestas hago por manzana?", "¿Cuántos alumnos por aula?"]
+preguntas: ["¿Cuántas entrevistas hago por manzana?", "¿Cuántos alumnos por aula?"]
 respuesta: "Depende de cuánto cuesta llegar y de cuánto se parecen los vecinos. En hogares suele estar entre 5 y 15 por manzana."
 formula: |
   $$\n{1}{b^*}=\sqrt{\n{2}{\frac{c_1}{c_2}}\cdot\n{3}{\frac{1-\rho}\rho}}$$
@@ -52,7 +52,7 @@ $$\sqrt{\n{1}{10}\cdot\frac{\n{2}{0.92}}{\n{3}{0.08}}}=10.7$$
 3 abajo | lo que tiene de parecido
 :::
 
-Con las mismas 500 encuestas en aulas, 20 de 25 equivalen a 171 y 50 de 10 equivalen a 291. La diferencia viene del número de aulas.
+Con las mismas 500 entrevistas en aulas, 20 de 25 equivalen a 171 y 50 de 10 equivalen a 291. La diferencia viene del número de aulas.
 
 ## Problemas
 ### Entrevistas por comunidad

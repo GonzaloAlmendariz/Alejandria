@@ -2,6 +2,7 @@
 import json
 from itertools import combinations
 from math import erf, exp, pi, sqrt
+from random import Random
 
 from comun import RAIZ, cerca
 
@@ -97,8 +98,8 @@ def dos(m, k):
 cerca(dos(6, 22), 1.91, 0.005)
 cerca(dos(20, 4), 1.09, 0.005)
 assert 6 * (60 + 22 * 15) <= 2400 and 20 * (60 + 4 * 15) == 2400
-dice("encargo", "132 encuestas y un error de 1.91", "80 encuestas y 1.09")
-cerca(1.91 * sqrt(132 / 80), 2.45, 0.005)  # el error de la segunda apuesta, si solo contara el número de encuestas
+dice("encargo", "132 entrevistas y un error de 1.91", "80 entrevistas y 1.09")
+cerca(1.91 * sqrt(132 / 80), 2.45, 0.005)  # el error de la segunda apuesta, si solo contara el número de entrevistas
 cerca(sqrt((1 - 132 / 900) * S2(Z) / 132), 0.73, 0.005)  # sortear 132 hogares uno por uno
 # Repartir por manzanas frente a hogares: las 18 manzanas de cada grupo son la mitad de las 36.
 for cual, veces in (("mezclados", 2.8), ("parecidos", 4.5)):
@@ -121,3 +122,64 @@ assert 0.45 < tres / una < 0.58, tres / una
 cerca(tres, -1.9, 0.1)  # segunda apuesta
 dice("segunda", "cerca de la mitad", "se equivoca la mitad")
 gemelo("segunda", 20 - 24)
+
+
+# Prueba piloto y orden de regiones: se simulan otra vez, con otro generador y el reparto hecho por proporción.
+azar = Random(20261223)
+VECES = 6000
+
+
+def error4(n, s):
+    return sqrt(sum(x * x * (1 / a - 1 / 225) for a, x in zip(n, s)) / 16)
+
+
+def segun_piloto(s, k):
+    est = [sqrt(S2([azar.gauss(0, x) for _ in range(k)])) for x in s]
+    libres, n, quedan = set(range(4)), [k] * 4, 100  # nadie recibe menos de lo que ya tuvo en la prueba
+    while True:
+        total = sum(est[i] for i in libres)
+        bajo = [i for i in libres if quedan * est[i] / total < k]
+        if not bajo:
+            break
+        libres -= set(bajo)
+        quedan -= k * len(bajo)
+    for i in libres:
+        n[i] = quedan * est[i] / total
+    return n
+
+
+def piloto(s, k):
+    igual = error4([25] * 4, s)
+    e = [error4(segun_piloto(s, k), s) for _ in range(VECES)]
+    return 100 * sum(x > igual for x in e) / VECES, 100 * (media(e) / igual - 1)
+
+
+peor, sube = piloto((7, 8, 9, 10), 5)
+cerca(peor, 90, 4)
+cerca(sube, 6, 1)
+cerca(piloto((3, 4, 6, 15), 5)[1], -15, 2)
+dice("piloto", "9 de cada 10 veces", "sube cerca de 6 %", "baja cerca de 15 %")
+gemelo("piloto", 80 * 6 / 8)
+
+REGIONES = (45, 41, 47, 43, 48, 40, 46, 44, 42, 45)
+
+
+def primera(n):
+    acierta = exceso = 0
+    for _ in range(VECES):
+        y = [azar.gauss(p, 100 * sqrt(p / 100 * (1 - p / 100) * 1.5 / n)) for p in REGIONES]
+        i = max(range(10), key=y.__getitem__)
+        acierta += i == 4
+        exceso += y[i] - REGIONES[i]
+    return 100 * acierta / VECES, exceso / VECES
+
+
+bien, exceso = primera(100)
+cerca(bien, 23, 2)
+cerca(exceso, 9, 0.7)
+bien, exceso = primera(1600)
+cerca(bien, 60, 4)
+cerca(exceso, 1.3, 0.3)
+cerca(196 * sqrt(0.48 * 0.52 * 1.5 / 100), 12, 0.5)
+dice("regiones", "unas 23 de cada 100", "unos 9 puntos", "cerca de 6 de cada 10", "poco más de 1 punto", "es de unos 12")
+gemelo("regiones", sqrt(4**2 + 4**2))

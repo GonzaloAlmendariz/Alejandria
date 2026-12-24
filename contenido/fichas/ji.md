@@ -58,7 +58,7 @@ $$\n{1}{0.30}\cdot\n{2}{120}=36$$
 2 abajo | jóvenes
 :::
 :::
-### Chi cuadrado con el doble de encuestas
+### Chi cuadrado con el doble de entrevistas
 Repites la encuesta con el doble de gente y obtienes exactamente los mismos porcentajes. ¿Qué pasa con $\chi^2$?
 :::opciones
 - Se duplica :: Correcto. Cada distancia se duplica y al cuadrado da 4. Lo esperado también se duplica, y $4/2=2$.

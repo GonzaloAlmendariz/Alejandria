@@ -24,7 +24,7 @@ export const FRASES: Record<string, Frase> = {
   emd: { texto: "Con {n} personas, y {p} % de ellas en el programa, el menor efecto que se detecta es {=}.", limites: { n: [100, 5000, 50], p: [10, 90, 5] }, barra: ({ p }) => p / 100, dice: "Azul: las personas con programa" },
   fiabilidad: { texto: "Con {k} preguntas que se correlacionan {r}, la fiabilidad del promedio es {=}.", limites: { k: [1, 20, 1], r: [0.05, 0.9, 0.05] }, barra: (v) => valor("fiabilidad", v), dice: "Azul: la parte de la variación que no es error de medición" },
   "mal-elegidos": { texto: "Si participar y opinar tienen una relación de {r}, {n} respuestas sin selección aleatoria valen como {=} elegidas al azar.", limites: { r: [0.001, 0.05, 0.001], n: [1000, 100000, 1000] }, barra: (v) => Math.min(1, valor("mal-elegidos", v) / v.n), dice: "Azul: la parte de las respuestas que vale como muestra al azar" },
-  "optimo-manzana": { texto: "Si llegar a una manzana cuesta {a}, cada encuesta {b} y la correlación entre vecinos es {r}, conviene hacer {=} encuestas por manzana.", limites: { a: [10, 300, 10], b: [5, 50, 5], r: [0.01, 0.5, 0.01] }, barra: ({ a, b, r }) => a / (a + b * valor("optimo-manzana", { a, b, r, m: 1 })), dice: "Azul: la parte del gasto que se va en llegar a la manzana" },
+  "optimo-manzana": { texto: "Si llegar a una manzana cuesta {a}, cada entrevista {b} y la correlación entre vecinos es {r}, conviene hacer {=} entrevistas por manzana.", limites: { a: [10, 300, 10], b: [5, 50, 5], r: [0.01, 0.5, 0.01] }, barra: ({ a, b, r }) => a / (a + b * valor("optimo-manzana", { a, b, r, m: 1 })), dice: "Azul: la parte del gasto que se va en llegar a la manzana" },
 };
 
 export const ejemplo = (cual: string) => numeros(cual, inicio(cual));

@@ -15,7 +15,7 @@ coeficiente:
 componentes:
   3: "Los tienen 60 % (refrigeradora), 50 % (internet) y 20 % (auto) de los hogares. Los pesos del primer componente son 0.63, 0.63 y 0.46, sobre las variables estandarizadas."
 condicional:
-  3: "De 1000 encuestas, 40 son malas. Una alerta detecta el 90 % de las malas y marca por error el 10 % de las buenas. Ya marcó una encuesta."
+  3: "De 1000 entrevistas, 40 son malas. Una alerta detecta el 90 % de las malas y marca por error el 10 % de las buenas. Ya marcó una entrevista."
 contrafactual:
   3: notacion
 covarianza:

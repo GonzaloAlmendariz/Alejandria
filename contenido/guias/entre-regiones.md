@@ -1,7 +1,7 @@
 ---
 orden: 3
 titulo: Reparto de la muestra entre regiones
-preguntas: ["¿Cómo distribuyo la muestra entre regiones?", "¿Reparto proporcional o por igual?", "¿Cuántas encuestas pongo en cada distrito?"]
+preguntas: ["¿Cómo distribuyo la muestra entre regiones?", "¿Reparto proporcional o por igual?", "¿Cuántas entrevistas pongo en cada distrito?"]
 ---
 Hay dos objetivos que piden repartos distintos: un total preciso y un dato preciso en cada región. El reparto depende de cuál tiene prioridad.
 
