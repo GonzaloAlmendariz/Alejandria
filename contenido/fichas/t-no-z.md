@@ -8,6 +8,7 @@ formula: |
   $$\bar y\pm \n{1}{t_{n-1}}\cdot\frac {\n{2}{s}}{\sqrt n}$$
   1 abajo | ocupa el lugar del 1.96 y es más grande
   2 arriba | la desviación de tu muestra, que también es una estimación
+  lee | el promedio, más y menos $t$ veces la desviación de la muestra dividida entre la raíz de $n$.
 figura: t-no-z
 confunde:
   - [n-1, "**\"La t se usa porque los datos no son normales.\"** Es falso. Se usa porque la desviación también se estima, y con pocos casos esa estimación es insegura. En la otra ficha, $n-1$ corrige el tamaño de la varianza. Aquí dice qué tan insegura es."]

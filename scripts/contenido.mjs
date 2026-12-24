@@ -5,6 +5,7 @@ import path from "node:path";
 import katex from "katex";
 import MarkdownIt from "markdown-it";
 import { load as yaml } from "js-yaml";
+import { partes, voz } from "./voz.mjs";
 import { BANCO } from "../src/ejercicios/banco.mjs";
 import { GEMELOS } from "../src/ejercicios/gemelos.mjs";
 import { FAMILIAS } from "../src/ejercicios/familias.mjs";
@@ -39,7 +40,9 @@ function anotada(dentro) {
   const t = cuerpo.join("\n").trim(), ec = t.startsWith("$$") ? formula(t.replace(/^\$\$|\$\$$/g, ""), true) : `<p>${texto(t.replace(/\{(\d):([^}]+)\}/g, "@@@$1@$2@@@"), true).replace(/@@@(\d)@(.+?)@@@/g, '<span data-n="$1">$2</span>')}</p>`;
   const hay = [...new Set([...ec.matchAll(/data-n="(\d)"/g)].map((m) => m[1]))].sort().join(), piden = notas.map((n) => n.n).sort().join();
   if (hay !== piden || !hay) throw new Error(`:::anota: las partes marcadas son ${hay || "ninguna"} y las notas ${piden || "ninguna"}`);
-  return `<nota-formula><div class="anota-ec">${ec}</div><ol class="anota-notas">${notas.map((n) => `<li data-nota="${n.n}" data-lado="${n.lado}">${n.html}</li>`).join("")}</ol>${lee ? `<p class="anota-lee"><span>Se lee:</span> ${lee}</p>` : ""}</nota-formula>`;
+  // Quien mira sigue la flecha. Quien escucha necesita saber de qué parte habla cada nota.
+  const tramos = partes(t), dicha = (n) => { const v = tramos[n] && voz(tramos[n]); return v ? `<span class="oculto">${escapa(v)}: </span>` : ""; };
+  return `<nota-formula><div class="anota-ec">${ec}</div><ol class="anota-notas">${notas.map((n) => `<li data-nota="${n.n}" data-lado="${n.lado}">${dicha(n.n)}${n.html}</li>`).join("")}</ol>${lee ? `<p class="anota-lee"><span>Se lee:</span> ${lee}</p>` : ""}</nota-formula>`;
 }
 /** Las fórmulas anotadas y los bocetos viajan en una sola línea, para poder ir dentro de cualquier otro bloque. */
 const recoge = (cuerpo) => cuerpo

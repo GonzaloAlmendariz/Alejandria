@@ -9,6 +9,7 @@ formula: |
   1 arriba | la probabilidad de que salga la casa $i$
   2 arriba | el único arranque que la toca
   3 abajo | los arranques posibles, que son el tamaño del salto
+  lee | cada casa tiene una probabilidad de uno dividido entre el salto.
 figura: sistematico
 confunde:
   - [conglomerados, "**\"Tomar uno de cada diez es lo mismo que una muestra aleatoria simple.\"** Es falso. Solo hay diez muestras posibles, y dos vecinos de la lista nunca salen juntos. Visto de cerca, es sortear un solo conglomerado: el de las casas que comparten arranque."]

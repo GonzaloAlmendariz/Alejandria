@@ -8,6 +8,7 @@ formula: |
   $$p=\frac{{\n{1}{\text{repartos con diferencia igual o mayor}}}}{\n{2}{\text{repartos posibles}}}$$
   1 arriba | las veces que la casualidad sola llega igual de lejos
   2 abajo | todas las maneras de repartir el programa
+  lee | los repartos con una diferencia igual o mayor que la tuya, divididos entre todos los repartos posibles.
 figura: baraja
 apuesta:
   p: "Seis hogares, tres con programa. Los tres con programa gastan más que todos los demás. ¿Puede salir p menor que 0.05, contando los dos lados?"

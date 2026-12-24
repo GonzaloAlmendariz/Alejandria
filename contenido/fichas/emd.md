@@ -9,6 +9,7 @@ formula: |
   1 abajo | 1.96 para el corte y 0.84 para el poder
   2 arriba | cuánto varía la gente
   3 abajo | qué parte recibe el programa
+  lee | divide la varianza entre $n$ y entre las dos partes del reparto, saca la raíz y multiplica por 2.8.
 figura: emd
 calculadora: emd
 confunde:

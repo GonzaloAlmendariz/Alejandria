@@ -9,6 +9,7 @@ formula: |
   1 arriba | la sombra: lo que predice la recta
   2 abajo | $H$, la matriz que proyecta
   3 arriba | tus datos
+  lee | la predicción es la proyección de tus datos sobre las rectas posibles.
 figura: regresion-sombra
 confunde:
   - [proyeccion, "**\"El punto con más palanca es el que tiene el residuo más grande.\"** Es falso. La palanca depende solo de las x, y un punto así atrae la recta, de modo que su residuo suele ser chico. En la otra ficha se demuestra que la sombra es lo más cercano. Aquí se usa para hallar varianzas."]

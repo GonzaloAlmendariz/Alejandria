@@ -10,6 +10,7 @@ formula: |
   2 abajo | promedio con programa menos promedio sin él
   3 arriba | la varianza de un promedio
   4 abajo | más la del otro
+  lee | el efecto es la resta de los dos promedios, y su varianza es la suma de las varianzas de esos promedios.
 figura: seis-sorteos
 apuesta:
   p: "Hiciste bien el sorteo y el grupo con programa salió con bastantes más mujeres. ¿Qué pasó?"

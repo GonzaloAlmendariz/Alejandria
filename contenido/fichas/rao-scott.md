@@ -11,6 +11,7 @@ formula: |
   3 abajo | el efecto de diseño
   4 arriba | lo que varía la diferencia, con tus aulas
   5 abajo | con personas independientes
+  lee | la chi cuadrado común, dividida entre el efecto de diseño de la diferencia.
 figura: rao-scott
 apuesta:
   p: "Dos tablas idénticas, con los mismos 200 alumnos de 10 aulas: 60 % contra 40 %. Una compara turnos, con cinco aulas en cada uno. La otra, mujeres y varones de las mismas aulas. ¿En cuál hay más evidencia de una diferencia?"

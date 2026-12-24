@@ -9,6 +9,7 @@ formula: |
   1 arriba | con las entrevistas que tienes
   2 abajo | con una más
   3 arriba | lo que baja con esa
+  lee | uno dividido entre $n$, menos uno dividido entre $n$ más uno: eso baja con una entrevista más.
 figura: siguiente
 calculadora: siguiente
 apuesta:

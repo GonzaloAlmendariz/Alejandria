@@ -9,6 +9,7 @@ formula: |
   1 arriba | qué tan bien explica los datos la otra hipótesis
   2 abajo | qué tan bien los explica la primera
   3 arriba | el corte: desde aquí rechazas
+  lee | rechaza cuando la otra hipótesis explica los datos al menos $k$ veces mejor.
 figura: np
 confunde:
   - [poder, "**\"La mejor prueba es la que tiene menos falsas alarmas.\"** Es falso. Una prueba que nunca rechaza no tiene ninguna, y tampoco detecta nada. Primero se fijan las falsas alarmas y luego se busca la que más detecta. La otra ficha calcula cuánto detecta una prueba ya elegida."]

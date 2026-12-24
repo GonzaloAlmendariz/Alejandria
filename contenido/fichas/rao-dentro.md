@@ -9,6 +9,7 @@ formula: |
   1 arriba | qué tan lejos está la tabla de lo esperado
   2 abajo | cuánto infla el diseño esa dirección; se lee "delta"
   3 arriba | puro azar, al cuadrado
+  lee | la chi cuadrado se parece a una suma de azares al cuadrado, cada uno inflado por el diseño.
 figura: rao-dentro
 confunde:
   - [rao-scott, "**\"Una tabla tiene un solo efecto de diseño.\"** Es falso si es más grande que dos por dos. Hay uno por cada dirección en que se puede alejar de lo esperado, y la corrección usa su promedio. Con dos porcentajes, como en la otra ficha, sí hay uno solo."]

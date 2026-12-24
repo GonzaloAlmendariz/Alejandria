@@ -9,6 +9,7 @@ formula: |
   1 arriba | de los que cumplen $B$, qué parte cumple $A$
   2 arriba | los que cumplen las dos cosas
   3 abajo | solo entre estos se divide
+  lee | entre los que cumplen $B$, la parte que también cumple $A$.
 figura: tabla-condicional
 ejercicios: [c03-bayes-09]
 apuesta:

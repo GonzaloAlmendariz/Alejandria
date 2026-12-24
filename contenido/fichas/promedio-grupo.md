@@ -9,6 +9,7 @@ formula: |
   1 arriba | el promedio de todos
   2 abajo | qué parte de la gente está en el grupo
   3 arriba | el promedio de ese grupo
+  lee | el promedio de cada grupo, multiplicado por su parte de la población, y todo sumado.
 figura: promedios-peso
 apuesta:
   p: "Un aula de 30 alumnos promedia 14 y otra de 10 promedia 18. ¿Cuál es el promedio de los 40?"

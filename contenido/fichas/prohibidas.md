@@ -8,6 +8,7 @@ formula: |
   $$\hat\beta=\tfrac12\,\n{1}{\text{permitida}}+\tfrac12\,\n{2}{\text{prohibida}}$$
   1 arriba | contra quien todavía no recibe
   2 abajo | contra quien ya recibió
+  lee | el resultado es el promedio de una comparación válida y de otra que no lo es.
 figura: prohibidas
 calculadora: prohibidas
 apuesta:

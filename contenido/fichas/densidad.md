@@ -9,6 +9,7 @@ formula: |
   1 arriba | qué parte de la gente queda en $x$ o por debajo
   2 abajo | suma desde lo más bajo hasta $x$
   3 arriba | la gente de cada parte
+  lee | la parte de la gente que queda en $x$ o por debajo es el área acumulada hasta $x$.
 figura: densidad
 calculadora: densidad
 apuesta:

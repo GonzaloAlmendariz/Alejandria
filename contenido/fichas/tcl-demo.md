@@ -10,6 +10,7 @@ formula: |
   2 abajo | contado en errores estándar
   3 arriba | se acerca, cuando $n$ crece
   4 abajo | la campana, con centro 0 y desviación 1
+  lee | el error del promedio, contado en errores estándar, se acerca a la campana de centro 0 y desviación 1.
 figura: tcl-demo
 confunde:
   - [limite-central, "**\"Con muchos datos, los datos se vuelven normales.\"** Es falso. Los ingresos siguen igual de asimétricos. Lo que se acerca a una normal es el promedio de la muestra. En la otra ficha está para qué sirve. En esta, por qué es cierto."]

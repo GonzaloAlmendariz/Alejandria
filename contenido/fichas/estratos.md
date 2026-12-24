@@ -11,6 +11,7 @@ formula: |
   3 abajo | se achica si visitas a casi todos
   4 arriba | qué tan distintas son sus casas entre sí
   5 abajo | cuántas visitas ahí
+  lee | la varianza del promedio de cada estrato, por su parte de la población al cuadrado, y todo sumado.
 figura: estratos-ciudad
 calculadora: estratos
 apuesta:

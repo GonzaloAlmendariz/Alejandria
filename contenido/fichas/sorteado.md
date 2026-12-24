@@ -8,6 +8,7 @@ formula: |
   $$\n{1}{Z_i}=\n{2}{\begin{cases}1&\text{si } i\in\mathcal S\\0&\text{si no}\end{cases}}$$
   1 arriba | una etiqueta para la casa número $i$
   2 abajo | 1 si salió sorteada, 0 si no
+  lee | la etiqueta de una casa vale 1 si salió en la muestra y 0 si no salió.
 figura: indicadoras
 confunde:
   - [peso-idea, "**\"Si todos tienen la misma probabilidad de salir, es una muestra aleatoria simple.\"** Es falso. También cada conjunto de n personas debe tener la misma. En la otra ficha, esa probabilidad se usa para calcular el peso."]

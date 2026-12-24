@@ -9,6 +9,7 @@ formula: |
   1 arriba | la pendiente de la curva
   2 abajo | el punto que buscas; la estrella lo distingue
   3 arriba | plano: ni sube ni baja
+  lee | en el punto más bajo, la pendiente es cero.
 figura: minimo
 calculadora: minimo
 ejercicios: [c07-minimo-18]

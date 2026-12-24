@@ -10,6 +10,7 @@ formula: |
   2 abajo | patrones entre las personas
   3 arriba | cuánto pesa cada patrón, de mayor a menor
   4 abajo | patrones entre las preguntas
+  lee | la tabla es el producto de tres: patrones de personas, su importancia y patrones de preguntas.
 figura: svd
 confunde:
   - [espectral, "**\"Es una técnica distinta de los componentes principales.\"** Es falso. Con la tabla centrada da las mismas direcciones, y trabaja con la tabla completa. El teorema espectral necesita una matriz simétrica."]

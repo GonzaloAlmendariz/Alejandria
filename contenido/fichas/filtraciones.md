@@ -8,6 +8,7 @@ formula: |
   $$\tau=\frac{\n{1}{\text{salto en }Y}}{\n{2}{\text{salto en participación}}}$$
   1 arriba | qué cambió por quedar del lado elegible
   2 abajo | cuántos más entraron por eso
+  lee | el salto en el resultado, dividido entre el salto en la participación.
 figura: filtraciones
 calculadora: filtraciones
 confunde:

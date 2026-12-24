@@ -9,6 +9,7 @@ formula: |
   1 arriba | 0 si todos ganan igual, cerca de 1 si uno gana todo
   2 abajo | para que la escala llegue a 1
   3 arriba | el área debajo de la curva de Lorenz
+  lee | uno menos dos veces el área debajo de la curva de Lorenz.
 figura: gini
 calculadora: gini
 apuesta:

@@ -8,6 +8,7 @@ formula: |
   $$\text{lo que ves}=\n{1}{\text{efecto directo}}-\n{2}{\text{derrame}}$$
   1 arriba | lo que gana quien lo recibe
   2 abajo | lo que también ganó el vecino
+  lee | la diferencia que ves es lo que gana quien lo recibe menos lo que también ganó su vecino.
 figura: derrames
 confunde:
   - [ofrecido, "**\"Si al control también le va mejor, el programa sirve menos.\"** Es falso si mejoró gracias al programa. La diferencia entre los grupos se achica y esconde parte del efecto. En la otra ficha alguien del control consigue el programa. Aquí no lo recibe y aun así le cambia algo."]

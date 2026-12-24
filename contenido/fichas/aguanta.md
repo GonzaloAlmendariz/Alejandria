@@ -9,6 +9,7 @@ formula: |
   1 arriba | tu resultado
   2 abajo | el error por haber tomado una muestra
   3 arriba | lo que puede fallar el supuesto
+  lee | el resultado, más y menos el error de la muestra y lo que puede fallar el supuesto.
 figura: aguanta
 calculadora: aguanta
 confunde:

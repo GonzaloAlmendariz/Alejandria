@@ -9,6 +9,7 @@ formula: |
   1 arriba | lo que quieres respetar
   2 abajo | el cambio que haces
   3 arriba | ningún total cambió
+  lee | un cambio que, medido con $A$, deja todos los totales en cero.
 figura: nucleo
 calculadora: nucleo
 apuesta:

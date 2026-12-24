@@ -10,6 +10,7 @@ formula: |
   2 abajo | 1.96 por la confianza más 0.84 por la potencia
   3 arriba | el efecto de sortear manzanas enteras
   4 abajo | hogares, y qué parte recibe el programa
+  lee | el efecto mínimo de un sorteo por hogares, por la raíz del efecto de diseño.
 figura: sortear-manzanas
 confunde:
   - [sorteo, "**\"Con 2000 hogares por lado, el experimento es grande.\"** Es falso si vienen de pocas manzanas. Lo que se sortea son manzanas, y su número decide el error. Por eso, permutar hogares daría un valor p equivocado."]

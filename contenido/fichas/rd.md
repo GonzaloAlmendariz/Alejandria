@@ -9,6 +9,7 @@ formula: |
   1 abajo | acércate al corte desde arriba
   2 arriba | el promedio de quienes tienen puntaje $r$
   3 abajo | ahora, desde abajo
+  lee | el promedio justo por encima del corte menos el promedio justo por debajo.
 figura: rd
 calculadora: rd
 apuesta:

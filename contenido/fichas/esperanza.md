@@ -10,6 +10,7 @@ formula: |
   2 abajo | recorre todo lo que puede salir
   3 arriba | un resultado
   4 abajo | qué tan seguido sale
+  lee | multiplica cada resultado por su probabilidad y suma todo.
 figura: casas-muestras
 apuesta:
   p: "En el pueblo de cuatro casas haces las seis muestras posibles de dos y promedias los seis promedios. ¿Qué sale?"

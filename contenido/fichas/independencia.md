@@ -8,6 +8,7 @@ formula: |
   $$\n{1}{P(A\cap B)}=\n{2}{P(A)\,P(B)}$$
   1 arriba | que pasen las dos
   2 abajo | una por la otra, sin preguntar nada más
+  lee | la probabilidad de que pasen las dos es una multiplicada por la otra.
 figura: cuadro
 confunde:
   - [condicional, "**\"Si dos cosas no pueden ocurrir juntas, son independientes.\"** Es falso, salvo que una de ellas sea imposible. Al saber que ocurrió una, la otra queda descartada. Condicionar es una cuenta que siempre se puede hacer, y hay independencia cuando no cambia nada."]

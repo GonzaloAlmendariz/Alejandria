@@ -10,6 +10,7 @@ formula: |
   2 arriba | noes que ya contabas
   3 abajo | síes nuevos
   4 abajo | noes nuevos
+  lee | a los síes y noes que ya contabas les sumas los nuevos.
 figura: conjugados
 confunde:
   - [intervalo, "**\"Un intervalo de confianza de 95 % contiene el valor real con probabilidad de 95 %.\"** Es falso una vez calculado: acertó o no acertó. El 95 % describe el método, que acierta 95 de cada 100 veces. Uno creíble sí describe el valor, si aceptas lo que supusiste."]

@@ -9,6 +9,7 @@ formula: |
   1 arriba | cuánto cambia una multiplicación
   2 abajo | se mueve la primera, la otra espera
   3 arriba | se mueve la segunda, la otra espera
+  lee | la derivada de la primera por la segunda, más la primera por la derivada de la segunda.
 figura: reglas
 confunde:
   - [derivada, "**\"La derivada de ln(3x) es 1/(3x).\"** Es falso. Falta multiplicar por la derivada de adentro, que es 3, y queda 1/x. La otra ficha calcula desde la definición. Aquí se usa lo ya calculado."]

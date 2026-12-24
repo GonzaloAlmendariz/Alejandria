@@ -8,6 +8,7 @@ formula: |
   $$V(\hat\tau)=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}}-\n{2}{\frac{S_\tau^2}N}$$
   1 arriba | la varianza de los dos promedios
   2 abajo | casi cero, si la población es enorme
+  lee | suma las varianzas de los dos promedios y resta la varianza del efecto dividida entre la población.
 figura: dos-sorteos
 apuesta:
   p: "Sorteas 1000 personas de todo el país y ves que quienes hacen deporte duermen mejor. ¿Qué puedes afirmar?"

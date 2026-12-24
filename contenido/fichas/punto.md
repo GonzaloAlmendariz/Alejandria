@@ -9,6 +9,7 @@ formula: |
   1 arriba | multiplica persona por persona y suma
   2 abajo | los dos largos
   3 arriba | 1 si apuntan igual, 0 en ángulo recto
+  lee | suma los productos persona por persona: da los dos largos por el coseno del ángulo.
 figura: punto
 calculadora: punto
 apuesta:

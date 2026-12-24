@@ -9,6 +9,7 @@ formula: |
   1 arriba | subir o bajar la recta ya no mejora
   2 abajo | inclinarla tampoco
   3 arriba | plano en las dos direcciones: estás en el fondo
+  lee | en la mejor recta, las dos pendientes del error son cero a la vez.
 figura: dos-mandos
 confunde:
   - [proyeccion, "**\"Se busca el mejor intercepto, se deja fijo y después se busca la pendiente.\"** Es falso. Al cambiar b también cambia el mejor a, y las dos derivadas tienen que ser cero a la vez. La proyección llega a la misma recta con un ángulo recto."]

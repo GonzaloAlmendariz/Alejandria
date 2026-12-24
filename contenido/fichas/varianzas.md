@@ -10,6 +10,7 @@ formula: |
   2 abajo | el promedio de todo lo que sigue
   3 abajo | cuánto se aleja del centro
   4 arriba | al cuadrado, para que el signo no importe
+  lee | la varianza es el promedio de las distancias al centro, cada una al cuadrado.
 figura: cuatro-varianzas
 apuesta:
   p: "Entrevistas a 100 hogares en vez de 25. ¿Cuál de estas varianzas se achica?"

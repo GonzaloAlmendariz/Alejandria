@@ -8,6 +8,8 @@ import { contextoDe } from "../src/avance/repaso";
 import { CUENTAS } from "../src/comun/cuentas";
 // @ts-expect-error módulo de construcción sin tipos
 import { todo } from "../scripts/contenido.mjs";
+// @ts-expect-error módulo de construcción sin tipos
+import { partes, voz } from "../scripts/voz.mjs";
 import parecidos from "../contenido/parecidos.json";
 import casos from "../contenido/casos.json";
 import { METODOS } from "../src/guias/programa";
@@ -177,4 +179,14 @@ it("cada cuadro Usa con letra encuentra ese resultado en la otra ficha", () => {
     if (!l.que || l.que === "ficha") continue;
     expect(porId.get(l.ficha!)?.secciones.find((x) => x.tipo === "teorema")?.partes?.some((p) => p.titulo.startsWith(`${l.que}. `)), `${f.id} usa ${l.ficha} ${l.que}`).toBe(true);
   }
+});
+
+it("toda fórmula principal dice cómo se lee", () => {
+  expect(fichas.filter((f) => f.formula && !f.formula.includes("anota-lee")).map((f) => f.id)).toEqual([]);
+});
+
+it("una nota empieza por su parte para quien la escucha, y calla si no sabe decirla", () => {
+  expect([["V(X)"], ["1-\\frac nN"], ["\\hat\\theta"], ["P(A\\mid B)"], ["(b-1)"], ["N(N-1)"], ["\\sum_h"], ["\\ln"]].map(([t]) => voz(t))).toEqual(["V de X", "1 menos n entre N", "theta estimado", "P de A dado B", "", "", "suma de h", ""]);
+  expect(partes("\\n{1}{\\frac1{N-1}}\\n{2}{y_i}")).toEqual({ 1: "\\frac1{N-1}", 2: "y_i" });
+  expect(fichas.find((f) => f.id === "varianzas")!.formula).toContain('<span class="oculto">V de X: </span>');
 });

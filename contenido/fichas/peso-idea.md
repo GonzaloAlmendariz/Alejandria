@@ -8,6 +8,7 @@ formula: |
   $$\n{1}{w_i}=\frac1{\n{2}{\pi_i}}$$
   1 arriba | a cuántas casas representa la casa $i$
   2 abajo | la probabilidad que tenía de salir
+  lee | el peso es uno dividido entre la probabilidad de salir en la muestra.
 figura: peso-idea
 calculadora: peso
 confunde:

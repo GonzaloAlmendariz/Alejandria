@@ -10,6 +10,7 @@ formula: |
   2 abajo | cada persona, consigo misma
   3 arriba | los demás entrevistados de tu manzana
   4 abajo | cuánto se parecen dos de la misma manzana
+  lee | uno, más los otros entrevistados de la manzana multiplicados por lo que se parecen.
 figura: cuantas-valen
 calculadora: deff
 ejercicios: [c02-deff-12]

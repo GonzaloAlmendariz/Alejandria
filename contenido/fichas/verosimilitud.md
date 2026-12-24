@@ -8,6 +8,7 @@ formula: |
   $$L(p)=\n{1}{p^k}{\n{2}{(1-p)^{n-k}}}$$
   1 arriba | $p$ una vez por cada sí
   2 abajo | $1-p$ una vez por cada no
+  lee | multiplica $p$ una vez por cada sí y uno menos $p$ una vez por cada no.
 figura: verosimilitud
 apuesta:
   p: "Siete de diez hogares dicen que sí. ¿Cuánto mejor explica eso un 70 % real que un 50 %?"

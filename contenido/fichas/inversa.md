@@ -9,6 +9,7 @@ formula: |
   1 arriba | no es una potencia: quiere decir deshacer
   2 abajo | el área: si es cero, no hay inversa
   3 arriba | cambian de lugar
+  lee | cambia de lugar $a$ y $d$, cambia el signo de $b$ y $c$, y divide todo entre $ad$ menos $bc$.
 figura: inversa
 calculadora: inversa
 confunde:

@@ -11,6 +11,7 @@ formula: |
   3 abajo | todas las casas representadas
   4 arriba | a cuántas casas representa la casa $i$
   5 abajo | su probabilidad de salir
+  lee | suma cada dato por su peso y divide entre la suma de los pesos.
 figura: peso-ciudad
 calculadora: peso
 ejercicios: [c02-pesos-11]

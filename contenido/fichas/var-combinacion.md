@@ -9,6 +9,7 @@ formula: |
   1 arriba | la suma o la resta que te interesa
   2 abajo | todas las varianzas y covarianzas
   3 arriba | cuánto pones de cada una
+  lee | la varianza de una combinación sale de los pesos y de todas las varianzas y covarianzas.
 figura: var-combinacion
 calculadora: var-combinacion
 apuesta:

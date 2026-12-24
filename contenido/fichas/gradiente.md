@@ -9,6 +9,7 @@ formula: |
   1 arriba | la flecha; el triángulo se lee "nabla"
   2 abajo | cuánto subes si caminas al este
   3 arriba | cuánto subes si caminas al norte
+  lee | la flecha se arma con la pendiente hacia el este y la pendiente hacia el norte.
 figura: gradiente
 confunde:
   - [parcial, "**\"El gradiente apunta a la cima.\"** Es falso. Apunta hacia donde más se sube desde ese punto, y el camino a la cima puede doblar. Una derivada parcial mira una sola dirección. El gradiente las junta."]

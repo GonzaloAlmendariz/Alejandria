@@ -9,6 +9,7 @@ formula: |
   1 arriba | la pendiente: cuánto cambia por cada paso
   2 arriba | cuánto subió o bajó, del comienzo al final
   3 abajo | cuánto avanzaste: meses, años, entrevistas
+  lee | cuánto cambió la altura, dividido entre cuánto avanzaste.
 figura: altura
 calculadora: altura
 apuesta:

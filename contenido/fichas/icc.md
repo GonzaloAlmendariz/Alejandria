@@ -10,6 +10,7 @@ formula: |
   2 abajo | empiezas en "idénticos"
   3 arriba | un ajuste: con grupos de 25 es 1.04
   4 abajo | quitas la parte de las diferencias que hay dentro del grupo
+  lee | uno menos la parte de las diferencias que está dentro de los grupos, multiplicada antes por $B$ entre $B$ menos uno.
 figura: mudanza
 apuesta:
   p: "La mitad de los hogares de la Ciudad se muda al azar. Nadie cambia lo que gasta. ¿Qué pasa con el error de elegir cuatro manzanas completas?"

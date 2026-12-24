@@ -9,6 +9,7 @@ formula: |
   1 arriba | la diferencia entre los dos grupos
   2 abajo | lo que hizo el programa
   3 arriba | la distancia que ya tenían
+  lee | la diferencia que ves es el efecto en quienes participaron más la que ya había.
 figura: sesgo
 ejercicios: [c04-sesgo-14]
 apuesta:

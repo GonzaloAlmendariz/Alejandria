@@ -9,6 +9,7 @@ formula: |
   1 abajo | para poder usar la tabla de chi cuadrado
   2 arriba | la altura de la cumbre
   3 abajo | la altura donde está la hipótesis
+  lee | dos veces la diferencia de altura entre la cumbre y la hipótesis.
 figura: tres-pruebas
 confunde:
   - [curvatura, "**\"Si Wald y la razón de verosimilitud dan distinto, una está mal calculada.\"** Es falso. Solo coinciden cuando el cerro es una parábola, y con pocos datos se separan. La curvatura da el error estándar. Aquí se usa para decidir si un valor se sostiene."]

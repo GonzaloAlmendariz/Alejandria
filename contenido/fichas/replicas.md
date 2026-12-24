@@ -10,6 +10,7 @@ formula: |
   2 arriba | quitas una manzana cada vez
   3 abajo | tu resultado sin la manzana $g$
   4 arriba | tu resultado con todas
+  lee | quita una manzana cada vez, eleva al cuadrado lo que cambió el resultado, suma todo y multiplica por $c$ menos uno entre $c$.
 figura: replicas
 apuesta:
   p: "Quitas una de tus 20 manzanas y el promedio casi no se mueve. ¿El error estándar es así de chico?"
