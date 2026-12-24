@@ -13,7 +13,7 @@ figura: determinante
 calculadora: determinante
 ejercicios: [c05-area-16]
 confunde:
-  - [inversa, "El determinante avisa si se puede deshacer. La inversa es la matriz que lo deshace."]
+  - [inversa, "**\"Un determinante negativo indica que la figura se achicó.\"** Es falso. El tamaño lo da el número sin su signo. El signo indica que la figura quedó volteada, como en un espejo. La inversa es la matriz que deshace el movimiento."]
 ---
 ## La idea
 Al mover la hoja, todos los cuadraditos cambian de tamaño en la misma proporción. Esa proporción es el determinante. Si vale 3, cualquier dibujo ocupa el triple.
@@ -33,6 +33,8 @@ $$\n{1}{S_1^2\,S_2^2}\,(\n{2}{1-r^2})$$
 Mide cuánto espacio ocupa la nube. Si $r=1$, la nube es una línea.
 
 ## Demostración
+**El plan.** El cuadradito se convierte en un paralelogramo, y su área no se ve a simple vista. Se encierra en un rectángulo, que es fácil de medir, y se restan las piezas que sobran. Casi todo se cancela y queda $ad-bc$.
+
 ### Origen de ad menos bc
 El cuadradito se convierte en un paralelogramo con lados $(a,c)$ y $(b,d)$. Toma todos los números positivos y $ad>bc$.
 

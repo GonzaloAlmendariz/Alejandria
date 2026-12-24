@@ -16,7 +16,7 @@ apuesta:
   o: [Con quienes sacaron 13 y algo, Con todos los que no la recibieron, Con becarios de otro año]
   x: "Quien sacó 13.9 y quien sacó 14.1 se parecen en casi todo. Es una regresión discontinua."
 confunde:
-  - [sesgo-seleccion, "El sesgo es el mismo de allá. Aquí cada método tiene una manera distinta de quitarlo."]
+  - [sesgo-seleccion, "**\"El método más elaborado es el mejor.\"** Es falso. El que sirve depende de por qué unos entraron y otros no. El sesgo es el mismo de la otra ficha, y cada método tiene una manera distinta de quitarlo."]
   - [causas, "El dibujo de las causas es el primer paso para elegir."]
 ---
 ## Notación
@@ -69,6 +69,8 @@ $$\begin{aligned}\text{ATT}&=\n{1}{\sum_x}\n{2}{P(x\mid D=1)}\\&\qquad\times\big
 :::
 
 ## Demostración
+**El plan.** Todos los métodos parten de la misma igualdad: lo que se ve es el efecto más un sesgo $B$. Se prueba una sola vez, al sumar y restar el contrafactual. Después se toma cada método y se mira qué supone para que $B$ sea cero o se cancele.
+
 ### 1. Identidad
 $E[Y\mid D=1]=E[Y(1)\mid D=1]$ y $E[Y\mid D=0]=E[Y(0)\mid D=0]$. Suma y resta $E[Y(0)\mid D=1]$:
 :::anota

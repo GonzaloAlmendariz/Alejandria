@@ -16,7 +16,7 @@ apuesta:
   o: [La del promedio de la muestra, La de los hogares de la ciudad, Las dos]
   x: "Los hogares siguen siendo igual de distintos entre sí, entrevistes a cuantos entrevistes. Lo que se vuelve más estable es el promedio."
 confunde:
-  - [error-estandar, "La desviación estándar habla de hogares. El error estándar es la desviación estándar de un estimador: habla de promedios."]
+  - [error-estandar, "**\"Con más entrevistas, los hogares varían menos.\"** Es falso. Siguen siendo igual de distintos entre sí. Lo que varía menos es el promedio, y eso lo mide el error estándar, que es la desviación estándar de un estimador."]
   - [n-1, "Dividir entre N − 1, entre n − 1 o entre N son decisiones distintas. Esa ficha explica por qué."]
 ---
 ## Notación
@@ -83,6 +83,8 @@ $$V(Z)=\n{1}{p}\,\n{2}{(1-p)}$$
 :::
 
 ## Demostración
+**El plan.** La varianza es el promedio de un cuadrado, y con el cuadrado cerrado no se puede separar nada. Al abrirlo quedan términos que la esperanza sabe sumar, y de ahí sale (a). (b) repite la cuenta con los datos estirados y corridos. (c) usa (a) con una variable que solo vale 0 o 1.
+
 Llama $\mu$ a $E(X)$ para escribir menos. Es una constante.
 ### 1. Desarrollo del cuadrado
 

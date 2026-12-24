@@ -15,8 +15,8 @@ apuesta:
   o: ["Porque dejaría de ser un sorteo y no podrías calcular el error", "Porque tomaría demasiado tiempo", "Porque ninguna muestra da el total exacto"]
   x: "En el cubo cada aula conserva la probabilidad que le diste. A mano, algunas aulas no saldrían nunca y no sabrías cuáles."
 confunde:
+  - [calibracion, "**\"Si la muestra reproduce la matrícula, también acierta en lo que se pregunta.\"** Es falso, salvo que lo que preguntas dependa solo de la matrícula. Lo demás sigue sujeto al azar. El cubo iguala los totales antes de salir a campo. Calibrar los iguala después, cambiando los pesos."]
   - [estratos, "Estratificar es un caso particular: equilibras el número de elegidos en cada estrato."]
-  - [calibracion, "El cubo iguala los totales antes de salir a campo. Calibrar los iguala después, cambiando los pesos."]
 ---
 ## Notación
 Tres aulas de 10, 20 y 30 alumnos, cada una con probabilidad $\tfrac12$.
@@ -70,6 +70,8 @@ $$\n{1}{\sum_ia_i\,s_i}=\n{2}{\sum_ix_i}$$
 Al terminar el vuelo, hay como máximo $K$ coordenadas que no son 0 ni 1.
 
 ## Demostración
+**El plan.** Las probabilidades son un punto dentro de un cubo, y las muestras son sus esquinas. Se camina al azar desde ese punto hacia los bordes. Hay que probar tres cosas: que en promedio nadie sale favorecido, que los totales no cambian en el camino y que se puede seguir mientras queden más unidades libres que condiciones.
+
 ### 1. Posición esperada después de un paso
 Estás en un punto $q$. Vas a $q+\lambda_1u$ con probabilidad $\tfrac{\lambda_2}{\lambda_1+\lambda_2}$ y a $q-\lambda_2u$ con $\tfrac{\lambda_1}{\lambda_1+\lambda_2}$. La posición esperada es
 :::anota

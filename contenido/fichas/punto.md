@@ -16,7 +16,7 @@ apuesta:
   o: ["Cero", "Uno", "Menos uno"]
   x: "La correlación es el coseno del ángulo, y el coseno de 90 grados es cero."
 confunde:
-  - [covarianza, "Es el producto punto de las columnas sin su promedio, dividido entre n − 1."]
+  - [covarianza, "**\"Un producto punto grande indica una relación fuerte.\"** Es falso. También crece con el largo de las flechas, que depende de las unidades. Para la relación se mira el coseno. La covarianza es el producto punto de las columnas sin su promedio, dividido entre n − 1."]
 ---
 ## Notación
 :::anota
@@ -68,6 +68,8 @@ $$\n{1}{r}=\n{2}{\cos\theta}\ \text{ entre }\ \n{3}{\tilde{\mathbf x}\text{ y }\
 :::
 
 ## Demostración
+**El plan.** Con muchas coordenadas, el ángulo entre dos flechas no se puede medir en un dibujo. Pero la distancia entre sus puntas se calcula de dos maneras: con las coordenadas y con el triángulo que forman. Al igualarlas se despeja el coseno. (c) aplica ese resultado a las columnas sin su promedio.
+
 ### 1. Desarrollo del cuadrado
 :::anota
 $$(\mathbf y-\mathbf x)\cdot(\mathbf y-\mathbf x)=\n{1}{\mathbf y\cdot\mathbf y}-\n{2}{2\,\mathbf x\cdot\mathbf y}+\mathbf x\cdot\mathbf x$$

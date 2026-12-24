@@ -10,7 +10,7 @@ formula: |
   2 arriba | la desviación de tu muestra, que también es una estimación
 figura: t-no-z
 confunde:
-  - [n-1, "Ese $n-1$ corrige el tamaño de la varianza. Aquí el mismo $n-1$ dice qué tan insegura es."]
+  - [n-1, "**\"La t se usa porque los datos no son normales.\"** Es falso. Se usa porque la desviación también se estima, y con pocos casos esa estimación es insegura. En la otra ficha, $n-1$ corrige el tamaño de la varianza. Aquí dice qué tan insegura es."]
 ---
 ## La idea
 El 1.96 sale de una campana que supone conocida la desviación $S$. En una encuesta no la conoces: usas $s$, que también cambia de muestra a muestra.

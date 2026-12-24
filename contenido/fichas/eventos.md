@@ -14,7 +14,7 @@ apuesta:
   o: ["No necesariamente: todos se miden contra el mismo período", "Sí, tres de tres no es azar", "Sí, y hay que descartar el estudio"]
   x: "Si el período de referencia salió bajo por azar, todos los demás suben juntos. Sus errores tienen correlación de 0.5."
 confunde:
-  - [did, "La doble resta es un solo punto de este gráfico."]
+  - [did, "**\"Cada punto muestra el cambio respecto del período anterior.\"** Es falso. Todos se miden contra un mismo período, el justo anterior al programa. La doble resta es un solo punto de este gráfico."]
   - [paralelas, "Los puntos previos en cero apoyan el supuesto. No lo prueban."]
 ---
 ## Notación
@@ -53,6 +53,8 @@ $$V(\hat\theta_k)=\n{1}{2}\,\n{2}{s^2}\quad\operatorname{Corr}(\hat\theta_j,\hat
 :::
 
 ## Demostración
+**El plan.** Cada punto del gráfico es una doble resta contra el mismo período de referencia, así que (a) ya está casi demostrada. Para (b) se cuentan promedios y parámetros: si hay tantos de unos como de otros, la regresión copia los promedios. Para (c) se mira qué comparten dos puntos, que es la referencia.
+
 ### 1. Doble resta en cada punto
 Es una doble resta:
 :::anota

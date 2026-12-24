@@ -14,7 +14,7 @@ formula: |
   lee | reparte las entrevistas según el tamaño del estrato por lo distinta que es su gente.
 figura: reparto
 confunde:
-  - [estratos, "Esa ficha calcula el error de un reparto dado. Esta busca el mejor."]
+  - [estratos, "**\"Lo más preciso es repartir según el tamaño de cada estrato.\"** Es falso si unos varían más que otros, porque a esos les toca más gente. La otra ficha calcula el error de un reparto dado. Esta busca el mejor."]
 ---
 ## La idea
 Tienes $n$ entrevistas y varios estratos. Hay tres repartos usuales.

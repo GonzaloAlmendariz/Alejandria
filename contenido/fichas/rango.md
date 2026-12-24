@@ -16,7 +16,7 @@ apuesta:
   o: ["Sobraba una columna", "R se equivocó", "En el sur faltan datos"]
   x: "Norte más sur da la constante. La tercera columna no agrega nada, y R la deja fuera."
 confunde:
-  - [independencia, "Allá, dos variables al azar no se dan información. Aquí, ninguna columna se arma con las otras."]
+  - [independencia, "**\"Si dos variables están muy correlacionadas, R deja fuera una.\"** Es falso. La deja fuera solo si se arma exactamente con las otras. Si la correlación es alta, crecen los errores estándar. En la otra ficha, dos variables al azar no se dan información. Aquí, ninguna columna se arma con las otras."]
 ---
 ## Notación
 :::anota
@@ -56,6 +56,8 @@ $$\n{1}{\mathbf b}+\n{2}{t}\,\n{3}{\mathbf d}$$
 $X'X\mathbf d=\mathbf 0$ si y solo si $X\mathbf d=\mathbf 0$. Por eso las ecuaciones normales tienen una sola solución justo cuando las columnas son independientes.
 
 ## Demostración
+**El plan.** Si una columna sobra, hay una combinación de todas que da cero sin que sus coeficientes sean todos cero. Con esa idea se prueba todo. Se despeja la columna, se ve que esa combinación no cambia las predicciones y se comprueba que $X'X$ tiene las mismas. Al final se usa que una flecha de largo cero es cero.
+
 ### 1. Despeje de la columna redundante
 Supón $d_1\mathbf x_1+\dots+d_p\mathbf x_p=\mathbf 0$ con, por ejemplo, $d_p\ne0$. Despeja:
 :::anota

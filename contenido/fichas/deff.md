@@ -18,7 +18,7 @@ apuesta:
   o: [A unas 410, "A unas 1080", "A casi 1200"]
   x: "El parecido es chico, pero se repite con las 19 personas que acompañan a cada una: $1+19\\cdot0.10=2.9$, y $1200/2.9\\approx414$."
 confunde:
-  - [icc, "La ICC es una propiedad de la población. El efecto de diseño también depende de cuántos entrevistas en cada grupo."]
+  - [icc, "**\"La precisión se recupera entrevistando a más gente en cada punto.\"** Es falso. Con 60 puntos y una correlación de 0.10, la muestra efectiva no pasa de 600, por más que alargues cada punto. La ICC es de la población. El efecto de diseño también depende de cuántos entrevistas en cada grupo."]
   - [desiguales, "Es solo la parte que viene de los pesos."]
 ---
 ## Notación
@@ -77,6 +77,8 @@ $$\n{1}{n_{\text{ef}}}=\frac{cb}{1+(b-1)\rho}<\n{2}{\frac c\rho}$$
 La desigualdad vale si $0<\rho<1$. Por más que alargues cada punto, no pasas de $c/\rho$.
 
 ## Demostración
+**El plan.** Se comparan dos varianzas con la misma cantidad de entrevistas: la de las manzanas y la de la muestra simple. Al dividirlas casi todo se cancela y queda la variación entre manzanas, que ya se sabe escribir con $\rho$. (b) cuenta las parejas de vecinos, y (c) alarga cada punto para ver hasta dónde se llega.
+
 ### 1. Las dos varianzas con manzanas completas
 Con $c$ manzanas de $C$, la fracción que visitas es la misma que con $cB$ hogares de $CB$: $f=c/C$. Entonces
 :::anota

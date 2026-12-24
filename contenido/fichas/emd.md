@@ -12,7 +12,7 @@ formula: |
 figura: emd
 calculadora: emd
 confunde:
-  - [tamano, "Es la misma cuenta al revés: aquí la gente ya está fija y buscas el efecto."]
+  - [tamano, "**\"El estudio no puede detectar efectos menores que el mínimo detectable.\"** Es falso. Puede, pero menos seguido: uno de 1.96 errores estándar lo detecta la mitad de las veces. El tamaño de muestra es la misma cuenta al revés. Aquí la gente ya está fija y buscas el efecto."]
 ---
 ## La idea
 Antes de gastar en una evaluación, pregunta qué efecto podría ver. Si el mínimo detectable es de 8 puntos y nadie espera más de 3, es casi seguro que el estudio no encontrará una diferencia significativa.

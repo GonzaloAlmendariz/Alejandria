@@ -14,7 +14,7 @@ apuesta:
   o: ["No, con seis hogares es imposible", "Sí, es el resultado más extremo que hay", "Depende de cuántos soles gasten de más"]
   x: "Hay 20 maneras de repartir seis hogares en dos grupos de tres, y dos de ellas son igual de extremas. Lo más chico que puede salir es 2/20 = 0.10."
 confunde:
-  - [condicional, "El valor p es P(datos | sin efecto). No es P(sin efecto | datos), aunque se lea así muy a menudo."]
+  - [condicional, "**\"Con un p de 0.03, hay 3 % de probabilidad de que el programa no funcione.\"** Es falso. El valor p se calcula suponiendo que no funciona, así que no mide qué tan probable es eso. Dice qué tan seguido saldría, en ese caso, una diferencia como la tuya o mayor."]
   - [lista-valores, "El valor p prueba un solo valor, el cero. El intervalo los prueba todos."]
 ---
 ## Notación
@@ -65,6 +65,8 @@ $$p\ge\frac{{\n{1}{2}}}{\n{2}{\binom{2m}m}}$$
 :::
 
 ## Demostración
+**El plan.** Quieres saber qué tan seguido sale un p chico cuando el programa no hizo nada. En ese caso cada casa habría gastado lo mismo con cualquier reparto, y todos los repartos eran igual de probables. Entonces basta contar cuántos tienen un p chico. (c) cuenta los que nunca faltan: el tuyo y su espejo.
+
 ### 1. Tabla completa bajo $H_0$
 Del capítulo 3: cada casa tiene dos gastos posibles y solo ves uno. $H_0$ dice que los dos son iguales. Entonces el que no viste es igual al que viste, y la tabla queda completa.
 

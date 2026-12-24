@@ -18,7 +18,7 @@ apuesta:
   o: ["8", "2", "6"]
   x: "Dos veces a lo largo, dos a lo ancho y dos a lo alto. Las direcciones se multiplican entre sí."
 confunde:
-  - [determinante, "La matriz dice cómo se mueve todo. El determinante es un solo número: cuánto crece."]
+  - [determinante, "**\"Para saber qué hace una matriz hay que calcular adónde va cada punto.\"** Es falso. Basta con saber adónde van las flechas de la base, que son sus columnas. El determinante es un solo número: cuánto crece el área o el volumen."]
 ---
 ## Notación
 :::anota
@@ -63,6 +63,8 @@ $$\n{1}{a_{i1}}\,v_1+\n{2}{a_{i2}}\,v_2+\cdots$$
 Toda matriz da un movimiento lineal. Deja el centro en su lugar, y las rectas paralelas siguen paralelas.
 
 ## Demostración
+**El plan.** Hay infinitos puntos, y no se puede anotar adónde va cada uno. Pero todo punto es una combinación de las flechas de la base, y un movimiento lineal respeta las combinaciones. Basta con saber adónde van esas flechas. Al mirar una sola coordenada del resultado sale el cálculo por filas.
+
 ### 1. Punto como combinación
 $\mathbf v=v_1\mathbf i+v_2\mathbf j$: avanza $v_1$ por la primera y $v_2$ por la segunda.
 :::usa combinacion

@@ -16,7 +16,7 @@ apuesta:
   o: ["No, hay que agrandar esos movimientos", "Sí, es exactamente ese movimiento", "No se puede saber sin otra encuesta"]
   x: "Quitar una de veinte cambia poco el promedio. La fórmula multiplica la suma de cuadrados por casi 1, en vez de dividirla entre 20."
 confunde:
-  - [boot-no, "El bootstrap común remuestrea personas. El de encuestas remuestrea unidades primarias, y una menos por estrato."]
+  - [boot-no, "**\"Con más réplicas, el error estándar baja.\"** Es falso. Las réplicas solo lo calculan, y su valor depende de cuántas unidades primarias se sortearon. El bootstrap común remuestrea personas. El de encuestas, unidades primarias, y una menos por estrato."]
 ---
 ## Notación
 Se sortearon $c=4$ aulas de 20, 30, 20 y 30 alumnos, y dijeron que sí 14, 15, 8 y 23.
@@ -73,6 +73,8 @@ $$V_{\text{boot}}=\n{1}{\frac{s_z^2}c}$$
 :::
 
 ## Demostración
+**El plan.** Para saber si un método de réplicas funciona, se prueba con un promedio, donde el error ya se conoce. Se calcula cuánto se mueve el resultado al quitar o repetir unidades, se elevan al cuadrado esos movimientos y se juntan. En cada método se busca qué hace falta para que den justo la varianza conocida.
+
 ### 1. Cambio al quitar una UPM
 Sin la UPM $g$, el promedio de las demás es
 :::anota

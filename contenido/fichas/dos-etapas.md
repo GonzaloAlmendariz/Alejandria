@@ -16,7 +16,7 @@ apuesta:
   o: ["Sí", "No, el sorteo según tamaño ya equilibra todo", "Solo si alguien no respondió"]
   x: "El aula grande sale más seguido y además trae más alumnos: cuenta dos veces. Se cancela solo si eliges el mismo número en cada aula."
 confunde:
-  - [conglomerados, "Allí encuestas a todos los del grupo. Aquí haces un segundo sorteo adentro."]
+  - [conglomerados, "**\"Si las aulas se sortean según su tamaño, ya no hacen falta pesos.\"** Es falso si encuestas a todos los de cada aula. Los pesos se igualan cuando eliges el mismo número en cada una. En la otra ficha encuestas a todos los del grupo. Aquí haces un segundo sorteo adentro."]
   - [horvitz, "El sorteo según tamaño es un caso de probabilidades desiguales."]
 ---
 ## Notación
@@ -73,6 +73,8 @@ $$V(\bar y)=\n{1}{\frac1c}\Bigl[\n{2}{V_1}+\n{3}{V_2}\Bigr]$$
 $V_1=\sum_gp_g(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2$ viene de qué grupos salen, y $V_2=\sum_gp_g\bigl(1-\tfrac b{M_g}\bigr)\tfrac{S_g^2}b$, de qué personas.
 
 ## Demostración
+**El plan.** Un grupo grande sale más seguido, pero cada uno de sus miembros tiene menos opciones adentro. Al multiplicar las dos probabilidades el tamaño se cancela, y eso da (a). Para lo demás se mira una sola extracción y se separa qué grupo salió de a quién se eligió. Al final se promedian las $c$ extracciones.
+
 ### 1. Cancelación del tamaño
 En $c$ extracciones, el número esperado de veces que sale el grupo es $cM_g/M$. Si sale, cada persona entra con $b/M_g$. Al multiplicar, $M_g$ se cancela:
 :::anota

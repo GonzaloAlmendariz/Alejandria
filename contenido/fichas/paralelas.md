@@ -15,8 +15,8 @@ apuesta:
   o: ["No, da confianza y no lo prueba", "Sí", "Sí, si la prueba no sale significativa"]
   x: "El supuesto habla de después. Y una prueba no significativa puede ser falta de muestra."
 confunde:
+  - [no-es-no, "**\"Si los grupos iban iguales antes, está probado que habrían seguido iguales.\"** Es falso. Da confianza, pero el supuesto habla de después. Además, no rechazar que las tendencias previas sean iguales no prueba que lo sean."]
   - [did, "La resta se puede hacer siempre. Que sea un efecto depende de este supuesto."]
-  - [no-es-no, "No rechazar que las tendencias previas sean iguales no prueba que lo sean."]
 ---
 ## Notación
 :::anota
@@ -57,6 +57,8 @@ Si las tendencias son paralelas en soles y también en porcentaje, entonces los 
 Si la diferencia de tendencias es $d$ en cada período, antes y después, el placebo tiene promedio $d$, igual al sesgo. Y un placebo de cero no garantiza un sesgo de cero.
 
 ## Demostración
+**El plan.** Se repite la demostración de la doble resta sin usar el supuesto, y lo que no se cancela es el sesgo. (b) escribe la condición en soles y en porcentaje, y pide las dos a la vez. (c) aplica (a) a dos momentos previos, y un contraejemplo muestra qué no puede asegurar el placebo.
+
 ### 1. Sesgo
 En la demostración de la doble resta, cada grupo cambia por su lado. Réstalos sin suponer que habrían cambiado igual:
 :::anota

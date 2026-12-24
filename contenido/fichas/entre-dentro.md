@@ -14,7 +14,7 @@ apuesta:
   o: [Cuando las aulas se parecen entre sí, Cuando dentro de cada aula todos se parecen, Da lo mismo]
   x: "Si las aulas se parecen entre sí, cada una es una versión chica de toda la escuela y da igual cuál te toque. Si son muy distintas, todo depende de la suerte."
 confunde:
-  - [varianzas, "La varianza total no distingue de dónde viene. Aquí se parte en dos."]
+  - [varianzas, "**\"Si los grupos son muy distintos, dentro de cada uno la gente se parece.\"** Es falso. Son dos partes de la varianza, y las dos pueden ser grandes. La varianza total las junta y no dice cuánto viene de cada una."]
   - [icc, "La correlación intraclase resume las dos partes en un solo número."]
 ---
 ## Notación
@@ -68,6 +68,8 @@ $$\begin{aligned}V(Y)&=\n{1}{E\bigl[V(Y\mid G)\bigr]}\\&\quad+\n{2}{V\bigl[E(Y\m
 Si divides los grupos en otros más chicos, la variación entre grupos no baja y la de dentro no sube.
 
 ## Demostración
+**El plan.** La distancia de cada persona al centro tiene dos tramos: de la persona al promedio de su grupo y de ahí al promedio general. Al elevar al cuadrado aparece un cruce, que vale cero porque en cada grupo las distancias suman cero. (b) es lo mismo con esperanzas, y (c) aplica (a) dentro de un solo grupo.
+
 ### 1. Desarrollo del cuadrado
 Con los dos tramos de la definición, el cuadrado tiene tres partes. La del medio, dentro de un grupo $g$, es
 :::anota

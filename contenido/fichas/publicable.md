@@ -12,7 +12,7 @@ formula: |
   lee | qué tan grande es el error comparado con el dato.
 figura: publicable
 confunde:
-  - [varianzas, "La desviación entre el promedio también se llama coeficiente de variación. Ahí compara a las personas. Aquí se usa el error estándar, y habla de tu estimación."]
+  - [varianzas, "**\"Con 100 casos, el dato ya se puede publicar.\"** Es falso si vienen de pocos lugares o si el error es grande frente al dato. La desviación entre el promedio también se llama coeficiente de variación, y compara a las personas. Aquí se usa el error estándar."]
 ---
 ## La idea
 Un error de 2 puntos es poco para un 50 % y enorme para un 3 %:

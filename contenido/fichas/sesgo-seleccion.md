@@ -16,7 +16,7 @@ apuesta:
   o: [Que gastan mucho menos, Que gastan 3 soles más, Que gastan un poco más]
   x: "Ves unos 12 soles menos. El programa sumó 3, pero ya los separaban 15."
 confunde:
-  - [contrafactual, "El contrafactual es el dato que falta. El sesgo es lo que te equivocas al reemplazarlo."]
+  - [contrafactual, "**\"Si los participantes terminan peor que los demás, el programa les hizo daño.\"** Es falso si ya partían peor. La diferencia que se ve junta el efecto con la distancia que ya había. El contrafactual es el dato que falta para separarlos."]
   - [no-responde, "En una encuesta también hay selección: quién contesta. La cuenta se parece y el problema es otro."]
 ---
 ## Notación
@@ -67,6 +67,8 @@ $$\begin{aligned}&\text{lo que ves}=\tau+\n{1}{\text{sesgo}}\\[4pt]&\quad+\n{2}{
 Si $T$ es independiente de $Y(0)$ y de $Y(1)$, lo que ves es $\tau$.
 
 ## Demostración
+**El plan.** La diferencia que se ve mezcla dos cosas, y falta un dato para separarlas: cómo les habría ido a los participantes sin el programa. Se suma y se resta ese dato, y la diferencia queda partida en efecto y sesgo. (b) pasa al efecto en todos, y (c) muestra qué términos desaparecen con un sorteo.
+
 ### 1. Suma y resta del contrafactual
 En quienes recibieron, $Y=Y(1)$. En los demás, $Y=Y(0)$. Suma y resta $E[Y(0)\mid T=1]$:
 :::anota

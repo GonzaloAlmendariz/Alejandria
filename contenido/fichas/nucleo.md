@@ -16,7 +16,7 @@ apuesta:
   o: ["Sí, al menos 18 direcciones", "No, dos condiciones lo fijan todo", "Solo si los hogares son iguales"]
   x: "Cada condición quita, como máximo, una dirección. Quedan 20 menos 2."
 confunde:
-  - [cubo, "Allá está el método completo para sacar la muestra. Aquí, por qué siempre hay una dirección por donde seguir."]
+  - [cubo, "**\"Un cambio que la matriz convierte en cero no sirve para nada.\"** Es falso. En el método del cubo son justo los que se usan: cambian quién entra y dejan iguales los totales. Allá está el método completo. Aquí, por qué siempre hay una dirección por donde seguir."]
 ---
 ## Notación
 :::anota
@@ -58,6 +58,8 @@ $$\text{direcciones}=\n{1}{m}-\n{2}{\text{rango}(A)}$$
 :::
 
 ## Demostración
+**El plan.** (a) y (b) salen de multiplicar por $A$. Lo difícil es probar que con más incógnitas que condiciones siempre queda libertad. Con una condición se ve directamente. Con más, una se usa para despejar una incógnita, y queda el mismo problema con una condición menos. (d) cuenta cuántas incógnitas quedan libres.
+
 ### 1. Combinación y traslado
 :::anota
 $$A(a\mathbf u+b\mathbf v)=a\,\n{1}{A\mathbf u}+b\,\n{2}{A\mathbf v}=\mathbf 0$$

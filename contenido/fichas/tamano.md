@@ -18,7 +18,7 @@ apuesta:
   o: ["4800", "2400", "1200"]
   x: "Cada mitad tiene la mitad de la gente y, al restar, se suman las dos varianzas. El margen se duplica, y reducirlo a la mitad pide el cuádruple."
 confunde:
-  - [cuanta-gente, "Esa ficha es la cuenta rápida para un solo porcentaje. Aquí están las demostraciones y otros casos: comparar, dar resultados por grupo y contar visitas."]
+  - [cuanta-gente, "**\"Para dar una diferencia entre dos mitades con el mismo margen, basta la misma muestra.\"** Es falso. Hace falta el cuádruple, porque cada mitad tiene menos gente y se suman dos varianzas. La otra ficha es la cuenta rápida para un solo porcentaje."]
   - [poder, "Allí fijas la gente y calculas qué tan seguido detectas. Aquí fijas eso y calculas la gente."]
 ---
 ## Notación
@@ -76,6 +76,8 @@ Con un total fijo y la misma varianza en los dos grupos, la diferencia tiene su 
 El margen de la diferencia entre dos mitades es el doble del margen del total, si $p$ es parecido en las dos.
 
 ## Demostración
+**El plan.** En (a) y (b) se escribe el error estándar con $n$ adentro, se iguala a lo que se acepta y se despeja $n$. Cambia lo que se acepta: un margen en un caso y un efecto detectable en el otro. (c) y (d) usan la varianza de una diferencia, que depende de cómo se reparte la gente.
+
 ### 1. Del margen al tamaño de muestra
 El margen es $z$ veces el error estándar. Al cuadrado,
 :::anota

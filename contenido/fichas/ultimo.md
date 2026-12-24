@@ -17,7 +17,7 @@ apuesta:
   o: [El colegio, El aula, "Los dos, en dos análisis separados"]
   x: "Dos aulas de un mismo colegio también se parecen. Si declaras el aula, ese parecido se pierde y el error sale chico."
 confunde:
-  - [conglomerados, "Allí se calcula el error verdadero, con toda la población a la vista. Aquí se estima con una sola muestra."]
+  - [conglomerados, "**\"Para estimar el error hay que medir por separado lo que varía cada etapa.\"** Es falso. Basta con un número por cada unidad que se sorteó primero, porque ya trae lo que pasó adentro. En la otra ficha el error se calcula con toda la población a la vista. Aquí se estima con una sola muestra."]
   - [deff, "El efecto de diseño dice cuánto cambió el error. El conglomerado último es la manera de estimarlo."]
 ---
 ## Notación
@@ -80,6 +80,8 @@ $$E\bigl[\widehat V\bigr]-V=\frac{\n{1}{S_b^2}}{\n{2}{C}}$$
 :::
 
 ## Demostración
+**El plan.** El error tiene una fuente por etapa, y parece que habría que medirlas todas. Pero cada unidad que se sorteó primero da un solo número, y en él ya está lo que pasó adentro. Basta medir cuánto varían esos números. Los pasos 4 y 5 calculan cuánto sobra si se sortearon sin reemplazo.
+
 ### 1. Varianza de un promedio de UPM
 Los $z_g$ son $c$ números independientes, con el mismo promedio $\theta$ y la misma varianza, que llamo $\tau^2$. Entonces $V(\bar z)=\tau^2/c$.
 :::usa independencia

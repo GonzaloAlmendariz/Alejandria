@@ -18,7 +18,7 @@ apuesta:
   o: [Baja a menos de la mitad, Baja justo a la mitad, Baja a un cuarto]
   x: "Va de 0.85 a 0.34. El cuádruple de encuestas ya lo reduce a la mitad y, además, entrevistaste a casi la mitad de la ciudad, así que queda menos al azar. En una ciudad enorme bajaría justo a la mitad."
 confunde:
-  - [varianzas, "La desviación estándar mide cuánto se diferencian los hogares entre sí. El error estándar mide cuánto se diferencian los promedios de distintas muestras."]
+  - [varianzas, "**\"Con un error estándar de 0.85, los hogares se diferencian en unos 0.85 soles.\"** Es falso. Eso lo mide la desviación estándar, que en La Ciudad es de 9.02. El error estándar mide cuánto se diferencian los promedios de distintas muestras."]
   - [cuanta-gente, "El margen de error es unas dos veces el error estándar, con 95 % de confianza."]
 ---
 ## Notación
@@ -123,7 +123,9 @@ Que $\widehat V$ sea insesgado no hace insesgada a su raíz. El SE queda un poco
 :::
 
 ## Demostración
-La demostración escribe $\bar y$ con las indicadoras. Así toda la dificultad pasa a unas variables que solo valen 0 o 1. Al lado de cada paso está la regla que usa, la ficha que la explica y la misma cuenta con las cuatro casas.
+**El plan.** El promedio cambia de una muestra a otra porque cambia quién entra. Por eso $\bar y$ se escribe con las indicadoras: la dificultad pasa a unas variables que solo valen 0 o 1, y los gastos quedan fijos. Se calculan la esperanza, la varianza y la covarianza de esas variables, y con ellas las de $\bar y$.
+
+Al lado de cada paso está la regla que usa, la ficha que la explica y la misma cuenta con las cuatro casas.
 
 ### 1. Media con indicadoras
 :::anota

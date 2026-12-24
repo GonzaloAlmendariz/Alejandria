@@ -15,7 +15,7 @@ apuesta:
   o: [Son igual de compatibles con los dos, "Son más compatibles con 50 %, porque no hay mayoría", "Descartan 54 %"]
   x: "Los dos están a 2 puntos de lo que viste, así que tienen el mismo valor p. Decir solo que no se descarta el 50 % deja fuera parte del resultado."
 confunde:
-  - [intervalo, "Es el mismo rango. Allí lo ves como una red alrededor del promedio. Aquí, como la lista de lo que no se descarta."]
+  - [intervalo, "**\"Todos los valores del intervalo son igual de compatibles con los datos.\"** Es falso. El centro es el más compatible, y hacia los extremos lo son cada vez menos. Allí el intervalo se ve como una red alrededor del promedio. Aquí, como la lista de lo que no se descarta."]
   - [conjugados, "Un intervalo bayesiano dice qué valores son probables. Este dice cuáles no se contradicen con los datos."]
 ---
 ## Notación
@@ -65,6 +65,8 @@ $$P(\n{1}{\theta\in\text{intervalo}})=\n{2}{1-\alpha}$$
 Con dos estimaciones independientes y el mismo error, si los intervalos del 95 % se tocan en un punto, la diferencia tiene $p\approx0.006$.
 
 ## Demostración
+**El plan.** Hay infinitos valores que probar y no se pueden recorrer uno por uno. Pero todos se prueban con la misma distancia, y la distancia entre dos números es igual vista desde cualquiera de ellos. Así la lista se vuelve un intervalo. (b) pregunta cuándo queda fuera el valor real, y (c) mide dos intervalos que se tocan.
+
 ### 1. Despeje del valor supuesto
 $|\hat\theta-\theta_0|\le z_{\alpha/2}\operatorname{SE}$ quiere decir que la distancia entre los dos números no pasa de $z_{\alpha/2}\operatorname{SE}$. La distancia es la misma vista desde cualquiera de los dos. Visto desde $\hat\theta$, $\theta_0$ está entre $\hat\theta-z_{\alpha/2}\operatorname{SE}$ y $\hat\theta+z_{\alpha/2}\operatorname{SE}$. **Queda probado (a).**
 :::cuenta En las cuatro casas

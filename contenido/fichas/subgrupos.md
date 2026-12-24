@@ -13,7 +13,7 @@ formula: |
   lee | quien no es del subgrupo se queda en la base y suma cero.
 figura: subgrupos
 confunde:
-  - [estratos, "En un estrato fijaste cuántas entrevistas hacer. En un subgrupo, ese número salió del azar."]
+  - [estratos, "**\"Para analizar solo a las mujeres, se borra antes al resto de la base.\"** Es falso para el error estándar. Al borrar filas pueden desaparecer conglomerados enteros, que también cuentan. En un estrato fijaste cuántas entrevistas hacer. En un subgrupo, ese número salió del azar."]
 ---
 ## La idea
 Quieres el total de horas de trabajo de los adolescentes. Sorteaste 5 manzanas y en 2 no vive ninguno. ¿Las borras?

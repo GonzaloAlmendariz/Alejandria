@@ -18,7 +18,7 @@ apuesta:
   o: ["Como estratos: unos pocos hogares de cada manzana", "Como conglomerados: unas pocas manzanas completas", "Da igual, son las mismas manzanas"]
   x: "Si visitas todas, la diferencia entre manzanas ya no depende del azar. Si visitas unas pocas, depende todo de cuáles te tocaron."
 confunde:
-  - [conglomerados, "En estratos entras a todos los grupos y sorteas adentro. En conglomerados sorteas los grupos."]
+  - [conglomerados, "**\"Usar grupos siempre mejora la precisión.\"** Es falso. En los estratos entras a todos los grupos y sorteas adentro, y el error suele bajar. En los conglomerados sorteas los grupos, y suele subir."]
   - [entre-dentro, "Es la herramienta de la demostración: parte la varianza en entre grupos y dentro de ellos."]
 ---
 ## Notación
@@ -81,6 +81,8 @@ $$\begin{aligned}&\frac1{N-1}\Bigl[\n{1}{\sum_hN_h(\bar y_{\mathcal Uh}-\bar y_{
 Crece con la distancia entre estratos.
 
 ## Demostración
+**El plan.** Cada estrato es una muestra simple aparte, con su propio sorteo. Por eso el promedio y la varianza se arman sumando los de cada estrato según su tamaño. Para medir la ganancia, esa varianza se resta de la de una muestra simple. La partición entre y dentro muestra de dónde sale: de la distancia entre estratos.
+
 ### 1. Promedio de cada estrato
 Dentro de un estrato tienes una muestra simple, así que $E(\bar y_h)=\bar y_{\mathcal Uh}$. Al sumar con los pesos $W_h$, que son fijos,
 :::anota
