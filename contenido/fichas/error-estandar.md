@@ -16,7 +16,7 @@ ejercicios: [c01-esperanza-01, c01-ee-03]
 apuesta:
   p: "En esta ciudad de 900 hogares pasas de entrevistar a 100 a entrevistar a 400. ¿Qué le pasa al error estándar?"
   o: [Baja a menos de la mitad, Baja justo a la mitad, Baja a un cuarto]
-  x: "Va de 0.85 a 0.34. El cuádruple de encuestas ya lo reduce a la mitad y, además, entrevistaste a casi la mitad de la ciudad, así que queda menos al azar. En una ciudad enorme bajaría justo a la mitad."
+  x: "Va de 0.85 a 0.34. El cuádruple de entrevistas ya lo reduce a la mitad y, además, entrevistaste a casi la mitad de la ciudad, así que queda menos al azar. En una ciudad enorme bajaría justo a la mitad."
 confunde:
   - [varianzas, "**\"Con un error estándar de 0.85, los hogares se diferencian en unos 0.85 soles.\"** Es falso. Eso lo mide la desviación estándar, que en La Ciudad es de 9.02. El error estándar mide cuánto se diferencian los promedios de distintas muestras."]
   - [cuanta-gente, "El margen de error es unas dos veces el error estándar, con 95 % de confianza."]
@@ -42,6 +42,10 @@ En general, $N$ y $S^2$ son de la población; $n$ y $s^2$, de tu muestra. La úl
 - $s^2$ | **La varianza de la muestra.** Reemplaza a $S^2$ cuando solo tienes tus datos. $$s^2=\frac{1}{n-1}\sum_{i\in\mathcal S}(y_i-\bar y)^2$$ | con $\{A,D\}$: $18$
 - $Z_i$ | **La indicadora de inclusión.** Vale 1 si la unidad $i$ salió en la muestra y 0 si no salió. $$Z_i=\begin{cases}1&\text{si } i\in\mathcal S\\[2pt]0&\text{si no}\end{cases}$$ | con $\{A,D\}$: $Z_A=1,$ $Z_B=0,$ $Z_C=0,$ $Z_D=1$
 - $E,\;V$ $\operatorname{Cov}$ | **Esperanza, varianza y covarianza.** Aquí siempre se toman sobre todas las muestras posibles, no sobre los hogares. | sobre las 6 parejas
+- $\widehat V(\bar y)$ | **La varianza estimada de la media.** Usa $s^2$ en lugar de $S^2$. | con $\{A,D\}$: $4.5$
+
+### Símbolos de fichas anteriores
+- $A,\;B,\;C,\;D$ | **Las cuatro casas.** Gastan 2, 4, 6 y 8. |
 
 Los símbolos son los de la lista de Lohr (3.ª edición). Hay dos eses distintas: $\mathcal S$ es un conjunto de unidades y $S$ es una desviación estándar.
 

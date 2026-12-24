@@ -35,6 +35,11 @@ $$\n{1}{d}_{\n{2}{g}\n{3}{j}}=\n{4}{y_{gj}}-\bar y_{\mathcal U}$$
 - $\text{SC}_{\text{total}}$ | **Suma de cuadrados total.** $\sum_g\sum_jd_{gj}^2$ | $20$
 - $\text{SC}_{\text{dentro}}$ | **Cuadrados respecto al promedio de cada grupo.** | $1+1+1+1=4$
 - $\text{ICC}$ | **La correlación intraclase.** | $1-2\cdot\tfrac4{20}=0.6$
+- $\text{SC}_{\text{entre}}$ | **Cuadrados entre los promedios de los grupos y el general,** contados una vez por unidad. | $16$
+
+### Símbolos de fichas anteriores
+- $g,\;j,\;k$ | **El grupo y dos de sus unidades.** |
+- $\bar y_{\mathcal Ug},\;\bar y_{\mathcal U}$ | **El promedio real del grupo y el de todos.** | $3$ y $7$, y $5$
 
 ## Definición y supuestos
 La **correlación intraclase** es la correlación entre dos unidades distintas elegidas al azar de un mismo grupo:
@@ -123,8 +128,14 @@ $$\text{ICC}=\frac{\n{1}{(B-1)\,\text{SC}_{\text{total}}}-\n{2}{B\,\text{SC}_{\t
 :::usa entre-dentro
 El total es lo de entre más lo de dentro.
 :::
+:::cuenta En las cuatro casas
+$\dfrac{1\cdot20-2\cdot4}{1\cdot20}=\dfrac{12}{20}=0.6$.
+:::
 ### 5. Valores extremos
 $\text{SC}_{\text{dentro}}$ está entre 0 y el total. Si es 0, todos los del grupo son idénticos y la ICC es 1. Si es todo el total, los grupos tienen el mismo promedio y sale $1-\tfrac B{B-1}=-\tfrac1{B-1}$. **Queda probado (b).**
+:::cuenta Grupos de dos
+Con $B=2$, el mínimo es $1-\tfrac21=-1$. Pasa si cada manzana junta a 2 con 8 y a 4 con 6: las dos promedian 5.
+:::
 :::nota Correlación negativa
 Aparece cuando los grupos son más variados que la población al azar, como hogares donde siempre hay un adulto y un niño. Con grupos grandes, el límite de abajo es casi cero.
 :::

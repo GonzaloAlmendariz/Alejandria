@@ -143,7 +143,7 @@ $$\n{1}{0.005}\cdot\n{2}{\sqrt{2499}}\cdot\n{3}{50}\approx12.5$$
 3 arriba | la desviación de un porcentaje cerca de 50
 :::
 
-| Respuestas | $\rho$ | Error | Valen por |
+| Respuestas | $\rho$ | Error | Equivalen a |
 |---|---|---|---|
 | 10 000 | 0.001 | 2.5 puntos | 400 |
 | 10 000 | 0.005 | 12.5 puntos | 16 |

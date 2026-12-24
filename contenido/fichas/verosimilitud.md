@@ -30,6 +30,8 @@ $$L(0.5)=\n{1}{0.5\cdot0.5}\cdot\n{2}{0.5\cdot0.5}=\tfrac1{16}$$
 - $L(p)$ | **La verosimilitud de $p$:** la probabilidad de ver tus respuestas si la proporción fuera $p$. | $L(0.5)=\tfrac1{16}$
 - $\ln$ | **El logaritmo.** Convierte productos en sumas y no cambia dónde está la cumbre. |
 - $\hat p$ | **El valor que mejor explica los datos.** | $0.5$
+- $m$ | **Cuántas veces más datos** tienes. | $10$
+- $c$ | **Una constante** que multiplica a la verosimilitud. |
 
 ## Definición y supuestos
 Es la misma cuenta de una probabilidad, leída al revés. En una probabilidad fijas $p$ y preguntas por los datos. Aquí fijas los datos y mueves $p$:
@@ -81,6 +83,9 @@ $$\n{1}{\ln x}\le \n{2}{x-1}$$
 2 abajo | la recta que la toca en 1
 :::
 Solo hay igualdad en $x=1$. Los dos valen 0 ahí, y en cualquier otro punto el logaritmo queda debajo. La prueba con derivadas está en el capítulo 17.
+:::cuenta A los dos lados de 1
+$\ln2=0.69$, menor que $2-1=1$. $\ln0.5=-0.69$, menor que $0.5-1=-0.5$.
+:::
 :::nota Uso de la desigualdad
 Permite encontrar la cumbre sin derivar.
 :::
@@ -104,6 +109,9 @@ $\ln(0.035/0.0625)\approx-0.58$, menor que 0.
 :::
 ### 4. Efecto de una constante
 Si en vez de $L$ usas $c\,L$, con $c>0$, entonces $cL(p_1)/cL(p_2)=L(p_1)/L(p_2)$. Las comparaciones no cambian, y la cumbre tampoco. **Queda probado (b).**
+:::cuenta En las cuatro casas
+Si contaras los 6 órdenes posibles, $L$ sería 6 veces mayor. La razón entre 0.5 y 0.25 sigue en $0.0625/0.0352=1.78$.
+:::
 :::nota Caso del coeficiente binomial
 Si solo sabes que hubo $k$ síes y no en qué orden, aparece $\binom nk$ adelante. No depende de $p$ y se puede ignorar.
 :::

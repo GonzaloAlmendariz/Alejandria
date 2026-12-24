@@ -99,7 +99,7 @@ export const poder: Figura = (c) => {
   c.dibuja(pinta);
 };
 
-/** Superficie de poder: encuestas, efecto y altura. */
+/** Superficie de poder: entrevistas, efecto y altura. */
 export const cerro: Figura = (c) => {
   let giro = 35, corte = true;
   const s = svg(c.raiz, "Superficie: el poder según entrevistas por grupo y efecto"), nota = dice(c.raiz);
@@ -120,11 +120,11 @@ export const cerro: Figura = (c) => {
   c.dibuja(pinta);
 };
 
-/** Tres usos de las mismas encuestas. */
+/** Tres usos de las mismas entrevistas. */
 export const tamano: Figura = (c) => {
   let modo: "estimar" | "comparar" | "grupos" = "estimar", n = 1200, deff = 1, k = 4;
   elige(c.raiz, [["estimar", "Total"], ["comparar", "Dos mitades"], ["grupos", "Por grupos"]], modo, (v) => { modo = v; pinta(); }, "Uso de la muestra");
-  const s = svg(c.raiz, "Encuestas y margen de error"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  const s = svg(c.raiz, "Entrevistas y margen de error"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   mando(g, { rotulo: "Entrevistas", min: 200, max: 4800, paso: 100, valor: n, alMover: (v) => { n = v; pinta(); } });
   mando(g, { rotulo: "Efecto de diseño", min: 1, max: 4, paso: 0.1, valor: deff, formato: (v) => num(v, 1), alMover: (v) => { deff = v; pinta(); } });
   const mk = mando(g, { rotulo: "Grupos", min: 2, max: 8, paso: 1, valor: k, alMover: (v) => { k = v; pinta(); } });

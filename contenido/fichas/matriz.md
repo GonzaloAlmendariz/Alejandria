@@ -34,6 +34,8 @@ $$\n{1}{a}_{\n{2}{2}\,\n{3}{1}}$$
 - $\mathbf a_j$ | **Su columna $j$:** adónde fue la flecha $j$. | $(2,1)$
 - $a_{ij}$ | **El número** de la fila $i$ y la columna $j$. | 
 - $T(\mathbf v)$ | **Adónde va $\mathbf v$.** | $(4,5)$
+- $c$ | **Un número que multiplica a toda la flecha.** |
+- $\mathbf p+t\,\mathbf d$ | **Una recta:** un punto, una dirección y cuánto avanzas en ella. |
 
 ## Definición y supuestos
 Imagina que el espacio es una hoja cuadriculada. La estiras, la giras o la inclinas sin romperla ni curvarla, y dejas el centro quieto. Un movimiento $T$ así es **lineal**: respeta las sumas y los múltiplos.
@@ -70,6 +72,9 @@ $\mathbf v=v_1\mathbf i+v_2\mathbf j$: avanza $v_1$ por la primera y $v_2$ por l
 :::usa combinacion
 Todo punto es una combinación de las flechas de partida.
 :::
+:::cuenta El punto (3, 2)
+$3\,(1,0)+2\,(0,1)=(3,2)$.
+:::
 ### 2. Punto después del movimiento
 Como $T$ respeta sumas y múltiplos,
 :::anota
@@ -83,10 +88,16 @@ Si $\mathbf i$ fue a $(2,1)$ y $\mathbf j$ a $(-1,1)$, el punto $(3,2)$ va a $3(
 :::
 ### 3. Una coordenada del resultado
 En $v_1\mathbf a_1+v_2\mathbf a_2$, la coordenada $i$ toma el número $i$ de cada columna: $v_1a_{i1}+v_2a_{i2}$. Es la fila $i$ multiplicada por $\mathbf v$. **Queda probado (b).**
+:::cuenta En la hoja
+Las filas de $A$ son $(2,-1)$ y $(1,1)$. Salen $2\cdot3-1\cdot2=4$ y $1\cdot3+1\cdot2=5$, el mismo $(4,5)$.
+:::
 ### 4. Linealidad de cualquier matriz
 Usa (b) en cada fila: $\sum_j a_{ij}(u_j+v_j)=\sum_j a_{ij}u_j+\sum_j a_{ij}v_j$, y $\sum_j a_{ij}(cv_j)=c\sum_j a_{ij}v_j$. Es lineal.
 
 Con $\mathbf v=\mathbf 0$ sale $\mathbf 0$: el centro no se mueve. Una recta es $\mathbf p+t\,\mathbf d$, y va a $A\mathbf p+t\,A\mathbf d$. Dos paralelas comparten $\mathbf d$, así que siguen compartiendo $A\mathbf d$. **Queda probado (c).**
+:::cuenta El doble del punto
+$(6,4)$ va a $(12-4,\;6+4)=(8,10)$, el doble de $(4,5)$.
+:::
 :::nota Dirección que se pierde
 Cuando $A\mathbf d=\mathbf 0$, la recta entera cae en un punto. Es lo que pasa al aplastar.
 :::

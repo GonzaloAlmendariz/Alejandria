@@ -35,6 +35,10 @@ lee | cuánto tendrían, en promedio, los que recibieron el programa si no lo hu
 - $\tau_T$ | **El efecto en quienes recibieron.** | $2.5$
 - $\tau_C$ | **El efecto que habría tenido en los demás.** Tampoco se ve. | $0.5$
 - $p$ | **La parte que recibió.** | $\tfrac12$
+- $\tau$ | **El efecto promedio en todos.** Junta $\tau_T$ y $\tau_C$ según cuántos hay de cada uno. | $1.5$
+
+### Símbolos de fichas anteriores
+- $Y(1),\;Y(0)$ | **Los dos resultados posibles** de cada persona, con programa y sin él. |
 
 ## Definición y supuestos
 El **sesgo de selección** es la diferencia entre los dos grupos en un mundo donde nadie recibió el programa:

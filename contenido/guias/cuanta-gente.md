@@ -1,7 +1,7 @@
 ---
 orden: 1
 titulo: Tamaño de la muestra
-preguntas: ["¿Cuántas personas tengo que entrevistar?", "¿De qué tamaño debe ser mi muestra?", "¿Cuántas encuestas necesito para un margen de 5 puntos?"]
+preguntas: ["¿Cuántas personas tengo que entrevistar?", "¿De qué tamaño debe ser mi muestra?", "¿Cuántas entrevistas necesito para un margen de 5 puntos?"]
 ---
 Un estudio suele empezar con un dato fijo: el margen de error, el número de entrevistas o el presupuesto. Los demás se calculan a partir de él.
 

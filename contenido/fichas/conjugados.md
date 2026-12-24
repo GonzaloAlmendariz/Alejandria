@@ -108,7 +108,7 @@ Correcto.
 Es sobre el total, 200.
 :::
 :::pista
-Una Beta(a, b) vale por a + b encuestas. ¿Cuántas hay en total?
+Una Beta(a, b) equivale a entrevistar a a + b personas. ¿Cuántas hay en total?
 :::
 :::pista
 $20/200$.
