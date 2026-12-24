@@ -11,7 +11,7 @@ import { alAbrir, enlaza, textoDe, type Valores } from "./textoGuia";
 import { EnElIpad, registros, sacaCopia } from "./Ipad";
 import type { Ficha, Guia as GuiaT } from "../tipos";
 import { seMuestra } from "../ejercicios/variantes";
-import { Contexto, ConVariantes, UnProblema } from "./Problemas";
+import { ConVariantes, UnProblema } from "./Problemas";
 
 /** Hasta tres preguntas al día, de fichas que ya respondiste antes. */
 export function Repaso() {
@@ -34,7 +34,7 @@ export function Repaso() {
   const debe = fichas.map((x) => ({ x, a: avanceDe(x.id, eventos, x.clases) })).filter((y) => y.a.debe !== null).sort((a, b) => a.a.debe! - b.a.debe!), hoy = dia(Date.now()), faltan = fichas.filter((x) => x.escrita && !cola.includes(x.id));
   const mas = paraHoy(faltan, eventos.filter((e) => dia(e.t) < hoy), hoy).map((x) => x.id);
   return <div className="banda"><div className="ancho"><h1>Repaso</h1>
-    {id && pregunta ? <><p ref={foco} className="menor" style={{ marginTop: 16 }}>Pregunta {i + 1} de {cola.length}. La ficha de origen aparece al responder.</p>{"p" in pregunta && <Contexto key={`c-${id}`} f={f!} p={pregunta.p} />}<ol className="pro">{"e" in pregunta ? <ConVariantes key={id} id={pregunta.e} ficha={id} n={i + 1} semilla={pregunta.semilla} alResponder={() => ponHecho(true)} /> : <UnProblema key={id} p={pregunta.p} n={i + 1} ficha={id} clave={`${id}-p${pregunta.k + 1}`} alResponder={() => ponHecho(true)} />}</ol><div className="fila">{hecho && <Boton principal onClick={() => ponI(i + 1)}>{i + 1 < cola.length ? "Siguiente" : "Terminar"}</Boton>}<Boton onClick={() => ve(`/ficha/${id}`)}>{hecho ? `Ficha: ${f!.titulo}` : "Abrir la ficha"}</Boton>{!hecho && <Boton onClick={() => ponI(i + 1)}>Para otra sesión</Boton>}</div></>
+    {id && pregunta ? <><p ref={foco} className="menor" style={{ marginTop: 16 }}>Pregunta {i + 1} de {cola.length}. La ficha de origen aparece al responder.</p><ol className="pro">{"e" in pregunta ? <ConVariantes key={id} id={pregunta.e} ficha={id} n={i + 1} semilla={pregunta.semilla} alResponder={() => ponHecho(true)} /> : <UnProblema key={id} de={f!} p={pregunta.p} n={i + 1} ficha={id} clave={`${id}-p${pregunta.k + 1}`} alResponder={() => ponHecho(true)} />}</ol><div className="fila">{hecho && <Boton principal onClick={() => ponI(i + 1)}>{i + 1 < cola.length ? "Siguiente" : "Terminar"}</Boton>}<Boton onClick={() => ve(`/ficha/${id}`)}>{hecho ? `Ficha: ${f!.titulo}` : "Abrir la ficha"}</Boton>{!hecho && <Boton onClick={() => ponI(i + 1)}>Para otra sesión</Boton>}</div></>
       : id && falla > 0 && !f ? <div style={{ marginTop: 16 }}><p className="leer">No se pudo abrir esta pregunta.</p><div className="fila" style={{ marginTop: 16 }}><Boton principal onClick={() => ponFalla(falla + 1)}>Reintentar</Boton><Boton onClick={() => ponI(i + 1)}>Siguiente</Boton></div></div>
       : id && f ? <p className="leer" style={{ marginTop: 16 }}>Esta ficha no tiene problemas. <Boton onClick={() => ponI(i + 1)}>Seguir</Boton></p>
         : !id && <p className="leer" style={{ marginTop: 16 }}>{cola.length || (mas.length && !cola.length) ? `Repaso de hoy terminado.${mas.length ? " Quedan otras fichas pendientes." : ""}` : debe.length ? "No hay preguntas para hoy." : "Los problemas que respondas en las fichas vuelven aquí a los 2, 7, 21, 60 y 120 días, con un máximo de tres por día."}</p>}
