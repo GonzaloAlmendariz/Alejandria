@@ -101,7 +101,9 @@ try {
   });
   await paso("la hoja escribe con el ratón, deshace, limpia y se conserva al salir y volver", async () => {
     await va("/ficha/estratos"); const s = p.locator("#s-problemas .pro > li").filter({ has: p.locator(".hoja") }).first(), k = s.locator("canvas"), tinta = () => k.evaluate((c) => { const d = c.getContext("2d").getImageData(0, 0, c.width, 30).data; let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i] > 0; return n; });
-    await s.getByRole("button", { name: "Hoja para resolver" }).click(); await k.scrollIntoViewIfNeeded(); const r = await k.boundingBox(); assert.equal(await tinta(), 0);
+    await s.getByRole("button", { name: "Hoja para resolver" }).click(); await k.scrollIntoViewIfNeeded();
+    let r = await k.boundingBox(); for (let igual = 0; igual < 3;) { await p.waitForTimeout(100); const y = await k.boundingBox(); igual = y.y === r.y ? igual + 1 : 0; r = y; } // La página termina de acomodarse después del salto.
+    assert.equal(await tinta(), 0);
     await p.mouse.move(r.x + 40, r.y + 10); await p.mouse.down(); await p.mouse.move(r.x + 200, r.y + 25, { steps: 8 }); await p.mouse.up(); const n = await tinta(); assert.ok(n > 50, "no escribió");
     await s.getByRole("button", { name: "Limpiar" }).click(); assert.equal(await tinta(), 0); await s.getByRole("button", { name: "Deshacer" }).click(); assert.equal(await tinta(), n); await foto(s, "hoja");
     await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.locator("[data-ficha=varianzas]").waitFor(); await p.evaluate(() => { location.hash = "/ficha/estratos"; }); await p.locator("[data-ficha=estratos]").waitFor(); await k.scrollIntoViewIfNeeded(); assert.ok((await tinta()) > 50, "no se conservó");
