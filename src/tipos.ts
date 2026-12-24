@@ -7,7 +7,7 @@ export type Problema = {
   /** Los datos que el problema da por sabidos. */ datos?: string; contexto?: string[];
 };
 export type TipoSeccion = "idea" | "notacion" | "supuestos" | "teorema" | "demostracion" | "amano" | "ejemplo" | "problemas" | "novale" | "r" | "informe" | "lecturas" | "explica" | "figura";
-export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string };
+export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; previas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string };
 export type Base = {
   id: string; cap: number; completa: boolean; titulo: string; necesita: string[]; mejor: string[]; en: string; simbolos: string[]; alias: string[]; preguntas: string[];
   borrador?: boolean; falta?: string; respuesta: string; respuestaLlana: string; figura?: string; calculadora?: string; ejercicios: string[]; lohr: string[];
@@ -18,7 +18,7 @@ export type Capitulo = {
   n: number; pregunta: string; texto: string; entrada: { ficha: string; p: string; o: string[]; x: string }[];
   secciones: ({ tipo: "texto"; titulo: string; html: string; margen: { titulo: string; html: string }[] } | { tipo: "figura"; titulo: string; figura: string; html: string; margen: [] })[];
 };
-export type Guia = { id: string; titulo: string; preguntas: string[]; html: string; pasos: { titulo: string; html: string; calculadora?: { cual: string; datos: Record<string, string> }; copia?: string }[] };
+export type Guia = { id: string; titulo: string; preguntas: string[]; html: string; pasos: { titulo: string; html: string; calculadora?: { cual: string; datos: Record<string, string> }; copia?: string; /** Los campos de la guía que se llenan en este paso. */ campos?: string[] }[] };
 export type Historia = { id: string; titulo: string; anio: number; cuando: string; lugar: string; capitulos: number[]; fichas: string[]; linea: string; html: string; queda: string; duda: { titulo: string; html: string }; fuentes: string };
 export type Dinamica = {
   id: string; titulo: string; capitulo: number; fichas: string[]; linea: string; html: string; despues: string; senal: string; gemelo: Problema;

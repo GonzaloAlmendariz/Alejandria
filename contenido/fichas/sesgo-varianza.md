@@ -37,6 +37,7 @@ Esa resta es el sesgo.
 - $V(\hat\theta)$ | **La varianza,** alrededor de su propio promedio. | $2.22$
 - $\text{ECM}(\hat\theta)=E[(\hat\theta-\theta)^2]$ | **Error cuadrático medio:** la distancia al valor real, al cuadrado, en promedio. | $5$
 - $b$ | **El sesgo, medido en errores estándar.** |
+- $k$ | **Un factor que reduce el estimador.** Entre 0 y 1. Solo aparece en (c). |
 
 ## Definición y supuestos
 Las dos medidas promedian una distancia al cuadrado. Cambia desde dónde se mide:

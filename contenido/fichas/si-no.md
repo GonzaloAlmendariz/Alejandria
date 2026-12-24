@@ -34,6 +34,9 @@ $$\frac{\n{1}{0.75}}{\n{2}{0.25}}=\n{3}{3}$$
 - $\eta=\alpha+\beta x$ | **La parte recta** del modelo. |
 - $\text{RM}=e^\beta$ | **La razón de momios** al subir $x$ en 1. | $9$
 - $p_0,\;p_1$ | **La probabilidad antes y después** de subir $x$. | $0.10$ y $0.50$
+- $r$ | **La razón de momios,** escrita corta: $r=e^\beta$. | $9$
+- $W_1,\;W_2$ | **Qué parte de la población es cada grupo.** Suman 1. |
+- $\alpha,\;\beta$ | **Los dos coeficientes.** $\alpha$ es la altura en $x=0$ y $\beta$, lo que suma subir $x$ en 1. |
 
 ## Definición y supuestos
 La **regresión logística** supone que

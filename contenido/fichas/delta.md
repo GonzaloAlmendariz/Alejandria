@@ -25,6 +25,14 @@ confunde:
 - $\hat R=\bar y/\bar x$ | **Una razón** de dos promedios. | $0.6$
 - $e_i=y_i-\hat Rx_i$ | **El residuo** de la razón. |
 - $\nabla g,\ \Sigma$ | Con varios estimadores: **las pendientes** y su matriz de covarianzas. |
+- $\mu_x,\;\mu_y$ | **Los promedios reales** de $x$ y de $y$. |
+- $R=\mu_y/\mu_x$ | **La razón real.** |
+- $\boldsymbol\theta$ | **Varios valores reales a la vez,** en una columna. |
+
+### Símbolos de fichas anteriores
+- $\bar x,\;\bar y$ | **Los promedios en tu muestra.** |
+- $\bar e$ | **El promedio de los residuos.** |
+- $M$ | **Lo más que dobla la curva** en el tramo. |
 
 :::anota
 $$\n{1}{g}\bigl(\n{2}{\hat\theta}\bigr)$$

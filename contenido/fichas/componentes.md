@@ -26,6 +26,11 @@ confunde:
 - $\mathbf a$ | **Los pesos** de cada pregunta en el índice, con largo 1. | $(0.63,\ 0.63,\ 0.46)$
 - $\mathbf v_j,\ \lambda_j$ | **Direcciones y valores propios** de $S$, de mayor a menor. | $\lambda_1=1.82$
 - $c_1=\mathbf v_1'\mathbf z$ | **El primer componente:** el puntaje de un hogar. | $0.91$
+- $\mathbf z$ | **Las respuestas estandarizadas de un hogar,** en una columna. |
+- $m$ | **Cuántos componentes conservas.** |
+
+### Símbolos de fichas anteriores
+- $\lVert\mathbf a\rVert$ | **El largo** de $\mathbf a$. | $1$
 
 :::anota
 $$\n{1}{z}_{\n{2}{j}}=\frac{\n{3}{x_j-\bar x_j}}{\n{4}{s_j}}$$

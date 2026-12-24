@@ -1,0 +1,45 @@
+import { comoSeLee } from "../pantallas/Calculadora";
+import { cuantil, fijo, lee } from "../comun/numeros";
+
+/* Una guía con datos propios: los campos se reparten entre los pasos con ":::campos" y todos alimentan un solo resultado. */
+
+export type Datos = Record<string, string>;
+export type Opcion = { v: string; r: string; /** Al lado, en chico. */ d?: string; /** Al elegirla escribe en otros campos, y se ve elegida mientras ellos sigan así. */ pone?: Datos };
+export type Campo = {
+  r: string; de: string; opciones?: Opcion[]; ve?: (x: Datos) => boolean;
+  /** Un campo de texto puede quedar vacío: en el texto sale entre corchetes. Uno opcional vacío es NaN. */
+  texto?: true; opcional?: true; nota?: string;
+};
+export type Intervalo = { valor: number; de: number; a: number; /** Hasta dónde llega el dibujo, y la línea con la que se compara. */ min: number; max: number; marca?: number; dice?: string };
+export type Resultado = { cifras: { r: string; v: string }[]; intervalo?: Intervalo; /** Lo que va entre [corchetes] falta y se ve marcado. */ texto?: string; avisos?: string[] };
+export type Modelo = { campos: Record<string, Campo>; hace: (n: Record<string, number>, x: Datos) => Resultado | string };
+
+export const Z = cuantil(0.975);
+export const n = (x: number) => String(Number(x.toPrecision(6))).replace("-", "−");
+/** Un margen lleva un decimal, salvo que se pierda. */
+export const puntos = (e: number) => (Math.abs(e) >= 0.05 || e === 0 ? n(Number(e.toFixed(1))) : fijo(e, 2));
+export const miles = (x: number) => (x >= 10000 ? String(x).replace(/\B(?=(\d{3})+$)/g, "\u00a0") : String(x));
+export const falta = (x: string, que: string) => x.trim() || `[${que}]`;
+
+export const alAbrir = (m: Modelo): Datos => Object.fromEntries(Object.entries(m.campos).filter(([, c]) => !c.opciones?.some((o) => o.pone)).map(([k, c]) => [k, c.de]));
+const numerico = (c: Campo) => !c.opciones && !c.texto;
+export const lectura = (c: Campo, x: string) => lee(x, comoSeLee(c.r));
+export const elegida = (o: Opcion, x: Datos, valor: string) => (o.pone ? Object.entries(o.pone).every(([k, v]) => x[k]?.trim() === v) : valor === o.v);
+
+/** El resultado con los datos de ahora, o la frase que dice qué falta corregir. */
+export function calcula(m: Modelo, x: Datos): Resultado | string {
+  const a = Object.entries(m.campos).filter(([, c]) => numerico(c) && (c.ve?.(x) ?? true)), v = Object.fromEntries(a.map(([k, c]) => [k, x[k].trim() ? lectura(c, x[k]) : NaN]));
+  for (const [k, c] of a) {
+    if (!x[k].trim()) { if (!c.opcional) return `Falta: ${c.r}.`; }
+    else if (!Number.isFinite(v[k])) return `"${x[k]}" no es un número.`;
+  }
+  return m.hace(v, x);
+}
+
+/** Los datos con los que se hizo el cálculo, para guardarlos junto al resultado. */
+export function registro(titulo: string, m: Modelo, x: Datos, fecha: string) {
+  const r = calcula(m, x);
+  if (typeof r === "string") return null;
+  const datos = Object.entries(m.campos).filter(([k, c]) => (c.ve?.(x) ?? true) && !c.opciones?.some((o) => o.pone) && x[k].trim()).map(([k, c]) => `${c.r}: ${c.opciones ? c.opciones.find((o) => o.v === x[k])!.r : c.texto ? x[k].trim() : n(lectura(c, x[k]))}`);
+  return `${titulo}, ${fecha}\n\nDatos\n${datos.join("\n")}\n\nResultado\n${r.cifras.map((c) => `${c.r}: ${c.v}`).join("\n")}`;
+}

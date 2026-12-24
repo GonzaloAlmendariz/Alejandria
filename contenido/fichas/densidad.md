@@ -24,6 +24,13 @@ confunde:
 - $q_p$ | **El percentil:** el valor que deja una parte $p$ por debajo. | $q_{0.25}=0.5$
 - $F^{-1}(p)$ | **La acumulada al revés.** Es otra forma de escribir $q_p$. |
 - $U$ | **Un número al azar** entre 0 y 1, con densidad constante. | lo que da `runif`
+- $X$ | **El número que depende del azar.** |
+- $a,\;b$ | **Los bordes de un tramo.** |
+- $\hat q_p$ | **El percentil calculado con tu muestra.** |
+
+### Símbolos de fichas anteriores
+- $h$ | **El ancho de un tramo corto.** |
+- $n$ | **El tamaño de la muestra.** | 400
 
 La mayúscula es la acumulada y la minúscula, la densidad:
 :::anota

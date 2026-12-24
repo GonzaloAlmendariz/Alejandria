@@ -12,7 +12,7 @@ El primer par de `confunde` nombra el error más común: la lectura equivocada e
 ## Secciones
 La idea, Notación, Definición y supuestos, Teorema, Demostración, Comprobarlo a mano, Un ejemplo resuelto, Problemas, Cuándo no vale, En R, Para el informe, De vuelta a Lohr (o Dónde leerlo) y Explícalo sin mirar. Una figura extra es `## Figura nombre | Título`. Si el nombre empieza con `recorrido-`, es una figura por pasos con su propia fórmula: vive en `src/figuras/recorridos/`, se arma con `recorrido.ts` y sus números se rehacen en `verificacion/recorridos.py`.
 
-- **Notación:** una fila por símbolo, `- símbolo | qué es | en las cuatro casas`.
+- **Notación:** una fila por símbolo, `- símbolo | qué es | en las cuatro casas`. Todo símbolo que se repite en la ficha lleva su fila. Los que ya se explicaron en una ficha anterior van al final, bajo `### Símbolos de fichas anteriores`, y la app los muestra cerrados. `node scripts/simbolos.mjs <id>` dice cuáles faltan; solo avisa, porque una misma letra puede cambiar de sentido entre fichas.
 - **Teorema:** cada `### a. …` va en la banda azul. **Demostración:** abre con `**El plan.**` y un `###` por paso. El plan dice qué dificultad hay, qué idea la resuelve y dónde termina, en tres o cuatro frases y sin repetir los pasos.
 
 ## Bloques
@@ -30,6 +30,8 @@ En `verificacion/capNN.py`, `comprueba("id", …)` recibe los valores recalculad
 
 ## Guías, `contenido/guias/<id>.md`
 Cabecera: `orden`, `titulo` y `preguntas` (como las buscaría). El cuerpo son entre tres y cinco pasos con `##`. Un paso puede llevar `:::calculadora <id> campo=valor` con una calculadora ya rellena, y `:::copia` con un texto listo para copiar. Los números que salen de una calculadora van entre llaves, como `{entrevistas}`, y se calculan en `src/pantallas/textoGuia.ts`.
+
+Una guía que se llena con datos propios tiene un modelo en `src/guias/`, anotado por su id en `src/guias/index.ts`. Sus pasos dicen qué campos llevan con `:::campos clave clave`, y todos alimentan un solo resultado, con su texto para copiar. En ese texto, lo que falta completar va entre corchetes. Cada modelo se rehace por otro camino en `verificacion/guias_datos.py`.
 
 ## Historias, `contenido/historias/<id>.md`
 Cabecera: `titulo`, `anio` (negativo si es antes de Cristo), `cuando` si no basta el año, `lugar`, `capitulos` que cierra, `fichas` y `linea`. Después del relato van tres secciones: `## Idea principal`, `## Información sin confirmar` (o `## Puntos en disputa`) y `## Fuentes`. Sin alguna de ellas no compila.
