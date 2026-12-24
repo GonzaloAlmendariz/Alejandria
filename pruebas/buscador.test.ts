@@ -2,7 +2,7 @@ import path from "node:path";
 import { expect, it } from "vitest";
 import { creaBuscador, creaBuscaGuia, creaSentidos, formula } from "../src/buscador/buscar";
 import { creaCalcula } from "../src/buscador/calcula";
-import { CUENTAS } from "../src/pantallas/Calculadora";
+import { CUENTAS } from "../src/comun/cuentas";
 import type { Resumen, Sentidos } from "../src/tipos";
 // @ts-expect-error módulo de construcción sin tipos
 import { COTIDIANAS, FORMAS, resumen, SENTIDOS, todo } from "../scripts/contenido.mjs";

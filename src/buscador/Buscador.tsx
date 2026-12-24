@@ -5,7 +5,8 @@ import { fichas, porId } from "../catalogo";
 import { Boton, Copiable, ve } from "../comun/piezas";
 import { useDespues } from "../comun/ritmo";
 import { armaBuscador, type Respuesta } from "./buscar";
-import { Calculadora, CUENTAS, llenaCalculadora, resultado } from "../pantallas/Calculadora";
+import { CUENTAS, resultado } from "../comun/cuentas";
+import { llenaCalculadora, Llenada } from "../pantallas/Calculadora";
 import { creaCalcula } from "./calcula";
 import { vista, type Fila } from "./filas";
 
@@ -83,7 +84,7 @@ export function Buscador({ abierto, cierra }: { abierto: boolean; cierra: () => 
       } }} /><button type="button" className="cerrar" onClick={cierra}>Cerrar</button></div>
     {cuenta && (con || !cuenta.dudas.length) && <div className={`cuenta${cuenta.dudas.length > 0 && !suya ? " duda" : ""}`}><p className="rotulo">{porId.get(cuenta.ficha)!.titulo}</p>
       {cuenta.dudas.length > 0 && typeof da === "string" && <p className="aviso">Falta indicar a qué dato corresponde {cuenta.dudas.join(" y ")}. Escríbelo en su campo.</p>}
-      <Calculadora cual={cuenta.cual} x={cuenta.x} ejemplos={cuenta.ejemplos} alCambiar={(x, k) => ponMano({ q: consulta, x, van: [...(suya?.van ?? []), k] })} />
+      <Llenada cual={cuenta.cual} x={cuenta.x} ejemplos={cuenta.ejemplos} alCambiar={(x, k) => ponMano({ q: consulta, x, van: [...(suya?.van ?? []), k] })} />
       {da && typeof da !== "string" && <div className="fila"><Boton principal onClick={() => elige(`/ficha/${cuenta.ficha}`)}>Abrir la ficha con estos datos</Boton><Copiable texto={`${porId.get(cuenta.ficha)!.titulo}: ${da.valor}. ${da.dice}`} rotulo="Copiar el resultado" /></div>}</div>}
     <div className="hall" id="hall" role="listbox" aria-label="Resultados">{grupos.map((g) => <div key={g.clave} className={g.clave} role="group" aria-label={g.rotulo ?? "Fichas"}>{g.rotulo && <p className="rotulo" aria-hidden="true">{g.rotulo}</p>}{g.filas.map(renglon)}</div>)}</div>
     <p className={sin ? "aviso sin" : "solo-voz"} role="status">{sin ? "No hay resultados. La búsqueda queda en Ajustes, donde puedes asignarle una ficha." : con && filas.length ? `${filas.length} ${filas.length === 1 ? "resultado" : "resultados"}` : ""}</p>

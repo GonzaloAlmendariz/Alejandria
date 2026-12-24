@@ -1,0 +1,242 @@
+[
+  {
+    "id": "hogares-panel",
+    "caps": [
+      6
+    ],
+    "caso": "[Los mismos 400 hogares] respondieron en marzo y en octubre. Se quiere saber si cambió su gasto promedio.",
+    "metodo": "Diferencia dentro de cada hogar",
+    "ficha": "var-combinacion",
+    "porque": "Cada hogar se compara consigo mismo. Se calcula su cambio y luego el promedio de los 400 cambios.",
+    "otros": [
+      {
+        "metodo": "Dos muestras separadas",
+        "dice": "Trata a cada mes como si fueran hogares distintos. Pierde la ventaja de comparar a cada hogar consigo mismo y el error suele salir más grande."
+      },
+      {
+        "metodo": "Comparación por conglomerados",
+        "dice": "Sirve cuando se eligieron o se asignaron grupos completos. Aquí cada hogar entra por su cuenta."
+      }
+    ]
+  },
+  {
+    "id": "hogares-nuevos",
+    "caps": [
+      6
+    ],
+    "caso": "En marzo se encuestó a 400 hogares. En octubre se eligieron [otros 400] al azar. Se quiere saber si cambió el gasto promedio.",
+    "metodo": "Dos muestras separadas",
+    "ficha": "var-combinacion",
+    "porque": "Son hogares distintos en cada mes. Se suman los cuadrados de los dos errores estándar y se saca la raíz.",
+    "otros": [
+      {
+        "metodo": "Diferencia dentro de cada hogar",
+        "dice": "Hace falta la respuesta del mismo hogar en los dos meses. Aquí cada hogar respondió una sola vez."
+      },
+      {
+        "metodo": "Comparación por conglomerados",
+        "dice": "Sirve cuando se eligieron o se asignaron grupos completos. Aquí cada hogar entra por su cuenta."
+      }
+    ]
+  },
+  {
+    "id": "colegios-azar",
+    "caps": [
+      6
+    ],
+    "caso": "Un programa se asignó al azar [entre 40 colegios]. Después se evaluó a 25 estudiantes de cada uno.",
+    "metodo": "Comparación por conglomerados",
+    "ficha": "sortear-manzanas",
+    "porque": "Se asignaron colegios. Los estudiantes de un mismo colegio se parecen, así que el error se calcula con las diferencias entre colegios.",
+    "otros": [
+      {
+        "metodo": "Dos muestras separadas",
+        "dice": "Trata a los 1000 estudiantes como independientes. Los de un mismo colegio se parecen y el error saldría demasiado chico."
+      },
+      {
+        "metodo": "Diferencia dentro de cada hogar",
+        "dice": "Hace falta medir dos veces a la misma unidad. Aquí cada estudiante se evaluó una vez."
+      }
+    ]
+  },
+  {
+    "id": "cinco-distritos",
+    "caps": [
+      10
+    ],
+    "caso": "La ciudad se divide en 5 distritos. Se seleccionan al azar 80 hogares [en cada uno de los 5].",
+    "metodo": "Estratos",
+    "ficha": "estratos",
+    "porque": "Todos los distritos tienen muestra. La diferencia entre distritos no entra en el error.",
+    "otros": [
+      {
+        "metodo": "Conglomerados",
+        "dice": "Sería así si se eligieran algunos distritos y los demás quedaran sin muestra. Aquí entran los 5."
+      },
+      {
+        "metodo": "Cuotas",
+        "dice": "En las cuotas el encuestador escoge a quién entrevistar. Aquí los hogares salen al azar."
+      }
+    ]
+  },
+  {
+    "id": "cuarenta-manzanas",
+    "caps": [
+      10
+    ],
+    "caso": "La ciudad se divide en 300 manzanas. Se seleccionan 40 al azar y se entrevista a todos los hogares [de esas 40].",
+    "metodo": "Conglomerados",
+    "ficha": "conglomerados",
+    "porque": "Quedan 260 manzanas sin muestra. La diferencia entre manzanas sí entra en el error.",
+    "otros": [
+      {
+        "metodo": "Estratos",
+        "dice": "Sería así si las 300 manzanas tuvieran muestra. Aquí 260 quedan fuera."
+      },
+      {
+        "metodo": "Cuotas",
+        "dice": "En las cuotas el encuestador escoge a quién entrevistar. Aquí las manzanas salen al azar y entran todos sus hogares."
+      }
+    ]
+  },
+  {
+    "id": "diez-y-diez",
+    "caps": [
+      10
+    ],
+    "caso": "Cada encuestador debe completar 10 hombres y 10 mujeres, [a quienes encuentre] en la calle.",
+    "metodo": "Cuotas",
+    "ficha": "cuotas",
+    "porque": "Los grupos tienen el tamaño previsto, pero nadie conoce la probabilidad de que cada persona entre en la muestra.",
+    "otros": [
+      {
+        "metodo": "Estratos",
+        "dice": "También fija cuántos entran de cada grupo, pero dentro de cada uno la selección es al azar. Aquí decide el encuestador."
+      },
+      {
+        "metodo": "Conglomerados",
+        "dice": "Sería así si se eligieran al azar grupos completos, como manzanas. Aquí se busca a personas sueltas."
+      }
+    ]
+  },
+  {
+    "id": "dos-provincias",
+    "caps": [
+      14
+    ],
+    "caso": "Se encuestó al mismo número de hogares en una provincia de 10 000 y en otra de 90 000, [elegidos al azar en cada una]. Todos respondieron.",
+    "metodo": "Peso por probabilidad de selección",
+    "ficha": "peso",
+    "porque": "La probabilidad de cada hogar se conoce. El peso es su inverso.",
+    "otros": [
+      {
+        "metodo": "Calibración",
+        "dice": "Corrige una muestra que no reproduce los totales conocidos. Aquí basta con la probabilidad de selección, que se fijó en el diseño."
+      },
+      {
+        "metodo": "Emparejamiento y ponderación",
+        "dice": "Sirve para comparar a participantes de un programa con personas parecidas. Aquí no hay un programa."
+      }
+    ]
+  },
+  {
+    "id": "menos-jovenes",
+    "caps": [
+      14
+    ],
+    "caso": "La muestra fue aleatoria y con la misma probabilidad para todos, pero respondieron menos jóvenes. [El censo da el total de jóvenes] y de mayores.",
+    "metodo": "Calibración",
+    "ficha": "calibracion",
+    "porque": "Los pesos se ajustan hasta que la muestra reproduce los totales conocidos del censo.",
+    "otros": [
+      {
+        "metodo": "Peso por probabilidad de selección",
+        "dice": "Todos tenían la misma probabilidad de salir, así que ese peso es igual para todos. No corrige que respondan menos jóvenes."
+      },
+      {
+        "metodo": "Emparejamiento y ponderación",
+        "dice": "Sirve para comparar a participantes de un programa con personas parecidas. Aquí no hay un programa."
+      }
+    ]
+  },
+  {
+    "id": "curso-voluntario",
+    "caps": [
+      14
+    ],
+    "caso": "Un curso fue voluntario. Se compara a quienes lo tomaron con personas [de igual edad, ingreso y educación] que no lo tomaron.",
+    "metodo": "Emparejamiento y ponderación",
+    "ficha": "emparejar",
+    "porque": "Se busca un grupo parecido en lo observado. Queda el supuesto de que no difieren en algo que no se midió.",
+    "otros": [
+      {
+        "metodo": "Peso por probabilidad de selección",
+        "dice": "Corrige que unos hogares tengan más probabilidad de salir en la muestra. Aquí el problema es quién decidió tomar el curso."
+      },
+      {
+        "metodo": "Calibración",
+        "dice": "Hace que la muestra reproduzca totales conocidos de la población. No vuelve comparables a quienes tomaron el curso y a quienes no."
+      }
+    ]
+  },
+  {
+    "id": "beca-sesenta",
+    "caps": [
+      14
+    ],
+    "caso": "La beca se entrega [desde 60 puntos]. Se compara a quienes sacaron 59 con quienes sacaron 60.",
+    "metodo": "Regresión discontinua",
+    "ficha": "rd",
+    "porque": "Quienes quedan justo a cada lado del corte se parecen. El efecto vale para ese puntaje.",
+    "otros": [
+      {
+        "metodo": "Diferencias en diferencias",
+        "dice": "Hacen falta datos de antes y de después en los dos grupos. Aquí la comparación es entre puntajes vecinos."
+      },
+      {
+        "metodo": "Variable instrumental",
+        "dice": "Hace falta algo que aumente la participación sin decidirla por completo. Aquí el puntaje decide quién recibe la beca."
+      }
+    ]
+  },
+  {
+    "id": "dos-regiones",
+    "caps": [
+      14
+    ],
+    "caso": "Una región recibió el programa y otra no. Hay datos [de antes y de después] en las dos.",
+    "metodo": "Diferencias en diferencias",
+    "ficha": "did",
+    "porque": "Al cambio de la región con programa se le resta el de la otra. Se supone que sin programa habrían cambiado igual.",
+    "otros": [
+      {
+        "metodo": "Regresión discontinua",
+        "dice": "Hace falta un puntaje con un corte que decida quién recibe. Aquí recibió una región completa."
+      },
+      {
+        "metodo": "Variable instrumental",
+        "dice": "Hace falta algo que aumente la participación y que no influya de otra manera en el resultado. El caso no menciona nada así."
+      }
+    ]
+  },
+  {
+    "id": "invitacion",
+    "caps": [
+      14
+    ],
+    "caso": "Se asignó al azar [una invitación] al curso. No todos los invitados fueron. Se quiere el efecto de asistir.",
+    "metodo": "Variable instrumental",
+    "ficha": "ofrecido",
+    "porque": "La invitación es al azar, la asistencia no. El efecto de la invitación se divide entre lo que ella aumentó la asistencia. Vale para quienes fueron gracias a ella.",
+    "otros": [
+      {
+        "metodo": "Regresión discontinua",
+        "dice": "Hace falta un puntaje con un corte que decida quién recibe. Aquí la invitación salió al azar."
+      },
+      {
+        "metodo": "Diferencias en diferencias",
+        "dice": "Hacen falta datos de antes y de después. Aquí el azar de la invitación ya da un grupo de comparación."
+      }
+    ]
+  }
+]
