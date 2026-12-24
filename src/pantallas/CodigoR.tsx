@@ -3,13 +3,12 @@ import { CODIGO, conNombres, conNumeros, enR, nombresDe, ROTULOS, type Nombres }
 import { Boton, Copiable, Html } from "../comun/piezas";
 import { numerosDe, useEscritos } from "../comun/propios";
 import { useBorrador } from "../comun/ritmo";
-import type { Seccion } from "../tipos";
 
 const textos = (html: string) => [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("pre")].map((p) => p.textContent!);
 const lee = (t: string): Partial<Nombres> => { try { return JSON.parse(t) as Partial<Nombres>; } catch { return {}; } };
 
 /** El código de R de una ficha. Usa los números de su calculadora si se cambiaron, y los nombres de la base si se escribieron. */
-export function CodigoR({ s, cual }: { s: Seccion; cual?: string }) {
+export function CodigoR({ s, cual }: { s: { titulo: string; html: string }; cual?: string }) {
   const [original] = useState(() => textos(s.html)), escritos = useEscritos(), [guardado, guarda] = useBorrador("nombres-base"), [ejemplo, ponEjemplo] = useState(false);
   const v = cual && CODIGO[cual] ? numerosDe(cual, escritos[cual]) : null, propios = lee(guardado), usa = v && !ejemplo;
   const bloques = original.map((t, i) => { const c = usa && i === 0 ? conNumeros(t, cual!, v) : t, n = nombresDe(t); return { n, trozos: conNombres(c, n ?? {}, propios) }; });

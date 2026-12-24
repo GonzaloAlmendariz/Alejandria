@@ -20,3 +20,17 @@ Con 40 000 casos por grupo, una diferencia de un punto puede ser significativa y
 
 ## Número de comparaciones
 En veinte cruces sin ninguna relación real, se espera que uno salga significativo por azar. La corrección está en [[muchas|comparaciones múltiples]]. En el informe va cuántos cruces se probaron.
+
+## En R
+Con la base, la comparación respeta las manzanas que comparten los dos grupos. La respuesta es 1 para el sí y 0 para el no.
+```r
+library(survey)
+# nest = TRUE si la numeración se repite entre estratos
+d <- svydesign(ids = ~manzana, strata = ~estrato, weights = ~peso,
+               nest = TRUE, data = base)
+
+svyby(~apoya, ~grupo, d, svymean, na.rm = TRUE)   # cada grupo con su error
+p <- svyttest(apoya ~ grupo, d)                   # segundo grupo menos primero
+100 * c(p$estimate, confint(p))                   # diferencia e intervalo, en puntos
+p$p.value
+```

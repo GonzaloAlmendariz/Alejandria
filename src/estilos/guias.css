@@ -86,3 +86,5 @@
 #s-r mark{background:var(--marcador);color:inherit}
 .enlace{color:var(--azul-texto);text-decoration:underline;text-underline-offset:3px;min-height:44px}
 .copia-r{align-items:center;margin-top:8px}.copia-r .fila{margin-top:0!important}
+.codigo-guia{margin-top:40px;border-top:var(--filete) solid var(--tinta)}.codigo-guia>summary{padding:16px 0;font:500 24px/32px var(--lectura);cursor:pointer}
+.codigo-guia h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

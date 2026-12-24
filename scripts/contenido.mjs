@@ -256,8 +256,9 @@ const conDatos = (arg) => { if (!arg) return undefined; const [cual, ...d] = arg
 
 export function compilaGuia(archivo) {
   const [c, cuerpo] = cabecera(archivo);
-  const [intro, pasos] = corta(cuerpo, "##");
+  const [intro, partes] = corta(cuerpo, "##"), r = partes.find(([t]) => t === "En R"), pasos = partes.filter((x) => x !== r);
   return {
+    codigo: r && texto(r[1]),
     id: path.basename(archivo, ".md"), orden: c.orden, titulo: c.titulo, preguntas: c.preguntas ?? [], html: texto(intro),
     pasos: pasos.map(([titulo, d]) => {
       const [t, l] = bloques(d), extra = l.find((x) => !["calculadora", "copia", "campos"].includes(x.tipo));
