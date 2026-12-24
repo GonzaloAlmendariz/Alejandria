@@ -95,6 +95,7 @@ it.each(dinamicas.map((d) => [d.id, d] as const))("dinámica %s", (id, d) => {
   const ids = new Set(fichas.map((f) => f.id)), t = JSON.stringify({ ...d, segunda: d.segunda.map((s) => s.dice) }).replace(/<svg.*?<\/svg>/g, "");
   expect(JUEGOS[id], "tiene su figura").toBeTruthy();
   for (const x of [...d.fichas, ...[...t.matchAll(/data-termino=\\"([^"\\]+)/g)].map((m) => m[1])]) expect(ids.has(x), x).toBe(true);
+  if (d.antes) expect(d.fichas, "la ficha que la ofrece también la enlaza").toContain(d.antes);
   expect(fichas.find((f) => f.id === d.fichas[0])!.cap, "la primera ficha es del capítulo").toBe(d.capitulo);
   expect(t).not.toMatch(/:::|·|—|“|”|\d,\d/);
 });

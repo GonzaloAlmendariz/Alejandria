@@ -21,6 +21,18 @@ const PORGRUPOS = " Si se sortearon grupos y son pocos, el poder real es menor, 
 const ajuste = (v: number) => { const t = critico(v); return v >= 500 ? { t, a: 1 } : { t: t * (1 - 1 / (4 * v)), a: Math.sqrt(1 + (t * t) / (2 * v)) }; };
 const poderDe = (k: number, v: number) => { const { t, a } = ajuste(v); return Phi((k - t) / a) + Phi((-k - t) / a); };
 
+/** Lo que alcanza con un presupuesto T, si llegar a una manzana cuesta M y cada entrevista E: el margen al 95 % de un porcentaje cercano a 50 para cada
+ *  número de entrevistas por manzana, el mejor y la franja alrededor donde sube menos de 5 %. Null si no alcanza para dos manzanas. */
+export function presupuesto({ T, M, E, r }: Record<string, number>) {
+  const l = Array.from({ length: 200 }, (_, i) => i + 1).flatMap((b) => { const m = Math.floor(T / (M + b * E) + 1e-9); return m >= 2 ? [{ b, m, margen: 100 * Z * Math.sqrt((0.25 * (1 + (b - 1) * r)) / (m * b)) }] : []; });
+  if (!l.length) return null;
+  const k = l.reduce((a, x, i) => (x.margen < l[a].margen - 1e-9 ? i : a), 0), cabe = (i: number) => l[i] && l[i].margen <= 1.05 * l[k].margen;
+  let a = k, z = k;
+  while (cabe(a - 1)) a--;
+  while (cabe(z + 1)) z++;
+  return { l, mejor: l[k], de: l[a].b, hasta: l[z].b };
+}
+
 /** Calculadoras para usar con tus números. Un campo vacío de N quiere decir población enorme. */
 export const CUENTAS: Record<string, Cuenta> = {
   "error-estandar": { campos: [["s", "Desviación, s", "9"], ["n", "Muestra, n", "100"], ["N", "Población, N", "900"], ["m", "Media", "21.6"]], opcionales: ["N", "m"], hace: ({ s, n, N, m }) => {
@@ -54,6 +66,14 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (!(r <= 1 && 1 + (b - 1) * r > 0)) return "La correlación intraclase no puede pasar de 1 ni bajar de −1/(b − 1).";
     const d = 1 + (b - 1) * r;
     return { valor: fijo(d, 2), dice: `Es el efecto de diseño, cociente de varianzas. El de errores estándar es ${fijo(Math.sqrt(d), 2)}. Las ${n} entrevistas equivalen a ${Math.round(n / d)} de una muestra simple, y un porcentaje cercano a 50 tiene un margen de ±${fijo(100 * Z * Math.sqrt((0.25 * d) / n), 1)} puntos.` };
+  } },
+  "cuantos-manzana": { campos: [["T", "Presupuesto de campo", "60000"], ["M", "Costo de llegar a una manzana", "150"], ["E", "Costo de cada entrevista", "25"], ["r", "Correlación intraclase", "0.05"]], hace: ({ T, M, E, r }) => {
+    if (!(T > 0) || !(E > 0) || M < 0) return "El presupuesto y el costo de cada entrevista deben ser mayores que cero.";
+    if (!(r >= 0 && r <= 1)) return "La correlación intraclase va entre 0 y 1.";
+    const p = presupuesto({ T, M, E, r });
+    if (!p) return "El presupuesto no alcanza para dos manzanas.";
+    const { mejor: { b, m, margen }, de, hasta } = p, f = Math.sqrt(((M / E) * (1 - r)) / r);
+    return { valor: `${m} manzanas de ${b}`, dice: `Son ${m * b} entrevistas, con un margen de ${fijo(margen, 1)} puntos para un porcentaje cercano a 50, al 95 % de confianza.${r > 0 ? ` La fórmula da ${fijo(f, 1)} por manzana.` : ""}${hasta > de ? ` Entre ${de} y ${hasta} por manzana el margen sube menos de 5 %, así que ahí se puede elegir lo más práctico para el campo.` : ""} No incluye estratos, falta de respuesta ni pesos. La correlación es un supuesto: conviene probar dos valores.` };
   } },
   "dos-etapas": { campos: [["c", "Grupos elegidos", "10"], ["m", "Tamaño del grupo, según la lista", "40"], ["t", "Total de personas, según la lista", "2000"], ["r", "Personas encontradas en el grupo", "32"], ["b", "Personas elegidas en el grupo", "8"]], hace: ({ c, m, t, r, b }) => {
     if (!(c > 0 && m > 0 && t >= m && r > 0 && b > 0)) return "Todo debe ser mayor que cero, y el total no puede ser menor que el grupo.";

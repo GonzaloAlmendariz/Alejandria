@@ -25,6 +25,8 @@ export type Guia = { id: string; titulo: string; preguntas: string[]; html: stri
 export type Historia = { id: string; titulo: string; anio: number; cuando: string; lugar: string; capitulos: number[]; fichas: string[]; linea: string; html: string; /** Figura que va después del relato. */ figura?: "tazas" | "snow"; /** Lo que se lee después de comparar en la figura. */ resultado?: string; queda: string; duda: { titulo: string; html: string }; fuentes: string };
 export type Dinamica = {
   id: string; titulo: string; capitulo: number; fichas: string[]; linea: string; html: string; despues: string; senal: string; gemelo: Problema;
+  /** La ficha que conviene leer después de esta dinámica: Estudiar la ofrece al comienzo. */
+  antes?: string;
   /** Con `o`, se elige una opción y la primera es la correcta. Sin `o`, se escribe un número. */
   /** Casos para la segunda apuesta: dónde van los mandos, en su orden, y qué cambia. */
   segunda: { mandos: (number | null)[]; dice: string }[];

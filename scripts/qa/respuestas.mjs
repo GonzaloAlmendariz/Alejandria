@@ -198,6 +198,10 @@ try {
     await va("/laboratorio/montana"); await p.locator(".forma button").nth(1).click(); const c = p.locator("[data-columna]"); await c.focus(); await p.keyboard.press("ArrowUp"); assert.equal(await p.locator(".cifra input").inputValue(), "1.9"); await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowUp"); assert.equal(await p.locator(".cifra input").inputValue(), "3.8");
     await p.locator("[data-seguridad=creo]").click(); await va("/laboratorio"); await va("/laboratorio/montana"); await revela(); await p.getByText("La línea punteada es el dibujo, con centro en 22.0").waitFor(); await foto(p.locator("#mesa"), "montana-dibujada");
   });
+  await paso("la dinámica antes de leer y el presupuesto con otros precios", async () => {
+    await va("/ficha/cuantos-manzana/estudiar"); await p.locator(".antes-de-leer").getByText("Apuesta: 1.5. Resultado:").waitFor(); await foto(p.locator(".antes-de-leer"), "antes-de-leer");
+    await va("/ficha/cuantos-manzana"); const c = p.locator(".calc"); assert.equal(await c.locator(".dato").innerText(), "150 manzanas de 10"); await c.locator("input").nth(3).fill("0.2"); await c.getByText("218 manzanas de 5").waitFor(); assert(await c.locator("svg polyline").count()); await foto(c, "presupuesto");
+  });
   await paso("un problema de la ficha conserva su respuesta y cuenta un solo intento al día", async () => {
     assert.equal(await responde("icc", 1, "998"), "Incorrecto"); const cuantas = () => lineas().filter((e) => e.tipo === "respuesta" && e.ejercicio === "icc-p1").length;
     await espera(() => cuantas() === 1, "no llegó"); await p.evaluate(() => { location.hash = "/ficha/deff"; }); await p.getByRole("heading", { level: 1, name: /Efecto de diseño/ }).waitFor();

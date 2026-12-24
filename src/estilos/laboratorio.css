@@ -52,3 +52,8 @@
 .ancho:has(>.figura:not(.jugada)>.parcelas){display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
 main .ancho:has(>.figura:not(.jugada)>.parcelas)>.figura{grid-column:1}main .ancho>.figura:has(>.parcelas):not(.jugada)+.apuesta{grid-column:2;margin-top:0;padding-top:0;border-top:0}
 }
+
+/* En Estudiar, la dinámica que va antes de la teoría. */
+.antes-de-leer{max-width:720px;margin-bottom:32px;padding:16px 0;border-block:1px solid var(--linea)}.antes-de-leer>p{margin:0}
+.antes-de-leer a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;display:inline-block;padding:8px 0;font:500 22px/28px var(--lectura)}
+.curva{margin:16px 0}
