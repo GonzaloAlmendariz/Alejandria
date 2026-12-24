@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import type { Figura as Hace } from "./kit";
+import { boton, fila, NOMBRE, type Figura as Hace } from "./kit";
 
 /** Cada figura vive en el módulo de su capítulo y se carga cuando hace falta. */
 const MODULOS = import.meta.glob<Record<string, Hace>>("./cap*.ts");
@@ -32,6 +32,8 @@ export function Figura({ nombre, cap }: { nombre: string; cap: number }) {
       if (fuera) return;
       if (!hace) throw new Error(`No existe la figura ${nombre} del capítulo ${cap}`);
       quita = monta(raiz, hace);
+      // Los recorridos ya tienen "Volver a empezar".
+      if (!esRecorrido(nombre) && raiz.querySelector("input,[data-asa],.b:not(.dos)")) boton(fila(raiz), NOMBRE.reinicia, () => { quita(); pone(hace); raiz.querySelector<HTMLElement>(":scope>.fila:last-child>.b")?.focus({ preventScroll: true }); }).classList.add("chico");
     };
     if (esRecorrido(nombre)) { const ya = porPasos.get(nombre); if (ya) pone(ya); else void traeRecorrido(nombre).then(pone); }
     else { const ya = cargados.get(cap); if (ya) pone(ya[camel(nombre)]); else void traeFiguras(cap).then((m) => m && pone(m[camel(nombre)])); }

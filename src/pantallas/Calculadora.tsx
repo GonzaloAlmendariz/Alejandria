@@ -3,8 +3,8 @@ import { propios } from "../comun/algebra";
 import { cuantil, fijo, lee, leeLista, media, Phi, S2, Sxy, tCuantil } from "../comun/numeros";
 
 type Campo = [clave: string, rotulo: string, inicial: string];
-/** En los campos de `listas` se escriben varios números; llegan en el segundo argumento. */
-type Cuenta = { campos: Campo[]; listas?: string[]; hace: (x: Record<string, number>, listas: Record<string, number[]>) => { valor: string; dice: string } | string };
+/** En los campos de `listas` se escriben varios números; llegan en el segundo argumento. Los de `opcionales` pueden quedar vacíos. */
+type Cuenta = { campos: Campo[]; listas?: string[]; opcionales?: string[]; hace: (x: Record<string, number>, listas: Record<string, number[]>) => { valor: string; dice: string } | string };
 const num = (x: number) => (Math.abs(x) >= 100 ? fijo(x, 1) : Math.abs(x) < 0.1 && x !== 0 ? fijo(x, 4) : fijo(x, 2));
 /** Una cantidad que la persona escribió: entera se repite igual, sin decimales. */
 const cant = (x: number) => (Number.isInteger(x) ? String(x).replace("-", "−") : num(x));
@@ -24,7 +24,7 @@ const poderDe = (k: number, v: number) => { const { t, a } = ajuste(v); return P
 
 /** Calculadoras para usar con tus números. Un campo vacío de N quiere decir población enorme. */
 export const CUENTAS: Record<string, Cuenta> = {
-  "error-estandar": { campos: [["s", "Desviación, s", "9"], ["n", "Muestra, n", "100"], ["N", "Población, N", "900"], ["m", "Media", "21.6"]], hace: ({ s, n, N, m }) => {
+  "error-estandar": { campos: [["s", "Desviación, s", "9"], ["n", "Muestra, n", "100"], ["N", "Población, N", "900"], ["m", "Media", "21.6"]], opcionales: ["N", "m"], hace: ({ s, n, N, m }) => {
     if (!(n > 0) || s < 0) return "La muestra debe ser mayor que cero y la desviación no puede ser negativa.";
     if (N < 1) return SINPOBLACION;
     if (N < n) return "La muestra no puede ser mayor que la población.";
@@ -36,14 +36,14 @@ export const CUENTAS: Record<string, Cuenta> = {
     const z = cuantil(0.5 + c / 200);
     return { valor: `${num(m - z * e)} a ${num(m + z * e)}`, dice: `Es la estimación más y menos ${fijo(z, 2)} errores estándar: un margen de ${num(z * e)}.` };
   } },
-  "cuanta-gente": { campos: [["e", "Margen, en puntos", "5"], ["p", "Proporción, en %", "50"], ["N", "Población, N", ""], ["c", "Confianza, en %", "95"]], hace: ({ e, p, N, c }) => {
+  "cuanta-gente": { campos: [["e", "Margen, en puntos", "5"], ["p", "Proporción, en %", "50"], ["N", "Población, N", ""], ["c", "Confianza, en %", "95"]], opcionales: ["N"], hace: ({ e, p, N, c }) => {
     if (N < 1) return SINPOBLACION;
     if (!(e > 0) || !(p > 0 && p < 100) || !(c > 0 && c < 100)) return "El margen debe ser mayor que cero; la proporción y la confianza, entre 0 y 100.";
     const z = cuantil(0.5 + c / 200), n0 = (z * z * p * (100 - p)) / (e * e), n = N > 0 ? n0 / (1 + (n0 - 1) / N) : n0;
     return { valor: String(Math.ceil(n - 1e-9)), dice: `personas que respondan, con muestra aleatoria simple.${N > 0 ? ` En una población enorme serían ${Math.ceil(n0 - 1e-9)}.` : ""} Con una muestra por manzanas o aulas hacen falta más.${e >= Math.min(p, 100 - p) ? ` Con ese margen, el intervalo incluye valores imposibles. Para una proporción de ${p} % conviene un margen de ${num(Math.min(p, 100 - p) / 3)} puntos o menos.` : ""}${pocos(Math.ceil(n - 1e-9), p)}` };
   } },
   fpc: { campos: [["n", "Muestra, n", "150"], ["N", "Población, N", "1200"]], hace: ({ n, N }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(1 - n / N), dice: `La varianza se multiplica por ese número y el error estándar por su raíz, ${num(Math.sqrt(1 - n / N))}.` }) },
-  peso: { campos: [["n", "Muestra, n", "8"], ["N", "Población, N", "40"], ["t", "Suma en la muestra", "55"]], hace: ({ n, N, t }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(N / n), dice: `Cada entrevistado representa a ${num(N / n)} personas.${Number.isFinite(t) ? ` El total estimado es ${num((N / n) * t)}.` : ""}` }) },
+  peso: { campos: [["n", "Muestra, n", "8"], ["N", "Población, N", "40"], ["t", "Suma en la muestra", "55"]], opcionales: ["t"], hace: ({ n, N, t }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(N / n), dice: `Cada entrevistado representa a ${num(N / n)} personas.${Number.isFinite(t) ? ` El total estimado es ${num((N / n) * t)}.` : ""}` }) },
   covarianza: { campos: [["a", "Covarianza", "3.5"], ["b", "Desviación de x", "2.1"], ["c", "Desviación de y", "2.5"]], hace: ({ a, b, c }) => { const r = a / b / c; return !(b > 0 && c > 0) ? "Las desviaciones deben ser mayores que cero." : Math.abs(r) > 1.0005 ? "La covarianza no puede ser tan grande con esas desviaciones. Revisa los números." : { valor: num(r), dice: "Es la correlación, que va de −1 a 1 y no depende de las unidades." }; } },
   estratos: { campos: [["w", "Estrato 1, % de la población", "50"], ["a", "Desviación, estrato 1", "10"], ["n", "Entrevistas, estrato 1", "50"], ["b", "Desviación, estrato 2", "17.3"], ["m", "Entrevistas, estrato 2", "50"]], hace: ({ w, a, n, b, m }) => {
     if (!(w > 0 && w < 100 && a >= 0 && b >= 0 && n > 0 && m > 0)) return "El porcentaje va entre 0 y 100 y las entrevistas deben ser más de cero.";
@@ -84,7 +84,7 @@ export const CUENTAS: Record<string, Cuenta> = {
     const e = Math.sqrt((f * p * (100 - p)) / n), t = Math.hypot(e, b), k = b / e;
     return { valor: fijo(t, 2), dice: `Es la raíz del error cuadrático medio, en puntos. El error estándar es ${fijo(e, 2)}. El ${fijo((100 * b * b) / (t * t), 0)} % del error cuadrático medio viene del sesgo, y el intervalo del 95 % contiene el valor real el ${fijo(100 * (Phi(1.96 - k) - Phi(-1.96 - k)), 1)} % de las veces.${pocos(n / f, p)}` };
   } },
-  fiabilidad: { campos: [["r", "Correlación entre preguntas", "0.40"], ["k", "Número de preguntas", "4"], ["m", "Fiabilidad deseada", "0.80"]], hace: ({ r, k, m }) => {
+  fiabilidad: { campos: [["r", "Correlación entre preguntas", "0.40"], ["k", "Número de preguntas", "4"], ["m", "Fiabilidad deseada", "0.80"]], opcionales: ["m"], hace: ({ r, k, m }) => {
     if (!(r > 0 && r < 1 && k >= 1)) return "La correlación va entre 0 y 1, y hace falta al menos una pregunta.";
     const a = (k * r) / (1 + (k - 1) * r);
     return { valor: fijo(a, 2), dice: `Es la fiabilidad del promedio, igual al alfa de Cronbach si las preguntas son paralelas. Su correlación máxima con el concepto es ${fijo(Math.sqrt(a), 2)}.${m > 0 && m < 1 ? ` Para llegar a ${m} hacen falta ${Math.ceil((m * (1 - r)) / (r * (1 - m)) - 1e-9)} preguntas así.` : ""}` };
@@ -327,7 +327,7 @@ export const numeros = (cual: string, x: Record<string, string>): Record<string,
 export function Calculadora({ cual, x: dados, alCambiar }: { cual: string; x?: Record<string, string>; alCambiar?: (x: Record<string, string>, campo: string) => void }) {
   const c = CUENTAS[cual], [propios, pon] = useState(() => inicio(cual)), x = dados ?? propios;
   const v = numeros(cual, x), es = (k: string) => c.listas?.includes(k), listas = Object.fromEntries((c.listas ?? []).map((k) => [k, leeLista(x[k], comoSeLee(c.campos.find(([z]) => z === k)![1]))]));
-  const malo = c.campos.find(([k]) => x[k].trim() && (es(k) ? listas[k].some(Number.isNaN) : Number.isNaN(v[k]))), falta = c.campos.find(([k]) => !x[k].trim() && k !== "N" && k !== "m" && k !== "t");
+  const malo = c.campos.find(([k]) => x[k].trim() && (es(k) ? listas[k].some(Number.isNaN) : Number.isNaN(v[k]))), falta = c.campos.find(([k]) => !x[k].trim() && !c.opcionales?.includes(k));
   const r = malo ? (es(malo[0]) ? `En "${malo[1]}" hay un valor que no es un número.` : `"${x[malo[0]]}" no es un número.`) : falta ? `Falta: ${falta[1]}.` : c.hace(v, listas);
   // Con comas, puntos de miles, fracciones o % se dice qué número se usó.
   const dudosos = malo ? [] : c.campos.filter(([k]) => (es(k) ? /\d[,'’]\d|\.\d{3}(?!\d)|[/%]/ : /[,'’/%]|\d \d|^\s*[1-9]\d{0,2}\.\d{3}\s*$/).test(x[k]) || (!es(k) && x[k].trim() && v[k] !== lee(x[k])));

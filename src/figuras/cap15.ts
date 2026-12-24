@@ -1,5 +1,5 @@
 import { fijo, media, num } from "../comun/numeros";
-import { anima, apunta, boton, C, circ, dice, el, elige, fila, FIGURA, filete, flecha, flechita, lin, mando, pol, quieto, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, apunta, boton, C, circ, dice, el, elige, FIGURA, fila, filete, flecha, flechita, lin, mando, NOMBRE, pol, quieto, svg, txt, type Figura, type P2 } from "./kit";
 import { AZUL, COL, cruz, det, editor, ejes, espacio3d, hoja, id, largo, mm, menos, mv, pun, ROJO, toma, type Camara, type Matriz, type V3 } from "./espacio";
 
 const halo = { halo: "var(--escena)" };
@@ -17,7 +17,7 @@ export const dosManeras: Figura = (c) => {
   const x = [1, 2, 3], y = [1, 2, 6];
   let cual = 0, centro = "no";
   elige(c.raiz, [["no", "Tal como vienen"], ["si", "Sin el promedio"]], centro, (v) => { centro = v; pinta(); });
-  const a = svg(c.raiz, "Tres personas como puntos"), b = espacio3d(c, c.raiz, "Dos variables como flechas, con un eje por persona.", { vistas: [["Volver al inicio", { y: -0.7, p: 0.35 }], ["Desde arriba", { y: 0, p: 1.5 }]], centro: [1, 1, 2.4], alcance: 4 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  const a = svg(c.raiz, "Tres personas como puntos"), b = espacio3d(c, c.raiz, "Dos variables como flechas, con un eje por persona.", { vistas: [[NOMBRE.vista, { y: -0.7, p: 0.35 }], ["Desde arriba", { y: 0, p: 1.5 }]], centro: [1, 1, 2.4], alcance: 4 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   elige(g, [[0, "Persona 1"], [1, "Persona 2"], [2, "Persona 3"]], cual, (v) => { cual = v; m.pon(y[v]); m.rotulo(`Horas de la persona ${v + 1}`); pinta(); });
   const m = mando(g, { rotulo: "Horas de la persona 1", min: 0, max: 7, paso: 1, valor: y[0], alMover: (v) => { y[cual] = v; pinta(); } });
   const pinta = () => {
@@ -51,7 +51,7 @@ export const combinacion: Figura = (c) => {
 };
 
 const PRE: [string, (t: number) => Matriz][] = [["Sin mover", () => id(3)], ["Estirar", (t) => [[1 + 0.5 * t, 0, 0], [0, 1, 0], [0, 0, 1 + 0.5 * t]]], ["Girar", (t) => { const a = (t * Math.PI) / 6; return [[Math.cos(a), -Math.sin(a), 0], [Math.sin(a), Math.cos(a), 0], [0, 0, 1]]; }], ["Inclinar", (t) => [[1, 0, 0.8 * t], [0, 1, 0.4 * t], [0, 0, 1]]], ["Aplastar", (t) => [[1, 0, t], [0, 1, t], [0, 0, 1 - t]]]];
-const VISTAS: [string, Camara][] = [["Volver al inicio", { y: -0.62, p: 0.42 }], ["De frente", { y: 0, p: 0.05 }], ["Desde arriba", { y: 0, p: 1.5 }]];
+const VISTAS: [string, Camara][] = [[NOMBRE.vista, { y: -0.62, p: 0.42 }], ["De frente", { y: 0, p: 0.05 }], ["Desde arriba", { y: 0, p: 1.5 }]];
 
 /** Cubo movido por una matriz de tres por tres. */
 export const matriz: Figura = (c) => {
@@ -91,7 +91,7 @@ export const silueta: Figura = (c) => {
   const cero = () => { id(2).forEach((r, i) => r.forEach((v, j) => (M[i][j] = v))); pista = false; ed(); pinta(); };
   boton(f, "Otra silueta", () => { k = (k + 1) % METAS.length; cero(); }, true);
   boton(f, "Una pista", () => { pista = true; pinta(); });
-  boton(f, "Empezar de nuevo", cero);
+  boton(f, "Deshacer los movimientos", cero);
   const pinta = () => {
     const W = s.ancho(), H = 340, h = hoja(M, W, H, { meta: METAS[k][0], faro: true, asas: true, encima: (P) => (JSON.stringify(M) === JSON.stringify(id(2)) ? apuntaClaro([W - 8, H - 24], [P(1, 0)[0] + 6, P(1, 0)[1] + 14], ["arrastra esta punta"], { a: "end", debajo: true }) : ""), u: Math.min(W / 4.4, 100) }), T = METAS[k][0], ok = M.every((r, i) => r.every((v, j) => Math.abs(v - T[i][j]) < 0.06)), j = [0, 1].find((q) => [0, 1].some((i) => Math.abs(M[i][q] - T[i][q]) > 0.06)) ?? 0;
     u = h.u; O = h.O; s.pon(W, H, h.s);
@@ -124,7 +124,7 @@ export const determinante: Figura = (c) => {
   let u = 1, O: P2 = [0, 0];
   const s = svg(c.raiz, "Hoja cuadriculada con el cuadrado unitario convertido en paralelogramo", "corta"), pie = el("div", "", "", c.raiz), ed = editor(pie, M, () => pinta(), { colores: COL }), nota = dice(c.raiz), f = fila(c.raiz);
   const pon = (N: Matriz) => { N.forEach((r, i) => r.forEach((v, j) => (M[i][j] = v))); ed(); pinta(); };
-  boton(f, "Aplastar", () => pon([[2, 1], [1, 0.5]])); boton(f, "Invertir", () => pon([[0.5, 2], [1.5, 0.5]])); boton(f, "Empezar de nuevo", () => pon([[2, 0.5], [0.5, 1.5]]));
+  boton(f, "Aplastar", () => pon([[2, 1], [1, 0.5]])); boton(f, "Invertir", () => pon([[0.5, 2], [1.5, 0.5]]));
   const pinta = () => {
     const W = s.ancho(), H = 330, h = hoja(M, W, H, { asas: true, area: true, u: Math.min(W / 6.4, 68), encima: (P, E) => apuntaClaro([W - 8, 24], P(0.7, 0.7), [`este mide ${num(Math.abs(det(M)))}`], { a: "end" }) + apuntaClaro([10, H - 12], [E(-1.5, -0.5)[0], E(-1.5, -0.5)[1] + 4], [W < 560 ? "este medía 1" : "antes, cada cuadrito medía 1"], { a: "start", debajo: true }) }), d = det(M);
     u = h.u; O = h.O; s.pon(W, H, h.s);

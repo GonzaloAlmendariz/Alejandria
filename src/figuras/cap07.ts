@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, S2, sortea, suma, tCuantil, tFuera, type Azar } from "../comun/numeros";
 import { MANZANAS, MU, PARADAS } from "./ciudad3d";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, real, rec, recuerda, svg, txt, type Figura } from "./kit";
+import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, NOMBRE, real, rec, recuerda, svg, txt, type Figura } from "./kit";
 
 const punteado = 'stroke-dasharray="7 6"', borde = `stroke="${C.tinta}" stroke-width="1.5"`;
 
@@ -64,7 +64,7 @@ export const falsasAlarmas: Figura = (c) => {
   let rho = 0.1, por = "turno", sem = 1;
   elige(c.raiz, [["turno", "Comparar por turno"], ["sexo", "Comparar por sexo"]], por, (v) => { por = v; pinta(); });
   const s = svg(c.raiz, "Cien encuestas; en negro, las que detectan una diferencia que no existe"), nota = dice(c.raiz);
-  mando(c.raiz, { rotulo: "Parecido entre compañeros", min: 0, max: 0.3, paso: 0.01, valor: rho, formato: (v) => fijo(v, 2), alMover: (v) => { rho = v; pinta(); } });
+  mando(c.raiz, { rotulo: NOMBRE.icc("compañeros"), min: 0, max: 0.3, paso: 0.01, valor: rho, formato: (v) => fijo(v, 2), alMover: (v) => { rho = v; pinta(); } });
   boton(fila(c.raiz), "Otras cien encuestas", () => { sem++; pinta(); }, true);
   const corteF = (gl: number) => tCuantil(0.975, gl) ** 2, F18 = corteF(18), F19 = corteF(19);
   const una = (r: Azar) => {
@@ -123,7 +123,7 @@ export const fichaTecnica: Figura = (c) => {
     ["Muestra", "1200 entrevistas en 120 manzanas", "Son 10 por manzana. Con una correlación intraclase de 0.08, el efecto de diseño es 1.72 y valen por 698."],
     ["Margen", "±2.8 puntos, 95 % de confianza", "98 entre la raíz de 1200 da 2.83: es el de una muestra simple. Con el efecto de diseño de 1.72 sería ±3.7, y eso sin contar las cuotas."],
     ["Respuesta", "No se informa", "Es lo que más falta. Si tocaron 4000 puertas para lograr 1200 entrevistas, quienes abrieron pueden ser distintos."],
-    ["Ponderación", "Por región, sexo y edad", "Hace calzar esos tres totales. No corrige lo que no está en la lista, como la educación o las ganas de contestar."],
+    ["Ponderación", "Por región, sexo y edad", "Hace coincidir esos tres totales. No corrige lo que no está en la lista, como la educación o las ganas de contestar."],
   ];
   const guia = svg(c.raiz, "Toca cada renglón de la ficha"), caja = fila(c.raiz), nota = dice(c.raiz, "6.5em");
   c.dibuja(() => { const W = guia.ancho(); guia.pon(W, 62, apunta([4, 18], [Math.min(W * 0.35, 190), 60], [W < 560 ? "toca un renglón" : "toca un renglón para ver su detalle"], { a: "start", curva: 0.1 })); });

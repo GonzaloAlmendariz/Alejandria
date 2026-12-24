@@ -31,6 +31,8 @@ En `verificacion/capNN.py`, `comprueba("id", …)` recibe los valores recalculad
 ## Guías, `contenido/guias/<id>.md`
 Cabecera: `orden`, `titulo` y `preguntas` (como las buscaría). El cuerpo son entre tres y cinco pasos con `##`. Un paso puede llevar `:::calculadora <id> campo=valor` con una calculadora ya rellena, y `:::copia` con un texto listo para copiar. Los números que salen de una calculadora van entre llaves, como `{entrevistas}`, y se calculan en `src/pantallas/textoGuia.ts`.
 
+Una guía que se llena con datos propios tiene un modelo en `src/guias/`, anotado por su id en `src/guias/index.ts`. Sus pasos dicen qué campos llevan con `:::campos clave clave`, y todos alimentan un solo resultado, con su texto para copiar. En ese texto, lo que falta completar va entre corchetes. Cada modelo se rehace por otro camino en `verificacion/guias_datos.py`.
+
 ## Historias, `contenido/historias/<id>.md`
 Cabecera: `titulo`, `anio` (negativo si es antes de Cristo), `cuando` si no basta el año, `lugar`, `capitulos` que cierra, `fichas` y `linea`. Después del relato van tres secciones: `## Idea principal`, `## Información sin confirmar` (o `## Puntos en disputa`) y `## Fuentes`. Sin alguna de ellas no compila.
 
@@ -85,6 +87,8 @@ lee | la fórmula completa, dicha en voz alta.
 
 ### En las figuras
 `apunta([x, y], [x, y], ["primer renglón", "segundo"], { a, curva, debajo })`, de `kit.ts`, escribe la nota y dibuja su flecha. `flechita(desde, hasta, curva)` dibuja solo la flecha. En pantallas angostas usa notas de dos o tres palabras.
+
+`casos([m1, m2], [["Estudio chico", [40, 3]]])` agrega los casos con nombre, con un valor por mando. Los nombres que se repiten entre figuras están en `NOMBRE`. El botón "Reiniciar la figura" lo pone `index.tsx`.
 
 ### Qué revisar en una ficha
 1. La fórmula de la cabecera, con sus partes señaladas.
