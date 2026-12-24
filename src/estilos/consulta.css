@@ -1,0 +1,7 @@
+/* La ventana de consulta desde otra app: el buscador la ocupa entera. */
+.consulta{min-height:100vh;border:var(--filete) solid var(--tinta)}
+.consulta .buscador{margin:0;width:100vw;max-width:none;height:100vh;max-height:none;border-radius:0}
+.consulta .buscador::backdrop{background:var(--papel)}
+.consulta .vista h1{font:var(--t-h2);margin-bottom:16px}
+.consulta .vista{width:auto;padding:24px 32px}.consulta .vista .leer{max-width:none}.consulta .acciones{margin-top:16px}.consulta .acciones .fila{margin:0!important}
+body:has(.consulta){padding-bottom:0}
