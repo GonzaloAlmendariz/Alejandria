@@ -1,5 +1,5 @@
 ---
-orden: 6
+orden: 8
 titulo: Diseño con presupuesto fijo
 capitulo: 6
 fichas: [cuantos-manzana, deff]
