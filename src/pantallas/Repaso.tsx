@@ -3,6 +3,7 @@ import { useAvance } from "../avance/almacen";
 import { avanceDe, dia, paraHoy, type Evento } from "../avance/eventos";
 import { preguntaDe } from "../avance/repaso";
 import { CAPITULOS, cargas, fichas, parteDe } from "../catalogo";
+import { Aviso, Espera } from "../comun/Aviso";
 import { Boton, ve } from "../comun/piezas";
 import { useFoco } from "../comun/ritmo";
 import { seMuestra } from "../ejercicios/variantes";
@@ -26,12 +27,12 @@ export function Repaso() {
   }, [f]); // la pregunta queda fija mientras la respondes
   const foco = useFoco<HTMLParagraphElement>(id && pregunta ? id : "");
   // Mientras la carpeta contesta se ve lo que ya hay en el equipo.
-  if (!cola) return <div className="banda"><div className="ancho"><h1>Repaso</h1><p className="leer" style={{ marginTop: 16 }}>Leyendo el avance.</p>{eventos.length > 0 && <Mapa eventos={eventos} />}</div></div>;
+  if (!cola) return <div className="banda"><div className="ancho"><h1>Repaso</h1><Espera>Leyendo el avance.</Espera>{eventos.length > 0 && <Mapa eventos={eventos} />}</div></div>;
   const debe = fichas.map((x) => ({ x, a: avanceDe(x.id, eventos, x.clases) })).filter((y) => y.a.debe !== null).sort((a, b) => a.a.debe! - b.a.debe!), hoy = dia(Date.now()), faltan = fichas.filter((x) => x.escrita && !cola.includes(x.id));
   const mas = paraHoy(faltan, eventos.filter((e) => dia(e.t) < hoy), hoy).map((x) => x.id);
   return <div className="banda"><div className="ancho"><h1>Repaso</h1>
     {id && pregunta ? <><p ref={foco} className="menor" style={{ marginTop: 16 }}>Pregunta {i + 1} de {cola.length}. La ficha de origen aparece al responder.</p><ol className="pro">{"e" in pregunta ? <ConVariantes key={id} id={pregunta.e} ficha={id} n={i + 1} semilla={pregunta.semilla} alResponder={() => ponHecho(true)} /> : <UnProblema key={id} de={f!} p={pregunta.p} n={i + 1} ficha={id} clave={`${id}-p${pregunta.k + 1}`} alResponder={() => ponHecho(true)} />}</ol><div className="fila">{hecho && <Boton principal onClick={() => ponI(i + 1)}>{i + 1 < cola.length ? "Siguiente" : "Terminar"}</Boton>}<Boton onClick={() => ve(`/ficha/${id}`)}>{hecho ? `Ficha: ${f!.titulo}` : "Abrir la ficha"}</Boton>{!hecho && <Boton onClick={() => ponI(i + 1)}>Para otra sesión</Boton>}</div></>
-      : id && falla > 0 && !f ? <div style={{ marginTop: 16 }}><p className="leer">No se pudo abrir esta pregunta.</p><div className="fila" style={{ marginTop: 16 }}><Boton principal onClick={() => ponFalla(falla + 1)}>Reintentar</Boton><Boton onClick={() => ponI(i + 1)}>Siguiente</Boton></div></div>
+      : id && falla > 0 && !f ? <Aviso titulo="No se pudo abrir esta pregunta" causa="La ficha de donde sale no cargó. Se puede reintentar o seguir con la siguiente."><Boton principal onClick={() => ponFalla(falla + 1)}>Reintentar</Boton><Boton onClick={() => ponI(i + 1)}>Siguiente</Boton></Aviso>
       : id && f ? <p className="leer" style={{ marginTop: 16 }}>Esta ficha no tiene problemas. <Boton onClick={() => ponI(i + 1)}>Seguir</Boton></p>
         : !id && <p className="leer" style={{ marginTop: 16 }}>{cola.length || (mas.length && !cola.length) ? `Repaso de hoy terminado.${mas.length ? " Quedan otras fichas pendientes." : ""}` : debe.length ? "No hay preguntas para hoy." : "Los problemas que respondas en las fichas vuelven aquí a los 2, 7, 21, 60 y 120 días, con un máximo de tres por día."}</p>}
     {!id && mas.length > 0 && <div className="fila"><Boton onClick={() => pon([...cola, ...mas])}>Seguir con {mas.length === 1 ? "una más" : `${mas.length} más`}</Boton></div>}

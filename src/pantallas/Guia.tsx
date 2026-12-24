@@ -1,4 +1,5 @@
 import { guias } from "../catalogo";
+import { NoEncontrada } from "../comun/Aviso";
 import { Copiable, Html } from "../comun/piezas";
 import { useRecuerdo } from "../comun/ritmo";
 import type { Guia as GuiaT } from "../tipos";
@@ -7,7 +8,7 @@ import { alAbrir, enlaza, textoDe, type Valores } from "./textoGuia";
 
 export function Guia({ id }: { id: string }) {
   const g = guias.find((x) => x.id === id);
-  return g ? <UnaGuia g={g} /> : <div className="banda"><div className="ancho"><h1>Guía no encontrada</h1></div></div>;
+  return g ? <UnaGuia g={g} /> : <NoEncontrada titulo="Guía no encontrada" causa="Ninguna guía de trabajo tiene esta dirección." />;
 }
 
 function UnaGuia({ g }: { g: GuiaT }) {

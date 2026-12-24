@@ -139,6 +139,7 @@ try {
     await p.getByText("La prueba no incluye estas fichas").waitFor(); await foto(p.locator("#entrada"), "entrada");
   });
   await paso("el Índice avisa cuando una lista no tiene resultados", async () => { await va("/indice"); await p.getByRole("button", { name: "Capítulos" }).click(); for (const [t, k] of [["Mahalanobis", "historias"], ["zzz", ""]]) { await p.locator("input[type=search]").fill(t); await p.getByText("No hay resultados para").waitFor(); if (k) await foto(p.locator("main .ancho").first(), "indice-vacio"); } });
+  await paso("lo que no se encuentra dice por qué y ofrece Buscar", async () => { for (const r of ["ficha/zzz", "capitulo/99", "guia/zzz", "historia/zzz", "laboratorio/zzz"]) { await va(`/${r}`); await p.locator("main h1", { hasText: /no encontrad/ }).waitFor(); await p.locator("main .sin-nada p").waitFor(); await p.locator("main").getByRole("button", { name: "Buscar" }).click(); await p.locator(".buscador input").waitFor(); await p.keyboard.press("Escape"); } });
   await paso("una dirección mal escrita no deja la app en blanco", async () => { await va("/ficha/%E0%A4%A"); await p.locator("header, nav").first().waitFor(); });
   await paso("con las flechas, el resultado elegido se ve", async () => {
     await p.setViewportSize({ width: 1280, height: 560 }); await va("/"); await p.keyboard.press("Control+k"); await p.locator(".buscador input").fill("varianza"); await p.locator("#hall button").nth(6).waitFor(); for (let i = 0; i < 6; i += 1) await p.keyboard.press("ArrowDown");

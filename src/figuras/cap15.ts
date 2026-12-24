@@ -1,5 +1,5 @@
 import { fijo, media, num } from "../comun/numeros";
-import { anima, apunta, boton, C, circ, dice, el, elige, fila, filete, flecha, flechita, lin, mando, pol, quieto, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, apunta, boton, C, circ, dice, el, elige, fila, FIGURA, filete, flecha, flechita, lin, mando, pol, quieto, svg, txt, type Figura, type P2 } from "./kit";
 import { AZUL, COL, cruz, det, editor, ejes, espacio3d, hoja, id, largo, mm, menos, mv, pun, ROJO, toma, type Camara, type Matriz, type V3 } from "./espacio";
 
 const halo = { halo: "var(--escena)" };
@@ -57,7 +57,7 @@ const VISTAS: [string, Camara][] = [["Volver al inicio", { y: -0.62, p: 0.42 }],
 export const matriz: Figura = (c) => {
   const M = PRE[3][1](1);
   let para = () => {}, cual = "Inclinar";
-  const op = elige(c.raiz, PRE.map(([n]) => [n, n] as const), cual, (n) => { cual = n; para(); const f = PRE.find((p) => p[0] === n)![1]; if (quieto()) { copia(f(1)); return; } para = anima(1000, (t) => copia(f(t))); }, "Movimientos");
+  const op = elige(c.raiz, PRE.map(([n]) => [n, n] as const), cual, (n) => { cual = n; para(); const f = PRE.find((p) => p[0] === n)![1]; if (quieto()) { copia(f(1)); return; } para = anima(FIGURA, (t) => copia(f(t))); }, "Movimientos");
   const e = espacio3d(c, c.raiz, "Cubo movido por la matriz. El punteado es el de partida.", { vistas: VISTAS, centro: [0.6, 0.6, 0.45], alcance: 1.7 });
   const pie = el("div", "", "", c.raiz), ed = editor(pie, M, () => { cual = ""; para(); op.pinta(""); pinta(); }, { lim: 2, colores: COL, nombre: "Matriz de tres por tres, por columnas" }), nota = dice(c.raiz);
   const copia = (N: Matriz) => { N.forEach((r, i) => r.forEach((v, j) => (M[i][j] = v))); ed(); pinta(); };

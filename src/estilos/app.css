@@ -29,7 +29,7 @@ button{appearance:none;border:0;background:none;padding:0;cursor:pointer;text-al
 code{font:15px/1.5 var(--codigo)}
 .codigo{margin:16px 0;padding:20px 24px;background:var(--papel-2);font:15px/24px var(--codigo);white-space:pre-wrap;overflow-wrap:anywhere;border-radius:var(--radio);max-width:var(--columna)}
 .copiable{position:relative}.copiable .b{margin-top:8px}
-.b{display:inline-block;border:var(--filete) solid var(--tinta);border-radius:var(--radio);min-height:var(--toque);padding:10px 20px;background:var(--tinta);color:var(--papel);font:var(--t-control);text-align:center;transition:transform var(--m-pulsar)}
+.b{display:inline-block;border:var(--filete) solid var(--tinta);border-radius:var(--radio);min-height:var(--toque);padding:10px 20px;background:var(--tinta);color:var(--papel);font:var(--t-control);text-align:center;transition:transform var(--m-pulsar) var(--curva-entra)}
 .b.dos{background:var(--papel-2);color:var(--tinta);border-color:transparent}
 .b.dos[aria-pressed=true],.b.dos[aria-current]{background:var(--papel);border-color:var(--tinta);box-shadow:inset 0 -4px 0 var(--tinta)}
 .b.chico{min-height:44px;padding:8px 12px;font:500 14px/24px var(--interfaz)}
@@ -81,6 +81,13 @@ textarea{width:100%;min-height:120px;border:var(--filete) solid var(--linea-cont
 dialog{border:var(--filete) solid var(--tinta);border-radius:var(--radio);background:var(--papel);color:var(--tinta);padding:0;width:min(720px,calc(100vw - 32px));max-height:min(80vh,720px)}
 dialog::backdrop{background:rgba(21,23,27,.55)}
 .vista{padding:24px;width:min(480px,calc(100vw - 32px))}.vista .leer{margin:8px 0 16px}
+/* Vacío, espera y error (src/comun/Aviso.tsx) y sugerencias (src/comun/Sugerencia.tsx). */
+.ancho>.sin-nada{margin-top:16px}.sin-nada h3{margin-bottom:8px}.sin-nada>.fila{margin-top:24px}
+.espera{min-height:32px}
+.sugerencia{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;min-height:80px;margin-top:16px;padding:16px 20px;background:var(--papel-2);color:var(--tinta);border-radius:var(--radio);animation:llega var(--m-estado) var(--curva-entra)}
+.sugerencia>:first-child{flex:1 1 260px}.sugerencia b{font-weight:600}.sugerencia .b.dos{background:var(--papel);border-color:var(--tinta)}
+.sitio-sugerencia:empty{position:absolute}
+@keyframes llega{from{opacity:0;transform:translateY(8px)}}
 .pie{padding:32px var(--margen-lateral);border-top:1px solid var(--linea)}
 @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
 .b.chico{text-decoration:none}

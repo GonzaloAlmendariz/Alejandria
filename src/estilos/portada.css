@@ -11,7 +11,7 @@
 .sigue{display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;align-items:start}
 .sigue p{margin:4px 0 12px}
 @media (max-width:760px){.port{grid-template-columns:minmax(0,1fr)}.sigue{grid-template-columns:96px minmax(0,1fr)}.rot{width:36%}.rot b{font-size:17px;line-height:20px}}
-.bote{animation:bote 9s ease-in-out 1}@keyframes bote{0%{transform:translateX(-46px)}100%{transform:none}}
+.bote{animation:bote var(--m-figura) var(--curva-entra)}@keyframes bote{0%{transform:translateX(-46px)}100%{transform:none}}
 .partes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px;margin-top:32px}
 .partes h3{margin-bottom:8px}
 .caps a{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-top:1px solid var(--linea);font:400 18px/24px var(--lectura);color:inherit;text-decoration:none}

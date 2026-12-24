@@ -30,7 +30,8 @@ import { inicia } from "./avance/almacen";
 import { preparaSinInternet } from "./avance/sinInternet";
 import { Buscador } from "./buscador/Buscador";
 import { CAPITULOS, dinamicas, traeFicha, guias, historias, porId } from "./catalogo";
-import { Boton, VistaBreve } from "./comun/piezas";
+import { Aviso } from "./comun/Aviso";
+import { abreBuscador, Boton, VistaBreve } from "./comun/piezas";
 import { traeFiguras } from "./figuras";
 import { cambia, enUnRato, ponLugar } from "./comun/ritmo";
 import { Ajustes } from "./pantallas/Ajustes";
@@ -75,8 +76,9 @@ function App() {
   useLayoutEffect(ponLugar, [r]);
   useEffect(() => {
     const f = (e: KeyboardEvent) => { const escribe = (e.target as Element).matches?.("input,textarea,select"); if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !escribe)) { e.preventDefault(); ponBusca(true); } };
-    addEventListener("keydown", f);
-    return () => removeEventListener("keydown", f);
+    const abre = () => ponBusca(true);
+    addEventListener("keydown", f); addEventListener("buscar", abre);
+    return () => { removeEventListener("keydown", f); removeEventListener("buscar", abre); };
   }, []);
   const [p = "", x = ""] = r;
   const titulo = p === "ficha" ? porId.get(x)?.titulo : p === "capitulo" ? CAPITULOS[Number(x) - 1]?.titulo : p === "guia" ? guias.find((g) => g.id === x)?.titulo : p === "historia" ? historias.find((h) => h.id === x)?.titulo : p === "laboratorio" && x ? dinamicas.find((d) => d.id === x)?.titulo : MENU.find(([k]) => k === p && k)?.[1];
@@ -87,7 +89,7 @@ function App() {
       <nav className="nav" aria-label="Pantallas">{MENU.map(([k, t]) => <a key={k} href={`#/${k}`} aria-current={p === k ? "page" : undefined}>{t}</a>)}</nav>
       <button type="button" className="buscar-b" onClick={() => ponBusca(true)}>Buscar <kbd>{/Mac/.test(navigator.userAgent) ? "Cmd K" : "Ctrl K"}</kbd></button>
     </div></header>
-    <main><Red key={r.join("/")}>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={() => ponBusca(true)} />}</Red></main>
+    <main><Red key={r.join("/")}>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={abreBuscador} />}</Red></main>
     <AvisoGuardado />
     <Buscador abierto={busca} cierra={() => ponBusca(false)} /><VistaBreve />
   </>;
@@ -96,7 +98,7 @@ function App() {
 class Red extends Component<{ children: ReactNode }, { error?: Error }> {
   override state: { error?: Error } = {};
   static getDerivedStateFromError(error: Error) { return { error }; }
-  override render() { return this.state.error ? <div className="banda"><div className="ancho"><h1>Error al mostrar la página</h1><p className="leer" style={{ marginTop: 16 }}>Las demás pantallas siguen disponibles. Detalle del error: {this.state.error.message}</p><div className="fila" style={{ marginTop: 16 }}><Boton principal onClick={() => { location.hash = "#/"; location.reload(); }}>Ir a la Portada</Boton><Boton onClick={() => void sacaCopia()}>Descargar una copia del avance</Boton></div></div></div> : this.props.children; }
+  override render() { return this.state.error ? <Aviso pagina titulo="Error al mostrar la página" causa={<>Las demás pantallas siguen disponibles. Detalle del error: {this.state.error.message}</>}><Boton principal onClick={() => { location.hash = "#/"; location.reload(); }}>Ir a la Portada</Boton><Boton onClick={() => void sacaCopia()}>Descargar una copia del avance</Boton></Aviso> : this.props.children; }
 }
 
 void inicia();

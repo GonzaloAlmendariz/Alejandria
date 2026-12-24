@@ -1,5 +1,5 @@
 import { azar, fijo, media, normal, num, Phi } from "../comun/numeros";
-import { anima, boton, C, circ, dice, el, elige, fila, filete, flechita, lin, mando, pol, quebrada, quieto, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, boton, C, circ, dice, el, elige, fila, FIGURA, filete, flechita, lin, mando, pol, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 import { conNotas } from "./notas";
 import { plano } from "./plano";
 
@@ -15,7 +15,7 @@ export const maximoCurva: Figura = (c) => {
   let k = 7, t = -0.8, cam = [-0.8], para = () => {};
   const n = 10, L = (x: number) => k * x - n * Math.log(1 + Math.exp(x)), p = (x: number) => 1 / (1 + Math.exp(-x)), d = (x: number) => k - n * p(x), d2 = (x: number) => -n * p(x) * (1 - p(x));
   const s = svg(c.raiz, "Curva del logaritmo de la verosimilitud con su pendiente y la parábola del siguiente paso"), nota = dice(c.raiz), f = fila(c.raiz);
-  boton(f, "Dar un paso", () => { para(); const a = t, b = Math.max(-4, Math.min(4, t - d(t) / d2(t))); cam = [...cam, b]; para = anima(quieto() ? 1 : 600, (u) => { t = a + (b - a) * u; pinta(); }); }, true);
+  boton(f, "Dar un paso", () => { para(); const a = t, b = Math.max(-4, Math.min(4, t - d(t) / d2(t))); cam = [...cam, b]; para = anima(FIGURA, (u) => { t = a + (b - a) * u; pinta(); }); }, true);
   boton(f, "Empezar de nuevo", () => { para(); t = -0.8; cam = [t]; pinta(); });
   const g = el("div", "mandos", "", c.raiz);
   mando(g, { rotulo: "Síes, de diez", min: 1, max: 10, paso: 1, valor: k, alMover: (v) => { para(); k = v; t = -0.8; cam = [t]; pinta(); } });
@@ -125,7 +125,7 @@ export const np: Figura = (c) => {
 export const tclDemo: Figura = (c) => {
   let n = 8, j = 0, q = 0.2, para = () => {};
   const s = svg(c.raiz, "Distribución de una suma mientras sus términos se cambian por normales"), nota = dice(c.raiz), f = fila(c.raiz);
-  boton(f, "Cambiarlos uno por uno", () => { para(); para = anima(quieto() ? 1 : 2400, (t) => { j = Math.round(t * n); mj.pon(j); pinta(); }); }, true);
+  boton(f, "Cambiarlos uno por uno", () => { para(); para = anima(FIGURA, (t) => { j = Math.round(t * n); mj.pon(j); pinta(); }); }, true);
   const g = el("div", "mandos", "", c.raiz), mj = mando(g, { rotulo: "Términos ya cambiados", min: 0, max: 60, paso: 1, valor: j, alMover: (v) => { para(); j = Math.min(v, n); if (j !== v) mj.pon(j); pinta(); } });
   mando(g, { rotulo: "Términos en la suma", min: 2, max: 60, paso: 1, valor: n, alMover: (v) => { para(); n = v; if (j > n) { j = n; mj.pon(j); } pinta(); } });
   mando(g, { rotulo: "Probabilidad de sí en cada uno", min: 0.1, max: 0.5, paso: 0.1, valor: q, formato: (v) => fijo(v, 1), alMover: (v) => { q = v; pinta(); } });

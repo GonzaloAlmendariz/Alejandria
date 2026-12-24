@@ -16,7 +16,7 @@ input[type=range]::-moz-range-track{height:4px;background:currentColor}input[typ
 .vistas{grid-column:1/-1}
 @media (max-width:640px){.ciudad-marco{grid-template-columns:minmax(0,1fr) 88px;gap:8px}.ciudad-plano{width:88px}}
 .cuenta-grande{font:400 clamp(20px,2.2vw,28px)/1.5 var(--lectura);font-variant-numeric:lining-nums;align-self:center}
-.cae{animation:cae .55s cubic-bezier(.5,0,.8,.6)}@keyframes cae{from{transform:translateY(-180px)}}
+.cae{animation:cae var(--m-figura) var(--curva-entra)}@keyframes cae{from{transform:translateY(-180px)}}
 @media (max-width:860px){.dos-lados{grid-template-columns:minmax(0,1fr)}}
 .tabla-viva{overflow-x:auto}
 .tabla-viva table{border-collapse:collapse;font:500 16px/1.3 var(--interfaz);font-variant-numeric:tabular-nums;min-width:420px}

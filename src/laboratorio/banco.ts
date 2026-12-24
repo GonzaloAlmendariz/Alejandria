@@ -1,5 +1,5 @@
 import { azar, fijo, type Azar } from "../comun/numeros";
-import { anima, boton, C, circ, dice, el, fila, filete, lin, real, rec, svg, txt, type Caja } from "../figuras/kit";
+import { anima, boton, C, CAMBIO, circ, dice, el, fila, FIGURA, filete, lin, real, rec, svg, txt, type Caja } from "../figuras/kit";
 
 export type Salida = { real: number; decision?: string };
 /** Lo que recibe una dinámica: la caja de dibujo, los mandos que se congelan al apostar y cómo avisar a la página.
@@ -73,7 +73,7 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
     visto = true;
     const s = o.cuenta(l);
     habla.innerHTML = s.dice; b1.hidden = true; b2.textContent = "Repetir la simulación"; b2.classList.add("dos");
-    if (seguido) para = anima(primera ? 900 : 300, (x) => { u = x; pinta(); }); else pinta();
+    if (seguido) para = anima(primera ? FIGURA : CAMBIO, (x) => { u = x; pinta(); }); else pinta();
     if (primera) m.revela(s);
   };
   m.alSalir(() => para());

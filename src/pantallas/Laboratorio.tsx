@@ -3,6 +3,7 @@ import { anota, useAvance } from "../avance/almacen";
 import type { Seguridad } from "../avance/eventos";
 import { CAPITULOS, dinamicas, porId } from "../catalogo";
 import { lee, num } from "../comun/numeros";
+import { NoEncontrada } from "../comun/Aviso";
 import { Boton, Html, quieto, ve } from "../comun/piezas";
 import { useRecuerdo } from "../comun/ritmo";
 import { monta } from "../figuras";
@@ -39,7 +40,7 @@ type Fase = { apuesta: number; seguridad: Seguridad } | null;
 
 export function UnaDinamica({ id }: { id: string }) {
   const d = dinamicas.find((x) => x.id === id), [vuelta, pon] = useRecuerdo("vuelta", 0), { listo } = useAvance();
-  if (!d) return <div className="banda"><div className="ancho"><h1>Dinámica no encontrada</h1></div></div>;
+  if (!d) return <NoEncontrada titulo="Dinámica no encontrada" causa="Ninguna dinámica tiene esta dirección." ruta="/laboratorio" rotulo="Ir al Laboratorio" />;
   if (!listo) return null; // hasta leer el avance no se sabe si quedó una apuesta sin resultado
   return <Mesa key={vuelta} d={d} vuelta={vuelta} otra={() => { pon(vuelta + 1); scrollTo(0, 0); }} />;
 }

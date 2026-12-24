@@ -32,7 +32,9 @@ Quien lee no conoce la notación matemática. Cada sección de una ficha con una
 - `contenido/temario.txt`: las fichas, su capítulo, su clase y qué necesitan. Única fuente del título y del orden.
 - `contenido/fichas/<id>.md`, `contenido/capitulos/NN.md`, `contenido/guias/<id>.md`, `contenido/historias/<id>.md`, `contenido/laboratorio/<id>.md`. El formato está en `docs/formato.md`.
 - `contenido/lohr.yml`: todas las citas. Gonzalo no recuerda qué edición tiene, así que se cita la 3.ª. Para otra, se cambia solo ese archivo.
-- `src/estilos/app.css` dice cómo se ve cada pieza y `src/estilos/maqueta.css`, dónde va: borde común, tres zonas y cortes por ancho. `src/pantallas/reparto.ts` decide qué sube junto a una figura alta.
+- `src/estilos/app.css` dice cómo se ve cada pieza común y `src/estilos/maqueta.css`, dónde va: borde común, tres zonas y cortes por ancho. Lo de una sola pantalla va en su archivo (`ficha.css`, `portada.css`, `repaso.css`), que se carga después. El orden está en `src/main.tsx`. `src/pantallas/reparto.ts` decide qué sube junto a una figura alta.
+- `src/pantallas/`: un archivo por pantalla.
+- Reglas comunes, explicadas en `contenido/diseno.md`. `src/comun/tiempos.ts` tiene los cuatro tiempos del movimiento, `src/comun/Aviso.tsx` lo vacío, la espera y el error, y `src/comun/Sugerencia.tsx` toda sugerencia. No se hacen otras por pantalla.
 - `src/figuras/capNN.ts`: las figuras de cada capítulo, con las piezas de `kit.ts`.
 - `src/laboratorio/`: las dinámicas. `cuentas.ts` tiene las simulaciones sin pantalla, `banco.ts` la figura común y `juegos.ts` cada dinámica. El valor real no se dibuja antes de la apuesta.
 - `electron/ipad.cjs`: el acceso desde el iPad por Tailscale. Escucha solo en 127.0.0.1 y atiende solo a la cuenta dueña; nunca se usa Funnel. `scripts/sw.js` guarda la app para abrirla sin internet.

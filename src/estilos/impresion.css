@@ -1,5 +1,5 @@
 /* Papel. Va después de todas las pantallas, porque las corrige. */
-@media print{.cab,.salta,.modo,.escena,.ayudas,.resp,.notas,.fila,.migas,.calc,.copiable .b,.pro .b:not(.opciones .b),.b:not(.dos),#s-uso section:has(.notas){display:none!important}
+@media print{.cab,.salta,.modo,.escena,.ayudas,.resp,.notas,.fila,.migas,.calc,.copiable .b,.sugerencia,.pro .b:not(.opciones .b),.b:not(.dos),#s-uso section:has(.notas){display:none!important}
 :root{color-scheme:light;--t-lectura:400 16px/25px var(--lectura);--t-entrada:400 21px/28px var(--lectura);--t-h3:500 21px/26px var(--lectura);--t-h2:500 28px/32px var(--lectura);--t-h1:500 40px/44px var(--lectura)}
 body{padding:0;font-size:12pt}/* Safari mide los cortes de pantalla con la ventana y no con la hoja: aquí se dice el orden del papel sin depender de ellos. */
 .fic,.paso,.paso aside,.cuatro,.sec,.tres,.cap-ab .ancho,.lamina .ancho,.item,.item.libro{display:block}.tres>div+div{margin-top:16px}.lado+.lado{margin-top:12px}

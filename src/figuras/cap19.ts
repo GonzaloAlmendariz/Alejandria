@@ -1,6 +1,6 @@
 import { azar, fijo, normal, num } from "../comun/numeros";
 import { propios as propiosDe } from "../comun/algebra";
-import { anima, boton, C, circ, dice, el, elige, fila, filete, flecha, lin, mando, pol, quebrada, quieto, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, boton, C, circ, dice, el, elige, fila, FIGURA, filete, flecha, lin, mando, pol, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 import { espacio3d, pun, type V3 } from "./espacio";
 import { conNotas, encima } from "./notas";
 
@@ -13,7 +13,7 @@ export const propios: Figura = (c) => {
   const s = svg(c.raiz, "Nube de encuestados con una aguja azul y la flecha que sale de la matriz", "corta"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), f = fila(c.raiz);
   const m = mando(g, { rotulo: "Dirección de la aguja", min: 0, max: 180, paso: 1, valor: t, formato: (v) => `${v}°`, alMover: (v) => { para(); t = v; pinta(); } });
   mando(g, { rotulo: "Covarianza", min: -4, max: 4, paso: 0.5, valor: k, formato: num, alMover: (v) => { k = v; pinta(); } });
-  const va = (a: number) => { para(); const de = t; para = anima(700, (u) => { t = Math.round(de + (a - de) * u); m.pon(t); pinta(); }); };
+  const va = (a: number) => { para(); const de = t; para = anima(FIGURA, (u) => { t = Math.round(de + (a - de) * u); m.pon(t); pinta(); }); };
   boton(f, "Ir a la mayor varianza", () => va(k < 0 ? 135 : 45), true); boton(f, "Ir a la menor", () => va(k < 0 ? 45 : 135));
   const pinta = () => {
     const W = s.ancho(), H = 390, h = 300, u = Math.min(W / 13, 29), O: P2 = [W / 2, 152], P = (x: number, y: number): P2 => [O[0] + x * u, O[1] - y * u], a = (t * Math.PI) / 180, v: P2 = [Math.cos(a), Math.sin(a)], S = (p: P2): P2 => [5 * p[0] + k * p[1], k * p[0] + 5 * p[1]], q = S(v), va = v[0] * q[0] + v[1] * q[1];
@@ -31,7 +31,7 @@ export const propios: Figura = (c) => {
 export const componentes: Figura = (c) => {
   let ro = 0.5, m = 3, u = 0, para = () => {};
   const r = azar(7), Z = [...Array(110)].map(() => [normal(r), normal(r), normal(r)] as V3);
-  elige(c.raiz, [[3, "Las tres"], [2, "Dos componentes"], [1, "Uno solo"]] as const, 3, (v) => { para(); const de = u; m = v; para = anima(quieto() ? 1 : 900, (t) => { u = de + ((v === 3 ? 0 : 1) - de) * t; pinta(); }) });
+  elige(c.raiz, [[3, "Las tres"], [2, "Dos componentes"], [1, "Uno solo"]] as const, 3, (v) => { para(); const de = u; m = v; para = anima(FIGURA, (t) => { u = de + ((v === 3 ? 0 : 1) - de) * t; pinta(); }) });
   const e = espacio3d(c, c.raiz, "Nube de hogares en tres preguntas, con sus componentes.", { vistas: [["Volver al inicio", { y: -0.6, p: 0.35 }], ["Desde la primera dirección", { y: 0.785, p: 0.61 }]], centro: [0, 0, 0], alcance: 3, H: 420 }), nota = dice(c.raiz);
   mando(c.raiz, { rotulo: "Correlación entre las preguntas", min: 0, max: 0.9, paso: 0.1, valor: ro, formato: (v) => num(v, 1), alMover: (v) => { ro = v; pinta(); } });
   const pinta = () => {
@@ -58,7 +58,7 @@ export const componentes: Figura = (c) => {
 export const espectral: Figura = (c) => {
   let k = 1, u = 3, para = () => {};
   const s = svg(c.raiz, "Un círculo que se convierte en elipse en tres pasos", "corta"), nota = dice(c.raiz), f = fila(c.raiz);
-  const ir = (a: number) => { para(); const de = u, h = Math.abs(a - de); if (h < 0.01) return; para = anima(quieto() ? 1 : 700 * h, (t) => { u = de + (a - de) * t; pinta(); }); };
+  const ir = (a: number) => { para(); const de = u, h = Math.abs(a - de); if (h < 0.01) return; para = anima(FIGURA, (t) => { u = de + (a - de) * t; pinta(); }); };
   boton(f, "Los tres pasos", () => { u = 0; ir(3); }, true); ["Gira", "Estira", "Gira de vuelta"].forEach((n, i) => boton(f, n, () => ir(i + 1))); boton(f, "Empezar de nuevo", () => ir(0));
   mando(c.raiz, { rotulo: "Covarianza", min: -1.5, max: 1.5, paso: 0.25, valor: k, formato: num, alMover: (v) => { k = v; pinta(); } });
   const pinta = () => {
