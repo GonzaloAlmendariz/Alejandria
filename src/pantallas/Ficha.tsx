@@ -11,6 +11,8 @@ import type { Ficha as F, Seccion } from "../tipos";
 import { CUENTAS } from "../comun/cuentas";
 import { Calculadora } from "./Calculadora";
 import { CodigoR } from "./CodigoR";
+import { FRASES } from "../comun/frases";
+import { FraseViva } from "./FraseViva";
 import { Estudiar } from "./Estudiar";
 import { Notas } from "./Notas";
 import { useReparto } from "./reparto";
@@ -59,6 +61,7 @@ export function Ficha({ id }: { id: string }) {
     </Entrada>
     <nav className="salta" aria-label="Partes de la ficha"><div className="fila">{f.secciones.filter((x) => ATAJOS[x.tipo]).map((x) => <Boton key={x.tipo} className="chico" onClick={() => baja(`s-${x.tipo}`)}>{ATAJOS[x.tipo]}</Boton>)}<Boton className="chico" onClick={() => baja("s-uso")}>Uso</Boton></div></nav>
     {teoria.map((x, i) => <UnaSeccion key={i} s={x} f={f} />)}
+    {f.calculadora && FRASES[f.calculadora] && <FraseViva key={id} cual={f.calculadora} />}
     {s("problemas") && <UnaSeccion s={s("problemas")!} f={f} />}
     {grupo && <MismoCaso key={grupo.id} g={grupo} id={id} />}
     {veces > 0 && <SeccionSiguiente key={id} id={id} />}
