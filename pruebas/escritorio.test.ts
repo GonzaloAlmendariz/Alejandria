@@ -6,12 +6,13 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { reabre } from "../src/comun/reapertura";
 
-const pide = createRequire(import.meta.url), { creaInicio } = pide("../electron/inicio.cjs"), { lugarDeVentana } = pide("../electron/ventana.cjs");
+const pide = createRequire(import.meta.url), { creaInicio } = pide("../electron/inicio.cjs"), { lugarDeVentana, mitadDerecha } = pide("../electron/ventana.cjs");
 
 describe("tamaño de la ventana", () => {
   const mac = { x: 0, y: 25, width: 1440, height: 875 }, otra = { x: 1440, y: 0, width: 2560, height: 1440 };
   it("conserva el tamaño y el lugar", () => expect(lugarDeVentana({ x: 1600, y: 80, width: 1200, height: 900 }, [mac, otra])).toEqual({ x: 1600, y: 80, width: 1200, height: 900 }));
   it("vuelve a la vista si falta la pantalla donde estaba", () => expect(lugarDeVentana({ x: 1600, y: 80, width: 2000, height: 1300 }, [mac])).toEqual({ width: 1440, height: 875 }));
+  it("una ficha en otra ventana ocupa la mitad derecha, sin quedar angosta", () => { expect(mitadDerecha(otra)).toEqual({ x: 2720, y: 0, width: 1280, height: 1440 }); expect(mitadDerecha(mac, 1)).toEqual({ x: 720, y: 53, width: 720, height: 847 }); expect(mitadDerecha({ ...mac, width: 1000 }).width).toBe(720); });
   it("usa el tamaño de siempre si no hay nada guardado o está dañado", () => { for (const g of [undefined, null, {}, { width: "a" }]) expect(lugarDeVentana(g, [mac])).toEqual({ width: 1440, height: 932 }); });
 });
 

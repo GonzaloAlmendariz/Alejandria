@@ -19,6 +19,14 @@ for (const x of fs.readdirSync(datos)) if (x !== "avance") fs.rmSync(path.join(d
 await p.evaluate(() => { location.hash = "/ficha/error-estandar"; });
 await p.getByText("Desde el escritorio").waitFor({ timeout: 8000 });
 assert(fs.readdirSync(carpeta).length === 1);
+// Una ficha en otra ventana: se abre una sola vez, lo escrito en una llega a la otra y cerrarla no cierra la app.
+const abreOtra = () => p.locator("section", { has: p.getByRole("heading", { name: "Conceptos parecidos" }) }).getByRole("button", { name: /en otra ventana$/ }).first().click();
+const [q] = await Promise.all([a.waitForEvent("window"), abreOtra()]); await q.locator("[data-ficha]").waitFor(); const cual = await q.locator("[data-ficha]").getAttribute("data-ficha");
+assert(new URL(q.url()).search === "?otra" && cual !== "error-estandar"); if (process.argv[2]) await q.screenshot({ path: process.argv[2].replace(".png", "-otra.png") });
+await abreOtra(); await p.waitForTimeout(600); assert.equal(a.windows().length, 2, "la misma ficha se abrió dos veces");
+await p.evaluate((x) => { location.hash = `/ficha/${x}`; }, cual); await p.locator(`[data-ficha=${cual}]`).waitFor(); await q.locator(".notas textarea").fill("Desde la otra ventana"); await q.getByText("Guardar la nota").click();
+await p.locator(".notas li", { hasText: "Desde la otra ventana" }).waitFor({ timeout: 5000 }); await p.locator(".notas textarea").fill("Desde la principal"); await p.getByText("Guardar la nota").click(); await q.locator(".notas li", { hasText: "Desde la principal" }).waitFor({ timeout: 5000 });
+await q.close(); await p.getByText("Desde la principal").waitFor(); console.log("1b. Dos ventanas comparten las notas y la misma ficha no se abre dos veces");
 await a.close();
 console.log("1. La nota volvió después de borrar los datos de la ventana");
 
