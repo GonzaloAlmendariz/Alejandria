@@ -245,7 +245,7 @@ Cada casa entra con probabilidad $\tfrac12$. Dos entran juntas con $\tfrac12\cdo
 ## Cuándo no vale
 - **Con cuotas,** el encuestador elige a quién acercarse. No hay una probabilidad conocida, y ponerle una es un supuesto.
 - **Si la lista está incompleta,** quienes faltan tienen probabilidad cero.
-- **Si no todos responden,** la probabilidad de tener su dato es menor que $\pi_i$, y no la conoces. Se estima: [[no-responde|quién no responde]].
+- **Si no todos responden,** la probabilidad de tener su dato es menor que $\pi_i$, y no la conoces. Se estima: [[no-responde|sesgo por falta de respuesta]].
 
 :::anota
 $$P(\text{tener su dato})=\n{1}{\pi_i}\cdot\n{2}{P(\text{responde})}$$

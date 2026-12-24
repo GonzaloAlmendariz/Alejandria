@@ -3,7 +3,7 @@ en: instrumental variables, two-stage least squares, exclusion restriction
 simbolos: [Z, IV, 2SLS]
 alias: [variables instrumentales, instrumento, instrumental variables, mc2e, mínimos cuadrados en dos etapas, two stage least squares, 2sls, exclusión, restricción de exclusión, relevancia, estimador de wald, endogeneidad, primera etapa, forma reducida]
 preguntas: ["¿Qué es una variable instrumental?", "¿Cómo sé si un instrumento es válido?"]
-respuesta: "Es algo que cambia la participación y que solo influye en el resultado por esa vía. El efecto es el cambio en el resultado dividido entre el cambio en la participación."
+respuesta: "Un instrumento cambia la participación y solo influye en el resultado por esa vía. El efecto es el cambio en el resultado dividido entre el cambio en la participación."
 formula: |
   $$\hat\beta_{IV}=\frac{\n{1}{\operatorname{Cov}(Z,Y)}}{\n{2}{\operatorname{Cov}(Z,D)}}$$
   1 arriba | cuánto cambió el resultado
