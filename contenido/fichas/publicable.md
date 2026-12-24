@@ -1,7 +1,7 @@
 ---
 en: publication standards, relative standard error
 simbolos: [CV, RSE]
-alias: [coeficiente de variación, CV, cve, error relativo, dato referencial, referencial, publicable, fiable, relative standard error, tamaño mínimo para publicar, supresión]
+alias: [coeficiente de variación, CV, cve, error relativo, dato referencial, referencial, publicable, fiable, relative standard error, tamaño mínimo para publicar, supresión, mínimo de casos]
 preguntas: ["¿Con cuántos casos puedo publicar un porcentaje?", "¿Qué quiere decir que un dato es referencial?", "¿Qué coeficiente de variación es aceptable?"]
 respuesta: "Un dato se publica cuando su error es chico comparado con el propio dato, y viene de suficientes casos y suficientes lugares."
 formula: |
