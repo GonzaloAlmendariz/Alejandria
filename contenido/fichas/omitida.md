@@ -29,6 +29,15 @@ Con las cuatro casas de [[residuos|la ficha anterior]].
 - $b_{\text{corta}}$ | **Corta.** El coeficiente de $x$ cuando $z$ falta. | $2$
 - $\hat\delta$ | **Cuánto cambia $z$ cuando $x$ sube en 1.** Es la pendiente de $z$ sobre $x$. | $0.125$
 - $\hat\gamma\hat\delta$ | **El sesgo por omitir $z$.** | $1$
+- $x,\;y,\;z$ | **Estudios, gasto y zona.** $z$ es la variable que falta en la corta. | $z$: 0 periferia, 1 centro
+- $\beta,\;\gamma$ | **Los valores del modelo,** los que se quieren saber. Con sombrero son los calculados con los datos. |
+- $\varepsilon$ | **Lo que el modelo no explica.** En promedio es cero. |
+- $P(w)$ | **La pendiente de una columna $w$ sobre $x$.** En esta ficha $P$ no es una probabilidad. | $P(z)=0.125$
+
+### Símbolos de fichas anteriores
+- $u_i=x_i-\bar x$ | **La distancia de $x_i$ a su promedio.** | $-4,0,0,4$
+- $e,\;e'$ | **Los residuos** de la larga y de la corta. |
+- $\hat\alpha,\;a$ | **El punto de partida** de la larga y de la corta. |
 
 ## Definición y supuestos
 :::boceto caminos 1
@@ -77,6 +86,9 @@ Es una suma con pesos fijos. Entonces $P(cw+dw')=cP(w)+dP(w')$.
 :::usa recta
 $b=\sum u_iy_i/\sum u_i^2$.
 :::
+:::cuenta Las cuatro casas
+Los pesos $u_i/32$ son $-\tfrac18$, 0, 0 y $\tfrac18$. La pendiente del gasto es $\tfrac{32-16}8=2$.
+:::
 ### 2. Cuatro pendientes
 - $P(1)=0$, porque $\sum u_i=0$.
 - $P(x)=1$, porque $\sum u_ix_i=\sum u_i^2$.
@@ -84,6 +96,9 @@ $b=\sum u_iy_i/\sum u_i^2$.
 - $P(e)=0$. Los residuos de la larga suman cero con los unos y con $x$.
 :::usa residuos
 Paso 1: $\sum e_iw_i=0$ para cada variable incluida.
+:::
+:::cuenta Con los mismos pesos
+$P(1)=\tfrac{1-1}8=0$, $P(x)=\tfrac{14-6}8=1$ y $P(z)=\tfrac{1-0}8=0.125$.
 :::
 ### 3. Pendiente de la regresión larga
 La corta es $P(y)$, y $y$ es la suma de la larga:
@@ -109,6 +124,9 @@ $$b_{\text{corta}}=\beta+\gamma\hat\delta+\n{1}{P(\varepsilon)}$$
 Con $x$ y $z$ dados, $P(\varepsilon)$ es una suma con pesos fijos de cosas con promedio cero. **Queda probado (b).** (c) es el signo de un producto.
 :::usa esperanza
 Las constantes salen y la esperanza de una suma es la suma.
+:::
+:::cuenta Una muestra cualquiera
+Con $\beta=1$ y $\gamma=8$, si los errores de A y de D son 1 y $-3$, $P(\varepsilon)=\tfrac{-3-1}8=-0.5$ y la corta da 1.5. En el promedio de muchas muestras da 2.
 :::
 :::nota Efecto del tamaño de la muestra
 $\gamma\hat\delta$ no se achica con $n$. Con más entrevistas, el intervalo se angosta alrededor de un valor equivocado.

@@ -26,6 +26,13 @@ confunde:
 - $n_h$ | **Entrevistas:** lo que se decide. | 60 y 60
 - $B$ | **Presupuesto.** | 3000
 - $\lambda$ | **El multiplicador:** cuánto baja la varianza con un sol más. | 0.0002
+- $h$ | **La zona.** | Centro o Periferia
+- $K$ | **Un nombre corto** para $\sum_hW_hS_h\sqrt{c_h}$. | 42.16
+- $V$ | **La varianza del promedio,** lo que se quiere achicar. |
+- $L$ | **El lagrangiano:** la varianza más el multiplicador por lo que te pasas del presupuesto. |
+
+### Símbolos de fichas anteriores
+- $N_h,\;N$ | **Cuántas personas hay** en la zona y en total. |
 
 La letra chica de abajo dice de qué zona hablas:
 :::anota
@@ -90,6 +97,9 @@ Quita un sol de la zona 1 y ponlo en la 2. Son $1/c_1$ entrevistas menos y $1/c_
 :::usa minimo
 Si hubiera pendiente en alguna dirección permitida, no sería el mínimo.
 :::
+:::cuenta 60 y 60 entrevistas
+Centro: $\dfrac{2.667^2}{60^2\cdot10}=0.0002$. Periferia: $\dfrac{5.333^2}{60^2\cdot40}=0.0002$. Mover un sol no mejora nada.
+:::
 :::nota Versión con gradientes
 Es lo mismo que decir que el gradiente de $V$ y el del costo están en la misma recta. En el mapa, la recta del presupuesto toca una curva de nivel sin cruzarla.
 :::
@@ -117,8 +127,14 @@ Entonces $V\ge K^2/B$, y el reparto de (b) lo alcanza. **Queda probado (b).**
 :::usa punto
 Un producto punto no pasa del producto de los largos, porque el coseno no pasa de 1.
 :::
+:::cuenta Otro reparto de 3000 soles
+Con 100 y 50, la varianza es $0.071+0.569=0.640$. Con 60 y 60 es $0.119+0.474=0.593$, igual que $42.16^2/3000$.
+:::
 ### 4. Derivada respecto del presupuesto
 La derivada de $K^2/B$ respecto de $B$ es $-K^2/B^2=-\lambda$. Un sol más baja la varianza en $\lambda$. **Queda probado (c).**
+:::cuenta Presupuesto de 3001
+Con 3000 la varianza mínima es 0.59259, y con 3001, 0.59240. Baja 0.0002.
+:::
 
 ## Un ejemplo resuelto
 Centro tiene 600 hogares parecidos entre sí, con desviación de 4. Periferia tiene 300 muy distintos entre sí, con desviación de 16. La varianza es:

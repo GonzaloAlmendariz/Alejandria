@@ -46,7 +46,7 @@ try {
   console.log("1. Otra cuenta de la red, o alguien directo al puerto, no entra");
 
   await ficha(m); await nota(m, "Escrita en la Mac");
-  await p.goto(url); await ficha(p); await p.getByText("Escrita en la Mac").waitFor();
+  assert.equal((await p.goto(url)).headers()["content-encoding"], "gzip"); await ficha(p); await p.getByText("Escrita en la Mac").waitFor();
   await nota(p, "Escrita en el iPad"); await m.getByText("Escrita en el iPad").waitFor();
   console.log("2. Lo de la Mac aparece en el iPad, y lo del iPad en la ventana abierta de la Mac");
 
@@ -67,7 +67,7 @@ try {
   await vuelve(p); await ficha(p); await p.getByText("Mientras tanto en la Mac").waitFor(); await m.getByText("Sin internet").waitFor();
   console.log("4. Al volver se juntan los dos, aunque la primera respuesta se pierda en el camino");
 
-  await mac.close(); await nota(p, "Con Alejandría cerrada en la Mac"); await p.getByText("La Mac no responde").waitFor();
+  await mac.close(); await nota(p, "Con Alejandría cerrada en la Mac"); await p.getByText("Alejandría está cerrada en la Mac").waitFor();
   [mac, m] = await abreMac(); await hasta(() => fetch(`http://127.0.0.1:${PUERTO}/`).then(() => true, () => false), "el servidor vuelve"); await vuelve(p);
   await hasta(() => lineas().some((e) => e.texto === "Con Alejandría cerrada en la Mac"), "se copia al volver");
   await ficha(m); await m.getByText("Con Alejandría cerrada en la Mac").waitFor();

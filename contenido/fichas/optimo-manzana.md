@@ -21,10 +21,15 @@ confunde:
 ## Notación
 - $c_1$ | **Llegar a una manzana.** | 90 soles
 - $c_2$ | **Hacer una entrevista** estando ahí. | 10 soles
-- $b$ | **Encuestas por manzana.** | 9
+- $b$ | **Entrevistas por manzana.** | 9
 - $\rho$ | **Cuánto se parecen los vecinos,** la correlación intraclase. | 0.10
 - $\text{deff}$ | **Efecto de diseño,** $1+(b-1)\rho$. | 1.8
 - $g(b)$ | **Soles por entrevista efectiva.** | 36
+- $b^*$ | **El número óptimo por manzana.** | 9
+- $c$ | **Cuántas manzanas se visitan.** Se cancela en la cuenta. | 50
+- $A,\;B$ | **Dos nombres cortos:** $A=c_1(1-\rho)$ y $B=c_2\rho$. | 81 y 1
+- $K$ | **La parte del costo que no depende de $b$.** | 18
+- $k$ | **Cuántas veces el óptimo** usas. | 1.67
 
 :::anota
 $$\text{deff}=\n{1}{1}+\n{2}{(b-1)}\,\n{3}{\rho}$$
@@ -85,10 +90,16 @@ Reemplaza $A$ y $B$. **Queda probado (a).**
 :::usa reglas
 La derivada de $1/b$ es $-1/b^2$.
 :::
+:::cuenta Con $A=81$ y $B=1$
+$b^*=\sqrt{81/1}=9$. En 9, la pendiente es $-\tfrac{81}{81}+1=0$.
+:::
 ### 3. Comprobación del mínimo
 $g''(b)=2A/b^3>0$. La pendiente crece siempre y cruza el cero una sola vez. **Queda probado (b).**
 :::usa minimo
 Con segunda derivada positiva, basta la pendiente cero.
+:::
+:::cuenta A los dos lados de 9
+En $b=8$ la pendiente es $-\tfrac{81}{64}+1=-0.27$. En $b=10$ es $-\tfrac{81}{100}+1=0.19$.
 :::
 ### 4. Costo fuera del óptimo
 En $b^*$ los dos sumandos son iguales: $A/b^*=Bb^*=\sqrt{AB}$. Con $k$ veces más entrevistas:

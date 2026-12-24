@@ -36,6 +36,12 @@ $$\n{1}{\bar y}_{\n{2}{\mathcal R}}$$
 - $\sigma$ | **La desviación de $y$ en la población,** entre $N$. | $2.24$
 - $\rho$ | **La correlación entre participar y responder,** en la población. | $0.89$
 - $n_{\text{ef}}$ | **Cuántas personas sorteadas darían un error así.** |
+- $y$ | **Lo que preguntas.** | $2,4,6,8$
+
+### Símbolos de fichas anteriores
+- $n,\;N$ | **Cuántos participan y cuántos hay en total.** | $2$ y $4$
+- $S^2$ | **La varianza de $y$ en la población,** entre $N-1$. |
+- $X,\;Y$ | **Dos variables cualesquiera,** en la regla de la covarianza. |
 
 ## Definición y supuestos
 No se supone casi nada. $R$ y $y$ son dos columnas de números en toda la población, y una muestra cualquiera, sorteada o no, es una columna $R$. Solo hace falta que $0<n<N$ y que $y$ no sea constante.
@@ -82,6 +88,9 @@ $$\operatorname{Cov}(R,y)=\n{1}{f\,\bar y_{\mathcal R}}-\n{2}{f\,\bar y_{\mathca
 :::usa covarianza
 $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$.
 :::
+:::cuenta Contestan C y D
+El promedio de $R_iy_i$ es $\tfrac{0+0+6+8}4=3.5$. Le restas $\tfrac12\cdot5=2.5$ y queda 1. Es lo mismo que $\tfrac12(7-5)$.
+:::
 ### 2. De covarianza a correlación
 Una covarianza es la correlación por las dos desviaciones:
 :::anota
@@ -106,6 +115,9 @@ $$E(\rho^2)\cdot\n{1}{\frac{1-f}f\,\sigma^2}=\n{1}{\frac{1-f}f\,\sigma^2}\cdot\n
 :::usa error-estandar
 La varianza del promedio con sorteo simple.
 :::
+:::cuenta Las seis muestras de dos casas
+Los errores son $-2,-1,0,0,1$ y $2$. Divididos entre $1\cdot2.236$ y elevados al cuadrado: 0.8, 0.2, 0, 0, 0.2 y 0.8. El promedio es $\tfrac13$, igual que $\tfrac1{N-1}$.
+:::
 :::nota Valor de $\rho$ en un país
 Con 25 millones de personas, el sorteo deja un $\rho$ de alrededor de 0.0002. Es muy difícil que una muestra de voluntarios llegue a un valor tan bajo.
 :::
@@ -118,6 +130,9 @@ $$\n{1}{\frac{\sigma^2}{n_{\text{ef}}}}=\n{2}{\rho^2\,\frac{1-f}f\,\sigma^2}$$
 :::
 
 Despeja $n_{\text{ef}}$. **Queda probado (c),** con la aproximación de que $n_{\text{ef}}$ es chico comparado con $N$.
+:::cuenta 10 000 respuestas
+Con $\sigma=50$ y un error de 12.5 puntos: $n_{\text{ef}}=50^2/12.5^2=16$ entrevistas sorteadas.
+:::
 
 ## Un ejemplo resuelto
 Un porcentaje cercano a 50 tiene $\sigma=50$ puntos. La población es de 25 millones. Con 10 000 respuestas y $\rho=0.005$:

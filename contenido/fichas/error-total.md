@@ -35,6 +35,11 @@ $$\n{1}{\hat\theta}_{\n{2}{3}}$$
 - $\hat\theta_5$ | **El resultado final,** ya ponderado. | $57$
 - $e_k$ | **Cada paso:** la diferencia entre un valor y el anterior. | $2,-1,-4,-3,3$
 - $m,\;\rho_e$ | **Entrevistas por encuestador** y correlación entre las respuestas que recoge uno mismo. |
+- $k$ | **El número del paso,** de 1 a 5. | $3$: quién contestó
+
+### Símbolos de fichas anteriores
+- $\bar y,\;n$ | **El promedio de las respuestas y cuántas son.** |
+- $\sigma^2$ | **La varianza de las respuestas** de una persona a otra. |
 
 ## Definición y supuestos
 El error de una encuesta nace en cinco lugares:
@@ -101,6 +106,9 @@ $$\text{ECM}=\n{1}{\Bigl(E\sum_ke_k\Bigr)^2}+\n{2}{V\Bigl(\sum_ke_k\Bigr)}$$
 :::usa sesgo-varianza
 $\text{ECM}=V+\operatorname{sesgo}^2$.
 :::
+:::cuenta Dos sesgos y el azar
+Con sesgos de 3 y 2 puntos y un error estándar de 1.5: $(3+2)^2+1.5^2=27.25$. La raíz es 5.22 puntos.
+:::
 :::nota Los sesgos se pueden compensar
 Uno de 4 y otro de −4 dan cero. Si arreglas solo uno, tu resultado empeora. Por eso hay que mirar todos antes de tocar uno.
 :::
@@ -108,6 +116,9 @@ Uno de 4 y otro de −4 dan cero. Si arreglas solo uno, tu resultado empeora. Po
 Dos respuestas recogidas por la misma persona tienen correlación $\rho_e$, por el tono, la manera de repreguntar o lo que inspira. Es la misma situación de los vecinos de una manzana, con $m$ en lugar de $b$. **Queda probado (c).**
 :::usa deff
 $1+(b-1)\rho$ sale de contar las parejas que se parecen.
+:::
+:::cuenta 40 entrevistas por persona
+Con $\rho_e=0.03$: $1+39\cdot0.03=2.17$. Las 2000 entrevistas equivalen a $2000/2.17=922$.
 :::
 
 ## Un ejemplo resuelto

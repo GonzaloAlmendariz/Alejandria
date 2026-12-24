@@ -32,6 +32,16 @@ $$\n{1}{\bar x}_{\n{2}{w}}$$
 - $B$ | **La pendiente censal.** La que saldría con toda la población. | $2.0$
 - $N_g,\;\beta_g$ | **Tamaño y pendiente de la zona $g$.** | $800,200$ y $1,3$
 - $V_g$ | **La varianza de $x$ dentro de la zona.** | $1$ y $4$
+- $x,\;y$ | **La variable que explica y el resultado.** |
+- $q_i$ | **Cualquier dato de la persona $i$.** Sirve para decir que los pesos expanden bien todo. |
+- $g$ | **La zona.** | norte y sur
+
+### Símbolos de fichas anteriores
+- $\mathcal S,\;\mathcal U$ | **La muestra y la población.** |
+- $\bar x_{\mathcal U}$ | **El promedio de $x$ en la población.** |
+- $\tilde x_i$ | **La distancia de $x_i$ al promedio de su zona.** |
+- $\varepsilon_i$ | **Lo que el modelo no explica** en la persona $i$. |
+- $a,\;b$ | **La altura y la pendiente** de una recta cualquiera. |
 
 ## Definición y supuestos
 La recta ponderada es la que hace más chica esta suma:
@@ -87,6 +97,9 @@ $$\n{1}{\sum w_ix_iy_i}-\frac{\n{2}{\sum w_ix_i\sum w_iy_i}}{\n{3}{\sum w_i}}$$
 Y abajo, lo mismo con $x$ en vez de $y$. Son totales ponderados. Cada uno estima sin sesgo su total en la población, y con esos totales se arma $B$. **Queda probado (a).** Como hay un cociente, es insesgado solo de forma aproximada, igual que el promedio ponderado.
 :::usa peso
 Cada persona cuenta por $w_i$, y las sumas estiman totales.
+:::
+:::cuenta Tres personas
+Pesos 1, 1 y 2, $x$ de 0, 1 y 1, e $y$ de 1, 3 y 5. Arriba: $13-\tfrac{3\cdot14}4=2.5$. Abajo: $3-\tfrac{3^2}4=0.75$. La pendiente es 3.33.
 :::
 ### 2. Mezcla de zonas
 Controlar por zona es restar a cada quien el promedio de la suya. Dentro de la zona $g$,

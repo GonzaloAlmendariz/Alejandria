@@ -26,6 +26,13 @@ confunde:
 - $\int$ | **Una S alargada, de suma.** |
 - $dx$ | **El ancho,** cuando los tramos se hacen muy finos. |
 - $F$ | **Una función cuya derivada es $f$.** Se llama antiderivada. | $6x^2-x^3$
+- $S_n$ | **La suma con $n$ tramos.** Al crecer $n$ se acerca a la integral. |
+- $x_{i-1},\;x_i$ | **Dónde empieza y dónde termina el tramo $i$.** |
+- $u,\;v$ | **Dos números fijos** que multiplican a dos funciones. |
+- $g(x)$ | **Otra función,** para la suma de dos. |
+
+### Símbolos de fichas anteriores
+- $M$ | **Un número que la pendiente de $f$ no pasa.** |
 
 ## Definición y supuestos
 Corta la jornada en $n$ tramos iguales. Toma el ritmo al comienzo de cada uno, multiplica por lo que dura y suma:
@@ -80,6 +87,9 @@ $$\n{1}{F(x_i)-F(x_{i-1})}=\n{2}{f(x_{i-1})\,\Delta x}+\n{3}{\text{resto}_i}$$
 :::usa taylor
 La segunda derivada de $F$ es la derivada de $f$, que no pasa de $M$.
 :::
+:::cuenta Entre la hora 1 y la 1.5
+Se hacen $F(1.5)-F(1)=5.125$ entrevistas. Con el ritmo del comienzo salen $9\cdot0.5=4.5$. El resto es 0.625.
+:::
 ### 2. Suma de los tramos
 A la izquierda, todo lo del medio se cancela y queda $F(b)-F(a)$. A la derecha queda $S_n$ más los restos:
 :::anota
@@ -90,6 +100,9 @@ $$\n{1}{F(b)-F(a)}=\n{2}{S_n}+\n{3}{\sum\text{resto}_i}$$
 :::
 :::usa altura
 Sumar los cambios de cada tramo da el cambio total.
+:::
+:::cuenta Cuatro tramos de una hora
+Los ritmos son 0, 9, 12 y 9: $S_4=30$. Los restos suman 2, y $30+2=32$.
 :::
 ### 3. Límite de los restos
 Son $n$ restos, y cada uno mide como máximo $\tfrac12M\bigl(\tfrac{b-a}n\bigr)^2$. Juntos, como máximo $\tfrac{M(b-a)^2}{2n}$. Al crecer $n$, eso va a cero. Entonces $S_n$ se acerca a $F(b)-F(a)$, y esa distancia es la cota. **Quedan probados (a) y (b).**
@@ -104,6 +117,9 @@ $$F(4)-F(0)=\n{1}{96}-\n{2}{64}-\n{3}{0}=32$$
 :::
 ### 4. Suma de dos funciones
 En cada $S_n$, una suma de $uf+vg$ se separa en dos sumas con $u$ y $v$ afuera. Lo mismo pasa con el número al que se acercan. **Queda probado (c).**
+:::cuenta Por separado
+$\int_0^412x\,dx=96$ y $\int_0^43x^2\,dx=64$. La resta es 32.
+:::
 
 ## Un ejemplo resuelto
 Un equipo entrevista 4 horas. Su ritmo es $f(x)=12x-3x^2$ entrevistas por hora: empieza en 0, llega a 12 en la hora 2 y vuelve a 0.

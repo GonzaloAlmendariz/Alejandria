@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { SeccionSiguiente } from "../comun/FichaSiguiente";
 import { Boton, Html } from "../comun/piezas";
 import { useRecuerdo } from "../comun/ritmo";
 import { Figura } from "../figuras";
@@ -23,6 +24,7 @@ export function Estudiar({ f, modos, migas }: { f: F; modos: React.ReactNode; mi
     </div></div>
     {p.t === "Figura" && <div className="escena"><div className="banda"><div className="ancho"><Figura nombre={f.figura!} cap={f.cap} /></div></div></div>}
     {p.s.map((s, k) => <UnaSeccion key={k} s={s} f={f} />)}
+    {i === pasos.length - 1 && <SeccionSiguiente id={f.id} />}
     <div className="banda" style={{ paddingTop: 16 }}><div className="ancho fila">{i > 0 && <Boton onClick={() => pasa(i - 1)}>Paso anterior</Boton>}{i < pasos.length - 1 && <Boton principal disabled={p.t === "Apuesta" && voto < 0} onClick={() => pasa(i + 1)}>{p.t === "Apuesta" && voto < 0 ? "Elige una respuesta para seguir" : `Seguir: ${pasos[i + 1].t}`}</Boton>}</div></div>
   </article>;
 }
