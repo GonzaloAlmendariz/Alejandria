@@ -76,6 +76,23 @@ Tu encuesta sorteó 120 manzanas y eligió a las personas con cuotas de sexo y e
 :::solución
 La primera.
 :::
+### Trabajadores en una encuesta diurna
+En una ciudad trabaja la mitad de los adultos. De día se encuentra en casa al 20 % de quienes trabajan y al 60 % de quienes no. La encuesta fija cuotas de sexo y no toma en cuenta el trabajo. Si se entrevista a quienes están en casa, ¿qué porcentaje de trabajadores tendrá la muestra?
+:::respuesta 25 %
+Correcto. La mitad del porcentaje real, aunque el sexo coincida.
+:::
+:::si 50
+Ese es el porcentaje real. En casa hay menos trabajadores.
+:::
+:::si 20
+Ese es el porcentaje de trabajadores que está en casa. Falta compararlo con quienes no trabajan.
+:::
+:::pista
+De cada 100 adultos, ¿cuántos trabajadores y cuántos no trabajadores están en casa?
+:::
+:::solución
+De 100 adultos están en casa 10 que trabajan y 30 que no. $10/40=0.25$.
+:::
 
 ## Cuándo no vale
 - **Funciona razonablemente** cuando las variables de la cuota explican casi todo lo que preguntas. Es un supuesto, y conviene escribirlo.

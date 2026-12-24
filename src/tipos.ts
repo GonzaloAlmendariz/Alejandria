@@ -2,7 +2,7 @@ export type Lado = { tipo: "usa" | "casas" | "nota" | "cuenta"; titulo: string; 
 export type Parte = { titulo: string; html: string; lados: Lado[] };
 export type Problema = {
   titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string; /** "%", "soles", "puntos"... Se ve dentro del campo. */ unidad?: string }; errores: { valor: number; dice: string; /** Nombre del error en un ejercicio con números que cambian. */ id?: string; /** Uno de src/ejercicios/familias.mjs. */ familia?: string }[];
-  opciones?: { html: string; dice: string }[]; pistas: string[]; solucion: string;
+  opciones?: { html: string; dice: string }[]; /** En qué orden se muestran, si no se mezclan. */ orden?: number[]; pistas: string[]; solucion: string;
   /** De dónde salen los datos que el enunciado da por sabidos: "p1", "ejemplo"... */
   /** Los datos que el problema da por sabidos. */ datos?: string; contexto?: string[];
 };

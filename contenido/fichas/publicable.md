@@ -95,6 +95,19 @@ $$n=\n{1}{2}\cdot\frac{\n{2}{0.9}}{\n{3}{0.1}\cdot\n{4}{0.15^2}}=2\cdot400=800$$
 4 abajo | el CV que quieres, al cuadrado
 :::
 :::
+### Precisión de dos regiones
+El gasto promedio estimado es de 40 soles en la región Norte, con error estándar de 10, y de 400 soles en la región Sur, con error estándar de 40. ¿Qué dato es más preciso en relación con su tamaño?
+:::opciones
+- El de la región Sur :: Correcto. Su coeficiente de variación es 10 %. El de la región Norte es 25 %.
+- El de la región Norte :: Su error es menor en soles, pero equivale a una cuarta parte del dato.
+- Los dos por igual :: Los dos errores no guardan la misma proporción con su dato.
+:::
+:::pista
+Divide cada error estándar entre su promedio.
+:::
+:::solución
+Norte: $10/40=0.25$. Sur: $40/400=0.10$.
+:::
 
 ## Cuándo no vale
 - **Si el dato puede ser cero o negativo,** como una diferencia o un cambio, el CV no tiene sentido. Usa el intervalo.

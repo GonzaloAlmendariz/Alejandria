@@ -1,4 +1,4 @@
-import type { Evento } from "./eventos";
+import { dia, type Evento } from "./eventos";
 
 /* Lo que Estudiar necesita saber del avance: en qué paso quedó una ficha, cómo van sus problemas y qué errores se repiten. */
 
@@ -34,4 +34,16 @@ export function repetidos(ficha: string, eventos: Evento[], familiaDe: (ejercici
     m.set(clave, { ...x, veces: x.veces + 1, ejercicios: [...new Set([...x.ejercicios, ejercicio])], aqui: x.aqui || e.ficha === ficha });
   }
   return [...m.values()].filter((x) => x.veces > 1 && x.aqui).map(({ aqui: _, ...x }) => x).sort((a, b) => b.veces - a.veces);
+}
+
+type Conexion = { id: string; necesita: string[]; mejor: string[]; escrita: boolean };
+/** Qué ficha previa conviene repasar cuando dos problemas de una ficha quedan incorrectos, uno de ellos hoy, y en cuál de ellos se ofrece.
+ *  Primero una previa con errores sin resolver; si no hay, la más cercana en el temario que no tenga respuestas. Si todas van bien, ninguna. */
+export function previaDe(ficha: string, temario: Conexion[], eventos: Evento[], hoy: number): { id: string; errores: boolean; en: string } | null {
+  const ultimas = (f: string) => { const m = new Map<string, Evento & { tipo: "respuesta" }>(); for (const e of eventos) if (e.tipo === "respuesta" && e.ficha === f) { const k = e.ejercicio.split("@")[0]; m.delete(k); m.set(k, e); } return m; };
+  const mal = [...ultimas(ficha)].filter(([, e]) => !e.bien), [en, ultimo] = mal.at(-1) ?? [], f = temario.find((x) => x.id === ficha);
+  if (!f || mal.length < 2 || !en || dia(ultimo!.t) !== hoy) return null;
+  const previas = temario.filter((x) => x.escrita && (f.necesita.includes(x.id) || f.mejor.includes(x.id))).reverse().map((x) => ({ id: x.id, r: [...ultimas(x.id).values()] }));
+  const conError = previas.find((x) => x.r.some((e) => !e.bien)), nueva = previas.find((x) => !x.r.length && ajuste(`conocida:${x.id}`, eventos) === null), x = conError ?? nueva;
+  return x ? { id: x.id, errores: x === conError, en } : null;
 }

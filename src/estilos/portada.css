@@ -8,9 +8,23 @@
 .cartel .marco{position:relative;width:100%}.cartel svg{width:100%;height:auto}
 .rot{position:absolute;left:5%;width:31%;padding-top:6px;border-top:1px solid #fff;color:#fff;font:var(--t-nota)}
 .rot b{display:block;font:500 20px/24px var(--lectura)}
+.port .campo{text-align:left;color:var(--tinta-2)}
+.port .rotulo{margin-bottom:6px}
+.port small,.guias small{display:block}
+/* El estudio, el repaso y las consultas: un filete arriba y el contenido debajo. */
+.sigue,.port-renglon,.fin{border-top:var(--filete) solid var(--tinta);padding-top:20px;width:100%;max-width:560px}
 .sigue{display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;align-items:start}
 .sigue p{margin:4px 0 12px}
-@media (max-width:760px){.port{grid-template-columns:minmax(0,1fr)}.sigue{grid-template-columns:96px minmax(0,1fr)}.rot{width:36%}.rot b{font-size:17px;line-height:20px}}
+.port-renglon{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sigue+.port-renglon,.port-renglon+.port-renglon,.fin+.port-renglon{border-top:1px solid var(--linea);padding-top:16px}
+.port-renglon h3{font-size:24px;line-height:30px;margin-bottom:2px}.port-renglon .b{flex:none}
+.consultas{margin-top:16px}
+.pares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.pares a,.port-aparte{display:flex;align-items:center;min-height:48px;padding:8px 0;border-top:1px solid var(--linea);font:400 18px/24px var(--lectura);color:inherit;text-decoration:none}
+.port-aparte{display:block;margin-top:20px}
+.pares a:hover,.port-aparte:hover{background:var(--papel-2)}
+.port-corta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+@media (max-width:760px){.port{grid-template-columns:minmax(0,1fr)}.sigue{grid-template-columns:96px minmax(0,1fr)}.pares{column-gap:20px}.pares a{font-size:17px;line-height:22px}.rot{width:36%}.rot b{font-size:17px;line-height:20px}}
 .bote{animation:bote var(--m-figura) var(--curva-entra)}@keyframes bote{0%{transform:translateX(-46px)}100%{transform:none}}
 .partes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px;margin-top:32px}
 .partes h3{margin-bottom:8px}
@@ -23,7 +37,6 @@
 
 @media screen{
 .port .txt{padding:clamp(32px,4.5vw,64px) 32px 40px var(--borde);justify-content:flex-start}
-.port .txt>div:nth-child(2){margin-top:auto}
 .port .rot{white-space:nowrap}
 .port~.banda{padding-block:64px 0}
 .port~.banda:last-child{padding-bottom:64px}
@@ -38,7 +51,9 @@
 @media screen and (min-width:761px) and (max-width:1199px){.guias{grid-template-columns:repeat(2,minmax(0,1fr))}.guias a{min-height:56px}}
 /* iPad de pie: el alto lo da el faro y no la pantalla. */
 @media screen and (min-width:761px) and (max-width:1160px){.port h1{font-size:8.6vw}}
-@media screen and (min-width:761px) and (orientation:portrait){.port{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr))}.port .txt{gap:24px}}
+@media screen and (min-width:761px) and (orientation:portrait){.port{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr))}.port .txt{gap:24px}.sigue{grid-template-columns:72px minmax(0,1fr);gap:16px}}
+/* Ventanas bajas: lo primero cabe sin bajar. */
+@media screen and (min-width:761px) and (max-height:760px){.port h1{font-size:72px;line-height:72px}.port .txt{padding-top:28px;gap:22px}}
 @media screen and (min-width:1200px){
 /* Portada: las introducciones siguen la zona de lectura; lo demás usa las cuatro columnas de 3. */
 .port~.banda>.ancho>h2{position:static}
@@ -53,3 +68,5 @@
 }
 @media screen and (min-width:900px){.recorridos .partes{row-gap:0}.recorridos .partes article{display:grid;grid-row:span 4;grid-template-rows:subgrid}}
 @media screen and (max-width:1199px){.recorridos .partes{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}}
+/* El botón que muestra el resto va bajo la primera columna. */
+.banda .guias+.fila{grid-column:1/-1;margin-top:16px}

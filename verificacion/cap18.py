@@ -84,7 +84,7 @@ cerca(math.exp(7 - .64), 578, .5), cerca(math.exp(7), 1097, .5), cerca(math.exp(
 ln = lambda x: phi((math.log(x) - 7) / .8) / .8 / x
 cerca(integra(lambda y: math.exp(y) * phi((y - 7) / .8) / .8, 0, 15), math.exp(7.32), .01)
 assert ln(578.2) > ln(560) and ln(578.2) > ln(600)
-comprueba("cambio", 1 / (2 * sqrt(.25)))
+comprueba("cambio", 1 / (2 * sqrt(.25)), .5 / 3)
 
 # Conjunta
 h = lambda x, y: x + y
