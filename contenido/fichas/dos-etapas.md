@@ -131,7 +131,7 @@ Las aulas grandes, que aquí dicen menos que sí, pesan de más.
 ## Problemas
 ### Probabilidad con dos aulas
 De esas cuatro aulas se eligen dos según tamaño, y 5 alumnos en cada una. ¿Qué probabilidad tiene un alumno del aula de 20? Responde en porcentaje.
-:::respuesta 10
+:::respuesta 10 %
 Correcto, igual que cualquier otro.
 :::
 :::si 5

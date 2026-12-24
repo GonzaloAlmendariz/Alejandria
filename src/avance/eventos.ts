@@ -1,6 +1,6 @@
 /** El avance es una lista de hechos que solo crece. Todo lo demás se calcula a partir de ella. */
 export type Datos =
-  | { tipo: "respuesta"; ficha: string; ejercicio: string; semilla?: number; bien: boolean; ayuda: boolean; clase: Clase }
+  | { tipo: "respuesta"; ficha: string; ejercicio: string; semilla?: number; bien: boolean; ayuda: boolean; clase: Clase; /** El error previsto que se reconoció: su número en la ficha, o su nombre en un ejercicio con números que cambian. */ error?: string }
   | { tipo: "abrio"; ficha: string }
   | { tipo: "nota"; ficha: string; clase: "duda" | "ejemplo" | "correccion" | "explicacion"; texto: string }
   | { tipo: "anula"; de: string }

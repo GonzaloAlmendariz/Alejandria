@@ -16,7 +16,7 @@ try {
   let c = await b.newContext(), p = await c.newPage();
   await p.goto(`${url}#/ficha/error-estandar`);
   const li = p.locator("#s-problemas .pro > li").nth(1);
-  await li.locator("input").fill("2.1"); await li.locator("form button").click();
+  await li.locator("input").fill("2.1"); await li.locator("form button:not(.dos)").click();
   await p.locator(".notas textarea").fill("Mi nota de prueba"); await p.getByText("Guardar la nota").click();
   await p.waitForFunction(() => document.querySelector(".notas li"));
   await p.waitForTimeout(400);

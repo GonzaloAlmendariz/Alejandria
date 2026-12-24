@@ -101,7 +101,7 @@ $$\frac{\n{1}{4+12}}{\n{2}{10+20}}=\frac{16}{30}=0.533$$
 :::
 ### Peso de la información previa
 Con Beta(10, 10) y 180 entrevistas nuevas, ¿qué porcentaje pesa lo que creías antes?
-:::respuesta 10
+:::respuesta 10 %
 Correcto.
 :::
 :::si 11.1

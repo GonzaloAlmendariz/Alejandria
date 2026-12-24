@@ -48,7 +48,7 @@ El método se probó con hombres que tienen sexo con hombres y mujeres trans. Co
 ## Problemas
 ### Dos grupos con distinto número de contactos
 Entrevistas a 40 personas con 4 contactos cada una y a 60 con 12. Usa el servicio el 50 % de las primeras y el 20 % de las segundas. ¿Qué porcentaje estimas al ponderar por los contactos?
-:::respuesta 40
+:::respuesta 40 %
 Correcto.
 :::
 :::si 32

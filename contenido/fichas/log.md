@@ -59,7 +59,7 @@ $$\n{1}{e^{0.40}}-1=1.49-\n{2}{1}=\n{3}{49\,\%}$$
 ## Problemas
 ### Lectura de un coeficiente grande
 El coeficiente sobre $\ln y$ es 0.70. ¿De cuántos por ciento es el cambio?
-:::respuesta 101.4 0.5
+:::respuesta 101.4 0.5 %
 Correcto. Se duplica.
 :::
 :::si 70
@@ -76,7 +76,7 @@ $e^{0.7}=2.014$, o sea, 101 % más.
 :::
 ### Elasticidad del gasto en comida
 En una regresión de $\ln$(gasto en comida) con $\ln$(ingreso), el coeficiente es 0.6. Si el ingreso sube 10 %, ¿cuánto sube el gasto en comida, en porcentaje?
-:::respuesta 5.9 0.12
+:::respuesta 5.9 0.12 %
 Correcto. El gasto en comida crece menos que el ingreso.
 :::
 :::si 10

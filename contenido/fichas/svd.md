@@ -83,7 +83,7 @@ $$\frac{\n{1}{20^2}}{\n{2}{51-1}}=\frac{400}{50}=8$$
 :::
 ### Porcentaje que conserva la primera capa
 Los valores singulares son 6, 3 y 2. ¿Qué porcentaje de la suma de cuadrados conserva la primera capa?
-:::respuesta 73.5 0.3
+:::respuesta 73.5 0.3 %
 Correcto.
 :::
 :::si 54.5
