@@ -6,7 +6,7 @@ import { pasoGuardado } from "../avance/estudio";
 import { guardadas } from "../avance/eventos";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
 import { ajustaFormulas } from "../comun/cabe";
-import { VerCamino } from "../comun/Camino";
+import { VerCamino } from "../comun/VerCamino";
 import { SeccionSiguiente } from "../comun/FichaSiguiente";
 import { abreBuscador, Boton, Copiable, Html, ve } from "../comun/piezas";
 import { baja } from "../comun/salto";
