@@ -35,6 +35,9 @@ comprueba("condicional", F(9800, 262), F(800, 38), 100 * F(36 * 9, 36 * 9 + 96 *
 for N in range(3, 12):
     assert F(6, N * (N - 1) * (N - 2)) == F(1, comb(N, 3))
 comprueba("independencia", 1 - F(6, 10) ** 3)
+# Las causas que nombran los errores previstos.
+assert round((50 - 0.7 * 36) / 0.3, 2) == 82.67 and round(50 + 0.3 * (50 - 36), 1) == 54.2
+assert 26 + 6 ** 2 == 62 and 26 + (3 ** 2 + 3 ** 2) / (2 - 1) == 44
 comprueba("promedio-grupo", (50 - F(3, 10) * 36) / F(7, 10), F(34, 10) * 12)
 assert F(30 * 14 + 10 * 18, 40) == 15 and F(50 * 10 + 50 * 16, 100) == 13 and F(90 * 11 + 10 * 17, 100) == F(116, 10)
 comprueba("entre-dentro", F(16 + 36, 2) + F(9 + 9, 2), F(500 - 380, 500))

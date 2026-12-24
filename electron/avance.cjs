@@ -13,8 +13,9 @@ const path = require("node:path");
 
 const ID = /^[A-Za-z0-9-]{8,64}$/;
 const APARATO = /^[a-z0-9-]{4,40}$/;
-const TIPOS = new Set(["respuesta", "abrio", "nota", "anula", "ajuste", "busqueda", "dinamica"]);
+const TIPOS = new Set(["respuesta", "abrio", "nota", "anula", "ajuste", "busqueda", "apuesta", "dinamica"]);
 const MAX_EVENTO = 20_000;
+const MAX_NOTA = 2_000_000; // una nota larga es de la persona: el tope solo frena un archivo que no es del avance
 const MAX_LOTE = 5_000;
 
 function carpetaSugerida(casa = os.homedir()) {
@@ -27,7 +28,7 @@ function eventoValido(e) {
     && e.v === 1 && typeof e.id === "string" && ID.test(e.id)
     && typeof e.aparato === "string" && APARATO.test(e.aparato)
     && Number.isFinite(e.t) && TIPOS.has(e.tipo)
-    && JSON.stringify(e).length <= MAX_EVENTO;
+    && JSON.stringify(e).length <= (e.tipo === "nota" ? MAX_NOTA : MAX_EVENTO);
 }
 
 function leeCarpeta(carpeta) {
@@ -48,6 +49,16 @@ function leeCarpeta(carpeta) {
   return { eventos, danadas };
 }
 
+/** Con el disco casi lleno, el sistema escribe una parte y no da error: se sigue hasta terminar o hasta que lo dé. */
+function escribeTodo(fd, texto) {
+  const b = Buffer.from(texto, "utf8");
+  for (let i = 0; i < b.length;) {
+    const n = fs.writeSync(fd, b, i, b.length - i);
+    if (!n) throw new Error("No hay espacio en el disco.");
+    i += n;
+  }
+}
+
 function agrega(carpeta, eventos) {
   if (!eventos.length) return;
   fs.mkdirSync(carpeta, { recursive: true });
@@ -65,7 +76,7 @@ function agrega(carpeta, eventos) {
     }
     const fd = fs.openSync(ruta, "a");
     try {
-      fs.writeSync(fd, antes + lista.map((e) => JSON.stringify(e)).join("\n") + "\n");
+      escribeTodo(fd, antes + lista.map((e) => JSON.stringify(e)).join("\n") + "\n");
       fs.fsyncSync(fd);
     } finally {
       fs.closeSync(fd);
@@ -92,8 +103,10 @@ function creaAlmacen({ carpeta, espejo }) {
     return { carpeta: actual, eventos: [...union.values()], danadas: copias.reduce((s, c) => s + c.danadas, 0), errores };
   }
 
-  function guardar(eventos) {
-    if (!Array.isArray(eventos) || eventos.length > MAX_LOTE || !eventos.every(eventoValido)) throw new Error("El avance recibido no tiene la forma esperada.");
+  /** Un registro que no se reconoce no detiene a los demás: queda fuera de `guardados` y el equipo que lo mandó lo conserva. */
+  function guardar(recibidos) {
+    const eventos = Array.isArray(recibidos) && recibidos.length <= MAX_LOTE ? recibidos.filter(eventoValido) : [];
+    if (!eventos.length && recibidos?.length !== 0) throw new Error("El avance recibido no tiene la forma esperada.");
     const errores = [];
     let copias = 0;
     for (const lugar of lugares()) {

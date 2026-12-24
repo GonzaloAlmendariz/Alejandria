@@ -171,6 +171,7 @@ input[type=range]::-moz-range-track{height:4px;background:currentColor}input[typ
 .dicho b{font:var(--t-control);display:block}
 .ayudas{margin-top:20px}.ayudas>.fila+div{margin-top:16px}
 .ayuda{margin-top:16px;padding-top:12px;border-top:1px solid var(--linea)}.ayuda h4{margin-bottom:4px}
+.contexto{max-width:720px;margin-top:16px;padding-top:12px;border-top:1px solid var(--linea)}.contexto summary{font:var(--t-nota);cursor:pointer;margin-bottom:12px}.contexto h4{margin:16px 0 4px}
 .cuatro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}
 .cuatro h2{font:var(--t-h3);padding-top:12px;border-top:var(--filete) solid var(--tinta);margin-bottom:12px}
 .liga{display:grid;gap:12px}.liga .b{text-align:left}

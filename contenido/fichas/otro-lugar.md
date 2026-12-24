@@ -59,7 +59,7 @@ Un piloto de tutorías, con tutores muy bien preparados, subió las notas. El mi
 ¿Cuál de los cuatro motivos cambia más?
 :::
 :::solución
-El segundo: el programa. Antes de extenderlo convendría un estudio con los tutores que de verdad se van a contratar.
+Cambia el programa, uno de los cuatro motivos. Antes de extenderlo convendría un estudio con los tutores que de verdad se van a contratar.
 :::
 
 ## Cuándo no vale

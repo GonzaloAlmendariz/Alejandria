@@ -164,10 +164,10 @@ Dos estratos con la mitad de la población cada uno. En los dos entrevistas a 50
 Correcto.
 :::
 :::si 2.828
-Falta elevar al cuadrado los pesos: cada varianza va por 1/4.
+Faltan los pesos: la varianza de cada estrato se multiplica por 1/4, el cuadrado de su parte de la población.
 :::
 :::si 2
-Olvidaste sacar la raíz.
+Falta sacar la raíz, o los pesos van sin elevar al cuadrado. Los dos caminos dan 2.
 :::
 :::pista
 $\tfrac14\cdot\tfrac{100}{50}+\tfrac14\cdot\tfrac{300}{50}$.

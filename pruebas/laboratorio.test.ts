@@ -5,7 +5,7 @@ import { GASTO, MU, PARADAS } from "../src/figuras/ciudad3d";
 // @ts-expect-error módulo de construcción sin tipos
 import { todo } from "../scripts/contenido.mjs";
 import { JUEGOS } from "../src/laboratorio";
-import { cerca, compara } from "../src/laboratorio/apuestas";
+import { apuestas, calibra, cerca, compara, sinResultado } from "../src/laboratorio/apuestas";
 import type { Dinamica, Ficha } from "../src/tipos";
 import { audita, brecha, dosEtapas, errorDosEtapas, estudio, mejor, ordenaBien, promedio, repite, reparte, visita, VISITAS, type Medida } from "../src/laboratorio/cuentas";
 
@@ -72,6 +72,19 @@ it("compara la apuesta sin perder el signo", () => {
   expect(cerca(3, -3)).toBe(false);
   expect(cerca(-10, -12)).toBe(true);
   expect(compara(3, -12)).toBe("Salió con el signo contrario.");
+  expect(compara(-6, -3.81)).toBe("El signo es correcto. El resultado está más cerca de cero que la apuesta.");
+  expect(compara(-1, -12)).toBe("El signo es correcto. El resultado está más lejos de cero que la apuesta.");
+  expect(compara(0, -12)).toBe("El resultado está por debajo de cero.");
   expect(compara(6.6, 3.3)).toBe("Es el doble.");
   expect(compara(1.65, 3.3)).toBe("Era cerca del doble.");
+});
+it("recuerda la apuesta sin resultado y no califica la de la multa", () => {
+  const base = { v: 1, aparato: "eq-prueba", apuesta: 2, seguridad: "seguro" } as const;
+  const a = { ...base, tipo: "apuesta", id: "a", t: 1, dinamica: "multa", semilla: 9, mandos: [] } as const, r = { ...base, tipo: "dinamica", id: "r", t: 2, dinamica: "multa", semilla: 9, real: 1.2, cerca: false, decision: "" } as const;
+  expect(sinResultado("multa", [a])?.id).toBe("a");
+  expect(sinResultado("montana", [a])).toBeNull();
+  expect(sinResultado("multa", [a, r])).toBeNull();
+  expect(apuestas([a, r])).toHaveLength(1);
+  expect(calibra(apuestas([a, r])).every((x) => x.n === 0)).toBe(true);
+  expect(calibra(apuestas([{ ...r, dinamica: "montana" }])).find((x) => x.k === "seguro")!.n).toBe(1);
 });

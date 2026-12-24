@@ -1,0 +1,107 @@
+# Problemas que se apoyan en algo dicho antes en su ficha ("con esos números", "en el ejemplo").
+# Dentro de la ficha se entienden. En el Repaso y en los problemas mezclados salen sueltos,
+# así que la app muestra junto a ellos lo que dice aquí.
+# Debajo de cada ficha va el número del problema y una de dos cosas:
+# - un texto corto, entre comillas, con solo los datos que faltan. No debe traer la respuesta.
+# - el lugar de la ficha que se muestra entero: p1, p2..., ejemplo, notacion, teorema o demostracion, o una lista.
+altura:
+  3: "Una aprobación empieza en 50. Baja 4 puntos por mes durante 3 meses y luego sube 2 por mes durante 5."
+areas:
+  2: ejemplo
+causas:
+  4: teorema
+coeficiente:
+  1: "Un año más de estudios sube el ingreso en 50 soles sin contar el empleo formal, y sube en 0.10 la probabilidad de tener uno."
+componentes:
+  3: "Los tienen 60 % (refrigeradora), 50 % (internet) y 20 % (auto) de los hogares. Los pesos del primer componente son 0.63, 0.63 y 0.46, sobre las variables estandarizadas."
+condicional:
+  3: "De 1000 encuestas, 40 son malas. Una alerta detecta el 90 % de las malas y marca por error el 10 % de las buenas. Ya marcó una encuesta."
+contrafactual:
+  3: notacion
+covarianza:
+  2: "V(X) = 9, V(Y) = 4 y Cov(X, Y) = 3."
+delta:
+  5: "El gasto promedia 14 soles, con desviación de 6. El ingreso promedia 40, con desviación de 20. La correlación es 0.8 y la muestra tiene 400 hogares."
+densidad:
+  2: "$F(x)=x^2$ entre 0 y 1."
+  3: "Las llamadas llegan al azar, con 10 minutos entre una y otra en promedio. El tiempo hasta la siguiente es exponencial."
+dos-etapas:
+  1: "Un colegio tiene cuatro aulas, de 40, 30, 20 y 10 alumnos."
+dos-mandos:
+  1: "Tres hogares tienen 1, 2 y 3 personas y gastan 6, 6 y 12. La recta es a + bx y se mide con la suma de errores al cuadrado."
+error-estandar:
+  4: demostracion
+espectral:
+  1: "S tiene 5 en la diagonal y 3 afuera."
+  2: "S tiene 5 en la diagonal y 3 afuera."
+esperanza:
+  5: notacion
+estratos:
+  5: teorema
+eventos:
+  3: "Cada brecha tiene error estándar de 1.5, con encuestas independientes en cada período. Cada punto es la brecha de su período menos la del período −1."
+fpc:
+  4: teorema
+gradiente:
+  2: "f(x, z) = xz, en el punto (4, 3)."
+icc:
+  5: teorema
+lagrange:
+  2: "Centro tiene 600 hogares con desviación de 4 y Periferia, 300 con desviación de 16. Todas las entrevistas cuestan lo mismo."
+  3: "Centro tiene 600 hogares con desviación de 4 y Periferia, 300 con desviación de 16. Una entrevista cuesta 10 soles en Centro y 40 en Periferia."
+  4: "El presupuesto pasa de 3000 a 6000 soles y el reparto es el óptimo. λ es cuánto baja la varianza por cada sol más."
+  5: ejemplo
+mal-elegidos:
+  2: "De 20 000 alumnos contestan 5000 una encuesta en línea. La correlación entre contestar y estar satisfecho es 0.05."
+  5: teorema
+mita:
+  1: "Hay 200 pueblos, 100 a cada lado de la línea, en grupos de 10 vecinos. El resultado se mide en desviaciones estándar."
+np:
+  1: "Entrevistas a 10 personas. La hipótesis es que 50 % conoce un programa y la otra, que es 70 %."
+optimo-manzana:
+  2: "Llegar a una manzana cuesta 90 soles y cada encuesta, 10. La correlación intraclase es 0.1. g(b) es el costo por encuesta efectiva con b encuestas por manzana."
+  5: "Llegar a una manzana cuesta 90 soles y cada encuesta, 10. La correlación intraclase es 0.1."
+pedacitos:
+  3: "Un equipo trabaja 4 horas. Su ritmo es f(x) = 12x − 3x² encuestas por hora."
+peso:
+  5: teorema
+pesos-regresion:
+  1: "El norte tiene 800 hogares y un efecto de 1. El sur tiene 200 y un efecto de 3. La muestra toma 50 hogares de cada zona."
+  2: "El norte tiene 800 hogares y un efecto de 1. El sur tiene 200 y un efecto de 3. $x$ varía lo mismo en las dos zonas."
+promedio-grupo:
+  3: teorema
+propios:
+  5: ejemplo
+proyeccion:
+  1: "Tres hogares tienen 1, 2 y 3 personas. La recta predice el gasto a partir de las personas."
+  2: "Tres hogares tienen 1, 2 y 3 personas. La recta predice el gasto a partir de las personas."
+  3: ejemplo
+punto:
+  3: "Dos flechas miden 3 y 4, y su producto punto es 6."
+rango:
+  2: "Dos personas del norte gastan 10 y 14, y una del sur, 20. La predicción es 12, 12 y 20, y se arma con una constante, un coeficiente para norte y otro para sur."
+rao-dentro:
+  2: "Una tabla con 3 grados de libertad tiene efectos de diseño 3, 1.5 y 1.5."
+rao-scott:
+  5: teorema
+recorte:
+  1: "La población tiene dos mitades. Entrevistas a 90 personas de la primera y a 10 de la segunda. La desviación es 10 en las dos y los promedios se diferencian en 5. Con un tope de 40 en los pesos, la segunda mitad pesa 40 % en lugar de 50 %."
+  2: "La población tiene dos mitades. Entrevistas a 90 personas de la primera y a 10 de la segunda, con desviación de 10 en las dos. Con un tope de 40 en los pesos, la segunda pesa 40 % en lugar de 50 %. Sin tope, el error cuadrático medio es 2.78."
+regresion-sombra:
+  2: "Una regresión tiene 50 personas, la constante y 4 variables."
+residuos:
+  4: "Las casas A y B son de una zona y C y D, de la otra. Tienen 6, 10, 10 y 14 años de estudios. Gastan 16, 20, 28 y 32 soles."
+sesgo-seleccion:
+  4: "Sin el programa, las casas A, B, C y D gastan 2, 4, 6 y 8 soles."
+sistemas:
+  3: "La muestra tiene 30 hombres mayores y 10 hombres jóvenes. Después de calibrar, cada hombre mayor pesa 9 y cada hombre joven, 15."
+  4: "Calibras los pesos con tres condiciones: que sumen 900, que las mujeres sean 480 y que los jóvenes sean 390."
+sorteo:
+  5: notacion
+tabla:
+  1: "En la columna (2), la constante es 54.0 y los coeficientes son 3.1 para programa, 1.2 para mujer, 2.5 para madre con secundaria y 6.0 para madre con superior. La referencia es primaria."
+  2: "En la columna (1), el coeficiente del programa es 4.8, con error estándar de 1.9."
+tamano:
+  5: teorema
+var-combinacion:
+  1: "Las dos preguntas tienen varianza de 5 y covarianza de 3."

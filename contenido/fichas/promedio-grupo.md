@@ -143,8 +143,11 @@ Correcto.
 :::si 64
 Supusiste que cada zona pesa la mitad.
 :::
-:::si 54.2
+:::si 82.67
 Intercambiaste los pesos: el 0.3 es de la zona rural.
+:::
+:::si 54.2
+Falta dividir entre 0.7. Los 14 puntos de diferencia, por 0.3, los compensa solo la parte urbana.
 :::
 :::pista
 $50=0.3\cdot36+0.7\cdot u$.

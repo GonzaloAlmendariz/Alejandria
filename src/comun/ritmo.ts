@@ -52,6 +52,15 @@ export function useRecuerdo<T>(nombre: string, inicial: T) {
   return [v, (x: T) => { de(k)[nombre] = x; pon(x); }] as const;
 }
 
+/* ---- Lo escrito y sin guardar ---- */
+const borradores = new Map<string, string>();
+/** Un texto a medio escribir. Sigue ahí al cambiar de paso, de ficha o al cerrar la app, hasta que se guarda o se borra. */
+export function useBorrador(nombre: string) {
+  const k = `alejandria-borrador:${nombre}`;
+  const [t, pon] = useState(() => { try { return borradores.get(k) ?? localStorage.getItem(k) ?? ""; } catch { return ""; } });
+  return [t, (x: string) => { borradores.set(k, x); try { if (x) localStorage.setItem(k, x); else localStorage.removeItem(k); } catch { /* sin almacenamiento: queda mientras la app siga abierta */ } pon(x); }] as const;
+}
+
 /* ---- Acomodar por partes ---- */
 const PARTES = "[data-ficha]>section:not(.escena),#s-uso,.paso,.pro>li";
 let acaba: (() => void) | null = null;

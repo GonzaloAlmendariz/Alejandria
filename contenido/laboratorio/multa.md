@@ -9,7 +9,7 @@ apuesta:
   unidad: puntos
   min: -100
   rangos:
-    - [8, 100, "Ninguno de los tres estudios encontró un cambio tan grande."]
+    - [8, 100, "El tercer estudio encontró un cambio mucho menor."]
 ---
 En el Perú, no votar cuesta una multa, y el monto depende de la pobreza del distrito. En 2006 una reforma la redujo, en distinta medida según el distrito.
 
