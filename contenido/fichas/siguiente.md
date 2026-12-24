@@ -80,6 +80,9 @@ Como $n<n+1$, $n\cdot n<n(n+1)<(n+1)(n+1)$. Al invertir, el orden se da vuelta. 
 :::usa derivada
 La derivada de $1/n$ es $-1/n^2$.
 :::
+:::cuenta De 4 a 5
+$\tfrac1{25}=0.04$, $\tfrac1{20}=0.05$ y $\tfrac1{16}=0.0625$. La derivada dice $0.0625/0.05=1.25$ veces lo que ahorra, y $1+\tfrac14=1.25$.
+:::
 :::nota Origen de la diferencia
 La curva se va aplanando. La derivada usa la pendiente del comienzo del paso, que es la más empinada.
 :::

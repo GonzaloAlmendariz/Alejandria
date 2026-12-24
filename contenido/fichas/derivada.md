@@ -86,6 +86,9 @@ $$\begin{aligned}\frac1h\Bigl(\frac1{x+h}-\frac1x\Bigr)&=\frac1h\cdot\n{1}{\frac
 2 derecha | la $h$ de arriba y la de abajo se van
 :::
 Se acerca a $-1/x^2$.
+:::cuenta En $x=2$
+Con $h=0.1$ la pendiente es $-0.238$. Con 0.01, $-0.2488$. Se acerca a $-\tfrac14$.
+:::
 ### 3. Derivada de la raíz
 Multiplica arriba y abajo por $\sqrt{x+h}+\sqrt x$. Arriba queda $(x+h)-x=h$:
 :::anota
@@ -93,6 +96,9 @@ $$\frac{\sqrt{x+h}-\sqrt x}h=\frac{\n{1}{1}}{\n{2}{\sqrt{x+h}+\sqrt x}}\ \to\ \f
 1 arriba | la $h$ de arriba se fue con la de abajo
 2 abajo | cuando $h$ se achica, las dos raíces son iguales
 3 abajo | dos veces la misma raíz
+:::
+:::cuenta En $x=4$
+Con $h=0.1$ la pendiente es 0.2485. Con 0.01, 0.2498. Se acerca a $\tfrac1{2\cdot2}=0.25$.
 :::
 ### 4. Derivada de uno entre la raíz
 Combina los dos pasos anteriores:
@@ -103,11 +109,17 @@ $$\frac1h\Bigl(\frac1{\sqrt{x+h}}-\frac1{\sqrt x}\Bigr)=\frac{\n{1}{-1}}{\n{2}{\
 3 abajo | del paso de la raíz: se acerca a $2\sqrt x$
 :::
 Se acerca a $-\dfrac1{2x\sqrt x}$. **Queda probado (a).**
+:::cuenta El margen con 400 entrevistas
+El margen es $98/\sqrt n$ puntos. Su derivada es $-\dfrac{98}{2\cdot400\cdot20}=-0.0061$ puntos por entrevista.
+:::
 :::nota Uso en el error estándar
 El margen baja como $1/\sqrt n$. Su derivada baja mucho más rápido.
 :::
 ### 5. Error de la recta tangente
 Define $r(h)=f(x+h)-f(x)-f'(x)h$. Dividido entre $h$ es la pendiente del tramo menos $f'(x)$, y por definición se acerca a cero. Si usas otra pendiente $m$, lo que sobra dividido entre $h$ se acerca a $f'(x)-m$, que no es cero. **Queda probado (b).**
+:::cuenta El cuadrado, en $x=3$
+Con $h=0.1$ la curva vale 9.61 y la recta 9.60: sobra 0.01, la décima parte del paso. Con $h=0.01$ sobra 0.0001, la centésima.
+:::
 
 ## Un ejemplo resuelto
 El margen de error de una muestra simple, en puntos y en el peor caso, es

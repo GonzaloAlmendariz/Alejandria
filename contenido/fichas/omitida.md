@@ -86,6 +86,9 @@ Es una suma con pesos fijos. Entonces $P(cw+dw')=cP(w)+dP(w')$.
 :::usa recta
 $b=\sum u_iy_i/\sum u_i^2$.
 :::
+:::cuenta Las cuatro casas
+Los pesos $u_i/32$ son $-\tfrac18$, 0, 0 y $\tfrac18$. La pendiente del gasto es $\tfrac{32-16}8=2$.
+:::
 ### 2. Cuatro pendientes
 - $P(1)=0$, porque $\sum u_i=0$.
 - $P(x)=1$, porque $\sum u_ix_i=\sum u_i^2$.
@@ -93,6 +96,9 @@ $b=\sum u_iy_i/\sum u_i^2$.
 - $P(e)=0$. Los residuos de la larga suman cero con los unos y con $x$.
 :::usa residuos
 Paso 1: $\sum e_iw_i=0$ para cada variable incluida.
+:::
+:::cuenta Con los mismos pesos
+$P(1)=\tfrac{1-1}8=0$, $P(x)=\tfrac{14-6}8=1$ y $P(z)=\tfrac{1-0}8=0.125$.
 :::
 ### 3. Pendiente de la regresión larga
 La corta es $P(y)$, y $y$ es la suma de la larga:
@@ -118,6 +124,9 @@ $$b_{\text{corta}}=\beta+\gamma\hat\delta+\n{1}{P(\varepsilon)}$$
 Con $x$ y $z$ dados, $P(\varepsilon)$ es una suma con pesos fijos de cosas con promedio cero. **Queda probado (b).** (c) es el signo de un producto.
 :::usa esperanza
 Las constantes salen y la esperanza de una suma es la suma.
+:::
+:::cuenta Una muestra cualquiera
+Con $\beta=1$ y $\gamma=8$, si los errores de A y de D son 1 y $-3$, $P(\varepsilon)=\tfrac{-3-1}8=-0.5$ y la corta da 1.5. En el promedio de muchas muestras da 2.
 :::
 :::nota Efecto del tamaño de la muestra
 $\gamma\hat\delta$ no se achica con $n$. Con más entrevistas, el intervalo se angosta alrededor de un valor equivocado.

@@ -75,6 +75,9 @@ $$\n{1}{A}+\n{2}{B}h+\n{3}{C}h^2$$
 3 arriba | al derivar dos veces queda $2C$
 :::
 Para que coincidan con las de $f$ hace falta $A=f(x)$, $B=f'(x)$ y $C=\tfrac12f''(x)$. De ahí sale el un medio. **Queda probado (a).**
+:::cuenta Uno entre la raíz, en 100
+$A=0.1$, $B=-0.0005$ y $C=\tfrac12\cdot0.0000075=0.00000375$.
+:::
 ### 2. Cota superior
 Toma $h>0$ y define
 :::anota
@@ -87,6 +90,9 @@ Su segunda derivada es $f''(x+t)-M\le0$. Entonces $d'$ no sube: empieza en 0 y q
 $$f(x+h)-T_1(h)\le\tfrac12Mh^2$$
 :::usa minimo
 Si la derivada es negativa o cero en un tramo, la función no sube en ese tramo.
+:::
+:::cuenta A mitad de camino
+En $t=10$ la curva vale 0.09535 y la recta, 0.09500. La diferencia, 0.00035, no pasa de $\tfrac12\cdot0.0000075\cdot100=0.00038$.
 :::
 ### 3. Cota inferior
 Con $d(t)=f(x+t)-T_1(t)+\tfrac12Mt^2$ sale igual, con los signos al revés, y da $\ge-\tfrac12Mh^2$. Si $h<0$, se camina hacia la izquierda con la misma idea. **Queda probado (b).**
@@ -101,6 +107,9 @@ Son 0.00165, lo más que puede fallar. El error real es $0.0909-0.0895=0.0014$, 
 :::
 ### 4. Signo de la diferencia
 Si $f''\ge0$, usa el paso 3 con $M=0$: $f(x+h)-T_1(h)\ge0$. Si $f''\le0$, el paso 2 con $M=0$. **Queda probado (c).**
+:::cuenta De 100 a 121
+Ahí $f''$ es positiva. La curva vale 0.0909 y la recta, 0.0895: queda arriba.
+:::
 :::nota Crecimiento del error con la distancia
 El error de la recta crece con $h^2$. El de la parábola, con $h^3$, que cerca es mucho menor.
 :::
