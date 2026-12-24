@@ -1,46 +1,98 @@
-import { useEffect, useMemo, useState } from "react";
-import { useAvance } from "../avance/almacen";
-import { avanceDe, dia, masParaHoy, paraHoy, POR_DIA, type Evento } from "../avance/eventos";
-import { preguntaDe } from "../avance/repaso";
-import { CAPITULOS, cargas, fichas, parteDe } from "../catalogo";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { anota, useAvance } from "../avance/almacen";
+import { avanceDe, ESCALERA, masParaHoy, paraHoy, type Avance, type Evento } from "../avance/eventos";
+import { motivoDe, preguntaDe } from "../avance/repaso";
+import { siguientes } from "../avance/siguiente";
+import { CAPITULOS, cargas, fichas, parteDe, porId } from "../catalogo";
 import { Aviso, Espera } from "../comun/Aviso";
-import { Boton, ve } from "../comun/piezas";
-import { useFoco } from "../comun/ritmo";
+import { Boton, Html, ve } from "../comun/piezas";
+import { useHoy } from "../comun/ritmo";
 import { seMuestra } from "../ejercicios/variantes";
-import type { Ficha } from "../tipos";
+import type { Ficha, Problema } from "../tipos";
 import { EleccionMetodo } from "./EleccionMetodo";
-import { ConVariantes, UnProblema } from "./Problemas";
+import { problemaDe } from "./Problemas";
+import { PreguntaRepaso, Solucion, type Contestada } from "./PreguntaRepaso";
 
-/** Hasta cinco preguntas al día, de fichas ya respondidas. Al terminar se pueden pedir más. */
+const fecha = (d: number) => new Date(d * 86_400_000 + 17 * 3_600_000).toLocaleDateString("es-PE", { day: "numeric", month: "long", timeZone: "America/Lima" });
+const MAS = ["", "Una más", "Dos más", "Tres más", "Cuatro más", "Cinco más"], escritas = fichas.filter((x) => x.escrita);
+/** Lo que pasó con cada problema de la sesión. Sin `evento`, quedó para otra. */
+type Hecho = { ficha: string; evento?: string; bien?: boolean };
+
+/** Los cinco plazos. El cuadro negro es el que toca ahora; la línea de abajo marca el anterior. */
+const Plazos = ({ ahora, antes }: { ahora: number; antes?: number }) => <div className="rep-plazos" role="img" aria-label={antes === undefined ? `Plazos: ${ESCALERA.join(", ")} días` : `Plazo anterior: ${ESCALERA[antes]} días. Plazo actual: ${ESCALERA[ahora]} días.`}>{ESCALERA.map((d, k) => <span key={d} className={`${k === ahora ? "es" : ""} ${k === antes && antes !== ahora ? "era" : ""}`}>{d} días</span>)}</div>;
+
+/** Hasta cinco problemas al día, de fichas ya respondidas. Al terminar se pueden pedir más. */
 export function Repaso() {
-  const { eventos, listo } = useAvance(), [cola, pon] = useState<string[] | null>(null), [i, ponI] = useState(0), [f, ponF] = useState<Ficha | null>(null), [hecho, ponHecho] = useState(false), [falla, ponFalla] = useState(0);
-  useEffect(() => { if (listo && !cola) pon(paraHoy(fichas.filter((x) => x.escrita), eventos, dia(Date.now())).map((x) => x.id)); }, [listo, cola, eventos]);
-  const id = cola?.[i];
-  useEffect(() => {
-    let vale = true;
-    ponF(null); ponHecho(false);
-    if (id) void cargas[id]().then((m) => { if (vale) { ponF(m.default); ponFalla(0); } }, () => { if (vale) ponFalla((n) => Math.max(1, n)); });
-    return () => { vale = false; };
-  }, [id, falla]);
-  const pregunta = useMemo(() => {
-    if (!f) return null;
-    return preguntaDe(f.id, f.ejercicios.filter(seMuestra), f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [], eventos);
-  }, [f]); // la pregunta queda fija mientras la respondes
-  const foco = useFoco<HTMLParagraphElement>(id && pregunta ? id : "");
+  const { eventos, listo } = useAvance(), hoy = useHoy(), [cola, pon] = useState<string[] | null>(null), [i, ponI] = useState(0), [hechos, ponHechos] = useState<Hecho[]>([]);
+  useEffect(() => { if (listo && !cola) pon(paraHoy(escritas, eventos, hoy).map((x) => x.id)); }, [listo, cola, eventos, hoy]);
   // Mientras la carpeta contesta se ve lo que ya hay en el equipo.
   if (!cola) return <div className="banda"><div className="ancho"><h1>Repaso</h1><Espera>Leyendo el avance.</Espera>{eventos.length > 0 && <Mapa eventos={eventos} />}</div></div>;
-  const debe = fichas.map((x) => ({ x, a: avanceDe(x.id, eventos, x.clases) })).filter((y) => y.a.debe !== null).sort((a, b) => a.a.debe! - b.a.debe!), hoy = dia(Date.now());
-  const mas = masParaHoy(fichas.filter((x) => x.escrita), eventos, hoy, cola).map((x) => x.id);
+  const id = cola[i], pasa = (h: Hecho) => { ponHechos([...hechos, h]); ponI(i + 1); };
+  const debe = fichas.flatMap((x) => { const d = avanceDe(x.id, eventos, x.clases).debe; return d === null ? [] : [{ x, d }]; }).sort((a, b) => a.d - b.d);
+  const mas = masParaHoy(escritas, eventos, hoy, cola).map((x) => x.id);
   return <div className="banda"><div className="ancho"><h1>Repaso</h1>
-    {id && pregunta ? <><p ref={foco} className="menor" style={{ marginTop: 16 }}>Pregunta {i + 1} de {cola.length}. La ficha de origen aparece al responder.</p><ol className="pro">{"e" in pregunta ? <ConVariantes key={id} id={pregunta.e} ficha={id} n={i + 1} semilla={pregunta.semilla} alResponder={() => ponHecho(true)} /> : <UnProblema key={id} de={f!} p={pregunta.p} n={i + 1} ficha={id} clave={`${id}-p${pregunta.k + 1}`} alResponder={() => ponHecho(true)} />}</ol><div className="fila">{hecho && <Boton principal onClick={() => ponI(i + 1)}>{i + 1 < cola.length ? "Siguiente" : "Terminar"}</Boton>}<Boton onClick={() => ve(`/ficha/${id}`)}>{hecho ? `Ficha: ${f!.titulo}` : "Abrir la ficha"}</Boton>{!hecho && <Boton onClick={() => ponI(i + 1)}>Para otra sesión</Boton>}</div></>
-      : id && falla > 0 && !f ? <Aviso titulo="No se pudo abrir esta pregunta" causa="La ficha de donde sale no cargó. Se puede reintentar o seguir con la siguiente."><Boton principal onClick={() => ponFalla(falla + 1)}>Reintentar</Boton><Boton onClick={() => ponI(i + 1)}>Siguiente</Boton></Aviso>
-      : id && f ? <p className="leer" style={{ marginTop: 16 }}>Esta ficha no tiene problemas. <Boton onClick={() => ponI(i + 1)}>Seguir</Boton></p>
-        : !id && <p className="leer" style={{ marginTop: 16 }}>{cola.length || (mas.length && !cola.length) ? `Repaso de hoy terminado.${mas.length ? " Quedan otras fichas pendientes." : ""}` : debe.length ? "No hay preguntas para hoy." : `Los problemas que respondas en las fichas vuelven aquí a los 2, 7, 21, 60 y 120 días, con un máximo de ${POR_DIA} por día.`}</p>}
-    {!id && mas.length > 0 && <div className="fila"><Boton onClick={() => pon([...cola, ...mas])}>Seguir con {mas.length === 1 ? "una más" : `${mas.length} más`}</Boton></div>}
-    {!id && debe.length > 0 && <section style={{ marginTop: 48 }}><h2>Próximos repasos</h2><ul className="lista">{debe.map(({ x, a }) => <li key={x.id}><a className="item" href={`#/ficha/${x.id}`}><b>{x.titulo}</b><span className="r">{a.debe! <= hoy ? "Pendiente" : a.debe! - hoy === 1 ? "Mañana" : `En ${a.debe! - hoy} días`}</span><span className="menor">{a.estado === "por afirmar" ? "Por consolidar" : a.estado === "dominada" ? "Dominada" : "En curso"}</span></a></li>)}</ul></section>}
+    {id ? <Turno key={id} id={id} n={i} total={cola.length} pasa={pasa} />
+      : cola.length ? <Resumen hechos={hechos} eventos={eventos} hoy={hoy} mas={mas.length} seguir={() => { pon([...cola, ...mas]); }} />
+        : debe.length ? <div className="rep-cierre"><p className="leer">No hay problemas para hoy.{debe[0].d > hoy && ` El próximo repaso es el ${fecha(debe[0].d)}.`}</p>{mas.length > 0 && <div className="fila"><Boton principal onClick={() => pon(mas)}>{MAS[mas.length]}</Boton></div>}</div>
+          : <Inicio eventos={eventos} />}
+    {!id && debe.length > 0 && <Fechas debe={debe} hoy={hoy} />}
     {!id && <EleccionMetodo />}
-    <Mapa eventos={eventos} />
+    {!id && debe.length > 0 && <Mapa eventos={eventos} />}
   </div></div>;
+}
+
+/** Un problema de la sesión, con su resultado, la próxima fecha y el motivo. */
+function Turno({ id, n, total, pasa }: { id: string; n: number; total: number; pasa: (h: Hecho) => void }) {
+  const { eventos } = useAvance(), hoy = useHoy(), [f, ponF] = useState<Ficha | null>(null), [falla, ponFalla] = useState(0), [vez, ponVez] = useState(0), [r, ponR] = useState<(Contestada & { antes: Avance }) | null>(null);
+  const caja = useRef<HTMLDivElement>(null), sigue = useRef<HTMLButtonElement>(null);
+  useEffect(() => { let vale = true; void cargas[id]().then((m) => { if (vale) ponF(m.default); }, () => { if (vale) ponFalla((k) => Math.max(1, k)); }); return () => { vale = false; }; }, [id, falla]);
+  // El problema queda fijo mientras se responde, también al deshacer.
+  const q = useMemo((): { p: Problema; clave: string } | null => {
+    const x = f && preguntaDe(f.id, f.ejercicios.filter(seMuestra), f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [], eventos);
+    return !x ? null : "e" in x ? { p: problemaDe(x.e, x.semilla), clave: `${x.e}@${x.semilla}` } : { p: x.p, clave: `${id}-p${x.k + 1}` };
+  }, [f]);
+  useEffect(() => {
+    if (!r) return;
+    sigue.current?.focus({ preventScroll: true });
+    if (innerWidth < 1000) caja.current?.scrollIntoView({ block: "start" });
+  }, [r]);
+  const luego = () => pasa({ ficha: id }), clases = f ? porId.get(id)!.clases : undefined, a = r && avanceDe(id, eventos, clases);
+  return <>
+    <div className="rep-cuenta"><p className="menor">Problema {n + 1} de {total}</p><div aria-hidden="true">{Array.from({ length: total }, (_, k) => <i key={k} className={k < n || (k === n && r) ? "ya" : ""} />)}</div>{!r && <Boton onClick={luego}>Para otra sesión</Boton>}</div>
+    {!f ? (falla ? <Aviso titulo="No se pudo abrir este problema" causa="La ficha de donde sale no cargó. Se puede reintentar o seguir con el siguiente."><Boton principal onClick={() => ponFalla(falla + 1)}>Reintentar</Boton></Aviso> : <div className="rep-turno"><Espera>Abriendo el problema.</Espera></div>)
+      : !q ? <Aviso titulo="Ficha sin problemas" causa={<>La ficha <a href={`#/ficha/${id}`}>{f.titulo}</a> todavía no tiene problemas.</>}><Boton principal onClick={luego}>Siguiente</Boton></Aviso>
+        : <section className="rep-turno"><PreguntaRepaso key={vez} f={f} p={q.p} clave={q.clave} enfoca={n + vez > 0} alResponder={(c) => ponR({ ...c, antes: avanceDe(id, eventos, clases) })} />
+          {r && a && <div className="rep-resultado" ref={caja}>
+            <div id="rep-dicho"><h3>{r.titulo}</h3>{r.html && <Html html={r.html} />}</div>
+            {r.abre && <Solucion f={f} p={q.p} />}
+            <p className="menor rep-origen">{q.p.html.trim() && <>Problema: <span dangerouslySetInnerHTML={{ __html: q.p.titulo }} /><br /></>}Ficha: <a href={`#/ficha/${id}`}>{f.titulo}</a></p>
+            <Plazos ahora={a.escalon} antes={r.antes.ultimo === null ? undefined : r.antes.escalon} />
+            <p className="leer"><b>Próximo repaso: {fecha(a.debe!)}.</b> {motivoDe(r.antes, a, r.evento, hoy)}</p>
+            <div className="fila"><button ref={sigue} type="button" className="b" aria-describedby="rep-dicho" onKeyDown={(e) => { if (e.repeat) e.preventDefault(); }} onClick={() => pasa({ ficha: id, evento: r.evento.id, bien: r.evento.bien })}>{n + 1 < total ? "Siguiente" : "Ver el resumen"}</button><Boton onClick={() => { anota({ tipo: "anula", de: r.evento.id }); ponR(null); ponVez(vez + 1); }}>Deshacer la respuesta</Boton></div>
+          </div>}</section>}
+  </>;
+}
+
+/** Lo que salió y cuándo vuelve cada ficha. */
+function Resumen({ hechos, eventos, hoy, mas, seguir }: { hechos: Hecho[]; eventos: Evento[]; hoy: number; mas: number; seguir: () => void }) {
+  const ref = useRef<HTMLParagraphElement>(null), vale = new Set(eventos.map((e) => e.id)), dichas = hechos.filter((h) => h.evento && vale.has(h.evento));
+  useEffect(() => { ref.current?.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: "instant" }); }, []);
+  return <section className="rep-cierre"><p className="leer" ref={ref} tabIndex={-1}>{dichas.length ? `Correctas: ${dichas.filter((h) => h.bien).length} de ${dichas.length}` : "Sin respuestas en esta sesión"}</p>
+    <ul className="lista">{hechos.map((h, k) => { const f = porId.get(h.ficha)!, si = h.evento && vale.has(h.evento), d = avanceDe(h.ficha, eventos, f.clases).debe; return <li key={k}><a className="item" href={`#/ficha/${h.ficha}`}><b>{f.titulo}</b><span className="r">{si ? (h.bien ? "Correcta" : "Incorrecta") : h.evento ? "Respuesta anulada" : "Para otra sesión"}</span><span className="menor">{d !== null && d > hoy ? fecha(d) : "Pendiente"}</span></a>{si ? <Boton aria-label={`Deshacer la respuesta de ${f.titulo}`} onClick={() => anota({ tipo: "anula", de: h.evento! })}>Deshacer</Boton> : null}</li>; })}</ul>
+    <div className="fila"><Boton principal onClick={() => ve("/")}>Continuar estudiando</Boton>{mas > 0 && <Boton onClick={seguir}>{MAS[mas]}</Boton>}</div></section>;
+}
+
+/** La primera visita: cómo son los plazos y por dónde empezar. */
+function Inicio({ eventos }: { eventos: Evento[] }) {
+  const s = siguientes(fichas, eventos)[0], f = porId.get(s?.id ?? fichas[0].id)!;
+  return <section className="rep-cierre"><p className="leer">Las fichas respondidas vuelven aquí con un problema. El plazo crece con cada acierto. Después de un error, el problema vuelve en {`${ESCALERA[0]}\u00a0días`}.</p><Plazos ahora={0} />
+    <div className="fila"><Boton principal onClick={() => ve(`/ficha/${f.id}`)}>Primera ficha: {f.titulo}</Boton></div></section>;
+}
+
+const TRAMOS: [string, number, number][] = [["Pendientes", -Infinity, 0], ["Esta semana", 1, 7], ["Este mes", 8, 30], ["Más adelante", 31, Infinity]];
+/** Los próximos repasos, agrupados. Cada grupo se abre para ver sus fichas. */
+function Fechas({ debe, hoy }: { debe: { x: { id: string; titulo: string }; d: number }[]; hoy: number }) {
+  return <section className="rep-fechas"><h2>Próximos repasos</h2><div>{TRAMOS.map(([t, de, al]) => { const l = debe.filter((y) => y.d - hoy >= de && y.d - hoy <= al); return l.length > 0 && <details key={t}><summary><b>{t}</b><span>{l.length === 1 ? "1 ficha" : `${l.length} fichas`}</span></summary><ul>{l.map(({ x, d }) => <li key={x.id}><a href={`#/ficha/${x.id}`}>{x.titulo}</a>{d > hoy && <span className="menor">{fecha(d)}</span>}</li>)}</ul></details>; })}</div></section>;
 }
 
 const DICE = { "sin ver": "sin abrir", vista: "vista", "en marcha": "en curso", "por afirmar": "por consolidar", dominada: "dominada" };
