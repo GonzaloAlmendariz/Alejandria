@@ -11,11 +11,31 @@ const { execFile, spawn } = require("node:child_process");
 const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
+const zlib = require("node:zlib");
 
 const PUERTO = 5311;
 const PUERTOS_HTTPS = [443, 8443, 10443];
 const MAX_CUERPO = 20_000_000;
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json; charset=utf-8", ".webmanifest": "application/manifest+json; charset=utf-8" };
+
+// Las letras woff2 y las imágenes png ya vienen comprimidas.
+const COMPRIME = new Set([".html", ".js", ".css", ".svg", ".json", ".webmanifest", ".ttf", ".woff"]);
+
+/** Lee un archivo y lo comprime una sola vez: la app entera baja al iPad en la quinta parte de los datos. */
+function lector() {
+  const hechos = new Map();
+  return async (archivo, acepta) => {
+    if (!COMPRIME.has(path.extname(archivo)) || !/\bgzip\b/.test(acepta ?? "")) return { datos: await fs.promises.readFile(archivo) };
+    const { mtimeMs, size } = await fs.promises.stat(archivo), marca = `${mtimeMs} ${size}`;
+    let hecho = hechos.get(archivo);
+    if (hecho?.marca !== marca) {
+      const datos = fs.promises.readFile(archivo).then((d) => new Promise((listo, falla) => zlib.gzip(d, (e, x) => (e ? falla(e) : listo(x)))));
+      hechos.set(archivo, hecho = { marca, datos });
+      datos.catch(() => hechos.delete(archivo));
+    }
+    return { datos: await hecho.datos, comprimido: true };
+  };
+}
 
 /** Por qué no se atiende un pedido, o "" si se atiende. `acceso` es { anfitrion, dueno }. */
 function rechazo(cabeceras, acceso, esApi) {
@@ -28,8 +48,8 @@ function rechazo(cabeceras, acceso, esApi) {
   return "";
 }
 
-function creaServidor({ raiz, almacen, acceso, alGuardar = () => {} }) {
-  const base = path.resolve(raiz);
+function creaServidor({ raiz, almacen, acceso, alGuardar = () => {}, alEntrar = () => {} }) {
+  const base = path.resolve(raiz), lee = lector();
   return http.createServer((pedido, respuesta) => {
     const manda = (codigo, cuerpo, tipo, extra = {}) => {
       respuesta.writeHead(codigo, { "Content-Type": tipo, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", ...extra });
@@ -42,6 +62,7 @@ function creaServidor({ raiz, almacen, acceso, alGuardar = () => {} }) {
     if (no) return contesta(403, { ok: false, mensaje: no });
 
     if (esApi) {
+      alEntrar({ version: String(pedido.headers["x-alejandria-version"] ?? "").slice(0, 40), icono: pedido.headers["x-alejandria-modo"] === "icono" });
       const intenta = async (f) => { try { contesta(200, { ok: true, ...(await f()) }); } catch (e) { contesta(400, { ok: false, mensaje: e.message }); } };
       if (pedido.method === "GET") return intenta(() => almacen().leer());
       if (pedido.method !== "POST") return contesta(405, { ok: false, mensaje: "Operación no permitida." });
@@ -55,13 +76,17 @@ function creaServidor({ raiz, almacen, acceso, alGuardar = () => {} }) {
     if (pedido.method !== "GET" && pedido.method !== "HEAD") return contesta(405, { ok: false, mensaje: "Operación no permitida." });
     const archivo = path.resolve(base, `.${ruta === "/" ? "/index.html" : ruta}`);
     if (!archivo.startsWith(base + path.sep)) return contesta(404, { ok: false, mensaje: "No existe." });
-    fs.readFile(archivo, (e, datos) => (e ? contesta(404, { ok: false, mensaje: "No existe." }) : manda(200, datos, TIPOS[path.extname(archivo)] ?? "application/octet-stream", { "Cache-Control": "no-cache" })));
+    lee(archivo, pedido.headers["accept-encoding"]).then(
+      ({ datos, comprimido }) => manda(200, datos, TIPOS[path.extname(archivo)] ?? "application/octet-stream", { "Cache-Control": "no-cache", Vary: "Accept-Encoding", "Content-Length": datos.length, ...(comprimido ? { "Content-Encoding": "gzip" } : {}) }),
+      () => contesta(404, { ok: false, mensaje: "No existe." }),
+    );
     return undefined;
   });
 }
 
 const PROGRAMAS = ["/Applications/Tailscale.app/Contents/MacOS/Tailscale", "/opt/homebrew/bin/tailscale", "/usr/local/bin/tailscale"];
-const buscaPrograma = (existe = fs.existsSync) => PROGRAMAS.find((p) => existe(p)) ?? "";
+// La variable es solo para las pruebas.
+const buscaPrograma = (existe = fs.existsSync) => [process.env.ALEJANDRIA_TAILSCALE, ...PROGRAMAS].find((p) => p && existe(p)) ?? "";
 // Sin esta variable, el programa de la Mac abre su ventana en vez de contestar.
 const entorno = () => ({ ...process.env, TAILSCALE_BE_CLI: "1" });
 
@@ -79,6 +104,15 @@ function identidad(estado) {
   if (!/^[a-z0-9-]+(\.[a-z0-9-]+)*\.ts\.net$/i.test(nombre)) throw new Error("La Mac no tiene nombre en tu red. Activa MagicDNS en la página DNS de Tailscale.");
   if (!dueno || dueno === "tagged-devices") throw new Error("Esta Mac no está a nombre de una persona en Tailscale. Entra con tu cuenta.");
   return { nombre, dueno };
+}
+
+/** De `tailscale status --json`: si hay un iPad o un iPhone de la misma cuenta en la red, aunque ahora esté desconectado. */
+const hayIpad = (estado) => Object.values(estado?.Peer ?? {}).some((p) => p?.OS === "iOS" && p.UserID === estado.Self?.UserID);
+
+/** Lo que Ajustes necesita para decir qué paso toca, sin cambiar nada en Tailscale. */
+async function mira(programa) {
+  const estado = await pregunta(programa, ["status", "--json"]);
+  try { identidad(estado); return { conectado: true, motivo: "", ipadEnRed: hayIpad(estado) }; } catch (e) { return { conectado: false, motivo: e.message, ipadEnRed: hayIpad(estado) }; }
 }
 
 const destino = `http://127.0.0.1:${PUERTO}`;
@@ -128,4 +162,4 @@ async function retira(programa) {
   if (r.nuestro) await new Promise((listo, falla) => execFile(programa, ["serve", `--https=${r.nuestro}`, "off"], { env: entorno(), timeout: 15_000 }, (e, _s, error) => (e ? falla(new Error((error || e.message).trim())) : listo())));
 }
 
-module.exports = { PUERTO, TIPOS, buscaPrograma, creaServidor, identidad, puertos, publica, rechazo, retira, revisa, sitio };
+module.exports = { PUERTO, TIPOS, buscaPrograma, creaServidor, hayIpad, identidad, mira, puertos, publica, rechazo, retira, revisa, sitio };

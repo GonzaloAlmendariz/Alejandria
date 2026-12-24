@@ -15,6 +15,7 @@
 .nota>div{display:grid;grid-column:1/-1;grid-template-columns:subgrid;row-gap:4px;padding:16px 0;border-bottom:1px solid var(--linea);align-items:baseline}
 .nota{border-top:var(--filete) solid var(--tinta);margin-top:24px}
 .nota dt{font:400 24px/32px var(--lectura)}.nota dd{font:400 18px/28px var(--lectura)}.nota dd strong{font-weight:600}.nota .ec{margin:8px 0 0}
+.previas>summary{padding:16px 0;font:var(--t-nota);cursor:pointer}.previas:not([open])>summary{border-bottom:1px solid var(--linea)}.previas>.nota{margin-top:0}
 .paso{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:20px 72px;padding:32px 0;border-top:1px solid var(--linea)}
 .paso h3{margin-bottom:12px}.paso .leer{max-width:680px}.paso.libre{border:0;padding-top:20px}
 .paso aside{display:grid;gap:12px;align-content:start}
@@ -121,3 +122,9 @@
 .lado{padding:16px 12px}/* 256 px libres: dos notas con flecha, una junto a otra */
 .nota{grid-template-columns:minmax(96px,max-content) minmax(0,1fr) 192px}
 }
+/* Ficha siguiente (src/comun/FichaSiguiente.tsx). */
+.siguiente h3{margin:4px 0 8px}.siguiente .leer{max-width:680px}.siguiente>.fila{margin-top:16px}
+.siguiente details{margin-top:16px}.siguiente summary{font:var(--t-control);min-height:44px;display:flex;align-items:center;gap:8px;width:fit-content;cursor:pointer}
+.siguiente summary::before{content:"";width:7px;height:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.siguiente details[open] summary::before{transform:rotate(90deg)}.siguiente summary::-webkit-details-marker{display:none}
+.siguiente li{font:var(--t-nota);margin-top:4px}
+@media print{#s-siguiente{display:none}}

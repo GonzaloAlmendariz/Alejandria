@@ -1,13 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { encode } from "uqr";
+import { pasoActual, pasos, TIENDA } from "../avance/activacion";
 import { alDia, copia, enIpad, instalada, ipad, useAvance, type EstadoIpad } from "../avance/almacen";
-import { pasaALaNueva, useSinInternet } from "../avance/sinInternet";
+import { pasaALaNueva, useDescarga, useSinInternet } from "../avance/sinInternet";
+import { registros } from "../avance/estado";
 import { Boton, Copiable } from "../comun/piezas";
 
-export const registros = (n: number) => (n === 1 ? "1 registro" : `${n} registros`);
-
-/** Al pie de todas las pantallas, solo cuando hay algo sin copiar o una versión nueva. */
-export function AvisoGuardado() {
+/** Al pie de todas las pantallas, solo cuando hay algo sin copiar o una versión nueva. Ajustes ya dice arriba lo demás. */
+export function AvisoGuardado({ enAjustes }: { enAjustes?: boolean }) {
   const a = useAvance(), app = useSinInternet();
+  if (enAjustes && app !== "nueva") return null;
   if (a.enRiesgo) return <p className="aviso-guardado" role="status">{enIpad ? "Este iPad" : "Este navegador"} no pudo guardar {registros(a.enRiesgo)}. No cierres la app hasta que se copien a la carpeta.</p>;
   if (a.sinLeer && a.listo) return <p className="aviso-guardado" role="status">No se pudo leer el avance. {a.problema} <Boton onClick={() => void alDia()}>Reintentar</Boton></p>;
   if (!enIpad) return a.problema ? <p className="aviso-guardado" role="status">{a.enCarpeta ? "El avance está guardado, con un problema en una de sus copias." : "El avance está guardado en este equipo, pero no se pudo copiar a la carpeta."} {a.problema}</p> : null;
@@ -17,8 +19,8 @@ export function AvisoGuardado() {
 }
 
 /** En el iPad, un archivo se saca con el menú de compartir; en los demás, se descarga. */
-export async function sacaCopia() {
-  const nombre = `avance-alejandria-${new Date().toLocaleString("sv-SE", { timeZone: "America/Lima" }).slice(0, 16).replace(" ", "-").replace(":", "")}.jsonl`, archivo = new File([copia()], nombre, { type: "text/plain" });
+export async function saca(que: string, tipo: "jsonl" | "md" | "csv", texto: string) {
+  const nombre = `${que}-${new Date().toLocaleString("sv-SE", { timeZone: "America/Lima" }).slice(0, 16).replace(" ", "-").replace(":", "")}.${tipo}`, archivo = new File([texto], nombre, { type: tipo === "csv" ? "text/csv" : "text/plain" });
   if (enIpad && navigator.canShare?.({ files: [archivo] })) {
     try { await navigator.share({ files: [archivo] }); return; } catch (e) { if (e instanceof DOMException && e.name === "AbortError") return; }
   }
@@ -26,38 +28,62 @@ export async function sacaCopia() {
   l.href = u; l.download = nombre; l.click();
   setTimeout(() => URL.revokeObjectURL(u), 1000);
 }
+export const sacaCopia = () => saca("avance-alejandria", "jsonl", copia());
 
-export const EnElIpad = () => (enIpad ? <DesdeElIpad /> : ipad ? <DesdeLaMac de={ipad} /> : null);
+const SIN = { no: "Este navegador no puede guardar la app para usarla sin internet.", bajando: "Guardando la app para usarla sin internet. Mantenla abierta hasta que termine.", listo: "Lista para usar sin internet.", nueva: "Lista para usar sin internet. Hay una versión nueva.", fallo: "Todavía no se guardó para usar sin internet. Vuelve a abrirla con la Mac encendida." };
 
-const SIN = { no: "Este navegador no puede guardar la app para usarla sin internet.", bajando: "Guardando la app en el iPad. No la cierres hasta que termine.", listo: "Lista para usar sin internet.", nueva: "Lista para usar sin internet. Hay una versión nueva.", fallo: "Todavía no se guardó para usar sin internet. Vuelve a abrirla con la Mac encendida." };
-
-function DesdeElIpad() {
-  const a = useAvance(), app = useSinInternet(), [va, pon] = useState(false);
-  return <section><h2>Sincronización con la Mac</h2>
-    <p className="leer">{a.enCarpeta ? (a.pendientes ? `Copiando ${registros(a.pendientes)} a la Mac.` : "Los dos equipos tienen el mismo avance.") : `${a.problema || "Buscando la Mac."} Lo que hagas en el iPad se copiará cuando los dos equipos estén conectados y Alejandría esté abierta en la Mac.`}</p>
-    <p className="leer" style={{ marginTop: 12 }}>{SIN[app]}</p>
+/** En el iPad: si la app ya se puede abrir sin internet. */
+export function SinInternet() {
+  const app = useSinInternet(), baja = useDescarga();
+  return <section><h2>Uso sin internet</h2>
+    <p className="leer">{SIN[app]}</p>
+    {app === "bajando" && baja && <div className="descarga"><progress max={baja.de} value={baja.van} aria-label="Archivos guardados" /><span className="menor">{baja.van} de {baja.de} archivos</span></div>}
     {!instalada && <p className="leer" style={{ marginTop: 12 }}>Agrega la app a la pantalla de inicio desde el menú Compartir de Safari, y úsala siempre desde ese ícono. Safari y el ícono guardan el avance por separado, y Safari puede borrar lo suyo si pasa una semana sin abrirse.</p>}
-    <div className="fila"><Boton disabled={va} onClick={() => { pon(true); void alDia().finally(() => pon(false)); }}>{va ? "Copiando" : "Copiar ahora"}</Boton></div>
   </section>;
 }
 
-function DesdeLaMac({ de }: { de: NonNullable<typeof ipad> }) {
+/** El acceso del iPad visto desde la Mac. Fuera de la app de escritorio no hay nada que mostrar. */
+export function useIpad() {
   const [e, pon] = useState<EstadoIpad | null>(null), [fallo, ponFallo] = useState(""), [va, ponVa] = useState(false);
-  useEffect(() => { void de.estado().then(pon); }, [de]);
-  const sigue = va || Boolean(e?.activando); // la activación continúa aunque se salga de Ajustes
-  useEffect(() => { if (!sigue) return; const r = setInterval(() => void de.estado().then(pon), 1000); return () => clearInterval(r); }, [sigue, de]);
-  const haz = async (f: () => Promise<EstadoIpad>) => { ponVa(true); ponFallo(""); const r = await f(); if (!r.ok) ponFallo(r.mensaje ?? "No se pudo."); pon(await de.estado()); ponVa(false); };
-  if (!e) return null;
-  return <section><h2>Acceso desde el iPad</h2>
-    {e.activo ? <>
-      <p className="leer">Abre esta dirección en Safari del iPad, con Tailscale conectado, y agrégala a la pantalla de inicio antes de estudiar. Desde ese ícono, la app funciona también sin internet.</p>
-      <p style={{ marginTop: 12 }}><code>{e.direccion}</code></p>
-      {e.anterior && <p className="leer" style={{ marginTop: 12 }}>La dirección anterior era <code>{e.anterior}</code>. El iPad trata la nueva como otra app. Si quedaron registros sin copiar, siguen en el ícono anterior: ábrelo, descarga una copia en Ajustes y cárgala en la app nueva antes de borrarlo.</p>}
-      <Copiable rotulo="Copiar la dirección" texto={e.direccion!} />
-      <p className="menor" style={{ marginTop: 12 }}>Solo entra la cuenta {e.dueno}. Alejandría tiene que estar abierta en la Mac para que el avance se sincronice.</p>
-    </> : <p className="leer">Permite usar Alejandría en el iPad con el mismo avance, por una red privada entre los dos equipos. La app no se publica en internet. Hace falta instalar Tailscale, que es gratuito, en la Mac y en el iPad.</p>}
-    {!e.hay && !e.activo && <p className="leer" style={{ marginTop: 12 }}>Falta Tailscale en esta Mac. <a href="https://tailscale.com/download" target="_blank" rel="noreferrer">Descargarlo</a></p>}
-    <div className="fila">{(!e.activo || e.problema) && <Boton disabled={sigue || !e.hay} onClick={() => void haz(de.activar)}>{sigue ? "Activando" : e.activo ? "Volver a activar" : "Activar"}</Boton>}{e.activo && <Boton disabled={sigue} onClick={() => void haz(de.apagar)}>Desactivar</Boton>}</div>
-    <p className="aviso" aria-live="polite">{e.activando === "permiso" ? "Se abrió una página de Tailscale en tu navegador. Da el permiso ahí y vuelve aquí." : fallo || e.problema}</p>
+  const sigue = va || Boolean(e?.activando), falta = Boolean(e && pasoActual(pasos(e)) >= 0); // la activación continúa aunque se salga de Ajustes
+  // Mientras falte un paso se vuelve a mirar: casi todos se completan fuera de esta pantalla.
+  useEffect(() => {
+    let vivo = true, reloj = 0;
+    const mira = async () => { const r = await ipad?.estado(); if (!vivo || !r) return; pon(r); if (sigue || falta) reloj = window.setTimeout(() => void mira(), sigue ? 1000 : 3000); };
+    void mira();
+    return () => { vivo = false; clearTimeout(reloj); };
+  }, [sigue, falta]);
+  const haz = async (que: "activar" | "apagar" | "tailscale") => { if (!ipad) return; ponVa(true); ponFallo(""); const r = await ipad[que](); if (!r.ok) ponFallo(r.mensaje ?? "No se pudo."); pon(await ipad.estado()); ponVa(false); };
+  return { e, fallo, sigue, haz };
+}
+
+/** Un código para la cámara. Va siempre en tinta sobre blanco: con los colores invertidos hay cámaras que no lo leen. */
+function Codigo({ texto, dice }: { texto: string; dice: string }) {
+  const { data, size } = useMemo(() => encode(texto, { ecc: "M", border: 4 }), [texto]);
+  return <svg className="qr" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={dice}><path d={data.flatMap((f, y) => f.flatMap((si, x) => (si ? [`M${x} ${y}h1v1h-1z`] : []))).join("")} /></svg>;
+}
+
+const Direccion = ({ e }: { e: EstadoIpad }) => <div className="con-qr"><Codigo texto={e.direccion!} dice="Código con la dirección de Alejandría" /><div><code>{e.direccion}</code><Copiable rotulo="Copiar la dirección" texto={e.direccion!} /></div></div>;
+
+export function EnLaMac({ e, fallo, sigue, haz }: ReturnType<typeof useIpad> & { e: EstadoIpad }) {
+  const p = pasos(e), k = pasoActual(p), paso = p[k], deshecho = k >= 0 && k < 3 && Boolean(e.visto);
+  const dicho = e.activando === "permiso" ? "Se abrió una página de Tailscale en tu navegador. Da el permiso ahí y vuelve aquí." : fallo || (k === 2 ? e.problema : "");
+  return <section><h2>iPad y iPhone</h2>
+    {paso ? <div className="activacion">
+      <svg className="octagono" viewBox="0 0 48 48" aria-hidden="true"><polygon points="14,1 34,1 47,14 47,34 34,47 14,47 1,34 1,14" /><text x="24" y="31">{k + 1}</text></svg>
+      <div><h3>{paso.titulo}</h3><p className="menor">Paso {k + 1} de {p.length}</p><p className="leer">{paso.dice}</p>
+        {paso.id === "tailscale-mac" && <div className="fila"><a className="b" href="https://tailscale.com/download" target="_blank" rel="noreferrer">Descargar Tailscale</a></div>}
+        {paso.id === "cuenta" && <div className="fila"><Boton principal disabled={sigue} onClick={() => void haz("tailscale")}>Abrir Tailscale</Boton></div>}
+        {paso.id === "permiso" && <div className="fila"><Boton principal disabled={sigue} onClick={() => void haz("activar")}>{sigue ? "Activando" : e.activo ? "Volver a activar" : "Activar"}</Boton></div>}
+        {paso.id === "tailscale-ipad" && <div className="con-qr"><Codigo texto={TIENDA} dice="Código con la página de Tailscale en el App Store" /></div>}
+        {paso.id === "abrir" && <Direccion e={e} />}
+        <p className="aviso" aria-live="polite">{dicho}</p>
+      </div></div>
+      : <p className="leer">El iPad copia el avance cuando los dos equipos están conectados a Tailscale. Puedes cerrar la ventana de Alejandría en la Mac, pero no salir de la app.</p>}
+    {e.anterior && <p className="leer" style={{ marginTop: 12 }}>La dirección anterior era <code>{e.anterior}</code>. El iPad trata la nueva como otra app. Si quedaron registros sin copiar, siguen en el ícono anterior: ábrelo, descarga una copia en Ajustes y cárgala en la app nueva antes de borrarlo.</p>}
+    {paso ? <details className="detalles" key={String(deshecho)} open={deshecho}><summary>Pasos de la activación</summary><ol className="activacion-lista">{p.map((x) => <li key={x.id}><span>{x.titulo}</span><span className="menor">{x.hecho ? "Hecho" : x === paso ? "Paso actual" : "Pendiente"}</span></li>)}</ol></details>
+      : <details className="detalles"><summary>Código para otro equipo</summary><Direccion e={e} /></details>}
+    {e.activo && <div className="fila" style={{ alignItems: "center" }}><Boton disabled={sigue} onClick={() => void haz("apagar")}>Desactivar</Boton><span className="menor">Solo entra la cuenta {e.dueno}.</span></div>}
+    {!paso && <p className="aviso" aria-live="polite">{fallo}</p>}
   </section>;
 }

@@ -150,7 +150,7 @@ Los 50 datos sueltos. Dentro de cada manzana puede haber varias etapas y pesos d
 ## Problemas
 ### Error estándar con tres colegios
 Tres colegios sorteados según tamaño estiman 40, 52 y 46 % por su cuenta. ¿Cuál es el error estándar del promedio?
-:::respuesta 3.464 0.02
+:::respuesta 3.464 0.02 puntos
 Correcto.
 :::
 :::si 6

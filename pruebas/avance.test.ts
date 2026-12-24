@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { asignadas, avanceDe, dia, paraHoy, reconoce, une, vigentes, type Evento } from "../src/avance/eventos";
+import { asignadas, avanceDe, dia, masParaHoy, paraHoy, reconoce, sinAbrir, une, vigentes, type Evento } from "../src/avance/eventos";
 import { preguntaDe } from "../src/avance/repaso";
 import type { Problema } from "../src/tipos";
 
@@ -51,9 +51,9 @@ describe("repaso", () => {
     expect(dia(Date.UTC(2026, 0, 6, 4, 59))).toBe(dia(Date.UTC(2026, 0, 5, 12)));
     expect(dia(Date.UTC(2026, 0, 6, 5, 0))).toBe(dia(Date.UTC(2026, 0, 5, 12)) + 1);
   });
-  it("nunca pone más de tres y prefiere capítulos distintos", () => {
-    const f = ["a", "b", "c", "d"].map((id, i) => ({ id, cap: i < 2 ? 1 : i })), e = f.map((x, i) => responde(i === 0 ? 0 : 1, true, { ficha: x.id }));
-    expect(paraHoy(f, e, dia(cero) + 10).map((x) => x.id)).toEqual(["a", "c", "d"]);
+  it("nunca pone más de cinco y prefiere capítulos distintos", () => {
+    const f = ["a", "b", "c", "d", "e", "g"].map((id, i) => ({ id, cap: i < 2 ? 1 : i })), e = f.map((x, i) => responde(i === 0 ? 0 : 1, true, { ficha: x.id }));
+    expect(paraHoy(f, e, dia(cero) + 10).map((x) => x.id)).toEqual(["a", "c", "d", "e", "g"]);
   });
   it("unir dos aparatos no duplica ni pierde, y anular esconde", () => {
     const a = responde(0), b = responde(1), q: Evento = { v: 1, id: "anula-000001", t: cero + 2 * D, aparato: "eq-prueba", tipo: "anula", de: a.id };
@@ -137,12 +137,17 @@ describe("fechas, copias y límite del día", () => {
     const v = vigentes([a, futuro, nota], cero + 5 * D);
     expect(v.map((e) => e.id)).toEqual([a.id, nota.id]); expect(vigentes([a, futuro], cero + 401 * D)).toHaveLength(2);
   });
-  it("tres preguntas al día, contando las ya respondidas", () => {
-    const e = f.map((x) => responde(0, true, { ficha: x.id }));
-    expect(paraHoy(f, e, hoy)).toHaveLength(3);
-    const uno = [...e, responde(10, true, { ficha: "a" })]; expect(paraHoy(f, uno, hoy).map((x) => x.id)).toEqual(["b", "c"]);
-    expect(paraHoy(f, [...uno, responde(10, true, { ficha: "b" }), responde(10, false, { ficha: "c" })], hoy)).toEqual([]);
-    expect(paraHoy(f, [...e, responde(10, true, { ficha: "otra" })], hoy), "lo que no tocaba repasar no cuenta").toHaveLength(3);
+  it("cinco preguntas al día, contando las ya respondidas", () => {
+    const f = ["a", "b", "c", "d", "e", "g", "h"].map((id, i) => ({ id, cap: i + 1 })), e = f.map((x) => responde(0, true, { ficha: x.id })), hechas = (n: number) => f.slice(0, n).map((x, i) => responde(10, i < 4, { ficha: x.id }));
+    expect(paraHoy(f, e, hoy)).toHaveLength(5);
+    expect(paraHoy(f, [...e, ...hechas(1)], hoy).map((x) => x.id)).toEqual(["b", "c", "d", "e"]);
+    expect(paraHoy(f, [...e, ...hechas(5)], hoy)).toEqual([]);
+    expect(paraHoy(f, [...e, responde(10, true, { ficha: "otra" })], hoy), "lo que no tocaba repasar no cuenta").toHaveLength(5);
+  });
+  it("al terminar se pueden pedir más, sin repetir las de hoy", () => {
+    const f = ["a", "b", "c", "d", "e", "g", "h"].map((id, i) => ({ id, cap: i + 1 })), e = f.map((x) => responde(0, true, { ficha: x.id })), hechas = f.slice(0, 5).map((x) => responde(10, false, { ficha: x.id }));
+    expect(masParaHoy(f, [...e, ...hechas], hoy).map((x) => x.id)).toEqual(["g", "h"]);
+    expect(masParaHoy(f, [...e, ...hechas], hoy, ["g"]).map((x) => x.id), "la que se dejó para otra sesión no vuelve").toEqual(["h"]);
   });
   it("la app y la carpeta reconocen los mismos registros", () => {
     const a = responde(0);
@@ -162,4 +167,9 @@ describe("fechas, copias y límite del día", () => {
     expect(preguntaDe("error-estandar", ["var"], ps, [r("var@3", false)])).toMatchObject({ e: "var", semilla: 3 });
     expect(preguntaDe("error-estandar", [], ps, [r("error-estandar-p2", false), r("error-estandar-p2", true)])).toMatchObject({ k: 2 });
   });
+});
+it("las búsquedas cerradas sin abrir nada salen una vez, la última primero, y se pueden quitar", () => {
+  const aj = (q: string, valor: string, t: number): Evento => ({ v: 1, id: `ajuste-cerrada-${t}`, t, aparato: "eq-prueba", tipo: "ajuste", clave: `sin-abrir:${q}`, valor });
+  expect(sinAbrir([aj("uno", "1", 1), aj("dos", "1", 2), aj("uno", "1", 3)])).toEqual(["uno", "dos"]);
+  expect(sinAbrir([aj("uno", "1", 1), aj("dos", "1", 2), aj("uno", "", 3)])).toEqual(["dos"]);
 });

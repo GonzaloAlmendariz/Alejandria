@@ -37,6 +37,7 @@ Esa resta es el sesgo.
 - $V(\hat\theta)$ | **La varianza,** alrededor de su propio promedio. | $2.22$
 - $\text{ECM}(\hat\theta)=E[(\hat\theta-\theta)^2]$ | **Error cuadrático medio:** la distancia al valor real, al cuadrado, en promedio. | $5$
 - $b$ | **El sesgo, medido en errores estándar.** |
+- $k$ | **Un factor que reduce el estimador.** Entre 0 y 1. Solo aparece en (c). |
 
 ## Definición y supuestos
 Las dos medidas promedian una distancia al cuadrado. Cambia desde dónde se mide:
@@ -81,6 +82,9 @@ $$\hat\theta-\theta=\n{1}{\bigl[\hat\theta-E(\hat\theta)\bigr]}+\n{2}{\bigl[E(\h
 1 arriba | lo que varía: cambia con la muestra
 2 abajo | el sesgo: siempre el mismo número
 :::
+:::cuenta Las casas A y B
+El máximo de 2 y 4 es 4, y el promedio real es 5. El error es $4-5=-1$, y en dos partes: $(4-6.67)+(6.67-5)=-2.67+1.67$.
+:::
 ### 2. Elevar al cuadrado y promediar
 :::anota
 $$\text{ECM}=\n{1}{E\bigl[(\hat\theta-E\hat\theta)^2\bigr]}+\operatorname{sesgo}^2+2\operatorname{sesgo}\cdot\n{2}{E(\hat\theta-E\hat\theta)}$$
@@ -108,6 +112,9 @@ La parte de la campana corrida que queda entre −1.96 y 1.96 es la de (b). **Qu
 :::usa intervalo
 Con $b=0$ da 95 %.
 :::
+:::cuenta 600 entrevistas
+$b=5/2.04=2.45$. Hay que mirar entre $-1.96-2.45=-4.41$ y $1.96-2.45=-0.49$. Ahí cae el 31 % de la campana.
+:::
 ### 4. Reducir el estimador hacia cero
 El ECM de $k\hat\theta$ es
 :::anota
@@ -125,6 +132,9 @@ $$(V+\theta^2)\n{1}{\Bigl(k-\frac{\theta^2}{V+\theta^2}\Bigr)^2}+\n{2}{\frac{V\t
 :::
 
 El menor valor está en $k=\tfrac{\theta^2}{V+\theta^2}$, que es menor que 1. **Queda probado (c).**
+:::cuenta El promedio de dos casas
+$\theta=5$ y $V=1.67$. El mejor factor es $k=25/26.67=0.94$, y el ECM baja de 1.67 a 1.56.
+:::
 :::nota Límite de este resultado
 Ese $k$ depende de $\theta$, que no conoces. La idea sí se usa: las [[areas|áreas pequeñas]] y los [[multinivel|modelos multinivel]] encogen las estimaciones y reducen el error.
 :::
@@ -172,7 +182,7 @@ $$\text{A: }\sqrt{1^2+3^2}=3.16\qquad\text{B: }\sqrt{\n{1}{2^2}+\n{2}{2^2}}=2.83
 :::
 ### Parte del error debida al sesgo
 Un estimador tiene error estándar de 2 y sesgo de 4. ¿Qué porcentaje del ECM viene del sesgo?
-:::respuesta 80
+:::respuesta 80 %
 Correcto: 16 de 20.
 :::
 :::si 66.7

@@ -7,6 +7,7 @@ import { contextoDe } from "../src/avance/repaso";
 import { CUENTAS } from "../src/pantallas/Calculadora";
 // @ts-expect-error módulo de construcción sin tipos
 import { todo } from "../scripts/contenido.mjs";
+import parecidos from "../contenido/parecidos.json";
 import type { Capitulo, Ficha } from "../src/tipos";
 
 const raiz = path.resolve(import.meta.dirname, "..");
@@ -46,6 +47,16 @@ it("ninguna solución, pista ni explicación empieza como lista numerada", () =>
   for (const f of fichas) for (const p of f.secciones.flatMap((s) => s.problemas ?? [])) for (const t of [p.solucion, ...p.pistas, p.respuesta?.dice ?? "", ...p.errores.map((e) => e.dice), ...(p.opciones ?? []).map((o) => o.dice)]) expect(t.trim(), `${f.id}: ${p.titulo}`).not.toMatch(/^<ol/);
 });
 
+it("los símbolos ya explicados van aparte y ninguno se repite en la misma ficha", () => {
+  const notas = fichas.flatMap((f) => f.secciones.filter((s) => s.tipo === "notacion").map((s) => ({ id: f.id, s })));
+  expect(notas.filter(({ s }) => s.previas).length).toBeGreaterThan(20);
+  for (const { id, s } of notas) {
+    expect(s.html, id).not.toContain("fichas anteriores");
+    const letras = [...s.filas!, ...(s.previas ?? [])].map((x) => x[0]);
+    expect(letras.filter((x, i) => letras.indexOf(x) !== i), id).toEqual([]);
+  }
+});
+
 it("lo que un problema da por sabido se puede mostrar fuera de su ficha", () => {
   const apoyo = /\b(del?|en el) (mismo )?ejemplo\b|^(con|en) (esos?|esa|ese) mism|^mismo caso|\bcon esos números\b|^con (la|los|las) mism[ao]s? |\bteorema \([a-e]\)|\b(con|usa|en) \([a-e]\)/i, faltan: string[] = [], dan: string[] = [];
   for (const f of fichas) for (const [k, p] of (f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? []).entries()) {
@@ -55,6 +66,19 @@ it("lo que un problema da por sabido se puede mostrar fuera de su ficha", () => 
   }
   expect(faltan, "van en contenido/contexto.yml").toEqual([]);
   expect(dan, "los datos traen la respuesta").toEqual(["dos-etapas 1", "proyeccion 1"]); // en estos dos el número coincide y es otro dato
+});
+
+it("los conceptos parecidos en un mismo caso están completos y ninguna ficha tiene dos", () => {
+  const suyas = parecidos.flatMap((g) => g.fichas);
+  expect(new Set(suyas).size).toBe(suyas.length);
+  for (const g of parecidos) {
+    expect(g.fichas.every((id) => fichas.some((f) => f.id === id)), g.id).toBe(true);
+    expect(g.respuestas[g.bien], g.id).toBeTruthy();
+    for (const f of g.filas) {
+      expect([f.valores.length, f.de.length, f.a.length], f.nombre).toEqual(Array(3).fill(g.opciones.length));
+      expect(Math.min(...f.de) >= g.escala.desde && Math.max(...f.a) <= g.escala.hasta, f.nombre).toBe(true);
+    }
+  }
 });
 
 describe.each(fichas.map((f) => [f.id, f] as const))("%s", (_, f) => {

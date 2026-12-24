@@ -1,72 +1,114 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { anota, useAvance } from "../avance/almacen";
 import { contextoDe } from "../avance/repaso";
 import { dia } from "../avance/eventos";
-import { fijo, lecturas, mezcla } from "../comun/numeros";
+import { abiertas } from "../catalogo";
+import { fijo, mezcla, num } from "../comun/numeros";
+import { Notacion } from "../comun/Notacion";
 import { Boton, Html } from "../comun/piezas";
-import { useRecuerdo } from "../comun/ritmo";
+import { abreAyuda, ayudaDe, useMarcha } from "../ejercicios/hoy";
+import { decimalesDe, juzga, leeRespuesta, type Clave, type Juicio } from "../ejercicios/juzga";
 import { variante } from "../ejercicios/variantes";
-import type { Ficha, Problema } from "../tipos";
+import type { Ficha, Parte, Problema } from "../tipos";
 
 type Anota = { bien: boolean; ayuda: boolean };
+type Previsto = Problema["errores"][number];
 
-/** La ayuda que se abrió hoy en cada problema. Sigue contando si se cierra o si se sale y se vuelve, o si la app se recarga. */
-type Ayuda = { dia: number; pista: boolean; solucion: boolean };
-const AYUDAS = "alejandria-ayudas", abiertaHoy = new Map<string, Ayuda>();
-try { for (const [k, v] of Object.entries(JSON.parse(localStorage.getItem(AYUDAS) ?? "{}") as Record<string, Ayuda>)) if (v?.dia === dia(Date.now())) abiertaHoy.set(k, v); } catch { /* sin almacenamiento */ }
-const ayudaDe = (clave: string) => { const a = abiertaHoy.get(clave), hoy = dia(Date.now()); return a?.dia === hoy ? a : { dia: hoy, pista: false, solucion: false }; };
-const abreAyuda = (clave: string, cual: "pista" | "solucion") => { abiertaHoy.set(clave, { ...ayudaDe(clave), [cual]: true }); try { localStorage.setItem(AYUDAS, JSON.stringify(Object.fromEntries(abiertaHoy))); } catch { /* sin almacenamiento */ } };
+const claveDe = (p: Problema): Clave => ({ ...p.respuesta!, proporcion: /proporci[oó]n|probabilidad|porcentaje|poder|por ciento/i.test(p.html), dudoso: Math.abs(p.respuesta!.valor) >= 1 && /%|porcentaje|por ciento|puntos|de cada (100|cien)/i.test(p.html) });
+const TITULOS: Record<Juicio<Previsto>["que"], string> = { bien: "Correcto", mal: "Incorrecto", vacio: "Falta un número", precision: "Falta precisión", porcentaje: "Falta pasar a porcentaje", proporcion: "Falta pasar a proporción", unidad: "Otra unidad" };
+const DECIMALES = ["", "un decimal", "dos decimales", "tres decimales", "cuatro decimales", "cinco decimales", "seis decimales"];
+const cifra = (v: number) => num(v, Math.abs(v) < 0.1 ? 5 : 4);
+/** El título ya dice si está bien: el texto empieza por lo que agrega. */
+const sinTitulo = (html: string) => { const t = html.replace(/^(\s*<p>)?\s*Correcto[.:]\s*(\p{Ll}?)/u, (_, p = "", l: string) => p + l.toUpperCase()); return /^\s*(<p>\s*<\/p>)?\s*$/.test(t) ? "" : t; };
 
-/** ¿Se pide un porcentaje? Entonces "70.5 %" es 70.5. Si lo pedido es una proporción, sigue siendo 0.705. */
-const pidePorcentaje = (p: Problema) => Math.abs(p.respuesta!.valor) >= 1 && /%|porcentaje|por ciento|puntos|de cada (100|cien)/i.test(p.html);
-
-/** Un estado que se conserva al salir de la pantalla y volver, si `guarda`. */
-function useSigue<T>(guarda: boolean, nombre: string, inicial: T): readonly [T, (x: T) => void] {
-  const r = useRecuerdo(nombre, inicial, true), s = useState(inicial);
-  return guarda ? r : s;
+/** Lo que se contesta a un número. */
+function respondeA(p: Problema, j: Juicio<Previsto>, clave: Clave, distintos: number, quedan: number, abierta: boolean) {
+  switch (j.que) {
+    case "bien": return sinTitulo(p.respuesta!.dice);
+    case "vacio": return "<p>Escribe un número, una fracción o una cuenta, como −3/50 o √12.</p>";
+    case "precision": return `<p>${cifra(j.valor!)} es un redondeo de la respuesta. Hace falta ${DECIMALES[decimalesDe(clave)]}. No cuenta como error.</p>`;
+    case "porcentaje": return `<p>${cifra(j.valor!)} está en proporción. No cuenta como error.</p>`;
+    case "proporcion": return `<p>${cifra(j.valor!)} está en porcentaje. No cuenta como error.</p>`;
+    case "unidad": return `<p>La respuesta se pide en ${clave.unidad === "%" ? "porcentaje" : clave.unidad}. No cuenta como error.</p>`;
+    default: return (j.error?.dice ?? `<p>${cifra(j.valor!)} no es el resultado${j.signo ? ": el número coincide y el signo es el contrario" : ""}.${distintos < 2 ? " Revisa el cálculo." : ""}</p>`) + (distintos > 1 && !abierta ? `<p>Debajo ${quedan ? "hay una pista y la solución" : "está la solución"}.</p>` : "");
+  }
 }
+
+/** Las partes del teorema que un texto cita por su letra, como "Usa (a)". En Estudiar y en Repaso el teorema no está a la vista. */
+function citadas(html: string, f?: Ficha): Parte[] {
+  const partes = f?.secciones.find((s) => s.tipo === "teorema")?.partes;
+  if (!partes || !/\([a-h]\)/.test(html)) return [];
+  const b = new DOMParser().parseFromString(html, "text/html").body;
+  b.querySelectorAll(".katex").forEach((x) => x.remove());
+  const letras = new Set([...b.textContent!.matchAll(/(?:^|\s)\(([a-h])\)/g)].map((m) => m[1]));
+  return partes.filter((x) => letras.has(/^([a-h])\./.exec(x.titulo)?.[1] ?? ""));
+}
+
+const dedo = matchMedia("(pointer: coarse)").matches;
+const TECLAS = [["−", "Menos"], ["/", "Dividido entre"], ["√", "Raíz"], ["(", "Abrir paréntesis"], [")", "Cerrar paréntesis"]] as const;
+
+/** El campo de la respuesta, con su unidad, los decimales que hacen falta y lo que se leyó si se escribió una cuenta. */
+function Campo({ id, clave, texto, pon, comprueba }: { id: string; clave: Clave; texto: string; pon: (t: string) => void; comprueba: () => void }) {
+  const ref = useRef<HTMLInputElement>(null), [leido, ponLeido] = useState(""), d = decimalesDe(clave), u = clave.unidad;
+  useEffect(() => {
+    ponLeido("");
+    const n = setTimeout(() => {
+      const { valores, cuenta, unidad } = leeRespuesta(texto), suf = unidad === "%" ? " %" : "";
+      if (cuenta && valores.length) ponLeido(`Leído como ${valores.map(cifra).join(" o ")}${suf}`);
+      else if (valores.length > 1 && texto.includes(",")) ponLeido(`Puede ser ${[...valores].sort((a, b) => a - b).map(cifra).join(" o ")}`);
+    }, 400);
+    return () => clearTimeout(n);
+  }, [texto]);
+  const mete = (t: string) => { const i = ref.current!; i.focus(); i.setRangeText(t, i.selectionStart ?? i.value.length, i.selectionEnd ?? i.value.length, "end"); pon(i.value); };
+  return <form className="resp" onSubmit={(e) => { e.preventDefault(); comprueba(); }}>
+    <label htmlFor={id}>Respuesta{d > 0 && `, con ${DECIMALES[d]}`}<span className="con-unidad"><input ref={ref} id={id} value={texto} onChange={(e) => pon(e.target.value)} autoComplete="off" inputMode={dedo ? "decimal" : "text"} aria-describedby={u ? `${id}-u` : undefined} />{u && <span className="unidad" id={`${id}-u`}>{u}</span>}</span></label>
+    <button className="b">Comprobar</button>
+    <output className="leido" htmlFor={id}>{leido}</output>
+    <div className="teclas" role="group" aria-label="Signos">{TECLAS.map(([t, n]) => <button key={t} type="button" className="b dos" aria-label={n} onPointerDown={(e) => e.preventDefault()} onClick={() => mete(t)}>{t}</button>)}</div>
+  </form>;
+}
+
+const Marca = ({ bien }: { bien: boolean }) => <span className="juicio"><svg viewBox="0 0 16 16" aria-hidden="true"><path d={bien ? "M2.5 8.5 6.5 12.5 13.5 4" : "M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5"} /></svg>{bien ? "Correcta" : "Tu respuesta"}</span>;
 
 /** Un problema escrito en la ficha. La primera respuesta del día es la que cuenta. Con `de`, la ficha de origen, muestra los datos que ahí se dan por sabidos. */
 export function UnProblema({ p, n, ficha, clave, alResponder, de }: { de?: Ficha; p: Problema; n: number; ficha: string; clave: string; alResponder?: (r: Anota) => void }) {
-  // Dentro de la ficha, lo respondido hoy sigue ahí al cambiar de paso. En el Repaso y en los mezclados cada pregunta empieza vacía.
-  const { eventos } = useAvance(), hoy = dia(Date.now()), marca = `problema-${hoy}-${clave}`;
-  const [texto, ponTexto] = useSigue(!alResponder, `${marca}-texto`, ""), [dicho, ponDicho] = useSigue(!alResponder, `${marca}-dicho`, ""), [bien, ponBien] = useSigue<boolean | null>(!alResponder, `${marca}-bien`, null), [pistas, ponPistas] = useState(0), [ve, ponVe] = useState(false), [contado, ponContado] = useState(false), [toca, ponToca] = useSigue(!alResponder, `${marca}-toca`, -1);
-  const orden = useMemo(() => mezcla(p.opciones?.length ?? 0), [p]);
-  const abierta = !p.respuesta && !p.opciones, id = `${clave}-r`;
-  const cuenta = (b: boolean, clase: "calcular" | "elegir" | "demostrar") => {
-    ponBien(b);
-    if (contado) return;
-    ponContado(true);
-    const a = ayudaDe(clave), ayuda = a.pista || a.solucion;
+  // Dentro de la ficha, lo de hoy sigue ahí al salir y volver. En el Repaso y en los mezclados cada pregunta empieza vacía.
+  const { eventos } = useAvance(), hoy = dia(Date.now()), guarda = !alResponder, [m, marca] = useMarcha(clave, guarda), [contado, ponContado] = useState(-1);
+  const orden = useMemo(() => mezcla(p.opciones?.length ?? 0), [p]), abierta = !p.respuesta && !p.opciones, pide = useMemo(() => (p.respuesta ? claveDe(p) : null), [p]);
+  const juicio = pide && m.comprobado ? juzga(m.texto, pide, p.errores) : null, elegida = p.opciones?.[m.toca];
+  const bien = juicio ? juicio.que === "bien" : m.toca === 0, dicho = juicio ? respondeA(p, juicio, pide!, m.malos.length, p.pistas.length - m.pistas, m.ve) : elegida ? sinTitulo(elegida.dice) : "";
+  const cuenta = (b: boolean, clase: "calcular" | "elegir" | "demostrar", error?: string) => {
+    if (contado === hoy) return;
+    ponContado(hoy);
+    const a = ayudaDe(clave), ayuda = clase === "demostrar" ? !b || a.pista : a.pista || a.solucion;
     // Cuenta el primer intento del día, aunque se salga de la ficha y se vuelva.
-    if (!eventos.some((e) => e.tipo === "respuesta" && e.ejercicio === clave && dia(e.t) === hoy)) anota({ tipo: "respuesta", ficha, ejercicio: clave, bien: b, ayuda, clase });
+    if (!eventos.some((e) => e.tipo === "respuesta" && e.ejercicio === clave && dia(e.t) === hoy)) anota({ tipo: "respuesta", ficha, ejercicio: clave, bien: b, ayuda, clase, ...(error && { error }) });
     alResponder?.({ bien: b, ayuda });
   };
-  const comprueba = (e: React.FormEvent) => {
-    e.preventDefault();
-    const r = p.respuesta!, van = [...new Set([...lecturas(texto), ...(pidePorcentaje(p) ? lecturas(texto, true) : [])])];
-    if (!van.length) return ponBien(null), ponDicho("<p>Escribe un número o una fracción, como −3/50.</p>");
-    // "1,200" y "70.5 %" se pueden leer de dos maneras: basta con que una sea la respuesta.
-    const ok = van.some((v) => Math.abs(v - r.valor) <= r.tol + 1e-9), error = p.errores.find((x) => van.some((v) => Math.abs(v - x.valor) <= Math.max(0.0006, Math.abs(x.valor) * 0.004)));
-    ponDicho(ok ? r.dice || "<p>Correcto.</p>" : error?.dice ?? `<p>${texto.trim().replace(/[<&]/g, "")} no es el resultado. Revisa el cálculo o abre una pista.</p>`);
-    cuenta(ok, "calcular");
+  const comprueba = () => {
+    const j = juzga(m.texto, pide!, p.errores), mal = j.que === "mal";
+    marca({ comprobado: true, malos: mal && !m.malos.includes(j.valor!) ? [...m.malos, j.valor!] : m.malos });
+    if (mal || j.que === "bien") cuenta(!mal, "calcular", j.error && (j.error.id ?? String(j.error.valor)));
   };
+  const responde = (b: boolean) => { marca({ propia: b }); cuenta(b, "demostrar"); };
+  const f = de ?? abiertas.get(ficha), ayudas = [...p.pistas.slice(0, m.pistas).map((x, i) => ({ t: p.pistas.length > 1 ? `Pista ${i + 1} de ${p.pistas.length}` : "Pista", x })), ...(m.ve ? [{ t: "Solución", x: p.solucion }] : [])], vistas = new Set<Parte>();
+  const antes = guarda && !juicio && !elegida && m.propia === null && eventos.some((e) => e.tipo === "respuesta" && e.ejercicio === clave && dia(e.t) === hoy);
   return <li><span className="num" aria-hidden="true">{n}</span><div>
     <h3 dangerouslySetInnerHTML={{ __html: p.titulo }} />
     <Html html={p.html} />
     {de && <Contexto f={de} p={p} />}
-    {p.respuesta && <form className="resp" onSubmit={comprueba}><label htmlFor={id}>Respuesta<input id={id} value={texto} onChange={(e) => { ponTexto(e.target.value); if (!bien) ponDicho(""); }} autoComplete="off" inputMode="text" /></label><button className="b">Comprobar</button></form>}
-    {p.opciones && <div className="opciones">{orden.map((i) => <button key={i} type="button" className="b dos" aria-pressed={toca === i} onClick={() => { ponToca(i); ponDicho(p.opciones![i].dice || (i === 0 ? "Correcto." : "No es esa.")); cuenta(i === 0, "elegir"); }} dangerouslySetInnerHTML={{ __html: p.opciones![i].html }} />)}</div>}
-    <div aria-live="polite">{dicho && <div className="dicho"><b>{bien ? "Bien" : bien === false ? "Todavía no" : "Falta un número"}</b><Html html={dicho} clase="aviso" /></div>}</div>
+    {pide && <Campo id={`${clave}-r`} clave={pide} texto={m.texto} pon={(texto) => marca({ texto, comprobado: false })} comprueba={comprueba} />}
+    {p.opciones && <div className="opciones">{orden.map((i) => { const buena = i === 0 && (bien || m.ve), suya = i === m.toca && i > 0; return <button key={i} type="button" className={`b dos ${buena ? "buena" : ""}`} aria-pressed={m.toca === i} onClick={() => { if (bien) return; marca({ toca: i }); cuenta(i === 0, "elegir"); }}><span className="o" dangerouslySetInnerHTML={{ __html: p.opciones![i].html }} />{(buena || suya) && <Marca bien={buena} />}</button>; })}</div>}
+    <div aria-live="polite">{(juicio || elegida) && <div className="dicho" key={juicio ? `${juicio.que}${juicio.valor}` : m.toca}><b>{juicio ? TITULOS[juicio.que] : bien ? "Correcto" : "Incorrecto"}</b>{dicho && <Html html={dicho} clase="aviso" />}</div>}{antes && <p className="menor" style={{ marginTop: 16 }}>Respondido hoy.</p>}</div>
     <div className="ayudas"><div className="fila">
-      {pistas < p.pistas.length && <Boton onClick={() => { abreAyuda(clave, "pista"); ponPistas(pistas + 1); }}>{pistas ? "Otra pista" : "Ver una pista"}</Boton>}
-      <Boton aria-expanded={ve} onClick={() => { abreAyuda(clave, "solucion"); ponVe(!ve); }}>{ve ? "Ocultar la solución" : "Ver la solución"}</Boton>
+      {m.pistas < p.pistas.length && <Boton onClick={() => { abreAyuda(clave, "pista"); marca({ pistas: m.pistas + 1 }); }}>{m.pistas ? "Otra pista" : "Ver una pista"}</Boton>}
+      <Boton aria-expanded={m.ve} onClick={() => { abreAyuda(clave, "solucion"); marca({ ve: !m.ve }); }}>{m.ve ? "Ocultar la solución" : "Ver la solución"}</Boton>
+      {guarda && (juicio?.que === "bien" || elegida || m.propia !== null) && <Boton onClick={() => marca(null)}>Responder de nuevo</Boton>}
     </div>
-      {p.pistas.slice(0, pistas).map((x, i) => <div className="ayuda" key={i}><h4>Pista</h4><Html html={x} /></div>)}
-      {ve && <div className="ayuda"><h4>Solución</h4><Html html={p.solucion} />
-        {abierta && !contado && <div style={{ marginTop: 16 }}><p className="rotulo">Compara con lo que escribiste. ¿La resolviste sin ayuda?</p><div className="fila" style={{ marginTop: 8 }}><Boton onClick={() => { const ayuda = ayudaDe(clave).pista; ponContado(true); ponBien(true); anota({ tipo: "respuesta", ficha, ejercicio: clave, bien: true, ayuda, clase: "demostrar" }); alResponder?.({ bien: true, ayuda }); }}>Sí</Boton><Boton onClick={() => { ponContado(true); ponBien(false); anota({ tipo: "respuesta", ficha, ejercicio: clave, bien: false, ayuda: true, clase: "demostrar" }); alResponder?.({ bien: false, ayuda: true }); }}>Todavía no</Boton></div></div>}
-        {abierta && contado && <p className="menor" style={{ marginTop: 12 }}>Respuesta registrada.</p>}
-      </div>}
+      {ayudas.map(({ t, x }) => <div className="ayuda" key={t}><h4>{t}</h4><Html html={x} />
+        {citadas(x, f).filter((y) => !vistas.has(y) && vistas.add(y)).map((y) => <div className="citada" key={y.titulo}><Html html={y.titulo} como="h4" clase="" /><Html html={y.html} /></div>)}
+        {t === "Solución" && abierta && (m.propia === null ? <div style={{ marginTop: 16 }}><p className="rotulo">Compara con lo que escribiste. ¿La resolviste sin ayuda?</p><div className="fila" style={{ marginTop: 8 }}><Boton onClick={() => responde(true)}>Sí</Boton><Boton onClick={() => responde(false)}>Todavía no</Boton></div></div> : <p className="menor" style={{ marginTop: 12 }}>Respuesta registrada.</p>)}
+      </div>)}
     </div>
   </div></li>;
 }
@@ -74,7 +116,7 @@ export function UnProblema({ p, n, ficha, clave, alResponder, de }: { de?: Ficha
 /** Los datos de la ficha que un problema da por sabidos. Fuera de su ficha no están a la vista. */
 export const Contexto = ({ f, p }: { f: Ficha; p: Problema }) => <>{p.datos && <div className="contexto"><p className="rotulo">Datos del problema</p><Html html={p.datos} /></div>}{contextoDe(f, p).map((c, i) => <details className="contexto" key={i} open={"p" in c && c.p.html.length < 900}><summary>{c.titulo}</summary>{"p" in c ? <Html html={c.p.html} /> : <>
   <Html html={c.s.html} />
-  {c.s.filas && <dl className="nota">{c.s.filas.map((x, k) => <div key={k}><Html html={x[0]} como="dt" clase="" /><Html html={x[1]} como="dd" clase="" /><Html html={x[2]} como="dd" clase="" /></div>)}</dl>}
+  <Notacion s={c.s} />
   {c.s.partes?.map((x, k) => <div key={k}><Html html={x.titulo} como="h4" clase="" /><Html html={x.html} /></div>)}</>}</details>)}</>;
 
 const parrafos = (t: string) => t.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`).split(/\n\n+/).map((x) => `<p>${x.replace(/\n/g, "<br>")}</p>`).join("");
@@ -86,8 +128,8 @@ export function ConVariantes({ id, ficha, n, semilla: inicial, alResponder }: { 
     const dato = (f: string | ((p: any, c: any) => string)) => (typeof f === "function" ? f(v.p, v.c) : f);
     return {
       titulo: e.titulo, html: parrafos(e.forma === "linea" ? v.enunciado.replace("Toca la línea donde se equivoca y escribe el número que debió salir.", "Busca la línea donde se equivoca y escribe el número que debió salir ahí.") : v.enunciado),
-      respuesta: v.valor === undefined ? undefined : { valor: v.valor, tol: v.tol, dice: `<p>Correcto: ${fijo(v.valor, e.decimales ?? 2)}.</p>` },
-      errores: (e.errores ?? []).map((x) => ({ valor: x.valor(v.p, v.c), dice: `<p>${x.dice(v.p, v.c)}</p>` })).filter((x) => Number.isFinite(x.valor)),
+      respuesta: v.valor === undefined ? undefined : { valor: v.valor, tol: v.tol, dice: `<p>El resultado es ${fijo(v.valor, e.decimales ?? 2)}.</p>` },
+      errores: (e.errores ?? []).map((x) => ({ id: x.id, valor: x.valor(v.p, v.c), dice: `<p>${x.dice(v.p, v.c)}</p>` })).filter((x) => Number.isFinite(x.valor)),
       pistas: e.pistas.map((x) => parrafos(dato(x))), solucion: e.solucion(v.p, v.c).map(parrafos).join(""),
     };
   }, [e, v]);

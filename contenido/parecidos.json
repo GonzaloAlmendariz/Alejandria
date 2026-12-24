@@ -1,0 +1,91 @@
+[
+  {
+    "id": "errores",
+    "titulo": "Desviación, error y margen",
+    "fichas": ["varianzas", "error-estandar"],
+    "caso": "El gasto diario en una ciudad inventada tiene un promedio de 50 soles y una desviación estándar de 10. Se sortea una muestra de hogares.",
+    "mando": "Hogares en la muestra",
+    "opciones": ["25", "100", "400"],
+    "pregunta": "Si la muestra pasa de 25 a 400 hogares, ¿qué se achica?",
+    "respuestas": ["Las tres medidas", "El error estándar y el margen", "Solo el margen"],
+    "bien": 1,
+    "escala": { "desde": 38, "hasta": 62, "marcas": [40, 45, 50, 55, 60], "de": "soles" },
+    "filas": [
+      { "nombre": "Desviación estándar", "color": "muestra", "dice": "Cuánto se alejan los hogares del promedio.", "valores": ["10 soles", "10 soles", "10 soles"], "de": [40, 40, 40], "a": [60, 60, 60] },
+      { "nombre": "Error estándar", "color": "estimacion", "dice": "Cuánto varía el promedio de una muestra a otra.", "valores": ["2 soles", "1 sol", "0.5 soles"], "de": [48, 49, 49.5], "a": [52, 51, 50.5] },
+      { "nombre": "Margen con 95 % de confianza", "color": "estimacion", "dice": "Lo que se suma y se resta al promedio de la muestra para formar el intervalo.", "valores": ["3.9 soles", "2 soles", "1 sol"], "de": [46.08, 48.04, 49.02], "a": [53.92, 51.96, 50.98] }
+    ],
+    "explica": "La desviación habla de los hogares, y ellos siguen siendo igual de distintos. El error estándar y el margen hablan del promedio de la muestra, que varía menos cuando hay más hogares. Con cuatro veces más hogares, los dos bajan a la mitad."
+  },
+  {
+    "id": "pruebas",
+    "titulo": "Valor p y poder",
+    "fichas": ["valor-p", "poder"],
+    "caso": "Un programa de ahorro se prueba con 200 hogares que lo reciben y 200 que no. El ahorro tiene una desviación estándar de 10 soles. El estudio se diseñó para detectar un efecto de 3 soles.",
+    "mando": "Diferencia que salió en el estudio",
+    "opciones": ["1 sol", "2 soles", "3 soles"],
+    "pregunta": "Si en el mismo estudio sale una diferencia mayor, ¿qué cambia?",
+    "respuestas": ["El valor p", "El poder", "Los dos"],
+    "bien": 0,
+    "escala": { "desde": 0, "hasta": 100, "marcas": [0, 25, 50, 75, 100], "de": "%" },
+    "filas": [
+      { "nombre": "Valor p", "color": "estimacion", "dice": "Si el programa no sirviera, cada cuánto saldría una diferencia así de grande o mayor, hacia cualquier lado.", "valores": ["32 %", "4.6 %", "0.3 %"], "de": [0, 0, 0], "a": [31.7, 4.6, 0.3] },
+      { "nombre": "Poder", "color": "muestra", "dice": "Si el efecto fuera de 3 soles, cada cuánto el estudio lo detectaría.", "valores": ["85 %", "85 %", "85 %"], "de": [0, 0, 0], "a": [85.1, 85.1, 85.1] }
+    ],
+    "explica": "El valor p se calcula con el resultado, así que cambia con él. El poder se calcula antes de tener datos, con el tamaño de la muestra y el efecto que se quiere detectar. El resultado no lo mueve."
+  },
+  {
+    "id": "intervalos",
+    "titulo": "Confianza y credibilidad",
+    "fichas": ["intervalo", "conjugados"],
+    "caso": "En una muestra de 20 hogares, 12 usan un comedor popular. Un estudio anterior, en el mismo barrio, encontró que lo usaba el 40 %.",
+    "mando": "Estudio anterior",
+    "opciones": ["No hay", "De 20 hogares", "De 100 hogares"],
+    "pregunta": "Si se toma en cuenta el estudio anterior, ¿qué intervalo cambia?",
+    "respuestas": ["El de confianza", "El creíble", "Los dos"],
+    "bien": 1,
+    "escala": { "desde": 20, "hasta": 90, "marcas": [20, 40, 60, 80], "de": "%" },
+    "filas": [
+      { "nombre": "Intervalo de confianza", "color": "muestra", "dice": "El método acierta cerca de 95 de cada 100 veces. Usa solo la muestra.", "valores": ["39 a 81 %", "39 a 81 %", "39 a 81 %"], "de": [38.5, 38.5, 38.5], "a": [81.5, 81.5, 81.5] },
+      { "nombre": "Intervalo creíble", "color": "estimacion", "dice": "El valor está ahí con probabilidad de 95 %, según la muestra y lo que se sabía antes.", "valores": ["38 a 78 %", "35 a 65 %", "35 a 52 %"], "de": [38.4, 35.1, 34.8], "a": [78.2, 64.9, 52.3] }
+    ],
+    "explica": "El intervalo de confianza sale solo de los 20 hogares. El creíble mezcla la muestra con lo que se sabía antes. Sin un estudio anterior, los dos se parecen. Con uno grande, el creíble se angosta y se acerca al 40 %."
+  },
+  {
+    "id": "grupos",
+    "titulo": "Estratos y conglomerados",
+    "fichas": ["estratos", "conglomerados"],
+    "caso": "Una ciudad tiene 100 manzanas grandes. El gasto tiene una desviación estándar de 10 soles y se harán 100 entrevistas. Hay tres maneras de repartirlas.",
+    "mando": "Parecido entre vecinos",
+    "opciones": ["Ninguno", "Bajo", "Alto"],
+    "pregunta": "Si los vecinos se parecen más entre sí, ¿qué pasa con el error estándar?",
+    "respuestas": ["Baja en las tres maneras", "Baja en los estratos y sube en los conglomerados", "Sube en los estratos y baja en los conglomerados"],
+    "bien": 1,
+    "escala": { "desde": 0, "hasta": 2, "marcas": [0, 0.5, 1, 1.5, 2], "de": "soles" },
+    "filas": [
+      { "nombre": "Muestra simple", "color": "muestra", "dice": "Se sortean 100 hogares en toda la ciudad.", "valores": ["1 sol", "1 sol", "1 sol"], "de": [0, 0, 0], "a": [1, 1, 1] },
+      { "nombre": "Estratos", "color": "estimacion", "dice": "Una entrevista en cada una de las 100 manzanas.", "valores": ["1 sol", "0.95 soles", "0.84 soles"], "de": [0, 0, 0], "a": [1, 0.949, 0.837] },
+      { "nombre": "Conglomerados", "color": "estimacion", "dice": "Se sortean 10 manzanas y se hacen 10 entrevistas en cada una.", "valores": ["1 sol", "1.34 soles", "1.84 soles"], "de": [0, 0, 0], "a": [1, 1.342, 1.844] }
+    ],
+    "explica": "En los estratos se visitan todas las manzanas, así que las diferencias entre ellas no agregan error. En los conglomerados se visitan algunas, y el resultado depende de cuáles salieron. Mientras más se parecen los vecinos, más pesa esa diferencia."
+  },
+  {
+    "id": "pesos",
+    "titulo": "Ponderar y calibrar",
+    "fichas": ["peso", "calibracion"],
+    "caso": "Una provincia inventada tiene 800 hogares urbanos y 200 rurales. Se sortean 50 de cada zona. El gasto real es de 54 soles en promedio. En las dos zonas, los jóvenes son el 40 % y gastan 20 soles más.",
+    "mando": "Jóvenes entre quienes contestaron",
+    "opciones": ["40 %", "25 %", "10 %"],
+    "pregunta": "Si contestan menos jóvenes de los que hay, ¿qué promedio sigue en 54?",
+    "respuestas": ["El ponderado", "El calibrado", "Los dos"],
+    "bien": 1,
+    "escala": { "desde": 36, "hasta": 58, "marcas": [40, 45, 50, 55], "de": "soles" },
+    "real": 54,
+    "filas": [
+      { "nombre": "Sin pesos", "color": "muestra", "dice": "Todos los hogares cuentan igual. La zona rural cuenta de más.", "valores": ["45 soles", "42 soles", "39 soles"], "de": [45, 42, 39], "a": [45, 42, 39] },
+      { "nombre": "Ponderado", "color": "estimacion", "dice": "Cada hogar cuenta por los que representa según el sorteo. Corrige la zona.", "valores": ["54 soles", "51 soles", "48 soles"], "de": [54, 51, 48], "a": [54, 51, 48] },
+      { "nombre": "Calibrado", "color": "estimacion", "dice": "Los pesos se ajustan para que los jóvenes vuelvan a ser el 40 %, un dato del censo.", "valores": ["54 soles", "54 soles", "54 soles"], "de": [54, 54, 54], "a": [54, 54, 54] }
+    ],
+    "explica": "Los pesos del sorteo corrigen lo que el diseño decidió: aquí, entrevistar de más en la zona rural. No saben quién dejó de contestar. Calibrar usa un dato de fuera para corregirlo. Funciona porque, dentro de cada edad, quienes contestaron gastan como quienes no."
+  }
+]

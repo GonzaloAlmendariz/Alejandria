@@ -23,6 +23,12 @@ confunde:
 - $f(x)$ | **La densidad:** probabilidad por unidad de $x$. | $0.05$ por minuto
 - $P(a\le X\le b)$ | **La probabilidad de un tramo.** | $0.25$ entre 25 y 30
 - $c$ | **Un factor para cambiar de unidad.** | $\tfrac1{60}$, de minutos a horas
+- $h$ | **El ancho de un tramo corto.** |
+- $Y=cX$ | **El mismo número en otra unidad.** $y$ es uno de sus valores. | horas
+- $f_Y$ | **La densidad de $Y$.** | $3$ por hora
+
+### Símbolos de fichas anteriores
+- $M$ | **Un número que la densidad no pasa** en el tramo. |
 
 :::anota
 $$\n{1}{P}(\n{2}{25}\le\n{3}{X}\le30)=\n{4}{0.25}$$
@@ -69,10 +75,16 @@ Lo que se angosta crece, y el área no cambia.
 
 ### 1. Tramo cada vez más angosto
 Si $f$ no pasa de $M$ cerca de $x$, el área sobre un tramo de ancho $h$ no pasa de $Mh$. La probabilidad del punto es menor que eso para cualquier $h$, por chico que sea. Solo puede ser cero. **Queda probado (a).**
+:::cuenta Tramos cada vez más cortos
+Con altura 0.05 por minuto, un minuto tiene probabilidad 0.05. Un segundo, 0.0008. Un instante exacto, cero.
+:::
 ### 2. Aproximación con un rectángulo
 En un tramo corto, $f$ casi no cambia y el área se parece a la de un rectángulo de altura $f(x)$. **Queda probado (b).**
 :::usa pedacitos
 Es un solo tramo de la suma.
+:::
+:::cuenta Dos minutos
+Con altura 0.05, entre 24 y 26 minutos hay $0.05\cdot2=0.10$.
 :::
 ### 3. Misma área en otra unidad
 $Y$ está entre $y-\tfrac h2$ e $y+\tfrac h2$ cuando $X$ está en un tramo de ancho $h/c$ alrededor de $y/c$. Por (b), su probabilidad es casi $f(y/c)\cdot\tfrac hc$. Divide entre $h$ para tener la altura. **Queda probado (c).**

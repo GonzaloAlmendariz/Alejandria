@@ -24,6 +24,13 @@ confunde:
 - $q_p$ | **El percentil:** el valor que deja una parte $p$ por debajo. | $q_{0.25}=0.5$
 - $F^{-1}(p)$ | **La acumulada al revés.** Es otra forma de escribir $q_p$. |
 - $U$ | **Un número al azar** entre 0 y 1, con densidad constante. | lo que da `runif`
+- $X$ | **El número que depende del azar.** |
+- $a,\;b$ | **Los bordes de un tramo.** |
+- $\hat q_p$ | **El percentil calculado con tu muestra.** |
+
+### Símbolos de fichas anteriores
+- $h$ | **El ancho de un tramo corto.** |
+- $n$ | **El tamaño de la muestra.** | 400
 
 La mayúscula es la acumulada y la minúscula, la densidad:
 :::anota
@@ -74,13 +81,22 @@ $$\n{1}{\text{EE}(\hat q_p)}\approx\frac{\n{2}{\sqrt{p(1-p)/n}}}{\n{3}{f(q_p)}}$
 
 ### 1. Resta de acumuladas
 Lo que queda hasta $b$ es lo que queda hasta $a$ más lo que hay entre los dos. Despeja. **Queda probado (a).**
+:::cuenta Con $F(x)=x^2$
+Entre 0.5 y 0.8 hay $0.64-0.25=0.39$.
+:::
 ### 2. Derivada de la acumulada
 $F(x+h)-F(x)$ es el área de un tramo de ancho $h$, casi $f(x)h$. Divide entre $h$ y achica. **Queda probado (b).**
 :::usa altura-prob
 La probabilidad de un tramo corto es altura por ancho.
 :::
+:::cuenta En $x=0.5$
+Con un paso de 0.01: $\dfrac{0.51^2-0.50^2}{0.01}=1.01$. La densidad ahí es $2\cdot0.5=1$.
+:::
 ### 3. Inversa de la acumulada
 Como $F$ sube, $F^{-1}(U)\le x$ pasa justo cuando $U\le F(x)$. Y un número sorteado entre 0 y 1 queda por debajo de $F(x)$ con probabilidad $F(x)$. **Queda probado (c).**
+:::cuenta Dos sorteos
+Aquí $F^{-1}(u)=\sqrt u$. Si sale 0.25, el valor es 0.5. Si sale 0.81, es 0.9.
+:::
 :::nota Simulación en R
 Detrás de `rexp` o de `rnorm` hay números entre 0 y 1, transformados.
 :::

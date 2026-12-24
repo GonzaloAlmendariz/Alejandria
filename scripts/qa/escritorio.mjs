@@ -31,7 +31,7 @@ await p.evaluate(() => { location.hash = "/ficha/fpc"; });
 await p.locator(".notas textarea").fill("Con la carpeta detenida"); await p.getByText("Guardar la nota").click();
 await p.locator(".notas li", { hasText: "Con la carpeta detenida" }).waitFor({ timeout: 3000 });
 await p.locator(".aviso-guardado", { hasText: "no responde" }).waitFor({ timeout: 8000 });
-await p.evaluate(() => { location.hash = "/ajustes"; }); await p.getByText("Falta copiarlas a esta carpeta").waitFor({ timeout: 3000 });
+await p.evaluate(() => { location.hash = "/ajustes"; }); await p.getByText("Copia pendiente en la carpeta").waitFor({ timeout: 3000 });
 if (process.argv[2]) await p.screenshot({ path: process.argv[2].replace(".png", "-detenida.png") });
 const fd = fs.openSync(lento, fs.constants.O_RDWR | fs.constants.O_NONBLOCK); fs.rmSync(lento); fs.closeSync(fd); // la carpeta contesta
 const texto = () => fs.readdirSync(carpeta).map((x) => fs.readFileSync(path.join(carpeta, x), "utf8")).join("");

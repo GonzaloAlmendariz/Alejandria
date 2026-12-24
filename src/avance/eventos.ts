@@ -1,6 +1,6 @@
 /** El avance es una lista de hechos que solo crece. Todo lo demás se calcula a partir de ella. */
 export type Datos =
-  | { tipo: "respuesta"; ficha: string; ejercicio: string; semilla?: number; bien: boolean; ayuda: boolean; clase: Clase }
+  | { tipo: "respuesta"; ficha: string; ejercicio: string; semilla?: number; bien: boolean; ayuda: boolean; clase: Clase; /** El error previsto que se reconoció: su número en la ficha, o su nombre en un ejercicio con números que cambian. */ error?: string }
   | { tipo: "abrio"; ficha: string }
   | { tipo: "nota"; ficha: string; clase: "duda" | "ejemplo" | "correccion" | "explicacion"; texto: string }
   | { tipo: "anula"; de: string }
@@ -50,7 +50,7 @@ export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): 
     return !gemelo || leida;
   });
   const r = suyos.filter((e) => e.tipo === "respuesta");
-  if (!r.length) return { estado: suyos.length ? "vista" : "sin ver", escalon: 0, debe: null, ultimo: null };
+  if (!r.length) { const t = conocidas(eventos).get(ficha); return { estado: suyos.length ? "vista" : "sin ver", escalon: 0, debe: t === undefined ? null : dia(t) + PLAZO_CONOCIDA, ultimo: null }; }
   let escalon = 0, recaida = false, ultimo: number | null = null, desde = 0, lejos = false;
   const dias = new Set<number>(), clases = new Set<Clase>();
   for (const e of r) {
@@ -71,8 +71,11 @@ export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): 
   return { estado: recaida ? "por afirmar" : dominada ? "dominada" : "en marcha", escalon, ultimo, debe: desde + (recaida ? 2 : ESCALERA[escalon]) };
 }
 
-/** Las preguntas de repaso que faltan hoy, tres como máximo contando las ya respondidas: las más atrasadas, de capítulos distintos mientras se pueda. */
-export function paraHoy(fichas: { id: string; cap: number }[], eventos: Evento[], hoy: number, tope = 3) {
+/** Preguntas de repaso por día. La Portada y el Repaso toman de aquí el mismo número. */
+export const POR_DIA = 5;
+
+/** Las preguntas de repaso que faltan hoy, POR_DIA como máximo contando las ya respondidas: las más atrasadas, de capítulos distintos mientras se pueda. */
+export function paraHoy(fichas: { id: string; cap: number }[], eventos: Evento[], hoy: number, tope = POR_DIA) {
   const antes = eventos.filter((e) => dia(e.t) < hoy), respondidas = new Set(eventos.flatMap((e) => (e.tipo === "respuesta" && dia(e.t) === hoy ? [e.ficha] : [])));
   const tocaba = (id: string) => { const d = avanceDe(id, antes).debe; return d !== null && d <= hoy; };
   const cupo = tope - fichas.filter((f) => respondidas.has(f.id) && tocaba(f.id)).length;
@@ -81,6 +84,12 @@ export function paraHoy(fichas: { id: string; cap: number }[], eventos: Evento[]
   for (const f of v) if (r.length < cupo && !r.some((x) => x.cap === f.cap)) r.push(f);
   for (const f of v) if (r.length < cupo && !r.includes(f)) r.push(f);
   return r;
+}
+
+/** Otras preguntas para quien pide más al terminar. Dejan fuera las de `vistas` y lo que ya se respondió hoy. */
+export function masParaHoy(fichas: { id: string; cap: number }[], eventos: Evento[], hoy: number, vistas: string[] = []) {
+  const fuera = new Set([...vistas, ...eventos.flatMap((e) => (e.tipo === "respuesta" && dia(e.t) === hoy ? [e.ficha] : []))]);
+  return paraHoy(fichas.filter((f) => !fuera.has(f.id)), eventos, hoy);
 }
 
 export function une(...listas: Evento[][]) {
@@ -98,3 +107,26 @@ export function guardadas(eventos: Evento[]) {
 
 /** La ficha asignada a cada búsqueda sin resultado. Vale la última elección. */
 export const asignadas = (eventos: Evento[]) => new Map(eventos.flatMap((e) => (e.tipo === "ajuste" && e.clave.startsWith("alias:") ? [[e.clave.slice(6), e.valor] as const] : [])));
+
+/** Búsquedas que se cerraron sin abrir ningún resultado, de la más reciente a la más antigua. Un valor vacío la quita de la lista. */
+export const SIN_ABRIR = "sin-abrir:";
+export function sinAbrir(eventos: Evento[]) {
+  const m = new Map<string, boolean>();
+  for (const e of eventos) if (e.tipo === "ajuste" && e.clave.startsWith(SIN_ABRIR)) { const k = e.clave.slice(SIN_ABRIR.length); m.delete(k); m.set(k, Boolean(e.valor)); }
+  return [...m].filter(([, v]) => v).map(([k]) => k).reverse();
+}
+
+/** Días hasta la pregunta que comprueba una ficha marcada como conocida. */
+export const PLAZO_CONOCIDA = 7;
+/** Fichas marcadas con "Ya la conozco" y cuándo. Vale la última marca; una vacía la deshace. En cuanto hay una respuesta, manda la respuesta. */
+export function conocidas(eventos: Evento[]) {
+  const m = new Map<string, number>();
+  for (const e of eventos) if (e.tipo === "ajuste" && e.clave.startsWith("conocida:")) { const k = e.clave.slice(9); if (e.valor) m.set(k, e.t); else m.delete(k); }
+  return m;
+}
+/** Prefijo del ajuste que saca una búsqueda de la lista de Ajustes. */
+export const FUERA = "busqueda-fuera:";
+export const quitadas = (eventos: Evento[]) => {
+  const m = new Map(eventos.flatMap((e) => (e.tipo === "ajuste" && e.clave.startsWith(FUERA) ? [[e.clave.slice(FUERA.length), e.valor] as const] : [])));
+  return new Set([...m].filter(([, v]) => v).map(([k]) => k));
+};

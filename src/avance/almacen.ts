@@ -2,15 +2,21 @@ import { useSyncExternalStore } from "react";
 import { deOtroDia, reconoce, une, vigentes, type Datos, type Evento } from "./eventos";
 
 type Respuesta = { ok: boolean; mensaje?: string; carpeta?: string; eventos?: Evento[]; guardados?: string[]; danadas?: number; errores?: string[]; /** La carpeta elegida está al día. Puede fallar ella y no la copia local. */ enCarpeta?: boolean };
-export type EstadoIpad = Respuesta & { hay?: boolean; activo?: boolean; activando?: "" | "conectando" | "permiso"; direccion?: string; /** La que tenía antes, si cambió. */ anterior?: string; dueno?: string; problema?: string };
-type Puente = { leer(): Promise<Respuesta>; guardar(e: Evento[]): Promise<Respuesta>; elegir?(): Promise<Respuesta>; mostrar?(): Promise<Respuesta>; alCambiar?(avisa: () => void): void; ipad?: { estado(): Promise<EstadoIpad>; activar(): Promise<EstadoIpad>; apagar(): Promise<EstadoIpad> } };
+export type EstadoIpad = Respuesta & { hay?: boolean; activo?: boolean; activando?: "" | "conectando" | "permiso"; direccion?: string; /** La que tenía antes, si cambió. */ anterior?: string; dueno?: string; problema?: string; /** Lo que contesta Tailscale en la Mac. */ conectado?: boolean; motivo?: string; ipadEnRed?: boolean; /** La última vez que el iPad pidió o mandó el avance. */ visto?: { t: number; version: string; icono: boolean } | null };
+type Puente = { leer(): Promise<Respuesta>; guardar(e: Evento[]): Promise<Respuesta>; elegir?(): Promise<Respuesta>; mostrar?(): Promise<Respuesta>; alCambiar?(avisa: () => void): void; ipad?: { estado(): Promise<EstadoIpad>; activar(): Promise<EstadoIpad>; tailscale(): Promise<Respuesta>; apagar(): Promise<EstadoIpad> } };
 declare global { interface Window { alejandriaEscritorio?: Puente & { escritorio: true } } }
 
 /** La app abierta desde el iPad, por la red privada. La carpeta está en la Mac y a ratos no contesta. */
 export const enIpad = !window.alejandriaEscritorio && location.protocol === "https:" && location.hostname.endsWith(".ts.net");
 /** Abierta desde el ícono de la pantalla de inicio. Safari y el ícono guardan sus datos por separado. */
 export const instalada = matchMedia("(display-mode: standalone)").matches;
-const SIN_MAC = "La Mac no responde.";
+/** Qué falta para llegar a la carpeta desde el iPad. Si puede ser más de una cosa, las nombra todas. */
+const SIN = {
+  red: "Este iPad no tiene conexión.",
+  mac: "La Mac no responde. Revisa que esté encendida y que Tailscale esté conectado en los dos equipos.",
+  lenta: "La Mac tarda en responder.",
+  cerrada: "Alejandría está cerrada en la Mac. Ábrela allí.",
+};
 
 /** La carpeta: por Electron en la app, por el servidor local en un navegador, por la red privada en el iPad. */
 function buscaPuente(): Puente | null {
@@ -18,9 +24,9 @@ function buscaPuente(): Puente | null {
   if (!enIpad && !/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return null;
   const pide = async (cuerpo?: Evento[]): Promise<Respuesta> => {
     let r: Response;
-    try { r = await fetch("/api/avance", { method: cuerpo ? "POST" : "GET", headers: { "X-Alejandria": "1", "Content-Type": "application/json" }, body: cuerpo && JSON.stringify(cuerpo), signal: enIpad ? AbortSignal.timeout(20_000) : undefined }); } catch (e) { if (enIpad) throw new Error(SIN_MAC); throw e; }
+    try { r = await fetch("/api/avance", { method: cuerpo ? "POST" : "GET", headers: { "X-Alejandria": "1", "X-Alejandria-Version": VERSION_APP, "X-Alejandria-Modo": instalada ? "icono" : "navegador", "Content-Type": "application/json" }, body: cuerpo && JSON.stringify(cuerpo), signal: enIpad ? AbortSignal.timeout(20_000) : undefined }); } catch (e) { if (!enIpad) throw e; throw new Error(!navigator.onLine ? SIN.red : e instanceof DOMException && e.name === "TimeoutError" ? SIN.lenta : SIN.mac); }
     // Con la Mac encendida y Alejandría cerrada contesta Tailscale, y no con nuestros datos.
-    if (enIpad && !r.headers.get("content-type")?.includes("json")) throw new Error(SIN_MAC);
+    if (enIpad && !r.headers.get("content-type")?.includes("json")) throw new Error(SIN.cerrada);
     return r.json();
   };
   return { leer: () => pide(), guardar: (e) => pide(e) };

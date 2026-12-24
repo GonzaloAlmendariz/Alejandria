@@ -23,6 +23,10 @@ confunde:
 - $V(n)$ | **La varianza del promedio,** $S^2/n$, sin corrección por población finita. |
 - $V(n)-V(n+1)$ | **Lo que baja la varianza con la siguiente.** Es el cambio exacto. |
 - $-V'(n)$ | **Lo que dice la derivada:** $S^2/n^2$. |
+- $k$ | **Por cuánto se multiplica la muestra.** | 2 o 4
+
+### Símbolos de fichas anteriores
+- $S,\;S^2$ | **La desviación estándar y la varianza** de la gente en la población. |
 
 :::anota
 $$\n{1}{V}(\n{2}{n})=\frac{\n{3}{S^2}}{\n{4}{n}}$$
@@ -76,6 +80,9 @@ Como $n<n+1$, $n\cdot n<n(n+1)<(n+1)(n+1)$. Al invertir, el orden se da vuelta. 
 :::usa derivada
 La derivada de $1/n$ es $-1/n^2$.
 :::
+:::cuenta De 4 a 5
+$\tfrac1{25}=0.04$, $\tfrac1{20}=0.05$ y $\tfrac1{16}=0.0625$. La derivada dice $0.0625/0.05=1.25$ veces lo que ahorra, y $1+\tfrac14=1.25$.
+:::
 :::nota Origen de la diferencia
 La curva se va aplanando. La derivada usa la pendiente del comienzo del paso, que es la más empinada.
 :::
@@ -121,7 +128,7 @@ $$\n{1}{\frac{90}9}-\n{2}{\frac{90}{10}}=10-9=1$$
 :::
 ### Diferencia porcentual con la derivada
 Con $n=50$, ¿en qué porcentaje se pasa la derivada?
-:::respuesta 2
+:::respuesta 2 %
 Correcto. Con muestras del tamaño usual, casi no se nota.
 :::
 :::si 0.02

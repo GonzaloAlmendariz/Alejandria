@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 let mal = 0;
-for (const a of fs.readdirSync(import.meta.dirname).filter((x) => /^(cap\d+|guias|historias|laboratorio|recorridos)\.py$/.test(x)).sort()) {
+for (const a of fs.readdirSync(import.meta.dirname).filter((x) => /^(cap\d+|guias|historias|laboratorio|recorridos|pasos|parecidos)\.py$/.test(x)).sort()) {
   const r = spawnSync("python3", [path.join(import.meta.dirname, a)], { encoding: "utf8" });
   process.stdout.write(r.stdout ?? "");
   if (r.status !== 0) { mal++; process.stdout.write(`${a}: FALLA\n${r.stderr ?? r.error}\n`); }

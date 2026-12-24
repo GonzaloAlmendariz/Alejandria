@@ -4,6 +4,13 @@
 .sec{display:grid;grid-template-columns:minmax(0,var(--columna)) minmax(0,1fr);gap:24px 72px;margin-top:20px}
 .margen{border-top:var(--filete) solid var(--tinta);padding-top:12px;font:400 17px/26px var(--lectura);max-width:360px;align-self:start}
 .margen h4{margin-bottom:4px}
+.partida{margin-top:24px}.partida .b{background:#fff;color:var(--p-tinta);border-color:#fff;text-decoration:none;text-align:left}
+.partida .boton{min-height:48px}.partida p{font:400 15px/24px var(--interfaz);margin-top:12px}.partida p+p{margin-top:4px}.partida p a{color:inherit;text-underline-offset:3px}
+.con-marca{display:flex;gap:12px}.con-marca .bloque{flex:none;width:16px;height:20px;margin-top:4px}.con-marca .bloque:is(.en-marcha,.por-afirmar){box-shadow:inset 0 -8px 0 var(--tinta)}
+[data-capitulo] :is(#fichas,#entrada,#recorrido,#mezcla,#sigue):focus{outline:none}
+/* En un teléfono horizontal la barra fija taparía media página. */
+@media (max-height:480px){[data-capitulo]>.salta{position:static}}
+@media (max-width:640px){.cap-ab .ancho{gap:24px}.cap-ab svg{max-height:152px;width:auto;max-width:100%}}
 @media (max-width:900px){.cap-ab .ancho,.sec{grid-template-columns:minmax(0,1fr)}.margen{max-width:none}}
 @media screen and (min-width:1200px){
 /* Capítulo e historia: apuntes siempre en su zona, uno debajo de otro. */
@@ -12,3 +19,4 @@
 .sec>.margen{grid-column:2}.sec:has(>.margen)>.leer{grid-column:1;grid-row:1/span 9}
 .ancho>.sec{grid-template-columns:repeat(2,minmax(0,1fr))}.ancho>.sec .margen{max-width:none}
 }
+#mezcla .ancho>.b{justify-self:start}
