@@ -170,6 +170,17 @@ Una ficha técnica que informa ±2.8 en ese caso declara un margen menor que el 
 La ENDES publica un "efecto del diseño (EDIS)" que es un cociente de **errores estándar**, o sea el deft. Para la muestra efectiva hay que elevarlo al cuadrado. En la zona urbana de 2016, anemia en niños tiene 13 664 casos y EDIS de 1.399. Equivalen a $13\,664/1.399^2\approx6981$. Sin elevarlo al cuadrado saldría 9767.
 :::
 
+:::repite
+- Correlación intraclase | 0.10 | 0.05 | 0.15 | 0.08
+- Puntos | 60 | 80 | 50 | 100
+- Entrevistas por punto | 20 | 15 | 12 | 11
+- Los demás de su punto :: las entrevistas por punto, menos una | 19 | 14 | 11 | [10]
+- Efecto de diseño :: 1 más los demás por la correlación | 2.9 | 1.7 | [2.65] | [1.8]
+- Muestra efectiva :: todas las entrevistas entre el efecto de diseño | 414 | [706] | [226] | [611]
+si Efecto de diseño | 3.0 | 1.75 | 2.80 | 1.88 | Contaste a la persona entre los demás de su punto. Va uno menos.
+si Muestra efectiva | 3480 | 2040 | 1590 | 1980 | Multiplicaste. La muestra efectiva es menor que las entrevistas, y se divide.
+:::
+
 ## Problemas
 ### Efecto de diseño con diez por manzana
 Entrevistas a 10 hogares por manzana y la ICC es 0.20. ¿Cuál es el efecto de diseño?

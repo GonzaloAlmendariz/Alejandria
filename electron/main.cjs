@@ -1,13 +1,14 @@
 "use strict";
 
 const { spawn } = require("node:child_process");
-const { app, BrowserWindow, Menu, dialog, ipcMain, protocol, screen, session, shell, utilityProcess } = require("electron");
+const { app, BrowserWindow, Menu, dialog, globalShortcut, ipcMain, protocol, screen, session, shell, utilityProcess } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 const politica = require("./politica.cjs");
 const { carpetaSugerida } = require("./avance.cjs");
 const { creaDoble } = require("./doble.cjs");
 const ipad = require("./ipad.cjs");
+const { creaConsulta } = require("./consulta.cjs");
 const { creaInicio } = require("./inicio.cjs");
 const { MINIMO, lugarDeVentana } = require("./ventana.cjs");
 
@@ -130,13 +131,28 @@ async function retomaIpad() {
 function puente(canal, accion) {
   ipcMain.handle(canal, async (evento, dato) => {
     if (!confiable(evento.senderFrame?.url ?? "")) return { ok: false, mensaje: "La ventana no está autorizada." };
-    try { return { ok: true, ...(await accion(dato)) }; } catch (e) { return { ok: false, mensaje: e instanceof Error ? e.message : String(e) }; }
+    try { return { ok: true, ...(await accion(dato, evento)) }; } catch (e) { return { ok: false, mensaje: e instanceof Error ? e.message : String(e) }; }
   });
 }
 
 function instalaPuentes() {
   puente("avance:leer", () => almacen.leer());
-  puente("avance:guardar", (eventos) => almacen.guardar(eventos));
+  puente("avance:guardar", async (eventos, evento) => {
+    const r = await almacen.guardar(eventos);
+    if (consulta.es(evento.sender)) ventana?.webContents.send("avance:cambio");
+    return r;
+  });
+  puente("consulta:estado", () => consulta.estado());
+  puente("consulta:pon", (atajo) => { consulta.pon(String(atajo ?? "")); return consulta.estado(); });
+  puente("consulta:cierra", () => { consulta.oculta(); return {}; });
+  puente("consulta:ir", async (pedido) => {
+    if (!/^\/[a-z]+(\/[a-z0-9-]+)*$/.test(pedido?.ruta ?? "")) throw new Error("Esa pantalla no existe.");
+    consulta.oculta();
+    await muestraVentana();
+    if (pedido.cuenta) ventana?.webContents.send("menu", `llena:${JSON.stringify(pedido.cuenta)}`);
+    ventana?.webContents.send("menu", `ir:${pedido.ruta}`);
+    return {};
+  });
   puente("avance:mostrar", async () => { await fs.promises.mkdir(almacen.carpeta, { recursive: true }); void shell.openPath(almacen.carpeta); return {}; });
   puente("avance:elegir", async () => {
     const r = await dialog.showOpenDialog(ventana, { title: "Carpeta del avance", buttonLabel: "Guardar aquí", properties: ["openDirectory", "createDirectory"] });
@@ -185,6 +201,26 @@ function afuera(url) {
   try { if (new URL(url).protocol === "https:") void shell.openExternal(url); } catch { /* dirección inválida */ }
 }
 
+const SEGURA = { preload: path.join(__dirname, "preload.cjs"), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: false };
+/** Lo que vale para toda ventana de la app: los enlaces de afuera se abren en el navegador. */
+function cuida(win) {
+  win.webContents.setWindowOpenHandler(({ url }) => { afuera(url); return { action: "deny" }; });
+  win.webContents.on("will-navigate", (evento, url) => { if (!confiable(url)) { evento.preventDefault(); afuera(url); } });
+}
+
+const consulta = creaConsulta({
+  atajos: globalShortcut, lee: () => ajustes().atajo ?? "", guarda: (atajo) => ajusta({ atajo }),
+  donde: () => screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea,
+  abre(tamano) {
+    // En la Mac, un panel recibe el teclado sin traer al frente la ventana principal, y al ocultarse el otro programa sigue como estaba.
+    const win = new BrowserWindow({ ...tamano, title: "Consulta de Alejandría", show: false, frame: false, resizable: false, skipTaskbar: true, alwaysOnTop: true, fullscreenable: false, ...(process.platform === "darwin" ? { type: "panel" } : {}), webPreferences: SEGURA });
+    if (process.platform === "darwin") win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true });
+    cuida(win);
+    win.carga = () => win.loadURL(`${DEV ? `${DEV}/` : `${ESQUEMA}://${ANFITRION}/index.html`}?consulta`);
+    return win;
+  },
+});
+
 /** La ventana que hay, o una nueva si se cerró. */
 async function muestraVentana() {
   if (!ventana) return abreVentana();
@@ -209,7 +245,7 @@ function menu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     ...(mac ? [{ label: app.name, submenu: [{ role: "about", label: "Acerca de Alejandría" }, { type: "separator" }, ajustesDelMenu, { type: "separator" }, { role: "hide", label: "Ocultar Alejandría" }, { role: "hideOthers", label: "Ocultar las demás" }, { role: "unhide", label: "Mostrar todo" }, { type: "separator" }, { role: "quit", label: "Salir de Alejandría" }] }] : []),
     { label: "Archivo", submenu: [{ id: "imprimir", label: "Imprimir", accelerator: "CmdOrCtrl+P", click: pide("imprimir") }, ...(mac ? [] : [{ type: "separator" }, ajustesDelMenu]), { type: "separator" }, { role: "close", label: "Cerrar la ventana" }] },
-    { label: "Editar", submenu: [{ role: "undo", label: "Deshacer" }, { role: "redo", label: "Rehacer" }, { type: "separator" }, { role: "cut", label: "Cortar" }, { role: "copy", label: "Copiar" }, { role: "paste", label: "Pegar" }, { role: "selectAll", label: "Seleccionar todo" }, { type: "separator" }, { label: "Buscar en Alejandría", accelerator: "CmdOrCtrl+K", click: pide("buscar") }] },
+    { label: "Editar", submenu: [{ role: "undo", label: "Deshacer" }, { role: "redo", label: "Rehacer" }, { type: "separator" }, { role: "cut", label: "Cortar" }, { role: "copy", label: "Copiar" }, { role: "paste", label: "Pegar" }, { role: "selectAll", label: "Seleccionar todo" }, { type: "separator" }, { label: "Buscar en Alejandría", accelerator: "CmdOrCtrl+K", click: pide("buscar") }, { label: "Consulta en una ventana aparte", click: () => void consulta.muestra() }] },
     { label: "Ver", submenu: [{ role: "reload", label: "Volver a cargar" }, { type: "separator" }, { role: "resetZoom", label: "Tamaño normal" }, { role: "zoomIn", label: "Acercar" }, { role: "zoomOut", label: "Alejar" }, { type: "separator" }, { role: "togglefullscreen", label: "Pantalla completa" }] },
     { label: "Ir", submenu: [
       { id: "atras", label: "Atrás", accelerator: "CmdOrCtrl+[", click: () => ventana?.webContents.navigationHistory.goBack() },
@@ -240,16 +276,15 @@ async function pruebaDeHumo(win) {
 async function abreVentana() {
   const win = new BrowserWindow({
     title: "Alejandría", ...lugarDeVentana(ajustes().ventana, screen.getAllDisplays().map((p) => p.workArea)), minWidth: MINIMO.ancho, minHeight: MINIMO.alto, show: false, backgroundColor: "#ffffff",
-    webPreferences: { preload: path.join(__dirname, "preload.cjs"), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: false },
+    webPreferences: SEGURA,
   });
   ventana = win;
   if (ajustes().ventana?.maxima) win.maximize();
   win.once("ready-to-show", () => { if (!HUMO) win.show(); });
   win.on("close", () => { try { ajusta({ ventana: { ...win.getNormalBounds(), maxima: win.isMaximized() } }); } catch { /* la próxima vez abre con el tamaño de siempre */ } });
   for (const cambio of ["did-navigate", "did-navigate-in-page"]) win.webContents.on(cambio, actualizaMenu);
-  win.on("closed", () => { if (ventana === win) ventana = null; actualizaMenu(); });
-  win.webContents.setWindowOpenHandler(({ url }) => { afuera(url); return { action: "deny" }; });
-  win.webContents.on("will-navigate", (evento, url) => { if (!confiable(url)) { evento.preventDefault(); afuera(url); } });
+  win.on("closed", () => { if (ventana === win) ventana = null; actualizaMenu(); if (process.platform !== "darwin") app.quit(); });
+  cuida(win);
   if (HUMO) {
     win.webContents.on("did-fail-load", (_e, codigo, detalle) => terminaHumo({ codigo, detalle }, 1));
     win.webContents.on("did-finish-load", () => pruebaDeHumo(win).catch((e) => terminaHumo({ mensaje: String(e) }, 1)));
@@ -272,8 +307,10 @@ else {
       try { return new Response(await fs.promises.readFile(ruta), { headers: { "Content-Type": TIPOS[path.extname(ruta)] ?? "application/octet-stream" } }); } catch { return new Response("No existe", { status: 404 }); }
     });
     if (!politica.oculta(process.env) || HUMO) await abreVentana();
+    consulta.retoma();
     void retomaIpad();
     app.on("activate", () => { if (!ventana) void muestraVentana(); });
   }).catch((e) => { console.error(e); if (HUMO) terminaHumo({ mensaje: String(e) }, 1); else app.quit(); });
+  app.on("will-quit", () => globalShortcut.unregisterAll());
   app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });
 }

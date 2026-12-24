@@ -10,6 +10,7 @@ import "./estilos/maqueta.css";
 import "./estilos/ficha.css";
 import "./estilos/significado.css";
 import "./estilos/problemas.css";
+import "./estilos/repite.css";
 import "./estilos/parecidos.css";
 import "./estilos/guias.css";
 import "./estilos/portada.css";
@@ -26,6 +27,7 @@ import "./estilos/buscador.css";
 import "./estilos/impresion.css";
 import "./estilos/recorrido.css";
 import "./estilos/fluidez.css";
+import "./estilos/consulta.css";
 import "./estilos/letra.css";
 import "./estilos/atajos.css";
 import { Component, StrictMode, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
@@ -43,10 +45,13 @@ import { pasa } from "./comun/paso";
 import { cambia, enUnRato, ponLugar } from "./comun/ritmo";
 import { Ajustes } from "./pantallas/Ajustes";
 import { Capitulo } from "./pantallas/Capitulo";
+import { llenaCalculadora } from "./pantallas/Calculadora";
+import { Consulta, enConsulta } from "./pantallas/Consulta";
 import { Diseno } from "./pantallas/Diseno";
 import { Ficha } from "./pantallas/Ficha";
 import { Guia } from "./pantallas/Guia";
 import { Historia } from "./pantallas/Historias";
+import { Historial } from "./pantallas/Historial";
 import { Indice } from "./pantallas/Indice";
 import { Laboratorio, UnaDinamica } from "./pantallas/Laboratorio";
 import { AvisoGuardado, sacaCopia } from "./pantallas/Ipad";
@@ -99,7 +104,7 @@ function App() {
       <nav className="nav" aria-label="Pantallas">{MENU.map(([k, t]) => <a key={k} href={`#/${k}`} aria-current={p === k ? "page" : undefined}>{t}</a>)}</nav>
       <button type="button" className="buscar-b" onClick={() => ponBusca(true)}>Buscar <kbd>{/Mac/.test(navigator.userAgent) ? "Cmd K" : "Ctrl K"}</kbd></button>
     </div></header>
-    <main><Red key={r.join("/")}>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso guia={x} key={x} /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={abreBuscador} />}</Red></main>
+    <main><Red key={r.join("/")}>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso guia={x} key={x} /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? (x === "historial" ? <Historial /> : <Ajustes />) : <Portada abreBuscador={abreBuscador} />}</Red></main>
     <AvisoGuardado enAjustes={p === "ajustes"} />
     <Buscador abierto={busca} cierra={() => ponBusca(false)} /><VistaBreve />
   </>;
@@ -111,9 +116,9 @@ class Red extends Component<{ children: ReactNode }, { error?: Error }> {
   override render() { return this.state.error ? <Aviso pagina titulo="Error al mostrar la página" causa={<>Las demás pantallas siguen disponibles. Detalle del error: {this.state.error.message}</>}><Boton principal onClick={() => { location.hash = "#/"; location.reload(); }}>Ir a la Portada</Boton><Boton onClick={() => void sacaCopia()}>Descargar una copia del avance</Boton></Aviso> : this.props.children; }
 }
 
-window.alejandriaEscritorio?.alMenu?.((a) => { if (a === "buscar") abreBuscador(); else if (a === "imprimir") print(); else if (a.startsWith("ir:")) location.hash = a.slice(3); });
+window.alejandriaEscritorio?.alMenu?.((a) => { if (a === "buscar") abreBuscador(); else if (a === "imprimir") print(); else if (a.startsWith("llena:")) { const { cual, x } = JSON.parse(a.slice(6)) as { cual: string; x: Record<string, string> }; llenaCalculadora(cual, x); } else if (a.startsWith("ir:")) location.hash = a.slice(3); });
 void inicia();
 void preparaSinInternet();
 // Las letras de las fórmulas y de las notas se piden desde el principio: si llegan con la ficha ya a la vista, la mueven.
 enUnRato(() => { for (const [f, t] of [["Architects Daughter", "a"], ["Numeros a Mano", "1"], ["KaTeX_Main", "a"], ["KaTeX_Math", "a"], ["KaTeX_Size1", "("], ["KaTeX_Size2", "("]]) void document.fonts.load(`${f === "KaTeX_Math" ? "italic " : ""}18px "${f}"`, t); });
-createRoot(document.getElementById("raiz")!).render(<StrictMode><Red><App /></Red></StrictMode>);
+createRoot(document.getElementById("raiz")!).render(<StrictMode><Red>{enConsulta ? <Consulta /> : <App />}</Red></StrictMode>);

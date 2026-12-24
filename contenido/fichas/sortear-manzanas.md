@@ -50,6 +50,17 @@ $$\n{1}{1.7}\cdot\sqrt{1+\n{2}{24}\cdot\n{3}{0.77}}\approx7.5$$
 
 Con 18 y 18 manzanas, un programa de 3 soles no se detecta. Con el mismo presupuesto y el sorteo hecho por distritos, sí.
 
+:::repite
+- Efecto mínimo con hogares, en soles | 1.7 | 2 | 3 | 4
+- Hogares por manzana | 25 | 20 | 15 | 10
+- Correlación intraclase | 0.77 | 0.05 | 0.10 | 0.20
+- Los demás de su manzana :: los hogares menos uno | 24 | 19 | 14 | [9]
+- Efecto de diseño :: 1 más los demás por la correlación | 19.48 | 1.95 | [2.4] | [2.8]
+- Efecto mínimo con manzanas :: el de hogares por la raíz del efecto de diseño | 7.5 | [2.8] | [4.6] | [6.7]
+si Efecto de diseño | 20.25 | 2.00 | 2.50 | 3.0 | Contaste al hogar entre los demás de su manzana. Va uno menos.
+si Efecto mínimo con manzanas | 33.12 | 3.90 | 7.20 | 11.20 | Multiplicaste por el efecto de diseño. Va su raíz.
+:::
+
 ## Problemas
 ### Efecto mínimo con cuarenta comunidades
 Se sortean 40 comunidades, 20 y 20, con 25 hogares encuestados en cada una. La desviación estándar es 10 y la ICC, 0.10. ¿Cuál es el efecto mínimo detectable?

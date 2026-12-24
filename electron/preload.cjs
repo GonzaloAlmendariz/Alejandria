@@ -11,6 +11,13 @@ contextBridge.exposeInMainWorld("alejandriaEscritorio", Object.freeze({
   mostrar: () => ipcRenderer.invoke("avance:mostrar"),
   alCambiar: (avisa) => { ipcRenderer.on("avance:cambio", () => avisa()); },
   alMenu: (hace) => { ipcRenderer.on("menu", (_evento, accion) => hace(accion)); },
+  consulta: Object.freeze({
+    estado: () => ipcRenderer.invoke("consulta:estado"),
+    pon: (atajo) => ipcRenderer.invoke("consulta:pon", atajo),
+    abre: (ruta, cuenta) => void ipcRenderer.invoke("consulta:ir", { ruta, cuenta }),
+    cierra: () => void ipcRenderer.invoke("consulta:cierra"),
+    alAbrir: (hace) => { ipcRenderer.on("consulta:abre", () => hace()); },
+  }),
   ipad: Object.freeze({
     estado: () => ipcRenderer.invoke("ipad:estado"),
     tailscale: () => ipcRenderer.invoke("ipad:tailscale"),

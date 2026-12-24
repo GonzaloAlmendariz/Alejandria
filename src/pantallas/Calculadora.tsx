@@ -14,6 +14,8 @@ type Valores = Record<string, string>;
 const dadas = new Map<string, Valores>(), LLENA = "llena-calculadora";
 export const llenaCalculadora = (cual: string, x: Valores) => { dadas.set(cual, x); dispatchEvent(new CustomEvent(LLENA, { detail: cual })); };
 
+export const datosDados = (cual: string) => dadas.get(cual);
+
 /** Lo escrito se conserva al volver atrás. `datos` cambia los valores con los que abre. */
 export function Calculadora({ cual, datos }: { cual: string; datos?: Valores }) {
   const [x, pon] = useRecuerdo(`calculadora:${cual}`, (datos ? undefined : dadas.get(cual)) ?? inicio(cual, datos)), escritos = useEscritos(), propio = propioPara(cual, x, escritos), antes = useRef(""), { r } = resultado(cual, x);

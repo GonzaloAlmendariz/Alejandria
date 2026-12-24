@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from "react";
-import { deOtroDia, reconoce, une, vigentes, type Datos, type Evento } from "./eventos";
+import { deOtroDia, quitados, reconoce, une, vigentes, type Datos, type Evento } from "./eventos";
 
 type Respuesta = { ok: boolean; mensaje?: string; carpeta?: string; eventos?: Evento[]; guardados?: string[]; danadas?: number; errores?: string[]; /** La carpeta elegida está al día. Puede fallar ella y no la copia local. */ enCarpeta?: boolean };
 export type EstadoIpad = Respuesta & { hay?: boolean; activo?: boolean; activando?: "" | "conectando" | "permiso"; direccion?: string; /** La que tenía antes, si cambió. */ anterior?: string; dueno?: string; problema?: string; /** Se abre al iniciar sesión en la Mac. null si no se puede. */ inicio?: boolean | null; /** Lo que contesta Tailscale en la Mac. */ conectado?: boolean; motivo?: string; ipadEnRed?: boolean; /** La última vez que el iPad pidió o mandó el avance. */ visto?: { t: number; version: string; icono: boolean } | null };
-type Puente = { leer(): Promise<Respuesta>; guardar(e: Evento[]): Promise<Respuesta>; elegir?(): Promise<Respuesta>; mostrar?(): Promise<Respuesta>; alCambiar?(avisa: () => void): void; alMenu?(hace: (accion: string) => void): void; ipad?: { estado(): Promise<EstadoIpad>; activar(): Promise<EstadoIpad>; tailscale(): Promise<Respuesta>; inicio(si: boolean): Promise<EstadoIpad>; apagar(): Promise<EstadoIpad> } };
+type Consultas = { estado(): Promise<{ ok: boolean; atajo?: string }>; pon(atajo: string): Promise<{ ok: boolean; mensaje?: string; atajo?: string }>; abre(ruta: string, cuenta?: { cual: string; x: Record<string, string> }): void; cierra(): void; alAbrir(hace: () => void): void };
+type Puente = { leer(): Promise<Respuesta>; guardar(e: Evento[]): Promise<Respuesta>; elegir?(): Promise<Respuesta>; mostrar?(): Promise<Respuesta>; alCambiar?(avisa: () => void): void; alMenu?(hace: (accion: string) => void): void; consulta?: Consultas; ipad?: { estado(): Promise<EstadoIpad>; activar(): Promise<EstadoIpad>; tailscale(): Promise<Respuesta>; inicio(si: boolean): Promise<EstadoIpad>; apagar(): Promise<EstadoIpad> } };
 declare global { interface Window { alejandriaEscritorio?: Puente & { escritorio: true } } }
 
 /** La app abierta desde el iPad, por la red privada. La carpeta está en la Mac y a ratos no contesta. */
@@ -32,7 +33,7 @@ function buscaPuente(): Puente | null {
   return { leer: () => pide(), guardar: (e) => pide(e) };
 }
 
-export type Guardado = { eventos: Evento[]; listo: boolean; carpeta: string; pendientes: number; problema: string; enCarpeta: boolean; /** Registros que no están ni en este navegador ni en la carpeta: se pierden al cerrar. */ enRiesgo: number; /** No se pudo leer lo guardado, así que no se sabe si hay avance. */ sinLeer: boolean; futuros: number; danadas: number };
+export type Guardado = { eventos: Evento[]; listo: boolean; carpeta: string; pendientes: number; problema: string; enCarpeta: boolean; /** Una Mac sin registros, hasta que se diga de dónde traerlos. */ equipoNuevo?: boolean; /** Registros que no están ni en este navegador ni en la carpeta: se pierden al cerrar. */ enRiesgo: number; /** No se pudo leer lo guardado, así que no se sabe si hay avance. */ sinLeer: boolean; futuros: number; danadas: number };
 let estado: Guardado = { enRiesgo: 0, sinLeer: false, futuros: 0, danadas: 0, eventos: [], listo: false, carpeta: "", pendientes: 0, problema: "", enCarpeta: false };
 let todos: Evento[] = [];
 const oyentes = new Set<() => void>();
@@ -129,11 +130,18 @@ async function recibe(r: Respuesta) {
   incompleta = r.errores?.[0] ?? "";
   const habia = new Set(todos.map((e) => e.id)), nuevos = r.eventos.filter((e) => !habia.has(e.id));
   todos = une(todos, nuevos);
+  if (estado.equipoNuevo && nuevos.length) resuelveEquipoNuevo(); // el avance apareció
   publica({ ...lista(), danadas: r.danadas ?? 0, sinLeer: !todos.length && r.enCarpeta === false, carpeta: r.carpeta ?? "", enCarpeta: r.enCarpeta ?? true, problema: incompleta, ...cuantos() });
   await alNavegador(nuevos);
 }
 
 const pasan = (ms: number) => new Promise<void>((listo) => { setTimeout(listo, ms); });
+
+/** "si" mientras la app pregunta de dónde traer el avance, "no" cuando ya se resolvió. */
+const NUEVO = "alejandria-equipo-nuevo";
+const guardado = (k: string) => { try { return localStorage.getItem(k); } catch { return "no"; } };
+const guardaAqui = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* se vuelve a preguntar */ } };
+export function resuelveEquipoNuevo() { guardaAqui(NUEVO, "no"); publica({ equipoNuevo: false }); }
 
 export async function inicia() {
   const aqui = await enNavegador<Evento[]>((t) => t.getAll(), "readonly");
@@ -141,7 +149,9 @@ export async function inicia() {
   publica({ ...lista(), sinLeer: !aqui && !puente });
   // El iPad no espera a una Mac dormida: abre con lo suyo y se pone al día cuando conteste.
   await (enIpad ? Promise.race([alDia(), pasan(todos.length ? 1500 : 8000)]) : alDia());
-  publica({ listo: true });
+  // Una Mac sin ningún registro puede ser nueva: el avance quizá está en otra carpeta, o iCloud todavía no lo bajó.
+  if (puedeElegir && !todos.length && !guardado(NUEVO)) guardaAqui(NUEVO, "si");
+  publica({ listo: true, equipoNuevo: guardado(NUEVO) === "si" });
   puente?.alCambiar?.(() => void alDia());
   if (enIpad) {
     addEventListener("online", () => void alDia());
@@ -149,16 +159,40 @@ export async function inicia() {
   }
 }
 
-export function anota(d: Datos): Evento {
-  const e = { v: 1, id: crypto.randomUUID(), t: Date.now(), aparato: aparato(), ...d } as Evento;
-  todos = [...todos, e];
+const hecho = (d: Datos) => ({ v: 1, id: crypto.randomUUID(), t: Date.now(), aparato: aparato(), ...d }) as Evento;
+function agrega(nuevos: Evento[]) {
+  if (!nuevos.length) return;
+  todos = [...todos, ...nuevos];
   publica({ ...lista(), ...cuantos() });
-  void alNavegador([e]);
+  void alNavegador(nuevos);
   void envia();
+}
+/** El nombre del equipo se anota una vez, con su primer registro, para poder decirlo en el Historial. */
+const EQUIPO = "equipo:", esteEquipo = () => (enIpad ? (/iPhone/.test(navigator.userAgent) ? "iPhone" : "iPad") : /Mac/.test(navigator.userAgent) ? "Mac" : "Computadora");
+export const equipos = () => new Map(todos.flatMap((e) => (e.tipo === "ajuste" && e.clave.startsWith(EQUIPO) ? [[e.clave.slice(EQUIPO.length), e.valor] as const] : [])));
+export function anota(d: Datos): Evento {
+  const e = hecho(d), sinNombre = d.tipo !== "ajuste" && !equipos().has(e.aparato);
+  agrega(sinNombre ? [hecho({ tipo: "ajuste", clave: EQUIPO + e.aparato, valor: esteEquipo() }), e] : [e]);
   return e;
 }
 
-export async function elige() { if (puente?.elegir) { await recibe(await puente.elegir()); void envia(); } }
+/** Todos los registros, también los quitados y los de fecha futura. Solo para el Historial. */
+export const completo = () => ({ eventos: todos, quitados: quitados(todos) });
+export function quita(ids: string[]) { const ya = quitados(todos); agrega(ids.filter((id) => !ya.has(id)).map((de) => hecho({ tipo: "anula", de }))); }
+/** Deshace una carga. Anula todo lo que entró, también lo que la copia ya traía quitado: si no, eso reaparecería. */
+export const deshaceCarga = (ids: string[]) => agrega(ids.map((de) => hecho({ tipo: "anula", de, carga: "1" })));
+/** Dos equipos pudieron quitar lo mismo, así que se anula cada "anula" que valga. */
+const valen = (ids: Set<string>, soloCarga = false) => { const ya = quitados(todos); return todos.filter((e): e is Evento & { tipo: "anula" } => e.tipo === "anula" && ids.has(e.de) && !ya.has(e.id) && (!soloCarga || Boolean(e.carga))); };
+export const recupera = (ids: string[]) => agrega(valen(new Set(ids)).map((e) => hecho({ tipo: "anula", de: e.id })));
+
+/** Cambia de carpeta. Devuelve lo que la carpeta nueva ya tenía y este equipo no. */
+export async function elige(): Promise<Evento[]> {
+  if (!puente?.elegir) return [];
+  const habia = new Set(todos.map((e) => e.id));
+  await recibe(await puente.elegir());
+  void envia();
+  return todos.filter((e) => !habia.has(e.id));
+}
 export const muestra = () => puente?.mostrar?.();
 export const puedeElegir = Boolean(puente?.elegir);
 export const ipad = puente?.ipad;
@@ -167,12 +201,16 @@ export const copia = () => todos.map((e) => JSON.stringify(e)).join("\n") + "\n"
 /** Carga una copia. Lo que la carpeta no reconocería no entra: detendría la copia de lo demás. */
 export async function trae(texto: string) {
   const l = texto.split("\n").filter((x) => x.trim()), nuevos = l.flatMap((x) => { try { const e: unknown = JSON.parse(x); return reconoce(e) ? [e] : []; } catch { return []; } });
-  const antes = todos.length;
+  const habia = new Set(todos.map((e) => e.id));
   todos = une(todos, nuevos);
+  const entran = todos.filter((e) => !habia.has(e.id));
   await alNavegador(todos);
   publica(lista());
   void envia();
-  return { agregados: todos.length - antes, leidos: nuevos.length, sinReconocer: l.length - nuevos.length };
+  // Lo que se quitó al deshacer una carga vuelve si la copia se carga otra vez. Lo que se quitó a mano sigue quitado.
+  const sobran = valen(new Set(nuevos.map((e) => e.id)), true), otraVez = new Set(sobran.map((e) => e.de)), vuelven = todos.filter((e) => otraVez.has(e.id));
+  agrega(sobran.map((e) => hecho({ tipo: "anula", de: e.id })));
+  return { agregados: [...entran, ...vuelven], leidos: nuevos.length, sinReconocer: l.length - nuevos.length };
 }
 
 const suscribe = (f: () => void) => { oyentes.add(f); return () => { oyentes.delete(f); }; };

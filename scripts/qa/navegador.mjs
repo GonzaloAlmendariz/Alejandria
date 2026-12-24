@@ -115,6 +115,18 @@ try {
     await mide(p);
     if (fotos) await p.screenshot({ path: path.join(fotos, `${f.id}-${tel ? "tel" : "esc"}.png`), fullPage: true });
     if (tel) return;
+    const c = f.secciones.find((s) => s.repite)?.repite;
+    if (c) for (let i = 1; i < c.filas[0].celdas.length; i++) {
+      // Primero un error previsto, después lo correcto. En cada caso se mide la tabla: es cuando más ancha está.
+      const t = p.locator(".repite"), pide = c.filas.map((x) => x.celdas[i]).filter((x) => x.valor !== undefined), mal = pide[0].errores[0];
+      if ((await t.locator("input").count()) !== pide.length) falla(p.donde, `el caso ${i} no pide ${pide.length} pasos`);
+      if (mal) { await t.locator("input").first().fill(String(mal.valor)); await t.getByText("Comprobar", { exact: true }).click(); if (!(await t.locator(".dicho .aviso").innerText())) falla(p.donde, `el caso ${i} no explica el error previsto`); }
+      for (const [k, x] of pide.entries()) await t.locator("input").nth(k).fill(x.ve);
+      await mide(p);
+      await t.getByText("Comprobar", { exact: true }).click();
+      if ((await t.locator(".dicho b").innerText()) !== "Correcto") falla(p.donde, `el caso ${i} no acepta sus pasos`);
+      if (i < c.filas[0].celdas.length - 1) await t.getByText("Siguiente caso").click();
+    }
     const ps = f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [];
     for (const [i, x] of ps.entries()) {
       const li = p.locator("#s-problemas .pro > li").nth(i);
@@ -153,6 +165,22 @@ try {
     if (!(await hay())) falla(p.donde, "con el teclado no se ve el significado de un símbolo");
     await p.keyboard.press("Escape");
     if (!tel) { await p.locator(".pasos button").nth(5).click(); await p.waitForTimeout(200); if ((await p.locator(".pasos [aria-current]").innerText()).trim()[0] !== "6") falla(p.donde, "los pasos del margen no marcan el actual"); }
+  });
+  // La barra marca la parte tocada, el teclado sigue desde ahí y el botón de volver regresa al mismo renglón.
+  if (!solo) trabajos.push(async (p) => {
+    await abre(p, "/ficha/deff", "[data-ficha=deff] .salta"); await p.evaluate(() => document.querySelector("#s-notacion").scrollIntoView({ behavior: "instant" })); await p.waitForTimeout(300);
+    const salta = (t) => p.evaluate((t) => [...document.querySelectorAll(".salta button")].find((x) => x.textContent === t).click(), t), ve = () => p.evaluate(() => ({ y: scrollY, en: document.querySelector(".salta [aria-current]")?.textContent, foco: document.activeElement.textContent }));
+    const antes = await ve(); if (antes.en !== "Notación") falla(p.donde, `la barra marca ${antes.en} al leer Notación`);
+    for (const t of ["Problemas", "En R", "Para el informe"]) { await salta(t); await p.waitForTimeout(500); const v = await ve(); if (v.en !== t || v.foco !== t) falla(p.donde, `al saltar a ${t} la barra marca ${v.en} y el teclado queda en ${v.foco.slice(0, 30)}`); }
+    await mide(p); await p.getByRole("button", { name: "Volver a Notación" }).click(); await p.waitForTimeout(300);
+    const v = await ve(); if (Math.abs(v.y - antes.y) > 3 || v.en !== "Notación") falla(p.donde, `volver del salto dejó la página en ${v.y} y estaba en ${antes.y}; marca ${v.en}`);
+  });
+  // Al final de la demostración, los pasos del margen suben junto con el título y no quedan encima.
+  if (!solo) trabajos.push(async (p, tel) => {
+    if (tel) return;
+    await abre(p, "/ficha/error-estandar", "[data-ficha=error-estandar] .pasos");
+    const junto = await p.evaluate(async () => { const s = document.querySelector("#s-demostracion"), y = s.getBoundingClientRect().bottom + scrollY; let m = Infinity; for (let d = 900; d > 0; d -= 60) { scrollTo({ top: y - d, behavior: "instant" }); await new Promise((r) => requestAnimationFrame(r)); m = Math.min(m, s.querySelector(".pasos").getBoundingClientRect().top - s.querySelector("h2").getBoundingClientRect().bottom); } return m; });
+    if (junto < 8) falla(p.donde, `los pasos del margen quedan a ${junto} px del título`);
   });
   // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
   if (!solo) trabajos.push(async (p) => {

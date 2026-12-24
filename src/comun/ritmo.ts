@@ -14,13 +14,15 @@ export const enUnRato = (f: (queda: () => number) => void): (() => void) => {
 /* ---- Volver a donde ibas ---- */
 type Recuerdo = { y?: number } & Record<string, unknown>;
 const LUGAR = "alejandria-lugares";
+/** La ventana de consulta desde otra app no cambia dónde se reabre la app. */
+const aparte = location.search === "?consulta";
 const ULTIMO = "alejandria-ultimo";
 let recuerdos: Record<string, Recuerdo> = {}, vuelta: ReturnType<typeof reabre> = null;
 try {
   const deAntes = sessionStorage.getItem(LUGAR);
   recuerdos = JSON.parse(deAntes ?? "{}") as typeof recuerdos;
   // Sin nada de esta visita y sin una dirección pedida, la app se acaba de abrir.
-  if (deAntes === null && /^#?\/?$/.test(location.hash)) vuelta = reabre(localStorage.getItem(ULTIMO), Date.now(), VERSION_APP);
+  if (deAntes === null && !aparte && /^#?\/?$/.test(location.hash)) vuelta = reabre(localStorage.getItem(ULTIMO), Date.now(), VERSION_APP);
   if (vuelta) history.replaceState(null, "", vuelta.ruta);
 } catch { /* sin almacenamiento */ }
 
@@ -38,7 +40,7 @@ addEventListener("popstate", () => { if (location.hash === hash && !(history.sta
 if (vuelta) recuerdos[aqui] = vuelta.recuerdo;
 let meta = recuerdos[aqui]?.y ?? 0;
 const de = (k: string) => (recuerdos[k] ??= {});
-const guarda = () => { if (!meta) de(aqui).y = scrollY; try { sessionStorage.setItem(LUGAR, JSON.stringify(recuerdos)); localStorage.setItem(ULTIMO, JSON.stringify({ ruta: location.hash, t: Date.now(), version: VERSION_APP, recuerdo: de(aqui) })); } catch { /* sin almacenamiento */ } };
+const guarda = () => { if (!meta) de(aqui).y = scrollY; try { sessionStorage.setItem(LUGAR, JSON.stringify(recuerdos)); if (!aparte) localStorage.setItem(ULTIMO, JSON.stringify({ ruta: location.hash, t: Date.now(), version: VERSION_APP, recuerdo: de(aqui) })); } catch { /* sin almacenamiento */ } };
 history.scrollRestoration = "manual";
 addEventListener("pagehide", guarda);
 document.addEventListener("visibilitychange", () => { if (document.hidden) guarda(); });

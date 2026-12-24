@@ -1,0 +1,13 @@
+/* El cálculo del ejemplo, con un caso más en cada columna. En el teléfono quedan el caso anterior y el actual. */
+.repite{margin-top:48px;border-top:var(--filete) solid var(--tinta);padding-top:16px;max-width:912px}
+.repite table{width:100%;margin-top:16px;border-collapse:collapse;font:400 18px/28px var(--lectura);font-variant-numeric:lining-nums tabular-nums}
+.repite th,.repite td{padding:10px 0 10px 24px;border-bottom:1px solid var(--linea);text-align:right;vertical-align:baseline;font-weight:400}
+.repite thead :is(th,td){border-bottom:var(--filete) solid var(--tinta);font:var(--t-control)}
+.repite th[scope=row]{padding-left:0;text-align:left}
+.repite .primer-paso>*{border-top:1px solid var(--tinta)}
+.repite .como{display:block;font:var(--t-nota);color:var(--tinta-2)}
+.repite td{white-space:nowrap}
+.repite input{width:112px;height:48px;border:var(--filete) solid var(--linea-control);border-radius:var(--radio);background:var(--papel);padding:0 12px;text-align:right;font:500 18px/1 var(--lectura);font-variant-numeric:lining-nums tabular-nums}
+.repite .hecha{font-weight:600}
+.repite .dicho{max-width:var(--columna)}.repite>.fila{margin-top:20px}
+@media (max-width:760px){.repite .previo{display:none}.repite th,.repite td{padding-left:12px}.repite input{width:92px;padding:0 8px}}

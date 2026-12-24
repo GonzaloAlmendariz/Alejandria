@@ -7,8 +7,11 @@ export type Problema = {
   /** Los datos que el problema da por sabidos. */ datos?: string; contexto?: string[];
 };
 export type TipoSeccion = "idea" | "notacion" | "supuestos" | "teorema" | "demostracion" | "amano" | "ejemplo" | "problemas" | "novale" | "r" | "informe" | "lecturas" | "explica" | "figura";
-export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; previas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string; /** Con qué comparar la explicación propia. */ modelo?: Modelo; /** En Estudiar, la demostración va de a un paso y esto se responde antes del último. */ completa?: Completa };
+export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; previas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string; /** Con qué comparar la explicación propia. */ modelo?: Modelo; /** En Estudiar, la demostración va de a un paso y esto se responde antes del último. */ completa?: Completa; /** El mismo cálculo del ejemplo, con pasos en blanco. */ repite?: Repite };
 export type Completa = { html: string; opciones: { html: string; dice: string }[] };
+/** La primera columna es el ejemplo. Una celda con `valor` se pide; las demás se ven. */
+export type Celda = { ve: string; valor?: number; tol?: number; errores?: { valor: number; dice: string }[] };
+export type Repite = { filas: { nombre: string; /** El nombre sin fórmulas, para el lector de pantalla. */ llano: string; /** Qué cuenta se hace. Los datos no lo llevan. */ como?: string; celdas: Celda[] }[] };
 export type Modelo = { pregunta: string; html: string; ideas: string[]; falta: string };
 export type Base = {
   id: string; cap: number; completa: boolean; titulo: string; necesita: string[]; mejor: string[]; en: string; simbolos: string[]; alias: string[]; preguntas: string[];

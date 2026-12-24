@@ -20,6 +20,7 @@
 @media screen and (max-width:860px){.significado.abajo{bottom:calc(57px + env(safe-area-inset-bottom,0px))}}
 @media screen and (min-width:1200px){
 [data-ficha] section .ancho>.al-margen{display:block;grid-area:1/1/41/4;align-self:start;position:sticky;top:calc(148px + var(--alto-titulo,80px));margin-top:var(--alto-titulo,80px);max-height:calc(100vh - 180px - var(--alto-titulo,80px));overflow:hidden auto;min-width:0}
+[data-ficha] section .ancho:has(>.al-margen)>h2{margin-bottom:calc(var(--alto-margen,0px) + 16px)}
 [data-ficha] section .ancho:has(>.significado)>.pasos{visibility:hidden}
 .significado.al-margen{border-top:3px solid var(--tinta);padding-top:12px;font-size:17px}
 .pasos ol{margin:0;padding:0;list-style:none}
