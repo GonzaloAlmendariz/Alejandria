@@ -1,0 +1,21 @@
+/* Fórmulas con flechas y bocetos (src/comun/anotada.ts). */
+nota-formula,nota-boceto{display:flow-root;position:relative;max-width:var(--ancho);margin:32px 0}
+nota-formula>svg{position:absolute;inset:0;overflow:visible;pointer-events:none;max-width:none}
+nota-formula .marca{fill:var(--marcador)}
+.anota-ec{position:relative;width:fit-content}.anota-ec .katex-display{margin:0}.anota-ec{font-size:1.25em}.anota-ec p{font:var(--t-lectura)}
+.anota-notas>li,.anota-lee{font:400 18px/23px var(--mano)}.anota-notas .katex{font-size:1em}
+nota-formula.flechas .anota-notas>li{position:absolute;top:0;left:0;margin:0;padding:0;text-align:center;width:max-content}
+nota-formula.flechas .anota-notas>li[data-lado=derecha]{text-align:left}
+.leer .anota-notas>li::before{content:none}.leer .anota-notas{margin-top:0}
+nota-formula.numerada .anota-ec{max-width:100%;overflow-x:auto;padding:22px 0}
+nota-formula.numerada .anota-notas{margin-top:16px}nota-formula.numerada .anota-notas>li{padding-left:36px;position:relative;margin:0 0 10px}
+.anota-num,nota-formula.numerada .anota-notas>li::before{content:attr(data-nota);position:absolute;width:22px;height:22px;text-align:center;font:600 14px/22px var(--interfaz);background:var(--tinta);color:var(--papel);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.anota-num{transform:translate(-50%,-50%) scale(.8)}nota-formula.numerada .anota-notas>li::before{left:0;top:1px}
+nota-formula.numerada p>[data-n]{background:var(--marcador)}.anota-num.seguido{position:static;display:inline-block;transform:scale(.8);margin:-4px 0 -4px 2px;vertical-align:1px}
+.formula nota-formula{margin:8px 0}
+.leer .anota-lee,.anota-lee{margin:0;padding-top:24px}.anota-lee span{border-bottom:var(--filete) solid currentColor}
+.ancho>div>.leer:only-child>nota-formula{width:min(960px,calc(100vw - 2*var(--margen-lateral)))}
+.mano{font-family:var(--mano)}
+@media screen and (min-width:1200px){
+.ancho>h2~div>.leer:only-child>nota-formula{width:min(904px,calc((100vw - 2*var(--borde))*3/4 - 8px))}
+}

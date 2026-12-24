@@ -1,5 +1,5 @@
 import { fijo, num, Phi, suma } from "../comun/numeros";
-import { anima, boton, C, circ, dice, el, elige, fila, filete, lin, mando, pol, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, boton, C, circ, dice, el, elige, fila, FIGURA, filete, lin, mando, pol, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 import { espacio3d, type V3 } from "./espacio";
 import { conNotas, encima } from "./notas";
 import { plano } from "./plano";
@@ -15,7 +15,7 @@ export const pedacitos: Figura = (c) => {
   const f = (x: number) => 12 * x - 3 * x * x;
   elige(c.raiz, [["ini", "Ritmo al empezar"], ["med", "Ritmo al medio"]], modo, (v) => { modo = v; pinta(); }, "Altura de cada tramo");
   const s = svg(c.raiz, "Curva del ritmo de trabajo con barras debajo"), nota = dice(c.raiz), m = mando(c.raiz, { rotulo: "Tramos", min: 1, max: 60, paso: 1, valor: n, alMover: (v) => { para(); n = v; pinta(); } });
-  boton(fila(c.raiz), "Reducir los tramos", () => { para(); para = anima(2600, (t) => { n = Math.round(1 + 59 * t * t); m.pon(n); pinta(); }); }, true);
+  boton(fila(c.raiz), "Reducir los tramos", () => { para(); para = anima(FIGURA, (t) => { n = Math.round(1 + 59 * t * t); m.pon(n); pinta(); }); }, true);
   const pinta = () => {
     const W = s.ancho(), H = 320, p = plano(W, H, { x: [0, 4], y: [0, 14], xs: [0, 1, 2, 3, 4], ys: [0, 6, 12], rx: "horas" }), d = 4 / n, A = [...Array(n)].map((_, i) => f((i + (modo === "med" ? 0.5 : 0)) * d));
     const med = modo === "med", falta = n === 1 ? (med ? 2 : 2) : med ? d * 0.85 : (Math.max(1, Math.floor(n / 2) - 1) + 0.7) * d, sobra = med ? (n === 1 ? 0.2 : 0.1 * d) : n - 0.15 > 0 ? (n - 0.2) * d : 4, barra = A[med ? 0 : n - 1];
@@ -30,7 +30,7 @@ export const pedacitos: Figura = (c) => {
 /** El mismo rectángulo en minutos y en horas. */
 export const alturaProb: Figura = (c) => {
   let a = 25, b = 30, u = 0, para = () => {};
-  elige(c.raiz, [[0, "En minutos"], [1, "En horas"]] as const, 0, (v) => { para(); const de = u; para = anima(700, (t) => { u = de + (v - de) * t; pinta(); }); });
+  elige(c.raiz, [[0, "En minutos"], [1, "En horas"]] as const, 0, (v) => { para(); const de = u; para = anima(FIGURA, (t) => { u = de + (v - de) * t; pinta(); }); });
   const s = svg(c.raiz, "Un rectángulo de área 1 con un tramo pintado"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   const ma = mando(g, { rotulo: "Desde, en minutos", min: 20, max: 40, paso: 1, valor: a, alMover: (v) => { a = v; if (b < a) { b = a; mb.pon(b); } pinta(); } });
   const mb = mando(g, { rotulo: "Hasta, en minutos", min: 20, max: 40, paso: 1, valor: b, alMover: (v) => { b = v; if (a > b) { a = b; ma.pon(a); } pinta(); } });

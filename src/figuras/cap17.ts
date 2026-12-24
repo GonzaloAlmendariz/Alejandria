@@ -1,5 +1,5 @@
 import { azar, fijo, normal, num, suma } from "../comun/numeros";
-import { anima, boton, C, circ, dice, el, elige, fila, filete, flecha, lin, mando, quebrada, real, rec, svg, txt, arrastra, type Figura, type P2 } from "./kit";
+import { anima, boton, C, circ, dice, el, elige, fila, FIGURA, filete, flecha, lin, mando, quebrada, real, rec, svg, txt, arrastra, type Figura, type P2 } from "./kit";
 import { espacio3d, type V3 } from "./espacio";
 import { conNotas, encima } from "./notas";
 import { lupa, nivel, plano } from "./plano";
@@ -128,7 +128,7 @@ export const dosMandos: Figura = (c) => {
   let a = 6, b = 1, camino: P2[] = [[6, 1]], para = () => {};
   const Y = [6, 6, 12], sce = (p: number, q: number) => suma(Y.map((y, i) => (y - p - q * (i + 1)) ** 2)), g = (p: number, q: number): P2 => [-2 * suma(Y.map((y, i) => y - p - q * (i + 1))), -2 * suma(Y.map((y, i) => (i + 1) * (y - p - q * (i + 1))))];
   const s = svg(c.raiz, "A la izquierda, tres hogares y una recta. A la derecha, el mapa de todas las rectas."), nota = dice(c.raiz), f = fila(c.raiz);
-  boton(f, "Bajar por el valle", () => { para(); let n = 0; const K = [[a, b]] as P2[]; while (n++ < 60) { const [p, q] = K[K.length - 1], [u, v] = g(p, q), l = (u * u + v * v) / (6 * u * u + 24 * u * v + 28 * v * v || 1); K.push([p - l * u, q - l * v]); if (Math.hypot(u, v) < 0.05) break; } camino = [[a, b]]; para = anima(1600, (t) => { const i = Math.min(K.length - 1, Math.round(t * (K.length - 1))); [a, b] = K[i]; camino = K.slice(0, i + 1); pinta(); }); }, true);
+  boton(f, "Bajar por el valle", () => { para(); let n = 0; const K = [[a, b]] as P2[]; while (n++ < 60) { const [p, q] = K[K.length - 1], [u, v] = g(p, q), l = (u * u + v * v) / (6 * u * u + 24 * u * v + 28 * v * v || 1); K.push([p - l * u, q - l * v]); if (Math.hypot(u, v) < 0.05) break; } camino = [[a, b]]; para = anima(FIGURA, (t) => { const i = Math.min(K.length - 1, Math.round(t * (K.length - 1))); [a, b] = K[i]; camino = K.slice(0, i + 1); pinta(); }); }, true);
   boton(f, "Empezar de nuevo", () => { para(); a = 6; b = 1; camino = [[6, 1]]; pinta(); });
   let mapa = { x: (v: number) => v, y: (v: number) => v }, ox = 0;
   const ponlo = (p: number, q: number) => { para(); a = Math.max(-4, Math.min(10, p)); b = Math.max(-1, Math.min(6, q)); camino = [[a, b]]; pinta(); };
@@ -153,7 +153,7 @@ export const gradiente: Figura = (c) => {
   let p: P2 = [4.4, 6.2], cam: P2[] = [p], para = () => {}, inv: (q: P2) => P2 = (q) => q;
   const s = svg(c.raiz, "Mapa de curvas de nivel de dos cerros, con una flecha"), nota = dice(c.raiz), b = fila(c.raiz);
   const va = (q: P2) => { para(); p = [Math.max(0, Math.min(10, q[0])), Math.max(0, Math.min(8, q[1]))]; cam = [p]; pinta(); };
-  boton(b, "Subir siguiendo la flecha", () => { para(); const K = [p]; for (let i = 0; i < 400; i++) { const q = K[K.length - 1], g = d(...q), L = Math.hypot(...g); if (L < 0.4) break; const m = Math.min(0.06, L * 0.02); K.push([q[0] + (g[0] / L) * m, q[1] + (g[1] / L) * m]); } para = anima(1800, (t) => { const i = Math.round(t * (K.length - 1)); p = K[i]; cam = K.slice(0, i + 1); pinta(); }); }, true);
+  boton(b, "Subir siguiendo la flecha", () => { para(); const K = [p]; for (let i = 0; i < 400; i++) { const q = K[K.length - 1], g = d(...q), L = Math.hypot(...g); if (L < 0.4) break; const m = Math.min(0.06, L * 0.02); K.push([q[0] + (g[0] / L) * m, q[1] + (g[1] / L) * m]); } para = anima(FIGURA, (t) => { const i = Math.round(t * (K.length - 1)); p = K[i]; cam = K.slice(0, i + 1); pinta(); }); }, true);
   boton(b, "Otro punto de partida", () => va(p[0] > 3.5 || p[1] > 4 ? [1.2, 4] : [4.4, 6.2]));
   const pinta = () => {
     const W = s.ancho(), H = Math.min(360, W * 0.8), X = (v: number) => (v / 10) * W, Y = (v: number) => H - (v / 8) * H, g = d(...p), L = Math.hypot(...g), k = Math.min(2.2, L / 14) / (L || 1), P = (x: number, y: number): P2 => [X(x), Y(y)];

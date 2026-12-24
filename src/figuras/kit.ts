@@ -1,3 +1,6 @@
+import { CAMBIA, curva } from "../comun/tiempos";
+
+export { CAMBIO, FIGURA } from "../comun/tiempos";
 /** Piezas para dibujar figuras sin librerías: SVG como texto, mandos y redibujo al cambiar de tamaño. */
 export type Caja = {
   raiz: HTMLElement;
@@ -75,11 +78,20 @@ export const recuerda = <T,>() => { const m = new Map<string, T>(); return (clav
 export const fila = (padre: HTMLElement) => el("div", "fila", "", padre);
 export const dice = (padre: HTMLElement, alto = "") => { const p = el("p", "dice", "", padre); p.setAttribute("aria-live", "polite"); if (alto) p.style.minHeight = alto; return p; };
 
+/** El botón que se está atendiendo y los que tienen un movimiento a medias, con cómo terminarlo. */
+let tocado: HTMLElement | null = null;
+const enCurso = new Map<HTMLElement, () => void>();
+
 export function boton(padre: HTMLElement, texto: string, alTocar: () => void, principal = false) {
   const b = el("button", principal ? "b" : "b dos", "", padre);
   b.type = "button";
   b.textContent = texto;
-  b.addEventListener("click", alTocar);
+  b.addEventListener("click", () => {
+    const acaba = enCurso.get(b);
+    if (acaba) return acaba(); // tocar otra vez lleva al final
+    tocado = b;
+    try { alTocar(); } finally { tocado = null; }
+  });
   return b;
 }
 
@@ -106,14 +118,18 @@ export function mando(padre: HTMLElement, o: { rotulo: string; min: number; max:
   return { pon(v: number) { i.value = String(v); pinta(v); }, rotulo(t: string) { n.innerHTML = t; }, limite(max: number) { i.max = String(max); }, caja: d };
 }
 
-/** Anima de 0 a 1. Con movimiento reducido salta al final. Devuelve cómo pararlo. */
+const alCambiar = curva(...CAMBIA);
+/** Anima de 0 a 1 en `ms`, que es uno de los tiempos de src/comun/tiempos.ts: casi siempre FIGURA. Con movimiento reducido salta al final.
+ *  Si lo inició un botón, tocarlo otra vez lleva al final. Devuelve cómo pararlo. */
 export function anima(ms: number, paso: (u: number) => void) {
   if (quieto()) { paso(1); return () => {}; }
   let id = 0;
-  const t0 = performance.now();
-  const f = (t: number) => { const u = Math.min(1, Math.max(0, (t - t0) / ms)); paso(u * u * (3 - 2 * u)); if (u < 1) id = requestAnimationFrame(f); };
+  const t0 = performance.now(), de = tocado;
+  const para = () => { cancelAnimationFrame(id); if (de && enCurso.get(de) === acaba) enCurso.delete(de); }, acaba = () => { para(); paso(1); };
+  const f = (t: number) => { const u = Math.min(1, Math.max(0, (t - t0) / ms)); if (u === 1) return acaba(); paso(alCambiar(u)); id = requestAnimationFrame(f); };
+  if (de) enCurso.set(de, acaba);
   id = requestAnimationFrame(f);
-  return () => cancelAnimationFrame(id);
+  return para;
 }
 
 /** Posición del puntero en unidades del dibujo. */

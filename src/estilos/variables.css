@@ -56,7 +56,8 @@
   --radio:3px; --filete:2px; --toque:48px;
 
   /* Movimiento */
-  --m-pulsar:120ms; --m-estado:240ms; --m-figura:1000ms; --m-portada:640ms;
+  /* Los cuatro tiempos, con los mismos números que src/comun/tiempos.ts: respuesta, cambio (y su cierre), pantalla y figura. */
+  --m-pulsar:120ms; --m-estado:240ms; --m-cierre:160ms; --m-pantalla:200ms; --m-figura:1000ms;
   --curva-entra:cubic-bezier(.2,.7,.2,1);      /* algo que llega */
   --curva-cambia:cubic-bezier(.45,0,.2,1);     /* algo que ya estaba y cambia */
 }
@@ -74,4 +75,4 @@
   --t-h3:500 24px/28px var(--lectura); --t-h2:500 32px/36px var(--lectura);
   --t-h1:500 40px/42px var(--lectura); --t-dato:500 64px/64px var(--lectura); --t-cartel:500 64px/62px var(--lectura);
 }}
-@media (prefers-reduced-motion:reduce){:root{--m-pulsar:0ms;--m-estado:0ms;--m-figura:0ms;--m-portada:0ms}}
+@media (prefers-reduced-motion:reduce){:root{--m-pulsar:0ms;--m-estado:0ms;--m-cierre:0ms;--m-pantalla:0ms;--m-figura:0ms}}

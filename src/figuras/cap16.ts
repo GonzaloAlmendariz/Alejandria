@@ -1,5 +1,5 @@
 import { azar, fijo, media, normal, num, S2, suma, Sxy } from "../comun/numeros";
-import { anima, apunta, arrastra, boton, C, circ, dice, el, elige, fila, filete, flecha, lin, mando, montana, pol, quieto, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, apunta, arrastra, boton, C, circ, dice, el, elige, fila, FIGURA, filete, flecha, lin, mando, montana, pol, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 import { AZUL, det, ejes, espacio3d, hoja, largo, menos, pun, ROJO, type Camara, type Matriz, type V3 } from "./espacio";
 import { apuntaClaro } from "./cap15";
 
@@ -54,7 +54,7 @@ export const proyeccion: Figura = (c) => {
   let a = 6, b = 1, para = () => {};
   const p2 = svg(c.raiz, "Tres hogares, una recta y sus tres errores"), v3 = espacio3d(c, c.raiz, "El gasto real, el plano de las rectas posibles y la soga entre ambos.", { vistas: [["Volver al inicio", LIBRE], ["Ver de canto", CANTO]], centro: [1.6, 0, 0.7], alcance: 4.6, H: 280 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   const ma = mando(g, { rotulo: "a, inicio de la recta", min: -4, max: 14, paso: 0.5, valor: a, formato: num, alMover: (v) => { para(); a = v; pinta(); } }), mb = mando(g, { rotulo: "b, pendiente", min: -2, max: 7, paso: 0.5, valor: b, formato: num, alMover: (v) => { para(); b = v; pinta(); } });
-  boton(fila(c.raiz), "Llevar la soga a su mínimo", () => { const A = a, B = b; para(); para = anima(900, (t) => { a = A + (2 - A) * t; b = B + (3 - B) * t; ma.pon(Math.round(a * 2) / 2); mb.pon(Math.round(b * 2) / 2); pinta(); }); }, true);
+  boton(fila(c.raiz), "Llevar la soga a su mínimo", () => { const A = a, B = b; para(); para = anima(FIGURA, (t) => { a = A + (2 - A) * t; b = B + (3 - B) * t; ma.pon(Math.round(a * 2) / 2); mb.pon(Math.round(b * 2) / 2); pinta(); }); }, true);
   const pinta = () => {
     const f = PER.map((x) => a + b * x), e = menos(y, f), q = pun(e, e), W = p2.ancho(), H = 200, X = (v: number) => 30 + ((v - 0.5) / 3) * (W - 60), Y = (v: number) => H - 26 - (Math.max(-1, Math.min(15, v)) / 15) * (H - 36);
     p2.pon(W, H, lin([X(0.5), Y(0)], [X(3.5), Y(0)], C.tinta, 1.6) + [1, 2, 3].map((v) => txt(X(v), H - 6, `${v} ${v === 1 ? "persona" : "personas"}`, { a: "middle", t: 14 })).join("") + lin([X(0.5), Y(a + b * 0.5)], [X(3.5), Y(a + b * 3.5)], AZUL, 4) + y.map((v, i) => lin([X(i + 1), Y(v)], [X(i + 1), Y(f[i])], C.tinta, 3) + circ(X(i + 1), Y(v), 8, C.muestra) + circ(X(i + 1), Y(f[i]), 5, AZUL)).join("") + (Math.abs(e[2]) > 0.4 && Math.abs(f[2] - 7) < 8 ? apunta([X(0.5) + 6, 18], [X(3) - 7, Y((y[2] + f[2]) / 2)], ["un error"], { a: "start", curva: -0.07 }) : ""));
@@ -93,7 +93,7 @@ export const rango: Figura = (c) => {
 export const sistemas: Figura = (c) => {
   let x = [0, 0, 0], para = () => {};
   const n = [[30, 10], [40, 20]], s = svg(c.raiz, "Pesos de cuatro grupos y los tres totales que deben cumplirse"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), R = ["Para todos, g", "Extra si es mujer, m", "Extra si es joven, j"], m = R.map((t, i) => mando(g, { rotulo: t, min: -8, max: 8, paso: 1, valor: 0, formato: num, alMover: (v) => { para(); x[i] = v; pinta(); } })), f = fila(c.raiz);
-  boton(f, "Resolver", () => { const de = [...x], a = [0, -3, 6]; para(); para = anima(900, (t) => { x = de.map((v, i) => v + (a[i] - v) * t); m.forEach((q, i) => q.pon(Math.round(x[i]))); pinta(); }); }, true);
+  boton(f, "Resolver", () => { const de = [...x], a = [0, -3, 6]; para(); para = anima(FIGURA, (t) => { x = de.map((v, i) => v + (a[i] - v) * t); m.forEach((q, i) => q.pon(Math.round(x[i]))); pinta(); }); }, true);
   boton(f, "Empezar de nuevo", () => { para(); x = [0, 0, 0]; m.forEach((q) => q.pon(0)); pinta(); });
   const pinta = () => {
     const W = s.ancho(), H = 366, p = [0, 1].map((i) => [0, 1].map((j) => 9 + x[0] + i * x[1] + j * x[2])), T: [string, number, number][] = [["Población", suma(p.flatMap((f, i) => f.map((v, j) => v * n[i][j]))), 900], ["Mujeres", p[1][0] * 40 + p[1][1] * 20, 480], ["Jóvenes", p[0][1] * 10 + p[1][1] * 20, 390]], cw = (W - 86) / 2, B = (v: number) => Math.max(0, Math.min(W, (v / 1100) * W));
@@ -127,7 +127,7 @@ export const nucleo: Figura = (c) => {
   let p = [...DOS], cam = [p], para = () => {};
   const cuenta = new Map<string, number>(), e = espacio3d(c, c.raiz, "Cubo cuyas esquinas son todas las muestras de tres hogares, con el plano de las que tienen dos.", { vistas: [["Volver al inicio", { y: 0.45, p: 0.35 }], ["Ver el corte de frente", { y: 3.927, p: 0.615 }]], centro: [0.5, 0.5, 0.5], alcance: 1.15, H: 310 }), nota = dice(c.raiz), f = fila(c.raiz);
   const pared = (u: number[], g: number) => Math.min(...u.map((v, i) => (Math.abs(v) < 1e-9 ? Infinity : g * v > 0 ? (1 - p[i]) / Math.abs(v) : p[i] / Math.abs(v)))), libre = (i: number) => p[i] > 1e-6 && p[i] < 1 - 1e-6;
-  const anda = (u: number[]) => { const a = pared(u, 1), b = pared(u, -1); if (a + b < 1e-9) return; const k = r() < b / (a + b) ? a : -b, de = p, q = mas(p, u, k).map((v) => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : v)); cam.push(q); para(); para = anima(quieto() ? 1 : 700, (t) => { p = t === 1 ? q : mas(de, menos(q, de), t); pinta(); }); };
+  const anda = (u: number[]) => { const a = pared(u, 1), b = pared(u, -1); if (a + b < 1e-9) return; const k = r() < b / (a + b) ? a : -b, de = p, q = mas(p, u, k).map((v) => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : v)); cam.push(q); para(); para = anima(FIGURA, (t) => { p = t === 1 ? q : mas(de, menos(q, de), t); pinta(); }); };
   const cero = () => { para(); p = [...DOS]; cam = [p]; pinta(); };
   boton(f, "Dar un paso", () => { p = cam[cam.length - 1]; const l = [0, 1, 2].filter(libre); if (l.length < 2) { cero(); return; } const u = [0, 0, 0]; if (l.length === 3) { const t = r() * Math.PI, m = mas(por([1, -1, 0], Math.cos(t) / Math.SQRT2), [1, 1, -2], Math.sin(t) / Math.sqrt(6)); m.forEach((v, i) => (u[i] = v)); } else { u[l[0]] = 1; u[l[1]] = -1; } anda(u); const q = cam[cam.length - 1]; if (q.every((v) => v === 0 || v === 1)) cuenta.set(q.join(""), (cuenta.get(q.join("")) ?? 0) + 1); }, true);
   boton(f, "Salir del corte", () => { p = cam[cam.length - 1]; if (suma(p) < 2.01 && [0, 1, 2].every(libre)) anda(D.c); else { cero(); anda(D.c); } });

@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, S2, sortea, suma, type Azar } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, EE, GASTO, manzana, MANZANAS, MU, PARADAS, TODOS } from "./ciudad3d";
-import { anima, apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, montana, pol, quebrada, real, rec, recuerda, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, apunta, boton, C, circ, dice, el, elige, FIGURA, fila, filete, lin, mando, montana, pol, quebrada, real, rec, recuerda, svg, txt, type Figura, type P2 } from "./kit";
 
 const pct = (v: number) => `${Math.round(v * 100)} %`, punteado = 'stroke-dasharray="7 6"';
 /** Correlación intraclase con manzanas iguales de 25. */
@@ -115,7 +115,7 @@ export const cubo: Figura = (c) => {
     // Los dos choques posibles y su probabilidad: así la posición promedio no cambia.
     const paso = (sg: number) => Math.min(...[0, 1, 2].filter((i) => Math.abs(u[i]) > 1e-12).map((i) => (sg * u[i] > 0 ? (1 - p[i]) / Math.abs(u[i]) : p[i] / Math.abs(u[i])))), a = paso(1), b = paso(-1), va = r() < b / (a + b) ? a : -b, de = [...p], q = p.map((v, i) => { const n = v + va * u[i]; return n < 1e-9 ? 0 : n > 1 - 1e-9 ? 1 : n; });
     camino.push(q);
-    para(); para = anima(700, (t) => { p = de.map((v, i) => v + (q[i] - v) * t); if (t === 1) p = q; pinta(); });
+    para(); para = anima(FIGURA, (t) => { p = de.map((v, i) => v + (q[i] - v) * t); if (t === 1) p = q; pinta(); });
   };
   const vuela = () => {
     p = [...camino.at(-1)!];

@@ -1,4 +1,5 @@
 import { CAPITULOS, dinamicas, historias, parteDe, porId } from "../catalogo";
+import { NoEncontrada } from "../comun/Aviso";
 import { Boton, Html, ve } from "../comun/piezas";
 
 /** Lámina de cierre de un capítulo: el año en grande y una línea. */
@@ -16,7 +17,7 @@ export function DelLaboratorio({ cap }: { cap: number }) {
 
 export function Historia({ id }: { id: string }) {
   const h = historias.find((x) => x.id === id);
-  if (!h) return <div className="banda"><div className="ancho"><h1>Historia no encontrada</h1></div></div>;
+  if (!h) return <NoEncontrada titulo="Historia no encontrada" causa="Ninguna historia tiene esta dirección." />;
   const i = historias.indexOf(h), sigue = historias[(i + 1) % historias.length];
   return <article>
     <div className={`lamina ${h.capitulos.length ? parteDe(h.capitulos[0]).clave : "estadistica"}`}><div className="banda"><div className="ancho"><p className="anio" aria-hidden="true">{h.anio < 0 ? "a. C." : h.anio}</p><div><p className="de">{h.lugar}, {h.cuando[0].toLowerCase() + h.cuando.slice(1)}</p><h1>{h.titulo}</h1></div></div></div></div>

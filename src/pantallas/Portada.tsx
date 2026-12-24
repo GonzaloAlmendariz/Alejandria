@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { alDia, useAvance } from "../avance/almacen";
 import { avanceDe, guardadas, paraHoy } from "../avance/eventos";
 import { CAPITULOS, fichas, guias, lista, PARTES, porId } from "../catalogo";
+import { Aviso, Espera } from "../comun/Aviso";
 import { Faro } from "../comun/faro";
 import { useHoy } from "../comun/ritmo";
 import { Boton, Portada as Lamina, ve } from "../comun/piezas";
@@ -30,7 +31,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
       <div><h1>Alejandría</h1><p className="entrada">Encuestas, evaluación de impacto y la matemática que usan, en veinte capítulos.</p></div>
       <div><span className="etiqueta" id="q-et">Buscar un concepto</span><button type="button" className="campo" aria-labelledby="q-et" onClick={abreBuscador}><span style={{ color: "var(--tinta-2)" }}>varianza, variance o S²</span></button></div>
       {hoy.length > 0 && <div><p className="rotulo">Repaso de hoy: {hoy.length === 1 ? "una pregunta" : `${hoy.length} preguntas`}</p><p className="menor" style={{ margin: "4px 0 12px" }}>{hoy.map((x) => porId.get(x.id)!.titulo).join(", ")}</p><Boton principal onClick={() => ve("/repaso")}>Repasar</Boton></div>}
-      {!ultima && (sinLeer || !listo) ? <div className="sigue"><div><h3>{sinLeer ? "No se pudo leer el avance" : "Leyendo el avance"}</h3><p className="menor">El temario, las guías y el buscador están disponibles.</p>{sinLeer && <Boton principal onClick={() => void alDia()}>Reintentar</Boton>}</div></div>
+      {!ultima && (sinLeer || !listo) ? sinLeer ? <Aviso titulo="No se pudo leer el avance" causa="El temario, las guías y el buscador están disponibles."><Boton principal onClick={() => void alDia()}>Reintentar</Boton></Aviso> : <Espera>Leyendo el avance.</Espera>
       : <div className="sigue"><Lamina n={f.cap} /><div><h3>{f.titulo}</h3><p className="menor">{ultima ? "Última ficha abierta" : "Primera ficha"}, capítulo {f.cap}: {CAPITULOS[f.cap - 1].titulo}</p><Boton principal={hoy.length === 0} onClick={() => ve(`/ficha/${f.id}`)}>{ultima ? "Seguir" : "Abrir la ficha"}</Boton></div></div>}
     </div>
       <div className="cartel"><div className="marco"><Faro encendido={encendido} />{([["9.5%", "La luz", "Laboratorio"], ["23.5%", "El cilindro", "Evaluación de impacto"], ["37.5%", "El octágono", "Encuestas"], ["54%", "El cuadrado", "Estadística"], ["75%", "La roca", "Matemática"]] as const).map(([y, a, b]) => <p key={a} className="rot" style={{ top: y }}><b>{a}</b>{b}</p>)}</div></div></div>

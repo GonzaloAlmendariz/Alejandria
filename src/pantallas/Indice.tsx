@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { CAPITULOS, edicionLohr, fichas, guias, historias, lohr } from "../catalogo";
 import { llano } from "../buscador/buscar";
+import { Aviso } from "../comun/Aviso";
 import { Boton } from "../comun/piezas";
 import { useRecuerdo } from "../comun/ritmo";
 import type { Resumen } from "../tipos";
@@ -31,6 +32,6 @@ export function Indice() {
     {ver === "capitulos" && CAPITULOS.map((c) => { const l = c.fichas.filter((f) => pasa(f.titulo, f.en, ...f.alias)); return l.length > 0 && <section key={c.n} style={{ marginTop: 48 }}><h2><a href={`#/capitulo/${c.n}`} style={{ color: "inherit", textDecoration: "none" }}>{c.n}. {c.titulo}</a></h2><ul className="lista">{l.map((f) => <li key={f.id}><Fila f={f} sinCapitulo /></li>)}</ul></section>; })}
     {ver === "libro" && <><p className="leer" style={{ marginTop: 16 }}>Fichas que preparan cada sección del libro. Las secciones y páginas son de la {edicionLohr}.ª edición.</p>{[...new Set(lohr.map((x) => x.clave.split(".")[0]))].map((c) => { const l = lohr.filter((x) => x.clave.split(".")[0] === c).map((x) => ({ ...x, f: fichas.filter((f) => f.lohr.includes(x.clave)) })).filter((x) => x.f.length && pasa(x.clave, x.tema, ...x.f.map((f) => f.titulo))); return l.length > 0 && <section key={c} style={{ marginTop: 48 }}><h2>{c === "A" ? "Apéndice A" : `Capítulo ${c} de Lohr`}</h2><ul className="lista">{l.map((x) => <li key={x.clave}><div className="item libro"><b>{x.seccion}</b><span className="r">{x.tema}<span className="menor">Página {x.pagina}</span></span><div className="fila">{x.f.map((f) => <a key={f.id} className="b dos chico" href={`#/ficha/${f.id}`}>{f.titulo}</a>)}</div></div></li>)}</ul></section>; })}</>}
     {ver === "historias" && <ul className="lista">{historias.filter((h) => pasa(h.titulo, h.linea, h.lugar)).map((h) => <li key={h.id}><a className="item" href={`#/historia/${h.id}`}><b>{h.titulo}</b><span className="r">{h.linea}</span><span className="menor">{h.cuando}<br />{h.lugar}</span></a></li>)}</ul>}
-    {cuantos && ver !== "hacer" && cuantos[ver] === 0 && <div style={{ marginTop: 32 }}><p className="leer">No hay resultados para "{filtro.trim()}" en esta lista.</p><div className="fila" style={{ marginTop: 16 }}>{LISTAS.map(([k, t]) => k !== "hacer" && cuantos[k] > 0 && <Boton key={k} onClick={() => pon(k)}>{t}: {cuantos[k]}</Boton>)}<Boton onClick={() => ponFiltro("")}>Quitar el filtro</Boton></div></div>}
+    {cuantos && ver !== "hacer" && cuantos[ver] === 0 && <Aviso titulo={`No hay resultados para "${filtro.trim()}"`} causa={LISTAS.some(([k]) => k !== "hacer" && cuantos[k] > 0) ? "El texto aparece en otras listas." : "El texto tampoco aparece en las demás listas."}>{LISTAS.map(([k, t]) => k !== "hacer" && cuantos[k] > 0 && <Boton key={k} onClick={() => pon(k)}>{t}: {cuantos[k]}</Boton>)}<Boton onClick={() => ponFiltro("")}>Quitar el filtro</Boton></Aviso>}
   </div></div>;
 }

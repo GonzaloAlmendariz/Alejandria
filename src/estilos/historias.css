@@ -1,0 +1,7 @@
+/* Historias: láminas y fuentes. */
+.lamina{color:#fff;border-top:1px solid var(--papel)}
+.lamina .ancho{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;align-items:center}
+.anio{font:500 clamp(88px,15vw,208px)/.86 var(--lectura);letter-spacing:-.05em;font-variant-numeric:lining-nums}
+.lamina .de{font:var(--t-control);margin-bottom:12px}
+.fuentes ul{display:grid;gap:4px}.fuentes a{color:inherit;text-underline-offset:3px;display:inline-block;padding:2px 0}
+@media (max-width:860px){.lamina .ancho{grid-template-columns:minmax(0,1fr)}}

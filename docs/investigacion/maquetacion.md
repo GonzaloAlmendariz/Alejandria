@@ -2,7 +2,7 @@
 
 Los colores, las letras y las anotaciones de Alejandría funcionan. Lo que se ve desordenado viene de tres cosas: cada zona empieza en un borde distinto, el texto deja vacía la mitad derecha de la página y el panel amarillo se estira más que su figura. Las tres se corrigen con una retícula común, sin cambiar el estilo.
 
-Gonzalo aprobó aplicarla a toda la app el 23 de diciembre de 2026. Las reglas están en `src/estilos/maqueta.css`, y `src/pantallas/reparto.ts` decide qué sube junto a una figura alta.
+Gonzalo aprobó aplicarla a toda la app el 23 de diciembre de 2026. Las reglas comunes están en `src/estilos/maqueta.css` y las de cada pantalla, en su archivo de `src/estilos/`, y `src/pantallas/reparto.ts` decide qué sube junto a una figura alta.
 
 ## Cómo se ve
 **La ficha, al abrirla**
