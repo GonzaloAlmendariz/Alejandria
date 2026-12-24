@@ -33,6 +33,12 @@ describe("repaso", () => {
     expect(avanceDe("error-estandar", [responde(0), responde(30)]).debe, "si llegó tarde y salió, ese tiempo cuenta").toBe(dia(cero) + 90);
     expect(avanceDe("error-estandar", [...seguidos, responde(5, false)]).debe, "una falla vuelve a los dos días").toBe(dia(cero) + 7);
   });
+  it("un acierto cuenta desde el 60 % del plazo y sube un solo escalón", () => {
+    const e = [responde(0), responde(2)]; // el plazo siguiente es de 7 días: el 60 % se cumple al quinto
+    expect(avanceDe("error-estandar", [...e, responde(6)])).toMatchObject({ escalon: 1, debe: dia(cero) + 9 });
+    expect(avanceDe("error-estandar", [...e, responde(7)])).toMatchObject({ escalon: 2, debe: dia(cero) + 28 });
+    expect(avanceDe("error-estandar", [...e, responde(15)]), "13 días no alcanzan para saltarse el plazo de 21").toMatchObject({ escalon: 2, debe: dia(cero) + 36 });
+  });
   it("una ficha con una sola clase de pregunta también llega a dominada", () => {
     const e = [responde(0), responde(2), responde(30)];
     expect(avanceDe("error-estandar", e).estado).toBe("en marcha"); expect(avanceDe("error-estandar", e, 1).estado).toBe("dominada");

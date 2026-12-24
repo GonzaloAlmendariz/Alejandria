@@ -14,6 +14,8 @@ export type Clase = "calcular" | "elegir" | "explicar" | "demostrar";
 export type Evento = Datos & { v: 1; id: string; t: number; aparato: string };
 
 export const ESCALERA = [2, 7, 21, 60, 120];
+/** Parte del plazo que debe haber pasado para que un acierto lo alargue. */
+const CASI = 0.6;
 export type Estado = "sin ver" | "vista" | "en marcha" | "por afirmar" | "dominada";
 export type Avance = { estado: Estado; escalon: number; debe: number | null; ultimo: number | null };
 
@@ -36,7 +38,7 @@ export const vigentes = (eventos: Evento[], ahora = Date.now()) => {
   return eventos.filter((e) => e.tipo !== "anula" && !fuera.has(e.id) && !deOtroDia(e, ahora)).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
 };
 
-/** Una respuesta solo alarga el plazo cuando ya tocaba repasar: practicar antes no mueve la fecha.
+/** Una respuesta alarga el plazo si ya pasó el 60 % de él. Practicar antes se guarda, pero no mueve la fecha.
  *  `clasesQueTiene` es cuántas clases de pregunta hay en la ficha. Para dominarla se piden dos, o una si no hay más. */
 export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): Avance {
   // El problema gemelo del Laboratorio cuenta solo si la ficha ya se había abierto o respondido: no manda a Repaso lo que no se ha leído.
@@ -56,8 +58,9 @@ export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): 
     if (paso === null) { recaida = !sola; desde = hoy; }
     else if (!sola) { if (!recaida && paso >= 1) escalon = Math.max(0, escalon - 1); recaida = true; desde = hoy; }
     else if (recaida) { if (paso >= 1) { recaida = false; desde = hoy; } }
-    else if (hoy - desde >= ESCALERA[escalon]) {
+    else if (hoy - desde >= CASI * ESCALERA[escalon]) {
       const van = hoy - desde;
+      if (escalon < ESCALERA.length - 1) escalon++;
       while (escalon < ESCALERA.length - 1 && van >= ESCALERA[escalon]) escalon++; // si llegó tarde y salió, ese tiempo cuenta
       desde = hoy;
     }
