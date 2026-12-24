@@ -152,7 +152,8 @@ try {
   });
   // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
   if (!solo) trabajos.push(async (p) => {
-    await abre(p, "/indice", "main h1"); await p.getByRole("button", { name: "Capítulos", exact: true }).click(); await p.evaluate(() => scrollTo(0, 3000));
+    await abre(p, "/indice", "main h1"); await p.waitForSelector("#lista-indice li"); await p.getByRole("button", { name: "Capítulos", exact: true }).click(); await p.waitForTimeout(300); await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(100);
+    const antes = await p.evaluate(() => scrollY); if (antes !== 3000) falla(p.donde, `el índice no se quedó en 3000 antes de salir: ${antes}`);
     await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.waitForSelector("[data-ficha=varianzas]"); await p.getByText("Ir a los problemas").click(); await p.waitForTimeout(800);
     const y = await p.evaluate(() => Math.round(document.querySelector("#s-problemas").getBoundingClientRect().top)); if (y < 60 || y > 170) falla(p.donde, `el salto a los problemas cayó a ${y} px`);
     await p.goBack(); await p.waitForSelector("#lista-indice li"); await p.waitForTimeout(300);
