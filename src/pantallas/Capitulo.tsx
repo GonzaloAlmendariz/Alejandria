@@ -9,6 +9,7 @@ import { NoEncontrada } from "../comun/Aviso";
 import { baja, Boton, Html, Portada, ve } from "../comun/piezas";
 import { Figura } from "../figuras";
 import { DelLaboratorio, Laminas } from "./Historias";
+import { EleccionMetodo } from "./EleccionMetodo";
 import { Mezcla } from "./Mezcla";
 import type { Capitulo as Pagina } from "../tipos";
 
@@ -31,6 +32,7 @@ export function Capitulo({ n }: { n: number }) {
       : <section className="banda" key={i}><div className="ancho"><h2>{s.titulo}</h2><div className="sec"><Html html={s.html} />{s.margen.map((m, k) => <aside className="margen" key={k}><h4>{m.titulo}</h4><Html html={m.html} clase="" /></aside>)}</div></div></section>)}
     <DelLaboratorio cap={n} />
     {sin < c.fichas.length && <Mezcla cap={n} />}
+    <EleccionMetodo cap={n} />
     <Laminas cap={n} />
     <Sigue n={n} />
   </article>;

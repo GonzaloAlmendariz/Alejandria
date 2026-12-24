@@ -101,3 +101,7 @@ lee | la fórmula completa, dicha en voz alta.
 7. El texto alrededor: borra lo que la nota ya dice, y lo que serviría para cualquier otro tema.
 
 Para mirarla: `node scripts/qa/navegador.mjs --solo=<ficha> --fotos=<carpeta>`, después de `npm run build`. La prueba falla si dos notas se pisan o se salen.
+
+## Casos para elegir el método
+
+`contenido/casos.json` tiene los casos de "Elección del método". `caso` lleva entre corchetes el único dato que decide y ese dato se señala al responder. `metodo` es el correcto, `porque` lo explica y `otros` trae dos métodos más, cada uno con lo que le falta para servir en ese caso. `caps` dice en qué capítulos aparece. En el Repaso salen los casos de las fichas ya abiertas. Lo que se responde aquí no entra en el avance.
