@@ -183,3 +183,26 @@ cerca(exceso, 1.3, 0.3)
 cerca(196 * sqrt(0.48 * 0.52 * 1.5 / 100), 12, 0.5)
 dice("regiones", "unas 23 de cada 100", "unos 9 puntos", "cerca de 6 de cada 10", "poco más de 1 punto", "es de unos 12")
 gemelo("regiones", sqrt(4**2 + 4**2))
+
+# Muestra elegida a ojo: el mapa sale del código y el resto son cuadros sueltos.
+fuente = (RAIZ / "src" / "laboratorio" / "parcelas.ts").read_text(encoding="utf8")
+grandes = json.loads(fuente.split("const GRANDES = ")[1].split(";\n")[0])
+ocupado = [(x + i, y + j) for x, y, w, h in grandes for i in range(w) for j in range(h)]
+assert len(ocupado) == len(set(ocupado)) and all(0 <= x < 20 and 0 <= y < 10 for x, y in ocupado)
+tamano = [w * h for _, _, w, h in grandes] + [1] * (200 - len(ocupado))
+assert len(tamano) == 101 and tamano.count(1) == 83 and max(tamano) == 16
+cerca(media(tamano), 2.0, 0.05)
+cerca(sum(t * t for t in tamano) / 200, 6.1, 0.05)
+dice("ojo", "101 parcelas", "83 de las 101", "mide en promedio 2.0 cuadros", "promedian 6.1", "una de 16 cuadros")
+gemelo("ojo", (40 * 10 + 60 * 60) / 100)
+
+# Resultado sin el programa: tres comparaciones y otra historia previa.
+sin, con, con_mas = (16, 18, 20, 24), (11, 13, 15, 22), (7, 11, 15, 22)
+assert con[3] - con[2] == 7 and con[3] - sin[3] == -2
+paralelo = con[2] + sin[3] - sin[2]
+assert (paralelo, con[3] - paralelo) == (19, 3) and sin[2] - con[2] == 5
+assert con[1] - con[0] == con[2] - con[1] == sin[1] - sin[0] == sin[2] - sin[1] == 2
+de_mas = (con_mas[2] - con_mas[1]) - (sin[2] - sin[1])
+assert de_mas == 2 and paralelo + de_mas == 21 and con[3] - paralelo - de_mas == 1
+dice("sin-programa", "da 7", "da −2", "llegado a 19 y el efecto es 3", "llegado a 21 y el efecto es 1")
+gemelo("sin-programa", (41 - 30) - (33 - 26))

@@ -7,6 +7,7 @@ import { escribe, propioPara, useEscritos } from "../comun/propios";
 import { useRecuerdo } from "../comun/ritmo";
 import { Sugerencia } from "../comun/Sugerencia";
 import { cercanos } from "../comun/cercanos";
+import { CurvaPresupuesto } from "./CurvaPresupuesto";
 
 type Valores = Record<string, string>;
 /** Los datos con los que se abre una calculadora desde el buscador. Quedan hasta cerrar la app; no son parte del avance. */
@@ -20,6 +21,7 @@ export function Calculadora({ cual, datos }: { cual: string; datos?: Valores }) 
   useEffect(() => { if (escritos[cual] !== x) escribe(cual, x); }, [cual, x]);
   return <Llenada cual={cual} x={x} alCambiar={pon}>
     {typeof r !== "string" && <Cercanos cual={cual} x={x} alElegir={(y) => pon({ ...x, ...y })} />}
+    {typeof r !== "string" && cual === "cuantos-manzana" && <CurvaPresupuesto x={x} />}
     <Sugerencia oferta={propio && { clave: `numero:${cual}:${propio.campo}`, propone: `Usar ${propio.valor} ${propio.que}`, motivo: `Es el resultado de "${porId.get(propio.de)?.titulo}" con los datos que escribiste.`, boton: "Usar", acepta: () => { antes.current = x[propio.campo]; pon({ ...x, [propio.campo]: propio.valor }); }, hecho: `Se usa ${propio.valor}.`, deshace: () => pon({ ...x, [propio.campo]: antes.current }) }} />
     {typeof r !== "string" && <Copiable key={JSON.stringify(x)} rotulo="Copiar datos y resultado" texto={registroDe(cual, x, r)} />}
   </Llenada>;

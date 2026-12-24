@@ -39,6 +39,7 @@ export const vigentes = (eventos: Evento[], ahora = Date.now()) => {
 };
 
 /** Una respuesta alarga el plazo si ya pasó el 60 % de él. Practicar antes se guarda, pero no mueve la fecha.
+ *  El ajuste "repaso:<ficha>" manda sobre la fecha: "dentro" trae una ficha sin respuestas a los dos días, "fuera" la quita y vacío lo deshace.
  *  `clasesQueTiene` es cuántas clases de pregunta hay en la ficha. Para dominarla se piden dos, o una si no hay más. */
 export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): Avance {
   // El problema gemelo del Laboratorio cuenta solo si la ficha ya se había abierto o respondido: no manda a Repaso lo que no se ha leído.
@@ -49,7 +50,8 @@ export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): 
     if (e.tipo === "abrio" || (e.tipo === "respuesta" && !gemelo)) leida = true;
     return !gemelo || leida;
   });
-  const r = suyos.filter((e) => e.tipo === "respuesta");
+  const r = suyos.filter((e) => e.tipo === "respuesta"), marca = eventos.findLast((e) => e.tipo === "ajuste" && e.clave === `repaso:${ficha}`), pide = marca?.tipo === "ajuste" ? marca.valor : "";
+  if (!r.length && pide) return { estado: suyos.length ? "vista" : "sin ver", escalon: 0, debe: pide === "dentro" ? dia(marca!.t) + ESCALERA[0] : null, ultimo: null };
   if (!r.length) { const t = conocidas(eventos).get(ficha); return { estado: suyos.length ? "vista" : "sin ver", escalon: 0, debe: t === undefined ? null : dia(t) + PLAZO_CONOCIDA, ultimo: null }; }
   let escalon = 0, recaida = false, ultimo: number | null = null, desde = 0, lejos = false;
   const dias = new Set<number>(), clases = new Set<Clase>();
@@ -71,7 +73,7 @@ export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): 
     ultimo = hoy;
   }
   const dominada = !recaida && dias.size >= 3 && clases.size >= Math.min(2, clasesQueTiene || 1) && lejos;
-  return { estado: recaida ? "por afirmar" : dominada ? "dominada" : "en marcha", escalon, ultimo, debe: desde + (recaida ? 2 : ESCALERA[escalon]) };
+  return { estado: recaida ? "por afirmar" : dominada ? "dominada" : "en marcha", escalon, ultimo, debe: pide === "fuera" ? null : desde + (recaida ? 2 : ESCALERA[escalon]) };
 }
 
 /** Preguntas de repaso por día. La Portada y el Repaso toman de aquí el mismo número. */

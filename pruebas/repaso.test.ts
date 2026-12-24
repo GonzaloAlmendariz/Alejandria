@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { motivoDe, preguntaDe } from "../src/avance/repaso";
-import { avanceDe, dia, type Evento, type Seguridad } from "../src/avance/eventos";
+import { diasAbierta, fichasDe, motivoDe, preguntaDe, quitadas } from "../src/avance/repaso";
+import { avanceDe, dia, paraHoy, type Evento, type Seguridad } from "../src/avance/eventos";
 import type { Problema } from "../src/tipos";
 
 const problema = (titulo: string, mas: Partial<Problema> = {}): Problema => ({ titulo, html: "", errores: [], pistas: [], solucion: "s", ...mas });
@@ -36,4 +36,22 @@ describe("motivo y seguridad", () => {
     expect(motivo([r(0), r(2), r(9, false)], r(11))).toBe("Error corregido. El plazo vuelve a ser de 2 días.");
     expect(motivo([r(0), r(2)], r(9, true, "seguro", true))).toBe("La ayuda abierta hoy cuenta como un error. Con un acierto, el plazo siguiente será de 2 días.");
   });
+});
+
+describe("fichas dentro y fuera del repaso", () => {
+  const cero = Date.UTC(2026, 0, 5, 17), hoy = dia(cero), base = (d: number) => ({ v: 1 as const, t: cero + d * 86_400_000, aparato: "eq-prueba" });
+  const marca = (d: number, valor: string): Evento => ({ ...base(d), id: `marca-${d}-${valor}`, tipo: "ajuste", clave: "repaso:f", valor }), abrio = (d: number, k = 0): Evento => ({ ...base(d), id: `abrio-${d}-${k}`, tipo: "abrio", ficha: "f" });
+  const r = (d: number): Evento => ({ ...base(d), id: `r-${d}-prueba`, tipo: "respuesta", ficha: "f", ejercicio: "f-p1", bien: true, ayuda: false, clase: "calcular" }), f = [{ id: "f", cap: 1 }];
+  it("una ficha agregada sale a los dos días, y deshacerlo la deja fuera", () => {
+    expect(paraHoy(f, [abrio(0), marca(0, "dentro")], hoy + 1)).toEqual([]);
+    expect(paraHoy(f, [abrio(0), marca(0, "dentro")], hoy + 2).map((x) => x.id)).toEqual(["f"]);
+    expect(avanceDe("f", [abrio(0), marca(0, "dentro"), marca(0, "")]).debe).toBeNull();
+  });
+  it("una ficha quitada no sale, conserva su avance y puede volver", () => {
+    const e = [r(0), marca(1, "fuera")];
+    expect(avanceDe("f", e)).toMatchObject({ estado: "en marcha", debe: null, ultimo: hoy }); expect(quitadas(e)).toEqual(["f"]); expect(paraHoy(f, e, hoy + 30)).toEqual([]);
+    expect(avanceDe("f", [...e, marca(3, "dentro")])).toEqual(avanceDe("f", [r(0)]));
+  });
+  it("cuenta días distintos, no aperturas", () => expect(diasAbierta("f", [abrio(0), abrio(0, 1), abrio(2)])).toBe(2));
+  it("las fichas de una guía salen una vez y en orden", () => expect(fichasDe({ html: '<a data-termino="b">b</a>', pasos: [{ html: '<a data-termino="a">a</a><a data-termino="b">b</a>' }] })).toEqual(["b", "a"]));
 });
