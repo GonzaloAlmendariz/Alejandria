@@ -1,11 +1,12 @@
 import { useMemo, useRef, useState } from "react";
-import { alDia, anota, elige, enIpad, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
+import { alDia, anota, elige as eligeCarpeta, enIpad, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
 import { asignadas, FUERA, quitadas, SIN_ABRIR, sinAbrir } from "../avance/eventos";
 import { cuando, estadoDe, registros, type Estado } from "../avance/estado";
 import { notasEnTexto, tablaDeRespuestas } from "../avance/salidas";
 import { llano } from "../buscador/buscar";
 import { sinResultado } from "../buscador/filas";
 import { edicionLohr, fichas, porId } from "../catalogo";
+import { elige, guardada, LETRAS } from "../comun/letra";
 import { Boton, ve } from "../comun/piezas";
 import { EnLaMac, Renglon, saca, sacaCopia, SinInternet, useIpad } from "./Ipad";
 
@@ -32,7 +33,7 @@ function Avance({ visto }: { visto?: number }) {
     <div className="estado-avance"><Octagono clase={e.clase} /><div role="status"><h3>{e.titulo}</h3><p className="leer">{e.dice}</p></div></div>
     {e.accion && <div className="fila">{e.accion === "descargar" ? <Boton principal onClick={() => void sacaCopia()}>Descargar una copia</Boton> : <Boton principal disabled={va} onClick={() => { ponVa(true); void alDia().finally(() => ponVa(false)); }}>{va ? "Copiando" : "Copiar ahora"}</Boton>}</div>}
     <details className="detalles"><summary>Detalles</summary>
-      {a.carpeta && !enIpad && <Renglon rotulo="Carpeta" dice={<code>{a.carpeta}</code>}>{puedeElegir && <><Boton onClick={() => void muestra()}>Abrir</Boton><Boton onClick={() => void elige()}>Elegir otra</Boton></>}</Renglon>}
+      {a.carpeta && !enIpad && <Renglon rotulo="Carpeta" dice={<code>{a.carpeta}</code>}>{puedeElegir && <><Boton onClick={() => void muestra()}>Abrir</Boton><Boton onClick={() => void eligeCarpeta()}>Elegir otra</Boton></>}</Renglon>}
       {a.carpeta.includes("com~apple~CloudDocs") && <Renglon rotulo="Carpeta siempre en esta Mac" dice={'iCloud puede quitar archivos de la Mac para liberar espacio. Para evitarlo, abre la carpeta que contiene "Alejandría" en el Finder, haz clic en ella con la tecla Control presionada y elige "Conservar la descarga".'} />}
       {visto && <Renglon rotulo="Última conexión del iPad" dice={cuando(visto)} />}
       <Renglon rotulo="Contenido" dice={[`${registros(a.eventos.length + a.futuros)}.`, a.futuros ? `${registros(a.futuros)} con una fecha futura, que no cuentan hasta ese día.` : "", a.danadas ? `${a.danadas === 1 ? "Una línea dañada" : `${a.danadas} líneas dañadas`} en los archivos.` : ""].filter(Boolean).join(" ")} />
@@ -50,8 +51,11 @@ function Avance({ visto }: { visto?: number }) {
 
 function Apariencia() {
   const [tema, pon] = useState(() => { try { return localStorage.getItem("alejandria-tema") ?? "sistema"; } catch { return "sistema"; } });
+  const [tamano, ponTamano] = useState(guardada);
   const cambia = (t: string) => { pon(t); try { localStorage.setItem("alejandria-tema", t); } catch { document.documentElement.dataset.theme = t; } window.dispatchEvent(new Event("tema")); };
-  return <section><h2>Apariencia</h2><div className="renglon"><p id="r-tema">Tema</p><div className="fila" role="group" aria-labelledby="r-tema">{([["sistema", "Automático"], ["light", "Claro"], ["dark", "Oscuro"]] as const).map(([k, t]) => <Boton key={k} aria-pressed={tema === k} onClick={() => cambia(k)}>{t}</Boton>)}</div></div></section>;
+  return <section><h2>Apariencia</h2><div className="renglon"><p id="r-tema">Tema</p><div className="fila" role="group" aria-labelledby="r-tema">{([["sistema", "Automático"], ["light", "Claro"], ["dark", "Oscuro"]] as const).map(([k, t]) => <Boton key={k} aria-pressed={tema === k} onClick={() => cambia(k)}>{t}</Boton>)}</div></div>
+    <div className="renglon"><p id="r-letra">Tamaño de letra</p><div className="fila" role="group" aria-labelledby="r-letra">{LETRAS.map(([k, t]) => <Boton key={k} aria-pressed={tamano === k} onClick={() => { ponTamano(k); elige(k); }}>{t}</Boton>)}</div></div>
+    <p className="leer muestra-letra">El error estándar mide cuánto varía una estimación de una muestra a otra.</p></section>;
 }
 
 function Acerca({ iPad }: { iPad?: string }) {
