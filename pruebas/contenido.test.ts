@@ -42,12 +42,14 @@ it("las soluciones nombran la opción correcta, no su lugar en el archivo", () =
 });
 
 it("lo que un problema da por sabido se puede mostrar fuera de su ficha", () => {
-  const apoyo = /\b(del?|en el) (mismo )?ejemplo\b|^(con|en) (esos?|esa|ese) mism|^mismo caso|\bcon esos números\b|^con (la|los|las) mism[ao]s? |\bteorema \([a-e]\)|\b(con|usa|en) \([a-e]\)/i, faltan: string[] = [];
+  const apoyo = /\b(del?|en el) (mismo )?ejemplo\b|^(con|en) (esos?|esa|ese) mism|^mismo caso|\bcon esos números\b|^con (la|los|las) mism[ao]s? |\bteorema \([a-e]\)|\b(con|usa|en) \([a-e]\)/i, faltan: string[] = [], dan: string[] = [];
   for (const f of fichas) for (const [k, p] of (f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? []).entries()) {
-    if (apoyo.test(llano(p.html).replace(/\s+/g, " ").trim()) && !p.contexto) faltan.push(`${f.id} ${k + 1}`);
+    if (apoyo.test(llano(p.html).replace(/\s+/g, " ").trim()) && !p.contexto && !p.datos) faltan.push(`${f.id} ${k + 1}`);
+    if (p.datos && p.respuesta && llano(p.datos).split(/[^\d.\-]+/).map((x) => x.replace(/\.$/, "")).includes(String(p.respuesta.valor))) dan.push(`${f.id} ${k + 1}`);
     for (const c of contextoDe(f, p)) expect("p" in c ? c.p : c.s, `${f.id} ${k + 1}`).toBeTruthy();
   }
   expect(faltan, "van en contenido/contexto.yml").toEqual([]);
+  expect(dan, "los datos traen la respuesta").toEqual(["dos-etapas 1", "proyeccion 1"]); // en estos dos el número coincide y es otro dato
 });
 
 describe.each(fichas.map((f) => [f.id, f] as const))("%s", (_, f) => {

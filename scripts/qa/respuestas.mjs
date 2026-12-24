@@ -78,7 +78,7 @@ try {
     const e = { v: 1, id: "prueba-repaso-1", t: Date.now() - 5 * 86_400_000, aparato: "eq-prueba", tipo: "respuesta", ficha: "densidad", ejercicio: "densidad-p1", bien: true, ayuda: false, clase: "calcular" };
     assert.equal(await p.evaluate(async (x) => (await fetch("/api/avance", { method: "POST", headers: { "X-Alejandria": "1" }, body: JSON.stringify([x]) })).status, e), 200);
     await va("/repaso"); await p.getByText("Con la misma acumulada").waitFor();
-    assert.match(await p.locator(".contexto").innerText(), /entre 0.2 y 0.6/); await foto(p.locator("main .ancho").first(), "repaso");
+    assert.match(await p.locator(".contexto").innerText(), /Datos del problema/); await foto(p.locator("main .ancho").first(), "repaso");
   });
   const apuesta = async (id, t, antes = async () => {}) => { await va(`/laboratorio/${id}`); await p.locator("#mesa .decision").waitFor({ state: "attached" }); await antes(); await p.locator(".cifra input").fill(t); await p.locator("[data-seguridad=seguro]").click(); };
   const revela = async () => { for (let i = 0; i < 6 && !(await p.locator("#despues").count()); i += 1) await p.locator("#mesa .figura > .fila button:visible").last().click(); await p.locator("#despues").waitFor(); };

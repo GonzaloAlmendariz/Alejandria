@@ -20,6 +20,14 @@ export type Avance = { estado: Estado; escalon: number; debe: number | null; ult
 /** Número de día en Lima (UTC−5 todo el año). */
 export const dia = (t: number) => Math.floor((t - 5 * 3_600_000) / 86_400_000);
 
+/** Lo mismo que exige la carpeta (electron/avance.cjs). Lo que no pasa por aquí no se podría copiar. */
+export function reconoce(x: unknown): x is Evento {
+  const e = x as Partial<Evento> | null, tipos = ["respuesta", "abrio", "nota", "anula", "ajuste", "busqueda", "apuesta", "dinamica"];
+  return Boolean(e) && typeof e === "object" && !Array.isArray(e) && e!.v === 1 && typeof e!.id === "string" && /^[A-Za-z0-9-]{8,64}$/.test(e!.id)
+    && typeof e!.aparato === "string" && /^[a-z0-9-]{4,40}$/.test(e!.aparato) && Number.isFinite(e!.t) && tipos.includes(e!.tipo as string)
+    && JSON.stringify(e).length <= (e!.tipo === "nota" ? 2_000_000 : 20_000);
+}
+
 export const vigentes = (eventos: Evento[]) => {
   const fuera = new Set(eventos.flatMap((e) => (e.tipo === "anula" ? [e.de] : [])));
   return eventos.filter((e) => e.tipo !== "anula" && !fuera.has(e.id)).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));

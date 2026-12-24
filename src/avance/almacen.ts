@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { une, vigentes, type Datos, type Evento } from "./eventos";
+import { reconoce, une, vigentes, type Datos, type Evento } from "./eventos";
 
 type Respuesta = { ok: boolean; mensaje?: string; carpeta?: string; eventos?: Evento[]; guardados?: string[]; danadas?: number; errores?: string[] };
 export type EstadoIpad = Respuesta & { hay?: boolean; activo?: boolean; activando?: "" | "conectando" | "permiso"; direccion?: string; /** La que tenía antes, si cambió. */ anterior?: string; dueno?: string; problema?: string };
@@ -84,7 +84,7 @@ let reintento: ReturnType<typeof setTimeout> | undefined;
 let espera = 15_000, leido = false;
 /** La Mac guarda dos copias. Si una falló, aquí queda el motivo hasta que una lectura completa la reponga. */
 let incompleta = "";
-const faltan = () => todos.filter((e) => !enCarpeta.has(e.id));
+const faltan = () => todos.filter((e) => !enCarpeta.has(e.id) && reconoce(e)); // lo que la carpeta no reconoce se queda aquí y no frena a lo demás
 
 /** Lee la carpeta si hace falta y manda lo que no tenga. Va en fila: nunca hay dos a la vez. */
 function envia() {
