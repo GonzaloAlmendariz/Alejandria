@@ -3,7 +3,8 @@ export type Datos =
   | { tipo: "respuesta"; ficha: string; ejercicio: string; semilla?: number; bien: boolean; ayuda: boolean; clase: Clase; /** El error previsto que se reconoció: su número en la ficha, o su nombre en un ejercicio con números que cambian. */ error?: string; /** Solo en el Repaso: qué tan segura fue la respuesta. */ seguridad?: Seguridad }
   | { tipo: "abrio"; ficha: string }
   | { tipo: "nota"; ficha: string; clase: "duda" | "ejemplo" | "correccion" | "explicacion"; texto: string }
-  | { tipo: "anula"; de: string }
+  /** Quita un registro sin borrarlo. Si a este lo anula otro, el registro vuelve. `carga` dice que se quitó al deshacer una copia cargada. */
+  | { tipo: "anula"; de: string; carga?: string }
   | { tipo: "ajuste"; clave: string; valor: string }
   | { tipo: "busqueda"; texto: string }
   /** La apuesta en cuanto se hace. El resultado llega después, en un registro "dinamica" con la misma semilla. */
@@ -33,8 +34,23 @@ export function reconoce(x: unknown): x is Evento {
 /** Con el reloj de un equipo adelantado, un registro llega con una fecha que todavía no existe. Se conserva, pero no mueve el repaso hasta ese día. */
 export const deOtroDia = (e: Evento, ahora = Date.now()) => dia(e.t) > dia(ahora) && ["respuesta", "abrio", "ajuste"].includes(e.tipo);
 
+/** Los registros quitados, con el "anula" que vale. Un "anula" que a su vez se anuló no cuenta: así se recupera un registro. */
+export function quitados(eventos: Evento[]) {
+  const sobre = new Map<string, (Evento & { tipo: "anula" })[]>(), vale = new Map<string, boolean>();
+  for (const e of eventos) if (e.tipo === "anula") { const v = sobre.get(e.de); if (v) v.push(e); else sobre.set(e.de, [e]); }
+  const activo = (e: Evento): boolean => {
+    const ya = vale.get(e.id);
+    if (ya !== undefined) return ya;
+    vale.set(e.id, true); // un archivo dañado podría formar un círculo
+    const r = !(sobre.get(e.id) ?? []).some(activo);
+    vale.set(e.id, r);
+    return r;
+  };
+  return new Map([...sobre].flatMap(([de, v]) => { const a = v.find(activo); return a ? [[de, a] as const] : []; }));
+}
+
 export const vigentes = (eventos: Evento[], ahora = Date.now()) => {
-  const fuera = new Set(eventos.flatMap((e) => (e.tipo === "anula" ? [e.de] : [])));
+  const fuera = quitados(eventos);
   return eventos.filter((e) => e.tipo !== "anula" && !fuera.has(e.id) && !deOtroDia(e, ahora)).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
 };
 
