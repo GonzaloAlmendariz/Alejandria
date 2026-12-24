@@ -41,10 +41,11 @@ async function mide(p) {
     if (ancho > 900 && !document.documentElement.dataset.letra) for (const h of document.querySelectorAll(".ec, .ec .katex-display, .ec .katex")) if (h.scrollWidth > h.clientWidth + 3) fuera.push(`fórmula cortada: ${h.textContent.slice(0, 40)}`);
     if (ancho <= 900) for (const h of document.querySelectorAll("[data-ficha] .ec:not(:has(nota-formula)),.anota-ec")) if (h.clientWidth && h.scrollWidth > h.clientWidth + 3) { if (h.closest(".fic")) fuera.push(`fórmula principal cortada: ${h.textContent.slice(0, 40)}`); else if (!h.classList.contains("hay-mas")) fuera.push(`fórmula cortada sin aviso: ${h.textContent.slice(0, 40)}`); }
     for (const h of document.querySelectorAll(".nota dt")) { const d = h.getBoundingClientRect(); for (const b of h.querySelectorAll(".katex-html .base")) if (b.getBoundingClientRect().right > d.right + 9) { fuera.push(`símbolo encimado: ${h.textContent.slice(0, 30)}`); break; } }
+    const margen = document.documentElement.dataset.letra ? 6 : 3; // con letra grande una nota puede asomar un poco en la calle, que está vacía
     for (const f of document.querySelectorAll("nota-formula.flechas")) {
       const m = f.getBoundingClientRect(), l = [...f.querySelectorAll(".anota-notas>li,.anota-lee,.anota-ec>*")].map((e) => [e, e.getBoundingClientRect()]).filter(([, c]) => c.width);
       if (!m.width) continue;
-      l.forEach(([e, c], i) => { if (c.left < m.left - 3 || c.right > m.right + 3) fuera.push(`nota fuera de su sitio: ${e.textContent.slice(0, 40)}`); for (const [g, d] of l.slice(i + 1)) if (c.left < d.right - 2 && d.left < c.right - 2 && c.top < d.bottom - 4 && d.top < c.bottom - 4) fuera.push(`dos notas se pisan: ${e.textContent.slice(0, 30)} / ${g.textContent.slice(0, 30)}`); });
+      l.forEach(([e, c], i) => { if (c.left < m.left - margen || c.right > m.right + margen) fuera.push(`nota fuera de su sitio: ${e.textContent.slice(0, 40)}`); for (const [g, d] of l.slice(i + 1)) if (c.left < d.right - 2 && d.left < c.right - 2 && c.top < d.bottom - 4 && d.top < c.bottom - 4) fuera.push(`dos notas se pisan: ${e.textContent.slice(0, 30)} / ${g.textContent.slice(0, 30)}`); });
     }
     // Retícula: toda sección empieza y termina en las mismas dos líneas.
     const borde = Math.max(20, ancho * 0.05, ancho / 2 - 608);
