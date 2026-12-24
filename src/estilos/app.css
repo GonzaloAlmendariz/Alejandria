@@ -24,6 +24,9 @@ button{appearance:none;border:0;background:none;padding:0;cursor:pointer;text-al
 .dice{font:var(--t-lectura);max-width:70ch}
 .rotulo{font:var(--t-control)}
 .ec{overflow-x:auto;overflow-y:hidden;padding:4px 0;max-width:100%}
+/* Una fórmula que ni achicada cabe lo dice a mano. Las clases las pone src/comun/cabe.ts. */
+@media screen{:is(.ec,.anota-ec).larga::after{content:"sigue a la derecha";display:block;position:sticky;left:0;width:max-content;margin-top:4px;font:400 18px/23px var(--mano);visibility:hidden}
+:is(.ec,.anota-ec).hay-mas::after{visibility:visible}}
 .ec .katex-display{margin:0;text-align:left}.ec .katex-display>.katex{text-align:left;white-space:nowrap}
 .katex{font-size:1.04em}
 code{font:15px/1.5 var(--codigo)}

@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { encode } from "uqr";
 import { pasoActual, pasos, TIENDA } from "../avance/activacion";
 import { alDia, copia, enIpad, instalada, ipad, useAvance, type EstadoIpad } from "../avance/almacen";
 import { pasaALaNueva, useDescarga, useSinInternet } from "../avance/sinInternet";
 import { registros } from "../avance/estado";
 import { Boton, Copiable } from "../comun/piezas";
+
+/** Un dato o un ajuste por renglón, con su acción al final. */
+export const Renglon = ({ rotulo, dice, children }: { rotulo: ReactNode; dice?: ReactNode; children?: ReactNode }) => <div className="renglon"><div><p>{rotulo}</p>{dice && <p className="menor">{dice}</p>}</div>{children && <div className="fila">{children}</div>}</div>;
 
 /** Al pie de todas las pantallas, solo cuando hay algo sin copiar o una versión nueva. Ajustes ya dice arriba lo demás. */
 export function AvisoGuardado({ enAjustes }: { enAjustes?: boolean }) {
@@ -53,7 +56,7 @@ export function useIpad() {
     void mira();
     return () => { vivo = false; clearTimeout(reloj); };
   }, [sigue, falta]);
-  const haz = async (que: "activar" | "apagar" | "tailscale") => { if (!ipad) return; ponVa(true); ponFallo(""); const r = await ipad[que](); if (!r.ok) ponFallo(r.mensaje ?? "No se pudo."); pon(await ipad.estado()); ponVa(false); };
+  const haz = async (que: "activar" | "apagar" | "tailscale" | "inicio", si = false) => { if (!ipad) return; ponVa(true); ponFallo(""); const r = await (que === "inicio" ? ipad.inicio(si) : ipad[que]()); if (!r.ok) ponFallo(r.mensaje ?? "No se pudo."); pon(await ipad.estado()); ponVa(false); };
   return { e, fallo, sigue, haz };
 }
 
@@ -83,6 +86,7 @@ export function EnLaMac({ e, fallo, sigue, haz }: ReturnType<typeof useIpad> & {
     {e.anterior && <p className="leer" style={{ marginTop: 12 }}>La dirección anterior era <code>{e.anterior}</code>. El iPad trata la nueva como otra app. Si quedaron registros sin copiar, siguen en el ícono anterior: ábrelo, descarga una copia en Ajustes y cárgala en la app nueva antes de borrarlo.</p>}
     {paso ? <details className="detalles" key={String(deshecho)} open={deshecho}><summary>Pasos de la activación</summary><ol className="activacion-lista">{p.map((x) => <li key={x.id}><span>{x.titulo}</span><span className="menor">{x.hecho ? "Hecho" : x === paso ? "Paso actual" : "Pendiente"}</span></li>)}</ol></details>
       : <details className="detalles"><summary>Código para otro equipo</summary><Direccion e={e} /></details>}
+    {e.activo && typeof e.inicio === "boolean" && <Renglon rotulo="Abrir al iniciar sesión en la Mac" dice={`${e.inicio ? "Activado" : "Desactivado"}. Alejandría se abre sin mostrar la ventana, y el iPad puede copiar el avance sin que la abras.`}><Boton disabled={sigue} onClick={() => void haz("inicio", !e.inicio)}>{e.inicio ? "Desactivar" : "Activar"}</Boton></Renglon>}
     {e.activo && <div className="fila" style={{ alignItems: "center" }}><Boton disabled={sigue} onClick={() => void haz("apagar")}>Desactivar</Boton><span className="menor">Solo entra la cuenta {e.dueno}.</span></div>}
     {!paso && <p className="aviso" aria-live="polite">{fallo}</p>}
   </section>;
