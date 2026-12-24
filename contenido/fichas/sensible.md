@@ -54,7 +54,7 @@ El error estándar es $2\sqrt{0.34\cdot0.66/1000}=0.030$. Si hubieran contestado
 ## Problemas
 ### Respuesta con un dado
 Si sale 1, la persona dice que sí. Si sale 2, dice que no. Con cualquier otro, contesta la verdad. El 30 % dijo que sí. ¿Cuál es el porcentaje verdadero estimado?
-:::respuesta 20
+:::respuesta 20 %
 Correcto.
 :::
 :::si 45
@@ -76,7 +76,7 @@ $$0.30=\n{1}{\tfrac16}+\n{2}{\tfrac46}\pi\quad\Longrightarrow\quad\pi=\bigl(0.30
 :::
 ### Experimento de lista
 Con cuatro frases, el promedio es 1.92. Con cinco, 2.11. En cada grupo hay 500 personas y la desviación es 1.0. ¿Cuál es el error estándar de la estimación, en puntos?
-:::respuesta 6.32 0.05
+:::respuesta 6.32 0.05 puntos
 Correcto. La estimación es 19 %, y va de 7 a 31.
 :::
 :::si 4.47

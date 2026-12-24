@@ -1,31 +1,108 @@
-import { useMemo, useState } from "react";
-import { anota, elige, enIpad, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
-import { asignadas } from "../avance/eventos";
+import { useMemo, useRef, useState, type ReactNode } from "react";
+import { alDia, anota, elige, enIpad, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
+import { asignadas, FUERA, quitadas } from "../avance/eventos";
+import { cuando, estadoDe, registros, type Estado } from "../avance/estado";
+import { notasEnTexto, tablaDeRespuestas } from "../avance/salidas";
+import { llano } from "../buscador/buscar";
 import { sinResultado } from "../buscador/filas";
 import { edicionLohr, fichas, porId } from "../catalogo";
 import { Boton, ve } from "../comun/piezas";
-import { EnElIpad, registros, sacaCopia } from "./Ipad";
+import { EnLaMac, saca, sacaCopia, SinInternet, useIpad } from "./Ipad";
+
+/** Un dato o un ajuste por renglón, con su acción al final. */
+export const Renglon = ({ rotulo, dice, children }: { rotulo: ReactNode; dice?: ReactNode; children?: ReactNode }) => <div className="renglon"><div><p>{rotulo}</p>{dice && <p className="menor">{dice}</p>}</div>{children && <div className="fila">{children}</div>}</div>;
 
 export function Ajustes() {
-  const a = useAvance(), [dicho, pon] = useState(""), [tema, ponTema] = useState(() => { try { return localStorage.getItem("alejandria-tema") ?? "sistema"; } catch { return "sistema"; } });
-  const cambia = (t: string) => { ponTema(t); if (t === "sistema") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; try { localStorage.setItem("alejandria-tema", t); } catch { /* sin almacenamiento */ } window.dispatchEvent(new Event("tema")); };
-  const anotadas = [...new Set(a.eventos.flatMap((e) => (e.tipo === "busqueda" ? [e.texto] : [])))].join("\n");
-  const sinHallar = useMemo(() => (anotadas ? anotadas.split("\n").filter(sinResultado) : []), [anotadas]);
+  const estado = useIpad();
   return <div className="banda"><div className="ancho ajustes"><h1>Ajustes</h1>
-    <section><h2>Ubicación del avance</h2>{enIpad ? <p className="leer">Las respuestas y las notas se guardan en este iPad y se copian a la carpeta de la Mac.</p> : a.enCarpeta || a.carpeta ? <><p className="leer">{a.enCarpeta ? "Las respuestas y las notas se guardan en esta carpeta y en el navegador. Si se borran los datos del navegador, la app las recupera de la carpeta." : "Las respuestas y las notas están guardadas en este equipo. Falta copiarlas a esta carpeta, y la app lo sigue intentando."}</p><p style={{ marginTop: 12 }}><code>{a.carpeta}</code></p></> : <p className="leer">Las respuestas y las notas se guardan solo en este navegador. Para guardarlas también en una carpeta, abre Alejandría como app o descarga una copia.</p>}
-      <p className="menor" style={{ marginTop: 12 }}>{registros(a.eventos.length + a.futuros)}. {a.futuros ? `${registros(a.futuros)} con una fecha futura, que no cuentan hasta ese día.` : ""} {a.danadas ? `${a.danadas === 1 ? "Una línea dañada" : `${a.danadas} líneas dañadas`} en los archivos.` : ""} {a.pendientes ? `${a.pendientes} por copiar a la carpeta.` : ""} {enIpad ? "" : a.problema}</p>
-      <div className="fila">{puedeElegir && <><Boton onClick={() => void muestra()}>Abrir la carpeta</Boton><Boton onClick={() => void elige()}>Elegir otra carpeta</Boton></>}
-        <Boton onClick={() => void sacaCopia()}>Descargar una copia</Boton>
-        <label className="b dos" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.querySelector("input")!.click(); } }}>Cargar una copia<input type="file" hidden accept=".jsonl" onChange={async (e) => { const f = e.target.files?.[0]; if (f) { const n = await trae(await f.text()); pon(!n.leidos ? "El archivo está vacío o no es una copia del avance." : [n.agregados ? `Registros agregados: ${n.agregados}.` : "Los registros de esta copia ya estaban.", n.sinReconocer ? `Líneas que no se reconocen: ${n.sinReconocer}. Esas no se agregaron.` : ""].join(" ").trim()); } e.target.value = ""; }} /></label></div><p className="aviso" aria-live="polite">{dicho}</p></section>
-    <EnElIpad />
-    <section><h2>Tema</h2><div className="fila" role="group" aria-label="Tema">{([["sistema", "Automático"], ["light", "Claro"], ["dark", "Oscuro"]] as const).map(([k, t]) => <Boton key={k} aria-pressed={tema === k} onClick={() => cambia(k)}>{t}</Boton>)}</div></section>
-    <section><h2>Edición de Lohr</h2><p className="leer">Las secciones y páginas citadas son de la {edicionLohr}.ª edición. Para usar otra edición, se cambian los números en <code>contenido/lohr.yml</code>.</p></section>
-    <section><h2>Guía de diseño</h2><p className="leer">Significado de los colores, uso de las flechas y reglas de escritura.</p><div className="fila"><Boton onClick={() => ve("/diseno")}>Abrir la guía</Boton></div></section>
-    <section><h2>Búsquedas sin resultado</h2>{sinHallar.length ? <ul className="lista">{sinHallar.map((t) => <Asigna key={t} t={t} />)}</ul> : <p className="leer">No hay búsquedas pendientes. Cuando una no dé resultados, aquí podrás asignarle una ficha.</p>}</section>
+    <Avance visto={estado.e?.visto?.t} />
+    {enIpad ? <SinInternet /> : estado.e && <EnLaMac {...estado} e={estado.e} />}
+    <Apariencia />
+    <Busquedas />
+    <Acerca iPad={estado.e?.activo ? estado.e.visto?.version : undefined} />
   </div></div>;
 }
 
-function Asigna({ t }: { t: string }) {
-  const { eventos } = useAvance(), ya = asignadas(eventos).get(t);
-  return <li><div className="item"><b>{t}</b><label className="menor">{ya ? `Ficha asignada: ${porId.get(ya)?.titulo}` : "Ficha que corresponde"}<select className="campo" style={{ height: 48, fontSize: 16 }} value={ya ?? ""} onChange={(e) => anota({ tipo: "ajuste", clave: `alias:${t}`, valor: e.target.value })}><option value="" disabled={!ya}>{ya ? "Ninguna" : "Elige una"}</option>{fichas.map((f) => <option key={f.id} value={f.id}>{f.titulo}</option>)}</select></label></div></li>;
+const SIGNO = { bien: <path d="M14 25l7 7 14-15" />, espera: <><circle cx="24" cy="24" r="10" /><path d="M24 18v7l5 3" /></>, mal: <path d="M24 13v14M24 32v4" /> };
+const Octagono = ({ clase }: { clase: Estado["clase"] }) => <svg className={`octagono ${clase}`} viewBox="0 0 48 48" aria-hidden="true"><polygon points="14,1 34,1 47,14 47,34 34,47 14,47 1,34 1,14" />{SIGNO[clase]}</svg>;
+
+function Avance({ visto }: { visto?: number }) {
+  const a = useAvance(), [dicho, pon] = useState(""), [va, ponVa] = useState(false), [saca3, ponSaca3] = useState(false);
+  const lugar = enIpad ? "ipad" : a.enCarpeta || a.carpeta || puedeElegir ? "mac" : "navegador", e = estadoDe(a, lugar);
+  if (!a.listo) return <section><h2>Avance</h2><p className="leer espera" role="status" /></section>;
+  const carga = async (f: File) => { const n = await trae(await f.text()); pon(!n.leidos ? "El archivo está vacío o no es una copia del avance." : [n.agregados ? `Registros agregados: ${n.agregados}.` : "Los registros de esta copia ya estaban.", n.sinReconocer ? `Líneas que no se reconocen: ${n.sinReconocer}. Esas no se agregaron.` : ""].join(" ").trim()); };
+  return <section><h2>Avance</h2>
+    <div className="estado-avance"><Octagono clase={e.clase} /><div role="status"><h3>{e.titulo}</h3><p className="leer">{e.dice}</p></div></div>
+    {e.accion && <div className="fila">{e.accion === "descargar" ? <Boton principal onClick={() => void sacaCopia()}>Descargar una copia</Boton> : <Boton principal disabled={va} onClick={() => { ponVa(true); void alDia().finally(() => ponVa(false)); }}>{va ? "Copiando" : "Copiar ahora"}</Boton>}</div>}
+    <details className="detalles"><summary>Detalles</summary>
+      {a.carpeta && !enIpad && <Renglon rotulo="Carpeta" dice={<code>{a.carpeta}</code>}>{puedeElegir && <><Boton onClick={() => void muestra()}>Abrir</Boton><Boton onClick={() => void elige()}>Elegir otra</Boton></>}</Renglon>}
+      {a.carpeta.includes("com~apple~CloudDocs") && <Renglon rotulo="Carpeta siempre en esta Mac" dice={'iCloud puede quitar archivos de la Mac para liberar espacio. Para evitarlo, abre la carpeta que contiene "Alejandría" en el Finder, haz clic en ella con la tecla Control presionada y elige "Conservar la descarga".'} />}
+      {visto && <Renglon rotulo="Última conexión del iPad" dice={cuando(visto)} />}
+      <Renglon rotulo="Contenido" dice={[`${registros(a.eventos.length + a.futuros)}.`, a.futuros ? `${registros(a.futuros)} con una fecha futura, que no cuentan hasta ese día.` : "", a.danadas ? `${a.danadas === 1 ? "Una línea dañada" : `${a.danadas} líneas dañadas`} en los archivos.` : ""].filter(Boolean).join(" ")} />
+    </details>
+    <div className="fila"><Boton aria-expanded={saca3} aria-controls="descargas" onClick={() => ponSaca3(!saca3)}>Descargar</Boton>
+      <label className="b dos" tabIndex={0} role="button" onKeyDown={(x) => { if (x.key === "Enter" || x.key === " ") { x.preventDefault(); x.currentTarget.querySelector("input")!.click(); } }}>Cargar una copia<input type="file" hidden accept=".jsonl" onChange={async (x) => { const f = x.target.files?.[0]; if (f) await carga(f); x.target.value = ""; }} /></label></div>
+    {saca3 && <div id="descargas" className="descargas">
+      <Renglon rotulo="Copia del avance" dice="Todos los registros, para cargarlos en otro equipo."><Boton onClick={() => void sacaCopia()}>Descargar la copia</Boton></Renglon>
+      <Renglon rotulo="Notas" dice="Un texto ordenado por capítulo y ficha."><Boton disabled={!a.eventos.some((x) => x.tipo === "nota")} onClick={() => void saca("notas-alejandria", "md", notasEnTexto(a.eventos, fichas))}>Descargar las notas</Boton></Renglon>
+      <Renglon rotulo="Respuestas" dice="Una tabla para R o Excel, con una fila por respuesta."><Boton disabled={!a.eventos.some((x) => x.tipo === "respuesta")} onClick={() => void saca("respuestas-alejandria", "csv", tablaDeRespuestas(a.eventos, fichas))}>Descargar las respuestas</Boton></Renglon>
+    </div>}
+    <p className="aviso" aria-live="polite">{dicho}</p>
+  </section>;
+}
+
+function Apariencia() {
+  const [tema, pon] = useState(() => { try { return localStorage.getItem("alejandria-tema") ?? "sistema"; } catch { return "sistema"; } });
+  const cambia = (t: string) => { pon(t); try { localStorage.setItem("alejandria-tema", t); } catch { document.documentElement.dataset.theme = t; } window.dispatchEvent(new Event("tema")); };
+  return <section><h2>Apariencia</h2><div className="renglon"><p id="r-tema">Tema</p><div className="fila" role="group" aria-labelledby="r-tema">{([["sistema", "Automático"], ["light", "Claro"], ["dark", "Oscuro"]] as const).map(([k, t]) => <Boton key={k} aria-pressed={tema === k} onClick={() => cambia(k)}>{t}</Boton>)}</div></div></section>;
+}
+
+function Acerca({ iPad }: { iPad?: string }) {
+  const fecha = VERSION_APP && new Date(VERSION_APP).toLocaleDateString("es-PE", { timeZone: "America/Lima", dateStyle: "long" });
+  return <section><h2>Acerca de Alejandría</h2><div>
+    {fecha && <Renglon rotulo={`Versión del ${fecha}`} dice={iPad ? (iPad === VERSION_APP ? "El iPad tiene la misma." : "En su última conexión, el iPad tenía otra versión. Al abrirla ahí, un aviso permite actualizarla.") : undefined} />}
+    <Renglon rotulo="Citas de Lohr" dice={`Secciones y páginas de la ${edicionLohr}.ª edición.`} />
+    <Renglon rotulo="Guía de diseño" dice="Significado de los colores, uso de las flechas y reglas de escritura."><Boton onClick={() => ve("/diseno")}>Abrir la guía</Boton></Renglon>
+  </div></section>;
+}
+
+/** Las búsquedas que no encontraron nada, con la ficha abierta después en la misma visita. */
+function Busquedas() {
+  const { eventos } = useAvance(), con = asignadas(eventos), fuera = quitadas(eventos), [reciente, ponReciente] = useState<string[]>([]);
+  const anotadas = [...new Set(eventos.flatMap((e) => (e.tipo === "busqueda" ? [e.texto] : [])))].join("\n");
+  const todas = useMemo(() => (anotadas ? anotadas.split("\n").filter(sinResultado) : []), [anotadas]);
+  const quedan = todas.filter((t) => reciente.includes(t) || (!con.get(t) && !fuera.has(t))), hechas = todas.filter((t) => con.get(t) && !reciente.includes(t));
+  if (!quedan.length && !hechas.length) return null;
+  const pasa = (t: string) => ponReciente((r) => (r.includes(t) ? r : [...r, t]));
+  return <section><h2>Búsquedas sin resultado</h2>
+    {quedan.length > 0 ? <div>{quedan.map((t) => <Busqueda key={t} t={t} ficha={con.get(t)} quitada={fuera.has(t)} abierta={abiertaTras(t, eventos)} alCambiar={() => pasa(t)} />)}</div> : <p className="leer">No hay búsquedas pendientes.</p>}
+    {hechas.length > 0 && <details className="detalles"><summary>{hechas.length === 1 ? "1 búsqueda asignada" : `${hechas.length} búsquedas asignadas`}</summary>{hechas.map((t) => <Busqueda key={t} t={t} ficha={con.get(t)} quitada={false} alCambiar={() => pasa(t)} />)}</details>}
+  </section>;
+}
+
+/** La primera ficha que se abrió en los diez minutos siguientes, en el mismo equipo y antes de otra búsqueda. */
+function abiertaTras(t: string, eventos: ReturnType<typeof useAvance>["eventos"]) {
+  const i = eventos.findLastIndex((e) => e.tipo === "busqueda" && e.texto === t), b = eventos[i];
+  for (const e of eventos.slice(i + 1)) {
+    if (e.aparato !== b.aparato) continue;
+    if (e.t - b.t > 600_000 || e.tipo === "busqueda") return undefined;
+    if (e.tipo === "abrio") return porId.get(e.ficha);
+  }
+  return undefined;
+}
+
+function Busqueda({ t, ficha, quitada, abierta, alCambiar }: { t: string; ficha?: string; quitada: boolean; abierta?: (typeof fichas)[number]; alCambiar: () => void }) {
+  const [q, pon] = useState(""), [elige, ponElige] = useState(false), campo = useRef<HTMLInputElement>(null);
+  const da = (valor: string) => { alCambiar(); ponElige(false); pon(""); anota({ tipo: "ajuste", clave: `alias:${t}`, valor }); };
+  const quita = (si: boolean) => { alCambiar(); anota({ tipo: "ajuste", clave: `${FUERA}${t}`, valor: si ? "1" : "" }); };
+  if (ficha) return <Renglon rotulo={`"${t}"`} dice={`Ficha asignada: ${porId.get(ficha)?.titulo ?? ficha}`}><Boton onClick={() => da("")}>Deshacer</Boton></Renglon>;
+  if (quitada) return <Renglon rotulo={`"${t}"`} dice="Quitada de la lista."><Boton onClick={() => quita(false)}>Deshacer</Boton></Renglon>;
+  const p = llano(q).split(/\s+/).filter(Boolean), hay = p.length ? fichas.filter((f) => { const n = llano(`${f.titulo} ${f.en}`); return p.every((x) => n.includes(x)); }).slice(0, 5) : [];
+  return <div className="busqueda"><Renglon rotulo={`"${t}"`} dice={abierta && !elige ? `Después abriste "${abierta.titulo}".` : undefined}>
+    {abierta && !elige && <Boton onClick={() => da(abierta.id)}>Asignar esa ficha</Boton>}
+    <Boton aria-expanded={elige} onClick={() => { ponElige(!elige); if (!elige) requestAnimationFrame(() => campo.current?.focus()); }}>{abierta ? "Elegir otra" : "Elegir una ficha"}</Boton><Boton onClick={() => quita(true)}>Quitar de la lista</Boton></Renglon>
+    {elige && <div className="elige-ficha"><label className="etiqueta">Nombre de la ficha<input ref={campo} className="campo" value={q} autoComplete="off" onChange={(x) => pon(x.target.value)} /></label>
+      <div className="fila" role="group" aria-label="Fichas que coinciden">{hay.map((f) => <Boton key={f.id} onClick={() => da(f.id)}>{f.titulo}</Boton>)}</div>
+      <p className="menor" role="status">{p.length > 0 && !hay.length ? "Ninguna ficha tiene ese nombre." : ""}</p></div>}
+  </div>;
 }

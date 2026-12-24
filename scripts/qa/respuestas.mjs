@@ -25,8 +25,8 @@ const foto = async (l, n) => { if (fotos) await l.screenshot({ path: path.join(f
 const campo = (t) => p.locator(".calc label", { hasText: t }).locator("input").first();
 
 try {
-  await paso("1. \"70.5 %\" es la respuesta cuando se pide un porcentaje", async () => assert.equal(await responde("poder", 1, "70.5 %"), "Bien"));
-  await paso("2. \"3,120\" es tres mil ciento veinte en un problema", async () => assert.equal(await responde("peso-idea", 1, "3,120"), "Bien"));
+  await paso("1. \"70.5 %\" es la respuesta cuando se pide un porcentaje", async () => assert.equal(await responde("poder", 1, "70.5 %"), "Correcto"));
+  await paso("2. \"3,120\" es tres mil ciento veinte en un problema", async () => assert.equal(await responde("peso-idea", 1, "3,120"), "Correcto"));
   for (const t of ["1,200", "1.200"]) await paso(`2. una población de ${t} pide 292 personas`, async () => { await va("/ficha/cuanta-gente"); await campo("Población").fill(t); assert.equal(await p.locator(".calc .dato").innerText(), "292"); await foto(p.locator(".calc"), "calculadora-miles"); });
   await paso("2. la proporción 0.5 y la confianza 0.95 piden 385", async () => { await va("/ficha/cuanta-gente"); await campo("Proporción").fill("0.5"); await campo("Confianza").fill("0.95"); assert.equal(await p.locator(".calc .dato").innerText(), "385"); });
   await paso("3. el texto de la guía sigue a la calculadora", async () => {
@@ -132,10 +132,24 @@ try {
     const n = lineas().filter((e) => e.tipo === "dinamica" && e.dinamica === "a-quien").length; await p.locator("#mesa .figura > .fila button:visible").last().click(); await p.waitForTimeout(1500); assert.equal(lineas().filter((e) => e.tipo === "dinamica" && e.dinamica === "a-quien").length, n);
   });
   await paso("un problema de la ficha conserva su respuesta y cuenta un solo intento al día", async () => {
-    assert.equal(await responde("icc", 1, "998"), "Todavía no"); const cuantas = () => lineas().filter((e) => e.tipo === "respuesta" && e.ejercicio === "icc-p1").length;
+    assert.equal(await responde("icc", 1, "998"), "Incorrecto"); const cuantas = () => lineas().filter((e) => e.tipo === "respuesta" && e.ejercicio === "icc-p1").length;
     await espera(() => cuantas() === 1, "no llegó"); await p.evaluate(() => { location.hash = "/ficha/deff"; }); await p.getByRole("heading", { level: 1, name: /Efecto de diseño/ }).waitFor();
     await p.evaluate(() => { location.hash = "/ficha/icc"; }); await p.getByRole("heading", { level: 1, name: /intraclase/ }).waitFor(); await espera(async () => (await problema(1).locator("input").inputValue()) === "998", "perdió la respuesta");
     await problema(1).locator("input").fill("997"); assert.equal(await problema(1).locator(".dicho").count(), 0, "el mensaje anterior sigue"); await problema(1).getByRole("button", { name: "Comprobar" }).click(); await problema(1).getByText("997 no es el resultado").waitFor(); await p.waitForTimeout(500); assert.equal(cuantas(), 1);
+  });
+  await paso("un redondeo, una proporción o una unidad distinta se corrigen sin contar como error", async () => {
+    const cuantas = (e) => lineas().filter((x) => x.tipo === "respuesta" && x.ejercicio === e).length;
+    for (const [f, n, t, que] of [["conglomerados", 1, "3.7", "Falta precisión"], ["poder", 4, "0.4286", "Falta pasar a porcentaje"], ["mal-elegidos", 1, "4.33 soles", "Otra unidad"]]) { assert.equal(await responde(f, n, t), que); await p.waitForTimeout(300); assert.equal(cuantas(`${f}-p${n}`), 0); }
+    assert.equal(await responde("conglomerados", 1, "√13.5"), "Correcto"); await espera(() => cuantas("conglomerados-p1") === 1, "no llegó");
+  });
+  await paso("se guarda qué error se reconoció, y al segundo se dice qué ayuda hay", async () => {
+    assert.equal(await responde("estratos", 1, "2"), "Incorrecto"); await espera(() => lineas().some((e) => e.ejercicio === "estratos-p1"), "no llegó"); assert.equal(lineas().find((e) => e.ejercicio === "estratos-p1").error, "2");
+    await va("/ficha/estratos"); assert.equal(await problema(1).locator("input").inputValue(), "2", "se perdió al recargar"); await problema(1).locator("input").fill("77"); await problema(1).getByRole("button", { name: "Comprobar" }).click(); await problema(1).getByText("Debajo hay una pista").waitFor(); await foto(problema(1), "dos-errores");
+    await problema(1).locator("input").fill("√2"); await problema(1).getByText("Leído como 1.4142").waitFor(); await problema(1).getByRole("button", { name: "Comprobar" }).click(); await problema(1).getByRole("button", { name: "Responder de nuevo" }).click(); assert.equal(await problema(1).locator("input").inputValue(), ""); await problema(1).getByText("Respondido hoy.").waitFor();
+  });
+  await paso("la opción elegida y la correcta quedan marcadas", async () => {
+    await va("/ficha/estratos"); const li = problema(2), buena = "El nivel socioeconómico"; await li.getByText("Ocultar la solución").click(); await li.locator(".opciones button").filter({ hasNotText: buena }).first().click(); await li.getByText("Tu respuesta").waitFor(); assert.equal(await li.getByText("Correcta", { exact: true }).count(), 0);
+    await li.locator(".opciones button", { hasText: buena }).click(); await li.locator(".buena").getByText("Correcta", { exact: true }).waitFor(); await foto(li, "opciones");
   });
   await paso("una nota quitada se recupera", async () => {
     await va("/ficha/deff"); await p.locator(".notas textarea").fill("Nota que vuelve"); await p.getByText("Guardar la nota").click(); const nota = p.locator(".notas li", { hasText: "Nota que vuelve" });

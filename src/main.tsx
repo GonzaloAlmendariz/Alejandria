@@ -9,6 +9,7 @@ import "./estilos/app.css";
 import "./estilos/maqueta.css";
 import "./estilos/ficha.css";
 import "./estilos/problemas.css";
+import "./estilos/parecidos.css";
 import "./estilos/guias.css";
 import "./estilos/portada.css";
 import "./estilos/indice.css";
@@ -91,7 +92,7 @@ function App() {
       <button type="button" className="buscar-b" onClick={() => ponBusca(true)}>Buscar <kbd>{/Mac/.test(navigator.userAgent) ? "Cmd K" : "Ctrl K"}</kbd></button>
     </div></header>
     <main><Red key={r.join("/")}>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={abreBuscador} />}</Red></main>
-    <AvisoGuardado />
+    <AvisoGuardado enAjustes={p === "ajustes"} />
     <Buscador abierto={busca} cierra={() => ponBusca(false)} /><VistaBreve />
   </>;
 }
