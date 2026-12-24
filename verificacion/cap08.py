@@ -88,7 +88,7 @@ cerca(196 * sqrt(.24 / 600), 3.9, .03)
 comprueba("no-responde", 6, 40)
 comprueba("calibracion", 25, 400 * 5 / 6 + 300 * 5 / 4)
 comprueba("varias-aulas", 4, 15)
-comprueba("recorte", ecm(F(2, 5), 5))
+comprueba("recorte", ecm(F(2, 5), 5), 4 + 2 ** 2)
 comprueba("segunda-visita", 27)
 
 # Lo que dicen las notas a mano y los bocetos

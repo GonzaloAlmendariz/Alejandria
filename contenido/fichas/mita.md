@@ -81,6 +81,23 @@ Quieres comparar escuelas a los dos lados del límite entre dos regiones. ¿Qué
 :::solución
 La primera.
 :::
+### Error con pueblos vecinos
+Un estudio compara pueblos a los dos lados de una frontera. Si fueran independientes, el error estándar sería 0.6. Los pueblos forman grupos de 5 vecinos con correlación de 0.2. ¿Cuánto vale el error estándar?
+:::respuesta 0.805 0.005
+Correcto. Es un tercio mayor.
+:::
+:::si 0.6
+Falta el parecido entre los pueblos vecinos.
+:::
+:::si 1.08 sin-raiz
+El efecto de diseño multiplica la varianza. El error estándar se multiplica por su raíz.
+:::
+:::pista
+El efecto de diseño es $1+(5-1)\cdot0.2$.
+:::
+:::solución
+El efecto de diseño es 1.8 y $0.6\sqrt{1.8}=0.805$.
+:::
 
 ## Cuándo no vale
 - **La distancia sola no basta.** Dos pueblos a 5 km de la línea pueden estar a 300 km entre sí. Se comparan los que están frente a frente.

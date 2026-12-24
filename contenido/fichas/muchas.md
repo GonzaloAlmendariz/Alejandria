@@ -90,6 +90,19 @@ Los cortes son 0.0125, 0.025, 0.0375 y 0.05.
 :::solución
 $0.004\le0.0125$, $0.020\le0.025$, $0.030\le0.0375$ y $0.200>0.05$. Pasan los tres primeros.
 :::
+### Un resultado entre veinte
+Se comparan hombres y mujeres en 20 preguntas, sin corregir por el número de comparaciones. Una sola diferencia es significativa, con p de 0.03. ¿Qué lectura corresponde?
+:::opciones
+- Puede ser una falsa alarma :: Correcto. Sin ninguna diferencia real se espera cerca de una. Con Bonferroni, el corte sería $0.05/20=0.0025$.
+- Hay un 97 % de probabilidad de que esa diferencia sea real :: El valor p supone que no hay diferencia. No da la probabilidad de que la haya.
+- Las otras 19 preguntas no tienen diferencias :: No ser significativa no demuestra que la diferencia sea cero.
+:::
+:::pista
+Calcula cuántas falsas alarmas se esperan en 20 comparaciones al 5 %.
+:::
+:::solución
+Se esperan $20\cdot0.05=1$. Al informar, se indica que se hicieron 20 comparaciones.
+:::
 
 ## Cuándo no vale
 - **Si las pruebas no comparten una pregunta,** no hay por qué corregirlas juntas. Decide antes cuáles forman una familia.

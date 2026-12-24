@@ -106,6 +106,19 @@ $$\frac{1000}{\n{1}{1.6}}=625\qquad\frac{\n{2}{98}}{\sqrt{\n{3}{625}}}=3.92$$
 3 abajo | la muestra efectiva, en vez de 1000
 :::
 :::
+### Comparación de dos diseños
+Dos encuestas tienen 100 entrevistas cada una y sus pesos suman 500. En la encuesta A, todos los pesos valen 5. En la B, la mitad vale 1 y la otra mitad, 9. Si los pesos no tienen relación con la respuesta, ¿cuál tiene menor error?
+:::opciones
+- La encuesta A :: Correcto. Con pesos iguales, las 100 entrevistas cuentan como 100. Las de B equivalen a 61.
+- La encuesta B :: Los pesos de 9 no agregan información. Concentran el resultado en 50 personas.
+- Las dos tienen el mismo :: Coinciden en el número de entrevistas y en la suma de los pesos, pero no en la suma de sus cuadrados.
+:::
+:::pista
+Compara $\left(\sum w\right)^2/\sum w^2$ en cada encuesta.
+:::
+:::solución
+En A es $500^2/2500=100$. En B, $\sum w^2=50\cdot1+50\cdot81=4100$ y $500^2/4100=61$.
+:::
 
 ## Cuándo no vale
 - **Si los pesos van con lo que mides,** la fórmula sobrestima el efecto. Dar más probabilidad a las empresas grandes al medir ventas desiguala los pesos y baja el error.
