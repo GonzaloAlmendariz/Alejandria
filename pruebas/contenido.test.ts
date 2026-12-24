@@ -172,9 +172,9 @@ it("las notas a mano son pocas y cortas", () => {
 });
 
 it("cada cuadro Usa con letra encuentra ese resultado en la otra ficha", () => {
-  const porId = new Map(t.fichas.map((f: any) => [f.id, f]));
-  for (const f of t.fichas as any[]) for (const s of f.secciones) for (const l of [...(s.lados ?? []), ...(s.partes ?? []).flatMap((p: any) => p.lados)]) {
+  const porId = new Map(fichas.map((f) => [f.id, f]));
+  for (const f of fichas) for (const s of f.secciones) for (const l of [...(s.lados ?? []), ...(s.partes ?? []).flatMap((p) => p.lados)]) {
     if (!l.que || l.que === "ficha") continue;
-    expect(porId.get(l.ficha)?.secciones.find((x: any) => x.tipo === "teorema")?.partes?.some((p: any) => p.titulo.startsWith(`${l.que}. `)), `${f.id} usa ${l.ficha} ${l.que}`).toBe(true);
+    expect(porId.get(l.ficha!)?.secciones.find((x) => x.tipo === "teorema")?.partes?.some((p) => p.titulo.startsWith(`${l.que}. `)), `${f.id} usa ${l.ficha} ${l.que}`).toBe(true);
   }
 });
