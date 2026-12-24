@@ -1,6 +1,9 @@
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type KeyboardEvent } from "react";
 import { CAPITULOS, dinamicas, historias, parteDe, porId } from "../catalogo";
 import { NoEncontrada } from "../comun/Aviso";
 import { Boton, Html, ve } from "../comun/piezas";
+import { monta } from "../figuras";
+import type { Historia as Datos } from "../tipos";
 
 /** Lámina de cierre de un capítulo: el año en grande y una línea. */
 export function Laminas({ cap }: { cap: number }) {
@@ -15,13 +18,40 @@ export function DelLaboratorio({ cap }: { cap: number }) {
   return l.length ? <section className="banda"><div className="ancho"><h2>Laboratorio</h2><ul className="lista">{l.map((d) => <li key={d.id}><a className="item" href={`#/laboratorio/${d.id}`}><b>{d.titulo}</b><span className="r">{d.linea}</span></a></li>)}</ul></div></section> : null;
 }
 
+/** Un párrafo del relato. Al tocar un término, su explicación se abre debajo y la lectura sigue en el mismo lugar. */
+function Parrafo({ html }: { html: string }) {
+  const [id, pon] = useState(""), [abierto, abre] = useState(false), ref = useRef<HTMLDivElement>(null), f = porId.get(id);
+  useEffect(() => ref.current!.querySelectorAll<HTMLElement>("[data-termino]").forEach((t) => t.setAttribute("aria-expanded", String(abierto && t.dataset.termino === id))));
+  const toca = (e: MouseEvent | KeyboardEvent) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>("[data-termino]");
+    if (!t || ("key" in e && e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault(); e.stopPropagation(); // aquí no se abre el cuadro de las fichas
+    abre(!(abierto && t.dataset.termino === id)); pon(t.dataset.termino!);
+  };
+  return <div className="parrafo"><div ref={ref} onClick={toca} onKeyDown={toca}><Html html={html} clase="" /></div>
+    <div className={`explica${abierto ? " abierta" : ""}`} aria-live="polite" inert={!abierto}><div>{f && <div className="dentro"><Html html={f.respuesta} clase="" /><a href={`#/ficha/${f.id}`}>{f.titulo}</a></div>}</div></div>
+  </div>;
+}
+
+/** La figura de la historia y, si pide estimar un dato, el resultado que se lee después de comparar. */
+function FiguraHistoria({ h }: { h: Datos }) {
+  const ref = useRef<HTMLDivElement>(null), [visto, ponVisto] = useState(false);
+  useEffect(() => { let quita = () => {}, fuera = false; void import("../figuras/historias").then((m) => { if (!fuera) quita = monta(ref.current!, h.figura === "snow" ? m.snow(ponVisto) : m.tazas); }); return () => { fuera = true; quita(); }; }, [h]);
+  return <><div className="escena figura-historia"><div className="figura" ref={ref} /></div>{h.resultado && <div aria-live="polite">{visto && <Html html={h.resultado} clase="" />}</div>}</>;
+}
+
 export function Historia({ id }: { id: string }) {
   const h = historias.find((x) => x.id === id);
   if (!h) return <NoEncontrada titulo="Historia no encontrada" causa="Ninguna historia tiene esta dirección." />;
+  return <Relato key={id} h={h} />;
+}
+
+function Relato({ h }: { h: Datos }) {
+  const parrafos = useMemo(() => h.html.split(/(?<=<\/p>)\s*(?=<)/), [h]);
   const i = historias.indexOf(h), sigue = historias[(i + 1) % historias.length];
   return <article>
     <div className={`lamina ${h.capitulos.length ? parteDe(h.capitulos[0]).clave : "estadistica"}`}><div className="banda"><div className="ancho"><p className="anio" aria-hidden="true">{h.anio < 0 ? "a. C." : h.anio}</p><div><p className="de">{h.lugar}, {h.cuando[0].toLowerCase() + h.cuando.slice(1)}</p><h1>{h.titulo}</h1></div></div></div></div>
-    <div className="banda"><div className="ancho"><div className="sec"><Html html={h.html} /><div style={{ display: "grid", gap: 24, alignContent: "start" }}>
+    <div className="banda"><div className="ancho"><div className="sec"><div className="leer">{parrafos.map((p, k) => <Parrafo key={k} html={p} />)}{h.figura && <FiguraHistoria h={h} />}</div><div style={{ display: "grid", gap: 24, alignContent: "start" }}>
       <aside className="margen"><h4>Idea principal</h4><Html html={h.queda} clase="" /></aside>
       <aside className="margen"><h4>{h.duda.titulo}</h4><Html html={h.duda.html} clase="" /></aside>
       <aside className="margen fuentes"><h4>Fuentes</h4><Html html={h.fuentes} clase="" /></aside></div></div>

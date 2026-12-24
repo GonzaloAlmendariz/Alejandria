@@ -42,6 +42,10 @@ Una última sección `## En R`, que no cuenta como paso, lleva en un solo bloque
 ## Historias, `contenido/historias/<id>.md`
 Cabecera: `titulo`, `anio` (negativo si es antes de Cristo), `cuando` si no basta el año, `lugar`, `capitulos` que cierra, `fichas` y `linea`. Después del relato van tres secciones: `## Idea principal`, `## Información sin confirmar` (o `## Puntos en disputa`) y `## Fuentes`. Sin alguna de ellas no compila.
 
+- Un término se enlaza a mano con `[[id|texto]]`. Al tocarlo, la respuesta de la ficha se abre debajo del párrafo.
+- Cada fuente lleva después de dos puntos qué dato respalda. Si no se leyó o se leyó solo una parte, se dice.
+- `figura` pone una figura de `src/figuras/historias.ts` después del relato. Si pide estimar un dato, el relato no lo cuenta y el dato va en `## Resultado`, que se lee después de comparar.
+
 ## Laboratorio, `contenido/laboratorio/<id>.md`
 ```
 orden: 1
