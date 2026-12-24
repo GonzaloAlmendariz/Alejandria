@@ -110,6 +110,23 @@ El promedio del logaritmo del gasto es 6.2, y su distribución es simétrica. ¿
 :::solución
 La mediana.
 :::
+### Densidad al estirar
+$X$ es uniforme entre 0 y 2, con densidad 0.5. Se define $Y=3X$. ¿Cuánto vale la densidad de $Y$ en 4?
+:::respuesta 0.1667 0.002
+Correcto. El intervalo mide el triple y la altura baja a la tercera parte.
+:::
+:::si 0.5
+Esa es la densidad de $X$. Falta corregir la altura.
+:::
+:::si 1.5
+La altura se divide entre 3, porque el intervalo se estira.
+:::
+:::pista
+$Y$ toma valores entre 0 y 6. El área debe seguir siendo 1.
+:::
+:::solución
+$f_Y(4)=0.5/3=0.167$. Es lo mismo que $1/6$, la altura de una uniforme entre 0 y 6.
+:::
 
 ## Cuándo no vale
 - **Si dos valores van al mismo lugar,** como con el cuadrado de números negativos y positivos, hay que sumar los dos.

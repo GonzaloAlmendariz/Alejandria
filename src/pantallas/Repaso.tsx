@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { anota, useAvance } from "../avance/almacen";
-import { avanceDe, ESCALERA, masParaHoy, paraHoy, type Avance, type Evento } from "../avance/eventos";
-import { fecha, fichasDe, motivoDe, preguntaDe, quitadas } from "../avance/repaso";
+import { avanceDe, ESCALERA, masParaHoy, type Avance, type Evento } from "../avance/eventos";
+import { fecha, fichasDe, gemeloDe, motivoDe, preguntaDe, quitadas, sesionDe } from "../avance/repaso";
 import { siguientes } from "../avance/siguiente";
-import { CAPITULOS, cargas, fichas, guias, parteDe, porId } from "../catalogo";
+import { CAPITULOS, cargas, dinamicas, fichas, guias, parteDe, porId } from "../catalogo";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
 import { Boton, Html, ve } from "../comun/piezas";
 import { useHoy } from "../comun/ritmo";
-import { seMuestra } from "../ejercicios/variantes";
+import { conNumeros, seMuestra } from "../ejercicios/variantes";
+import { claveGemelo } from "../laboratorio/apuestas";
 import type { Ficha, Problema } from "../tipos";
 import { EleccionMetodo } from "./EleccionMetodo";
 import { problemaDe } from "./Problemas";
@@ -30,14 +31,14 @@ export function Repaso({ guia }: { guia?: string }) {
 function Sesion({ g }: { g?: (typeof guias)[number] }) {
   const { eventos, listo } = useAvance(), hoy = useHoy(), [cola, pon] = useState<string[] | null>(null), [i, ponI] = useState(0), [hechos, ponHechos] = useState<Hecho[]>([]);
   const suyas = useMemo(() => (g ? fichasDe(g).filter((x) => escritas.some((f) => f.id === x)) : null), [g]), abiertas = new Set(eventos.flatMap((e) => (e.tipo === "abrio" || e.tipo === "respuesta" ? [e.ficha] : []))), sinAbrir = suyas?.filter((x) => !abiertas.has(x)) ?? [];
-  useEffect(() => { if (listo && !cola) pon(suyas ? suyas.filter((x) => abiertas.has(x)) : paraHoy(escritas, eventos, hoy).map((x) => x.id)); }, [listo, cola, eventos, hoy]);
+  useEffect(() => { if (listo && !cola) pon(suyas ? suyas.filter((x) => abiertas.has(x)) : sesionDe(escritas, dinamicas, eventos, hoy).map((x) => x.id)); }, [listo, cola, eventos, hoy]);
   // Mientras la carpeta contesta se ve lo que ya hay en el equipo.
   if (!cola) return <div className="banda"><div className="ancho"><h1>Repaso</h1><Espera>Leyendo el avance.</Espera>{eventos.length > 0 && <Mapa eventos={eventos} />}</div></div>;
   const id = cola[i], pasa = (h: Hecho) => { ponHechos([...hechos, h]); ponI(i + 1); };
   const debe = fichas.flatMap((x) => { const d = avanceDe(x.id, eventos, x.clases).debe; return d === null ? [] : [{ x, d }]; }).sort((a, b) => a.d - b.d);
   const mas = masParaHoy(escritas, eventos, hoy, cola).map((x) => x.id);
   return <div className="banda"><div className="ancho">{g && <nav className="migas" aria-label="Ubicación"><a href={`#/guia/${g.id}`}>Guía: {g.titulo}</a></nav>}<h1>{g ? "Repaso de la guía" : "Repaso"}</h1>
-    {id ? <Turno key={id} id={id} n={i} total={cola.length} pasa={pasa} />
+    {id ? <Turno key={id} id={id} conGemelo={!g} n={i} total={cola.length} pasa={pasa} />
       : cola.length ? <Resumen hechos={hechos} eventos={eventos} hoy={hoy} mas={g ? 0 : mas.length} seguir={() => { pon([...cola, ...mas]); }} />
         : g ? <div className="rep-cierre"><p className="leer">Las fichas de esta guía todavía no se han abierto. Después de leerlas, aquí sale un problema de cada una.</p></div>
         : debe.length ? <div className="rep-cierre"><p className="leer">No hay problemas para hoy.{debe[0].d > hoy && ` El próximo repaso es el ${fecha(debe[0].d)}.`}</p>{mas.length > 0 && <div className="fila"><Boton principal onClick={() => pon(mas)}>{MAS[mas.length]}</Boton></div>}</div>
@@ -50,14 +51,20 @@ function Sesion({ g }: { g?: (typeof guias)[number] }) {
 }
 
 /** Un problema de la sesión, con su resultado, la próxima fecha y el motivo. */
-function Turno({ id, n, total, pasa }: { id: string; n: number; total: number; pasa: (h: Hecho) => void }) {
+function Turno({ id, conGemelo, n, total, pasa }: { id: string; conGemelo: boolean; n: number; total: number; pasa: (h: Hecho) => void }) {
   const { eventos } = useAvance(), hoy = useHoy(), [f, ponF] = useState<Ficha | null>(null), [falla, ponFalla] = useState(0), [vez, ponVez] = useState(0), [r, ponR] = useState<(Contestada & { antes: Avance }) | null>(null);
   const caja = useRef<HTMLDivElement>(null), sigue = useRef<HTMLButtonElement>(null);
   useEffect(() => { let vale = true; void cargas[id]().then((m) => { if (vale) ponF(m.default); }, () => { if (vale) ponFalla((k) => Math.max(1, k)); }); return () => { vale = false; }; }, [id, falla]);
   // El problema queda fijo mientras se responde, también al deshacer.
   const q = useMemo((): { p: Problema; clave: string } | null => {
-    const x = f && preguntaDe(f.id, f.ejercicios.filter(seMuestra), f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [], eventos);
-    return !x ? null : "e" in x ? { p: problemaDe(x.e, x.semilla), clave: `${x.e}@${x.semilla}` } : { p: x.p, clave: `${id}-p${x.k + 1}` };
+    const d = f && conGemelo ? gemeloDe(dinamicas, eventos, hoy) : null;
+    if (d?.fichas[0] === id) return { p: d.gemelo, clave: claveGemelo(d.id) };
+    const ps = f?.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [], x = f && preguntaDe(f.id, f.ejercicios.filter(seMuestra), ps, eventos, conNumeros);
+    if (!x) return null;
+    if ("p" in x) return { p: x.p, clave: `${id}-p${x.k + 1}` };
+    // Una versión con otros números se responde en la misma unidad que el problema de la ficha.
+    const p = problemaDe(x.e, x.semilla), unidad = ps.find((_, k) => x.e === `${id}-p${k + 1}`)?.respuesta?.unidad;
+    return { p: p.respuesta && unidad ? { ...p, respuesta: { ...p.respuesta, unidad } } : p, clave: `${x.e}@${x.semilla}` };
   }, [f]);
   useEffect(() => {
     if (!r) return;

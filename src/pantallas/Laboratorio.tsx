@@ -147,7 +147,7 @@ const deCien = (d: Dinamica) => d.apuesta.unidad === "de cada 100";
 function Gemelo({ d, abierto, abre, leyo }: { d: Dinamica; abierto: boolean; abre: () => void; leyo: boolean }) {
   const { eventos } = useAvance(), jugada = apuestas(eventos).some((e) => e.dinamica === d.id);
   if (!jugada) return null;
-  return <section className="prob"><div className="banda"><div className="ancho"><h2>Problema gemelo</h2><p className="leer" style={{ marginTop: 12 }}>{leyo ? "Es el mismo problema con otros números y sin figura. Resolverlo otro día cuesta más y ayuda a recordarlo mejor." : "Ya completaste esta dinámica. Este problema la repasa con otros números y sin figura."}</p>
+  return <section className="prob"><div className="banda"><div className="ancho"><h2>Problema gemelo</h2><p className="leer" style={{ marginTop: 12 }}>{leyo ? "Es el mismo problema con otros números y sin figura. Resolverlo otro día ayuda a recordarlo mejor. Si la ficha ya se abrió, llega al Repaso a partir del segundo día." : "Ya completaste esta dinámica. Este problema la repasa con otros números y sin figura."}</p>
     {abierto ? <ol className="pro"><UnProblema p={d.gemelo} n={1} ficha={d.fichas[0]} clave={claveGemelo(d.id)} /></ol> : <Boton principal={!leyo} style={{ marginTop: 20 }} onClick={abre}>Resolverlo ahora</Boton>}
   </div></div></section>;
 }

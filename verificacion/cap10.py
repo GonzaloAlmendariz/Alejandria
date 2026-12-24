@@ -57,6 +57,6 @@ assert [a * 30 + (10 - a) * 80 for a in (6, 9, 7)] == [500, 350, 450]
 
 comprueba("mal-elegidos", err(.05, 5000, 20000), nef(.05, 5000, 20000), sqrt(.5))
 comprueba("combinar", 9 / 26, 25 / 9)
-comprueba("cuotas", .7 * 30 + .3 * 80)
+comprueba("cuotas", .7 * 30 + .3 * 80, 100 * (.5 * .2) / (.5 * .2 + .5 * .6))
 comprueba("referidos", (10 * 50 + 5 * 20) / 15, 50)
 print("Capítulo 10: muestras sin sorteo, mezclas, cuotas y referidos, sin diferencias.")

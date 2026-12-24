@@ -70,6 +70,23 @@ Un aula tiene 20 filas de 5 alumnos. Sorteas dos filas y entrevistas a los 10. �
 :::solución
 No. Hay solo $\binom{20}{2}=190$ muestras posibles, frente a los millones de millones de grupos de 10 que se pueden formar con 100 alumnos. Es una muestra por conglomerados.
 :::
+### Dos casas a la vez
+De un pueblo con cuatro casas se sortean dos, sin repetir. ¿Cuál es la probabilidad de que salgan las casas A y B?
+:::respuesta 0.1667 0.002
+Correcto. Hay seis muestras posibles y solo una tiene a las dos.
+:::
+:::si 0.25
+Se multiplicó $1/2$ por $1/2$. Los sorteos no son independientes: si sale A, queda un solo lugar para tres casas.
+:::
+:::si 0.5
+Esa es la probabilidad de que salga una de ellas.
+:::
+:::pista
+Haz la lista de las muestras de dos casas.
+:::
+:::solución
+$\tfrac24\cdot\tfrac13=\tfrac16=0.167$.
+:::
 
 ## Cuándo no vale
 - Si alguien elige a quién entrevistar, no hay $Z_i$ con probabilidad conocida y la teoría de esta app no se aplica directamente. Ve [[mal-elegidos|muestras grandes sin sorteo]].

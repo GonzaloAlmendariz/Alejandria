@@ -73,7 +73,7 @@ comprueba("sumatorias", sum(3 * v + 1 for v in CASAS), sum(a * b for i, a in enu
 assert sum(CASAS) ** 2 - sum(v * v for v in CASAS) == 280 and sum((v - 5) ** 2 for v in CASAS) == 20 == 120 - 4 * 25
 assert 1 * 3 + 2 * 4 == 11 and 3 * 7 == 21
 
-comprueba("sorteado", F(4 + 6, 2))
+comprueba("sorteado", F(4 + 6, 2), F(sum(set(p) == {0, 1} for p in combinations(range(4), 2)), 6))
 assert comb(20, 2) == 190 and comb(100, 10) > 10**13
 comprueba("contar-muestras", comb(6, 3), F(comb(4, 1), comb(6, 3)))
 for N in range(2, 12):
@@ -122,7 +122,7 @@ assert round(n0, 1) == 504.2 and math.ceil(n0 / (1 + n0 / 5000)) == 459 and 459 
 assert math.ceil(z**2 * 0.25 / 0.05**2) == 385
 
 comprueba("peso-idea", F(2400, 60) * 78, F(50 * 10 + 50 * 14 + 200 * 6, 300))
-comprueba("poblacion")
+comprueba("poblacion", F(8000, 10000) * 100)
 # Los números de las notas a mano.
 from math import factorial, sqrt as raiz
 cuatro = [F(v) for v in (2, 4, 6, 8)]

@@ -125,6 +125,19 @@ $\sum x_i^2$ con $x_i$ igual a 0 o 1.
 :::solución
 En la diagonal se suman los cuadrados de la columna. Cada mujer aporta $1^2=1$ y los demás, 0. Suman 480.
 :::
+### Orden de dos movimientos
+La matriz $A$ gira 90 grados a la izquierda. La matriz $B$ refleja respecto del eje horizontal. ¿Adónde lleva $AB$ el punto (1, 0)?
+:::opciones
+- A (0, 1) :: Correcto. Primero actúa $B$, que deja el punto en su sitio. Después $A$ lo gira.
+- A (0, −1) :: Ese es el resultado de $BA$: girar primero y reflejar después.
+- A (1, 0) :: Falta el giro. $B$ deja el punto en su sitio, pero $A$ lo mueve.
+:::
+:::pista
+En $AB$ actúa primero la matriz de la derecha.
+:::
+:::solución
+$B(1,0)=(1,0)$ y $A(1,0)=(0,1)$. En el otro orden, $A(1,0)=(0,1)$ y $B(0,1)=(0,-1)$.
+:::
 
 ## Cuándo no vale
 - **No se simplifica como con números.** De $AB=AC$ no sale $B=C$ si $A$ aplasta algo.

@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { alDia, useAvance } from "../avance/almacen";
-import { avanceDe, guardadas, paraHoy } from "../avance/eventos";
-import { CAPITULOS, fichas, guias, lista, PARTES, porId } from "../catalogo";
+import { avanceDe, guardadas } from "../avance/eventos";
+import { sesionDe } from "../avance/repaso";
+import { CAPITULOS, dinamicas, fichas, guias, lista, PARTES, porId } from "../catalogo";
 import { Aviso, Espera } from "../comun/Aviso";
 import { Faro } from "../comun/faro";
 import { useHoy } from "../comun/ritmo";
@@ -22,7 +23,7 @@ const Caps = ({ ns }: { ns: number[] }) => <ol className="caps">{ns.map((n) => {
 
 export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
   const { eventos, listo, sinLeer } = useAvance(), fecha = useHoy();
-  const hoy = paraHoy(fichas.filter((f) => f.escrita), eventos, fecha);
+  const hoy = sesionDe(fichas.filter((f) => f.escrita), dinamicas, eventos, fecha);
   const ultima = [...eventos].reverse().find((e) => e.tipo === "abrio" && porId.get(e.ficha)?.escrita), f = porId.get(ultima?.tipo === "abrio" ? ultima.ficha : "poblacion")!;
   const guardo = guardadas(eventos).filter((x) => porId.has(x));
   const encendido = useMemo(() => Object.fromEntries(PARTES.map((p) => { const suyas = fichas.filter((x) => p.caps.includes(x.cap)); return [p.clave, suyas.filter((x) => avanceDe(x.id, eventos).estado === "dominada").length / suyas.length]; })) as Record<"matematica" | "estadistica" | "muestreo" | "impacto", number>, [eventos]);
