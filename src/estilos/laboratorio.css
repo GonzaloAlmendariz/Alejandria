@@ -2,7 +2,7 @@
 .decision{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end}.decision .rotulo{margin-bottom:8px}
 .decision>.rotulo{flex-basis:100%;margin:0}.decision .regla{width:300px}
 .decision:disabled :is(button,input){cursor:default}.decision:disabled .b.dos:not([aria-pressed=true]){display:none}
-.apuesta{margin-top:32px;padding-top:24px;border-top:var(--filete) solid var(--escena-tinta)}
+.apuesta{scroll-margin-bottom:72px;margin-top:32px;padding-top:24px;border-top:var(--filete) solid var(--escena-tinta)}
 .cifra{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px}
 .cifra input{width:140px;height:60px;border:var(--filete) solid var(--escena-tinta);border-radius:var(--radio);background:var(--escena-boton);color:var(--escena-tinta);padding:0 14px;font:500 28px/1 var(--lectura);font-variant-numeric:lining-nums}
 .caso{display:grid;gap:16px}.caso .dato{margin:0}
