@@ -35,7 +35,7 @@ $$1+\n{1}{39}\cdot\n{2}{0.03}=2.17\qquad\frac{\n{3}{2000}}{2.17}\approx\n{4}{922
 4 abajo | las que valen
 :::
 
-Con 100 encuestadores que hacen 20, el efecto es 1.57 y valen por 1274. Contratar y capacitar a más gente puede servir más que hacer más encuestas.
+Con 100 encuestadores que hacen 20, el efecto es 1.57 y equivalen a 1274. Contratar y capacitar a más gente puede servir más que hacer más entrevistas.
 
 ## Problemas
 ### Operadores telefónicos

@@ -1,7 +1,7 @@
 ---
 en: interaction, effect heterogeneity, moderation
 simbolos: ["β₃"]
-alias: [efecto diferenciado, efectos heterogéneos, heterogeneidad, moderación, moderador, x por z, término de interacción, subgrupos en regresión, centrar variables, efecto por grupo]
+alias: [efecto diferenciado, efectos heterogéneos, heterogeneidad, moderación, moderador, x por z, término de interacción, subgrupos en regresión, centrar variables, efecto por grupo, variable dummy]
 preguntas: ["¿El efecto es distinto para mujeres y hombres?", "¿Cómo leo un coeficiente con interacción?"]
 respuesta: "Dice cuánto cambia el efecto de x cuando z sube en uno. Con ella en el modelo, el coeficiente de x vale solo para z igual a cero."
 formula: |

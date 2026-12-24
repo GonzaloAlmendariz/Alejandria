@@ -1,7 +1,7 @@
 ---
 en: logistic regression, odds ratio, linear probability model
 simbolos: [RM, logit, OR]
-alias: [regresión logística, logística, logit, probit, momios, razón de momios, odds ratio, odds, chances, razón de probabilidades, modelo de probabilidad lineal, variable dicotómica, variable binaria, efecto marginal, average marginal effect, ame]
+alias: [regresión logística, logística, logit, probit, momios, razón de momios, odds ratio, odds, chances, razón de probabilidades, modelo de probabilidad lineal, variable dicotómica, variable binaria, efecto marginal, average marginal effect, ame, variable dummy]
 preguntas: ["¿Cómo hago una regresión si la respuesta es sí o no?", "¿Cómo interpreto una razón de momios?"]
 respuesta: "La logística curva la recta para que la probabilidad quede entre 0 y 1. El resultado conviene reportarlo en puntos porcentuales."
 formula: |

@@ -1,7 +1,7 @@
 ---
 en: expected value
 simbolos: ["E[X]", "E(X)", "μ", E]
-alias: [valor esperado, esperanza matemática, insesgado, estimador insesgado, unbiased, linealidad]
+alias: [valor esperado, esperanza matemática, insesgado, estimador insesgado, unbiased, linealidad, media, mean]
 preguntas: ["¿A qué promedio llegaría si repito muchas veces?", "¿Qué quiere decir que un estimador es insesgado?"]
 respuesta: Es el promedio de todos los resultados posibles, dando a cada uno el peso de su probabilidad.
 formula: |

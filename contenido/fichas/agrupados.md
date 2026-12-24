@@ -104,7 +104,7 @@ $$\sum_{i\ne j}u_iu_j=\n{1}{B(B-1)}u_g^2=(B-1)\n{2}{\sum_{i\in g}u_i^2}$$
 
 Entonces $\rho_x=1$: es el efecto de diseño de siempre.
 :::cuenta 40 aulas de 25
-$1+24\cdot0.20=5.8$. Los 1000 alumnos valen por $1000/5.8=172$.
+$1+24\cdot0.20=5.8$. Los 1000 alumnos equivalen a $1000/5.8=172$.
 :::
 ### 5. Mismo promedio en cada grupo
 Si en cada grupo $\sum_{i\in g}u_i=0$, entonces

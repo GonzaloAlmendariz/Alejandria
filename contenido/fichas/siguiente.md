@@ -1,8 +1,8 @@
 ---
 en: marginal change, diminishing returns
 simbolos: ["1/n²"]
-alias: [cambio marginal, costo marginal, rendimiento decreciente, una unidad más, marginal, duplicar la muestra, una encuesta más, diminishing returns]
-preguntas: ["¿Cuánto gano con una encuesta más?", "¿Conviene duplicar la muestra?"]
+alias: [cambio marginal, costo marginal, rendimiento decreciente, una unidad más, marginal, duplicar la muestra, una encuesta más, una entrevista más, diminishing returns]
+preguntas: ["¿Cuánto gano con una entrevista más?", "¿Conviene duplicar la muestra?"]
 respuesta: "Una entrevista más reduce la varianza casi tanto como indica la derivada. Cada nueva entrevista la reduce menos que la anterior."
 formula: |
   $$\n{1}{\frac1n}-\n{2}{\frac1{n+1}}=\n{3}{\frac1{n(n+1)}}$$
@@ -98,7 +98,7 @@ La desviación del gasto es de 9 soles. Cada entrevista cuesta 50.
 | 400 | 0.45 | 0.05 | 5000 |
 | 900 | 0.30 | 0.015 | 5000 |
 
-Con 900 encuestas, los mismos 5000 soles bajan el error diecisiete veces menos que con 100. En algún punto conviene gastarlos en otra cosa: volver a buscar a los que no contestaron, o probar mejor el cuestionario.
+Con 900 entrevistas, los mismos 5000 soles bajan el error diecisiete veces menos que con 100. En algún punto conviene gastarlos en otra cosa: volver a buscar a los que no contestaron, o probar mejor el cuestionario.
 
 ## Problemas
 ### Varianza con la entrevista número 10
@@ -134,7 +134,7 @@ $1/n$.
 $1/50=2\,\%$.
 :::
 ### Margen de 4 a 2 puntos
-Con 600 encuestas el margen es de 4 puntos. ¿Cuántas hacen falta para bajarlo a 2?
+Con 600 entrevistas el margen es de 4 puntos. ¿Cuántas hacen falta para bajarlo a 2?
 :::respuesta 2400
 Correcto.
 :::
@@ -161,7 +161,7 @@ Tienes 10 entrevistas en la costa y 40 en la sierra, dos zonas de igual tamaño 
 En la costa.
 :::
 ### Ampliación de 1500 a 1800
-Te piden agregar 300 encuestas a una de 1500. ¿Qué le muestras?
+Te piden agregar 300 entrevistas a una encuesta de 1500. ¿Qué le muestras?
 :::pista
 Compara el margen antes y después.
 :::

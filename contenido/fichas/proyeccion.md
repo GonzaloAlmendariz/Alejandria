@@ -1,7 +1,7 @@
 ---
 en: projection, least squares
 simbolos: [ŷ, "X'X b = X'y"]
-alias: [proyección, proyección ortogonal, mínimos cuadrados, ecuaciones normales, normal equations, least squares, valores ajustados, sombra, r cuadrado geométrico]
+alias: [proyección, proyección ortogonal, mínimos cuadrados, ecuaciones normales, normal equations, least squares, valores ajustados, sombra, r cuadrado geométrico, r cuadrado, r2, R²]
 preguntas: ["¿Qué es una proyección?", "¿Qué tiene que ver la regresión con una proyección?", "¿De dónde salen las ecuaciones normales?"]
 respuesta: "Es el punto más cercano a tus datos entre los que se pueden armar con tus variables. El error queda en ángulo recto."
 formula: |

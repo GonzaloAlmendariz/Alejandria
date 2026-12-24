@@ -82,7 +82,7 @@ $$\begin{aligned}\n{1}{\frac kp}-\n{2}{\frac{n-k}{1-p}}&=0\\[16pt]\n{3}{k(1-p)}&
 1 arriba | los síes suben $p$
 2 derecha | los noes lo bajan
 3 derecha | al multiplicar, $kp$ aparece a los dos lados y se va
-4 derecha | síes entre encuestas
+4 derecha | síes entre entrevistas
 :::
 La segunda derivada, $-\tfrac k{p^2}-\tfrac{n-k}{(1-p)^2}$, es negativa: es una cumbre.
 :::usa minimo

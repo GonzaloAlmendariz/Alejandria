@@ -1,7 +1,7 @@
 ---
 en: standard error
 simbolos: [SE, EE, "SE(ȳ)", "σ/√n"]
-alias: [error típico, error estándar de la media, desviación estándar del estimador, error muestral, error de muestreo, distribución muestral, sampling distribution]
+alias: [error típico, error estándar de la media, desviación estándar del estimador, error muestral, error de muestreo, distribución muestral, sampling distribution, varianza de la media, error estándar de un porcentaje, error estándar de una proporción, sampling error]
 preguntas: ["¿Cuánto se puede equivocar mi promedio?", "¿Qué tan preciso es mi resultado?", "¿Qué tan confiable es el promedio de mi encuesta?"]
 respuesta: Es cuánto suele alejarse el promedio de tu muestra del promedio de todos.
 formula: |
