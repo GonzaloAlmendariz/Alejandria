@@ -15,7 +15,7 @@ Todo empieza y termina en las mismas dos líneas: la barra, la figura, el texto 
 
 - **Doce columnas, en tres zonas.** El título ocupa tres, la lectura seis y los apuntes tres. En una ventana angosta todo va en una columna.
 - **La lectura mide 592 píxeles,** unos 66 caracteres por renglón, y no se ensancha para llenar la página.
-- **La figura decide el alto.** El amarillo mide lo que mide su figura. Si es alta, a su lado suben la calculadora, la fórmula y las fichas vecinas.
+- **La figura decide el alto.** El amarillo mide lo que mide su figura. La fórmula va siempre junto a la idea, a la vista al abrir. Si la figura es alta, a su lado suben la calculadora y las fichas vecinas. Si es baja, van debajo de ella, sobre papel.
 - **64 píxeles entre secciones** y entre 16 y 32 dentro de cada una.
 - **Los grupos llenan su fila.** Cuatro botones van en dos por dos, y ocho guías en dos filas de cuatro.
 

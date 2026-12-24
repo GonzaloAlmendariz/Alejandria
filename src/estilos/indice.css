@@ -1,6 +1,37 @@
-/* Índice: letras, símbolos y secciones de Lohr. */
-.letra{display:grid;grid-template-columns:104px minmax(0,1fr);border-top:var(--filete) solid var(--tinta);padding:12px 0 32px}
-.letra>b{font:500 64px/72px var(--lectura);color:var(--azul-texto)}.letra .item{border-top:1px solid var(--linea)}.letra li:first-child .item{border:0}
-@media (max-width:700px){.letra{grid-template-columns:48px minmax(0,1fr)}.letra>b{font-size:40px;line-height:56px}}
-.item.libro{grid-template-columns:72px minmax(0,280px) minmax(0,1fr)}
-@media (max-width:860px){.item.libro{grid-template-columns:minmax(0,1fr)}}
+/* Índice: filtro, listas de fichas, letras, símbolos y secciones de Lohr (src/pantallas/ListasIndice.tsx). */
+.indice h1+.etiqueta{margin-top:24px}.indice .campo{display:block;margin-top:8px;max-width:592px}
+.listas{margin-top:16px}.cuenta{margin-left:8px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+#lista-indice>.sin-nada{margin-top:24px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* La tira queda bajo la cabecera y lleva a cada grupo. */
+.tira{position:sticky;top:68px;z-index:5;display:flex;flex-wrap:wrap;margin-top:12px;background:var(--papel);border-bottom:1px solid var(--linea)}
+.tira button{min-width:40px;min-height:var(--toque);padding:0 8px;border:0;background:none;color:inherit;font:var(--t-control);cursor:pointer}
+.tira button:hover{background:var(--papel-2)}.tira button[aria-current]{box-shadow:inset 0 -4px 0 var(--tinta)}
+.grupo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;margin-top:16px;padding:16px 0 24px;border-top:var(--filete) solid var(--tinta)}
+.cabeza{grid-column:1/5}.grupo>ul{grid-column:5/-1}
+.cabeza h2{font:500 24px/30px var(--lectura)}.cabeza h2 a{display:flex;gap:12px;color:inherit;text-decoration:none}.cabeza .num{flex:none;min-width:28px;color:var(--azul-texto)}.cabeza a+*,.cabeza .menor{margin-top:8px}
+.fils{columns:2;column-gap:32px}.fils li{break-inside:avoid;border-bottom:1px solid var(--linea)}
+.fil{display:flex;gap:12px;min-height:var(--toque);padding:8px 0;color:inherit;text-decoration:none;font:400 18px/28px var(--lectura)}
+.fil:hover{background:var(--papel-2)}.fil b{font-weight:500}.fil>span{position:relative}.fil .def{display:block;font:400 16px/24px var(--lectura);color:var(--tinta-2)}.fil .menor{display:block}
+.fil .bloque{flex:none;width:14px;height:18px;margin-top:5px}.fil .bloque.en-marcha{box-shadow:inset 0 -7px 0 var(--tinta)}
+.parecidas{margin-top:16px;border-top:var(--filete) solid var(--tinta)}.parecidas li{border-bottom:1px solid var(--linea)}.parecidas .fil>span{max-width:760px}
+.letra{display:grid;grid-template-columns:104px minmax(0,1fr);margin-top:16px;padding:12px 0 24px;border-top:var(--filete) solid var(--tinta)}
+.letra h2{font:500 48px/52px var(--lectura);color:var(--azul-texto);overflow-wrap:anywhere}#letra-Griegas h2,#letra-0-9 h2{font-size:24px;line-height:32px}
+.nombres{columns:3 260px;column-gap:32px}.nombres li{break-inside:avoid;padding:3px 0 3px 16px;text-indent:-16px;font:400 16px/24px var(--lectura)}
+.nombres a,.simbolos a,.enlaces a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--linea-control)}.nombres .es{font-size:17px;font-weight:600}.nombres .es>a{text-decoration:none}.nombres .es .menor{display:block;font-weight:400}
+.nombres a:hover,.simbolos a:hover,.enlaces a:hover{background:var(--papel-2)}
+.simbolos{margin-top:16px;border-top:var(--filete) solid var(--tinta)}
+.simbolos>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.signo{font:400 24px/32px var(--lectura);overflow-wrap:anywhere}.simbolos li li{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding:2px 0;font:400 18px/28px var(--lectura)}.simbolos li strong{font-weight:400}
+.busca-pagina{display:flex;flex-wrap:wrap;align-items:end;gap:12px 32px;margin-top:16px}.busca-pagina .campo{width:160px}.busca-pagina p{flex:1 1 320px;min-height:var(--toque);font:400 18px/28px var(--lectura)}
+.lohr li{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.5fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--linea);font:400 18px/28px var(--lectura)}.lohr .menor{display:block}.lohr li>b{font-weight:500}
+.enlaces{display:flex;flex-wrap:wrap;align-content:start;gap:2px 20px;font-size:17px}
+.lohr .aqui{margin-inline:-12px;padding-inline:12px;background:var(--papel-2);box-shadow:inset 0 0 0 2px var(--tinta)}
+@media (max-width:960px){.grupo{display:block}.grupo>ul{margin-top:12px}.simbolos li li{grid-template-columns:minmax(0,1fr);gap:0;padding:4px 0}}
+@media (max-width:640px){
+.listas{display:grid;grid-template-columns:1fr 1fr;gap:8px}.listas .b{padding-inline:8px}.fils{columns:1}
+.tira{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--margen-lateral));padding-inline:var(--margen-lateral)}.tira button{flex:none}
+.letra{display:block}.nombres{columns:1}.nombres li{padding:8px 0 8px 16px}.nombres .es{padding:0;text-indent:0}.nombres .es>a{display:block;min-height:var(--toque);padding:10px 0}
+.simbolos>li{grid-template-columns:88px minmax(0,1fr);gap:12px}.simbolos li li a{padding:8px 0;justify-self:start}
+.lohr li{grid-template-columns:48px minmax(0,1fr)}.enlaces{grid-column:2}.enlaces a{padding:8px 0}}
+@media (max-height:480px){.tira{position:static}}
