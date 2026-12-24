@@ -4,7 +4,7 @@ export type Problema = {
   titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string }; errores: { valor: number; dice: string }[];
   opciones?: { html: string; dice: string }[]; pistas: string[]; solucion: string;
   /** De dónde salen los datos que el enunciado da por sabidos: "p1", "ejemplo"... */
-  contexto?: string[];
+  /** Los datos que el problema da por sabidos. */ datos?: string; contexto?: string[];
 };
 export type TipoSeccion = "idea" | "notacion" | "supuestos" | "teorema" | "demostracion" | "amano" | "ejemplo" | "problemas" | "novale" | "r" | "informe" | "lecturas" | "explica" | "figura";
 export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string };

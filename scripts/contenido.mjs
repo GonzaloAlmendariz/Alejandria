@@ -108,7 +108,7 @@ function lados(lista, donde) {
 const nombraLaCorrecta = (solucion, opciones) => {
   if (!opciones) return solucion;
   const [bien, dice = ""] = opciones.split("\n").find(Boolean).replace(/^- /, "").split(" :: ").map((x) => x.trim());
-  const porque = solucion.trim() === "La primera." ? dice.replace(/^Correcto\.\s*/, " ") : ""; // si no hay más explicación, la de la propia opción
+  const porque = solucion.trim() === "La primera." ? ` ${dice.replace(/^Correcto\.\s*/, "")}`.trimEnd() : ""; // si no hay más explicación, la de la propia opción
   return solucion.replace(/^La primera\.(?=\s|$)/, () => `La opción correcta es: ${bien}${/[.?!]"?$/.test(bien) ? "" : "."}${porque}`);
 };
 
@@ -156,6 +156,7 @@ function ponContexto(f) {
   for (const [k, de] of Object.entries(CONTEXTO[f.id] ?? {})) {
     const p = ps[k - 1], van = [de].flat();
     if (!p) throw new Error(`contexto.yml: no hay problema ${k}`);
+    if (/\s/.test(van[0])) { p.datos = texto(van[0]); continue; } // un texto propio, y no el nombre de un lugar
     for (const x of van) if (!(/^p\d+$/.test(x) ? ps[x.slice(1) - 1] : f.secciones.some((s) => s.tipo === x))) throw new Error(`contexto.yml: "${x}" no existe`);
     p.contexto = van;
   }
