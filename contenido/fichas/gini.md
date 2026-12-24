@@ -80,7 +80,7 @@ Multiplicar todos los ingresos no cambia $G$. Darle $c$ soles a cada uno lo baja
 
 ### 1. Pendiente de la curva
 La derivada de una integral respecto de su final es lo que está adentro: $L'(p)=q(p)/\mu$. Los percentiles suben, así que la pendiente también. Una curva que va de 0 a 1 y se hace cada vez más empinada queda por debajo de la recta que une sus extremos. **Queda probado (a).**
-:::usa pedacitos
+:::usa pedacitos a
 Es el teorema fundamental, leído al revés.
 :::
 :::cuenta Los cuatro ingresos

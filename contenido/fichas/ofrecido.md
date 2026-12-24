@@ -81,7 +81,7 @@ $$\text{ITT}=\n{1}{\pi_c\cdot\text{LATE}}+\n{2}{(1-\pi_c)\cdot0}$$
 2 abajo | a los demás no les hace nada
 :::
 **Queda probado (a).**
-:::usa promedio-grupo
+:::usa promedio-grupo a
 El promedio de todos es la suma de los promedios por tipo, con sus pesos.
 :::
 :::cuenta En las cuatro casas
@@ -89,7 +89,7 @@ Los efectos de ofrecer son 3, 2, 0 y 0. Promedian $\tfrac54=1.25=\tfrac12\cdot2.
 :::
 ### 2. Conteo de cumplidores
 Con oferta participan los de siempre y los cumplidores. Sin oferta, solo los de siempre. Por el sorteo, la parte de cada tipo es la misma en los dos grupos, en promedio. Al restar quedan los cumplidores. **Queda probado (b).**
-:::usa sorteo
+:::usa sorteo ficha
 Lo que no depende del sorteo está igual repartido, en promedio, en los dos grupos.
 :::
 :::cuenta En las cuatro casas

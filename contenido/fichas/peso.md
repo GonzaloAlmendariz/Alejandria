@@ -100,7 +100,7 @@ $$\begin{aligned}\hat t&=\sum_{i=1}^N\frac{y_i}{\pi_i}\,\n{1}{Z_i}\\[16pt]E(\hat
 3 derecha | al promediar, $Z_i$ se vuelve $\pi_i$ y se cancelan
 :::
 Con $y_i=1$ para todos, la misma cuenta da $E(\hat N)=N$. **Queda probado (a).**
-:::usa inclusion
+:::usa inclusion a
 $E(Z_i)=\pi_i$, con cualquier diseño.
 :::
 :::cuenta En las cuatro casas
@@ -115,7 +115,7 @@ $$\begin{aligned}E(\bar y)-\bar y_{\mathcal U}&=\frac1n\sum_{i=1}^N(\n{1}{\pi_i-
 3 derecha | esto es la covarianza
 :::
 En el último paso se resta $\bar y_{\mathcal U}$ sin cambiar nada, porque $\sum(\pi_i-\bar\pi)=0$. Lo que queda es la covarianza, dividida entre $\bar\pi$. **Queda probado (b).**
-:::usa covarianza
+:::usa covarianza ficha
 Aquí divide entre $N$: recorre la población completa.
 :::
 :::cuenta En las cuatro casas

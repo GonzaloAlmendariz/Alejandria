@@ -76,7 +76,7 @@ Aquí $S_1^2$, $S_0^2$ y $S_\tau^2$ son de la población entera.
 
 ### 1. Muestra fija
 Una vez que sabes quiénes entraron, solo queda el segundo sorteo. Es el teorema de la [[sorteo|asignación por sorteo]], con el estudio en el papel de la población. **Queda probado (a).** Aunque la muestra sea de voluntarios, estimas un efecto causal: el que tuvo en ellos.
-:::usa sorteo
+:::usa sorteo a
 La diferencia de medias es insesgada para quienes entraron al sorteo.
 :::
 :::cuenta En las cuatro casas
@@ -90,7 +90,7 @@ $$E(\hat\tau)=E\bigl[\n{1}{E(\hat\tau\mid\mathcal S)}\bigr]=E(\n{2}{\tau_{\mathc
 2 abajo | después, promedias sobre las muestras
 :::
 **Queda probado (b).** El primer sorteo es el que permite pasar de $\tau_{\mathcal S}$ a $\tau$.
-:::usa promedio-grupo
+:::usa promedio-grupo a
 La esperanza total, con la muestra como grupo.
 :::
 :::cuenta En las cuatro casas
@@ -117,7 +117,7 @@ $$E\bigl[V(\hat\tau\mid\mathcal S)\bigr]=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_
 Al sumar, los $S_\tau^2/n$ se cancelan. **Queda probado (c).**
 
 Si la población es enorme, el último término desaparece y la cuenta usual, $s_1^2/n_1+s_0^2/n_0$, es insesgada para la varianza. En un experimento sin muestra sorteada, esa misma cuenta sobrestima la varianza.
-:::usa entre-dentro
+:::usa entre-dentro b
 La varianza total es la de entre más la de dentro.
 :::
 :::cuenta En las cuatro casas

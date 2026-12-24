@@ -85,7 +85,7 @@ $$\operatorname{Cov}(R,y)=\n{1}{f\,\bar y_{\mathcal R}}-\n{2}{f\,\bar y_{\mathca
 3 arriba | el error que buscas
 :::
 
-:::usa covarianza
+:::usa covarianza a
 $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$.
 :::
 :::cuenta Contestan C y D
@@ -112,7 +112,7 @@ $$E(\rho^2)\cdot\n{1}{\frac{1-f}f\,\sigma^2}=\n{1}{\frac{1-f}f\,\sigma^2}\cdot\n
 :::
 
 **Queda probado (b).**
-:::usa error-estandar
+:::usa error-estandar b
 La varianza del promedio con sorteo simple.
 :::
 :::cuenta Las seis muestras de dos casas

@@ -47,7 +47,7 @@ $$\n{1}{p^k(1-p)^{n-k}}\cdot\n{2}{p^{a-1}(1-p)^{b-1}}=p^{\n{3}{a+k-1}}(1-p)^{b+n
 3 arriba | misma base: los exponentes se suman
 :::
 Es la forma de una Beta$(a+k,\,b+n-k)$. Dos densidades proporcionales, las dos con área 1, son la misma. **Queda probado.**
-:::usa verosimilitud
+:::usa verosimilitud a
 La verosimilitud de $k$ síes de $n$ es $p^k(1-p)^{n-k}$.
 :::
 ### Promedio de las dos fuentes

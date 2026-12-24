@@ -95,7 +95,7 @@ $$\n{1}{\sum w_ix_iy_i}-\frac{\n{2}{\sum w_ix_i\sum w_iy_i}}{\n{3}{\sum w_i}}$$
 :::
 
 Y abajo, lo mismo con $x$ en vez de $y$. Son totales ponderados. Cada uno estima sin sesgo su total en la población, y con esos totales se arma $B$. **Queda probado (a).** Como hay un cociente, es insesgado solo de forma aproximada, igual que el promedio ponderado.
-:::usa peso
+:::usa peso a
 Cada persona cuenta por $w_i$, y las sumas estiman totales.
 :::
 :::cuenta Tres personas
@@ -111,7 +111,7 @@ $$\sum_{i\in g}\tilde x_iy_i=\beta_g\sum_{i\in g}\tilde x_i^2=\n{1}{\beta_g}\;\n
 :::
 
 Suma las zonas arriba y abajo. **Queda probado (b).**
-:::usa residuos
+:::usa residuos a
 $\hat\beta=\sum\tilde x_iy_i/\sum\tilde x_i^2$, con $\tilde x$ medida desde el promedio del grupo.
 :::
 :::cuenta Norte y sur

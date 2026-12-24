@@ -82,7 +82,7 @@ $$\begin{aligned}&\n{1}{E[Y(1)\mid D=1]-E[Y(0)\mid D=1]}\\&\quad+\n{2}{E[Y(0)\mi
 2 abajo | personas distintas, todas sin programa: $B$
 :::
 **Queda probado (a).** Esta igualdad vale siempre, sin supuestos.
-:::usa sesgo-seleccion
+:::usa sesgo-seleccion a
 La misma cuenta, con cuatro casas.
 :::
 :::cuenta En el ejemplo
@@ -114,7 +114,7 @@ $$\n{1}{\text{ATT}(x)}+\n{2}{B(x)}$$
 2 abajo | cero: ahí ya no hay diferencias que importen
 :::
 Promedia $\text{ATT}(x)$ con la proporción de cada $x$ entre quienes recibieron. **Queda probado (c).**
-:::usa promedio-grupo
+:::usa promedio-grupo a
 El promedio general es el promedio de los promedios.
 :::
 :::cuenta Dos zonas
@@ -221,9 +221,9 @@ No hace falta. En el experimento, a la gente se le dijo. En los otros dos, la le
 
 ## En R
 ```r
-# lo que ves = efecto + sesgo, en La Ciudad
-g   <- ciudad$gasto
-rec <- rank(g) <= 450
+# lo que ves = efecto + sesgo
+g   <- 21.6 + (1:900 - 450.5) / 30           # 900 gastos inventados, con promedio 21.6
+rec <- rank(g) <= 450                        # el programa va a la mitad que gasta menos
 mean((g + 3 * rec)[rec]) - mean(g[!rec])     # -12.0
 mean(g[rec]) - mean(g[!rec])                 # -15.0: el sesgo
 ```

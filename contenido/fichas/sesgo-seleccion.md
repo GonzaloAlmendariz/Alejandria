@@ -81,7 +81,7 @@ $$\begin{aligned}&E[Y(1)\mid T=1]-E[Y(0)\mid T=0]\\[4pt]&\quad=E[Y(1)\mid T=1]\n
 2 derecha | y se vuelve a sumar aquí: no cambia nada
 :::
 La primera línea del resultado es $\tau_T$ y la segunda, el sesgo. **Queda probado (a).** El número que se sumó y se restó es justo el contrafactual.
-:::usa contrafactual
+:::usa contrafactual a
 Qué se observa en cada grupo.
 :::
 :::cuenta En las cuatro casas
@@ -95,7 +95,7 @@ $$\tau_T=\n{1}{\tau}+(1-p)(\n{2}{\tau_T-\tau_C})$$
 2 abajo | cuánto más les sirve a los que entraron
 :::
 Se pone en (a). **Queda probado (b).** Hay dos maneras de equivocarse sobre el efecto en todos: que los grupos fueran distintos desde antes, o que el programa le sirva más a quienes entraron.
-:::usa promedio-grupo
+:::usa promedio-grupo a
 Un promedio partido en dos grupos.
 :::
 :::cuenta En las cuatro casas

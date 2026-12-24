@@ -142,7 +142,7 @@ $$\begin{aligned}&\sum_{i\in g}(y_i-a-bx_g)^2\\[6pt]&\quad=\n{1}{\sum_{i\in g}(y
 :::
 
 Hacer mínimo el total es hacer mínima la suma de los segundos. **Queda probado (c).**
-:::usa entre-dentro
+:::usa entre-dentro a
 La misma partición: dentro del grupo y entre grupos.
 :::
 :::cuenta Dos hogares con el mismo $x$
@@ -158,7 +158,7 @@ $$\frac{\n{1}{\sum e_i^2}}{\sum v_i^2}=1-\n{2}{\frac{(\sum u_iv_i)^2}{\sum u_i^2
 :::
 
 **Queda probado (d).**
-:::usa covarianza
+:::usa covarianza ficha
 $r$ es la covarianza dividida entre el producto de las dos desviaciones estándar.
 :::
 :::cuenta Tres hogares

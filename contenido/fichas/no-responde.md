@@ -96,7 +96,7 @@ $$\frac1N\sum\varphi_iy_i=\n{1}{\bar\varphi\,\bar y_{\mathcal U}}+\n{2}{\operato
 2 arriba | lo que se agrega porque van juntas
 :::
 Divide entre $\bar\varphi$ y resta $\bar y_{\mathcal U}$. **Queda probado (a).**
-:::usa covarianza
+:::usa covarianza a
 $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$.
 :::
 :::cuenta En las cuatro casas
@@ -116,7 +116,7 @@ $$\bar y_{\text{sí}}-\bigl[\n{1}{\bar\varphi\,\bar y_{\text{sí}}}+\n{2}{(1-\ba
 2 abajo | los que no, con la suya
 :::
 **Queda probado (b).**
-:::usa promedio-grupo
+:::usa promedio-grupo a
 El total es el promedio de los grupos con sus pesos.
 :::
 :::cuenta Si solo contestan 2 y 4

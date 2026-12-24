@@ -84,7 +84,7 @@ $$P(\n{1}{\theta\notin\text{intervalo}})=P(\n{2}{|z(\theta)|>z_{\alpha/2}})=\alp
 2 abajo | descartaste algo cierto
 :::
 **Queda probado (b).**
-:::usa valor-p
+:::usa valor-p b
 Es la falsa alarma: rechazar cuando lo que supones es verdad.
 :::
 :::cuenta Con 95 % de confianza
@@ -97,7 +97,7 @@ $$\operatorname{SE}(\hat\theta_1-\hat\theta_2)=\sqrt{\n{1}{\operatorname{SE}^2+\
 1 arriba | las varianzas se suman, también al restar
 2 abajo | 1.41 veces el error, no el doble
 :::
-:::usa covarianza
+:::usa covarianza b
 Al restar independientes, las varianzas se suman.
 :::
 :::cuenta Dos errores de 2 puntos

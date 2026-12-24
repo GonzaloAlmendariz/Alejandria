@@ -43,7 +43,7 @@ $$f_Y(y)=\n{1}{f_X(x)}\cdot\n{2}{\frac{dx}{dy}}$$
 :::
 
 Si $g$ es decreciente, $F_Y(y)=1-F_X(x)$, sale un signo menos y $\tfrac{dx}{dy}$ es negativa. Con el valor absoluto, la fórmula es la misma. **Queda probado.**
-:::usa densidad
+:::usa densidad b
 La derivada de la acumulada es la densidad.
 :::
 

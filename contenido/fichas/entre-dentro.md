@@ -111,7 +111,7 @@ $$E(R^2)=E\bigl[\n{1}{E(R^2\mid G)}\bigr]=E\bigl[\n{2}{V(Y\mid G)}\bigr]$$
 2 abajo | eso es la varianza del grupo
 :::
 **Queda probado (b).**
-:::usa promedio-grupo
+:::usa promedio-grupo c
 Lo que sobra al quitar el promedio del grupo no tiene covarianza con nada que dependa del grupo.
 :::
 :::casas

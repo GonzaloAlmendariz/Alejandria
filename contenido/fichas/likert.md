@@ -80,7 +80,7 @@ $$P(\n{1}{\beta x+\text{ruido}}\le\theta_k)=\n{2}{F(\theta_k-\beta x)}$$
 :::
 
 Aplica el logit, que deshace $F$. **Queda probado (a).**
-:::usa si-no
+:::usa si-no ficha
 $p=F(\eta)$ es lo mismo que $\operatorname{logit}p=\eta$.
 :::
 :::cuenta Con $x=0$ y $x=1$
@@ -106,7 +106,7 @@ $$Y=1+\sum_{k=1}^4\n{1}{\mathbf 1(Y>k)}$$
 :::
 
 Toma esperanzas. La de una indicadora es su probabilidad. Por el paso 2, con $\beta>0$ suben los cuatro sumandos, y con ellos el promedio. **Queda probado (c).**
-:::usa esperanza
+:::usa esperanza b
 $E(\mathbf 1)=P$.
 :::
 :::cuenta Con $x=0$ y $x=1$

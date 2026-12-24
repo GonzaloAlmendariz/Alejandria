@@ -53,7 +53,7 @@ $$\ell(\theta)=\n{1}{\ell(\hat\theta)}-\n{2}{\tfrac I2}\n{3}{(\theta-\hat\theta)
 - **Razón:** $2\cdot\tfrac I2(\hat\theta-\theta_0)^2$, lo mismo.
 
 Y $\sqrt I(\hat\theta-\theta_0)$ es casi normal estándar si la hipótesis es cierta, así que su cuadrado es una $\chi^2$ con 1 grado. **Queda probado** para la parábola. Con muestras grandes, el cerro se parece a una cerca de la cumbre, y las diferencias entre las tres se van a cero.
-:::usa curvatura
+:::usa curvatura b
 $\hat\theta$ es casi normal con varianza $1/I$.
 :::
 

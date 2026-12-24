@@ -69,7 +69,7 @@ Toda matriz da un movimiento lineal. Deja el centro en su lugar, y las rectas pa
 
 ### 1. Punto como combinación
 $\mathbf v=v_1\mathbf i+v_2\mathbf j$: avanza $v_1$ por la primera y $v_2$ por la segunda.
-:::usa combinacion
+:::usa combinacion ficha
 Todo punto es una combinación de las flechas de partida.
 :::
 :::cuenta El punto (3, 2)

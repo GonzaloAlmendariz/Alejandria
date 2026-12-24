@@ -95,7 +95,7 @@ $b^*=\sqrt{81/1}=9$. En 9, la pendiente es $-\tfrac{81}{81}+1=0$.
 :::
 ### 3. Comprobación del mínimo
 $g''(b)=2A/b^3>0$. La pendiente crece siempre y cruza el cero una sola vez. **Queda probado (b).**
-:::usa minimo
+:::usa minimo b
 Con segunda derivada positiva, basta la pendiente cero.
 :::
 :::cuenta A los dos lados de 9

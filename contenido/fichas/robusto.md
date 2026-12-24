@@ -87,7 +87,7 @@ $$b=\frac{\sum u_iY_i}{\sum u_i^2}=\beta+\n{1}{\frac{\sum u_i\varepsilon_i}{\sum
 :::
 
 porque $\sum u_i=0$ y $\sum u_ix_i=\sum u_i^2$.
-:::usa recta
+:::usa recta a
 La fórmula de $b$.
 :::
 :::cuenta Tres casos
@@ -95,7 +95,7 @@ Con $u=-1,0,1$ y errores 1, $-2$ y 3, la pendiente sale $\tfrac{-1+0+3}2=1$ por 
 :::
 ### 2. Varianza de la suma
 Los $\varepsilon_i$ no se correlacionan. La varianza de una suma con pesos fijos es la suma de pesos al cuadrado por varianzas. **Queda probado (a).**
-:::usa varianzas
+:::usa varianzas b
 Constantes al cuadrado, y sin covarianzas.
 :::
 :::cuenta Tres casos
@@ -236,10 +236,15 @@ Solo en un caso: cuando las dos probabilidades suman 1, como 0.3 y 0.7. En gener
 ## En R
 ```r
 library(estimatr)
+set.seed(1)                                    # datos inventados: usa tu base, con x e y
+base <- data.frame(x = runif(200, 1, 10))
+base$y <- 5 + 2 * base$x + rnorm(200, sd = base$x)
+
 lm_robust(y ~ x, data = base)                  # HC2 por defecto
 lm_robust(y ~ x, data = base, se_type = "HC3")
 
-u <- x - mean(x); e <- resid(lm(y ~ x))        # a mano
+u <- base$x - mean(base$x)                     # a mano, sin el ajuste de HC2
+e <- resid(lm(y ~ x, data = base))
 sqrt(sum(u^2 * e^2)) / sum(u^2)
 ```
 

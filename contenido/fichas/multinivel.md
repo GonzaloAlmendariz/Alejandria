@@ -87,7 +87,7 @@ $$\text{ECM}=\n{1}{\lambda^2\frac{\sigma^2}{n_g}}+\n{2}{(1-\lambda)^2\tau^2}$$
 2 abajo | lo que el aula tiene de distinto: sube al encoger
 :::
 
-:::usa sesgo-varianza
+:::usa sesgo-varianza c
 Al encoger, baja la varianza y aparece un sesgo hacia el centro.
 :::
 :::cuenta Cinco alumnos, mitad y mitad
@@ -95,7 +95,7 @@ Con $\tau^2=1$ y $\sigma^2=9$, el ruido del promedio es $9/5=1.8$. Con $\lambda=
 :::
 ### 2. Peso óptimo
 Es la misma cuenta de dos fuentes con errores $v=\tau^2$ y $q=\sigma^2/n_g$. Completar el cuadrado da el mínimo en $\lambda=\tfrac v{v+q}$, con valor $\tfrac{vq}{v+q}=\lambda q$. **Quedan probados el primer signo igual de (a) y (b).**
-:::usa combinar
+:::usa combinar a
 $(1-\lambda)^2v+\lambda^2q$ es mínimo en $\lambda=v/(v+q)$.
 :::
 :::cuenta El mismo salón

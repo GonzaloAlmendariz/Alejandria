@@ -123,7 +123,7 @@ $$V(\tau_i)=\n{1}{\sigma_1^2+\sigma_0^2}-2\n{2}{\operatorname{Cov}\bigl(Y_i(1),Y
 2 abajo | pide ver las dos cosas en la misma persona
 :::
 La covarianza no se puede estimar nunca, porque nadie muestra los dos resultados a la vez. Lo único que se sabe es que la correlación va de −1 a 1, así que la covarianza va de $-\sigma_1\sigma_0$ a $\sigma_1\sigma_0$. Al poner los extremos quedan dos cuadrados perfectos. **Queda probado (c).**
-:::usa covarianza
+:::usa covarianza b
 La varianza de una resta, y que la correlación no pasa de 1.
 :::
 :::cuenta En las cuatro casas

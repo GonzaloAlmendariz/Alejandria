@@ -108,7 +108,7 @@ $$\text{deff}=\frac{N-1}{C-1}\cdot\n{1}{\frac{\text{SC}_{\text{entre}}}{\text{SC
 2 abajo | lo mismo, escrito con la ICC
 :::
 Y $B(C-1)=N-B$. **Queda probado (a).** Si hay muchas manzanas, el primer factor es casi 1.
-:::usa icc
+:::usa icc c
 La parte (c) de esa ficha.
 :::
 :::cuenta En las cuatro casas
@@ -126,7 +126,7 @@ $$\begin{aligned}V(\bar y)&=\frac1{n^2}\bigl[\n{1}{n\sigma^2}+\n{2}{n(b-1)\rho\s
 3 abajo | sacas esto de los dos: es la varianza simple
 :::
 **Queda probado (b).**
-:::usa covarianza
+:::usa covarianza b
 La varianza de una suma incluye dos veces la covarianza de cada pareja, una por cada orden.
 :::
 :::cuenta 20 entrevistas por manzana

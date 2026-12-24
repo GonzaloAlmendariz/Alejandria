@@ -125,7 +125,7 @@ $$\text{ICC}=\frac{\n{1}{(B-1)\,\text{SC}_{\text{total}}}-\n{2}{B\,\text{SC}_{\t
 :::
 
 **Queda probado (a).**
-:::usa entre-dentro
+:::usa entre-dentro a
 El total es lo de entre más lo de dentro.
 :::
 :::cuenta En las cuatro casas
