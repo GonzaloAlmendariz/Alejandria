@@ -165,7 +165,7 @@ Correcto: 1 + 9 × 0.20.
 :::si 3
 Contaste a los 10. Cada persona se parece a los otros 9, no a sí misma.
 :::
-:::si 2
+:::si 2 vecinos
 Eso es $10\cdot0.20$. Son 9 compañeros, y falta sumar el 1 de la propia varianza.
 :::
 :::pista
@@ -204,7 +204,7 @@ En rendimiento escolar, la ICC es 0.40. Encuestas a 50 colegios. ¿Cuántos alum
 :::respuesta 7.58 0.3
 Correcto: 500 encuestas más para ganar menos de 8.
 :::
-:::si 500
+:::si 500 vecinos
 Esas son las encuestas nuevas. Falta calcular a cuántas equivalen.
 :::
 :::pista
@@ -277,3 +277,10 @@ c(deff = deff(r), deft = sqrt(deff(r)))
 1. Por qué va $b-1$ y no $b$.
 1. Qué hay que hacer con el EDIS antes de usarlo.
 1. Por qué hacer más entrevistas por punto tiene un límite.
+:::modelo Por qué va $b - 1$ y no $b$.
+Cada persona se parece a las otras de su punto, no a sí misma. Si hay $b$ personas en el punto, las otras son $b - 1$. El 1 del comienzo es la propia persona. Con 20 por punto y correlación de 0.10, el efecto es $1 + 19 \times 0.10 = 2.9$.
+- El 1 es la varianza propia.
+- Cada compañero agrega una covarianza.
+- Los compañeros son $b - 1$.
+falta | Olvidar que con una sola persona por punto el efecto es 1: no hay compañeros.
+:::

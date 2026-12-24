@@ -51,7 +51,7 @@ Una lista tiene seis casas que gastan, en orden, 3, 5, 10, 5, 7, 12. Tomas una d
 :::respuesta 2.944 0.02
 Correcto.
 :::
-:::si 8.667
+:::si 8.667 sin-raiz
 Esa es la varianza. Falta la raíz.
 :::
 :::si 3.606

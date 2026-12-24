@@ -73,7 +73,7 @@ En tu muestra, tres hogares gastan 60, 90 y 50 soles y tienen 4, 5 y 1 personas.
 :::respuesta 20 soles
 Correcto: 200 entre 10.
 :::
-:::si 27.67
+:::si 27.67 sin-pesos
 Promediaste los tres cocientes. Así, la persona que vive sola cuenta tanto como un hogar de cinco.
 :::
 :::si 66.67
@@ -92,7 +92,7 @@ $$\frac{\n{1}{60+90+50}}{\n{2}{4+5+1}}=\frac{200}{10}=20$$
 ### Variable auxiliar sin relación
 Conoces el número de ventanas de cada casa. ¿Te sirve para mejorar la estimación del promedio de llamadas telefónicas?
 :::opciones
-- No, si las llamadas no crecen con las ventanas, y puede empeorarla :: Correcto. Dividir entre algo que no tiene relación agrega su variación.
+- No, y puede empeorarla :: Correcto. Las llamadas no crecen con las ventanas. Dividir entre algo que no tiene relación agrega su variación.
 - Sí, cualquier dato conocido ayuda :: Solo si va en proporción con lo que mides.
 - Sí, porque divide entre un número grande :: El tamaño no importa. Importa que suban y bajen juntos.
 :::

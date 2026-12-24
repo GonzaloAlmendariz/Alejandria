@@ -162,6 +162,9 @@ Esa es la diferencia entre los dos grupos. Falta multiplicarla por la parte que 
 Usaste el 70 %. Va la parte que falta.
 :::
 :::pista
+El sesgo depende de cuánta gente falta y de qué tan distinta es.
+:::
+:::pista
 $(1-0.7)\cdot(40-20)$.
 :::
 :::solución
@@ -269,3 +272,10 @@ base <- dplyr::filter(base, contesto == 1)
 1. Por qué duplicar la muestra no reduce el sesgo.
 1. Qué dos cosas debe explicar una buena celda de ajuste.
 1. Qué parte del ajuste es un supuesto que no puedes comprobar.
+:::modelo Por qué duplicar la muestra no arregla nada.
+El sesgo depende de quién contesta y de cuánto se diferencia de quien no contesta. Con más encuestas llegan más personas del mismo tipo. Si el resultado apunta a 45 % y el real es 42 %, con el doble de gente sigue apuntando a 45 %, con un margen más angosto.
+- El sesgo no tiene $n$ en su fórmula.
+- Más encuestas traen más de quienes sí contestan.
+- El margen se achica alrededor del valor equivocado.
+falta | Decir que mejora un poco. Mejora el azar, no el sesgo.
+:::

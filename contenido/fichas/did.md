@@ -152,10 +152,10 @@ $\sigma=20$, 200 personas por grupo y una correlación de 0.6 entre sus dos medi
 :::respuesta 1.789 0.01
 Correcto. Con personas distintas sería 2.83.
 :::
-:::si 2.828
+:::si 2.828 resta
 Ese es con personas distintas cada vez.
 :::
-:::si 3.2
+:::si 3.2 sin-raiz
 Esa es la varianza.
 :::
 :::pista

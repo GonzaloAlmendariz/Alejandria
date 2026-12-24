@@ -171,13 +171,13 @@ Con programa: 100 personas y varianza 25. Sin él: 400 personas y varianza 36. �
 :::respuesta 0.583
 Correcto: √(0.25 + 0.09).
 :::
-:::si 0.34
+:::si 0.34 sin-raiz
 Falta la raíz.
 :::
-:::si 0.8
+:::si 0.8 resta
 Sumaste los dos errores estándar. Lo que se suma son las varianzas.
 :::
-:::si 0.4
+:::si 0.4 resta
 Restaste las varianzas. Al restar dos promedios la incertidumbre se acumula.
 :::
 :::pista

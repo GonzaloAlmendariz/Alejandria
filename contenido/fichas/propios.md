@@ -179,6 +179,9 @@ Correcto. El otro es 4.
 Esa es la varianza de una sola variable.
 :::
 :::pista
+Prueba con la suma de las dos variables y con su diferencia. ¿Cuál se estira más?
+:::
+:::pista
 Suma: $6+2$. Diferencia: $6-2$.
 :::
 :::solución

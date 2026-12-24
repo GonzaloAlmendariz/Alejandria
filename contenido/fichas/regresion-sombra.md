@@ -124,7 +124,7 @@ $$\frac{\n{1}{5}}{\n{2}{50}}=0.1$$
 :::
 ### Garantía de Gauss-Markov
 :::opciones
-- La menor varianza entre los lineales sin sesgo :: Correcto. Con errores de igual varianza y sin relación entre sí.
+- La menor varianza, lineal y sin sesgo :: Correcto. Con errores de igual varianza y sin relación entre sí.
 - Que el coeficiente es causal :: No dice nada de causas. Supone que el modelo es correcto.
 - La menor varianza entre todos :: Un estimador con algo de sesgo, como el de un modelo multinivel, puede tener menos error.
 :::

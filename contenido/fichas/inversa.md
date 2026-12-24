@@ -102,7 +102,7 @@ Dos variables tienen correlación de 0.8. ¿Por cuánto se multiplica el error e
 :::respuesta 1.67
 Correcto.
 :::
-:::si 2.78
+:::si 2.78 sin-raiz
 Ese es el VIF, que va con la varianza. Falta la raíz.
 :::
 :::pista

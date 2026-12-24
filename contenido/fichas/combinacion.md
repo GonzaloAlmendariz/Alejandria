@@ -177,7 +177,7 @@ Queda $2a=14$. Entonces $a=7$ y $b=3$.
 ### Predicciones de una recta
 Los hogares tienen 1, 2 y 3 personas. Alguien dice que su recta predijo 5, 8 y 12. ¿Es posible?
 :::opciones
-- No, las predicciones deben subir lo mismo en cada paso :: Correcto. De 5 a 8 sube 3, y de 8 a 12 sube 4.
+- No, deben subir lo mismo en cada paso :: Correcto. De 5 a 8 sube 3, y de 8 a 12 sube 4.
 - Sí, con la pendiente adecuada :: Ninguna pendiente sube 3 y luego 4.
 - Depende de los datos reales :: Los datos deciden qué recta se elige. En cualquiera de ellas la subida es constante.
 :::

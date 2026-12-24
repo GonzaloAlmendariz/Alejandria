@@ -186,7 +186,7 @@ $$\hat\gamma=\frac{\n{1}{0.10-0.25}}{\n{2}{0.3}}=-0.5$$
 ### Clases de reforzamiento
 Los alumnos que van a reforzamiento sacan peores notas. Van, sobre todo, quienes ya tenían notas bajas. ¿Qué le pasa al coeficiente de reforzamiento si falta la nota previa?
 :::opciones
-- Sale de menos, y puede hasta cambiar de signo :: Correcto. Tener buena nota previa sube la nota ($\gamma>0$) y va con menos reforzamiento ($\delta<0$).
+- Sale de menos :: Correcto. Puede hasta cambiar de signo. Tener buena nota previa sube la nota ($\gamma>0$) y va con menos reforzamiento ($\delta<0$).
 - Sale de más :: La nota previa y el reforzamiento van en sentido contrario.
 - No cambia :: La nota previa mueve las dos cosas.
 :::

@@ -169,6 +169,9 @@ Quitar una UPM alta baja el promedio.
 Dividiste entre 15. Quedan 14.
 :::
 :::pista
+Recupera el total a partir del promedio y quita la UPM. ¿Cuántas quedan?
+:::
+:::pista
 $(15\cdot40-68)/14$.
 :::
 :::solución
@@ -187,7 +190,7 @@ Correcto.
 :::si 0.02
 Promediaste los ocho cuadrados. El jackknife los suma casi completos.
 :::
-:::si 0.0028
+:::si 0.0028 sin-raiz
 Esa es la varianza. Falta la raíz.
 :::
 :::pista
@@ -207,7 +210,7 @@ Correcto.
 :::si 0.6
 Olvidaste el factor $(1-k)^2$. En Fay los pesos se mueven solo la mitad, y hay que compensarlo.
 :::
-:::si 1.44
+:::si 1.44 sin-raiz
 Falta la raíz.
 :::
 :::pista
@@ -281,3 +284,10 @@ sqrt(3/4 * sum((r - 0.6)^2))     # 0.087
 1. Por qué los movimientos del jackknife no se promedian.
 1. Por qué el bootstrap de encuestas saca una UPM menos.
 1. Qué necesitas saber para usar los pesos replicados de una base ajena.
+:::modelo Por qué los movimientos del jackknife no se promedian.
+Al quitar una unidad de muchas, el resultado casi no cambia. Ese movimiento es mucho menor que el que habría con otra muestra. Con 20 unidades, quitar una mueve el promedio 1/19 de lo que ella se aparta. Por eso se suman los cuadrados y se multiplican por 19/20, en vez de dividirlos entre 20.
+- Cada réplica es casi igual a la muestra completa.
+- Los movimientos quedan muy chicos.
+- La suma casi completa los devuelve a su tamaño.
+falta | Tomar la desviación de las réplicas como error estándar. Eso vale para el bootstrap, no para el jackknife.
+:::

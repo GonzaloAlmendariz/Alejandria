@@ -49,6 +49,9 @@ Correcto. Cambiar el horario ayudó más que cualquier cuota.
 Ese es el real. Todavía hay de más de quienes están en casa.
 :::
 :::pista
+Son dos grupos con distinta parte de trabajadores. Cada uno pesa según las entrevistas que tiene.
+:::
+:::pista
 $0.7\cdot30+0.3\cdot80$.
 :::
 :::solución

@@ -166,7 +166,7 @@ Correcto.
 :::si 26
 Ese es el largo al cuadrado sin el promedio. Falta dividir entre $n-1$.
 :::
-:::si 8.67
+:::si 8.67 n-menos-1
 Dividiste entre 3. Con $n=3$, se divide entre 2.
 :::
 :::pista
@@ -183,7 +183,7 @@ Correcto. No hizo falta ver los datos.
 :::si 180
 Falta dividir entre $n-1=4$.
 :::
-:::si 36
+:::si 36 n-menos-1
 Dividiste entre 5.
 :::
 :::pista

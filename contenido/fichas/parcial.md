@@ -167,6 +167,9 @@ Eso es con $z$ quieta.
 El segundo efecto es negativo.
 :::
 :::pista
+Hay un cambio directo por $x$ y otro que llega a través de $z$.
+:::
+:::pista
 $3+(-2)\cdot4$.
 :::
 :::solución
@@ -179,6 +182,9 @@ Correcto. Dentro de los datos, casi nadie llega a eso: el efecto es positivo par
 :::
 :::si 3
 Despeja: $6=0.5\times$ hijos.
+:::
+:::pista
+Iguala el efecto a cero y despeja los hijos.
 :::
 :::pista
 $6/0.5$.

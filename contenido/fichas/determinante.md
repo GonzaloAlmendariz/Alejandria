@@ -77,6 +77,9 @@ Correcto.
 Van restados: $ad-bc$.
 :::
 :::pista
+Multiplica en cruz y fíjate en qué producto lleva el signo menos.
+:::
+:::pista
 $3\cdot2-1\cdot1$.
 :::
 :::solución
@@ -107,6 +110,9 @@ Correcto.
 :::
 :::si 5.5
 Los factores se multiplican, no se suman.
+:::
+:::pista
+El volumen se obtiene multiplicando los tres lados.
 :::
 :::pista
 $2\cdot3\cdot0.5$.

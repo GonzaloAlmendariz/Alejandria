@@ -77,7 +77,7 @@ $$\frac{3.5-\n{1}{1.568}}{\n{2}{2.5}}=0.77$$
 ### Comparación de dos estudios
 El estudio A da 8 puntos con quiebre de 0.4. El B, 3 puntos con quiebre de 2. ¿Qué concluyes?
 :::opciones
-- Que el signo de B es más confiable, aunque su efecto sea menor :: Correcto. El tamaño del efecto y su solidez son cosas distintas.
+- Que el signo de B es más confiable :: Correcto. El tamaño del efecto y su solidez son cosas distintas.
 - Que A es mejor, porque el efecto es mayor :: Un desvío de menos de la mitad del que ya se vio lo anula.
 - Que A no tiene efecto :: Que sea poco sólido no quiere decir que sea cero.
 :::

@@ -63,7 +63,7 @@ Correcto: 600 + 600 + 800.
 :::si 500
 Esos son los de tu muestra. Falta dividir cada uno entre su probabilidad.
 :::
-:::si 1875
+:::si 1875 sin-pesos
 Dividiste la suma entre la probabilidad promedio. Cada dato va con la suya.
 :::
 :::pista
