@@ -34,6 +34,10 @@ El pueblo sigue dividido en dos barrios: abajo A y B, con 2 y 4; arriba C y D, c
 - $\bar y_{\mathcal U}$ | **El promedio de todos.** | $5$
 - $V(Y\mid G=g)$ | **La varianza dentro del grupo $g$,** si sorteas una unidad de ahí. | $1$ y $1$
 - $\text{SSW},\;\text{SSB}$ | **Sumas de cuadrados dentro y entre.** Son las siglas en inglés, que también salen en R y en Lohr. | $4$ y $16$
+- $m(G)=E(Y\mid G)$ | **El promedio del grupo que toque,** escrito corto. Solo aparece en el paso 3. | $3$ o $7$
+
+### Símbolos de fichas anteriores
+- $R=Y-m(G)$ | **El residuo:** lo que falta para llegar del promedio del grupo a la persona. | $-1,1,-1,1$
 
 ## Definición y supuestos
 La distancia de una persona al promedio general se puede recorrer en dos tramos:

@@ -30,6 +30,13 @@ Cien encuestados de una población de 900. Son 60 mujeres y 30 jóvenes.
 - $\lambda$ | **Los multiplicadores,** uno por cada total. | $0,\,-\tfrac13,\,\tfrac23$
 - $\lambda'x_i$ | **La suma de cada multiplicador por su variable.** | $-\tfrac13$, una mujer mayor
 - $e_i$ | **Lo que $x$ no explica de $y$** en la persona $i$. |
+- $D(w)$ | **La distancia entre los pesos nuevos y los del diseño.** | $100$
+- $v_i$ | **Otros pesos que también cumplen los totales.** Solo aparecen en la demostración. |
+- $\beta$ | **Cuánto suma a $y$ cada variable de $x$.** Se lee "beta". |
+- $N_h,\;\widehat N_h$ | **El total real del grupo $h$** y el que estima la muestra sin ajustar. | mujeres: $480$ y $540$
+
+### Símbolos de fichas anteriores
+- $\mathcal S,\;y_i$ | **La muestra** y la respuesta de la persona $i$. |
 
 Así se arma el peso de una mujer mayor:
 :::anota
@@ -93,12 +100,18 @@ $$D(v)=\n{1}{D(w)}+\n{2}{\sum\frac{(v_i-w_i)^2}{d_i}}+\n{3}{2\sum\frac{(v_i-w_i)
 2 arriba | cuánto se apartan los otros de los nuestros
 3 abajo | el cruce: en el paso 2 se ve que es cero
 :::
+:::cuenta Otros pesos que también cumplen
+Los calibrados son 6, 12, 9 y 15 para mujeres mayores, mujeres jóvenes, hombres mayores y hombres jóvenes: $D(w)=100$. Con 9, 6, 5 y 27 los totales también salen, pero $D(v)=433$.
+:::
 ### 2. Término cruzado
 Como $w_i-d_i=d_i\lambda'x_i$, los $d_i$ se cancelan:
 :::anota
 $$\sum(v_i-w_i)\,\lambda'x_i=\lambda'\Bigl(\n{1}{\sum v_ix_i}-\n{2}{\sum w_ix_i}\Bigr)=0$$
 1 arriba | los otros pesos también dan $X$
 2 abajo | y los nuestros: $X-X$
+:::
+:::cuenta Con esos dos juegos
+Suman $-40$ las mujeres mayores, $-40$ las jóvenes, $80$ los hombres jóvenes y $0$ los mayores. El total es cero.
 :::
 :::nota Relación con otras demostraciones
 Un cuadrado se parte en dos y el cruce desaparece. Pasó con entre y dentro, y volverá en la proyección.
@@ -109,6 +122,9 @@ $$D(v)=D(w)+\n{1}{\sum\frac{(v_i-w_i)^2}{d_i}}$$
 1 arriba | nunca es negativo, y es cero solo si $v=w$
 :::
 Cualquier otro juego de pesos queda más lejos. **Queda probado (a).**
+:::cuenta Con esos dos juegos
+$433=100+333$.
+:::
 ### 4. Factor de cada grupo
 Cada persona está en un solo grupo, así que recibe una sola corrección, $\lambda_h$. El total pide:
 :::anota
@@ -119,6 +135,9 @@ $$\n{1}{(1+\lambda_h)}\,\n{2}{\widehat N_h}=N_h$$
 Despeja el factor. **Queda probado (b).**
 :::usa estratos
 Dentro de cada grupo el promedio no cambia. Cambia cuánto pesa cada grupo.
+:::
+:::cuenta Solo por sexo
+Las 60 mujeres suman $60\cdot9=540$ y son 480. El factor es $480/540=0.89$ y su peso baja de 9 a 8.
 :::
 ### 5. Parte explicada por $x$
 :::anota

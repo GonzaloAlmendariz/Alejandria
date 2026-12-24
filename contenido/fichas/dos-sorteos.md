@@ -31,6 +31,12 @@ $$\n{1}{Z_i}=1\qquad\n{2}{T_i}=1$$
 - $T_i$ | **Segundo sorteo:** 1 si, estando en el estudio, recibe el programa. | $n_1$ de las $n$
 - $\tau$ | **El efecto promedio en la población.** | $1.5$
 - $\tau_{\mathcal S}$ | **El efecto promedio en los que entraron al estudio.** Cambia con el primer sorteo. | con A, B y C: $2$
+- $\hat\tau$ | **La diferencia de promedios** que calcula el estudio. |
+
+### Símbolos de fichas anteriores
+- $S_1^2,\;S_0^2$ | **La varianza de los resultados con programa y sin él,** en toda la población. | $\tfrac53$ y $\tfrac{20}3$
+- $S_\tau^2$ | **La varianza de los efectos.** | $\tfrac53$
+- $n_1,\;n_0$ | **Cuántos reciben el programa y cuántos no,** dentro del estudio. | $2$ y $1$
 
 ## Definición y supuestos
 Son dos preguntas, y cada una tiene su sorteo:

@@ -133,6 +133,9 @@ $$V_{\text{cualquier pareja}}=\n{1}{\tfrac53}\qquad V_{\text{una por calle}}=\n{
 1 arriba | puede salir la pareja 2 y 4, o la 6 y 8
 2 abajo | esas parejas ya no pueden salir
 :::
+:::cuenta De dónde salen
+Con cualquier pareja, los promedios son 3, 4, 5, 5, 6 y 7: varianza $\tfrac{10}6$. Con una casa por calle son 4, 5, 5 y 6: varianza $\tfrac24$.
+:::
 :::nota Relación con el error estándar
 Al calcular la varianza de una suma aparecen las covarianzas de (b), y en ellas está $\pi_{ij}$. Por eso para estimar bastan las $\pi_i$, y para el error no.
 :::

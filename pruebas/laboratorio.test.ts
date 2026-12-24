@@ -104,7 +104,7 @@ it("la segunda apuesta trae otros datos y sus errores previsibles se explican", 
   expect(explica(r("filtro"), 90, "", false)).toMatch(/^El 90.% es lo que acierta/);
   expect(explica(r("filtro"), 90, "50 0.9 0.15", true)).toBeUndefined();
   expect(explica(r("a-quien"), -12, "hogar", false)).toMatch(/menos gastan/);
-  expect(explica(r("encargo"), 2.5, "mezclados 20x4", false)).toMatch(/número de encuestas/);
+  expect(explica(r("encargo"), 2.5, "mezclados 20x4", false)).toMatch(/número de entrevistas/);
 });
 it("el historial cuenta la primera apuesta de cada pregunta y separa los signos contrarios", () => {
   const e = (t: number, dinamica: string, apuesta: number, real: number, decision: string, cerca = false) => ({ v: 1, id: String(t), t, aparato: "eq-prueba", tipo: "dinamica", dinamica, apuesta, real, decision, cerca, seguridad: "seguro", semilla: t }) as Apuesta;

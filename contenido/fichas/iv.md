@@ -33,6 +33,12 @@ $$\n{1}{\operatorname{Cov}}(\n{2}{Z},\n{3}{Y})$$
 - $\pi$ | **Primera etapa.** Cuánto cambia $D$ con $Z$. | $0.6-0.2=0.4$
 - $\rho$ | **Forma reducida.** Cuánto cambia $Y$ con $Z$. | $60$ soles
 - $\beta$ | **El efecto de $D$.** | $60/0.4=150$
+- $\gamma$ | **Lo que $Z$ cambia en $Y$ por otra vía.** Se lee "gamma". | $10$ soles
+- $q$ | **La proporción con $Z=1$.** |
+- $\alpha$ | **El promedio de $Y$** cuando $D$ y $u$ valen cero. |
+
+### Símbolos de fichas anteriores
+- $Y$ | **El resultado** que quieres explicar. |
 
 En muestreo estas letras tienen otro uso: $Z$ es salir en la muestra, $\pi$ la probabilidad de inclusión y $\rho$ la correlación intraclase.
 
@@ -81,6 +87,9 @@ $$\operatorname{Cov}(Z,Y)=\n{1}{\beta}\operatorname{Cov}(Z,D)+\n{2}{\operatornam
 Divide, que por (1) se puede. **Queda probado (a).**
 :::usa covarianza
 La covarianza reparte sumas, y con una constante es cero.
+:::
+:::cuenta Los vales
+Si la mitad ganó el vale, $\operatorname{Cov}(Z,Y)=\tfrac14\cdot60=15$ y $\operatorname{Cov}(Z,D)=\tfrac14\cdot0.4=0.1$. El cociente es $150$.
 :::
 :::nota Comparación con la regresión común
 Con $D$ en lugar de $Z$ sale $\beta+\tfrac{\operatorname{Cov}(D,u)}{V(D)}$. El último término es el sesgo que el instrumento evita.

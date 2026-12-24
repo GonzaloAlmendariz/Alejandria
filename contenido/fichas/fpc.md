@@ -2,7 +2,7 @@
 en: finite population correction
 simbolos: [fpc, "1 − n/N", f]
 alias: [corrección por población finita, factor de corrección, cpf, población finita, fracción de muestreo, sin reemplazo, sampling fraction, sorteo sin reposición, sampling without replacement, hipergeométrica, sin reposición]
-preguntas: ["¿Importa si encuesté a casi todos?", "Mi población es chica, ¿la fórmula cambia?", "Mi población es de unos cientos de docentes, ¿qué hago?", "¿Necesito más encuestas si la ciudad es más grande?"]
+preguntas: ["¿Importa si encuesté a casi todos?", "Mi población es chica, ¿la fórmula cambia?", "Mi población es de unos cientos de docentes, ¿qué hago?", "¿Necesito más entrevistas si la ciudad es más grande?"]
 respuesta: "Achica la varianza cuando entrevistas a buena parte de la población: queda menos gente cuyo dato no conoces."
 formula: |
   $$\n{1}{V(\bar y)}=\Bigl(\n{2}{1-\frac nN}\Bigr)\frac{{\n{3}{S^2}}}{\n{4}{n}}$$
@@ -34,6 +34,11 @@ $$\n{1}{Y_k}\qquad\qquad\n{2}{y_i}$$
 - $S^2$ | **La misma, dividiendo entre $N-1$.** $$S^2=\frac N{N-1}\,\sigma^2$$ | $\tfrac{20}3$
 - $Y_k$ | **El dato que sale en el sorteo número $k$.** Es aleatorio, a diferencia de $y_i$, que es de una casa fija. | $Y_1$ puede ser 2, 4, 6 u 8
 - $n_0$ | **La muestra que haría falta** si la población fuera enorme. | se usa al final
+- $\gamma$ | **La covarianza entre dos extracciones.** Se lee "gamma". | $-\tfrac53$
+- $k$ | **El número de la extracción.** | $1$ o $2$
+
+### Símbolos de fichas anteriores
+- $\bar y,\;\bar y_{\mathcal U}$ | **El promedio de la muestra y el de la población.** |
 
 ## Definición y supuestos
 Compara dos maneras de sacar $n$ papeles de una bolsa con $N$. **Con reemplazo,** devuelves cada papel antes de sacar el siguiente. **Sin reemplazo** (*without replacement*), también dicho sin reposición, no lo devuelves. Las encuestas casi siempre son de la segunda clase: nadie responde dos veces.
@@ -176,7 +181,7 @@ Calcula 1 − n/N y piensa si hablas de varianza o de su raíz.
 $\sqrt{1-180/500}=\sqrt{0.64}=0.8$.
 :::
 ### Ajuste del tamaño de muestra
-Una calculadora te pide 385 encuestas, suponiendo una población enorme. Tu universidad tiene 1000 estudiantes. ¿Cuántas bastan?
+Una calculadora te pide 385 entrevistas, suponiendo una población enorme. Tu universidad tiene 1000 estudiantes. ¿Cuántas bastan?
 :::respuesta 278 0.5
 Correcto. Se redondea hacia arriba.
 :::

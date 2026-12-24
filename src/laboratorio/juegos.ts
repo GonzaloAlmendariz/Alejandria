@@ -184,7 +184,7 @@ export const encargo: Juego = (m) => {
   const ajusta = () => { if (dist) M = Math.max(4, Math.round(M / 4) * 4); mm.pon(M); pone(); };
   const cabe = () => cuesta(M, K) <= COSTO.total;
   const pone = () => {
-    gasto.textContent = `${M} manzanas y ${M * K} encuestas: S/ ${cuesta(M, K)} de ${COSTO.total}.${cabe() ? "" : ` Faltan S/ ${cuesta(M, K) - COSTO.total}. Diseños cercanos que sí alcanzan:`}`;
+    gasto.textContent = `${M} manzanas y ${M * K} entrevistas: S/ ${cuesta(M, K)} de ${COSTO.total}.${cabe() ? "" : ` Faltan S/ ${cuesta(M, K) - COSTO.total}. Diseños cercanos que sí alcanzan:`}`;
     caben = cabe() ? [] : cercanos(M, K, dist);
     salidas.hidden = !caben.length;
     bs.forEach((x, i) => { x.hidden = !caben[i]; if (caben[i]) x.textContent = `${caben[i][0]} manzanas de ${caben[i][1]}`; });
@@ -240,7 +240,7 @@ export const segunda: Juego = (m) => {
     rotulo: "Promedios de muchas encuestas con este trabajo de campo.", eje: () => [Math.floor(MU - 8), Math.ceil(MU + 6)], pie: "Gasto promedio de quienes contestaron, en soles",
     una: (r) => { const v = visita(como, Y, r); return { x: v.m, toques: v.toques, casos: v.quien.length }; }, diceUno: (y) => `Esta encuesta da ${soles(y.x)}. El promedio no muestra quiénes faltaron.`,
     botones: ["Salir a campo", "Repetir mil veces"], linea: () => [MU, "Promedio real"], apuesta: (v) => [MU + v, MU + v],
-    cuenta: (l) => { const r = media(l.map((y) => y.x)) - MU; return { real: r, decision: como, dice: `En promedio queda ${soles(Math.abs(r))} por ${r < 0 ? "debajo" : "encima"}. Requiere unas ${fijo(media(l.map((y) => y.toques)), 0)} visitas y reúne ${fijo(media(l.map((y) => y.casos)), 0)} encuestas.` }; },
+    cuenta: (l) => { const r = media(l.map((y) => y.x)) - MU; return { real: r, decision: como, dice: `En promedio queda ${soles(Math.abs(r))} por ${r < 0 ? "debajo" : "encima"}. Requiere unas ${fijo(media(l.map((y) => y.toques)), 0)} visitas y reúne ${fijo(media(l.map((y) => y.casos)), 0)} entrevistas.` }; },
   });
   return b;
 };

@@ -97,8 +97,8 @@ def dos(m, k):
 cerca(dos(6, 22), 1.91, 0.005)
 cerca(dos(20, 4), 1.09, 0.005)
 assert 6 * (60 + 22 * 15) <= 2400 and 20 * (60 + 4 * 15) == 2400
-dice("encargo", "132 encuestas y un error de 1.91", "80 encuestas y 1.09")
-cerca(1.91 * sqrt(132 / 80), 2.45, 0.005)  # el error de la segunda apuesta, si solo contara el número de encuestas
+dice("encargo", "132 entrevistas y un error de 1.91", "80 entrevistas y 1.09")
+cerca(1.91 * sqrt(132 / 80), 2.45, 0.005)  # el error de la segunda apuesta, si solo contara el número de entrevistas
 cerca(sqrt((1 - 132 / 900) * S2(Z) / 132), 0.73, 0.005)  # sortear 132 hogares uno por uno
 # Repartir por manzanas frente a hogares: las 18 manzanas de cada grupo son la mitad de las 36.
 for cual, veces in (("mezclados", 2.8), ("parecidos", 4.5)):

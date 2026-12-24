@@ -28,6 +28,8 @@ Dos aulas y tres alumnos. Ana lleva las dos; Beto, la 1, y Carla, la 2. Tienen 6
 - $t=\sum_iy_i$ | **El total real.** Cada persona cuenta una vez. | $12$
 - $z_g=\sum_{i\in g}y_i/L_i$ | **Lo que aporta el aula,** con cada persona repartida. | $5$ y $7$
 - $\bar L$ | **El promedio de aulas por persona.** | $\tfrac43$
+- $\mathcal S$ | **Las aulas que salieron.** |
+- $\bar y_{\mathcal U}$ | **El promedio real,** con cada persona contada una vez. | $4$
 
 :::boceto reparte 2 1 1
 
@@ -89,6 +91,9 @@ $$E\Bigl(\sum_{g\in\mathcal S}\frac{z_g}{\pi_g}\Bigr)=\sum_g\n{1}{\pi_g}\,\frac{
 :::usa horvitz
 Cada unidad sorteada, entre su probabilidad.
 :::
+:::cuenta Con las dos aulas
+Si sale la 1, estimas $5/\tfrac12=10$. Si sale la 2, $7/\tfrac12=14$. El promedio es 12, el total real.
+:::
 :::nota Probabilidad de cada persona
 Calcularla sería difícil: habría que saber qué aulas pueden salir juntas. Repartir el peso lo evita.
 :::
@@ -102,6 +107,9 @@ $$\frac{\sum\n{1}{\varphi_i}\,y_i}{\sum\varphi_i}\;\longrightarrow\;\frac{\sum\n
 **Queda probado (b).**
 :::usa no-responde
 El sesgo es la covarianza dividida entre el promedio.
+:::
+:::cuenta Con los tres alumnos
+$\dfrac{2\cdot6+1\cdot2+1\cdot4}{4}=4.5$ y el promedio real es 4. Ana, que lleva dos aulas, cuenta doble.
 :::
 
 ## Un ejemplo resuelto

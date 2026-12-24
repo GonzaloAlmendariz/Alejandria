@@ -65,7 +65,7 @@ $$2.776\cdot\frac{\n{1}{5}}{\n{2}{\sqrt5}}\approx6.21$$
 2 abajo | la raíz de cinco talleres
 :::
 :::
-### Uso de t o z con mil encuestas
+### Uso de t o z con mil entrevistas
 Con 1000 casos, ¿importa usar t o z?
 :::opciones
 - Casi nada, los multiplicadores son 1.962 y 1.960 :: Correcto. Usa siempre la t y no tendrás que decidir.

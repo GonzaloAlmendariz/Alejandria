@@ -32,6 +32,12 @@ $$s=(\n{1}{1},\n{2}{1},\n{3}{0})$$
 - $a_i=x_i/\pi_i$ | **Lo que aporta al total estimado** si sale. | $20,40,60$
 - $u$ | **Una dirección** en la que se puede avanzar. | por ejemplo, $(1,1,-1)$
 - $K$ | **Cuántas condiciones** pides. | $1$
+- $\lambda_1,\;\lambda_2$ | **Cuánto se puede avanzar** hacia cada lado antes de chocar. | $\tfrac12$ y $\tfrac12$
+- $q$ | **El punto donde estás** en un paso cualquiera. |
+- $m$ | **Cuántas unidades faltan decidir.** |
+
+### Símbolos de fichas anteriores
+- $N$ | **Cuántas unidades hay.** | $3$
 
 ## Definición y supuestos
 Una muestra está **equilibrada** en $x$ si el total estimado es exacto:
@@ -92,6 +98,9 @@ Después de cada paso, la posición esperada es donde estabas. Entonces la esper
 :::usa promedio-grupo
 El promedio de los promedios condicionales, paso a paso.
 :::
+:::cuenta En las tres aulas
+Sale $(1,1,0)$ o $(0,0,1)$, cada una la mitad de las veces. Cada aula entra con probabilidad $\tfrac12$, como se fijó.
+:::
 ### 3. Total estimado constante
 Al avanzar $\lambda u$ desde $q$, el total estimado pasa a ser
 :::anota
@@ -112,6 +121,9 @@ $$\n{1}{m}>\n{2}{K}$$
 2 abajo | condiciones que pediste
 :::
 Mientras sea así, hay más incógnitas que ecuaciones y siempre existe una solución que no es toda ceros: se puede seguir volando. El vuelo solo para cuando $m\le K$. Cada paso decide al menos una coordenada, así que termina. **Queda probado (c).**
+:::cuenta En las tres aulas
+Al empezar, $m=3$ y $K=1$: se puede avanzar. Después del primer paso las tres ya son 0 o 1, y el vuelo termina.
+:::
 :::nota Resultado de álgebra que se usa
 Que un sistema con más incógnitas que ecuaciones, igualado a cero, tiene soluciones distintas de cero. Se demuestra en [[nucleo|núcleo]], capítulo 16.
 :::
