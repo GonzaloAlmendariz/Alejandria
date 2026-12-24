@@ -71,8 +71,11 @@ export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): 
   return { estado: recaida ? "por afirmar" : dominada ? "dominada" : "en marcha", escalon, ultimo, debe: desde + (recaida ? 2 : ESCALERA[escalon]) };
 }
 
-/** Las preguntas de repaso que faltan hoy, tres como máximo contando las ya respondidas: las más atrasadas, de capítulos distintos mientras se pueda. */
-export function paraHoy(fichas: { id: string; cap: number }[], eventos: Evento[], hoy: number, tope = 3) {
+/** Preguntas de repaso por día. La Portada y el Repaso toman de aquí el mismo número. */
+export const POR_DIA = 5;
+
+/** Las preguntas de repaso que faltan hoy, POR_DIA como máximo contando las ya respondidas: las más atrasadas, de capítulos distintos mientras se pueda. */
+export function paraHoy(fichas: { id: string; cap: number }[], eventos: Evento[], hoy: number, tope = POR_DIA) {
   const antes = eventos.filter((e) => dia(e.t) < hoy), respondidas = new Set(eventos.flatMap((e) => (e.tipo === "respuesta" && dia(e.t) === hoy ? [e.ficha] : [])));
   const tocaba = (id: string) => { const d = avanceDe(id, antes).debe; return d !== null && d <= hoy; };
   const cupo = tope - fichas.filter((f) => respondidas.has(f.id) && tocaba(f.id)).length;
@@ -81,6 +84,12 @@ export function paraHoy(fichas: { id: string; cap: number }[], eventos: Evento[]
   for (const f of v) if (r.length < cupo && !r.some((x) => x.cap === f.cap)) r.push(f);
   for (const f of v) if (r.length < cupo && !r.includes(f)) r.push(f);
   return r;
+}
+
+/** Otras preguntas para quien pide más al terminar. Dejan fuera las de `vistas` y lo que ya se respondió hoy. */
+export function masParaHoy(fichas: { id: string; cap: number }[], eventos: Evento[], hoy: number, vistas: string[] = []) {
+  const fuera = new Set([...vistas, ...eventos.flatMap((e) => (e.tipo === "respuesta" && dia(e.t) === hoy ? [e.ficha] : []))]);
+  return paraHoy(fichas.filter((f) => !fuera.has(f.id)), eventos, hoy);
 }
 
 export function une(...listas: Evento[][]) {
