@@ -20,6 +20,8 @@ npm run desktop:start
 
 **Una app aparte:** `npm run desktop:make` deja un .zip en `out/`. No está firmada, así que la primera vez hay que autorizarla en Ajustes del Sistema, Privacidad y seguridad.
 
+**Desde otro programa:** en Ajustes, "Consulta desde otra app" activa un atajo que abre el buscador en una ventana pequeña. Viene desactivado y funciona mientras Alejandría esté abierta.
+
 ## Tu avance
 Se guarda en tres sitios: el navegador, una carpeta y una copia de esa carpeta. Si tienes iCloud Drive, la carpeta es `iCloud Drive/Alejandría`; si no, `Documentos/Alejandría`. Borrar los datos del navegador no lo borra. En Ajustes ves si todo está copiado, dónde está la carpeta y puedes descargar una copia, tus notas en un texto o tus respuestas en una tabla.
 
