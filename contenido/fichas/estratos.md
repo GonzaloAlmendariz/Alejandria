@@ -166,10 +166,10 @@ Dos estratos con la mitad de la población cada uno. En los dos entrevistas a 50
 :::respuesta 1.414 0.01
 Correcto.
 :::
-:::si 2.828
+:::si 2.828 sin-pesos
 Faltan los pesos: la varianza de cada estrato se multiplica por 1/4, el cuadrado de su parte de la población.
 :::
-:::si 2
+:::si 2 sin-raiz
 Falta sacar la raíz, o los pesos van sin elevar al cuadrado. Los dos caminos dan 2.
 :::
 :::pista
@@ -272,3 +272,10 @@ svymean(~gasto, d)
 1. Qué característica tiene que tener un buen estrato.
 1. Cuándo estratificar empeora las cosas, y cuánto.
 1. Por qué hacen falta dos entrevistas por estrato.
+:::modelo Por qué la diferencia entre estratos no entra en el error.
+El error viene de lo que podría cambiar si se repite el sorteo. Todos los estratos se visitan siempre, y cada uno entra con su parte de la población. Lo único que cambia de una muestra a otra es qué hogares salen dentro de cada estrato. Por eso solo cuenta la variación de dentro.
+- Todos los estratos aparecen en todas las muestras.
+- Sus pesos son fijos.
+- Solo cambian los hogares de dentro.
+falta | Decir que los estratos se parecen. Es al revés: conviene que sean distintos entre sí.
+:::

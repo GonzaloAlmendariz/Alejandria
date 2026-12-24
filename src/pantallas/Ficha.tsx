@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { anota, avanceActual, useAvance } from "../avance/almacen";
 import { abiertas, CAPITULOS, dinamicas, fichas, historias, porId, traeFicha } from "../catalogo";
+import { pasoGuardado } from "../avance/estudio";
 import { guardadas } from "../avance/eventos";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
 import { ajustaFormulas } from "../comun/cabe";
@@ -11,10 +12,10 @@ import { Figura } from "../figuras";
 import type { Ficha as F, Seccion } from "../tipos";
 import { CUENTAS } from "../comun/cuentas";
 import { Calculadora } from "./Calculadora";
+import { Estudiar, TITULO_DE_PASO } from "./Estudiar";
 import { CodigoR } from "./CodigoR";
 import { FRASES } from "../comun/frases";
 import { FraseViva } from "./FraseViva";
-import { Estudiar } from "./Estudiar";
 import { Notas } from "./Notas";
 import { useReparto } from "./reparto";
 import { grupoDe, MismoCaso } from "./MismoCaso";
@@ -29,7 +30,7 @@ const TEORIA = ["idea", "notacion", "figura", "supuestos", "teorema", "demostrac
 const ATAJOS: Record<string, string> = { notacion: "Notación", supuestos: "Definición", teorema: "Teorema", demostracion: "Demostración", amano: "A mano", ejemplo: "Ejemplo", problemas: "Problemas", idea: "La idea" };
 
 export function Ficha({ id }: { id: string }) {
-  const base = porId.get(id), [f, pon] = useState<F | null>(() => abiertas.get(id) ?? null), [modo, ponModo] = useRecuerdo<"consultar" | "estudiar">("modo", "consultar"), hoja = useRef<HTMLElement>(null), [falla, ponFalla] = useState(false), [vez, ponVez] = useState(0);
+  const base = porId.get(id), [f, pon] = useState<F | null>(() => abiertas.get(id) ?? null), [modo, ponModo] = useRecuerdo<"consultar" | "estudiar">("modo", /\/estudiar$/.test(location.hash) ? "estudiar" : "consultar"), hoja = useRef<HTMLElement>(null), [falla, ponFalla] = useState(false), [vez, ponVez] = useState(0);
   const { eventos } = useAvance();
   useEffect(() => {
     let vale = true;
@@ -45,7 +46,8 @@ export function Ficha({ id }: { id: string }) {
   if (!f && falla) return <Aviso pagina titulo={base.titulo} causa="No se pudo abrir la ficha."><Boton principal onClick={() => { ponFalla(false); ponVez(vez + 1); }}>Reintentar</Boton><Boton onClick={abreBuscador}>Buscar</Boton></Aviso>;
   if (!f) return <div className="banda"><div className="ancho">{migas}<h1>{base.titulo}</h1><Espera>Abriendo la ficha.</Espera></div></div>;
   const s = (t: string) => f.secciones.find((x) => x.tipo === t), teoria = f.secciones.filter((x) => TEORIA.includes(x.tipo)), veces = eventos.filter((e) => e.tipo === "respuesta" && e.ficha === id).length;
-  const modos = <div className="fila modo" role="group" aria-label="Modo"><Boton aria-pressed={modo === "consultar"} onClick={() => ponModo("consultar")}>Consultar</Boton><Boton aria-pressed={modo === "estudiar"} onClick={() => ponModo("estudiar")}>Estudiar</Boton></div>;
+  const seguir = modo === "consultar" && TITULO_DE_PASO[pasoGuardado(id, eventos)?.nombre ?? ""];
+  const modos = <div className="fila modo" role="group" aria-label="Modo"><Boton aria-pressed={modo === "consultar"} onClick={() => ponModo("consultar")}>Consultar</Boton><Boton aria-pressed={modo === "estudiar"} onClick={() => ponModo("estudiar")}>{seguir ? `Seguir en ${seguir}` : "Estudiar"}</Boton></div>;
   const grupo = grupoDe(id);
   if (modo === "estudiar") return <Estudiar f={f} modos={modos} migas={migas} />;
   return <article data-ficha={id} data-por-partes="" ref={hoja}>

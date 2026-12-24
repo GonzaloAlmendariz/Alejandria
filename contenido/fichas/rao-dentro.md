@@ -93,7 +93,7 @@ Con esos mismos efectos de diseño, ¿cuánto vale $X^2$ en promedio si no hay n
 :::respuesta 6
 Correcto. Una muestra simple daría 3.
 :::
-:::si 3
+:::si 3 vecinos
 Eso es sin conglomerados.
 :::
 :::pista

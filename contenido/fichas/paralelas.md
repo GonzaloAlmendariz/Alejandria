@@ -159,7 +159,7 @@ En soles, $145-160=-15$.
 ### Argumento a favor de tendencias paralelas
 ¿Cuál de estos argumentos ayuda más a creer en tendencias paralelas?
 :::opciones
-- Los distritos se eligieron por orden alfabético y venían cambiando igual durante seis años :: Correcto. Se sabe cómo se eligió, y el pasado acompaña.
+- Los distritos se eligieron por orden alfabético :: Correcto. Se sabe cómo se eligió. Además, venían cambiando igual durante seis años.
 - La prueba de tendencias previas dio p = 0.30 :: Puede ser falta de muestra.
 - Los dos grupos tenían el mismo nivel antes :: El nivel no es la tendencia, aunque ayuda en (b).
 :::

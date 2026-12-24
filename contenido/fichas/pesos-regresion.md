@@ -194,7 +194,7 @@ $(50\cdot1+50\cdot3)/100=2$.
 ### Zonas rurales sobrerrepresentadas
 Entrevistaste de más a las zonas rurales. Tu regresión incluye la variable rural y crees que el efecto es el mismo en todas partes. ¿Qué haces?
 :::opciones
-- Reporto las dos, con y sin peso, y si se parecen elijo la más precisa :: Correcto. Si difieren mucho, el supuesto de un solo efecto está en duda.
+- Reporto las dos, con y sin peso :: Correcto. Si se parecen, se elige la más precisa. Si difieren mucho, el supuesto de un solo efecto está en duda.
 - Sin peso, y no lo menciono :: Tu supuesto puede fallar, y comparar cuesta poco.
 - Siempre con peso, porque la muestra lo trae :: Es una opción prudente para describir a la población. Aquí podría reducir la precisión sin ninguna ventaja.
 :::
@@ -204,7 +204,7 @@ Entrevistaste de más a las zonas rurales. Tu regresión incluye la variable rur
 :::solución
 La primera. Muchos equipos usan siempre el peso porque nadie está seguro de conocer todo el diseño. También es una postura defendible.
 :::
-### Selección según el resultado
+### Estudio sobre pobreza
 Un estudio entrevista de más a hogares pobres para tener suficientes, y estudia qué se asocia con la pobreza. ¿Se puede ir sin pesos?
 :::opciones
 - No, entrar dependió del resultado :: Correcto. Es la situación donde ponderar importa más.

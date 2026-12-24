@@ -133,7 +133,7 @@ En el grupo joven participaron 30 y el efecto es 5. En el mayor, 70 y el efecto 
 :::respuesta 2.2
 Correcto.
 :::
-:::si 3
+:::si 3 sin-pesos
 Ese es el promedio simple de los dos.
 :::
 :::pista
@@ -149,7 +149,7 @@ $$\n{1}{0.3}\cdot5+\n{2}{0.7}\cdot1=2.2$$
 ### Falta de traslape
 Ningún hombre mayor de 60 participó, y tu fórmula les asigna $e=0.001$. ¿Qué haces?
 :::opciones
-- Los saco y digo que el resultado no habla de ellos :: Correcto. No hay traslape.
+- Los saco y aviso que quedan fuera :: Correcto. No hay traslape.
 - Los dejo, el peso los corrige :: No hay ningún participante que pesar por ellos.
 - Uso una regresión, que sí los cubre :: La regresión extrapolaría esa parte de la recta.
 :::

@@ -79,8 +79,11 @@ Con cuatro frases, el promedio es 1.92. Con cinco, 2.11. En cada grupo hay 500 p
 :::respuesta 6.32 0.05 puntos
 Correcto. La estimación es 19 %, y va de 7 a 31.
 :::
-:::si 4.47
+:::si 4.47 resta
 Ese es el error de un solo grupo. Son dos.
+:::
+:::pista
+La estimación es una resta de dos promedios independientes. ¿Qué pasa con las varianzas al restar?
 :::
 :::pista
 $\sqrt{\tfrac1{500}+\tfrac1{500}}$.

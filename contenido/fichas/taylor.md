@@ -145,6 +145,9 @@ Correcto. El valor exacto es 10.198.
 La pendiente es $1/(2\cdot10)$.
 :::
 :::pista
+¿Cuál es la pendiente de la raíz en 100?
+:::
+:::pista
 $10+4/20$.
 :::
 :::solución
@@ -160,6 +163,9 @@ Falta el término de la parábola.
 :::
 :::si 1.56
 Falta el un medio.
+:::
+:::pista
+Reemplaza $h$ por 0.4. El último término lleva el cuadrado y también el un medio.
 :::
 :::pista
 $1+0.4+0.08$.

@@ -162,7 +162,7 @@ De 20 000 alumnos contestan 5000 una encuesta en línea. La correlación entre c
 :::respuesta 4.33 0.03 puntos
 Correcto. Contestó la cuarta parte de la universidad y aun así el error pasa de 4 puntos.
 :::
-:::si 5
+:::si 5 finita
 Usaste $\sqrt{1/f}$. Va $\sqrt{(1-f)/f}$.
 :::
 :::si 2.5
@@ -187,6 +187,9 @@ Correcto.
 Falta elevar $\rho$ al cuadrado: va $1/0.0025$ y no $1/0.05$.
 :::
 :::pista
+Usa la parte que contestó y la que no contestó. La correlación entra al cuadrado.
+:::
+:::pista
 $\tfrac13\cdot\dfrac1{0.05^2}$.
 :::
 :::solución
@@ -197,7 +200,7 @@ Una campaña duplica las respuestas de 10 000 a 20 000, en 25 millones. $\rho$ n
 :::respuesta 0.707 0.005
 Correcto. Y para bajarlo a la mitad hay que cuadruplicar.
 :::
-:::si 0.5
+:::si 0.5 raiz-del-tamano
 El error va con la raíz.
 :::
 :::pista

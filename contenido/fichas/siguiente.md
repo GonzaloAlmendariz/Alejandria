@@ -117,6 +117,9 @@ Correcto.
 Eso dice la derivada, $90/81$.
 :::
 :::pista
+Calcula la varianza del promedio con cada tamaño y compara las dos.
+:::
+:::pista
 $90/9-90/10$.
 :::
 :::solución
@@ -145,7 +148,7 @@ Con 600 entrevistas el margen es de 4 puntos. ¿Cuántas hacen falta para bajarl
 :::respuesta 2400
 Correcto.
 :::
-:::si 1200
+:::si 1200 raiz-del-tamano
 El margen baja con la raíz.
 :::
 :::pista

@@ -114,11 +114,14 @@ Con la misma $\Sigma$, ¿cuál es la varianza de $2x_1-x_2$?
 :::respuesta 13
 Correcto.
 :::
-:::si 25
+:::si 25 resta
 Olvidaste la covarianza.
 :::
-:::si 37
+:::si 37 resta
 El término cruzado es negativo: los coeficientes tienen signos distintos.
+:::
+:::pista
+Los coeficientes se elevan al cuadrado en las varianzas. En la covarianza se multiplican, con su signo.
 :::
 :::pista
 $4\cdot5+1\cdot5+2\cdot2\cdot(-1)\cdot3$.
@@ -136,10 +139,10 @@ Tres preguntas tienen varianza de 4 y covarianza de 1 entre cada par. ¿Cuál es
 :::respuesta 18
 Correcto.
 :::
-:::si 12
+:::si 12 resta
 Faltan las covarianzas.
 :::
-:::si 15
+:::si 15 resta
 Cada par aparece dos veces en la matriz.
 :::
 :::pista
@@ -158,10 +161,10 @@ Mides lo mismo antes y después. Cada promedio tiene error estándar de 2, y su 
 :::respuesta 1.41
 Correcto. Con dos muestras separadas sería 2.83.
 :::
-:::si 2.83
+:::si 2.83 resta
 Eso es con muestras separadas. Aquí la covarianza es 3.
 :::
-:::si 2
+:::si 2 sin-raiz
 Esa es la varianza. Falta la raíz.
 :::
 :::pista
@@ -177,7 +180,7 @@ $$\sqrt{\n{1}{2^2+2^2}-\n{2}{2\cdot3}}=\sqrt2=1.41$$
 ### Matriz de covarianzas imposible
 Un colega te da una matriz con varianzas de 4 y 9, y covarianza de 7.
 :::opciones
-- No, alguna diferencia tendría varianza negativa :: Correcto. La correlación sería 7/6, más de 1.
+- No, daría varianzas negativas :: Correcto. La correlación sería 7/6, más de 1.
 - Sí, mientras sea simétrica :: Falta que ninguna combinación tenga varianza negativa.
 - Sí, si la muestra es grande :: El tamaño de la muestra no cambia esta regla.
 :::

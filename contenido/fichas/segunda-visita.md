@@ -46,11 +46,14 @@ De 500 sorteados contestan 350, con un gasto promedio de 24 soles. De los 150 qu
 :::respuesta 27 soles
 Correcto.
 :::
-:::si 24.79
+:::si 24.79 sin-pesos
 Juntaste a los 380 como si pesaran igual. Los 30 representan a 150.
 :::
-:::si 29
+:::si 29 sin-pesos
 Promediaste los dos grupos por igual.
+:::
+:::pista
+Los 30 hablan por todos los que no contestaron al principio. ¿Qué parte de los sorteados son?
 :::
 :::pista
 $0.7\cdot24+0.3\cdot34$.

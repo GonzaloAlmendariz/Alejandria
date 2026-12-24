@@ -198,7 +198,7 @@ Es la esperanza total del capítulo 2 aplicada a $\tau_i$, con $T$ como grupo. E
 ### Efecto constante
 Con un programa, el ingreso tiene desviación estándar de 30, y sin él, de 20. ¿Es posible que el efecto haya sido el mismo para todos?
 :::opciones
-- No: si fuera el mismo, las dos desviaciones serían iguales :: Correcto. Sumar una constante no cambia la dispersión.
+- No, las dos desviaciones serían iguales :: Correcto. Un mismo efecto para todos es una constante. Sumar una constante no cambia la dispersión.
 - Sí, si el efecto fue de 10 :: Sumar 10 a todos mueve el promedio, no la desviación.
 - No se puede decir nada del efecto :: No se puede calcular, pero sí acotar: su desviación es de al menos 10.
 :::

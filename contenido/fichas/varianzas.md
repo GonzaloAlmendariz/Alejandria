@@ -191,7 +191,7 @@ Correcto: 36/16.
 :::si 9
 Dividiste la varianza entre 4. La constante sale al cuadrado.
 :::
-:::si 1.5
+:::si 1.5 sin-raiz
 Esa es la desviación estándar en dólares. Se pedía la varianza.
 :::
 :::pista
@@ -211,7 +211,7 @@ Un cuadro publica que en 50 hogares la suma de gastos es 1000 y la suma de sus c
 :::respuesta 100
 Correcto.
 :::
-:::si 98
+:::si 98 n-menos-1
 Dividiste entre n. Para una muestra se divide entre n − 1 = 49.
 :::
 :::si 24500
@@ -226,7 +226,7 @@ $\bar y=20$. La suma de cuadrados de las distancias es $24\,900-50\cdot400=4900$
 ### Desviación estándar en un informe
 Un informe dice: "El ingreso promedio es 1850 soles (desviación estándar 920, n = 400)". Un lector concluye que el promedio puede estar mal por unos 920 soles. ¿Qué le dirías?
 :::opciones
-- 920 es la diferencia entre personas, y el error del promedio es unas 20 veces menor :: Correcto. 920/√400 = 46 soles.
+- 920 es la diferencia entre personas, no el error :: Correcto. El error del promedio es 20 veces menor: 920/√400 = 46 soles.
 - Tiene razón, y por eso la encuesta no sirve :: Confunde a las personas con el promedio de 400 personas.
 - El error es 920/400 = 2.3 soles :: Se divide entre la raíz de n, no entre n.
 :::
@@ -291,3 +291,10 @@ Escribe siempre cuál de las dos estás dando.
 1. Por qué mover los datos no cambia la varianza y estirarlos sí.
 1. Por qué la varianza de una indicadora es $p(1-p)$.
 1. Por qué al entrevistar a más gente baja $V(\bar y)$ y no $S^2$.
+:::modelo Por qué al entrevistar a más gente baja $V(\bar{y})$ y no $S^2$.
+$S^2$ describe cuánto se distinguen los hogares de la población. Existe antes del sorteo y no cambia con la muestra. $V(\bar{y})$ describe cuánto cambia el promedio de una muestra a otra. Con más hogares por muestra, los valores altos y bajos se compensan mejor y ese promedio cambia menos.
+- $S^2$ habla de hogares y $V(\bar{y})$, de promedios.
+- $S^2$ no depende de $n$.
+- En $V(\bar{y})$, $S^2$ se divide entre $n$.
+falta | Confundir $S^2$ con $s^2$. La segunda sale de la muestra y sí cambia, aunque no tiende a bajar.
+:::

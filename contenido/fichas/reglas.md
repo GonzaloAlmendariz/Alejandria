@@ -142,6 +142,9 @@ Correcto. En 0.5 vale 4: el logit sube más rápido en las puntas.
 Esa es solo la de $\ln p$.
 :::
 :::pista
+Usa la derivada simplificada, la que tiene $p(1-p)$.
+:::
+:::pista
 $1/(0.2\cdot0.8)$.
 :::
 :::solución

@@ -65,7 +65,7 @@ Entrevistas a dos hogares urbanos, que pesan 50 cada uno y gastan 10 y 14, y a u
 :::respuesta 8
 Correcto.
 :::
-:::si 10
+:::si 10 sin-pesos
 Ese es el promedio sin pesos. Trata al hogar rural como si representara a tan pocos como los urbanos.
 :::
 :::si 2400

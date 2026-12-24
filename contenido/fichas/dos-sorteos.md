@@ -144,7 +144,7 @@ En el estudio, el 80 % vive en la ciudad y el efecto es de 5 puntos allí y de 1
 :::respuesta 3 puntos
 Correcto: 0.5 × 5 + 0.5 × 1.
 :::
-:::si 4.2
+:::si 4.2 sin-pesos
 Ese es el efecto promedio en el estudio. Usa los pesos del país.
 :::
 :::pista

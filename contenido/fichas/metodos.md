@@ -146,7 +146,7 @@ Entre quienes recibieron, el 70 % es rural. La diferencia entre recibir y no es 
 :::respuesta 3.1
 Correcto.
 :::
-:::si 2.5
+:::si 2.5 sin-pesos
 Ese es el promedio simple. Pesa más lo rural, porque recibió más.
 :::
 :::pista
@@ -162,7 +162,7 @@ $$\n{1}{0.7}\cdot4+\n{2}{0.3}\cdot1=3.1$$
 ### Método para un programa voluntario
 Un programa voluntario ya terminó. Solo hay una encuesta posterior, con edad, estudios y distrito. ¿Qué queda?
 :::opciones
-- Emparejar o ponderar, con el supuesto más fuerte de todos :: Correcto. Y decir qué no se midió y qué sesgo podría causar.
+- Emparejar o ponderar :: Correcto. Es el supuesto más fuerte de todos. Hay que decir qué no se midió y qué sesgo podría causar.
 - Doble resta :: No hay antes.
 - Discontinuidad :: Nadie entró por un puntaje.
 :::
