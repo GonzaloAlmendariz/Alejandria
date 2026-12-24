@@ -31,7 +31,7 @@ Un término enlazado es `[[id|texto]]` y una cita, `@lohr(2.3)`.
 En `verificacion/capNN.py`, `comprueba("id", …)` recibe los valores recalculados de cada `:::respuesta`, en orden. Si falta una ficha, `npm run cuentas` falla.
 
 ## Guías, `contenido/guias/<id>.md`
-Cabecera: `orden`, `titulo` y `preguntas` (como las buscaría). El cuerpo son entre tres y cinco pasos con `##`. Un paso puede llevar `:::calculadora <id> campo=valor` con una calculadora ya rellena, y `:::copia` con un texto listo para copiar. Los números que salen de una calculadora van entre llaves, como `{entrevistas}`, y se calculan en `src/pantallas/textoGuia.ts`.
+Cabecera: `orden`, `titulo` y `preguntas` (como las buscaría). El cuerpo son entre tres y cinco pasos con `##`. Un paso puede llevar `:::calculadora <id> campo=valor` con una calculadora ya rellena, y `:::copia` con un texto listo para copiar.
 
 Una guía que se llena con datos propios tiene un modelo en `src/guias/`, anotado por su id en `src/guias/index.ts`. Sus pasos dicen qué campos llevan con `:::campos clave clave`, y todos alimentan un solo resultado, con su texto para copiar. En ese texto, lo que falta completar va entre corchetes. Cada modelo se rehace por otro camino en `verificacion/guias_datos.py`.
 

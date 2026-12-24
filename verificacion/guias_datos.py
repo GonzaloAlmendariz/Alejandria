@@ -70,5 +70,145 @@ caso("cuanta-gente", [n, "±5", ceil(n / 0.65)], avisos=1, p=5)
 for p, edis, n, ee in [(0.328, 1.345, 21421, 0.004), (0.763, 1.598, 13132, 0.006), (0.803, 1.757, 38777, 0.004), (0.937, 2.109, 23089, 0.003), (0.550, 2.137, 23196, 0.007), (0.555, 2.243, 34996, 0.006)]:
     assert abs(edis * sqrt(p * (1 - p) / n) - ee) <= 0.00051, (p, edis)
 
+
+# Alumnos por aula. El óptimo se busca probando todos los tamaños de aula con el mismo gasto.
+def equivale(n, b, r):
+    # Varianza de la media de aulas de b alumnos con correlación r, sumando la matriz de covarianzas.
+    por_aula = sum(1 if i == j else r for i in range(b) for j in range(b)) / b**2
+    return 1 / (por_aula / (n / b))
+
+
+def optimo(a, q, r):
+    return min(range(1, 400), key=lambda b: (a + q * b) * sum(1 if i == 0 else r for i in range(b)) / b)
+
+
+def margen(n, d=1.0, p=0.5):
+    return 100 * Z * sqrt(p * (1 - p) * d / n)
+
+
+for datos in (dict(), dict(b=20), dict(r="0.40"), dict(n="1,200", b=8, r="0.05", a=100, q=4)):
+    n, b, r, a, q = int(str(datos.get("n", 600)).replace(",", "")), datos.get("b", 10), float(datos.get("r", 0.15)), datos.get("a", 60), datos.get("q", 5)
+    vale, mejor = equivale(n, b, r), optimo(a, q, r)
+    caso("alumnos-aula", [n // b, round(vale), f"±{margen(vale):.1f}", mejor, f"S/ {n // b * a + n * q}"], [f"equivale a {round(vale)} alumnos", "[encuesta de origen]"], **datos)
+assert [c["cifras"][1] for c in CASOS["alumnos-aula"][:3]] == [255, 156, 130]
+
+
+# Reparto entre regiones: se entrega de una en una la entrevista a quien más lejos está de lo que le toca.
+def reparte(N, n, modo, m):
+    if modo == "igual":
+        toca = [F(n, len(N))] * len(N)
+    elif modo == "total":
+        toca = [F(n * v, sum(N)) for v in N]
+    else:
+        # El nivel por habitante con el que los mínimos y lo proporcional suman n.
+        orden = sorted(range(len(N)), key=lambda i: N[i])
+        for k in range(len(N) + 1):
+            fijas, libres = orden[:k], orden[k:]
+            nivel = F(n - m * k, sum(N[i] for i in libres)) if libres else F(0)
+            if all(nivel * N[i] >= m for i in libres):
+                break
+        toca = [F(m) if i in fijas else nivel * N[i] for i in range(len(N))]
+    e = [int(t) for t in toca]
+    while sum(e) < n:
+        i = max(range(len(N)), key=lambda i: toca[i] - e[i])
+        e[i] += 1
+    return e
+
+
+N = [900000, 420000, 160000, 60000]
+for modo in ("ambos", "total", "igual"):
+    e = reparte(N, 1200, modo, 150)
+    pesos = [v / sum(N) for v in N]
+    var = sum(w * w * 0.25 * 1.5 / k for w, k in zip(pesos, e))
+    kish = 1200 * sum(k * (w / k) ** 2 for w, k in zip(pesos, e)) / sum(k * (w / k) for w, k in zip(pesos, e)) ** 2
+    caso("entre-regiones", [f"±{100 * Z * sqrt(var):.1f}", f"{kish:.2f}", round(1200 / kish / 1.5)], [f"{e[0]} en Costa norte, {e[1]} en Sierra central, {e[2]} en Selva alta y {e[3]} en Selva baja"], prioridad=modo)
+    CASOS["entre-regiones"][-1]["filas"] = [[str(k), f"±{margen(k, 1.5):.1f}"] for k in e]
+assert CASOS["entre-regiones"][1]["filas"][3] == ["47", "±17.5"] and CASOS["entre-regiones"][0]["filas"][3] == ["150", "±9.8"]
+assert [c["cifras"][0] for c in CASOS["entre-regiones"][:2]] == ["±3.6", "±3.5"]
+
+
+def limpio(x):
+    t = f"{x:.1f}"
+    return "0.0" if t == "-0.0" else t.replace("-", "−")
+
+
+def valor_p(z):
+    p = 2 * NORMAL.cdf(-abs(z))
+    return "Menor que 0.001" if p < 0.001 else f"{p:.3f}"
+
+
+# Diferencias. La varianza de un 0 o 1 se saca de su definición.
+def var(p):
+    return p * (1 - p) ** 2 + (1 - p) * p**2
+
+
+def prueba_poder(d, p, n, f):
+    e = sqrt(2 * var(p) * f / n)
+    return NORMAL.cdf(d / e - Z)
+
+
+for datos in (dict(), dict(a=45, na=300, nb=250), dict(a="12.5", b="9", na=2500, nb=2100, f=1, d=2)):
+    a, b, na, nb, f, d = (float(datos.get(k, v)) for k, v in dict(a=48, b=41, na=1000, nb=1000, f=1.6, d=5).items())
+    pa, pb = a / 100, b / 100
+    s = 100 * sqrt(var(pa) * f / na + var(pb) * f / nb)
+    casos = next(n for n in range(2, 10**6) if prueba_poder(d / 100, (pa + pb) / 2, n, f) >= 0.8)
+    detecta = (Z + NORMAL.inv_cdf(0.8)) * s
+    lo, hi = a - b - Z * s, a - b + Z * s
+    claro = lo > 0 or hi < 0
+    caso("dos-grupos", [limpio(a - b), f"{limpio(lo)} a {limpio(hi)}", valor_p((a - b) / s), limpio(detecta), casos], ["Es estadísticamente significativa" if claro else "ni que sean iguales"], avisos=int(detecta > d), **datos)
+caso("dos-grupos", CASOS["dos-grupos"][0]["cifras"], ["[primer grupo]: 48 %"], avisos=1, ga="")
+assert CASOS["dos-grupos"][0]["cifras"][1] == "1.5 a 12.5"
+
+for datos in (dict(), dict(quienes="mismas", r="0.6"), dict(quienes="mismas"), dict(quienes="mismas", a=20, b=26, k=400, r="0.5", f="1.3"), dict(a=30, b=41, n=800, m=500, f="1.4")):
+    mismas, a, b = datos.get("quienes") == "mismas", datos.get("a", 48) / 100, datos.get("b", 44) / 100
+    f, r = float(datos.get("f", 1)), float(datos.get("r", 0))
+    if mismas:
+        # La tabla de las dos respuestas con esa correlación, y la varianza de la resta persona por persona.
+        ambos = a * b + r * sqrt(var(a) * var(b))
+        tabla = {0: ambos + (1 - a - b + ambos), 1: b - ambos, -1: a - ambos}
+        media = sum(d * p for d, p in tabla.items())
+        s = 100 * sqrt(sum((d - media) ** 2 * p for d, p in tabla.items()) * f / datos.get("k", 1000))
+    else:
+        s = 100 * sqrt(var(a) * f / datos.get("n", 1000) + var(b) * f / datos.get("m", 1000))
+    c = 100 * (b - a)
+    lo, hi = c - Z * s, c + Z * s
+    caso("dos-mediciones", [f"{limpio(c)} ± {Z * s:.1f}", f"{limpio(lo)} a {limpio(hi)}", valor_p(c / s)], ["es estadísticamente significativo" if lo > 0 or hi < 0 else "no se puede afirmar que haya cambiado"], avisos=int(mismas and "r" not in datos), **datos)
+assert [c["cifras"][0] for c in CASOS["dos-mediciones"][:2]] == ["−4.0 ± 4.4", "−4.0 ± 2.8"]
+
+# Explicación de un intervalo.
+caso("explicar-intervalo", ["41 a 47", "Debajo de la mitad"], ["Entre 41 y 47 de cada 100 personas apoyan la medida.", "no llega a la mitad"])
+caso("explicar-intervalo", ["47 a 53", "Incluye la mitad"], ["no se puede afirmar"], ["En cualquier punto"], p=50)
+caso("explicar-intervalo", ["62.5 a 67.5", "Encima de 60 %"], ["supera 60 %"], p=65, e="2.5", v=60)
+
+# Ficha técnica.
+caso("escribir-ficha", [f"±{margen(1000, 1 + 16 * 0.05):.1f}", 1.8, 6], ["Muestra probabilística", "[tasa de respuesta]", "[encargo y financiación]"], avisos=1)
+caso("escribir-ficha", [f"±{margen(2000):.1f}", 1, 6], ["2000 entrevistas"], avisos=1, n="2,000", b=1)
+caso("escribir-ficha", ["No se informa", 6], ["no se conoce la probabilidad"], ["±", "95 %"], avisos=1, seleccion="cuotas")
+caso("escribir-ficha", ["No se informa", 0], ["participación voluntaria", 'Pregunta: "P".'], ["±", "[", "tasa de respuesta"], seleccion="voluntaria", encargo="A", marco="B", fechas="C", pregunta="P", pesos="sexo")
+assert CASOS["escribir-ficha"][0]["cifras"][0] == "±4.2"
+
+# Evaluación de un programa: cada camino lleva a un método.
+CAMINOS = {
+    "Comparación por sorteo": dict(entrada="sorteo", sorteado="personas", cumplio="si"),
+    "Efecto de la oferta": dict(entrada="sorteo", sorteado="personas", cumplio="no"),
+    "Sorteo de grupos": dict(entrada="sorteo", sorteado="grupos", cumplio="si"),
+    "Efecto de la oferta, por grupos": dict(entrada="sorteo", sorteado="grupos", cumplio="no"),
+    "Regresión discontinua": dict(entrada="corte", corte="si"),
+    "Discontinuidad difusa": dict(entrada="corte", corte="no"),
+    "Sorteo del orden de entrada": dict(entrada="etapas", orden="sorteo"),
+    "Diferencias en diferencias por etapas": dict(entrada="etapas", orden="otro", previos="si"),
+    "Sin comparación confiable": dict(entrada="etapas", orden="otro", previos="no"),
+    "Control sintético": dict(entrada="inscripcion", datos="ambos", lugares="pocos"),
+    "Diferencias en diferencias": dict(entrada="inscripcion", datos="ambos", lugares="muchos"),
+    "Variable instrumental": dict(entrada="inscripcion", datos="grupo", impulso="si"),
+    "Emparejamiento y ponderación": dict(entrada="inscripcion", datos="grupo", impulso="no"),
+    "Sin grupo de comparación": dict(entrada="todos"),
+}
+for titulo, camino in CAMINOS.items():
+    # Lo respondido antes en otro camino no debe cambiar el resultado.
+    for resto in ({}, dict(lugares="pocos", orden="sorteo", cumplio="no", impulso="si", corte="no")):
+        caso("funciono", [], **{**resto, **camino})
+        CASOS["funciono"][-1]["titulo"] = titulo
+
 if __name__ == "__main__":
     print(json.dumps(CASOS, ensure_ascii=False))

@@ -18,7 +18,8 @@
 .pasos-guia>.paso{grid-column:1/-1;grid-template-columns:repeat(12,minmax(0,1fr))}
 .pasos-guia>.paso>div:first-child{grid-column:1/10;grid-template-columns:subgrid;align-content:start}
 .pasos-guia>.paso>div:first-child>*{grid-column:4/-1}
-.pasos-guia>.paso>div:first-child>h3{grid-column:1/4;grid-row:1/span 9}
+.pasos-guia h2{font:500 24px/32px var(--lectura);margin-bottom:12px}
+.pasos-guia>.paso>div:first-child>h2{grid-column:1/4;grid-row:1/span 9}
 .pasos-guia>.paso>div:nth-child(2){grid-column:9/-1}
 .pasos-guia>.paso:has(>div:nth-child(2))>div:first-child{grid-column:1/9}
 }
@@ -57,3 +58,18 @@
 .con-datos{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:start}
 .con-datos .resultado{position:sticky;top:92px;max-height:calc(100vh - 108px);overflow-y:auto}
 }
+.cifras dd.larga{font-size:24px;line-height:32px;padding:5px 0}
+.metodo{font:500 28px/36px var(--lectura);color:var(--azul-texto)}
+.parte h3{margin-top:16px}.resultado .parte .leer{font:400 18px/28px var(--lectura)}
+.resultado .fila>a{text-decoration:none}.parte+.fila{margin-top:20px}
+.aparte{margin-top:24px;padding-top:20px;border-top:1px solid var(--linea)}
+.fila-tabla{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 88px 68px 44px;gap:8px 12px;align-items:center;margin-bottom:8px}
+.fila-tabla.rotulos{font:var(--t-nota);color:var(--tinta-2);margin-bottom:4px}
+.fila-tabla input{margin-top:0!important}.salida{font:500 20px/28px var(--lectura);font-variant-numeric:lining-nums;text-align:right}.salida small{display:none}.rotulos span:nth-child(n+3){text-align:right}
+.quita{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radio)}.quita:disabled{visibility:hidden}
+@media (max-width:640px){
+.fila-tabla{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 44px;padding-bottom:12px;border-bottom:1px solid var(--linea)}
+.fila-tabla.rotulos{padding:0;border:0}.rotulos span:nth-child(n+3){display:none}
+.fila-tabla .salida{grid-row:2;text-align:left}.salida small{display:inline;font:14px/20px var(--interfaz);color:var(--tinta-2)}
+}
+@media (max-width:640px){.intervalo{font-size:25px}}
