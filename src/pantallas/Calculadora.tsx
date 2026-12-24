@@ -9,14 +9,23 @@ const num = (x: number) => (Math.abs(x) >= 100 ? fijo(x, 1) : Math.abs(x) < 0.1 
 const fpc = (n: number, N: number) => (Number.isFinite(N) && N > 0 ? 1 - n / N : 1);
 
 const Z = cuantil(0.975), Z80 = cuantil(0.8);
+/** El valor crítico al 95 % con v grados de libertad. Desde 500 ya coincide con el de la normal en dos decimales. */
+const critico = (v: number) => (v >= 500 ? Z : tCuantil(0.975, v));
+const grados = (v: number) => `${num(v).replace(/\.0+$/, "")} ${v === 1 ? "grado" : "grados"} de libertad`;
+/** Con pocos casos esperados, el intervalo habitual de un porcentaje no llega a la confianza que declara. */
+const pocos = (n: number, p: number) => { const k = (n * Math.min(p, 100 - p)) / 100; return k < 10 ? ` En la categoría menos frecuente se esperan ${fijo(k, 1)} casos. Con menos de 10, el intervalo habitual contiene el valor real menos veces de lo que declara. Conviene usar el de Wilson.` : ""; };
+const PORGRUPOS = " Si se sortearon grupos y son pocos, el poder real es menor, porque depende de la cantidad de grupos.";
+/** Poder de una comparación con v grados de libertad, si el efecto mide k errores estándar. Con pocos casos la desviación también varía, y se usa la aproximación normal a la t no central. */
+const ajuste = (v: number) => { const t = critico(v); return v >= 500 ? { t, a: 1 } : { t: t * (1 - 1 / (4 * v)), a: Math.sqrt(1 + (t * t) / (2 * v)) }; };
+const poderDe = (k: number, v: number) => { const { t, a } = ajuste(v); return Phi((k - t) / a) + Phi((-k - t) / a); };
 
 /** Calculadoras para usar con tus números. Un campo vacío de N quiere decir población enorme. */
 export const CUENTAS: Record<string, Cuenta> = {
   "error-estandar": { campos: [["s", "Desviación, s", "9"], ["n", "Muestra, n", "100"], ["N", "Población, N", "900"], ["m", "Media", "21.6"]], hace: ({ s, n, N, m }) => {
     if (!(n > 0) || s < 0) return "La muestra debe ser mayor que cero y la desviación no puede ser negativa.";
     if (N < n) return "La muestra no puede ser mayor que la población.";
-    const e = Math.sqrt((fpc(n, N) * s * s) / n);
-    return { valor: num(e), dice: `Es el error estándar, en las unidades de tu variable.${Number.isFinite(m) ? ` El intervalo al 95 % va de ${num(m - 1.96 * e)} a ${num(m + 1.96 * e)}.` : ""}${N > 0 ? ` Sin corrección sería ${num(s / Math.sqrt(n))}.` : ""}` };
+    const e = Math.sqrt((fpc(n, N) * s * s) / n), t = n > 1 ? critico(n - 1) : NaN;
+    return { valor: num(e), dice: `Es el error estándar, en las unidades de tu variable.${!Number.isFinite(m) ? "" : n > 1 ? ` El intervalo al 95 % va de ${num(m - t * e)} a ${num(m + t * e)}. Con ${grados(n - 1)}, el error se multiplica por ${fijo(t, 2)}.` : " Con un solo caso no se puede calcular el intervalo."}${N > 0 ? ` Sin corrección sería ${num(s / Math.sqrt(n))}.` : ""}` };
   } },
   intervalo: { campos: [["m", "Estimación", "14.2"], ["e", "Error estándar", "0.458"], ["c", "Confianza, en %", "95"]], hace: ({ m, e, c }) => {
     if (!(c > 0 && c < 100) || e < 0) return "La confianza va entre 0 y 100, y el error no puede ser negativo.";
@@ -26,7 +35,7 @@ export const CUENTAS: Record<string, Cuenta> = {
   "cuanta-gente": { campos: [["e", "Margen, en puntos", "5"], ["p", "Proporción, en %", "50"], ["N", "Población, N", ""], ["c", "Confianza, en %", "95"]], hace: ({ e, p, N, c }) => {
     if (!(e > 0) || !(p > 0 && p < 100) || !(c > 0 && c < 100)) return "El margen debe ser mayor que cero; la proporción y la confianza, entre 0 y 100.";
     const z = cuantil(0.5 + c / 200), n0 = (z * z * p * (100 - p)) / (e * e), n = N > 0 ? n0 / (1 + (n0 - 1) / N) : n0;
-    return { valor: String(Math.ceil(n - 1e-9)), dice: `personas que respondan, con muestra aleatoria simple.${N > 0 ? ` En una población enorme serían ${Math.ceil(n0 - 1e-9)}.` : ""} Con una muestra por manzanas o aulas hacen falta más.${e >= Math.min(p, 100 - p) ? ` Con ese margen, el intervalo incluye valores imposibles. Para una proporción de ${p} % conviene un margen de ${num(Math.min(p, 100 - p) / 3)} puntos o menos.` : ""}` };
+    return { valor: String(Math.ceil(n - 1e-9)), dice: `personas que respondan, con muestra aleatoria simple.${N > 0 ? ` En una población enorme serían ${Math.ceil(n0 - 1e-9)}.` : ""} Con una muestra por manzanas o aulas hacen falta más.${e >= Math.min(p, 100 - p) ? ` Con ese margen, el intervalo incluye valores imposibles. Para una proporción de ${p} % conviene un margen de ${num(Math.min(p, 100 - p) / 3)} puntos o menos.` : ""}${pocos(Math.ceil(n - 1e-9), p)}` };
   } },
   fpc: { campos: [["n", "Muestra, n", "150"], ["N", "Población, N", "1200"]], hace: ({ n, N }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(1 - n / N), dice: `La varianza se multiplica por ese número y el error estándar por su raíz, ${num(Math.sqrt(1 - n / N))}.` }) },
   peso: { campos: [["n", "Muestra, n", "8"], ["N", "Población, N", "40"], ["t", "Suma en la muestra", "55"]], hace: ({ n, N, t }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(N / n), dice: `Cada entrevistado representa a ${num(N / n)} personas.${Number.isFinite(t) ? ` El total estimado es ${num((N / n) * t)}.` : ""}` }) },
@@ -68,7 +77,7 @@ export const CUENTAS: Record<string, Cuenta> = {
   "sesgo-varianza": { campos: [["n", "Encuestas", "600"], ["p", "Porcentaje", "50"], ["f", "Efecto de diseño", "1"], ["b", "Sesgo, en puntos", "5"]], hace: ({ n, p, f, b }) => {
     if (!(n > 0 && f > 0 && p > 0 && p < 100)) return "El porcentaje va entre 0 y 100, y lo demás debe ser mayor que cero.";
     const e = Math.sqrt((f * p * (100 - p)) / n), t = Math.hypot(e, b), k = b / e;
-    return { valor: fijo(t, 2), dice: `Es la raíz del error cuadrático medio, en puntos. El error estándar es ${fijo(e, 2)}. El ${fijo((100 * b * b) / (t * t), 0)} % del error cuadrático medio viene del sesgo, y el intervalo del 95 % contiene el valor real el ${fijo(100 * (Phi(1.96 - k) - Phi(-1.96 - k)), 1)} % de las veces.` };
+    return { valor: fijo(t, 2), dice: `Es la raíz del error cuadrático medio, en puntos. El error estándar es ${fijo(e, 2)}. El ${fijo((100 * b * b) / (t * t), 0)} % del error cuadrático medio viene del sesgo, y el intervalo del 95 % contiene el valor real el ${fijo(100 * (Phi(1.96 - k) - Phi(-1.96 - k)), 1)} % de las veces.${pocos(n / f, p)}` };
   } },
   fiabilidad: { campos: [["r", "Correlación entre preguntas", "0.40"], ["k", "Número de preguntas", "4"], ["m", "Fiabilidad deseada", "0.80"]], hace: ({ r, k, m }) => {
     if (!(r > 0 && r < 1 && k >= 1)) return "La correlación va entre 0 y 1, y hace falta al menos una pregunta.";
@@ -265,7 +274,7 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (!(n > 0 && k >= 0 && k <= n)) return "Las respuestas afirmativas van de 0 al número de encuestas.";
     if (k === 0 || k === n) return "El máximo está en el borde y la parábola no sirve. Conviene usar el intervalo de Wilson o el de razón de verosimilitud.";
     const p = k / n, J = n / (p * (1 - p)), l = (x: number) => k * Math.log(x / p) + (n - k) * Math.log((1 - x) / (1 - p)), busca = (a: number, b: number) => { for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (l(m) < -Z * Z / 2) a = m; else b = m; } return (a + b) / 2; };
-    return { valor: fijo(1 / Math.sqrt(J), 4), dice: `Es el error estándar: uno entre la raíz de ${num(J)}. Por razón de verosimilitud, el intervalo al 95 % va de ${fijo(100 * busca(0, p), 1)} a ${fijo(100 * busca(1, p), 1)} %. Con la parábola, de ${fijo(100 * (p - Z / Math.sqrt(J)), 1)} a ${fijo(100 * (p + Z / Math.sqrt(J)), 1)} %.` };
+    return { valor: fijo(1 / Math.sqrt(J), 4), dice: `Es el error estándar: uno entre la raíz de ${num(J)}. Por razón de verosimilitud, el intervalo al 95 % va de ${fijo(100 * busca(0, p), 1)} a ${fijo(100 * busca(1, p), 1)} %. Con la parábola, de ${fijo(100 * (p - Z / Math.sqrt(J)), 1)} a ${fijo(100 * (p + Z / Math.sqrt(J)), 1)} %.${Math.min(p, 1 - p) < Z / Math.sqrt(J) ? " Este último incluye valores imposibles y no es válido." : ""}` };
   } },
   desiguales: { campos: [["a", "Entrevistas, grupo 1", "70"], ["v", "Peso, grupo 1", "3.21"], ["b", "Entrevistas, grupo 2", "30"], ["w", "Peso, grupo 2", "22.5"]], hace: ({ a, v, b, w }) => {
     if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
@@ -274,8 +283,10 @@ export const CUENTAS: Record<string, Cuenta> = {
   } },
   poder: { campos: [["d", "Efecto por detectar", "3"], ["s", "Desviación, S", "9"], ["n", "Casos por grupo", "40"], ["f", "Efecto de diseño", "1"]], hace: ({ d, s, n, f }) => {
     if (!(n > 1 && s > 0 && f > 0)) return "Los casos, la desviación y el efecto de diseño deben ser mayores que cero.";
-    const e = s * Math.sqrt((2 * f) / n), k = Math.abs(d) / e;
-    return { valor: `${fijo(100 * (Phi(k - Z) + Phi(-k - Z)), 0)} %`, dice: `Es el poder, con 5 % de significancia. El error estándar de la diferencia es ${num(e)}, y solo resultan significativas las diferencias mayores que ${num(Z * e)}. Para llegar a 80 % harían falta ${d ? Math.ceil((2 * f * (Z + Z80) ** 2 * s * s) / (d * d)) : "infinitos"} casos por grupo.` };
+    const e = s * Math.sqrt((2 * f) / n), t = critico(2 * n - 2);
+    let m = Math.max(2, Math.ceil((2 * f * (Z + Z80) ** 2 * s * s) / (d * d))); // la fórmula para grupos grandes; con pocos casos hacen falta algunos más
+    while (m < 300 && poderDe(Math.abs(d) / (s * Math.sqrt((2 * f) / m)), 2 * m - 2) < 0.8) m++;
+    return { valor: `${fijo(100 * poderDe(Math.abs(d) / e, 2 * n - 2), 0)} %`, dice: `Es el poder, con 5 % de significancia. El error estándar de la diferencia es ${num(e)}, y solo resultan significativas las diferencias mayores que ${num(t * e)}. Para llegar a 80 % harían falta ${d ? m : "infinitos"} casos por grupo.${f > 1 ? PORGRUPOS : ""}` };
   } },
   tamano: { campos: [["a", "Grupo 1, en %", "40"], ["b", "Grupo 2, en %", "45"], ["w", "Poder, en %", "80"], ["f", "Efecto de diseño", "1.5"], ["r", "Tasa de respuesta, en %", "70"]], hace: ({ a, b, w, f, r }) => {
     if (!(a > 0 && a < 100 && b > 0 && b < 100 && w > 0 && w < 100 && r > 0 && r <= 100 && f > 0)) return "Los porcentajes van entre 0 y 100, y el efecto de diseño es mayor que cero.";
@@ -284,9 +295,9 @@ export const CUENTAS: Record<string, Cuenta> = {
     return { valor: String(n), dice: `entrevistas por grupo, ${2 * n} en total. Con esa tasa de respuesta hay que sortear ${Math.ceil((200 * n) / r - 1e-9)} casas.` };
   } },
   emd: { campos: [["s", "Desviación, S", "9.02"], ["n", "Personas en total", "900"], ["p", "Con programa, en %", "50"], ["f", "Efecto de diseño", "1"], ["c", "Participación, en %", "100"]], hace: ({ s, n, p, f, c }) => {
-    if (!(s > 0 && n > 1 && f > 0 && p > 0 && p < 100 && c > 0 && c <= 100)) return "Revisa los valores: los porcentajes van entre 0 y 100 y lo demás debe ser mayor que cero.";
-    const e = (Z + Z80) * s * Math.sqrt(f / ((p / 100) * (1 - p / 100) * n));
-    return { valor: num(e), dice: `Es el menor efecto de ofrecer el programa que se detecta con 80 % de poder.${c < 100 ? ` Entre quienes participan equivale a ${num((100 * e) / c)}.` : ""}` };
+    if (!(s > 0 && n > 2 && f > 0 && p > 0 && p < 100 && c > 0 && c <= 100)) return "Revisa los valores: los porcentajes van entre 0 y 100 y lo demás debe ser mayor que cero.";
+    const { t, a } = ajuste(n - 2), e = (t + a * Z80) * s * Math.sqrt(f / ((p / 100) * (1 - p / 100) * n));
+    return { valor: num(e), dice: `Es el menor efecto de ofrecer el programa que se detecta con 80 % de poder.${c < 100 ? ` Entre quienes participan equivale a ${num((100 * e) / c)}.` : ""}${f > 1 ? PORGRUPOS : ""}` };
   } },
   ji: { campos: [["a", "Grupo 1, sí", "120"], ["b", "Grupo 1, no", "80"], ["c", "Grupo 2, sí", "100"], ["d", "Grupo 2, no", "100"]], hace: ({ a, b, c, d }) => {
     if (Math.min(a, b, c, d) < 0 || !((a + b) * (c + d) * (a + c) * (b + d) > 0)) return "Cada fila y cada columna necesita al menos un caso.";
