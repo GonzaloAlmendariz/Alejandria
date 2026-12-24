@@ -5,3 +5,14 @@
 .consulta .vista h1{font:var(--t-h2);margin-bottom:16px}
 .consulta .vista{width:auto;padding:24px 32px}.consulta .vista .leer{max-width:none}.consulta .acciones{margin-top:16px}.consulta .acciones .fila{margin:0!important}
 body:has(.consulta){padding-bottom:0}
+/* Corrección desde la última visita (src/pantallas/Corregida.tsx). */
+.corregida{border-top:3px solid var(--tinta);border-bottom:1px solid var(--linea);padding:12px 0 16px;margin-bottom:24px}
+.corregida h2{font:500 20px/28px var(--lectura);margin:0}
+.corregida .fila{margin-top:12px}
+.corregida.leida{justify-content:space-between;align-items:center}.corregida.leida p{margin:0}
+.corregida dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;margin:12px 0 0}
+.corregida dl+dl{border-top:1px solid var(--linea);padding-top:12px}
+.corregida dt{font:var(--t-nota);line-height:26px;color:var(--tinta-2)}
+.corregida dd{margin:0;font:400 17px/26px var(--lectura)}
+.fic:not(.sola)>.txt>.corregida{grid-row:2;margin-bottom:28px}
+@media print{.corregida{display:none}}
