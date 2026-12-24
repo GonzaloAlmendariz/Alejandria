@@ -1,6 +1,7 @@
 /* Índice: filtro, listas de fichas, letras, símbolos y secciones de Lohr (src/pantallas/ListasIndice.tsx). */
 .indice h1+.etiqueta{margin-top:24px}.indice .campo{display:block;margin-top:8px;max-width:592px}
 .listas{margin-top:16px}.cuenta{margin-left:8px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+#lista-indice>.sin-nada{margin-top:24px}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* La tira queda bajo la cabecera y lleva a cada grupo. */
 .tira{position:sticky;top:68px;z-index:5;display:flex;flex-wrap:wrap;margin-top:12px;background:var(--papel);border-bottom:1px solid var(--linea)}

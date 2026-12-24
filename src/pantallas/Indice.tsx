@@ -15,7 +15,7 @@ type Lista = (typeof LISTAS)[number][0];
 const filtra = creaFiltro(fichas);
 /** Se arma la primera vez que hace falta: solo si ninguna ficha tiene todas las palabras. */
 let busca: ReturnType<typeof creaBuscador> | undefined;
-const parecidas = (q: string) => (busca ??= creaBuscador(fichas))(q).slice(0, 7).map((id) => ({ id, motivo: "" }));
+const parecidas = (q: string) => (busca ??= creaBuscador(fichas))(q).hallazgos.slice(0, 7);
 
 export function Indice() {
   const [ver, pon] = useRecuerdo<Lista>("orden", "capitulos", true), [filtro, ponFiltro] = useRecuerdo("filtro", ""), q = useDeferredValue(filtro).trim();
