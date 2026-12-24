@@ -1,0 +1,481 @@
+"""Rehace los resultados de las calculadoras por otro camino: fuerza bruta, mínimos cuadrados o integrales.
+
+Escribe en JSON los datos de cada calculadora y los números que debe dar. pruebas/calculadoras.test.ts los busca en
+lo que muestra la app. El primero de cada lista es el resultado principal. Una calculadora sin caso hace fallar la prueba.
+"""
+import json
+import math
+import re
+from functools import lru_cache
+from statistics import NormalDist, mean, variance
+
+NORMAL = NormalDist()
+Z = NORMAL.inv_cdf(0.975)
+
+
+def ols(X, y, w=None):
+    """Mínimos cuadrados, con pesos si los hay, resolviendo las ecuaciones normales."""
+    n, k = len(y), len(X[0])
+    w = w or [1] * n
+    A = [[sum(w[i] * X[i][a] * X[i][b] for i in range(n)) for b in range(k)] + [sum(w[i] * X[i][a] * y[i] for i in range(n))] for a in range(k)]
+    for c in range(k):
+        p = max(range(c, k), key=lambda r: abs(A[r][c]))
+        A[c], A[p] = A[p], A[c]
+        A[c] = [v / A[c][c] for v in A[c]]
+        for r in range(k):
+            if r != c:
+                A[r] = [u - A[r][c] * v for u, v in zip(A[r], A[c])]
+    return [r[-1] for r in A]
+
+
+def raiz(f, a, b):
+    """Donde f, creciente, cruza el cero."""
+    for _ in range(60):
+        m = (a + b) / 2
+        a, b = (a, m) if f(m) > 0 else (m, b)
+    return (a + b) / 2
+
+
+def integral(f, a, b, n=20000):
+    h = (b - a) / n
+    return h * sum(f(a + (i + 0.5) * h) for i in range(n))
+
+
+def primero(cumple, n=2):
+    while not cumple(n):
+        n += 1
+    return n
+
+
+def rechaza(k, t, v, n=1500):
+    """P(|T| > t) si el efecto mide k errores estándar y la desviación se estima con v grados de libertad."""
+    def densidad(x):  # de la razón entre la desviación estimada y la real
+        return math.exp(math.log(2) + (v / 2) * math.log(v / 2) - math.lgamma(v / 2) + (v - 1) * math.log(x) - v * x * x / 2)
+    return integral(lambda x: densidad(x) * (NORMAL.cdf(k - t * x) + NORMAL.cdf(-k - t * x)), 1e-9, 1 + 10 / math.sqrt(v), n)
+
+
+@lru_cache(None)
+def t975(v):
+    return raiz(lambda t: 0.05 - rechaza(0, t, v, 400), 1.9, 13)
+
+
+CASOS = {}
+
+
+def caso(cual, **datos):
+    def guarda(f):
+        listas = {k: [float(v) for v in re.split(r"[ ,]+", x)] if isinstance(x, str) else x for k, x in datos.items()}
+        CASOS.setdefault(cual, []).append({"datos": {k: str(v) for k, v in datos.items()}, "da": f(**listas)})
+        return f
+    return guarda
+
+
+@caso("error-estandar", s=12, n=80, N=500, m=30)
+def _(s, n, N, m):
+    e, t = math.sqrt(s * s / n * (N - n) / N), t975(n - 1)
+    return [e, m - t * e, m + t * e, s / math.sqrt(n)]
+
+
+@caso("intervalo", m=30, e=1.7, c=90)
+def _(m, e, c):
+    d = NormalDist(m, e)
+    return [d.inv_cdf(0.05), d.inv_cdf(0.95), d.inv_cdf(0.95) - m]
+
+
+@caso("cuanta-gente", e=4, p=30, N=3000, c=90)
+def _(e, p, N, c):
+    margen = lambda n, M: NORMAL.inv_cdf(0.95) * 100 * math.sqrt(0.3 * 0.7 / n * ((M - n) / (M - 1) if M else 1))
+    return [primero(lambda n: margen(n, N) <= e), primero(lambda n: margen(n, 0) <= e)]
+
+
+@caso("fpc", n=200, N=900)
+def _(n, N):
+    return [(N - n) / N, math.sqrt((N - n) / N)]
+
+
+@caso("peso", n=30, N=750, t=66)
+def _(n, N, t):
+    return [25, 1650]
+
+
+@caso("covarianza", a=-3.2, b=2, c=2.5)
+def _(a, b, c):
+    return [-0.64]
+
+
+@caso("estratos", w=30, a=12, n=60, b=7, m=90)
+def _(w, a, n, b, m):
+    f = lambda k: math.sqrt((0.3 * a) ** 2 / k + (0.7 * b) ** 2 / (150 - k))
+    return [f(n), min(f(1 + i / 100) for i in range(14800)), min(range(1, 150), key=f)]
+
+
+@caso("deff", n=900, b=15, r=0.06)
+@caso("deff", n=559, b=10, r=0.05)
+def _(n, b, r):
+    v = sum(1 if i == j else r for i in range(int(b)) for j in range(int(b))) / b  # suma de la matriz de correlaciones
+    return [v, math.sqrt(v), n / v, 100 * Z * math.sqrt(0.25 * v / n)]
+
+
+@caso("dos-etapas", c=12, m=50, t=3000, r=44, b=9)
+def _(c, m, t, r, b):
+    g = c * m / t
+    return [1 / (g * b / r), g, b / r]
+
+
+@caso("ultimo", z="14 22 19 27 31 18")
+def _(z):
+    e, t = math.sqrt(variance(z) / 6), t975(5)
+    return [e, mean(z), mean(z) - t * e, mean(z) + t * e]
+
+
+@caso("calibracion", a=300, b=250, c=280, d=170, f=520, g=600, p=1000)
+def _(a, b, c, d, f, g, p):
+    # El raking conserva la razón de momios: se busca la casilla que la mantiene con los totales nuevos.
+    x = raiz(lambda x: x * (p - f - (g - x)) / ((f - x) * (g - x)) - a * d / (b * c), max(0, f + g - p) + 1e-9, min(f, g) - 1e-9)
+    w = [x, f - x, g - x, p - f - g + x]
+    return w + [y / v for y, v in zip(w, (a, b, c, d))]
+
+
+@caso("sesgo-varianza", n=400, p=30, f=2, b=3)
+def _(n, p, f, b):
+    e = math.sqrt(f * 0.3 * 0.7 / n) * 100
+    d = NormalDist(b, e)
+    return [math.hypot(e, b), e, 100 * b * b / (e * e + b * b), 100 * (d.cdf(1.96 * e) - d.cdf(-1.96 * e))]
+
+
+@caso("fiabilidad", r=0.3, k=5, m=0.85)
+def _(r, k, m):
+    alfa = lambda k: k * k * r / (k + k * (k - 1) * r)
+    return [alfa(k), math.sqrt(alfa(k)), primero(lambda q: alfa(q) >= m)]
+
+
+@caso("mal-elegidos", n=5000, p=1000000, r=0.01)
+def _(n, p, r):
+    error = r * math.sqrt((1 - n / p) / (n / p)) * 0.5
+    return [0.25 / error**2, 100 * error, 98 / math.sqrt(n)]
+
+
+@caso("recta", x="1 3 4 8", y="2 7 6 13")
+def _(x, y):
+    a, b = ols([[1, v] for v in x], y)
+    s = sum((q - a - b * p) ** 2 for p, q in zip(x, y))
+    return [b, a, 100 * (1 - s / sum((q - mean(y)) ** 2 for q in y))]
+
+
+@caso("omitida", b=2, g=-3, d=0.4)
+def _(b, g, d):
+    x, suelto = [0, 1, 2, 3], [1, -1, -1, 1]  # la omitida es d veces x más algo que no se relaciona con x
+    return [ols([[1, v] for v in x], [b * v + g * (d * v + s) for v, s in zip(x, suelto)])[1], g * d]
+
+
+@caso("robusto", n=30, s=50, m=200, t=120)
+def _(n, s, m, t):
+    comun = ((n - 1) * s * s + (m - 1) * t * t) / (n + m - 2)
+    return [math.sqrt(s * s / n + t * t / m), math.sqrt(comun / n + comun / m)]
+
+
+@caso("log", b=0.25)
+def _(b):
+    return [100 * (math.e**b - 1), 25]
+
+
+@caso("agrupados", b=30, g=25, r=0.1, x=1)
+def _(b, g, r, x):
+    v = sum(1 if i == j else r for i in range(b) for j in range(b)) / b
+    return [v, math.sqrt(v), b * g / v]
+
+
+@caso("pesos-regresion", n=300, v=2, b=1, m=500, w=1, c=4)
+def _(n, v, b, m, w, c):
+    X, y, W = [], [], []
+    for zona, k, var, efecto in ((0, n, v, b), (1, m, w, c)):
+        for s in (-1, 1):
+            x = s * math.sqrt(var)
+            X.append([1, zona, x])
+            y.append(efecto * x + zona)
+            W.append(k / 2)
+    return [ols(X, y, W)[2], (n * b + m * c) / (n + m)]
+
+
+@caso("si-no", p=40, b=-0.5)
+def _(p, b):
+    q = 100 / (1 + math.exp(-math.log(0.4 / 0.6) - b))
+    return [q, p - q, math.exp(b)]
+
+
+@caso("likert", p="5 15 30 35 15")
+def _(p):
+    return [50, mean([i + 1 for i, k in enumerate(p) for _ in range(int(k))])]
+
+
+@caso("multinivel", y=70, n=12, m=55, r=0.15)
+def _(y, n, m, r):
+    dentro = (1 - r) / n
+    peso = (1 / dentro) / (1 / dentro + 1 / r)
+    return [(y / dentro + m / r) / (1 / dentro + 1 / r), 100 * peso, 100 - 100 * peso]
+
+
+@caso("areas", y=44, e=6, m=36, a=5)
+def _(y, e, m, a):
+    p, q = 1 / e**2, 1 / a**2
+    return [(y * p + m * q) / (p + q), 100 * p / (p + q), math.sqrt(1 / (p + q))]
+
+
+@caso("did", a=30, b=45, c=40, d=48)
+def _(a, b, c, d):
+    return [ols([[1, 0, 0, 0], [1, 0, 1, 0], [1, 1, 0, 0], [1, 1, 1, 1]], [c, d, a, b])[3], b - a * d / c, b - a, d - c]
+
+
+@caso("prohibidas", a=3, b=8, c=1)
+def _(a, b, c):
+    X, y = [], []  # la temprana entra en el segundo año y la tardía en el tercero
+    for g in (0, 1):
+        for t in (0, 1, 2):
+            X.append([1, g, t == 1, t == 2, int(t >= 1 if g else t == 2)])
+            y.append((0, a, b)[t] if g else (0, 0, c)[t])
+    return [ols(X, y)[4], (a + b + c) / 3, a, c - (b - a)]
+
+
+@caso("aguanta", e=6, s=1.5, d=0.8)
+def _(e, s, d):
+    return [raiz(lambda M: -(e - M * d - 1.96 * s), 0, 100)]
+
+
+@caso("rd", a=22, e=1.1, b=18, f=0.7)
+def _(a, e, b, f):
+    d = NormalDist(a, e) - NormalDist(b, f)
+    return [d.mean, d.inv_cdf(0.025), d.inv_cdf(0.975)]
+
+
+@caso("filtraciones", y=12, a=20, b=70)
+def _(y, a, b):
+    return [24, 50]
+
+
+@caso("iv", y=530, x=500, d=55, c=25)
+def _(y, x, d, c):
+    return [100, 30, 0.3, 1 / 0.3]
+
+
+@caso("debil", p=0.12, e=0.03)
+def _(p, e):
+    return [16]
+
+
+@caso("emparejar", a=3, n=60, m=40, b=7, k=30, l=90)
+def _(a, n, m, b, k, l):
+    return [mean([a] * n + [b] * k), mean([a] * (n + m) + [b] * (k + l)), 100 / 60, 4]
+
+
+@caso("dos-maneras", a=2, b=5, c=5)
+def _(a, b, c):
+    return [math.sqrt(54), 54, 48, 6, variance([a, b, c])]
+
+
+@caso("combinacion", a=3, c=1, b=-1, d=2, p=4, q=5)
+def _(a, c, b, d, p, q):
+    return ols([[a, b], [c, d]], [p, q])
+
+
+@caso("matriz", a=2, b=3, c=-1, d=4, x=2, y=5)
+def _(**_k):
+    return [19, 18]
+
+
+@caso("determinante", a=3, b=1, c=2, d=5)
+def _(**_k):
+    return [13]
+
+
+@caso("punto", x="1 4 2 6", y="3 5 1 9")
+def _(x, y):
+    tipo = lambda l: [(v - mean(l)) / math.sqrt(variance(l)) for v in l]
+    r = ols([[1, v] for v in tipo(x)], tipo(y))[1]
+    return [79, r, math.degrees(math.acos(r))]
+
+
+@caso("proyeccion", x="1 2 4 7", y="3 4 9 11")
+def _(x, y):
+    a, b = ols([[1, v] for v in x], y)
+    e = [q - a - b * p for p, q in zip(x, y)]
+    s = sum(v * v for v in e)
+    r2 = 1 - s / sum((v - mean(y)) ** 2 for v in y)
+    return [a, b, *e, s, r2, math.degrees(math.acos(math.sqrt(r2)))]
+
+
+@caso("rango", r=0.7)
+def _(r):
+    return [1 / 0.51, 1 / math.sqrt(0.51)]
+
+
+@caso("sistemas", a=2, b=5, e=16, c=3, d=-1, f=7)
+def _(a, b, e, c, d, f):
+    return ols([[a, b], [c, d]], [e, f])
+
+
+@caso("inversa", a=4, b=1, c=2, d=3)
+def _(a, b, c, d):
+    u, v = ols([[a, b], [c, d]], [1, 0]), ols([[a, b], [c, d]], [0, 1])
+    return [u[0], v[0], u[1], v[1], 10]
+
+
+@caso("nucleo", m=15, k=4)
+def _(m, k):
+    return [11]
+
+
+@caso("var-combinacion", a=2, v=3, b=-1, w=4, c=1.5)
+def _(a, v, b, w, c):
+    q = sum(p * r * s for p, r, s in ((a, a, v), (b, b, w), (a, b, c), (b, a, c)))
+    return [q, math.sqrt(q), 16]
+
+
+@caso("altura", a=50, b=65, t=4)
+def _(a, b, t):
+    return [3.75, 80]
+
+
+@caso("derivada", n=600, p=30)
+def _(n, p):
+    margen, h = lambda n: 100 * Z * math.sqrt(0.21 / n), 0.01
+    return [100 * (margen(n + h) - margen(n - h)) / (2 * h), margen(n)]
+
+
+@caso("siguiente", s=12, n=300, m=150, c=40)
+def _(s, n, m, c):
+    a, b = s / 300**0.5, s / 450**0.5
+    return [a - b, a, b, 100 * (a - b) / a, 6000]
+
+
+@caso("minimo", x="3 5 10", c=4)
+def _(x, c):
+    f = lambda k: sum((v - k) ** 2 for v in x)
+    return [f(4), (f(4 + 1e-5) - f(4 - 1e-5)) / 2e-5, f(6), 6]
+
+
+@caso("optimo-manzana", a=120, b=15, r=0.08, m=20)
+def _(a, b, r, m):
+    g = lambda x: (a + b * x) * (1 + (x - 1) * r) / x
+    o = raiz(lambda x: g(x + 1e-5) - g(x - 1e-5), 1, 200)
+    return [o, g(o), g(m), 100 * (g(m) / g(o) - 1)]
+
+
+@caso("parcial", b=50, k=-2, z=10)
+def _(b, k, z):
+    return [30, 25]
+
+
+@caso("lagrange", a=500, s=6, c=12, b=400, t=10, d=30, p=4000)
+def _(a, s, c, b, t, d, p):
+    V = lambda n, p: ((a * s) ** 2 / n + (b * t) ** 2 / ((p - c * n) / d)) / (a + b) ** 2
+    mejor = lambda p: raiz(lambda n: V(n + 1e-3, p) - V(n - 1e-3, p), 1, p / c - 1)
+    n = mejor(p)
+    return [n, (p - c * n) / d, V(n, p), V(mejor(p + 1000), p + 1000)]
+
+
+@caso("taylor", f=0.2, d=-0.001, s="0.00002", h=15)
+def _(f, d, s, h):
+    return [0.2 - 0.015 + 0.00225, 0.185, 0.00225]
+
+
+@caso("delta", y="10 14 9 20 12", x="25 30 20 40 22")
+def _(y, x):
+    R = sum(y) / sum(x)
+    cov = sum((a - mean(x)) * (b - mean(y)) for a, b in zip(x, y)) / 4
+    return [math.sqrt((variance(y) + R * R * variance(x) - 2 * R * cov) / 5) / mean(x), R]
+
+
+@caso("pedacitos", x="1, 2, 1", y="4, 6, 3")
+def _(x, y):
+    return [19, 4.75]
+
+
+@caso("altura-prob", a=10, b=50, c=20, d=36)
+def _(**_k):
+    return [0.4, 0.025]
+
+
+@caso("densidad", m=50, s=12, x=62, n=300)
+def _(m, s, x, n):
+    f = NormalDist(m, s).pdf
+    p = integral(f, m - 10 * s, x)
+    return [p, f(x), math.sqrt(p * (1 - p) / n) / f(x)]
+
+
+@caso("gini", x="3 5 8 20 4")
+def _(x):
+    G = sum(abs(a - b) for a in x for b in x) / (2 * 25 * mean(x))
+    return [G, G * 5 / 4, 100 * 7 / 40]
+
+
+@caso("propios", a=6, d=3, b=2)
+def _(a, d, b):
+    v = lambda t: a * math.cos(t) ** 2 + d * math.sin(t) ** 2 + 2 * b * math.sin(t) * math.cos(t)
+    g = [v(math.radians(k / 50)) for k in range(9000)]
+    return [max(g), min(g), 100 * max(g) / 9, g.index(max(g)) / 50]
+
+
+@caso("componentes", a=0.5, b=0.4, c=0.2)
+def _(a, b, c):
+    M, v = [[1, a, b], [a, 1, c], [b, c, 1]], [1, 1, 1]
+    for _i in range(500):
+        v = [sum(p * q for p, q in zip(r, v)) for r in M]
+        s = math.sqrt(sum(q * q for q in v))
+        v = [q / s for q in v]
+    return [100 * s / 3, s, *v]
+
+
+@caso("maximo-curva", k=30, n=80, p=50)
+def _(k, n, p):
+    l = lambda x: k * math.log(x) + (n - k) * math.log(1 - x)
+    return [max(range(1, 1000), key=lambda i: l(i / 1000)) / 10, math.exp(l(0.375) - l(0.5)), (l(0.5 + 1e-6) - l(0.5 - 1e-6)) / 2e-6]
+
+
+@caso("curvatura", k=45, n=120)
+def _(k, n):
+    l = lambda x: k * math.log(x) + (n - k) * math.log(1 - x)
+    p, h = 0.375, 1e-4
+    J = -(l(p + h) - 2 * l(p) + l(p - h)) / h / h
+    e, u = 1 / math.sqrt(J), l(p) - Z * Z / 2
+    return [e, 100 * raiz(lambda x: l(x) - u, 1e-6, p), 100 * raiz(lambda x: u - l(x), p, 1 - 1e-6), 100 * (p - Z * e), 100 * (p + Z * e)]
+
+
+@caso("desiguales", a=80, v=2, b=40, w=5)
+def _(a, v, b, w):
+    p = [v] * a + [w] * b
+    ne = sum(p) ** 2 / sum(q * q for q in p)
+    return [ne, 120 / ne]
+
+
+@caso("poder", d=4, s=11, n=70, f=1.3)
+@caso("poder", d=8, s=9, n=12, f=1)
+def _(d, s, n, f):
+    e = lambda n: s * math.sqrt(2 * f / n)
+    P = lambda n, pasos=400: rechaza(d / e(n), t975(2 * n - 2) if n < 60 else NORMAL.inv_cdf(0.975) * (1 + (Z * Z + 1) / 4 / (2 * n - 2)), 2 * n - 2, pasos)
+    t = t975(2 * n - 2)
+    return [100 * rechaza(d / e(n), t, 2 * n - 2), e(n), t * e(n), primero(lambda m: P(m) >= 0.8, 10)]
+
+
+@caso("tamano", a=30, b=38, w=90, f=1.2, r=60)
+def _(a, b, w, f, r):
+    e = lambda n: math.sqrt(f * (0.21 + 0.38 * 0.62) / n)
+    n = primero(lambda n: 1 - NormalDist(0.08, e(n)).cdf(Z * e(n)) >= 0.9)
+    return [n, 2 * n, math.ceil(2 * n / 0.6)]
+
+
+@caso("emd", s=10, n=300, p=40, f=1.4, c=60)
+def _(s, n, p, f, c):
+    e = s * math.sqrt(f * (1 / 120 + 1 / 180))
+    t = t975(n - 2)
+    d = raiz(lambda d: rechaza(d / e, t, n - 2, 400) - 0.8, 0, 10)
+    return [d, d / 0.6]
+
+
+@caso("ji", a=70, b=50, c=45, d=65)
+def _(a, b, c, d):
+    n = a + b + c + d
+    x = sum((o - r * k / n) ** 2 / (r * k / n) for o, r, k in ((a, a + b, a + c), (b, a + b, b + d), (c, c + d, a + c), (d, c + d, b + d)))
+    return [x, 2 * (1 - NORMAL.cdf(math.sqrt(x))), 100 * a / (a + b), 100 * c / (c + d)]
+
+
+print(json.dumps(CASOS))

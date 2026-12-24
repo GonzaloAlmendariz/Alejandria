@@ -12,14 +12,14 @@ formula: |
 figura: pedacitos
 calculadora: pedacitos
 apuesta:
-  p: "Un equipo empieza lento, llega a 12 encuestas por hora a media jornada y termina lento. ¿Cómo sabes cuántas hizo en 4 horas?"
+  p: "Un equipo empieza lento, llega a 12 entrevistas por hora a media jornada y termina lento. ¿Cómo sabes cuántas hizo en 4 horas?"
   o: ["Sumando ritmo por tiempo, en tramos cortos", "Multiplicando 12 por 4", "Con el ritmo del final"]
   x: "Cada tramo tiene su ritmo. Con 12 por 4 dirías 48 y fueron 32."
 confunde:
   - [altura, "**\"Con tramos muy finos, la suma ya es exacta.\"** Es falso en general. Se acerca al valor exacto, y la cota del error baja a la mitad al duplicar los tramos. La otra ficha pasa de cuánto hay a qué tan rápido cambia. Esta, de la velocidad a cuánto se juntó."]
 ---
 ## Notación
-- $f(x)$ | **El ritmo o la altura** en cada punto. | encuestas por hora
+- $f(x)$ | **El ritmo o la altura** en cada punto. | entrevistas por hora
 - $a,\ b$ | **Dónde empieza y dónde termina.** | 0 y 4 horas
 - $n$ | **En cuántos tramos** cortas. | 8
 - $\Delta x$ | **El ancho de un tramo,** $(b-a)/n$. | media hora
@@ -32,7 +32,7 @@ Corta la jornada en $n$ tramos iguales. Toma el ritmo al comienzo de cada uno, m
 :::anota
 $$S_n=\n{1}{\sum_{i=1}^n}\n{2}{f(x_{i-1})}\,\n{3}{\Delta x}$$
 1 abajo | suma, del primer tramo al último
-2 arriba | encuestas por hora al empezar el tramo
+2 arriba | entrevistas por hora al empezar el tramo
 3 abajo | cuánto dura: media hora
 lee | cada tramo aporta su ritmo por su duración, y los sumas todos.
 :::
@@ -42,7 +42,7 @@ $$\int_a^bf(x)\,dx=\n{1}{\lim_{n\to\infty}}\n{2}{S_n}$$
 1 abajo | corta en más y más tramos, sin parar
 2 arriba | la suma con $n$ tramos
 :::
-Se lee "integral de $a$ a $b$ de efe de equis". Sus unidades son las de $f$ por las de $x$: encuestas por hora, por horas, son encuestas.
+Se lee "integral de $a$ a $b$ de efe de equis". Sus unidades son las de $f$ por las de $x$: entrevistas por hora, por horas, son entrevistas.
 
 Aquí se supone que $f$ tiene derivada y que esa derivada no pasa de un número $M$. Alcanza con mucho menos, pero la prueba es más larga.
 
@@ -106,7 +106,7 @@ $$F(4)-F(0)=\n{1}{96}-\n{2}{64}-\n{3}{0}=32$$
 En cada $S_n$, una suma de $uf+vg$ se separa en dos sumas con $u$ y $v$ afuera. Lo mismo pasa con el número al que se acercan. **Queda probado (c).**
 
 ## Un ejemplo resuelto
-Un equipo encuesta 4 horas. Su ritmo es $f(x)=12x-3x^2$ encuestas por hora: empieza en 0, llega a 12 en la hora 2 y vuelve a 0.
+Un equipo entrevista 4 horas. Su ritmo es $f(x)=12x-3x^2$ entrevistas por hora: empieza en 0, llega a 12 en la hora 2 y vuelve a 0.
 
 **Con 4 tramos de una hora,** mirando el ritmo al empezar cada uno: $0+9+12+9=30$.
 
@@ -164,7 +164,7 @@ $0+1+4$.
 Los tramos miden 1 y empiezan en 0, 1 y 2. Sus alturas son 0, 1 y 4, que suman 5. El valor real, 9, queda entre 5 y 14.
 :::
 ### Primeras dos horas
-En el ejemplo, ¿cuántas encuestas se hicieron en las primeras dos horas?
+En el ejemplo, ¿cuántas entrevistas se hicieron en las primeras dos horas?
 :::respuesta 16
 Correcto. La mitad: el ritmo es simétrico.
 :::

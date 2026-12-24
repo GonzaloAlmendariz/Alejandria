@@ -1,7 +1,7 @@
 ---
 en: cumulative distribution function, quantile
 simbolos: ["F(x)", "F⁻¹(p)", "q_p"]
-alias: [función acumulada, distribución acumulada, cdf, función de distribución, percentil, cuantil, mediana de una densidad, error estándar de la mediana, exponencial, distribución exponencial, simular con uniformes]
+alias: [función acumulada, distribución acumulada, cdf, función de distribución, percentil, cuantil, mediana de una densidad, error estándar de la mediana, exponencial, distribución exponencial, simular con uniformes, rango intercuartil]
 preguntas: ["¿Qué es la función acumulada?", "¿Cómo se pasa de una densidad a un percentil?"]
 respuesta: "La acumulada dice qué parte queda por debajo de cada valor. Su pendiente es la densidad, y leída al revés da los percentiles."
 formula: |

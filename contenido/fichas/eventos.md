@@ -1,7 +1,7 @@
 ---
 en: event study, dynamic effects
 simbolos: ["θₖ", k]
-alias: [estudio de eventos, event study, efectos dinámicos, dynamic effects, leads and lags, adelantos y rezagos, gráfico de eventos, período de referencia, tiempo relativo, coeficientes previos]
+alias: [estudio de eventos, event study, efectos dinámicos, dynamic effects, leads and lags, adelantos y rezagos, gráfico de eventos, período de referencia, tiempo relativo, coeficientes previos, cohorte]
 preguntas: ["¿Cómo leo un gráfico de estudio de eventos?", "¿El efecto aparece desde el inicio o crece?"]
 respuesta: "Repite la doble resta para cada período contra el justo anterior al programa. Antes debería dar cero y después muestra cómo crece el efecto."
 formula: |

@@ -116,7 +116,7 @@ En $\hat p=k/n$ queda $\dfrac n{\hat p}+\dfrac n{1-\hat p}=\dfrac n{\hat p(1-\ha
 :::cuenta 60 de 100
 :::anota
 $$J=\frac{\n{1}{100}}{\n{2}{0.6\cdot0.4}}=416.7$$
-1 arriba | las encuestas
+1 arriba | las entrevistas
 2 abajo | parte de síes por parte de noes
 :::
 La raíz es 20.4, y el error estándar, $1/20.4=0.049$.

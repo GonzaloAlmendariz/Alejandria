@@ -1,7 +1,7 @@
 ---
 en: heteroskedasticity-robust standard error, sandwich estimator
 simbolos: [HC, "σᵢ²"]
-alias: [error robusto, errores robustos, robust, heterocedasticidad, heteroskedasticity, homocedasticidad, huber white, eicker white, sándwich, hc1, hc2, hc3, vce robust, estimatr, lm_robust]
+alias: [error robusto, errores robustos, robust, heterocedasticidad, heteroskedasticity, homocedasticidad, huber white, eicker white, sándwich, hc1, hc2, hc3, vce robust, estimatr, lm_robust, varianza del error]
 preguntas: ["¿Cuándo uso errores robustos?", "¿Qué pasa si un grupo es más disperso que otro?"]
 respuesta: "La fórmula común supone que todos se dispersan igual alrededor de la recta. La robusta usa la dispersión que ve en cada caso."
 formula: |

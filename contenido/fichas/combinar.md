@@ -13,7 +13,7 @@ formula: |
   lee | la predicción para todos, corregida por lo que falló en la muestra sorteada.
 figura: combinar
 apuesta:
-  p: "Tienes 400 encuestas sorteadas y 10 000 de un panel voluntario con un sesgo que desconoces. ¿Conviene juntarlas en una sola base y promediar todo?"
+  p: "Tienes 400 entrevistas sorteadas y 10 000 de un panel voluntario con un sesgo que desconoces. ¿Conviene juntarlas en una sola base y promediar todo?"
   o: ["No, el panel dominaría y traería su sesgo", "Sí, siempre es mejor tener más datos", "No, el panel no sirve para nada"]
   x: "En la mezcla, 96 de cada 100 datos serían del panel. Sirve de otra manera: para predecir, o con un peso mucho menor."
 confunde:
@@ -151,7 +151,7 @@ $$\frac{\n{1}{80}}{\sqrt{400}}=4.0\qquad\frac{\n{2}{48}}{\sqrt{400}}=2.4$$
 2 arriba | lo que se diferencian los errores de la regla
 :::
 
-Es como si tuvieras 1111 encuestas sorteadas en vez de 400.
+Es como si tuvieras 1111 entrevistas sorteadas en vez de 400.
 
 ## Problemas
 ### Peso del panel

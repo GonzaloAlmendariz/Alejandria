@@ -1,6 +1,6 @@
 import { azar, combina, fijo, media, num, S2, sortea, suma, type Azar } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, EE, GASTO, manzana, MU, TODOS } from "./ciudad3d";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, montana, real, rec, svg, txt, type Figura } from "./kit";
+import { apunta, boton, C, casos, circ, dice, el, elige, fila, filete, lin, mando, montana, NOMBRE, real, rec, svg, txt, type Figura } from "./kit";
 
 const LETRAS = "ABCD", CASAS = [2, 4, 6, 8], pct = (v: number) => `${Math.round(v * 100)} %`;
 const frac = (v: number) => ({ 0: "0", 0.25: "1/4", 0.5: "1/2", 1: "1" } as Record<string, string>)[v] ?? (Math.abs(v - 1 / 3) < 1e-6 ? "1/3" : Math.abs(v - 2 / 3) < 1e-6 ? "2/3" : num(v));
@@ -73,7 +73,7 @@ export const estratosCiudad: Figura = (c) => {
   const r0 = azar(4), azarG = sortea(TODOS, 900, r0), GR: Record<string, number[][]> = { distrito: DISTRITOS, azar: [0, 1, 2, 3].map((i) => azarG.slice(i * 225, i * 225 + 225)) };
   elige(c.raiz, [["distrito", "Estratos: los distritos"], ["azar", "Estratos armados al azar"]], que, (v) => { que = v; pinta(); });
   const ciudad = ciudad3d(c, "La Ciudad con 25 hogares elegidos en cada estrato."), s = svg(c.raiz, "Montaña de promedios con muestra simple y con estratos"), nota = dice(c.raiz);
-  boton(fila(c.raiz), "Otra muestra", () => { sem++; pinta(); }, true);
+  boton(fila(c.raiz), NOMBRE.otraMuestra, () => { sem++; pinta(); }, true);
   const pinta = () => {
     const g = GR[que], r = azar(sem * 13);
     ciudad.pon(g.flatMap((h) => sortea(h, 25, r)));
@@ -109,8 +109,9 @@ export const reparto: Figura = (c) => {
 export const desiguales: Figura = (c) => {
   let k = 7, q = 0.3;
   const s = svg(c.raiz, "Cien entrevistas y su muestra efectiva"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Peso del grupo mayor", min: 1, max: 20, paso: 0.5, valor: k, formato: (v) => `${num(v)} veces`, alMover: (v) => { k = v; pinta(); } });
-  mando(g, { rotulo: "Entrevistas de peso mayor", min: 0.05, max: 0.95, paso: 0.05, valor: q, formato: (v) => `${Math.round(v * 100)} de 100`, alMover: (v) => { q = v; pinta(); } });
+  const m1 = mando(g, { rotulo: "Peso del grupo mayor", min: 1, max: 20, paso: 0.5, valor: k, formato: (v) => `${num(v)} veces`, alMover: (v) => { k = v; pinta(); } });
+  const m2 = mando(g, { rotulo: "Entrevistas de peso mayor", min: 0.05, max: 0.95, paso: 0.05, valor: q, formato: (v) => `${Math.round(v * 100)} de 100`, alMover: (v) => { q = v; pinta(); } });
+  casos([m1, m2], [["Pesos iguales", [1, 0.3]], ["Sobremuestra moderada", [3, 0.3]], ["Unos pocos deciden", [15, 0.3]]]);
   const pinta = () => {
     const m = Math.round(100 * q), w = [...Array(100).keys()].map((i) => (i < m ? k : 1)), ne = suma(w) ** 2 / suma(w.map((x) => x * x)), W = s.ancho(), col = 20, u = W / col, R = u * 0.47, G = 40, H = 5 * u + 160;
     s.pon(W, H, `<g transform="translate(0 ${G})">` + w.map((x, i) => circ((i % col) * u + u / 2, Math.floor(i / col) * u + u / 2, Math.max(1.6, R * Math.sqrt(x / k)), C.muestra)).join("") + rec(0, 5 * u + 34, W, 26, C.poblacion, filete) + rec(0, 5 * u + 34, (ne / 100) * W, 26, C.muestra) + txt(0, 5 * u + 24, `Equivalen a ${Math.round(ne)}`, { w: 600 }) + "</g>"
