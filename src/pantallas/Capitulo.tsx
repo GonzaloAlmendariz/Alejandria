@@ -7,7 +7,8 @@ import { ponParte, useFoco, useHoy, useRecuerdo } from "../comun/ritmo";
 import { CAPITULOS, enLista, fichas, parteDe, porId, usadoPor, usaDe } from "../catalogo";
 import { NoEncontrada } from "../comun/Aviso";
 import { VerCamino } from "../comun/Camino";
-import { baja, Boton, Html, Marca, Portada, ve } from "../comun/piezas";
+import { Boton, Html, Marca, Portada, ve } from "../comun/piezas";
+import { baja } from "../comun/salto";
 import { Figura } from "../figuras";
 import { DelLaboratorio, Laminas } from "./Historias";
 import { EleccionMetodo } from "./EleccionMetodo";
@@ -66,8 +67,7 @@ function Barra({ n, partes }: { n: number; partes: [string, string][] }) {
   // En el teléfono no caben todas: la que se está leyendo queda siempre a la vista.
   const barra = useRef<HTMLElement>(null);
   useEffect(() => { const b = barra.current, x = b?.querySelector<HTMLElement>("[aria-current]"); if (b && x) b.scrollTo({ left: x.offsetLeft - (b.clientWidth - x.offsetWidth) / 2 }); }, [en]);
-  const va = (id: string) => { baja(id); const e = document.getElementById(id); if (e) { e.tabIndex = -1; e.focus({ preventScroll: true }); } };
-  return <nav className="salta" aria-label="Partes del capítulo" ref={barra}><div className="fila">{partes.map(([id, t]) => <Boton key={id} className="chico" aria-current={en === id ? "true" : undefined} onClick={() => va(id)}>{t}</Boton>)}</div></nav>;
+  return <nav className="salta" aria-label="Partes del capítulo" ref={barra}><div className="fila">{partes.map(([id, t]) => <Boton key={id} className="chico" aria-current={en === id ? "true" : undefined} onClick={() => baja(id)}>{t}</Boton>)}</div></nav>;
 }
 
 /** El siguiente en orden y los que usan lo que se acaba de estudiar. */

@@ -168,6 +168,20 @@ Para estimar un solo porcentaje con ±3 puntos, con el mismo diseño, bastaban 1
 Las 4592 entrevistas equivalen a $4592/1.5\approx3061$ de un sorteo simple.
 :::
 
+:::repite
+- Porcentaje en un grupo | 40 | 30 | 50 | 20
+- Porcentaje en el otro | 45 | 40 | 60 | 30
+- Efecto de diseño | 1.5 | 1.2 | 1.6 | 1.4
+- Responde, en % | 70 | 80 | 75 | 60
+- Por grupo, con sorteo simple :: $2.8^2$ por la suma de los dos $p(1-p)$, entre la diferencia al cuadrado | 1530.5 | 353.2 | 384.6 | [290.4]
+- Por grupo, con efecto de diseño :: lo anterior por el efecto de diseño, redondeado hacia arriba | 2296 | 424 | 616 | [407]
+- Entre los dos grupos :: el doble | 4592 | 848 | [1232] | [814]
+- Casas por sortear :: el total entre la parte que responde, redondeado hacia arriba | 6560 | [1060] | [1643] | [1357]
+si Casas por sortear | 3214.40 | 678.40 | 924 | 488.40 | Multiplicaste. Como no todos responden, hay que sortear más casas y se divide.
+tol Por grupo, con sorteo simple | 1
+tol Por grupo, con efecto de diseño | 2
+:::
+
 ## Problemas
 ### Muestra para un porcentaje de 20
 Esperas un 20 % y aceptas ±4 puntos con 95 % de confianza. ¿Cuántas entrevistas en un sorteo simple?

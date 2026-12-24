@@ -133,6 +133,16 @@ Su valor p es 0.33. No lo descartas.
 En una proporción, el error estándar depende del valor que supones: $\sqrt{p_0(1-p_0)/n}$. Si pruebas cada $p_0$ con su propio error, la lista ya no es simétrica. Se llama **intervalo de Wilson** y es el que da `prop.test`. Con 600 casos no se nota. Con 2 de 50, la cuenta a mano llega a $-1.4$ %, que no existe, y Wilson da de 1.1 a 13.5 %.
 :::
 
+:::repite
+- Personas | 600 | 400 | 1000 | 500
+- Proporción que dice que sí | 0.52 | 0.55 | 0.47 | 0.54
+- Valor que se prueba | 0.5 | 0.5 | 0.5 | 0.5
+- Error estándar :: la raíz de $\hat p(1-\hat p)/n$ | 0.0204 | 0.0249 | 0.0158 | [0.0223]
+- Margen al 95 % :: 1.96 por el error estándar | 0.040 | 0.049 | [0.031] | [0.044]
+- Distancia en errores estándar :: lo que viste menos lo que pruebas, entre el error estándar | 0.98 | [2.01] | [−1.90] | [1.79]
+si Distancia en errores estándar | 0.50 | 1.03 | −0.97 | 0.92 | Dividiste entre el margen. Va el error estándar.
+:::
+
 ## Problemas
 ### Prueba de un gasto de 48 soles
 Estimas un gasto de 52 soles, con error estándar de 1.5. ¿Cuánto vale $|z|$ para la hipótesis de que el gasto real es 48?

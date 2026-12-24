@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import portadas from "../figuras/portadas.json";
 import { abiertas, CAPITULOS, porId, traeFicha } from "../catalogo";
 import type { Estado } from "../avance/eventos";
-import { acabaPartes } from "./ritmo";
 
 export const Html = ({ html, clase = "leer", como: E = "div" }: { html: string; clase?: string; como?: "div" | "p" | "span" | "dd" | "dt" | "h3" | "h4" | "b" }) => <E className={clase || undefined} dangerouslySetInnerHTML={{ __html: html }} />;
 export const Portada = ({ n }: { n: number }) => <svg viewBox="0 0 400 283" aria-hidden="true" dangerouslySetInnerHTML={{ __html: portadas[n - 1] }} />;
@@ -15,7 +14,6 @@ export function ve(ruta: string) { location.hash = ruta; }
 /** Abre el buscador desde cualquier pantalla. */
 export const abreBuscador = () => dispatchEvent(new Event("buscar"));
 export const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-export const baja = (id: string) => { acabaPartes(); document.getElementById(id)?.scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "start" }); };
 
 /** Al tocar un término dentro de un texto se abre su idea en una frase, sin salir de la página. */
 export function VistaBreve() {
