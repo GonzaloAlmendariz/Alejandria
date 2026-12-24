@@ -155,6 +155,9 @@ const SECCIONES = {
 
 /** Palabras de todos los días que llevan a cada ficha. Solo las usa el buscador. */
 export const COTIDIANAS = yaml(fs.readFileSync(path.join(import.meta.dirname, "../contenido/cotidianas.yml"), "utf8"));
+/** Cómo se suele escribir la fórmula de cada ficha, y las palabras que nombran varias cosas. También son del buscador. */
+export const FORMAS = yaml(fs.readFileSync(path.join(import.meta.dirname, "../contenido/formas.yml"), "utf8"));
+export const SENTIDOS = yaml(fs.readFileSync(path.join(import.meta.dirname, "../contenido/sentidos.yml"), "utf8")).map(({ palabras, sentidos }) => ({ palabras: palabras.map(String), sentidos: sentidos.map(([ficha, dice]) => ({ ficha, dice })) }));
 const CONTEXTO = yaml(fs.readFileSync(path.join(import.meta.dirname, "../contenido/contexto.yml"), "utf8"));
 /** Los problemas que no se entienden solos dicen de dónde salen sus datos. */
 function ponContexto(f) {
@@ -166,6 +169,14 @@ function ponContexto(f) {
     for (const x of van) if (!(/^p\d+$/.test(x) ? ps[x.slice(1) - 1] : f.secciones.some((s) => s.tipo === x))) throw new Error(`contexto.yml: "${x}" no existe`);
     p.contexto = van;
   }
+}
+
+/** Las funciones que usa el código de R de una ficha, de la más repetida a la menos. Las de todos los días no ayudan a buscar. */
+const DE_SIEMPRE = new Set("c cat print library data function mean sum length round paste list names head nrow ncol table factor ifelse rep seq sqrt cbind rbind matrix apply sapply for if while return set.seed summary plot replicate abs max min range cumsum exp log outer diag t".split(" "));
+export function deR(html) {
+  const codigo = html.replace(/<[^>]+>/g, "").replace(/&#60;/g, "<"), n = new Map(), propias = new Set([...codigo.matchAll(/([\w.]+)\s*<-\s*(?:function|\\\()/g)].map((m) => m[1]));
+  for (const [, a, b] of codigo.matchAll(/library\(([\w.]+)\)|([A-Za-z][\w.]*)\(/g)) { const x = a ?? b; if (x.length > 1 && !DE_SIEMPRE.has(x) && !propias.has(x)) n.set(x, (n.get(x) ?? 0) + 1); }
+  return [...n].sort((x, y) => y[1] - x[1]).map(([x]) => x);
 }
 
 /** Cuántas clases de pregunta tiene la ficha: calcular, elegir y demostrar. */
@@ -222,7 +233,7 @@ export function compilaFicha(archivo, temario) {
 /** Lo que necesitan el índice, el buscador y las vistas breves. La teoría y la fórmula viajan con cada ficha. */
 export function resumen(f) {
   const { secciones, apuesta, confunde, formula: _, ...r } = f;
-  return { ...r, cotidianas: COTIDIANAS[f.id] ?? [], escrita: true, clases: clases(f), partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
+  return { ...r, cotidianas: COTIDIANAS[f.id] ?? [], formas: FORMAS[f.id] ?? [], funciones: deR(secciones.find((s) => s.tipo === "r")?.html ?? ""), escrita: true, clases: clases(f), partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
 }
 
 export function compilaCapitulo(archivo) {
@@ -276,7 +287,7 @@ export function compilaDinamica(archivo) {
   const { p: pregunta, unidad = "", o, min = 0, max, rangos = [] } = c.apuesta;
   return {
     id, orden: c.orden, titulo: c.titulo, capitulo: c.capitulo, fichas: c.fichas, linea: c.linea, html: texto(encargo), despues: texto(p["Después"]), senal: texto(p["Señal de aprendizaje"]),
-    apuesta: { p: texto(pregunta, true), unidad, o, min, max, rangos: rangos.map(([de, a, dice]) => ({ de, a, dice: texto(dice, true) })) }, gemelo: problema(corta(p.Gemelo, "###")[1][0], id),
+    apuesta: { p: texto(pregunta, true), unidad, o, min, max, rangos: rangos.map(([de, a, dice, solo]) => ({ de, a, dice: texto(dice, true), solo: solo && [solo].flat() })) }, gemelo: problema(corta(p.Gemelo, "###")[1][0], id),
   };
 }
 
@@ -310,9 +321,9 @@ export function complementoContenido(raiz) {
     load(id) {
       if (id === CAT) {
         const t = todo(raiz), hechas = new Map(t.fichas.map((f) => [f.id, f]));
-        const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, en: "", simbolos: [], alias: [], cotidianas: [], preguntas: [], respuesta: "", respuestaLlana: "", clases: 0, partes: [], problemas: [], ejercicios: [] }));
+        const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, en: "", simbolos: [], alias: [], cotidianas: [], formas: [], funciones: [], preguntas: [], respuesta: "", respuestaLlana: "", clases: 0, partes: [], problemas: [], ejercicios: [] }));
         const cargas = t.fichas.map((f) => `${JSON.stringify(f.id)}:()=>import(${JSON.stringify("virtual:ficha/" + f.id)})`).join(",");
-        return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const dinamicas=${JSON.stringify(t.dinamicas)};export const diseno=${JSON.stringify(t.diseno)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
+        return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const dinamicas=${JSON.stringify(t.dinamicas)};export const diseno=${JSON.stringify(t.diseno)};export const sentidos=${JSON.stringify(SENTIDOS)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
       }
       if (id === SIM) return `export default ${JSON.stringify(simbolos(todo(raiz).fichas))}`;
       if (id.startsWith(FI)) return `export default ${JSON.stringify(compilaFicha(path.join(raiz, "contenido/fichas", id.slice(FI.length) + ".md"), leeTemario(raiz)))}`;

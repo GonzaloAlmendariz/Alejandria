@@ -8,7 +8,9 @@ apuesta:
   p: "¿A cuántos soles del valor real quedará el promedio, por lo general? Si crees que quedará por debajo, escribe un número negativo."
   unidad: soles
   min: -100
-  rangos: []
+  rangos:
+    - [0, 0, "El promedio no queda centrado en el valor real, porque los hogares que no abren gastan más que los que abren."]
+    - [3.6, 4, "El tamaño es correcto y el signo es el contrario. Responden más los hogares que gastan menos.", una]
 ---
 En esta ciudad, quien gasta mucho casi nunca está en casa. Con una sola visita contesta cerca de la mitad de los hogares.
 

@@ -5,9 +5,9 @@ import { GASTO, MU, PARADAS } from "../src/figuras/ciudad3d";
 // @ts-expect-error módulo de construcción sin tipos
 import { todo } from "../scripts/contenido.mjs";
 import { JUEGOS } from "../src/laboratorio";
-import { apuestas, calibra, cerca, compara, sinResultado } from "../src/laboratorio/apuestas";
+import { apuestas, calibra, cerca, compara, explica, sinResultado } from "../src/laboratorio/apuestas";
 import type { Dinamica, Ficha } from "../src/tipos";
-import { audita, brecha, dosEtapas, errorDosEtapas, estudio, mejor, ordenaBien, promedio, repite, reparte, visita, VISITAS, type Medida } from "../src/laboratorio/cuentas";
+import { audita, brecha, cercanos, cuesta, dosEtapas, errorDosEtapas, estudio, mejor, ordenaBien, promedio, repite, reparte, visita, VISITAS, type Medida } from "../src/laboratorio/cuentas";
 
 const desv = (l: number[], c = media(l)) => Math.sqrt(media(l.map((x) => (x - c) ** 2)));
 
@@ -35,7 +35,14 @@ describe("laboratorio", () => {
     expect(Math.abs(media(h))).toBeLessThan(0.1);
     expect(Math.abs(media(z))).toBeLessThan(0.3);
     expect(desv(z) / desv(h)).toBeGreaterThan(4);
+    const Y = PARADAS.mezclados, zm = repite(1500, 4, (r) => brecha(Y, reparte("manzana", Y, r))), hm = repite(1500, 3, (r) => brecha(Y, reparte("hogar", Y, r)));
+    expect(desv(zm) / desv(hm)).toBeGreaterThan(2.5); expect(desv(zm) / desv(hm)).toBeLessThan(3.1);
     expect(media(repite(200, 5, (r) => brecha(GASTO, reparte("anotan", GASTO, r))))).toBeGreaterThan(6);
+  });
+  it("cuando el presupuesto no alcanza, ofrece los dos diseños más cercanos que sí", () => {
+    expect(cercanos(20, 22, false)).toEqual([[20, 4], [6, 22]]);
+    expect(cercanos(20, 22, true)).toEqual([[20, 4], [4, 22]]);
+    for (const d of [false, true]) for (let m = d ? 4 : 2; m <= 32; m += d ? 4 : 1) for (let k = 1; k <= 25; k++) if (cuesta(m, k) > 2400) { const l = cercanos(m, k, d); expect(l.length, `${m}x${k}`).toBeGreaterThan(0); for (const [a, b] of l) expect(cuesta(a, b)).toBeLessThanOrEqual(2400); }
   });
   it("los que publican exageran", () => {
     const f = (n: number) => { const l = repite(4000, 9, (r) => estudio(5, n, r)), s = l.filter((x) => x.sale); return [s.length / l.length, media(s.map((x) => Math.abs(x.d)))]; };
@@ -77,6 +84,14 @@ it("compara la apuesta sin perder el signo", () => {
   expect(compara(0, -12)).toBe("El resultado está por debajo de cero.");
   expect(compara(6.6, 3.3)).toBe("Es el doble.");
   expect(compara(1.65, 3.3)).toBe("Era cerca del doble.");
+});
+it("explica un número reconocible solo con la decisión que le toca", () => {
+  const r = dinamicas.find((d) => d.id === "a-quien")!.apuesta.rangos;
+  expect(explica(r, 3, "pobres", false)).toMatch(/efecto del programa/);
+  expect(explica(r, 3, "distritos mezclados", false)).toMatch(/efecto del programa/);
+  expect(explica(r, 3, "hogar", true)).toBeUndefined();
+  expect(explica(r, -15, "pobres", true)).toMatch(/3 soles/);
+  expect(explica(dinamicas.find((d) => d.id === "auditoria")!.apuesta.rangos, 92, "mezclados", true)).toBeUndefined();
 });
 it("recuerda la apuesta sin resultado y no califica la de la multa", () => {
   const base = { v: 1, aparato: "eq-prueba", apuesta: 2, seguridad: "seguro" } as const;

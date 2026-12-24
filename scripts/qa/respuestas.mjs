@@ -102,7 +102,7 @@ try {
     });
     await foto(p.locator("#mesa"), "apuesta-grande"); assert(Math.abs(z - a - 35) < 0.6, `se dibuja ${z - a}`);
   });
-  await paso("laboratorio: con números negativos la comparación conserva el sentido", async () => { await apuesta("segunda", "-6"); await revela(); await p.getByText("El resultado está más cerca de cero que la apuesta").waitFor(); await foto(p.locator("#despues"), "negativos"); });
+  await paso("laboratorio: con números negativos la comparación conserva el sentido", async () => { await apuesta("segunda", "-6"); await revela(); await p.getByText("El resultado está más cerca de cero que la apuesta").waitFor(); await foto(p.locator("#mesa"), "negativos"); });
   await paso("laboratorio: la apuesta de la multa no se califica", async () => {
     await apuesta("multa", "2"); await revela(); await p.getByText("dentro del intervalo del tercer estudio").waitFor(); await foto(p.locator("article"), "multa");
     await espera(() => lineas().some((e) => e.tipo === "dinamica" && e.dinamica === "multa"), "no llegó"); assert.equal(lineas().find((e) => e.tipo === "dinamica" && e.dinamica === "multa").cerca, undefined);
@@ -111,14 +111,24 @@ try {
     for (const [q, hay] of [["bootstrap", true], ["zzzzqq", false]]) { await va("/"); await p.keyboard.press("Control+k"); await p.locator(".buscador input").fill(q); if (hay) { await p.locator("#hall button").first().waitFor(); await p.keyboard.press("Enter"); } else { await p.getByText("No hay resultados").waitFor(); await p.keyboard.press("Escape"); } await p.waitForTimeout(400); }
     assert.deepEqual(lineas().filter((e) => e.tipo === "busqueda").map((e) => e.texto), ["zzzzqq"]);
   });
+  await paso("buscador: significados, fórmulas, funciones de R, guías y aviso de tema sin ficha", async () => {
+    const busca = async (q) => { await va("/"); await p.keyboard.press("Control+k"); await p.locator(".buscador input").fill(q); await p.waitForTimeout(700); return p.locator("#hall button").first().innerText(); };
+    assert.match(await busca("media"), /Esperanza/); assert.equal(await p.locator("#hall .sentidos button").count(), 4); await foto(p.locator(".buscador"), "busca-media");
+    await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter"); await p.waitForURL(/ficha\/error-estandar/);
+    assert.match(await busca("s/sqrt(n)"), /Error estándar[\s\S]*Usa esta fórmula/); assert.match(await busca("svychisq"), /Rao-Scott/); assert.match(await busca("svyratio"), /Usa svyratio en su código de R/);
+    assert.match(await busca("cuantos alumnos por aula"), /pasos[\s\S]*Responde/); await foto(p.locator(".buscador"), "busca-guia");
+    await busca("machine learning"); await p.getByText("Ninguna ficha coincide con toda la búsqueda").waitFor(); await foto(p.locator(".buscador"), "busca-cercanos"); await p.keyboard.press("Escape");
+    await espera(() => lineas().some((e) => e.clave === "sin-abrir:machine learning" && e.valor === "1"), "no se anotó");
+    await busca("varianza"); await p.keyboard.press("Escape"); await p.waitForTimeout(400); assert(!lineas().some((e) => e.clave === "sin-abrir:varianza"), "se anotó el nombre de una ficha");
+  });
   await paso("laboratorio: un diseño fuera del presupuesto no se simula", async () => {
     await apuesta("encargo", "1.5"); await revela(); const r = p.locator("#mesa .decision input"); await r.nth(0).fill(String(await r.nth(0).getAttribute("max"))); await r.nth(1).fill(String(await r.nth(1).getAttribute("max")));
     const b1 = p.getByRole("button", { name: "Repetir la simulación" }); await espera(() => b1.isDisabled(), "el botón sigue activo"); await p.getByText("no se simula").waitFor(); await r.nth(0).fill("2"); await r.nth(1).fill("2"); await espera(() => b1.isEnabled(), "no volvió");
   });
   await paso("laboratorio: al ir a la ficha y volver, el resultado y la explicación siguen ahí", async () => {
-    await apuesta("a-quien", "-4"); await revela(); const antes = await p.locator("#despues h2").first().innerText(); await p.locator("#frase").fill("Reciben quienes tienen menos");
+    await apuesta("a-quien", "-4"); await revela(); const antes = await p.locator(".tras").innerText(); await p.locator("#frase").fill("Reciben quienes tienen menos");
     await p.evaluate(() => { location.hash = "/ficha/sorteo"; }); await p.locator("main .fic h1").waitFor(); await p.goBack(); await p.locator("#despues").waitFor();
-    assert.equal(await p.locator("#despues h2").first().innerText(), antes); assert.equal(await p.locator("#frase").inputValue(), "Reciben quienes tienen menos");
+    assert.match(antes, /Resultado: −12/); assert.equal(await p.locator(".tras").innerText(), antes); assert.equal(await p.locator("#frase").inputValue(), "Reciben quienes tienen menos");
     const n = lineas().filter((e) => e.tipo === "dinamica" && e.dinamica === "a-quien").length; await p.locator("#mesa .figura > .fila button:visible").last().click(); await p.waitForTimeout(1500); assert.equal(lineas().filter((e) => e.tipo === "dinamica" && e.dinamica === "a-quien").length, n);
   });
   await paso("un problema de la ficha conserva su respuesta y cuenta un solo intento al día", async () => {
