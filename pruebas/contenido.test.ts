@@ -8,6 +8,8 @@ import { CUENTAS } from "../src/comun/cuentas";
 // @ts-expect-error módulo de construcción sin tipos
 import { todo } from "../scripts/contenido.mjs";
 import parecidos from "../contenido/parecidos.json";
+import casos from "../contenido/casos.json";
+import { METODOS } from "../src/guias/programa";
 import type { Capitulo, Ficha } from "../src/tipos";
 
 const raiz = path.resolve(import.meta.dirname, "..");
@@ -79,6 +81,23 @@ it("los conceptos parecidos en un mismo caso están completos y ninguna ficha ti
       expect(Math.min(...f.de) >= g.escala.desde && Math.max(...f.a) <= g.escala.hasta, f.nombre).toBe(true);
     }
   }
+});
+
+it("cada caso para elegir el método tiene un dato que decide, tres métodos y una explicación por respuesta", () => {
+  expect(new Set(casos.map((c) => c.id)).size).toBe(casos.length);
+  for (const c of casos) {
+    expect(c.caso.match(/\[[^\]]+\]/g), c.id).toHaveLength(1);
+    expect(new Set([c.metodo, ...c.otros.map((o) => o.metodo)]).size, c.id).toBe(3);
+    expect([c.porque, ...c.otros.map((o) => o.dice)].every(Boolean), c.id).toBe(true);
+    const f = fichas.find((f) => f.id === c.ficha)!;
+    // Un caso no se adelanta a la ficha que enseña su método, salvo la varianza de una diferencia, que se usa antes de demostrarse.
+    if (c.ficha !== "var-combinacion") expect(Math.min(...c.caps), c.id).toBeGreaterThanOrEqual(f.cap);
+  }
+});
+
+it("un método se llama igual en los casos y en la guía", () => {
+  const nombres = Object.values(METODOS).map(([titulo]) => titulo);
+  for (const ficha of ["rd", "did", "emparejar", "ofrecido"]) expect(nombres).toContain(casos.find((c) => c.ficha === ficha)!.metodo);
 });
 
 describe.each(fichas.map((f) => [f.id, f] as const))("%s", (_, f) => {

@@ -8,6 +8,7 @@ import { Boton, ve } from "../comun/piezas";
 import { useFoco } from "../comun/ritmo";
 import { seMuestra } from "../ejercicios/variantes";
 import type { Ficha } from "../tipos";
+import { EleccionMetodo } from "./EleccionMetodo";
 import { ConVariantes, UnProblema } from "./Problemas";
 
 /** Hasta cinco preguntas al día, de fichas ya respondidas. Al terminar se pueden pedir más. */
@@ -37,6 +38,7 @@ export function Repaso() {
         : !id && <p className="leer" style={{ marginTop: 16 }}>{cola.length || (mas.length && !cola.length) ? `Repaso de hoy terminado.${mas.length ? " Quedan otras fichas pendientes." : ""}` : debe.length ? "No hay preguntas para hoy." : `Los problemas que respondas en las fichas vuelven aquí a los 2, 7, 21, 60 y 120 días, con un máximo de ${POR_DIA} por día.`}</p>}
     {!id && mas.length > 0 && <div className="fila"><Boton onClick={() => pon([...cola, ...mas])}>Seguir con {mas.length === 1 ? "una más" : `${mas.length} más`}</Boton></div>}
     {!id && debe.length > 0 && <section style={{ marginTop: 48 }}><h2>Próximos repasos</h2><ul className="lista">{debe.map(({ x, a }) => <li key={x.id}><a className="item" href={`#/ficha/${x.id}`}><b>{x.titulo}</b><span className="r">{a.debe! <= hoy ? "Pendiente" : a.debe! - hoy === 1 ? "Mañana" : `En ${a.debe! - hoy} días`}</span><span className="menor">{a.estado === "por afirmar" ? "Por consolidar" : a.estado === "dominada" ? "Dominada" : "En curso"}</span></a></li>)}</ul></section>}
+    {!id && <EleccionMetodo />}
     <Mapa eventos={eventos} />
   </div></div>;
 }

@@ -68,7 +68,7 @@ function Campo({ id, clave, texto, pon, comprueba }: { id: string; clave: Clave;
   </form>;
 }
 
-const Marca = ({ bien }: { bien: boolean }) => <span className="juicio"><svg viewBox="0 0 16 16" aria-hidden="true"><path d={bien ? "M2.5 8.5 6.5 12.5 13.5 4" : "M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5"} /></svg>{bien ? "Correcta" : "Tu respuesta"}</span>;
+export const Marca = ({ bien }: { bien: boolean }) => <span className="juicio"><svg viewBox="0 0 16 16" aria-hidden="true"><path d={bien ? "M2.5 8.5 6.5 12.5 13.5 4" : "M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5"} /></svg>{bien ? "Correcta" : "Tu respuesta"}</span>;
 
 /** Un problema escrito en la ficha. La primera respuesta del día es la que cuenta. Con `de`, la ficha de origen, muestra los datos que ahí se dan por sabidos. */
 export function UnProblema({ p, n, ficha, clave, alResponder, de }: { de?: Ficha; p: Problema; n: number; ficha: string; clave: string; alResponder?: (r: Anota) => void }) {
