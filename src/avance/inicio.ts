@@ -1,5 +1,5 @@
 import type { Resumen } from "../tipos";
-import { avanceDe, dia, type Evento } from "./eventos";
+import { avanceDe, dia, type Estado, type Evento } from "./eventos";
 
 /* Lo que la Portada saca del avance: qué se estudia, qué se consulta y qué sigue. Nada de esto se guarda, siempre se calcula. */
 
@@ -68,3 +68,6 @@ export function avances(eventos: Evento[], fichas: Resumen[]) {
   }
   return new Map(fichas.map((f) => [f.id, avanceDe(f.id, suyos.get(f.id) ?? [], f.clases)]));
 }
+
+/** La ventana de un capítulo: 0 apagada, 1 a medias si hay respuestas, 2 entera si la mitad de sus fichas está dominada. */
+export const luzDe = (l: Estado[]) => (l.length && l.filter((x) => x === "dominada").length * 2 >= l.length ? 2 : l.some((x) => x !== "sin ver" && x !== "vista") ? 1 : 0);

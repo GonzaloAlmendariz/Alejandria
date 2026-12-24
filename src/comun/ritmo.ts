@@ -50,8 +50,16 @@ export function cambia(antes: number) { de(aqui).y = antes; aqui = clave(); hash
 export function ponLugar() {
   const y = meta;
   scrollTo({ top: y, behavior: "instant" });
-  if (!y) return () => {};
-  const mira = new ResizeObserver(() => scrollTo({ top: y, behavior: "instant" })), GESTOS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+  return y ? sostiene(() => scrollTo({ top: y, behavior: "instant" })) : () => {};
+}
+/** Abre la página en una de sus partes, salvo que se vuelva con Atrás: ahí manda el lugar donde se dejó. */
+export function ponParte(id: string) {
+  const pone = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" });
+  if (meta || !document.getElementById(id)) return () => {};
+  pone(); return sostiene(pone);
+}
+function sostiene(pone: () => void) {
+  const mira = new ResizeObserver(pone), GESTOS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
   const quita = () => { mira.disconnect(); clearTimeout(n); GESTOS.forEach((g) => removeEventListener(g, suelta)); }, suelta = () => { meta = 0; quita(); };
   const n = setTimeout(suelta, 1500);
   mira.observe(document.body);

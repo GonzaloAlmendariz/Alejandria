@@ -1,16 +1,17 @@
 import { useState, type ReactNode } from "react";
 import { anota, useAvance } from "../avance/almacen";
 import { PLAZO_CONOCIDA } from "../avance/eventos";
+import { delObjetivo } from "../avance/objetivo";
 import { siguientes } from "../avance/siguiente";
 import { fichas, porId } from "../catalogo";
 import { Boton, Html, ve } from "./piezas";
 import { Recuadro } from "./Sugerencia";
 
 /** Una sola ficha sugerida, con su motivo aparte. Es una parte fija de la página, no un aviso que interrumpe: por eso no pasa por Sugerencia.
- *  `envuelve` le pone título y sitio, y así no queda un título suelto cuando ya no hay nada que sugerir. */
+ *  Sin `prefiere` usa el objetivo elegido en la Portada. `envuelve` le pone título y sitio, y así no queda un título suelto cuando ya no hay nada que sugerir. */
 export function FichaSiguiente({ desde, prefiere, envuelve = (x) => x }: { desde?: string; prefiere?: ReadonlySet<string>; envuelve?: (x: ReactNode) => ReactNode }) {
   const { eventos } = useAvance(), [k, pon] = useState(0), [quitada, ponQuitada] = useState("");
-  const l = siguientes(fichas, eventos, { desde, prefiere }), x = l[k % Math.max(1, l.length)], f = x && porId.get(x.id)!;
+  const l = siguientes(fichas, eventos, { desde, prefiere: prefiere ?? delObjetivo(eventos, fichas) }), x = l[k % Math.max(1, l.length)], f = x && porId.get(x.id)!;
   if (!f && !quitada) return null;
   return envuelve(<div className="siguiente">
     {f && <><div aria-live="polite"><p className="menor">Capítulo {f.cap}</p><h3>{f.titulo}</h3><Html html={f.respuesta} /></div>

@@ -1,4 +1,4 @@
-/* Portada: entrada, faro, temario, guías y recorridos. */
+/* Portada: entrada, faro, guías, temario y objetivo. */
 .port{display:grid;grid-template-columns:minmax(0,1fr) min(46vw,680px);min-height:calc(100vh - 69px)}
 .port .txt{padding:clamp(32px,4.5vw,64px) clamp(20px,4vw,64px) 40px max(var(--margen-lateral),calc(50vw - 608px));display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 .port .txt>div{max-width:560px}
@@ -7,10 +7,12 @@
 .cartel{background:var(--parte-estadistica);display:flex;align-items:flex-end;overflow:hidden}
 .cartel .marco{position:relative;width:100%}.cartel svg{width:100%;height:auto}
 .rot{position:absolute;left:5%;width:31%;padding-top:6px;border-top:1px solid #fff;color:#fff;font:var(--t-nota)}
-.rot b{display:block;font:500 20px/24px var(--lectura)}
+.cartel .rot{font:500 20px/24px var(--lectura)}.rot a{color:inherit;text-decoration:none}
+/* Una ventana recién ganada se enciende una sola vez. */
+.nueva{animation:enciende var(--m-figura) var(--curva-entra)}@keyframes enciende{0%{opacity:0}}
 .port .campo{text-align:left;color:var(--tinta-2)}
-.port .rotulo{margin-bottom:6px}
-.port small,.guias small{display:block}
+.port .rotulo{margin-bottom:6px}.port h3 a{color:inherit;text-decoration:none}.port h3 a:hover{background:var(--papel-2)}
+.port small,.guias small,.caps small{display:block}
 /* El estudio, el repaso y las consultas: un filete arriba y el contenido debajo. */
 .sigue,.port-renglon,.fin{border-top:var(--filete) solid var(--tinta);padding-top:20px;width:100%;max-width:560px}
 .sigue{display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;align-items:start}
@@ -24,7 +26,7 @@
 .port-aparte{display:block;margin-top:20px}
 .pares a:hover,.port-aparte:hover{background:var(--papel-2)}
 .port-corta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
-@media (max-width:760px){.port{grid-template-columns:minmax(0,1fr)}.sigue{grid-template-columns:96px minmax(0,1fr)}.pares{column-gap:20px}.pares a{font-size:17px;line-height:22px}.rot{width:36%}.rot b{font-size:17px;line-height:20px}}
+@media (max-width:760px){.port{grid-template-columns:minmax(0,1fr)}.sigue{grid-template-columns:96px minmax(0,1fr)}.pares{column-gap:20px}.pares a{font-size:17px;line-height:22px}.rot{width:36%}.cartel .rot{font-size:17px;line-height:20px}}
 .bote{animation:bote var(--m-figura) var(--curva-entra)}@keyframes bote{0%{transform:translateX(-46px)}100%{transform:none}}
 .partes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px;margin-top:32px}
 .partes h3{margin-bottom:8px}
@@ -60,13 +62,15 @@
 .port~.banda>.ancho>h2+.leer{grid-column:4/10;padding-top:6px}
 .port~.banda>.ancho>:is(.partes,.guias){grid-column:1/-1}
 .port~.banda>.ancho>h2:not(:only-child){grid-row:1}
-/* Recorridos: título e introducción en la primera columna, y las tres listas empiezan en la misma línea. */
-.recorridos>.ancho{border-top:var(--filete) solid var(--tinta);padding-top:20px;grid-template-rows:auto 1fr}
-.port~.recorridos>.ancho>h2+.leer{grid-column:1/4;grid-row:2;padding-top:12px}
-.recorridos>.ancho>.partes{grid-area:1/4/3/-1!important;margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:0}
-.recorridos .partes h3{font-size:22px;line-height:28px}
+.port~.banda>.ancho>.objetivo{grid-column:4/-1}
 }
-@media screen and (min-width:900px){.recorridos .partes{row-gap:0}.recorridos .partes article{display:grid;grid-row:span 4;grid-template-rows:subgrid}}
-@media screen and (max-width:1199px){.recorridos .partes{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}}
 /* El botón que muestra el resto va bajo la primera columna. */
 .banda .guias+.fila{grid-column:1/-1;margin-top:16px}
+/* Temario: la marca de cada capítulo es la misma ventana del faro. */
+.luz{position:relative;margin-left:auto;flex:none;width:12px;height:20px;border:var(--filete) solid var(--tinta)}
+.luz::after{content:"";position:absolute;inset:auto 0 0;background:var(--tinta)}.luz.l1::after{height:50%}.luz.l2::after{height:100%}
+.caps .et+.luz{margin-left:0}
+.fuera a{color:var(--tinta-2)}
+.objetivo{margin-top:16px}.objetivo .menor{margin-top:12px}
+@media (max-width:640px){.objetivo .fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.objetivo .b{padding-inline:8px}}
+@media screen and (min-width:761px) and (orientation:portrait){.cartel .rot{font-size:17px;line-height:20px}}
