@@ -128,6 +128,7 @@ try {
     await p.keyboard.press("Escape"); if (await hay()) falla(p.donde, "Escape no cierra el significado");
     await paso.locator(".anota-ec").first().focus(); await p.keyboard.press("ArrowRight"); await p.keyboard.press("ArrowRight"); await p.keyboard.press("Enter"); await p.waitForTimeout(100);
     if (!(await hay())) falla(p.donde, "con el teclado no se ve el significado de un símbolo");
+    await p.keyboard.press("Escape");
     if (!tel) { await p.locator(".pasos button").nth(5).click(); await p.waitForTimeout(200); if ((await p.locator(".pasos [aria-current]").innerText()).trim()[0] !== "6") falla(p.donde, "los pasos del margen no marcan el actual"); }
   });
   // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
