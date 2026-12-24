@@ -68,7 +68,7 @@ Tu encuesta sorteó 120 manzanas y eligió a las personas con cuotas de sexo y e
 :::opciones
 - "Muestra de manzanas sorteadas con selección final por cuotas" :: Correcto. Dice exactamente qué hubo.
 - "Muestra probabilística en dos etapas" :: La segunda etapa no fue un sorteo.
-- "Muestra representativa por sexo y edad, con ±2.8 puntos" :: Calza en sexo y edad. Ese margen supone un sorteo simple de personas.
+- "Muestra representativa por sexo y edad, con ±2.8 puntos" :: Coincide en sexo y edad. Ese margen supone un sorteo simple de personas.
 :::
 :::pista
 ¿Quién eligió a la persona dentro de la vivienda?

@@ -32,6 +32,7 @@ $$\n{1}{\mathbf x\cdot\mathbf y}\qquad\n{2}{\lVert\mathbf x\rVert}\qquad\n{3}{\t
 - $\theta$ | **El ángulo** entre las dos flechas, de 0 a 180 grados. |
 - $\tilde{\mathbf x},\ \tilde{\mathbf y}$ | **Las columnas sin su promedio.** | $(-1,0,1)$ y $(-2,-1,3)$
 - $r$ | **La correlación.** | $0.945$
+- $S_{xy},\;S_x,\;S_y$ | **La covarianza y las dos desviaciones estándar,** entre $n-1$. | $2.5$, $1$ y $2.65$
 
 ## Definición y supuestos
 :::anota
@@ -80,6 +81,9 @@ $$(\mathbf y-\mathbf x)\cdot(\mathbf y-\mathbf x)=\n{1}{\mathbf y\cdot\mathbf y}
 :::usa dos-maneras
 El producto de una flecha por sí misma es su largo al cuadrado.
 :::
+:::cuenta Con (3, 0) y (2, 2)
+La resta es $(-1,2)$ y su largo al cuadrado, $5$. Con la fórmula, $8-2\cdot6+9=5$.
+:::
 ### 2. Distancia a partir del ángulo
 Dos flechas siempre caben en un plano. Dibuja el triángulo con lados $\mathbf x$, $\mathbf y$ y $\mathbf y-\mathbf x$.
 
@@ -90,6 +94,9 @@ Desde la punta de $\mathbf y$ baja en ángulo recto hasta la recta de $\mathbf x
 $$\begin{aligned}\lVert\mathbf y-\mathbf x\rVert^2&=(\n{1}{\lVert\mathbf y\rVert\operatorname{sen}\theta})^2\\&\quad+(\n{2}{\lVert\mathbf x\rVert-\lVert\mathbf y\rVert\cos\theta})^2\end{aligned}$$
 1 arriba | lo que sube
 2 abajo | lo que le falta a la sombra para llegar a la punta
+:::
+:::cuenta Con (3, 0) y (2, 2)
+La sombra mide 2 y la altura, 2. Falta $3-2=1$ hasta la punta de $\mathbf x$: $2^2+1^2=5$.
 :::
 ### 3. Simplificación
 Como $\operatorname{sen}^2\theta+\cos^2\theta=1$,
@@ -109,6 +116,9 @@ $$\cos\theta=\frac{\n{1}{S_{xy}}}{\n{2}{S_xS_y}}=\n{3}{r}$$
 **Queda probado (c).**
 :::usa covarianza
 La covarianza es la suma de los productos de desvíos entre $n-1$.
+:::
+:::cuenta Con (1, 2, 3) y (1, 2, 6)
+Sin su promedio, el producto es $2+0+3=5$. Los largos son $\sqrt2$ y $\sqrt{14}$: $5/5.29=0.945$.
 :::
 :::nota Límites de la correlación
 Un coseno va de −1 a 1. Por eso una correlación nunca pasa de 1.

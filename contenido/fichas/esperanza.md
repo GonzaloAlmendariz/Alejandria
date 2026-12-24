@@ -35,6 +35,11 @@ lee | la probabilidad de que el promedio salga 5 es dos sextos.
 - $E(X)$ | **La esperanza.** Un número fijo, aunque $X$ no lo sea. | $5$
 - $a,\;b$ | **Constantes.** No dependen del azar. | $\tfrac12$, un gasto $y_i$
 - $Z_i$ | **La indicadora de inclusión.** Vale 1 si la unidad $i$ salió. | $E(Z_A)=\tfrac12$
+- $Y$ | **Otra variable aleatoria** del mismo sorteo. |
+- $\mathcal S$ | **La muestra,** las casas que salieron. $X(\mathcal S)$ es lo que vale $X$ con esa muestra. | $\{A,D\}$
+- $y_i,\;N$ | **El gasto de la casa $i$** y cuántas casas hay. | $2,4,6,8$ y $4$
+- $\bar y,\;n$ | **El promedio de la muestra** y cuántas casas tiene. | con $\{A,D\}$: $5$ y $2$
+- $\bar y_{\mathcal U}$ | **El promedio de todas las casas.** | $5$
 
 ## Definición y supuestos
 Si $X$ puede tomar los valores $x_1,x_2,\dots$, su esperanza es

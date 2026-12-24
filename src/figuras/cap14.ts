@@ -1,5 +1,5 @@
 import { azar, fijo, media, normal, num, S2, suma, Sxy, type Azar } from "../comun/numeros";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, flecha, lin, mando, montana, quebrada, real, rec, recuerda, svg, txt, type Figura } from "./kit";
+import { apunta, boton, C, circ, dice, el, elige, entre, fila, filete, flecha, lin, mando, montana, quebrada, real, rec, recuerda, svg, txt, viajes, type Figura } from "./kit";
 
 const FINO = 'stroke="rgba(22,25,31,.6)" stroke-width="1"', CORTADA = 'stroke-dasharray="8 7"';
 
@@ -102,18 +102,19 @@ export const debil: Figura = (c) => {
 
 /** Ponderar por la probabilidad de participar. */
 export const emparejar: Figura = (c) => {
-  let w = "no", u = 0;
+  let w = "no", u = 0, z = 0;
+  const viaje = viajes(c);
   const E = [0.1, 0.3, 0.5, 0.7, 0.9], n = 30, r: Azar = azar(19), P = E.flatMap((e, k) => [...Array(n)].map((_, i) => ({ k, d: i < Math.round(e * n) ? 1 : 0, y: 20 - 2.6 * k + normal(r) * 1.1, e: Math.round(e * n) / n, x: r() })));
   // Se quita el ruido promedio de cada casillero para que sin sesgo oculto el resultado sea exactamente 3.
   for (let k = 0; k < 5; k++) for (const d of [0, 1]) { const g = P.filter((p) => p.k === k && p.d === d), m = media(g.map((p) => p.y)) - (20 - 2.6 * k); g.forEach((p) => (p.y -= m)); }
-  elige(c.raiz, [["no", "Sin ponderar"], ["si", "Ponderar"]], w, (v) => { w = v; pinta(); });
+  elige(c.raiz, [["no", "Sin ponderar"], ["si", "Ponderar"]], w, (v) => { w = v; const de = z; viaje.va((t) => { z = entre(de, v === "si" ? 1 : 0, t); pinta(); }); });
   const s = svg(c.raiz, "Ingreso de participantes y no participantes en cinco grupos de edad"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   mando(g, { rotulo: "Algo que no mediste, a favor de quienes participan", min: 0, max: 5, paso: 0.5, valor: 0, formato: (v) => num(v, 1), alMover: (v) => { u = v; pinta(); } });
   const pinta = () => {
-    const Q = P.map((p) => ({ ...p, y: p.y + p.d * (3 + u), w: w === "si" ? (p.d ? 1 / p.e : 1 / (1 - p.e)) : 1 })), W = s.ancho(), corta = W < 560, H = 340, Y = (v: number) => H - 30 - ((v - 6) / 24) * (H - 70), a = W / 5, m = [0, 1].map((d) => { const z = Q.filter((p) => p.d === d); return suma(z.map((p) => p.w * p.y)) / suma(z.map((p) => p.w)); });
-    s.pon(W, H, [1, 2, 3, 4].map((k) => lin([k * a, 36], [k * a, H - 26], "rgba(22,25,31,.25)", 1)).join("") + Q.map((p) => circ(p.k * a + 10 + p.x * (a - 20), Y(p.y), w === "si" ? 2.6 * Math.sqrt(p.w) : 4, p.d ? C.muestra : C.poblacion, FINO)).join("") + lin([0, Y(m[0])], [W, Y(m[0])], "#fff", 8) + lin([0, Y(m[0])], [W, Y(m[0])], C.tinta, 3, CORTADA) + lin([0, Y(m[1])], [W, Y(m[1])], "#fff", 8) + lin([0, Y(m[1])], [W, Y(m[1])], C.muestra, 5) + E.map((e, k) => txt((k + 0.5) * a, H - 8, `${e * 100} %`, { a: "middle" })).join("")
+    const Q = P.map((p) => ({ ...p, y: p.y + p.d * (3 + u), q: p.d ? 1 / p.e : 1 / (1 - p.e) })).map((p) => ({ ...p, w: entre(1, p.q, z), f: w === "si" ? p.q : 1 })), W = s.ancho(), corta = W < 560, H = 340, Y = (v: number) => H - 30 - ((v - 6) / 24) * (H - 70), a = W / 5, prom = (d: number, k: "w" | "f") => { const l = Q.filter((p) => p.d === d); return suma(l.map((p) => p[k] * p.y)) / suma(l.map((p) => p[k])); }, m = [prom(0, "w"), prom(1, "w")];
+    s.pon(W, H, [1, 2, 3, 4].map((k) => lin([k * a, 36], [k * a, H - 26], "rgba(22,25,31,.25)", 1)).join("") + Q.map((p) => circ(p.k * a + 10 + p.x * (a - 20), Y(p.y), entre(4, 2.6 * Math.sqrt(p.q), z), p.d ? C.muestra : C.poblacion, FINO)).join("") + lin([0, Y(m[0])], [W, Y(m[0])], "#fff", 8) + lin([0, Y(m[0])], [W, Y(m[0])], C.tinta, 3, CORTADA) + lin([0, Y(m[1])], [W, Y(m[1])], "#fff", 8) + lin([0, Y(m[1])], [W, Y(m[1])], C.muestra, 5) + E.map((e, k) => txt((k + 0.5) * a, H - 8, `${e * 100} %`, { a: "middle" })).join("")
       + apunta([2, 18], [a * 0.5, Y(26.5)], corta ? ["gente parecida"] : ["en cada columna, gente parecida"], { a: "start" }) + apunta([W - 2, 18], [a * 4.5, Y(18)], corta ? ["casi todos van"] : ["aquí casi todos participan"], { a: "end" }));
-    nota.textContent = `Abajo, qué parte participa en cada grupo. Línea llena, promedio de participantes; cortada, de los demás. Diferencia: ${fijo(m[1] - m[0], 1)}, y el efecto real es 3. ${w === "no" ? "Participan más los grupos de menor ingreso, y el programa parece peor de lo que es." : u ? "Los grupos coinciden en todo lo medido, y el resultado igual tiene sesgo." : "Con pesos, los dos grupos se parecen y sale el efecto real."}`;
+    nota.textContent = `Abajo, qué parte participa en cada grupo. Línea llena, promedio de participantes; cortada, de los demás. Diferencia: ${fijo(prom(1, "f") - prom(0, "f"), 1)}, y el efecto real es 3. ${w === "no" ? "Participan más los grupos de menor ingreso, y el programa parece peor de lo que es." : u ? "Los grupos coinciden en todo lo medido, y el resultado igual tiene sesgo." : "Con pesos, los dos grupos se parecen y sale el efecto real."}`;
   };
   c.dibuja(pinta);
 };

@@ -83,7 +83,7 @@ Correcto.
 Varía más: necesita más.
 :::
 :::pista
-La varianza se divide entre el número de encuestas. Si una es mayor, hacen falta más encuestas en esa misma proporción.
+La varianza se divide entre el número de entrevistas. Si una es mayor, hacen falta más entrevistas en esa misma proporción.
 :::
 :::pista
 $400\cdot1.571$.

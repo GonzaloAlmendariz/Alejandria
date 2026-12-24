@@ -32,6 +32,10 @@ $$\frac{\n{1}{4-7}}{\n{2}{1.291}}=\n{3}{-2.32}$$
 - $\theta_0$ | **Un valor que supones** para ponerlo a prueba. | por ejemplo, $7$
 - $z(\theta_0)$ | **A cuántos errores estándar** queda tu estimación de lo que supones. | $\tfrac{4-7}{1.291}=-2.32$
 - $z_{\alpha/2}$ | **El corte.** Es 1.96 si $\alpha=0.05$. | $1.96$
+- $\Phi$ | **El área de la campana a la izquierda de un número.** Se lee "fi". | $\Phi(-1.96)=0.025$
+
+### Símbolos de fichas anteriores
+- $\alpha$ | **Falsas alarmas que aceptas.** $1-\alpha$ es la confianza. | $0.05$
 
 ## Definición y supuestos
 **Prueba de $\theta_0$.** Calcula
@@ -83,6 +87,9 @@ $$P(\n{1}{\theta\notin\text{intervalo}})=P(\n{2}{|z(\theta)|>z_{\alpha/2}})=\alp
 :::usa valor-p
 Es la falsa alarma: rechazar cuando lo que supones es verdad.
 :::
+:::cuenta Con 95 % de confianza
+$\alpha=0.05$. De cada 100 intervalos, 5 dejan fuera el valor real y 95 lo contienen.
+:::
 ### 3. Error estándar de una diferencia
 Si dos estimaciones son independientes y tienen el mismo $\operatorname{SE}$, la varianza de su diferencia es la suma de las dos:
 :::anota
@@ -93,6 +100,9 @@ $$\operatorname{SE}(\hat\theta_1-\hat\theta_2)=\sqrt{\n{1}{\operatorname{SE}^2+\
 :::usa covarianza
 Al restar independientes, las varianzas se suman.
 :::
+:::cuenta Dos errores de 2 puntos
+$\sqrt{2^2+2^2}=2.83$ puntos, que es $1.41\cdot2$.
+:::
 ### 4. Distancia cuando se tocan
 Los intervalos se tocan cuando la distancia entre las estimaciones es $2\cdot1.96\operatorname{SE}$. Medida en errores de la diferencia,
 :::anota
@@ -102,6 +112,9 @@ $$z=\frac{{\n{1}{2\cdot1.96\operatorname{SE}}}}{\n{2}{\sqrt2\operatorname{SE}}}=
 3 arriba | muy por encima de 1.96
 :::
 y $2\,\Phi(-2.77)\approx0.0056$. **Queda probado (c).** Que dos intervalos se crucen un poco no quiere decir que no haya diferencia.
+:::cuenta Dos errores de 2 puntos
+Se tocan cuando las estimaciones están a $2\cdot1.96\cdot2=7.84$ puntos. $7.84/2.83=2.77$.
+:::
 
 ## Un ejemplo resuelto
 En una encuesta de 600 personas, 312 dicen que sí: 52 %. El error estándar es $\sqrt{0.52\cdot0.48/600}\approx0.0204$.

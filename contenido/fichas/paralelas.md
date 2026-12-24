@@ -31,6 +31,7 @@ $$\n{1}{\Delta}^{\n{2}{0}}_{\n{3}{1}}$$
 - $a,\;c$ | **Los niveles de partida** de los grupos 1 y 0, sin programa. | $10$ y $12$
 - $d$ | **La diferencia de tendencias por período,** si es constante. |
 - $\text{DD}_{-1}$ | **La doble resta con dos momentos previos.** También se le dice **placebo**. | debería ser $0$
+- $\Delta$ | **El cambio común sin programa.** Solo aparece en el paso 2. | $2$
 
 ## Definición y supuestos
 **Tendencias paralelas** quiere decir:
@@ -70,6 +71,9 @@ $$E(\text{DD})=(\n{1}{\text{ATT}+\Delta^0_1})-\n{2}{\Delta^0_0}$$
 :::usa did
 Paso 1: sumar y restar $Y_{i1}(0)$.
 :::
+:::cuenta Un caso con sesgo
+El efecto es 3. Sin programa, el grupo 1 habría subido 3 y el otro sube 2. La doble resta da $(3+3)-2=4$: un punto de más.
+:::
 ### 2. Paralelas en dos escalas
 Sin programa, el grupo 0 pasa de $c$ a $c+\Delta$. Paralelas en soles lleva al grupo 1 a $a+\Delta$. Paralelas en porcentaje lo lleva a $a\cdot\tfrac{c+\Delta}c=a+\tfrac ac\Delta$. Las dos cosas a la vez piden
 :::anota
@@ -92,6 +96,9 @@ $$E(\text{DD}_{-1})=\n{1}{0}+\n{2}{d}$$
 2 abajo | lo que ya se venían separando
 :::
 Si $d$ se mantiene, es también el sesgo de después. Para lo segundo basta un caso: grupos que iban iguales hasta que, el mismo año del programa, cerró una fábrica en uno de los dos. **Queda probado (c).**
+:::cuenta Una brecha que crece
+Si la distancia entre los grupos crece 1 punto por período, el placebo da 1. Ese mismo punto se suma al efecto.
+:::
 
 ## Un ejemplo resuelto
 Ingreso mensual, en soles.

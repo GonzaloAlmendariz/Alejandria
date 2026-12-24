@@ -1,5 +1,5 @@
 ---
-orden: 1
+orden: 2
 titulo: La montaña de promedios
 capitulo: 1
 fichas: [error-estandar, intervalo]

@@ -38,6 +38,9 @@ $$\n{1}{E}_{\n{2}{3}}=\n{3}{18}$$
 - $a,\;b$ | **El efecto en la temprana,** en su primer y segundo año. | $2$ y $6$
 - $c$ | **El efecto en la tardía,** en su primer año. | $2$
 - $\hat\beta$ | **El coeficiente de la regresión habitual,** con efectos fijos de grupo y de año. | $0$
+- $\alpha_g,\;\delta_t$ | **Un número por grupo y uno por año.** Son los efectos fijos. |
+- $\tilde D_{gt}$ | **Lo que queda de $D$** al quitar el promedio de su grupo y el de su año. | entre $-\tfrac13$ y $\tfrac13$
+- $s_2,\;s_3$ | **El cambio sin programa** hacia el año 2 y hacia el año 3. | $1$ y $1$
 
 ## Definición y supuestos
 La **regresión habitual** es:
@@ -92,6 +95,9 @@ Mientras más alto es el resultado de la temprana en el año 3, más baja $\hat\
 :::usa residuos
 Controlar es usar solo lo que sobra de la variable.
 :::
+:::cuenta La temprana en el año 3
+$1-\tfrac23-1+\tfrac12=-\tfrac16$. Ya tiene programa y aun así cuenta en contra.
+:::
 ### 2. Cálculo del coeficiente
 $\sum\tilde D^2=4\cdot\tfrac1{36}+2\cdot\tfrac19=\tfrac13$. Multiplica por 3:
 :::anota
@@ -116,6 +122,9 @@ $$\n{1}{(s_3+c)}-\n{2}{(s_3+b-a)}=c-(b-a)$$
 Promedia: $\tfrac12\bigl(a+c-b+a\bigr)=a+\tfrac{c-b}2$. **Queda probado (b).** Con $a=b=c$ queda $a$. **Queda probado (c).**
 :::usa did
 Cada corchete es una doble resta.
+:::
+:::cuenta Con la tabla
+La permitida da 2. La prohibida, $2-(6-2)=-2$. El promedio es 0, aunque los tres efectos son positivos.
 :::
 
 ## Un ejemplo resuelto

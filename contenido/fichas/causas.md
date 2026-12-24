@@ -27,6 +27,12 @@ $$\n{1}{T}\to\n{2}{Y}\qquad\n{3}{X}$$
 - $T\to X\to Y$ | **Paso intermedio,** o mediador. | lo que aprendió en el curso
 - $T\to X\leftarrow Y$ | **Efecto común,** o colisionador. | estar en un registro al que entran inscritos y empleados
 - controlar $X$ | **Comparar solo a quienes tienen el mismo $X$.** También si lo haces sin querer, al filtrar la base. | mirar solo a los que contestaron
+- $a,\;b,\;c$ | **La fuerza de cada flecha:** cuánto cambia una variable cuando la anterior sube en 1. |
+- $\tau$ | **El efecto de $T$ en $Y$.** |
+- $U,\;V,\;W$ | **Ruidos:** todo lo demás que influye. $V(X)$, con paréntesis, es la varianza. |
+
+### Símbolos de fichas anteriores
+- $\sigma^2$ | **Una varianza.** En (c), la misma para $T$ y para $Y$. |
 
 ## Definición y supuestos
 Un diagrama muestra lo que supones sobre las causas. Cada flecha dice "esto influye en aquello". **Cada flecha que falta es una afirmación más fuerte:** dice que no influye nada.

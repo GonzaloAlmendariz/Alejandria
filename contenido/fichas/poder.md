@@ -35,6 +35,12 @@ $$\n{1}{9}\,\sqrt{\frac{\n{2}{2}}{\n{3}{40}}}=2.01$$
 - $\beta$ | **Efectos perdidos:** no anunciar uno que sí existe. | $0.68$
 - $1-\beta$ | **El poder.** | $0.32$
 - $z_\beta$ | **El valor de la campana** que deja $\beta$ a la derecha. Es 0.84 para un poder de 80 %. |
+- $k=\delta/\operatorname{SE}$ | **El efecto real, medido en errores estándar.** | $1.49$
+
+### Símbolos de fichas anteriores
+- $z_{\alpha/2}$ | **El corte.** | $1.96$
+- $\Phi$ | **El área de la campana a la izquierda de un número.** | $\Phi(-0.47)=0.32$
+- $n,\;S$ | **Personas en cada grupo y desviación estándar.** | $40$ y $9$
 
 ## Definición y supuestos
 Anuncias un efecto si $|\hat\delta|>1.96\operatorname{SE}$. El **poder** es la probabilidad de anunciarlo cuando el efecto real es $\delta$. Hay dos maneras de equivocarse:
@@ -93,6 +99,9 @@ $$\n{1}{\frac{\delta}{\operatorname{SE}}}=\n{2}{z_{\alpha/2}+z_\beta}\;\Rightarr
 2 abajo | cuántos tiene que medir: 1.96 + 0.84 = 2.8
 :::
 **Queda probado (b).**
+:::cuenta En la Ciudad
+$(1.96+0.84)\cdot2.01=5.6$ soles. Es el efecto que 40 hogares por grupo detectan con poder de 80 %.
+:::
 :::nota Origen del 2.8
 $1.96+0.84=2.80$. El efecto tiene que medir casi tres errores estándar. Con 1.96 justos el poder es 50 %: la mitad de la campana queda de cada lado del corte.
 :::
@@ -116,8 +125,8 @@ Anunciar exige $|\hat\delta|>1.96\operatorname{SE}$. Si $\delta<1.96\operatornam
 El corte es $1.96\cdot2.01=3.94$ soles. El efecto real es 3. Ningún estudio de este tamaño puede anunciar un 3: en promedio anuncian 5.3.
 :::
 
-## Figura cerro | Poder según encuestas y efecto
-Un lado son las encuestas y el otro, el efecto. Gíralo. Lo azul es la zona donde conviene estar.
+## Figura cerro | Poder según entrevistas y efecto
+Un lado son las entrevistas y el otro, el efecto. Gíralo. Lo azul es la zona donde conviene estar.
 
 ## Un ejemplo resuelto
 **Proporción de anuncios falsos.** Se evalúan 1000 programas y 100 funcionan.

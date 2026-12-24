@@ -33,6 +33,8 @@ $$\n{1}{\hat Y}^{\,\n{2}{0}}_{\n{3}{1t}}$$
 - $\hat Y^0_{1t}=\sum_jw_jY_{jt}$ | **La región sintética.** |
 - $\hat\tau_t$ | **La brecha:** el efecto estimado en $t$. |
 - $\delta_t,\;\lambda_t,\;\mu_j$ | **Lo que afecta a todas, un factor que cambia en el tiempo y cuánto afecta a cada una.** |
+- $\tau_t$ | **El efecto real de la política** en el año $t$. |
+- $\varepsilon_{jt},\;\sigma^2$ | **La variación al azar** de la región $j$ en el año $t$, y su varianza. |
 
 ## Definición y supuestos
 Los pesos se eligen para que la sintética copie a la real **antes** de la política. Después se comparan.
@@ -80,6 +82,9 @@ $$\begin{aligned}Y_{1t}-\sum_jw_jY_{jt}&=\tau_t+\n{1}{\delta_t\Bigl(1-\sum_jw_j\
 :::usa did
 Con un solo donante y $\lambda_t$ fija es la doble resta.
 :::
+:::cuenta Pesos que no suman 1
+Si $\delta_t=20$ y los pesos suman 1, lo común se cancela. Si suman $0.9$, quedan $20\cdot0.1=2$ puntos que no son de la política.
+:::
 ### 2. Un año sin variación al azar
 Antes de la política $\tau_t=0$. Si la brecha es cero y no hay variación al azar:
 :::anota
@@ -88,6 +93,9 @@ $$\n{1}{\lambda_t}\,\Bigl(\n{2}{\mu_1-\sum_jw_j\mu_j}\Bigr)=0$$
 2 abajo | entonces lo es esto, y en todos los años
 :::
 El paréntesis no depende de $t$. **Queda probado (b).**
+:::cuenta Con un factor de 2
+Si $\lambda_t=2$, una brecha de 6 querría decir que el paréntesis vale 3. Con brecha 0, vale 0.
+:::
 :::nota Número de años previos
 En pocos años los pesos pueden ajustarse a la variación al azar. Por eso el método pide un pasado largo y bien reproducido.
 :::
@@ -101,6 +109,9 @@ $$V(\hat\tau_t)=\n{1}{\sigma^2}+\sum_j\n{2}{w_j^2\,\sigma^2}$$
 **Queda probado (c).** Repartir entre varios donantes baja la varianza, pero nunca a menos de $\sigma^2$: hay una sola región con política.
 :::usa varianzas
 Constantes al cuadrado y suma de varianzas.
+:::
+:::cuenta Uno, dos o diez donantes
+Con uno, $2\sigma^2$. Con dos de peso $\tfrac12$, $1.5\sigma^2$. Con diez de peso $\tfrac1{10}$, $1.1\sigma^2$.
 :::
 
 ## Un ejemplo resuelto

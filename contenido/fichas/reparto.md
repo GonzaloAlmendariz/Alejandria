@@ -2,7 +2,7 @@
 en: sample allocation
 simbolos: ["nₕ"]
 alias: [asignación, afijación, asignación proporcional, afijación proporcional, neyman, asignación óptima, afijación óptima, allocation, optimal allocation, distribución de la muestra]
-preguntas: ["¿Cuántas encuestas pongo en cada región?", "¿Reparto por igual o según el tamaño?"]
+preguntas: ["¿Cuántas entrevistas pongo en cada región?", "¿Reparto por igual o según el tamaño?"]
 respuesta: "Pon más gente en los estratos grandes y en los que más varían. Si te importa cada región por separado, reparte más parejo."
 formula: |
   $$\n{1}{n_h}=\n{2}{n}\,\frac{\n{3}{N_h}\,\n{4}{S_h}}{\n{5}{\sum_kN_kS_k}}$$
