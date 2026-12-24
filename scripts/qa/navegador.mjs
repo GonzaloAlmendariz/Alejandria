@@ -61,7 +61,7 @@ async function huecos(p) {
     const m = e.getBoundingClientRect(), l = [...document.querySelectorAll(".fic>.txt>*")].map((x) => x.getBoundingClientRect()).filter((c) => c.height && c.left >= m.right - 1 && c.top < m.bottom).sort((a, b) => a.top - b.top);
     let texto = 0, fin = l[0]?.bottom ?? 0;
     for (const c of l.slice(1)) { texto = Math.max(texto, c.top - fin - 32); fin = Math.max(fin, c.bottom); }
-    return [["junto a la figura", e.clientHeight - 64 - e.firstElementChild.offsetHeight], ["en la columna del texto", texto]].filter(([, n]) => n > 240).map(([d, n]) => `quedan ${Math.round(n)}px vacíos ${d}`);
+    return [["junto a la figura", e.clientHeight - 64 - e.firstElementChild.offsetHeight - (parseFloat(e.parentElement.style.getPropertyValue("--bajo")) || 0)], ["en la columna del texto", texto]].filter(([, n]) => n > 240).map(([d, n]) => `quedan ${Math.round(n)}px vacíos ${d}`);
   });
   r.forEach((x) => falla(p.donde, x));
 }

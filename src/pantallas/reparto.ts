@@ -37,9 +37,11 @@ export function useReparto(ref: RefObject<HTMLDivElement | null>, id: string) {
         // Los botones solo bajan cuando, con lo demás, todavía queda un vacío grande.
         const antes: string = fic.dataset.bajo ?? "";
         if (!txt.querySelector(`:scope>.${p}`) || sube.some((x) => p.startsWith(x)) || (p === "vecinas" && antes) || libre() < (p === "acciones" ? 200 : 120)) continue;
+        const alto = figura.parentElement!.clientHeight;
         fic.dataset.bajo = `${antes} ${p}`.trim();
         guarda();
-        if (libre() < -AIRE) { if (antes) fic.dataset.bajo = antes; else delete fic.dataset.bajo; guarda(); }
+        // Si lo de abajo alarga la entrada, el vacío solo cambia de lado.
+        if (figura.parentElement!.clientHeight > alto + AIRE) { if (antes) fic.dataset.bajo = antes; else delete fic.dataset.bajo; guarda(); }
       }
     };
     // Lo que va debajo puede crecer, como el resultado de la calculadora: la figura le guarda siempre el sitio que ocupa.

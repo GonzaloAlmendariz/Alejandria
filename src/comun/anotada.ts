@@ -44,7 +44,7 @@ class Anotada extends HTMLElement {
     if (!W) return;
     this.querySelector(":scope>svg")?.remove();
     this.classList.remove("numerada"); this.classList.add("flechas");
-    ec.removeAttribute("style"); ec.classList.remove("hay-mas"); this.querySelectorAll(".anota-num").forEach((x) => x.remove());
+    ec.removeAttribute("style"); ec.classList.remove("larga", "hay-mas"); this.querySelectorAll(".anota-num").forEach((x) => x.remove());
     lis.forEach((l) => l.removeAttribute("style"));
     const notas: Nota[] = lis.map((li) => ({ li, lado: li.dataset.lado!, c: { x: 0, y: 0, r: 0, b: 0 }, t: [], x: 0, y: 0, w: 0, h: 0 }));
     const de = (l: string) => notas.filter((n) => n.lado === l), der = de("derecha"), filas = [de("arriba"), de("abajo")], dentro = ec.firstElementChild as HTMLElement;
