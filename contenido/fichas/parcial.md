@@ -85,13 +85,22 @@ $$\begin{aligned}\Delta f=\ &\n{1}{f(x+\Delta x,z+\Delta z)-f(x,z+\Delta z)}\\[1
 1 derecha | se mueve solo $x$
 2 derecha | se mueve solo $z$
 :::
+:::cuenta Un año más de estudios y dos menos de edad
+Con $500+80x+20z$. Mover primero la edad cambia $20\cdot(-2)=-40$. Después los estudios, 80. En total, 40.
+:::
 ### 2. Aproximación de cada paso
 Cada parte tiene una sola variable en movimiento, así que se aproxima con su derivada por el paso. La primera se mide en $z+\Delta z$ y no en $z$, pero como las derivadas son continuas, la diferencia se pierde al achicar los pasos. **Queda probado (a).**
 :::usa derivada
 Cerca de un punto, una curva es casi una recta.
 :::
+:::cuenta Con interacción
+Con $500+80x+20z+1.5xz$, de $(10,30)$ a $(11,31)$. Las derivadas son 125 y 35, y suman 160. El cambio exacto es 161.5: falta el producto de los dos pasos.
+:::
 ### 3. División entre el avance
 Si $z$ depende de $x$, divide (a) entre $\Delta x$ y achica: $\Delta z/\Delta x\to dz/dx$. **Queda probado (b).**
+:::cuenta Cuando la edad baja con los estudios
+$z$ baja 2 por cada año de estudios. La derivada total es $80+20\cdot(-2)=40$.
+:::
 :::nota Relación con la variable omitida
 La regresión corta da la derivada total, y la larga, la parcial. La diferencia es lo que explica $z$ por cuánto se mueve $z$ con $x$.
 :::
@@ -100,6 +109,9 @@ Ahí se demuestra la misma fórmula con regresiones.
 :::
 ### 4. Derivada cruzada
 Con $z$ fija, $\beta_0+\beta_2z$ es constante y lo demás es $(\beta_1+\beta_3z)\,x$. Su pendiente es $\beta_1+\beta_3z$. Al derivar esto respecto de $z$ queda $\beta_3$. **Queda probado (c).**
+:::cuenta A los 20 y a los 40 años
+$80+1.5\cdot20=110$ y $80+1.5\cdot40=140$. La diferencia, 30, repartida en 20 años es 1.5.
+:::
 
 ## Un ejemplo resuelto
 :::anota

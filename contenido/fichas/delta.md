@@ -85,6 +85,9 @@ Lo que sobra es del tamaño de $(\hat\theta-\theta)^2$. Si el error estándar ba
 :::usa taylor
 El error de la recta no pasa de $\tfrac12Mh^2$.
 :::
+:::cuenta El logit, cerca de 0.30
+En 0.32 el logit es $-0.754$. La recta da $-0.847+4.76\cdot0.02=-0.752$.
+:::
 ### 2. Varianza de la recta
 $g(\theta)$ y $g'(\theta)$ son números fijos. Sumar una constante no cambia la varianza, y multiplicar por otra la multiplica por su cuadrado. **Queda probado (a).**
 :::cuenta El logit de 30 %
@@ -100,6 +103,9 @@ La recta es ahora $g(\boldsymbol\theta)+\nabla g'(\hat{\boldsymbol\theta}-\bolds
 :::usa var-combinacion
 La varianza de una combinación es $\mathbf a'\Sigma\mathbf a$.
 :::
+:::cuenta Una diferencia
+Para $\hat\theta_1-\hat\theta_2$ las pendientes son 1 y $-1$. Con varianzas de 4 y 9 y covarianza de 1: $4+9-2\cdot1=11$.
+:::
 ### 4. Residuos de la razón
 Con $g(\bar y,\bar x)=\bar y/\bar x$, las derivadas parciales en $(\mu_y,\mu_x)$ son $\dfrac1{\mu_x}$ y $-\dfrac{\mu_y}{\mu_x^2}=-\dfrac R{\mu_x}$. La recta queda
 :::anota
@@ -108,6 +114,9 @@ $$\hat R\approx R+\frac1{\mu_x}\bigl[\n{1}{(\bar y-\mu_y)}-R\,\n{2}{(\bar x-\mu_
 2 abajo | cuánto falló el de abajo: si fallan juntos, se descuentan
 :::
 Como $\mu_y=R\mu_x$, el corchete es $\bar y-R\bar x=\bar e$. **Queda probado (c).**
+:::cuenta Cerca de 10 y 6
+$R=0.6$. Una muestra da $\bar x=10.5$ y $\bar y=6.5$. La razón es 0.619, y la recta, $0.6+\tfrac{0.5-0.6\cdot0.5}{10}=0.62$.
+:::
 :::nota Variable linealizada
 Un estimador complicado se vuelve el promedio de un residuo por persona. Con ese residuo se usa la fórmula del diseño, la que sea.
 :::

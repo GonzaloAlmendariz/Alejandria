@@ -107,6 +107,9 @@ Con $q=u+b^2$ es más corto: $(1-\lambda)^2v+\lambda^2q$.
 :::usa sesgo-varianza
 Varianza más sesgo al cuadrado.
 :::
+:::cuenta Mitad y mitad
+Con $\lambda=0.5$: $0.25\cdot6.25+0.25\cdot16.25=5.625$. La raíz es 2.37, menos que el 2.50 de la muestra sola.
+:::
 ### 2. Completar el cuadrado
 Eso es igual a
 :::anota
@@ -124,6 +127,9 @@ Si $b$ es grande, $\lambda^*$ se acerca a cero, y diez millones de respuestas no
 :::
 ### 3. Diferencia entre las dos muestras
 $B-A$ tiene promedio $b$ y varianza $u+v$. El promedio de su cuadrado es la suma. **Queda probado (b).** Una sola diferencia mezcla el sesgo con el azar de las dos muestras. Por eso una mezcla con $b$ estimado reduce el error menos de lo que indica (a).
+:::cuenta Con los números de arriba
+$V(B-A)=0.25+6.25=6.5$. El promedio del cuadrado es $4^2+6.5=22.5$. Al restarle 6.5 vuelve $b^2=16$.
+:::
 ### 4. Esperanza y varianza del estimador corregido
 $m(x_i)$ es un número fijo para cada persona, así que $e_i$ también. El promedio de $e$ en una muestra simple es insesgado para $\bar e_{\mathcal U}=\bar y_{\mathcal U}-\bar m_{\mathcal U}$.
 :::anota
@@ -135,6 +141,9 @@ $$\bar y_c=\n{1}{\bar m_{\mathcal U}}+\n{2}{\bar e}$$
 La varianza es la de un promedio de $e$. **Queda probado (c).**
 :::usa error-estandar
 La fórmula de siempre, con $e_i$ en lugar de $y_i$.
+:::
+:::cuenta 400 entrevistas sorteadas
+Las respuestas tienen desviación 80, y los errores de la regla, 48. La varianza pasa de $80^2/400=16$ a $48^2/400=5.76$.
 :::
 :::nota Efecto de una mala predicción
 No produce sesgo, pero agranda $S_e$. Si es peor que no predecir, la varianza aumenta.

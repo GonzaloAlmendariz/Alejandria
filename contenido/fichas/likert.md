@@ -95,6 +95,9 @@ $$\operatorname{logit}P(Y>k)=\n{1}{\beta x}-\n{2}{\theta_k}$$
 :::
 
 **Queda probado (b).**
+:::cuenta El corte 3
+Con $x=1$, $0.8-0.6=0.2$, y $F(0.2)=0.55$. Con $x=0$, $F(-0.6)=0.35$.
+:::
 ### 3. Promedio como suma de cortes
 $Y$ es 1 más el número de cortes que superó:
 :::anota
@@ -105,6 +108,9 @@ $$Y=1+\sum_{k=1}^4\n{1}{\mathbf 1(Y>k)}$$
 Toma esperanzas. La de una indicadora es su probabilidad. Por el paso 2, con $\beta>0$ suben los cuatro sumandos, y con ellos el promedio. **Queda probado (c).**
 :::usa esperanza
 $E(\mathbf 1)=P$.
+:::
+:::cuenta Con $x=0$ y $x=1$
+Con $x=0$ superan los cuatro cortes el 82, 60, 35 y 12 %. El promedio es $1+1.89=2.89$. Con $x=1$ es 3.46.
 :::
 :::nota Uso válido del promedio
 Si los dos grupos usan igual la escala y se dispersan igual, el promedio ordena bien. No mide distancias, pero la dirección es correcta.

@@ -88,13 +88,18 @@ Si $\sum e_iw_i$ no fuera cero, un $t$ chico con su mismo signo la bajaría. Com
 :::usa recta
 Lo mismo que $\sum e_i=0$ y $\sum e_ix_i=0$ en la recta, ahora con más variables.
 :::
+:::cuenta Gasto y estudios, sin la zona
+La recta es $4+2x$. Los residuos son 0, $-4$, 4 y 0. Suman cero, y por $x$ también: $-4\cdot10+4\cdot10=0$.
+:::
 ### 2. Propiedades de $\tilde x$
 $\tilde x$ es el residuo de predecir $x$ con $z$. Por el paso 1, $\sum\tilde x_i=0$ y $\sum\tilde x_iz_i=0$. Además $x=\hat x+\tilde x$, donde $\hat x$ se arma solo con unos y $z$. Entonces
 :::anota
 $$\sum\tilde x_ix_i=\n{1}{\sum\tilde x_i\hat x_i}+\sum\tilde x_i^2=\sum\tilde x_i^2$$
 1 abajo | cero: $\hat x$ está hecho de unos y $z$
 :::
-
+:::cuenta Las cuatro casas
+$\tilde x$ es $-2,2,-2,2$. Por la zona: $-2+2=0$. Por $x$: $-12+20-20+28=16$, igual que $4+4+4+4$.
+:::
 ### 3. Producto con la regresión larga
 Multiplica $y_i=\hat\alpha+\hat\beta x_i+\hat\gamma z_i+e_i$ por $\tilde x_i$ y suma:
 :::anota
@@ -111,6 +116,9 @@ $\sum\tilde xy=-32+40-56+64=16$ y $\sum\tilde x^2=16$. Sale $\hat\beta=1$.
 Si $z$ son variables de 0 y 1, una por grupo, la mejor predicción de $x$ dentro de un grupo es una constante, y la constante que da menos error al cuadrado es su promedio. **Queda probado (b).**
 :::usa entre-dentro
 La desviación dentro del grupo.
+:::
+:::cuenta La zona de C y D
+Los estudios son 10 y 14. Con el promedio, 12, los errores al cuadrado suman 8. Con 11 suman 10, y con 13, también.
 :::
 ### 5. Suma de cuadrados restante
 $R^2_{x\mid z}$ es, por definición, $1-\sum\tilde x_i^2/\sum(x_i-\bar x)^2$. Despeja. **Queda probado (c).**
