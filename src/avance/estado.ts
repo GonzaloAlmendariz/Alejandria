@@ -19,6 +19,7 @@ export function estadoDe(a: Guardado, lugar: "mac" | "ipad" | "navegador", ahora
   if (lugar === "ipad" && a.pendientes) return { clase: "espera", titulo: a.pendientes === 1 ? "1 registro solo en este iPad" : `${a.pendientes} registros solo en este iPad`, dice: a.problema || "La copia a la Mac está en marcha.", accion: "copiar" };
   if (lugar === "mac" && (!a.enCarpeta || a.pendientes || a.problema)) return { clase: "espera", titulo: "Copia pendiente en la carpeta", dice: `El avance está guardado en este equipo y la app sigue intentando copiarlo. ${a.problema}`.trim(), accion: "copiar" };
   if (lugar === "navegador") return { clase: "espera", titulo: "Avance solo en este navegador", dice: "Si se borran sus datos, se pierde. Descarga una copia o abre Alejandría como app.", accion: "descargar" };
+  if (a.equipoNuevo) return { clase: "espera", titulo: "Sin registros en esta Mac", dice: "Si ya usabas Alejandría en otro equipo, trae tu avance." };
   const ultimo = a.eventos.at(-1);
   return { clase: "bien", titulo: "Avance guardado", dice: ultimo ? `Último registro: ${cuando(ultimo.t, ahora).replace(/^[HA]/, (x) => x.toLowerCase())}` : "Todavía no hay registros." };
 }
