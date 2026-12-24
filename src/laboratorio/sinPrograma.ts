@@ -18,7 +18,7 @@ export const sinPrograma: Juego = (m) => {
   f.hidden = true;
   const punto = () => v ?? 15, cabe = (x: number) => Math.max(LO, Math.min(HI, x));
   const pinta = () => {
-    const w = s.ancho(), corta = w < 560, h = corta ? 340 : 380, x0 = 34, x1 = w - (corta ? 128 : 190), X = (i: number) => x0 + ((x1 - x0) * i) / 3, Y = (y: number) => h - 40 - ((cabe(y) - LO) / (HI - LO)) * (h - 64), con = CON[previa], ritmo = visto && previa === "mas";
+    const w = s.ancho(), corta = w < 560, h = corta ? 340 : 380, x0 = 34, x1 = w - (corta ? 146 : 190), X = (i: number) => x0 + ((x1 - x0) * i) / 3, Y = (y: number) => h - 40 - ((cabe(y) - LO) / (HI - LO)) * (h - 64), con = CON[previa], ritmo = visto && previa === "mas";
     const linea = (l: number[], color: string) => `<polyline points="${l.map((y, i) => `${r1(X(i))},${r1(Y(y))}`).join(" ")}" fill="none" stroke="${color}" stroke-width="4"/>`;
     let d = [0, 5, 10, 15, 20, 25].map((y) => lin([x0, Y(y)], [x1, Y(y)], C.tinta, 1, 'opacity=".2"') + txt(x0 - 10, Y(y) + 5, y, { a: "end" })).join("") + SIN.map((_, i) => txt(X(i), h - 10, 2021 + i, { a: "middle" })).join("");
     d += linea(SIN, C.tinta) + linea(visto ? con : con.slice(0, 3), C.estimacion);
