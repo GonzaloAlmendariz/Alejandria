@@ -1,11 +1,12 @@
 "use strict";
 
 const { spawn } = require("node:child_process");
-const { app, BrowserWindow, Menu, dialog, ipcMain, protocol, session, shell } = require("electron");
+const { app, BrowserWindow, Menu, dialog, ipcMain, protocol, session, shell, utilityProcess } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 const politica = require("./politica.cjs");
-const { carpetaSugerida, creaAlmacen } = require("./avance.cjs");
+const { carpetaSugerida } = require("./avance.cjs");
+const { creaDoble } = require("./doble.cjs");
 const ipad = require("./ipad.cjs");
 
 const { ESQUEMA, ANFITRION } = politica;
@@ -35,12 +36,36 @@ function rutaDe(url) {
 }
 
 const rutaAjustes = () => path.join(app.getPath("userData"), "ajustes.json");
-function ajustes() { try { return JSON.parse(fs.readFileSync(rutaAjustes(), "utf8")); } catch { return {}; /* todavía no hay */ } }
-const ajusta = (cambio) => fs.writeFileSync(rutaAjustes(), JSON.stringify({ ...ajustes(), ...cambio }, null, 2));
+const anteriores = () => `${rutaAjustes()}.anterior`;
+function ajustes() {
+  for (const r of [rutaAjustes(), anteriores()]) { try { return JSON.parse(fs.readFileSync(r, "utf8")); } catch { /* no hay, o quedó a medias: se prueba con el anterior */ } }
+  return {};
+}
+/** Escribe aparte y cambia el nombre al final: un corte de luz no deja el archivo a medias. */
+function ajusta(cambio) {
+  const texto = JSON.stringify({ ...ajustes(), ...cambio }, null, 2), nuevo = `${rutaAjustes()}.nuevo`;
+  for (const destino of [anteriores(), rutaAjustes()]) {
+    const fd = fs.openSync(nuevo, "w");
+    try { fs.writeFileSync(fd, texto); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+    fs.renameSync(nuevo, destino);
+  }
+}
 
 function abreAlmacen() {
   const carpeta = politica.carpetaDePrueba(process.env, app.isPackaged) || ajustes().carpeta;
-  almacen = creaAlmacen({ carpeta: carpeta || carpetaSugerida(), espejo: path.join(app.getPath("userData"), "avance") });
+  almacen = creaDoble({
+    carpeta: carpeta || carpetaSugerida(),
+    espejo: path.join(app.getPath("userData"), "avance"),
+    lanza(alContestar, alMorir) {
+      const p = utilityProcess.fork(path.join(__dirname, "carpeta-aparte.cjs"), [], { serviceName: "Alejandría: carpeta del avance" });
+      let vivo = true;
+      p.on("message", alContestar);
+      p.on("exit", () => { if (vivo) alMorir(); });
+      return { manda: (x) => p.postMessage(x), mata: () => { vivo = false; p.kill(); } };
+    },
+    alCambiar: () => ventana?.webContents.send("avance:cambio"),
+  });
+  app.on("will-quit", () => almacen.cierra());
 }
 
 /* El iPad: un servidor que solo oye en esta Mac y Tailscale delante. */
@@ -84,6 +109,7 @@ async function retomaIpad() {
     if (!programa) throw new Error("Tailscale ya no está instalado en esta Mac.");
     const r = await ipad.revisa(programa);
     if (!r.nuestro || ipad.sitio(r.nombre, r.nuestro) !== acceso.anfitrion || r.dueno !== acceso.dueno) throw new Error("La dirección cambió en Tailscale. Vuelve a activar el acceso.");
+    problemaIpad = "";
   } catch (e) { problemaIpad = e.message; }
 }
 
@@ -97,20 +123,22 @@ function puente(canal, accion) {
 function instalaPuentes() {
   puente("avance:leer", () => almacen.leer());
   puente("avance:guardar", (eventos) => almacen.guardar(eventos));
-  puente("avance:mostrar", () => { fs.mkdirSync(almacen.carpeta, { recursive: true }); void shell.openPath(almacen.carpeta); return {}; });
+  puente("avance:mostrar", async () => { await fs.promises.mkdir(almacen.carpeta, { recursive: true }); void shell.openPath(almacen.carpeta); return {}; });
   puente("avance:elegir", async () => {
     const r = await dialog.showOpenDialog(ventana, { title: "Carpeta del avance", buttonLabel: "Guardar aquí", properties: ["openDirectory", "createDirectory"] });
     if (r.canceled || !r.filePaths[0]) return almacen.leer();
-    const leido = almacen.mudar(r.filePaths[0]);
+    const leido = await almacen.mudar(r.filePaths[0]);
     ajusta({ carpeta: r.filePaths[0] });
     return leido;
   });
-  puente("ipad:estado", estadoIpad);
+  // Al abrir Ajustes se revisa otra vez: el problema de antes pudo arreglarse fuera de la app.
+  puente("ipad:estado", async () => { if (problemaIpad && ajustes().ipad && !activando) await retomaIpad(); return estadoIpad(); });
   puente("ipad:activar", async () => {
     if (activando) return estadoIpad();
     const programa = ipad.buscaPrograma();
     if (!programa) throw new Error("Falta instalar Tailscale en esta Mac.");
     activando = "conectando";
+    problemaIpad = "";
     try {
       await enciendeIpad();
       const acceso = await ipad.publica(programa, (url) => { activando = "permiso"; afuera(url); });
@@ -118,7 +146,7 @@ function instalaPuentes() {
       const antes = ajustes().ipadUltimo ?? ajustes().ipad?.anfitrion;
       ajusta({ ipad: acceso, ipadUltimo: acceso.anfitrion, ...(antes && antes !== acceso.anfitrion ? { ipadAnterior: antes } : {}) });
       problemaIpad = "";
-    } catch (e) { if (!ajustes().ipad) apagaServidor(); throw e; } finally { activando = ""; }
+    } catch (e) { problemaIpad = e.message; if (!ajustes().ipad) apagaServidor(); throw e; } finally { activando = ""; }
     return estadoIpad();
   });
   puente("ipad:apagar", async () => {

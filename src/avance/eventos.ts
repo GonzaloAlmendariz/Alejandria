@@ -20,9 +20,20 @@ export type Avance = { estado: Estado; escalon: number; debe: number | null; ult
 /** Número de día en Lima (UTC−5 todo el año). */
 export const dia = (t: number) => Math.floor((t - 5 * 3_600_000) / 86_400_000);
 
-export const vigentes = (eventos: Evento[]) => {
+/** Lo mismo que exige la carpeta (electron/avance.cjs). Lo que no pasa por aquí no se podría copiar. */
+export function reconoce(x: unknown): x is Evento {
+  const e = x as Partial<Evento> | null, tipos = ["respuesta", "abrio", "nota", "anula", "ajuste", "busqueda", "apuesta", "dinamica"];
+  return Boolean(e) && typeof e === "object" && !Array.isArray(e) && e!.v === 1 && typeof e!.id === "string" && /^[A-Za-z0-9-]{8,64}$/.test(e!.id)
+    && typeof e!.aparato === "string" && /^[a-z0-9-]{4,40}$/.test(e!.aparato) && Number.isFinite(e!.t) && tipos.includes(e!.tipo as string)
+    && JSON.stringify(e).length <= (e!.tipo === "nota" ? 2_000_000 : 20_000);
+}
+
+/** Con el reloj de un equipo adelantado, un registro llega con una fecha que todavía no existe. Se conserva, pero no mueve el repaso hasta ese día. */
+export const deOtroDia = (e: Evento, ahora = Date.now()) => dia(e.t) > dia(ahora) && ["respuesta", "abrio", "ajuste"].includes(e.tipo);
+
+export const vigentes = (eventos: Evento[], ahora = Date.now()) => {
   const fuera = new Set(eventos.flatMap((e) => (e.tipo === "anula" ? [e.de] : [])));
-  return eventos.filter((e) => e.tipo !== "anula" && !fuera.has(e.id)).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
+  return eventos.filter((e) => e.tipo !== "anula" && !fuera.has(e.id) && !deOtroDia(e, ahora)).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
 };
 
 /** Una respuesta solo alarga el plazo cuando ya tocaba repasar: practicar antes no mueve la fecha.
@@ -50,8 +61,11 @@ export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): 
   return { estado: recaida ? "por afirmar" : dominada ? "dominada" : "en marcha", escalon, ultimo, debe: desde + (recaida ? 2 : ESCALERA[escalon]) };
 }
 
-/** Hasta tres fichas que ya tocan: las más atrasadas, de capítulos distintos mientras se pueda. */
-export function paraHoy(fichas: { id: string; cap: number }[], eventos: Evento[], hoy: number, cupo = 3) {
+/** Las preguntas de repaso que faltan hoy, tres como máximo contando las ya respondidas: las más atrasadas, de capítulos distintos mientras se pueda. */
+export function paraHoy(fichas: { id: string; cap: number }[], eventos: Evento[], hoy: number, tope = 3) {
+  const antes = eventos.filter((e) => dia(e.t) < hoy), respondidas = new Set(eventos.flatMap((e) => (e.tipo === "respuesta" && dia(e.t) === hoy ? [e.ficha] : [])));
+  const tocaba = (id: string) => { const d = avanceDe(id, antes).debe; return d !== null && d <= hoy; };
+  const cupo = tope - fichas.filter((f) => respondidas.has(f.id) && tocaba(f.id)).length;
   const v = fichas.map((f) => ({ ...f, debe: avanceDe(f.id, eventos).debe })).filter((f) => f.debe !== null && f.debe <= hoy).sort((a, b) => a.debe! - b.debe! || a.id.localeCompare(b.id));
   const r: typeof v = [];
   for (const f of v) if (r.length < cupo && !r.some((x) => x.cap === f.cap)) r.push(f);
@@ -71,3 +85,6 @@ export function guardadas(eventos: Evento[]) {
   for (const e of eventos) if (e.tipo === "ajuste" && e.clave.startsWith("guardada:")) { const k = e.clave.slice(9); m.delete(k); m.set(k, Boolean(e.valor)); }
   return [...m].filter(([, v]) => v).map(([k]) => k);
 }
+
+/** La ficha asignada a cada búsqueda sin resultado. Vale la última elección. */
+export const asignadas = (eventos: Evento[]) => new Map(eventos.flatMap((e) => (e.tipo === "ajuste" && e.clave.startsWith("alias:") ? [[e.clave.slice(6), e.valor] as const] : [])));

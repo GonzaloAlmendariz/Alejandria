@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { anota, useAvance } from "../avance/almacen";
+import { asignadas } from "../avance/eventos";
 import { CAPITULOS, dinamicas, fichas, guias, historias, porId } from "../catalogo";
 import { ve } from "../comun/piezas";
 import { useDespues } from "../comun/ritmo";
@@ -33,7 +34,8 @@ export function Buscador({ abierto, cierra }: { abierto: boolean; cierra: () => 
   const ref = useRef<HTMLDialogElement>(null), [q, pon] = useState(""), [i, ponI] = useState(0), { eventos } = useAvance(), consulta = useDeferredValue(q);
   const propio = useMemo(() => {
     const notas: Record<string, string> = {}, propios: Record<string, string[]> = {};
-    for (const e of eventos) { if (e.tipo === "nota") notas[e.ficha] = `${notas[e.ficha] ?? ""} ${e.texto}`; if (e.tipo === "ajuste" && e.clave.startsWith("alias:")) (propios[e.valor] ??= []).push(e.clave.slice(6)); }
+    for (const e of eventos) { if (e.tipo === "nota") notas[e.ficha] = `${notas[e.ficha] ?? ""} ${e.texto}`; }
+    for (const [t, ficha] of asignadas(eventos)) if (ficha) (propios[ficha] ??= []).push(t);
     return JSON.stringify([notas, propios]);
   }, [eventos]);
   useDespues(() => avanza(de(propio)), propio);
@@ -51,7 +53,7 @@ export function Buscador({ abierto, cierra }: { abierto: boolean; cierra: () => 
   return <dialog ref={ref} className="buscador" aria-label="Buscar" onClose={() => { if (anotar.current) anota({ tipo: "busqueda", texto: anotar.current.slice(0, 200) }); anotar.current = ""; cierra(); }} onClick={(e) => { if (e.target === ref.current) cierra(); }}>
     <input className="campo" role="combobox" aria-expanded={hall.length > 0} aria-controls="hall" aria-activedescendant={hall.length ? `h-${i}` : undefined} aria-label="Busca un concepto, un símbolo o una pregunta" placeholder="Concepto, símbolo o pregunta" value={q} autoFocus onChange={(e) => pon(e.target.value)}
       onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (hall.length) ponI((i + (e.key === "ArrowDown" ? 1 : hall.length - 1)) % hall.length); } if (e.key === "Enter" && hall[i]) { e.preventDefault(); abre(hall[i].ruta); } }} />
-    <ul className="hall" id="hall" role="listbox">{hall.map((h, k) => <li key={h.ruta} role="presentation"><button type="button" role="option" id={`h-${k}`} aria-selected={k === i} tabIndex={-1} onMouseEnter={() => ponI(k)} onClick={() => abre(h.ruta)}>{h.f ? <><b>{h.f.titulo}</b><span className="en">{h.f.en ? <i lang="en" style={{ fontStyle: "normal" }}>{h.f.en}</i> : ""} Capítulo {h.f.cap}</span><span className="r" dangerouslySetInnerHTML={{ __html: h.f.escrita ? h.f.respuesta : `Por escribir. Es del capítulo ${CAPITULOS[h.f.cap - 1].titulo}.` }} /></> : <><b>{h.g?.titulo}</b><span className="en">{h.g?.clase}</span>{h.g?.dice && <span className="r">{h.g.dice}</span>}</>}</button></li>)}</ul>
+    <ul className="hall" id="hall" role="listbox">{hall.map((h, k) => <li key={h.ruta} role="presentation"><button type="button" role="option" id={`h-${k}`} aria-selected={k === i} tabIndex={-1} onMouseMove={() => ponI(k)} onClick={() => abre(h.ruta)}>{h.f ? <><b>{h.f.titulo}</b><span className="en">{h.f.en ? <i lang="en" style={{ fontStyle: "normal" }}>{h.f.en}</i> : ""} Capítulo {h.f.cap}</span><span className="r" dangerouslySetInnerHTML={{ __html: h.f.escrita ? h.f.respuesta : `Por escribir. Es del capítulo ${CAPITULOS[h.f.cap - 1].titulo}.` }} /></> : <><b>{h.g?.titulo}</b><span className="en">{h.g?.clase}</span>{h.g?.dice && <span className="r">{h.g.dice}</span>}</>}</button></li>)}</ul>
     {sin && <p className="aviso" style={{ padding: 20 }}>No hay resultados. La búsqueda queda en Ajustes, donde puedes asignarle una ficha.</p>}
     {!q && <p className="menor" style={{ padding: 20 }}>Acepta preguntas, como "cuánta gente encuesto", nombres en inglés y símbolos como s² o ρ.</p>}
   </dialog>;
