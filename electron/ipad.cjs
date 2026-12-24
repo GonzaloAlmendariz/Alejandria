@@ -85,7 +85,8 @@ function creaServidor({ raiz, almacen, acceso, alGuardar = () => {}, alEntrar = 
 }
 
 const PROGRAMAS = ["/Applications/Tailscale.app/Contents/MacOS/Tailscale", "/opt/homebrew/bin/tailscale", "/usr/local/bin/tailscale"];
-const buscaPrograma = (existe = fs.existsSync) => PROGRAMAS.find((p) => existe(p)) ?? "";
+// La variable es solo para las pruebas.
+const buscaPrograma = (existe = fs.existsSync) => [process.env.ALEJANDRIA_TAILSCALE, ...PROGRAMAS].find((p) => p && existe(p)) ?? "";
 // Sin esta variable, el programa de la Mac abre su ventana en vez de contestar.
 const entorno = () => ({ ...process.env, TAILSCALE_BE_CLI: "1" });
 
@@ -103,6 +104,15 @@ function identidad(estado) {
   if (!/^[a-z0-9-]+(\.[a-z0-9-]+)*\.ts\.net$/i.test(nombre)) throw new Error("La Mac no tiene nombre en tu red. Activa MagicDNS en la página DNS de Tailscale.");
   if (!dueno || dueno === "tagged-devices") throw new Error("Esta Mac no está a nombre de una persona en Tailscale. Entra con tu cuenta.");
   return { nombre, dueno };
+}
+
+/** De `tailscale status --json`: si hay un iPad o un iPhone de la misma cuenta en la red, aunque ahora esté desconectado. */
+const hayIpad = (estado) => Object.values(estado?.Peer ?? {}).some((p) => p?.OS === "iOS" && p.UserID === estado.Self?.UserID);
+
+/** Lo que Ajustes necesita para decir qué paso toca, sin cambiar nada en Tailscale. */
+async function mira(programa) {
+  const estado = await pregunta(programa, ["status", "--json"]);
+  try { identidad(estado); return { conectado: true, motivo: "", ipadEnRed: hayIpad(estado) }; } catch (e) { return { conectado: false, motivo: e.message, ipadEnRed: hayIpad(estado) }; }
 }
 
 const destino = `http://127.0.0.1:${PUERTO}`;
@@ -152,4 +162,4 @@ async function retira(programa) {
   if (r.nuestro) await new Promise((listo, falla) => execFile(programa, ["serve", `--https=${r.nuestro}`, "off"], { env: entorno(), timeout: 15_000 }, (e, _s, error) => (e ? falla(new Error((error || e.message).trim())) : listo())));
 }
 
-module.exports = { PUERTO, TIPOS, buscaPrograma, creaServidor, identidad, puertos, publica, rechazo, retira, revisa, sitio };
+module.exports = { PUERTO, TIPOS, buscaPrograma, creaServidor, hayIpad, identidad, mira, puertos, publica, rechazo, retira, revisa, sitio };

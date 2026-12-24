@@ -2,8 +2,8 @@ import { useSyncExternalStore } from "react";
 import { deOtroDia, reconoce, une, vigentes, type Datos, type Evento } from "./eventos";
 
 type Respuesta = { ok: boolean; mensaje?: string; carpeta?: string; eventos?: Evento[]; guardados?: string[]; danadas?: number; errores?: string[]; /** La carpeta elegida está al día. Puede fallar ella y no la copia local. */ enCarpeta?: boolean };
-export type EstadoIpad = Respuesta & { hay?: boolean; activo?: boolean; activando?: "" | "conectando" | "permiso"; direccion?: string; /** La que tenía antes, si cambió. */ anterior?: string; dueno?: string; problema?: string; /** La última vez que el iPad pidió o mandó el avance. */ visto?: { t: number; version: string; icono: boolean } | null };
-type Puente = { leer(): Promise<Respuesta>; guardar(e: Evento[]): Promise<Respuesta>; elegir?(): Promise<Respuesta>; mostrar?(): Promise<Respuesta>; alCambiar?(avisa: () => void): void; ipad?: { estado(): Promise<EstadoIpad>; activar(): Promise<EstadoIpad>; apagar(): Promise<EstadoIpad> } };
+export type EstadoIpad = Respuesta & { hay?: boolean; activo?: boolean; activando?: "" | "conectando" | "permiso"; direccion?: string; /** La que tenía antes, si cambió. */ anterior?: string; dueno?: string; problema?: string; /** Lo que contesta Tailscale en la Mac. */ conectado?: boolean; motivo?: string; ipadEnRed?: boolean; /** La última vez que el iPad pidió o mandó el avance. */ visto?: { t: number; version: string; icono: boolean } | null };
+type Puente = { leer(): Promise<Respuesta>; guardar(e: Evento[]): Promise<Respuesta>; elegir?(): Promise<Respuesta>; mostrar?(): Promise<Respuesta>; alCambiar?(avisa: () => void): void; ipad?: { estado(): Promise<EstadoIpad>; activar(): Promise<EstadoIpad>; tailscale(): Promise<Respuesta>; apagar(): Promise<EstadoIpad> } };
 declare global { interface Window { alejandriaEscritorio?: Puente & { escritorio: true } } }
 
 /** La app abierta desde el iPad, por la red privada. La carpeta está en la Mac y a ratos no contesta. */
