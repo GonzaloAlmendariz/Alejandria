@@ -17,6 +17,6 @@ La forma de contar también depende de quién necesita la cifra.
 El contenido exacto del informe de los dos estadísticos chinos. Lo describe un estudio reciente sobre esos intercambios.
 
 ## Fuentes
-- [Origen de la palabra](https://arxiv.org/pdf/1403.5557)
-- [Jahoda sobre Quetelet](https://pmc.ncbi.nlm.nih.gov/articles/PMC4559562)
-- [Los intercambios entre China y la India](https://www.cambridge.org/core/product/823FAB90F5CCCB156A384EB0D3A55EAE)
+- [Origen de la palabra](https://arxiv.org/pdf/1403.5557): título de 1672 y uso en Alemania
+- [Jahoda sobre Quetelet](https://pmc.ncbi.nlm.nih.gov/articles/PMC4559562): crímenes y "hombre medio"
+- [Los intercambios entre China y la India](https://www.cambridge.org/core/product/823FAB90F5CCCB156A384EB0D3A55EAE): visita de 1956 y viaje de los dos estadísticos
