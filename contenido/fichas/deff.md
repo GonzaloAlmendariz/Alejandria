@@ -257,7 +257,8 @@ deff_plan <- function(b, icc) 1 + (b - 1) * icc
 deff_plan(b = c(5, 10, 20, 30), icc = 0.05)   # 1.20 1.45 1.95 2.45
 
 library(survey)
-r <- svymean(~aprueba, d, deff = TRUE)
+# "replace" compara con una muestra simple de una población enorme
+r <- svymean(~aprueba, d, deff = "replace")
 c(deff = deff(r), deft = sqrt(deff(r)))
 ```
 

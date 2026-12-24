@@ -16,7 +16,7 @@ import { inicia } from "./avance/almacen";
 import { preparaSinInternet } from "./avance/sinInternet";
 import { Buscador } from "./buscador/Buscador";
 import { CAPITULOS, dinamicas, traeFicha, guias, historias, porId } from "./catalogo";
-import { VistaBreve } from "./comun/piezas";
+import { Boton, VistaBreve } from "./comun/piezas";
 import { esRecorrido, traeFiguras, traeRecorrido } from "./figuras";
 import { cambia, enUnRato, ponLugar } from "./comun/ritmo";
 import { Capitulo } from "./pantallas/Capitulo";
@@ -25,7 +25,7 @@ import { Ficha } from "./pantallas/Ficha";
 import { Historia } from "./pantallas/Historias";
 import { Indice } from "./pantallas/Indice";
 import { Laboratorio, UnaDinamica } from "./pantallas/Laboratorio";
-import { AvisoGuardado } from "./pantallas/Ipad";
+import { AvisoGuardado, sacaCopia } from "./pantallas/Ipad";
 import { Portada } from "./pantallas/Portada";
 import { Ajustes, Guia, Repaso } from "./pantallas/Varias";
 
@@ -40,7 +40,7 @@ luz();
 oscuro.addEventListener("change", luz);
 addEventListener("tema", luz);
 
-const ruta = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+const ruta = () => location.hash.replace(/^#\/?/, "").split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
 const MENU = [["", "Portada"], ["indice", "Índice"], ["laboratorio", "Laboratorio"], ["repaso", "Repaso"], ["ajustes", "Ajustes"]] as const;
 
 function App() {
@@ -71,7 +71,7 @@ function App() {
       <nav className="nav" aria-label="Pantallas">{MENU.map(([k, t]) => <a key={k} href={`#/${k}`} aria-current={p === k ? "page" : undefined}>{t}</a>)}</nav>
       <button type="button" className="buscar-b" onClick={() => ponBusca(true)}>Buscar <kbd>{/Mac/.test(navigator.userAgent) ? "Cmd K" : "Ctrl K"}</kbd></button>
     </div></header>
-    <main>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={() => ponBusca(true)} />}</main>
+    <main><Red key={r.join("/")}>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={() => ponBusca(true)} />}</Red></main>
     <AvisoGuardado />
     <Buscador abierto={busca} cierra={() => ponBusca(false)} /><VistaBreve />
   </>;
@@ -80,7 +80,7 @@ function App() {
 class Red extends Component<{ children: ReactNode }, { error?: Error }> {
   override state: { error?: Error } = {};
   static getDerivedStateFromError(error: Error) { return { error }; }
-  override render() { return this.state.error ? <div className="banda"><h1>Error al mostrar la página</h1><p className="leer">El avance está guardado. Vuelve a cargar la página. Detalle: {this.state.error.message}</p></div> : this.props.children; }
+  override render() { return this.state.error ? <div className="banda"><div className="ancho"><h1>Error al mostrar la página</h1><p className="leer" style={{ marginTop: 16 }}>Las demás pantallas siguen disponibles. Detalle del error: {this.state.error.message}</p><div className="fila" style={{ marginTop: 16 }}><Boton principal onClick={() => { location.hash = "#/"; location.reload(); }}>Ir a la Portada</Boton><Boton onClick={() => void sacaCopia()}>Descargar una copia del avance</Boton></div></div></div> : this.props.children; }
 }
 
 void inicia();

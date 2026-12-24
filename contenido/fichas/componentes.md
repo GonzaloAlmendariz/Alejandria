@@ -115,7 +115,7 @@ $$S=\begin{pmatrix}1&\n{1}{0.6}&0.3\\0.6&1&0.3\\0.3&\n{2}{0.3}&\n{3}{1}\end{pmat
 
 El puntaje del hogar 2, sumando:
 :::anota
-$$\n{1}{0.63\cdot0.82}+\n{2}{0.63\cdot1}+\n{3}{0.46\cdot(-0.5)}=0.91$$
+$$\n{1}{0.628\cdot0.816}+\n{2}{0.628\cdot1}+\n{3}{0.460\cdot(-0.5)}=0.91$$
 1 arriba | tiene refrigeradora
 2 abajo | tiene internet
 3 arriba | no tiene auto: resta
@@ -150,7 +150,7 @@ El valor propio es 2.2, y se divide entre 4.
 $2.2/4$.
 :::
 :::solución
-55 %.
+El primer valor propio es $1+3\cdot0.4=2.2$. Los cuatro suman 4, porque cada pregunta aporta 1. Junta $2.2/4=0.55$, el 55 %.
 :::
 ### Puntaje de un hogar
 Un hogar tiene internet, y no tiene refrigeradora ni auto. Con los pesos del ejemplo, ¿cuál es su puntaje?

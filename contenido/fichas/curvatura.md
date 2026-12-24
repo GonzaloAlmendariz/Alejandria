@@ -153,7 +153,7 @@ Falta la raíz.
 $1/\sqrt{100}$.
 :::
 :::solución
-0.1.
+La curvatura es 100, la segunda derivada con el signo cambiado. La varianza es $1/100$ y su raíz, 0.1.
 :::
 ### Curvatura con una proporción chica
 20 de 200 dijeron que sí. ¿Cuánto vale la curvatura en la cumbre?
@@ -167,7 +167,7 @@ Esa es $np(1-p)$, la de la escala del logit.
 $200/(0.1\cdot0.9)$.
 :::
 :::solución
-2222.
+La proporción es $20/200=0.1$. La curvatura es $n/[p(1-p)]=200/(0.1\cdot0.9)=2222$.
 :::
 ### Información sobre un promedio
 Con datos normales de desviación 8, cada uno aporta una información de $1/64$ sobre el promedio. Con 256 datos, ¿cuál es el error estándar?

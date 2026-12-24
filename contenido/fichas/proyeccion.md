@@ -228,7 +228,7 @@ Ese es el largo de la proyección.
 ¿Cuál es el punto más cercano sobre el eje horizontal?
 :::
 :::solución
-Lo que falta es $(0,4)$.
+El punto más cercano sobre el eje horizontal es $(3,0)$. Falta $(3,4)-(3,0)=(0,4)$, que mide 4.
 :::
 ### Calibrar también es proyectar
 En una encuesta, calibras con sexo y edad. ¿Por qué ayuda si esas variables explican bien tu respuesta?

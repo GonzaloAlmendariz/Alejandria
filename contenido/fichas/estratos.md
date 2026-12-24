@@ -5,7 +5,7 @@ alias: [estratificar, muestreo estratificado, estratificación, stratification, 
 preguntas: ["¿Para qué divido la muestra en estratos?", "¿Cómo calculo el error de una muestra estratificada?", "¿Cuándo no sirve estratificar?"]
 respuesta: "Son grupos que cubren a toda la población y de los que siempre sacas gente. La diferencia entre ellos deja de contar como error."
 formula: |
-  $$V(\bar y_{\text{str}})=\n{1}{\sum_h}\n{2}{W_h^2}\,\n{3}{\Bigl(1-\frac{n_h}{N_h}\Bigr)}\frac{\n{4}{S_h^2}}{\n{5}{n_h}}$$
+  $$\begin{aligned}&V(\bar y_{\text{str}})\\[2pt]&\quad=\n{1}{\sum_h}\n{2}{W_h^2}\,\n{3}{\Bigl(1-\frac{n_h}{N_h}\Bigr)}\frac{\n{4}{S_h^2}}{\n{5}{n_h}}\end{aligned}$$
   1 abajo | suma distrito por distrito
   2 arriba | su parte de la población, al cuadrado
   3 abajo | se achica si visitas a casi todos
@@ -74,9 +74,9 @@ $$\begin{aligned}&V_{\text{simple}}-V_{\text{prop}}\\&\quad=\frac{1-f}n\Bigl(\n{
 ### d. De dónde sale la ganancia
 El paréntesis de (c) es
 :::anota
-$$\frac{\n{1}{\sum_hN_h(\bar y_{\mathcal Uh}-\bar y_{\mathcal U})^2}-\n{2}{\sum_h(1-W_h)S_h^2}}{N-1}$$
+$$\begin{aligned}&\frac1{N-1}\Bigl[\n{1}{\sum_hN_h(\bar y_{\mathcal Uh}-\bar y_{\mathcal U})^2}\\&\qquad\quad-\n{2}{\sum_h(1-W_h)S_h^2}\Bigr]\end{aligned}$$
 1 arriba | qué tan lejos está cada estrato del promedio total
-2 arriba | un descuento, casi siempre chico
+2 abajo | un descuento, casi siempre chico
 :::
 Crece con la distancia entre estratos.
 
@@ -167,10 +167,10 @@ Dos estratos con la mitad de la población cada uno. En los dos entrevistas a 50
 Correcto.
 :::
 :::si 2.828
-Falta elevar al cuadrado los pesos: cada varianza va por 1/4.
+Faltan los pesos: la varianza de cada estrato se multiplica por 1/4, el cuadrado de su parte de la población.
 :::
 :::si 2
-Olvidaste sacar la raíz.
+Falta sacar la raíz, o los pesos van sin elevar al cuadrado. Los dos caminos dan 2.
 :::
 :::pista
 $\tfrac14\cdot\tfrac{100}{50}+\tfrac14\cdot\tfrac{300}{50}$.

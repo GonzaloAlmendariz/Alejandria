@@ -3,6 +3,8 @@ export type Parte = { titulo: string; html: string; lados: Lado[] };
 export type Problema = {
   titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string }; errores: { valor: number; dice: string }[];
   opciones?: { html: string; dice: string }[]; pistas: string[]; solucion: string;
+  /** De dónde salen los datos que el enunciado da por sabidos: "p1", "ejemplo"... */
+  /** Los datos que el problema da por sabidos. */ datos?: string; contexto?: string[];
 };
 export type TipoSeccion = "idea" | "notacion" | "supuestos" | "teorema" | "demostracion" | "amano" | "ejemplo" | "problemas" | "novale" | "r" | "informe" | "lecturas" | "explica" | "figura";
 export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string };
@@ -10,7 +12,7 @@ export type Base = {
   id: string; cap: number; completa: boolean; titulo: string; necesita: string[]; mejor: string[]; en: string; simbolos: string[]; alias: string[]; preguntas: string[];
   borrador?: boolean; falta?: string; respuesta: string; respuestaLlana: string; figura?: string; calculadora?: string; ejercicios: string[]; lohr: string[];
 };
-export type Resumen = Base & { escrita: boolean; partes: TipoSeccion[]; problemas: string[] };
+export type Resumen = Base & { escrita: boolean; clases: number; partes: TipoSeccion[]; problemas: string[] };
 export type Ficha = Base & { formula: string; apuesta: { p: string; o: string[]; x: string } | null; confunde: { con: string; dice: string }[]; secciones: Seccion[] };
 export type Capitulo = {
   n: number; pregunta: string; texto: string; entrada: { ficha: string; p: string; o: string[]; x: string }[];

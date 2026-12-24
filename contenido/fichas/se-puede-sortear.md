@@ -62,7 +62,7 @@ Al final del segundo año quedan 40, y al final del tercero, ninguno. Los efecto
 Busca escasez, y que nadie quede peor de lo que está.
 :::
 :::solución
-El primero. En el segundo se puede comparar el tratamiento de hoy con uno nuevo. El tercero no se hace.
+El curso, porque los cupos no alcanzan. Con el tratamiento probado se puede comparar el de hoy con uno nuevo. Cortar el agua no se hace.
 :::
 
 ## Cuándo no vale

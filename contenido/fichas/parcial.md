@@ -151,7 +151,7 @@ El segundo efecto es negativo.
 $3+(-2)\cdot4$.
 :::
 :::solución
-$-5$.
+El cambio directo es 3. Por $z$ llega $(-2)\cdot4=-8$. En total, $3-8=-5$.
 :::
 ### Efecto igual a cero
 El efecto de un programa es $6-0.5\times\text{(hijos)}$. ¿Con cuántos hijos el efecto es cero?
@@ -165,7 +165,7 @@ Despeja: $6=0.5\times$ hijos.
 $6/0.5$.
 :::
 :::solución
-12.
+Se iguala a cero: $6-0.5\cdot\text{hijos}=0$. Sale $6/0.5=12$.
 :::
 ### Financiar un año de estudios
 Quieres saber si conviene financiar un año más de estudios a jóvenes de 18 años. ¿Qué número te sirve?

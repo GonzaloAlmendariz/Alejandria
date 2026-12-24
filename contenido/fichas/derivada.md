@@ -54,7 +54,7 @@ $$(x^2)'=2x\qquad\Bigl(\frac1x\Bigr)'=-\frac1{x^2}$$
 $$(\sqrt x)'=\frac1{2\sqrt x}\qquad\Bigl(\frac1{\sqrt x}\Bigr)'=-\frac1{2x\sqrt x}$$
 ### b. Recta tangente
 :::anota
-$$\n{1}{f(x+h)}=\n{2}{f(x)}+\n{3}{f'(x)\,h}+\n{4}{r(h)}$$
+$$\begin{aligned}&\n{1}{f(x+h)}\\[4pt]&\quad=\n{2}{f(x)}+\n{3}{f'(x)\,h}+\n{4}{r(h)}\end{aligned}$$
 1 arriba | la altura un poco más allá
 2 abajo | la altura de aquí
 3 arriba | lo que sube la recta: pendiente por paso

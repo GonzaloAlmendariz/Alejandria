@@ -185,7 +185,7 @@ Eso es 1/0.05. Falta preguntar cuántas veces hay que partir en dos para llegar 
 $s=\log_2(1/0.05)$.
 :::
 :::solución
-$\log_2 20\approx4.32$. Un p de 0.01 equivale a 6.6 caras.
+Se busca $s$ en $(1/2)^s=0.05$. Es lo mismo que $2^s=20$, y $s=\log_220\approx4.32$. Un p de 0.01 equivale a 6.6 caras.
 :::
 ### Por manzanas
 Un programa se sorteó entre 6 manzanas, 3 y 3, con 50 hogares en cada una. Alguien baraja los 300 hogares y obtiene p = 0.001. Explica qué está mal y cuál es el p más chico posible.

@@ -171,7 +171,7 @@ Eso tiene la mitad más pobre.
 $1-L(0.5)$.
 :::
 :::solución
-75 %.
+La mitad más pobre tiene $L(0.5)=0.5^2=0.25$. A la otra mitad le queda $1-0.25=0.75$, el 75 %.
 :::
 ### Gini de una curva cúbica
 Si $L(p)=p^3$, ¿cuánto vale el Gini?

@@ -17,6 +17,7 @@
     "desktop:package": "npm run build && electron-forge package",
     "desktop:make": "npm run build && electron-forge make",
     "qa:navegador": "npm run build && node scripts/qa/navegador.mjs",
+    "qa:respuestas": "npm run build && node scripts/qa/respuestas.mjs",
     "qa:avance": "node scripts/qa/avance.mjs",
     "qa:escritorio": "npm run build && node scripts/qa/escritorio.mjs",
     "qa:ipad": "npm run build && node scripts/qa/ipad.mjs"

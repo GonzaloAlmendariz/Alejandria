@@ -3,7 +3,7 @@ en: Student's t distribution
 simbolos: [t, gl, df]
 alias: [t de student, prueba t, t-test, student, grados de libertad, muestra pequeña, muestras chicas, "2.26", "1.96", distribución t]
 preguntas: ["¿Por qué uso t y no z?", "Tengo pocos casos, ¿qué uso?"]
-respuesta: "Porque la desviación también la estimas con tu muestra. Con pocos casos a veces sale chica, y la t agranda el multiplicador para compensar."
+respuesta: "La distribución t da un multiplicador más grande que la normal cuando la muestra es chica, porque la desviación también se estima con esos datos."
 formula: |
   $$\bar y\pm \n{1}{t_{n-1}}\cdot\frac {\n{2}{s}}{\sqrt n}$$
   1 abajo | ocupa el lugar del 1.96 y es más grande

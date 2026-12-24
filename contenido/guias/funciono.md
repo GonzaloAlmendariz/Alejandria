@@ -6,7 +6,7 @@ preguntas: ["¿Cómo sé si el programa tuvo efecto?", "¿Qué método de evalua
 El método depende de cómo entraron las personas al programa, porque eso define con quién se las puede comparar.
 
 ## Asignación por sorteo
-Si había más postulantes que cupos y se sorteó, compara a todos los que ganaron con todos los que perdieron, hayan participado o no. Es el método con menos supuestos. La explicación está en [[sorteo|por qué funciona el sorteo]] y [[ofrecido|lo ofrecido y lo recibido]].
+Si había más postulantes que cupos y se sorteó, compara a todos los que ganaron con todos los que perdieron, hayan participado o no. Es el método con menos supuestos. Si se sortearon colegios, aulas o manzanas en lugar de personas, el error se calcula por grupo sorteado: contar a cada persona por separado daría efectos que no existen ([[sortear-manzanas]]). La explicación está en [[sorteo|por qué funciona el sorteo]] y [[ofrecido|lo ofrecido y lo recibido]].
 
 ## Asignación por puntaje de corte
 Si entraron los de menos de cierto puntaje, compara a quienes quedaron apenas a cada lado. El resultado vale para personas cerca del corte. Es [[rd|regresión discontinua]].

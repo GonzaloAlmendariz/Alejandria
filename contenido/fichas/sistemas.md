@@ -52,7 +52,7 @@ $$\n{1}{g}\begin{pmatrix}100\\60\\30\end{pmatrix}+m\begin{pmatrix}60\\60\\20\end
 ### a. Eliminar no cambia las soluciones
 El sistema nuevo tiene exactamente las mismas que el original.
 ### b. Una, ninguna o infinitas
-No puede haber dos, ni siete.
+Hay una solución, ninguna o infinitas. Nunca dos, ni siete.
 ### c. Cuándo hay una sola
 Si hay tantas ecuaciones como incógnitas, y la eliminación encuentra un pivote en cada fila, hay una sola solución, para cualquier $\mathbf b$.
 

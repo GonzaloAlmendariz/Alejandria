@@ -44,8 +44,9 @@ Quien lee no conoce la notación matemática. Cada sección de una ficha con una
 npm test                # formato, estilo, avance, buscador, contraste
 npm run cuentas         # Python 3, sin paquetes
 npm run qa:navegador    # Chromium: toca todo, en escritorio y teléfono, de día y de noche
+npm run qa:respuestas   # números escritos de varias formas, notas, repaso y apuestas que se conservan
 npm run qa:avance       # que el avance vuelva después de borrar el navegador
 npm run qa:escritorio   # lo mismo en la ventana de Electron
 npm run qa:ipad         # Mac y iPad simulados a la vez: sin internet, cortes y unión del avance
 ```
-Las cuatro de `qa:` necesitan Playwright instalado aparte. Di siempre qué probaste y qué no.
+Las cinco de `qa:` necesitan Playwright instalado aparte. Di siempre qué probaste y qué no.

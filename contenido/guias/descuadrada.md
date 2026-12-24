@@ -23,5 +23,7 @@ Si una persona pesa diez veces más que otra, pocas entrevistas deciden el resul
 
 ## Texto para el informe
 :::copia
-Los datos se ponderaron por la probabilidad de selección y se calibraron a los totales de sexo, edad y región del censo. El ajuste supone que, dentro de cada combinación de esas variables, quienes no respondieron opinan de forma parecida a quienes sí.
+Los datos se ponderaron por la probabilidad de selección y se calibraron a los totales de sexo, edad y región del censo. El ajuste supone que la diferencia entre quienes respondieron y quienes no se explica por esas variables, cada una por separado.
 :::
+
+Si se ponderó por cada combinación de sexo, edad y región, y no por totales separados, el supuesto es otro: dentro de cada combinación, quienes no respondieron opinan de forma parecida a quienes sí.

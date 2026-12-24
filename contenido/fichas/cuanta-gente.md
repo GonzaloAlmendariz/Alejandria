@@ -3,7 +3,7 @@ en: sample size
 simbolos: [n, "n₀", MOE, e]
 alias: [tamaño de muestra, margen de error, número de encuestas, cantidad de casos, error máximo, precisión, margin of error, "385"]
 preguntas: ["¿Cuánta gente tengo que encuestar?", "¿A cuántas personas tengo que entrevistar?", "¿Cuántas encuestas necesito para un margen de 5 puntos?", "¿Qué margen de error pongo en la ficha técnica?"]
-respuesta: "La que haga que unas dos veces el error estándar sea el margen que aceptas. Para la mitad del margen, el cuádruple."
+respuesta: "Es la muestra con la que unas dos veces el error estándar iguala el margen que aceptas. Para la mitad del margen, hace falta el cuádruple."
 formula: |
   $$\n{1}{n_0}=\frac{{\n{2}{z^2\,}}{\n{3}{p(1-p)}}}{\n{4}{e^2}}$$
   1 abajo | a cuántos encuestar
@@ -44,7 +44,7 @@ $$n_0=\frac{{\n{1}{1.96^2}}\cdot\n{2}{0.7\cdot0.3}}{\n{3}{0.04^2}}=504.2$$
 2 arriba | con licencia y sin licencia
 3 abajo | 4 puntos a cada lado
 :::
-Son 505 en una población enorme. Con la corrección, $504.2/(1+504.2/5000)=458.1$, o sea **459 comercios**. Falta contar a los que no van a responder:
+Son 505 en una población enorme. Con la corrección, $504.2/(1+504.2/5000)=458.0$, o sea **459 comercios**. Falta contar a los que no van a responder:
 :::anota
 $$\frac{\n{1}{459}}{\n{2}{0.75}}=\n{3}{612}$$
 1 arriba | los que necesitas
