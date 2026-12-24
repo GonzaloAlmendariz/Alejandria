@@ -76,7 +76,7 @@ Si $w$ no guarda relación con $x$, controlarla no cambia el coeficiente de $x$.
 
 ### 1. Variable en el camino
 La igualdad es la misma de la variable omitida, con $m$ en lugar de $z$. **Queda probado (a).** Cambia el sentido. Cuando $z$ era causa de $x$, $\hat\gamma\hat\delta$ sobraba. Ahora $m$ es consecuencia de $x$, y $\hat\gamma\hat\delta$ es una parte legítima de lo que $x$ hace.
-:::usa omitida
+:::usa omitida a
 Corta es larga más $\hat\gamma\hat\delta$.
 :::
 :::cuenta Con los números de la ficha anterior
@@ -105,7 +105,7 @@ Contesta el 20 % con $x=0$ y el 60 % con $x=1$, sea cual sea $y$. El factor es $
 :::
 ### 4. Variable que solo mueve $y$
 Si $w$ no se relaciona con $x$, su $\hat\delta$ es cero. **Queda probado (c).** Suele convenir ponerla, porque achica el residuo y el error estándar.
-:::usa residuos
+:::usa residuos ficha
 Un control sin relación con $x$ deja $\tilde x$ igual.
 :::
 

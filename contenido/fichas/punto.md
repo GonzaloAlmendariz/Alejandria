@@ -78,7 +78,7 @@ $$(\mathbf y-\mathbf x)\cdot(\mathbf y-\mathbf x)=\n{1}{\mathbf y\cdot\mathbf y}
 2 abajo | el cruce sale dos veces
 :::
 **Queda probado (a).**
-:::usa dos-maneras
+:::usa dos-maneras a
 El producto de una flecha por sí misma es su largo al cuadrado.
 :::
 :::cuenta Con (3, 0) y (2, 2)
@@ -114,7 +114,7 @@ $$\cos\theta=\frac{\n{1}{S_{xy}}}{\n{2}{S_xS_y}}=\n{3}{r}$$
 3 arriba | la correlación
 :::
 **Queda probado (c).**
-:::usa covarianza
+:::usa covarianza ficha
 La covarianza es la suma de los productos de desvíos entre $n-1$.
 :::
 :::cuenta Con (1, 2, 3) y (1, 2, 6)

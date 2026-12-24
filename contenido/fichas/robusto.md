@@ -87,7 +87,7 @@ $$b=\frac{\sum u_iY_i}{\sum u_i^2}=\beta+\n{1}{\frac{\sum u_i\varepsilon_i}{\sum
 :::
 
 porque $\sum u_i=0$ y $\sum u_ix_i=\sum u_i^2$.
-:::usa recta
+:::usa recta a
 La fórmula de $b$.
 :::
 :::cuenta Tres casos
@@ -95,7 +95,7 @@ Con $u=-1,0,1$ y errores 1, $-2$ y 3, la pendiente sale $\tfrac{-1+0+3}2=1$ por 
 :::
 ### 2. Varianza de la suma
 Los $\varepsilon_i$ no se correlacionan. La varianza de una suma con pesos fijos es la suma de pesos al cuadrado por varianzas. **Queda probado (a).**
-:::usa varianzas
+:::usa varianzas b
 Constantes al cuadrado, y sin covarianzas.
 :::
 :::cuenta Tres casos

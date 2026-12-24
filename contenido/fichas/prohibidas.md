@@ -92,7 +92,7 @@ $$\begin{aligned}\text{temprana:}\;&-\tfrac16,\;\tfrac13,\;\n{1}{-\tfrac16}\\[6p
 1 derecha | año 3: tiene programa y pesa en contra
 :::
 Mientras más alto es el resultado de la temprana en el año 3, más baja $\hat\beta$.
-:::usa residuos
+:::usa residuos a
 Controlar es usar solo lo que sobra de la variable.
 :::
 :::cuenta La temprana en el año 3
@@ -120,7 +120,7 @@ $$\n{1}{(s_3+c)}-\n{2}{(s_3+b-a)}=c-(b-a)$$
 :::
 
 Promedia: $\tfrac12\bigl(a+c-b+a\bigr)=a+\tfrac{c-b}2$. **Queda probado (b).** Con $a=b=c$ queda $a$. **Queda probado (c).**
-:::usa did
+:::usa did a
 Cada corchete es una doble resta.
 :::
 :::cuenta Con la tabla

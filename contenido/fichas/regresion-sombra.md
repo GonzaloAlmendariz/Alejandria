@@ -44,7 +44,7 @@ $$\begin{aligned}V(\mathbf b)&=A(\n{1}{\sigma^2I})A'\\&=\sigma^2(X'X)^{-1}\n{2}{
 1 arriba | misma varianza en todos, sin relación
 2 abajo | una deshace a la otra: queda $\sigma^2(X'X)^{-1}$
 :::
-:::usa var-combinacion
+:::usa var-combinacion c
 $V(A\mathbf y)=A\,V(\mathbf y)\,A'$.
 :::
 ### Gauss-Markov

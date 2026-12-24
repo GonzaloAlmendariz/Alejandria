@@ -84,7 +84,7 @@ $$E(\hat\tau)=\n{1}{\bar Y(1)}-\n{2}{\bar Y(0)}=\tau$$
 2 abajo | la del control
 :::
 **Queda probado (a).** La demostración solo usa el sorteo, y no supone nada sobre las personas.
-:::usa error-estandar
+:::usa error-estandar a
 La media de una muestra aleatoria simple es insesgada.
 :::
 :::cuenta En las cuatro casas
@@ -98,7 +98,7 @@ $$\begin{aligned}\hat\tau&=\frac1{n_1}\sum_{i=1}^{N}T_iY_i(1)-\frac1{n_0}\sum_{i
 2 derecha | todo el azar queda en una sola suma
 :::
 con $u_i=Y_i(1)+\frac{n_1}{n_0}Y_i(0)$. El último término es fijo. Lo único que varía es el promedio de una muestra aleatoria simple de los $u_i$.
-:::usa contrafactual
+:::usa contrafactual a
 Qué resultado se observa en cada unidad.
 :::
 :::cuenta En las cuatro casas
@@ -119,7 +119,7 @@ $$S_u^2=\n{1}{S_1^2}+\Bigl(\frac{n_1}{n_0}\Bigr)^2\n{2}{S_0^2}+2\,\frac{n_1}{n_0
 3 arriba | cómo van juntos: no se puede estimar
 :::
 donde $S_{10}$ es la covarianza entre $Y(1)$ y $Y(0)$.
-:::usa fpc
+:::usa fpc b
 La varianza de la media de una muestra sin reemplazo.
 :::
 :::cuenta En las cuatro casas
@@ -133,7 +133,7 @@ $$\begin{aligned}V(\hat\tau)&=S_1^2\Bigl[\n{1}{\frac{n_0}{Nn_1}+\frac1N}\Bigr]\\
 2 derecha | y este en $\frac1{n_0}$
 :::
 Los dos se juntan porque $n_0+n_1=N$. **Queda probado (b).**
-:::usa covarianza
+:::usa covarianza b
 La varianza de una suma y la de una resta.
 :::
 :::cuenta En las cuatro casas
@@ -143,7 +143,7 @@ $$\tfrac56+\tfrac{10}3-\tfrac5{12}=3.75$$
 Cada grupo es una muestra aleatoria simple, así que $E(s_1^2)=S_1^2$ y $E(s_0^2)=S_0^2$. La cuenta usual estima, en promedio, los dos primeros términos de (b). Le sobra $S_\tau^2/N$, que nunca es negativo. **Queda probado (c).**
 
 El error es conservador: el intervalo sale igual o más ancho de lo necesario. Solo es exacto si el efecto es el mismo para todos.
-:::usa n-1
+:::usa n-1 c
 La varianza de una muestra es insesgada.
 :::
 :::cuenta En las cuatro casas

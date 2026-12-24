@@ -1,4 +1,4 @@
-export type Lado = { tipo: "usa" | "casas" | "nota" | "cuenta"; titulo: string; html: string; ficha?: string };
+export type Lado = { tipo: "usa" | "casas" | "nota" | "cuenta"; titulo: string; html: string; ficha?: string; /** El resultado de esa ficha que se usa, o "ficha" si no está enunciado allí. */ que?: string };
 export type Parte = { titulo: string; html: string; lados: Lado[] };
 export type Problema = {
   titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string; /** "%", "soles", "puntos"... Se ve dentro del campo. */ unidad?: string }; errores: { valor: number; dice: string; /** Nombre del error en un ejercicio con números que cambian. */ id?: string; /** Uno de src/ejercicios/familias.mjs. */ familia?: string }[];

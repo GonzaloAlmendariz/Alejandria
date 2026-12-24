@@ -107,7 +107,7 @@ $$\sum_g(\hat\theta_{(g)}-\bar z)^2=\frac{\n{1}{(c-1)\,s_z^2}}{\n{2}{(c-1)^2}}=\
 3 arriba | por $\tfrac{c-1}c$ queda $\tfrac{s_z^2}c$
 :::
 **Queda probado (a).**
-:::usa ultimo
+:::usa ultimo a
 $s_z^2/c$ es el estimador del conglomerado último.
 :::
 :::cuenta Con 18, 25, 21, 30 y 26

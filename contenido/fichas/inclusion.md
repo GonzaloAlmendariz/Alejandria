@@ -93,7 +93,7 @@ $$V(Z_i)=\n{1}{E(Z_i^2)}-\n{2}{E(Z_i)^2}=\pi_i-\pi_i^2=\n{3}{\pi_i(1-\pi_i)}$$
 3 arriba | sacas $\pi_i$ de los dos términos
 :::
 **Queda probado (a).**
-:::usa esperanza
+:::usa esperanza b
 El promedio de una variable de 0 y 1 es una probabilidad.
 :::
 :::cuenta En las cuatro casas
@@ -107,7 +107,7 @@ $$\operatorname{Cov}(Z_i,Z_j)=\n{1}{E(Z_iZ_j)}-\n{2}{E(Z_i)E(Z_j)}=\pi_{ij}-\pi_
 2 abajo | por el paso 1, cada una es su $\pi$
 :::
 **Queda probado (b).**
-:::usa covarianza
+:::usa covarianza a
 $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$.
 :::
 :::cuenta En las cuatro casas
@@ -161,7 +161,7 @@ $$\pi_{ij}=\n{1}{0.2}\cdot\n{2}{\frac{10}{25}}\cdot\n{3}{\frac{9}{24}}=0.03$$
 :::
 
 Si fueran sorteos independientes sería $0.08^2=0.0064$. Los compañeros salen juntos casi cinco veces más seguido.
-:::usa condicional
+:::usa condicional a
 La probabilidad de las dos etapas es la de la primera por la de la segunda, si ya salió el aula.
 :::
 

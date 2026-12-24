@@ -79,7 +79,7 @@ $$\begin{aligned}Y_{1t}-\sum_jw_jY_{jt}&=\tau_t+\n{1}{\delta_t\Bigl(1-\sum_jw_j\
 1 arriba | los pesos suman 1: esto es cero
 :::
 **Queda probado (a).**
-:::usa did
+:::usa did ficha
 Con un solo donante y $\lambda_t$ fija es la doble resta.
 :::
 :::cuenta Pesos que no suman 1
@@ -107,7 +107,7 @@ $$V(\hat\tau_t)=\n{1}{\sigma^2}+\sum_j\n{2}{w_j^2\,\sigma^2}$$
 2 abajo | la de un donante, con su peso al cuadrado
 :::
 **Queda probado (c).** Repartir entre varios donantes baja la varianza, pero nunca a menos de $\sigma^2$: hay una sola región con política.
-:::usa varianzas
+:::usa varianzas b
 Constantes al cuadrado y suma de varianzas.
 :::
 :::cuenta Uno, dos o diez donantes

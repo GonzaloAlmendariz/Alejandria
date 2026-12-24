@@ -79,7 +79,7 @@ $$\sum u_i\varepsilon_i=\n{1}{\sum_{i\in\text{aula }1}u_i\varepsilon_i}+\n{2}{\s
 :::
 
 La varianza de esa suma es la suma de varianzas. **Queda probado (a).**
-:::usa robusto
+:::usa robusto ficha
 El paso 1 de allá. Aquí no se puede separar caso por caso, porque dentro del grupo hay covarianzas.
 :::
 :::cuenta Dos aulas de dos alumnos
@@ -92,7 +92,7 @@ $$\begin{aligned}V\Bigl(\sum_{i\in g}u_i\varepsilon_i\Bigr)&=\n{1}{\sigma^2\sum_
 2 abajo | cada alumno con cada compañero
 :::
 
-:::usa covarianza
+:::usa covarianza b
 La varianza de una suma lleva una covarianza por cada pareja ordenada.
 :::
 :::cuenta Un aula de dos alumnos
@@ -131,7 +131,7 @@ $$\sum_{i\ne j}u_iu_j=\n{1}{0}-\n{2}{\sum_{i\in g}u_i^2}$$
 :::
 
 y $\rho_x=-\tfrac1{B-1}$. El factor queda en $1-\rho$: **menos que uno**. Esa es la ventaja de sortear dentro de cada aula. **Queda probado (c).**
-:::usa entre-dentro
+:::usa entre-dentro ficha
 Restar el promedio del grupo quita todo lo que el grupo comparte.
 :::
 :::cuenta La mitad de cada aula

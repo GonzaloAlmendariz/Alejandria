@@ -103,7 +103,7 @@ $$\text{ECM}=\n{1}{\Bigl(E\sum_ke_k\Bigr)^2}+\n{2}{V\Bigl(\sum_ke_k\Bigr)}$$
 :::
 
 **Queda probado (b).**
-:::usa sesgo-varianza
+:::usa sesgo-varianza a
 $\text{ECM}=V+\operatorname{sesgo}^2$.
 :::
 :::cuenta Dos sesgos y el azar
@@ -114,7 +114,7 @@ Uno de 4 y otro de −4 dan cero. Si arreglas solo uno, tu resultado empeora. Po
 :::
 ### 3. Correlación dentro del encuestador
 Dos respuestas recogidas por la misma persona tienen correlación $\rho_e$, por el tono, la manera de repreguntar o lo que inspira. Es la misma situación de los vecinos de una manzana, con $m$ en lugar de $b$. **Queda probado (c).**
-:::usa deff
+:::usa deff b
 $1+(b-1)\rho$ sale de contar las parejas que se parecen.
 :::
 :::cuenta 40 entrevistas por persona

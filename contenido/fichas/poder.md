@@ -113,7 +113,7 @@ $$\operatorname{SE}^2=\n{1}{\frac{S^2}n}+\n{2}{\frac{S^2}n}=\frac{2S^2}n$$
 2 abajo | el grupo sin él
 :::
 Eleva (b) al cuadrado, reemplaza y despeja $n$. **Queda probado (c).**
-:::usa sorteo
+:::usa sorteo b
 El error estándar de una diferencia entre dos grupos sorteados.
 :::
 :::cuenta En la Ciudad
@@ -142,7 +142,7 @@ $$\frac{\n{1}{45}}{\n{2}{80}+\n{3}{45}}=0.36$$
 Con poder de 20 %: se detectan 20 y las falsas alarmas siguen siendo 45. De 65 anuncios, 69 % son falsos.
 
 El corte era 0.05 en los dos casos. Cambió el poder.
-:::usa condicional
+:::usa condicional c
 Es la condicional al revés: de los anunciados, cuántos sirven.
 :::
 

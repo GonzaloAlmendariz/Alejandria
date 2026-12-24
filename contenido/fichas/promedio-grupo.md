@@ -84,7 +84,7 @@ $$\begin{aligned}&E\bigl[E(Y\mid G)\bigr]\\[4pt]&\quad=\sum_gP(G=g)\\[4pt]&\qqua
 3 derecha | ya no importa de qué grupo eran
 :::
 **Queda probado (a).**
-:::usa condicional
+:::usa condicional b
 La regla del producto y la probabilidad total.
 :::
 :::casas
@@ -98,7 +98,7 @@ $$E\bigl[\n{1}{h(G)}Y\mid G=g\bigr]=\n{2}{h(g)}\,E(Y\mid G=g)$$
 2 abajo | así que es un número y sale
 :::
 Vale para todo $g$. **Queda probado (b).**
-:::usa esperanza
+:::usa esperanza a
 Una constante sale de la esperanza.
 :::
 :::casas
@@ -112,7 +112,7 @@ $$E\bigl[h(G)\n{1}{R}\bigr]=E\bigl[h(G)\,\n{2}{E(R\mid G)}\bigr]=0$$
 2 abajo | cero: lo de más y lo de menos se cancelan
 :::
 La covarianza es $E[h(G)R]-E[h(G)]E(R)=0$. **Queda probado (c).** Al quitarle a cada quien el promedio de su grupo, ya no queda nada que el grupo pueda explicar.
-:::usa covarianza
+:::usa covarianza a
 La covarianza es $E(XY)-E(X)E(Y)$.
 :::
 :::casas

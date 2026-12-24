@@ -25,6 +25,8 @@ Una comparación escrita en `confunde` también se ve en la otra ficha, si ella 
 Se abren con `:::` y se cierran con `:::`.
 
 - Al lado de un paso: `:::usa id-de-ficha`, `:::casas`, `:::nota Título`, `:::cuenta Título`.
+- `:::usa covarianza b` muestra el resultado (b) de esa ficha al tocar el botón. Sin letra muestra todo su teorema. Con `ficha` en lugar de la letra, el botón la abre: es para una regla que ella no enuncia.
+- "(b)" y "paso 4" se vuelven botones solos cuando la ficha tiene ese resultado o ese paso.
 - En `## Explica`, `:::modelo Pregunta` da un texto con el que comparar la explicación propia: el párrafo, una línea `- idea` por cada idea que lleva y `falta | ` con la omisión más frecuente. Aparece después de escribir y la app no califica.
 - En "Un ejemplo resuelto", `:::repite` repite el cálculo con otros datos y va quitando pasos: falta el último, faltan dos y se hace entero. Cada fila es `- Nombre | caso 1 | caso 2 | …`. El caso 1 es el ejemplo. Los pasos llevan qué se hace, `- Nombre :: la raíz de la varianza | …`, y lo que se pide va entre corchetes, `[3.74]`. `si Nombre | valor en cada caso | por qué` responde a un error previsible y `tol Nombre | 1` acepta más diferencia que un redondeo. No entra en el avance. Las cuentas y los errores se rehacen en `verificacion/repite.py`.
 - `:::calculo 3` en un problema es un cálculo ajeno con un solo error, aquí en la línea 3: una línea `- paso | cuenta` por paso y `corrige | cuenta corregida | por qué`. Se toca la línea donde empieza el error. Las cuentas se rehacen en `verificacion/calculos.py`.

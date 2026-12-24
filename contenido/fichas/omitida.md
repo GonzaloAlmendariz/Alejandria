@@ -83,7 +83,7 @@ $$P(w)=\frac{\sum \n{1}{u_i}w_i}{\sum u_i^2},\qquad u_i=x_i-\bar x$$
 :::
 
 Es una suma con pesos fijos. Entonces $P(cw+dw')=cP(w)+dP(w')$.
-:::usa recta
+:::usa recta a
 $b=\sum u_iy_i/\sum u_i^2$.
 :::
 :::cuenta Las cuatro casas
@@ -94,7 +94,7 @@ Los pesos $u_i/32$ son $-\tfrac18$, 0, 0 y $\tfrac18$. La pendiente del gasto es
 - $P(x)=1$, porque $\sum u_ix_i=\sum u_i^2$.
 - $P(z)=\hat\delta$, por definición.
 - $P(e)=0$. Los residuos de la larga suman cero con los unos y con $x$.
-:::usa residuos
+:::usa residuos ficha
 Paso 1: $\sum e_iw_i=0$ para cada variable incluida.
 :::
 :::cuenta Con los mismos pesos
@@ -122,7 +122,7 @@ $$b_{\text{corta}}=\beta+\gamma\hat\delta+\n{1}{P(\varepsilon)}$$
 :::
 
 Con $x$ y $z$ dados, $P(\varepsilon)$ es una suma con pesos fijos de cosas con promedio cero. **Queda probado (b).** (c) es el signo de un producto.
-:::usa esperanza
+:::usa esperanza a
 Las constantes salen y la esperanza de una suma es la suma.
 :::
 :::cuenta Una muestra cualquiera

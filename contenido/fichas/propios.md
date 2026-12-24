@@ -134,7 +134,7 @@ $$\mathbf u'S\mathbf u=\n{1}{\lambda_1}c_1^2+\n{2}{\lambda_2}c_2^2\le\lambda_1\n
 3 arriba | vale 1: la flecha mide 1
 :::
 Se alcanza con $c_1=1$. **Queda probado (c).**
-:::usa var-combinacion
+:::usa var-combinacion a
 La varianza de una combinación es $\mathbf a'S\mathbf a$.
 :::
 :::cuenta A 22.5 grados

@@ -94,7 +94,7 @@ $$\begin{aligned}&\n{1}{E[Y_{i1}(1)-Y_{i1}(0)\mid G=1]}\\&\quad+\n{2}{E[Y_{i1}(0
 1 arriba | el ATT: con programa menos sin programa
 2 abajo | lo que habría cambiado igual, sin programa
 :::
-:::usa contrafactual
+:::usa contrafactual a
 $Y_{i1}(0)$ existe para quien recibió el programa, aunque nadie lo haya visto.
 :::
 :::cuenta En el grupo 1
@@ -128,7 +128,7 @@ $$V(\text{DD})=\n{1}{2}\cdot\frac{\n{2}{2\sigma^2(1-r)}}{\n{3}{n}}$$
 3 abajo | personas por grupo
 :::
 **Queda probado (c).**
-:::usa covarianza
+:::usa covarianza b
 La varianza de una resta baja cuando las dos medidas tienen covarianza positiva.
 :::
 :::cuenta Con 100 personas por grupo

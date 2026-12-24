@@ -103,8 +103,11 @@ const LADOS = { usa: "Usa", casas: "En las cuatro casas", nota: "Un detalle", cu
 function lados(lista, donde) {
   return lista.map(({ tipo, arg, dentro }) => {
     if (!(tipo in LADOS)) throw new Error(`${donde}: bloque desconocido ":::${tipo}"`);
+    const [ficha, que] = tipo === "usa" ? arg.split(" ") : [];
+    if (que && !/^(?:[a-e]|ficha)$/.test(que)) throw new Error(`${donde}: ":::usa ${arg}" lleva la letra de un resultado o la palabra ficha`);
+    // Con una letra se muestra ese resultado; sin ella, todo el teorema; con "ficha" se abre la ficha, porque ahí la regla no está enunciada.
     return tipo === "usa"
-      ? { tipo, titulo: LADOS.usa, html: texto(dentro), ficha: arg || undefined }
+      ? { tipo, titulo: LADOS.usa, html: texto(dentro), ficha: ficha || undefined, ...(que && { que }) }
       : { tipo, titulo: texto(arg || LADOS[tipo], true), html: texto(dentro) };
   });
 }
@@ -237,6 +240,28 @@ export function deR(html) {
 /** Cuántas clases de pregunta tiene la ficha: calcular, elegir y demostrar. */
 const clases = (f) => new Set([...f.secciones.flatMap((s) => (s.problemas ?? []).map((p) => (p.respuesta ? "calcular" : p.opciones ? "elegir" : "demostrar"))), ...f.ejercicios.filter((e) => ["numero", "linea"].includes(BANCO.find((b) => b.id === e)?.forma)).map(() => "calcular")]).size;
 
+/** Vuelve botones las citas "(b)" y "paso 4" cuando la ficha tiene ese resultado o ese paso. No toca las fórmulas, los enlaces ni lo que cita otra ficha, como los cuadros "Usa". */
+function ponCitas(f) {
+  const de = (t) => f.secciones.find((s) => s.tipo === t)?.partes ?? [], hay = new Set([...de("teorema").map((p) => p.titulo.match(/^([a-e])\. /)?.[1]), ...de("demostracion").map((p) => p.titulo.match(/^(\d+)\. /)?.[1])].filter(Boolean));
+  const boton = (x, dice) => (hay.has(x) ? `<span role="button" tabindex="0" class="cita" data-cita="${x}">${dice}</span>` : dice);
+  const AFUERA = /^\s*(?:de (?:esa|la|otra) ficha|de allá|de la otra)/, SUELTAS = /^(?:br|img|hr|input|path|line|rect|circle|use)$/;
+  const marca = (html) => {
+    const trozos = html.split(/(<[^>]+>)/), pila = [];
+    return trozos.map((t, i) => {
+      const e = t.match(/^<(\/?)([a-z0-9-]+)/i);
+      if (e) { if (e[1]) pila.pop(); else if (!SUELTAS.test(e[2]) && !t.endsWith("/>")) pila.push(/class="(?:[^"]* )?(?:katex|codigo|termino|cita|ec|anota-ec)[ "]|^<(?:code|a|button|h[1-6])\b/.test(t)); return t; }
+      if (pila.some(Boolean)) return t;
+      const sigue = (k) => t.slice(k) || (trozos.slice(i + 2).find((x) => x && !x.startsWith("<")) ?? "");
+      return t.replace(/\(([a-e])\)/g, (m, x, k) => (/[Pp]robado(?:s)?(?: \([a-e]\),?(?: y)?)* $/.test(t.slice(0, k)) || AFUERA.test(sigue(k + m.length)) ? m : boton(x, m)))
+        .replace(/\b([Pp]asos? )(\d+)(?:( y | a )(\d+))?/g, (m, p, a, y, b, k) => (AFUERA.test(t.slice(k + m.length)) ? m : boton(a, p + a) + (b ? y + boton(b, b) : "")));
+    }).join("");
+  };
+  for (const s of f.secciones) {
+    if (["problemas", "notacion", "r"].includes(s.tipo)) continue;
+    for (const x of [s, ...(s.partes ?? []), ...(s.lados ?? []), ...(s.partes ?? []).flatMap((p) => p.lados)]) if (x.html && !x.ficha) x.html = marca(x.html);
+  }
+}
+
 export function compilaFicha(archivo, temario) {
   const id = path.basename(archivo, ".md");
   const base = temario.find((f) => f.id === id);
@@ -282,6 +307,7 @@ export function compilaFicha(archivo, temario) {
       f.secciones.push(s);
     }
     ponContexto(f);
+    ponCitas(f);
   } catch (e) {
     throw new Error(`${id}: ${e.message}`);
   }

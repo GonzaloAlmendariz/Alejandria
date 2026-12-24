@@ -117,7 +117,7 @@ $$X^2\approx\frac{d^2}{V_{\text{suelta}}}=\n{1}{\frac{d^2}{V_{\text{diseño}}}}\
 2 abajo | $\delta$; el $V_{\text{diseño}}$ entra y sale
 :::
 La prueba común da significativo cuando $\delta Z^2>1.96^2$, o sea $|Z|>1.96/\sqrt\delta$. **Queda probado (b).**
-:::usa valor-p
+:::usa valor-p ficha
 $d$ entre su error estándar correcto es normal estándar si no hay relación.
 :::
 :::cuenta Aulas enteras
@@ -130,7 +130,7 @@ $$V(d)=\n{1}{[1+(b-1)\rho]}\cdot\n{2}{\bigl[V_{\text{suelta}}(p_1)+V_{\text{suel
 1 arriba | el mismo factor en los dos turnos: sale
 2 abajo | la varianza con personas independientes
 :::
-:::usa deff
+:::usa deff b
 El efecto de diseño de un promedio.
 :::
 :::cuenta Aulas de 20
@@ -145,7 +145,7 @@ $$V(d_{\text{aula}})=\frac{4\sigma^2}b\Bigl[1+\n{1}{\Bigl(\frac b2-1\Bigr)\rho}-
 3 arriba | la resta es mayor, por uno
 :::
 Con alumnos independientes sería $\tfrac{4\sigma^2}b$. **Queda probado (c).**
-:::usa covarianza
+:::usa covarianza b
 $V(A-B)=V(A)+V(B)-2\operatorname{Cov}(A,B)$.
 :::
 :::cuenta Aulas de 20

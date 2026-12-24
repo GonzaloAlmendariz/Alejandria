@@ -47,7 +47,7 @@ $$\n{1}{P_1(\text{solo }B)}\le k\,\n{2}{P_0(\text{solo }B)}\le k\,\n{3}{P_0(\tex
 lee | con el mismo gasto en falsas alarmas, $A$ detecta igual o más.
 :::
 Al devolver lo que comparten, el poder de $A$ es igual o mayor. **Queda probado.**
-:::usa poder
+:::usa poder ficha
 El poder es la probabilidad de rechazar cuando la otra hipótesis es cierta.
 :::
 :::nota Relación con el reparto de la muestra

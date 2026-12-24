@@ -78,7 +78,7 @@ $$\operatorname{Cov}(T,Y)=\n{1}{\tau V(T)}+\n{2}{b\operatorname{Cov}(T,X)}$$
 2 abajo | lo que viene de las ganas
 :::
 Como $T=aX+U$, $\operatorname{Cov}(T,X)=aV(X)$. Se divide entre $V(T)$. Con $X$ fija, $bX$ es una constante y ya no entra en ninguna covarianza: queda $\tau$. **Queda probado (a).** El término que sobra es el sesgo de selección escrito con pendientes.
-:::usa covarianza
+:::usa covarianza ficha
 La covarianza se reparte en las sumas, y una constante no covaría con nada.
 :::
 :::cuenta Con números
@@ -92,7 +92,7 @@ $$Y=cT+b(\n{1}{aT+U})+V=(\n{2}{c+ab})T+bU+V$$
 2 abajo | camino directo más el que pasa por $X$
 :::
 Subir $T$ en 1 sube $Y$ en $c+ab$. Si fijas $X$, el camino que pasa por $X$ queda bloqueado y solo se ve $c$. **Queda probado (b).**
-:::usa contrafactual
+:::usa contrafactual ficha
 Un efecto es lo que cambia en $Y$ cuando cambias $T$.
 :::
 :::cuenta Con números
@@ -106,7 +106,7 @@ $$\begin{aligned}&\n{1}{0}-\tfrac12\sigma^2-\tfrac12\sigma^2+\tfrac14\cdot2\sigm
 2 abajo | la produjo el control
 :::
 **Queda probado (c).** No había ninguna relación y controlar la creó. El motivo es simple: si sabes la suma, más de uno obliga a menos del otro.
-:::usa covarianza
+:::usa covarianza ficha
 La covarianza se reparte en las sumas.
 :::
 :::cuenta Con dos monedas

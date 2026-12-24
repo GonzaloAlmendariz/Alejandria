@@ -86,7 +86,7 @@ Entre 0.5 y 0.8 hay $0.64-0.25=0.39$.
 :::
 ### 2. Derivada de la acumulada
 $F(x+h)-F(x)$ es el área de un tramo de ancho $h$, casi $f(x)h$. Divide entre $h$ y achica. **Queda probado (b).**
-:::usa altura-prob
+:::usa altura-prob b
 La probabilidad de un tramo corto es altura por ancho.
 :::
 :::cuenta En $x=0.5$
@@ -102,7 +102,7 @@ Detrás de `rexp` o de `rnorm` hay números entre 0 y 1, transformados.
 :::
 ### 4. De la proporción al percentil
 Mira la proporción de la muestra por debajo del percentil real $q_p$. Es una proporción común: su error es $\sqrt{p(1-p)/n}$. El percentil de la muestra es el valor donde esa proporción llega a $p$. Si la proporción se desvía en $\Delta$, hay que moverse en horizontal $\Delta$ entre la pendiente, que es $f(q_p)$. **Queda probado (d),** como aproximación.
-:::usa delta
+:::usa delta a
 La derivada de $F^{-1}$ es uno entre la derivada de $F$.
 :::
 :::cuenta La mediana de una normal

@@ -93,7 +93,7 @@ $$\text{ECM}=\n{1}{E\bigl[(\hat\theta-E\hat\theta)^2\bigr]}+\operatorname{sesgo}
 :::
 
 **Queda probado (a).**
-:::usa esperanza
+:::usa esperanza a
 Una constante sale de la esperanza.
 :::
 :::cuenta En las cuatro casas

@@ -11,7 +11,7 @@ import { Pasos } from "./Significado";
 
 export const nombre = (id: string) => porId.get(id)?.titulo ?? id;
 
-const Lados = ({ l }: { l: Lado[] }) => <aside>{l.map((x, i) => <div key={i} className={`lado l-${x.tipo}`}><Html html={x.titulo} como="h4" clase="" /><Html html={x.html} clase="" />{x.ficha && <Boton onClick={() => ve(`/ficha/${x.ficha}`)}>{nombre(x.ficha)}</Boton>}</div>)}</aside>;
+const Lados = ({ l }: { l: Lado[] }) => <aside>{l.map((x, i) => <div key={i} className={`lado l-${x.tipo}`}><Html html={x.titulo} como="h4" clase="" /><Html html={x.html} clase="" />{x.ficha && (x.que === "ficha" ? <Boton onClick={() => ve(`/ficha/${x.ficha}`)}>{nombre(x.ficha)}</Boton> : <Boton data-regla={x.ficha} data-cita={x.que} aria-label={`${nombre(x.ficha)}, ver la regla`}>{nombre(x.ficha)}</Boton>)}</div>)}</aside>;
 const Paso = ({ p }: { p: Parte }) => <section className="paso"><div><Html html={p.titulo} como="h3" clase="" /><Html html={p.html} /></div><Lados l={p.lados} /></section>;
 const Libre = ({ s }: { s: Seccion }) => (s.html || s.lados?.length ? <div className="paso libre"><Html html={s.html} /><Lados l={s.lados ?? []} /></div> : null);
 

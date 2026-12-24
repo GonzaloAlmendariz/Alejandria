@@ -66,7 +66,7 @@ $$\n{1}{\frac{8\sigma^2}m}\quad\text{en vez de}\quad\n{2}{\frac{2\sigma^2}m}$$
 
 ### 1. Límites en el corte
 Por arriba todos reciben: el promedio de $Y$ es $E[Y(1)\mid R=r]$, y al acercarse llega a $E[Y(1)\mid R=c]$, porque no salta. Por abajo nadie recibe, y llega a $E[Y(0)\mid R=c]$. Resta. **Queda probado (a).**
-:::usa metodos
+:::usa metodos b
 Cerca del corte el sesgo de selección se hace cero.
 :::
 :::cuenta La beca
@@ -100,7 +100,7 @@ $$\n{1}{2}\Bigl(\n{2}{\frac{\sigma^2}m}+\n{3}{\frac{3\sigma^2}m}\Bigr)=\frac{8\s
 3 abajo | la pendiente agrega el triple
 :::
 **Queda probado (c).**
-:::usa robusto
+:::usa robusto a
 $V(b)=\sigma^2/\sum u_i^2$, y la pendiente no se correlaciona con $\bar Y$.
 :::
 :::cuenta Con 50 casos a cada lado

@@ -88,7 +88,7 @@ $$d(t)=\n{1}{f(x+t)-T_1(t)}-\n{2}{\tfrac12Mt^2}$$
 Hay que ver que nunca pasa de cero. En $t=0$ valen cero $d$ y también su pendiente, $d'(t)=f'(x+t)-f'(x)-Mt$.
 Su segunda derivada es $f''(x+t)-M\le0$. Entonces $d'$ no sube: empieza en 0 y queda en 0 o menos. Entonces $d$ tampoco sube: $d(h)\le0$. Es decir,
 $$f(x+h)-T_1(h)\le\tfrac12Mh^2$$
-:::usa minimo
+:::usa minimo ficha
 Si la derivada es negativa o cero en un tramo, la función no sube en ese tramo.
 :::
 :::cuenta A mitad de camino

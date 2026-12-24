@@ -94,7 +94,7 @@ con $K=\sum_hW_hS_h\sqrt{c_h}$.
 
 ### 1. Traslado de un sol
 Quita un sol de la zona 1 y ponlo en la 2. Son $1/c_1$ entrevistas menos y $1/c_2$ más. Si la derivada de $V$ por sol no es igual en las dos, uno de los dos traslados baja la varianza. En el óptimo no puede haber mejora, así que son iguales. La derivada de $W_h^2S_h^2/n_h$ respecto de $n_h$ es $-W_h^2S_h^2/n_h^2$, y por sol se divide entre $c_h$. **Queda probado (a).**
-:::usa minimo
+:::usa minimo a
 Si hubiera pendiente en alguna dirección permitida, no sería el mínimo.
 :::
 :::cuenta 60 y 60 entrevistas
@@ -124,7 +124,7 @@ $$V\cdot B=\n{1}{\sum_h\Bigl(\frac{W_hS_h}{\sqrt{n_h}}\Bigr)^2}\n{2}{\sum_h\bigl
 3 arriba | los $n_h$ se cancelan: es $K^2$, no depende del reparto
 :::
 Entonces $V\ge K^2/B$, y el reparto de (b) lo alcanza. **Queda probado (b).**
-:::usa punto
+:::usa punto b
 Un producto punto no pasa del producto de los largos, porque el coseno no pasa de 1.
 :::
 :::cuenta Otro reparto de 3000 soles

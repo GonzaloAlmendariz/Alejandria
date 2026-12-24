@@ -82,7 +82,7 @@ $$\n{1}{E\bigl[((\ln f)')^2\bigr]}=\n{2}{E\bigl[-(\ln f)''\bigr]}$$
 2 abajo | la curvatura, con el signo cambiado
 :::
 El puntaje promedia cero, así que a la izquierda está su varianza. Con $n$ datos independientes, las dos partes se multiplican por $n$. **Queda probado (a).**
-:::usa maximo-curva
+:::usa maximo-curva b
 El puntaje promedia cero en el valor real.
 :::
 :::cuenta Un sí o no, con $p=0.6$
@@ -104,7 +104,7 @@ $$\n{1}{\hat\theta-\theta_0}\approx\frac{\n{2}{U(\theta_0)}}{\n{3}{I(\theta_0)}}
 2 arriba | la pendiente que dejó el azar
 3 abajo | en un cerro angosto, esa pendiente mueve poco
 :::
-:::usa taylor
+:::usa taylor b
 Una recta en lugar de la curva.
 :::
 :::cuenta 58 de 100

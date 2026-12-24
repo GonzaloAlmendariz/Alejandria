@@ -81,7 +81,7 @@ $$\begin{aligned}\operatorname{Cov}(X,X')&=\,\n{1}{\operatorname{Cov}(T,T)}+\ope
 :::
 
 Queda $V(T)$. Divide entre $V(X)$, que es la varianza de las dos. **Queda probado (a).**
-:::usa covarianza
+:::usa covarianza ficha
 La covarianza se reparte entre los sumandos.
 :::
 :::cuenta Varianzas de 6 y 4
@@ -112,7 +112,7 @@ $$r_k=\frac{\n{1}{r}}{r+\n{2}{\frac{1-r}k}}=\n{3}{\frac{kr}{1+(k-1)r}}$$
 :::
 
 **Queda probado (c).**
-:::usa error-estandar
+:::usa error-estandar b
 Promediar $k$ ruidos independientes divide la varianza entre $k$.
 :::
 :::cuenta De una pregunta a dos

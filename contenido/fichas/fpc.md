@@ -78,7 +78,7 @@ $$\n{1}{E(Y_k)=\bar y_{\mathcal U}}\qquad \n{2}{V(Y_k)=\sigma^2}$$
 1 arriba | en promedio, el de todas las casas
 2 abajo | varía como varían las casas
 :::
-:::usa varianzas
+:::usa varianzas ficha
 La varianza de un sorteo de una unidad es $\sigma^2$, la que divide entre $N$.
 :::
 :::casas
@@ -93,7 +93,7 @@ $$V(\bar y)=\n{1}{\frac1{n^2}}{\n{2}{\sum_{k=1}^{n}V(Y_k)}}=\frac{n\sigma^2}{n^2
 3 abajo | una $n$ se cancela
 :::
 **Queda probado (a).**
-:::usa covarianza
+:::usa covarianza b
 La varianza de una suma, cuando las covarianzas son cero.
 :::
 :::casas
@@ -111,7 +111,7 @@ $$\gamma=\n{1}{-}\frac{\sigma^2}{\n{2}{N-1}}$$
 1 arriba | si sale uno alto, quedan más bajos
 2 abajo | se reparte entre los que quedan
 :::
-:::usa covarianza
+:::usa covarianza b
 Una varianza por cada extracción y una covarianza por cada par ordenado.
 :::
 :::casas
@@ -126,7 +126,7 @@ $$\begin{aligned}V(\bar y)&=\frac1{n^2}\bigl[n\sigma^2+\n{1}{n(n-1)\gamma}\bigr]
 3 derecha | los que quedan en la bolsa
 :::
 Ahora cambia $\sigma^2$ por $\tfrac{N-1}N S^2$. El $N-1$ se cancela y queda $\tfrac{N-n}N=1-\tfrac nN$. **Queda probado (b).**
-:::usa varianzas
+:::usa varianzas ficha
 La relación entre $\sigma^2$ y $S^2$.
 :::
 :::casas

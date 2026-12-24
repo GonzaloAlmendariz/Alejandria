@@ -48,7 +48,7 @@ $$\n{1}{E(D)}\ge\n{2}{\varepsilon^2}\cdot\n{3}{P(|\hat\theta-\theta|>\varepsilon
 3 arriba | cada cuánto pasa una falla grande
 :::
 Divide entre $\varepsilon^2$. Es la desigualdad de Chebyshev. Si $E(D)\to0$, la probabilidad también. **Queda probado.**
-:::usa sesgo-varianza
+:::usa sesgo-varianza a
 El error cuadrático medio es sesgo al cuadrado más varianza.
 :::
 :::cuenta Con el promedio

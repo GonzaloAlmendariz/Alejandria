@@ -105,7 +105,7 @@ $$E\Bigl(\frac{\n{1}{s_z^2}}c\Bigr)=\frac{\n{2}{\tau^2}}c=\n{3}{V(\bar z)}$$
 3 abajo | lo del paso 1
 :::
 **Queda probado (a).**
-:::usa n-1
+:::usa n-1 c
 La misma cuenta de la [[n-1|división entre $n-1$]], con UPM en vez de hogares.
 :::
 :::cuenta Con manzanas y casas
@@ -113,7 +113,7 @@ Cada $z$ vale 2, 4, 6 u 8 con probabilidad $\tfrac14$, así que $\tau^2=5$ y $V(
 :::
 ### 3. Suma de los estratos
 El estimador es una suma de estimadores independientes, uno por estrato. Las varianzas se suman, y cada una se estima sin sesgo con sus propias UPM. **Queda probado (b).**
-:::usa estratos
+:::usa estratos ficha
 Sorteos separados son independientes.
 :::
 :::cuenta Dos estratos inventados

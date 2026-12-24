@@ -64,7 +64,7 @@ Es mínima en $c=\bar x$, el promedio.
 
 ### 1. Pendiente distinta de cero
 Supón $f'(x^*)>0$. Cerca de $x^*$ la curva se parece a una recta que sube, así que un paso pequeño a la izquierda la baja. Si $f'(x^*)<0$, se baja hacia la derecha. En los dos casos había algo menor. **Queda probado (a).**
-:::usa derivada
+:::usa derivada b
 Lo que sobra respecto de la recta es mucho menor que el paso.
 :::
 :::cuenta Un paso a la izquierda

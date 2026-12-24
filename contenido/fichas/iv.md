@@ -85,7 +85,7 @@ $$\operatorname{Cov}(Z,Y)=\n{1}{\beta}\operatorname{Cov}(Z,D)+\n{2}{\operatornam
 2 abajo | cero por (2): no hay otra vía
 :::
 Divide, que por (1) se puede. **Queda probado (a).**
-:::usa covarianza
+:::usa covarianza ficha
 La covarianza reparte sumas, y con una constante es cero.
 :::
 :::cuenta Los vales
@@ -102,7 +102,7 @@ $$\operatorname{Cov}(Z,Y)=\n{1}{q(1-q)}\bigl(\n{2}{E[Y\mid1]-E[Y\mid0]}\bigr)$$
 2 abajo | la diferencia entre los dos grupos
 :::
 **Queda probado (b).** La lectura por cumplidores está demostrada en la ficha [[ofrecido|efecto de ofrecer y de recibir]].
-:::usa ofrecido
+:::usa ofrecido c
 Quienes participan siempre o nunca no aportan a ninguna de las dos diferencias.
 :::
 :::cuenta Los vales

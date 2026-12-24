@@ -73,7 +73,7 @@ $$A\bigl(\n{1}{\mathbf u+t(\mathbf v-\mathbf u)}\bigr)=\mathbf b+t(\n{2}{\mathbf
 2 abajo | se cancela: también es solución
 :::
 Toda la recta que pasa por las dos es solución. **Queda probado (b).**
-:::usa matriz
+:::usa matriz c
 $A$ respeta sumas y múltiplos.
 :::
 :::cuenta Una sola ecuación
