@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { anota, useAvance } from "../avance/almacen";
 import { avanceDe, ESCALERA, masParaHoy, paraHoy, type Avance, type Evento } from "../avance/eventos";
-import { motivoDe, preguntaDe } from "../avance/repaso";
+import { fecha, fichasDe, motivoDe, preguntaDe, quitadas } from "../avance/repaso";
 import { siguientes } from "../avance/siguiente";
-import { CAPITULOS, cargas, fichas, parteDe, porId } from "../catalogo";
-import { Aviso, Espera } from "../comun/Aviso";
+import { CAPITULOS, cargas, fichas, guias, parteDe, porId } from "../catalogo";
+import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
 import { Boton, Html, ve } from "../comun/piezas";
 import { useHoy } from "../comun/ritmo";
 import { seMuestra } from "../ejercicios/variantes";
@@ -13,7 +13,6 @@ import { EleccionMetodo } from "./EleccionMetodo";
 import { problemaDe } from "./Problemas";
 import { PreguntaRepaso, Solucion, type Contestada } from "./PreguntaRepaso";
 
-const fecha = (d: number) => new Date(d * 86_400_000 + 17 * 3_600_000).toLocaleDateString("es-PE", { day: "numeric", month: "long", timeZone: "America/Lima" });
 const MAS = ["", "Una más", "Dos más", "Tres más", "Cuatro más", "Cinco más"], escritas = fichas.filter((x) => x.escrita);
 /** Lo que pasó con cada problema de la sesión. Sin `evento`, quedó para otra. */
 type Hecho = { ficha: string; evento?: string; bien?: boolean };
@@ -21,23 +20,32 @@ type Hecho = { ficha: string; evento?: string; bien?: boolean };
 /** Los cinco plazos. El cuadro negro es el que toca ahora; la línea de abajo marca el anterior. */
 const Plazos = ({ ahora, antes }: { ahora: number; antes?: number }) => <div className="rep-plazos" role="img" aria-label={antes === undefined ? `Plazos: ${ESCALERA.join(", ")} días` : `Plazo anterior: ${ESCALERA[antes]} días. Plazo actual: ${ESCALERA[ahora]} días.`}>{ESCALERA.map((d, k) => <span key={d} className={`${k === ahora ? "es" : ""} ${k === antes && antes !== ahora ? "era" : ""}`}>{d} días</span>)}</div>;
 
+/** Con `guia`, un problema de cada ficha que enlaza esa guía y ya se abrió. Responder antes de tiempo no mueve las fechas. */
+export function Repaso({ guia }: { guia?: string }) {
+  const g = guias.find((x) => x.id === guia);
+  return !guia ? <Sesion /> : g ? <Sesion g={g} /> : <NoEncontrada titulo="Guía no encontrada" causa="Ninguna guía de trabajo tiene esta dirección." />;
+}
+
 /** Hasta cinco problemas al día, de fichas ya respondidas. Al terminar se pueden pedir más. */
-export function Repaso() {
+function Sesion({ g }: { g?: (typeof guias)[number] }) {
   const { eventos, listo } = useAvance(), hoy = useHoy(), [cola, pon] = useState<string[] | null>(null), [i, ponI] = useState(0), [hechos, ponHechos] = useState<Hecho[]>([]);
-  useEffect(() => { if (listo && !cola) pon(paraHoy(escritas, eventos, hoy).map((x) => x.id)); }, [listo, cola, eventos, hoy]);
+  const suyas = useMemo(() => (g ? fichasDe(g).filter((x) => escritas.some((f) => f.id === x)) : null), [g]), abiertas = new Set(eventos.flatMap((e) => (e.tipo === "abrio" || e.tipo === "respuesta" ? [e.ficha] : []))), sinAbrir = suyas?.filter((x) => !abiertas.has(x)) ?? [];
+  useEffect(() => { if (listo && !cola) pon(suyas ? suyas.filter((x) => abiertas.has(x)) : paraHoy(escritas, eventos, hoy).map((x) => x.id)); }, [listo, cola, eventos, hoy]);
   // Mientras la carpeta contesta se ve lo que ya hay en el equipo.
   if (!cola) return <div className="banda"><div className="ancho"><h1>Repaso</h1><Espera>Leyendo el avance.</Espera>{eventos.length > 0 && <Mapa eventos={eventos} />}</div></div>;
   const id = cola[i], pasa = (h: Hecho) => { ponHechos([...hechos, h]); ponI(i + 1); };
   const debe = fichas.flatMap((x) => { const d = avanceDe(x.id, eventos, x.clases).debe; return d === null ? [] : [{ x, d }]; }).sort((a, b) => a.d - b.d);
   const mas = masParaHoy(escritas, eventos, hoy, cola).map((x) => x.id);
-  return <div className="banda"><div className="ancho"><h1>Repaso</h1>
+  return <div className="banda"><div className="ancho">{g && <nav className="migas" aria-label="Ubicación"><a href={`#/guia/${g.id}`}>Guía: {g.titulo}</a></nav>}<h1>{g ? "Repaso de la guía" : "Repaso"}</h1>
     {id ? <Turno key={id} id={id} n={i} total={cola.length} pasa={pasa} />
-      : cola.length ? <Resumen hechos={hechos} eventos={eventos} hoy={hoy} mas={mas.length} seguir={() => { pon([...cola, ...mas]); }} />
+      : cola.length ? <Resumen hechos={hechos} eventos={eventos} hoy={hoy} mas={g ? 0 : mas.length} seguir={() => { pon([...cola, ...mas]); }} />
+        : g ? <div className="rep-cierre"><p className="leer">Las fichas de esta guía todavía no se han abierto. Después de leerlas, aquí sale un problema de cada una.</p></div>
         : debe.length ? <div className="rep-cierre"><p className="leer">No hay problemas para hoy.{debe[0].d > hoy && ` El próximo repaso es el ${fecha(debe[0].d)}.`}</p>{mas.length > 0 && <div className="fila"><Boton principal onClick={() => pon(mas)}>{MAS[mas.length]}</Boton></div>}</div>
           : <Inicio eventos={eventos} />}
-    {!id && debe.length > 0 && <Fechas debe={debe} hoy={hoy} />}
-    {!id && <EleccionMetodo />}
-    {!id && debe.length > 0 && <Mapa eventos={eventos} />}
+    {!id && sinAbrir.length > 0 && <section className="rep-fechas"><h2>Fichas sin abrir</h2><div className="fila">{sinAbrir.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{porId.get(x)!.titulo}</Boton>)}</div></section>}
+    {!id && !g && (debe.length > 0 || quitadas(eventos).length > 0) && <Fechas debe={debe} hoy={hoy} fuera={quitadas(eventos)} />}
+    {!id && !g && <EleccionMetodo />}
+    {!id && !g && debe.length > 0 && <Mapa eventos={eventos} />}
   </div></div>;
 }
 
@@ -66,8 +74,8 @@ function Turno({ id, n, total, pasa }: { id: string; n: number; total: number; p
             <div id="rep-dicho"><h3>{r.titulo}</h3>{r.html && <Html html={r.html} />}</div>
             {r.abre && <Solucion f={f} p={q.p} />}
             <p className="menor rep-origen">{q.p.html.trim() && <>Problema: <span dangerouslySetInnerHTML={{ __html: q.p.titulo }} /><br /></>}Ficha: <a href={`#/ficha/${id}`}>{f.titulo}</a></p>
-            <Plazos ahora={a.escalon} antes={r.antes.ultimo === null ? undefined : r.antes.escalon} />
-            <p className="leer"><b>Próximo repaso: {fecha(a.debe!)}.</b> {motivoDe(r.antes, a, r.evento, hoy)}</p>
+            {a.debe === null ? <p className="leer" style={{ marginTop: 16 }}>La ficha está fuera del repaso. La respuesta queda registrada.</p> : <><Plazos ahora={a.escalon} antes={r.antes.ultimo === null ? undefined : r.antes.escalon} />
+              <p className="leer"><b>Próximo repaso: {fecha(a.debe)}.</b> {motivoDe(r.antes, a, r.evento, hoy)}</p></>}
             <div className="fila"><button ref={sigue} type="button" className="b" aria-describedby="rep-dicho" onKeyDown={(e) => { if (e.repeat) e.preventDefault(); }} onClick={() => pasa({ ficha: id, evento: r.evento.id, bien: r.evento.bien })}>{n + 1 < total ? "Siguiente" : "Ver el resumen"}</button><Boton onClick={() => { anota({ tipo: "anula", de: r.evento.id }); ponR(null); ponVez(vez + 1); }}>Deshacer la respuesta</Boton></div>
           </div>}</section>}
   </>;
@@ -78,7 +86,7 @@ function Resumen({ hechos, eventos, hoy, mas, seguir }: { hechos: Hecho[]; event
   const ref = useRef<HTMLParagraphElement>(null), vale = new Set(eventos.map((e) => e.id)), dichas = hechos.filter((h) => h.evento && vale.has(h.evento));
   useEffect(() => { ref.current?.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: "instant" }); }, []);
   return <section className="rep-cierre"><p className="leer" ref={ref} tabIndex={-1}>{dichas.length ? `Correctas: ${dichas.filter((h) => h.bien).length} de ${dichas.length}` : "Sin respuestas en esta sesión"}</p>
-    <ul className="lista">{hechos.map((h, k) => { const f = porId.get(h.ficha)!, si = h.evento && vale.has(h.evento), d = avanceDe(h.ficha, eventos, f.clases).debe; return <li key={k}><a className="item" href={`#/ficha/${h.ficha}`}><b>{f.titulo}</b><span className="r">{si ? (h.bien ? "Correcta" : "Incorrecta") : h.evento ? "Respuesta anulada" : "Para otra sesión"}</span><span className="menor">{d !== null && d > hoy ? fecha(d) : "Pendiente"}</span></a>{si ? <Boton aria-label={`Deshacer la respuesta de ${f.titulo}`} onClick={() => anota({ tipo: "anula", de: h.evento! })}>Deshacer</Boton> : null}</li>; })}</ul>
+    <ul className="lista">{hechos.map((h, k) => { const f = porId.get(h.ficha)!, si = h.evento && vale.has(h.evento), d = avanceDe(h.ficha, eventos, f.clases).debe; return <li key={k}><a className="item" href={`#/ficha/${h.ficha}`}><b>{f.titulo}</b><span className="r">{si ? (h.bien ? "Correcta" : "Incorrecta") : h.evento ? "Respuesta anulada" : "Para otra sesión"}</span><span className="menor">{d === null ? "Fuera del repaso" : d > hoy ? fecha(d) : "Pendiente"}</span></a>{si ? <Boton aria-label={`Deshacer la respuesta de ${f.titulo}`} onClick={() => anota({ tipo: "anula", de: h.evento! })}>Deshacer</Boton> : null}</li>; })}</ul>
     <div className="fila"><Boton principal onClick={() => ve("/")}>Continuar estudiando</Boton>{mas > 0 && <Boton onClick={seguir}>{MAS[mas]}</Boton>}</div></section>;
 }
 
@@ -91,8 +99,11 @@ function Inicio({ eventos }: { eventos: Evento[] }) {
 
 const TRAMOS: [string, number, number][] = [["Pendientes", -Infinity, 0], ["Esta semana", 1, 7], ["Este mes", 8, 30], ["Más adelante", 31, Infinity]];
 /** Los próximos repasos, agrupados. Cada grupo se abre para ver sus fichas. */
-function Fechas({ debe, hoy }: { debe: { x: { id: string; titulo: string }; d: number }[]; hoy: number }) {
-  return <section className="rep-fechas"><h2>Próximos repasos</h2><div>{TRAMOS.map(([t, de, al]) => { const l = debe.filter((y) => y.d - hoy >= de && y.d - hoy <= al); return l.length > 0 && <details key={t}><summary><b>{t}</b><span>{l.length === 1 ? "1 ficha" : `${l.length} fichas`}</span></summary><ul>{l.map(({ x, d }) => <li key={x.id}><a href={`#/ficha/${x.id}`}>{x.titulo}</a>{d > hoy && <span className="menor">{fecha(d)}</span>}</li>)}</ul></details>; })}</div></section>;
+function Fechas({ debe, hoy, fuera }: { debe: { x: { id: string; titulo: string }; d: number }[]; hoy: number; fuera: string[] }) {
+  const fila = (id: string, titulo: string, d?: number) => <li key={id}><a href={`#/ficha/${id}`}>{titulo}</a>{d !== undefined && d > hoy && <span className="menor">{fecha(d)}</span>}<Boton className="chico" aria-label={`${d === undefined ? "Agregar" : "Quitar"} ${titulo}`} onClick={() => anota({ tipo: "ajuste", clave: `repaso:${id}`, valor: d === undefined ? "dentro" : "fuera" })}>{d === undefined ? "Agregar" : "Quitar"}</Boton></li>;
+  const grupo = (t: string, n: number, filas: ReactNode) => n > 0 && <details key={t}><summary><b>{t}</b><span>{n === 1 ? "1 ficha" : `${n} fichas`}</span></summary><ul>{filas}</ul></details>;
+  return <section className="rep-fechas"><h2>Próximos repasos</h2><div className="rep-grupos">{TRAMOS.map(([t, de, al]) => { const l = debe.filter((y) => y.d - hoy >= de && y.d - hoy <= al); return grupo(t, l.length, l.map(({ x, d }) => fila(x.id, x.titulo, d))); })}
+    {grupo("Fuera del repaso", fuera.length, fuera.flatMap((id) => { const f = porId.get(id); return f ? [fila(id, f.titulo)] : []; }))}</div></section>;
 }
 
 const DICE = { "sin ver": "sin abrir", vista: "vista", "en marcha": "en curso", "por afirmar": "por consolidar", dominada: "dominada" };

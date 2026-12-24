@@ -1,4 +1,4 @@
-import { ESCALERA, type Avance, type Evento, type Seguridad } from "./eventos";
+import { dia, ESCALERA, type Avance, type Evento, type Seguridad } from "./eventos";
 import type { Ficha, Problema, Seccion } from "../tipos";
 
 export type Pregunta = { e: string; semilla: number } | { p: Problema; k: number };
@@ -36,3 +36,19 @@ export function motivoDe(antes: Avance, ahora: Avance, r: { bien: boolean; ayuda
   if (r.seguridad === "tanteo") return `Un acierto al tanteo no alarga el plazo, que sigue en ${dias(plazo)}.`;
   return `Acertaste ${dias(hoy - antes.debe! + de)} después del último repaso. El plazo era de ${dias(de)}.`;
 }
+
+/** La fecha de un día contado como en `dia`. */
+export const fecha = (d: number) => new Date(d * 86_400_000 + 17 * 3_600_000).toLocaleDateString("es-PE", { day: "numeric", month: "long", timeZone: "America/Lima" });
+
+/** Fichas que la persona sacó del repaso. */
+export function quitadas(eventos: Evento[]) {
+  const m = new Map<string, string>();
+  for (const e of eventos) if (e.tipo === "ajuste" && e.clave.startsWith("repaso:")) m.set(e.clave.slice(7), e.valor);
+  return [...m].filter(([, v]) => v === "fuera").map(([k]) => k);
+}
+
+/** En cuántos días distintos se abrió una ficha. */
+export const diasAbierta = (ficha: string, eventos: Evento[]) => new Set(eventos.flatMap((e) => (e.tipo === "abrio" && e.ficha === ficha ? [dia(e.t)] : []))).size;
+
+/** Las fichas que una guía enlaza, sin repetir y en su orden. */
+export const fichasDe = (g: { html: string; pasos: { html: string }[] }) => [...new Set([...[g.html, ...g.pasos.map((p) => p.html)].join(" ").matchAll(/data-termino="([a-z0-9-]+)/g)].map((m) => m[1]))];
