@@ -1,6 +1,6 @@
 import { azar, combina, cuantil, fijo, media, num, S2, sortea, Sxy, type Azar } from "../comun/numeros";
 import { ciudad3d, EE, GASTO, MU, N, S2C, SC, TODOS } from "./ciudad3d";
-import { anima, apunta, arrastra, boton, C, circ, dice, el, elige, fila, FIGURA, filete, flechita, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura } from "./kit";
+import { anima, apunta, arrastra, boton, C, casos, circ, dice, el, elige, FIGURA, fila, filete, flechita, lin, mando, montana, NOMBRE, pol, punto, quebrada, real, rec, sitios, svg, txt, type Figura } from "./kit";
 
 const CASAS = [2, 4, 6, 8], PARES = combina([0, 1, 2, 3], 2), LETRAS = "ABCD";
 const nombres = (p: number[]) => p.map((i) => LETRAS[i]).join(" y ");
@@ -10,24 +10,32 @@ const promedio = (l: number[]) => media(l.map((k) => GASTO[k]));
 
 /** Figura grande de la ficha: la ciudad y la montaña de promedios. */
 export const ciudadError: Figura = (c) => {
-  let n = 100, parte = "", altura = GASTO as ArrayLike<number>, sel: number[] = [], prom: number[] = [], para = () => {};
-  const r = azar(41), saca = (k: number) => { for (let i = 0; i < k; i++) { sel = sortea(TODOS, n, r); prom.push(promedio(sel)); } prom = prom.slice(-600); };
+  let n = 100, parte = "", altura = GASTO as ArrayLike<number>, sel: number[] = [], prom: number[] = [], muestras: number[][] = [], elegida = -1, para = () => {};
+  const r = azar(41), saca = (k: number) => { for (let i = 0; i < k; i++) { sel = sortea(TODOS, n, r); prom.push(promedio(sel)); muestras.push(sel); } prom = prom.slice(-600); muestras = muestras.slice(-600); elegida = -1; };
   const ciudad = ciudad3d(c, "Ciudad de 900 hogares; la altura es el gasto diario y los negros son los elegidos.");
   const m = svg(c.raiz, "Cada punto es el promedio de una muestra");
   const nota = dice(c.raiz);
+  const cuadro = () => { const w = m.ancho(); return { w, h: 210, lo: MU - 6, hi: MU + 6, casillas: Math.round(w / 13), puntos: true }; };
   const pinta = (cae = false) => {
-    const w = m.ancho(), h = 210, lo = MU - 6, hi = MU + 6;
-    m.pon(w, h, real([w / 2, 24], [w / 2, h - 26]) + montana(prom, { w, h, lo, hi, casillas: Math.round(w / 13), puntos: true, cae }) + lin([0, h - 26], [w, h - 26]) + txt(w / 2 + 10, 20, `Real: ${fijo(MU, 1)} soles`, { w: 600, halo: C.escena }) + txt(0, h - 7, fijo(lo, 1)) + txt(w, h - 7, fijo(hi, 1), { a: "end" })
-      + (n < N ? apunta([2, 20], [w / 2 - (w * EE(n)) / 12 - 8, h - 92], w < 560 ? ["cada punto,", "una muestra"] : ["cada punto es el promedio", "de una muestra"], { a: "start" }) : ""));
-    const u = prom.at(-1)!;
-    nota.textContent = n === N ? "Se entrevistó a todos: el promedio siempre coincide con el valor real." : `La última muestra dio ${fijo(u, 1)} soles. Los ${prom.length} promedios se alejan del valor real ${fijo(Math.sqrt(media(prom.map((x) => (x - MU) ** 2))), 2)} soles por lo general. La fórmula da ${fijo(EE(n), 2)}.`;
+    const o = cuadro(), { w, h, lo, hi } = o, uno = elegida >= 0 ? sitios(prom, o) : null;
+    m.pon(w, h, real([w / 2, 24], [w / 2, h - 26]) + montana(prom, { ...o, cae }) + (uno ? circ(...uno.p[elegida], Math.max(7, uno.r + 2), C.muestra, 'stroke="#fff" stroke-width="2.5"') : "") + lin([0, h - 26], [w, h - 26]) + txt(w / 2 + 10, 20, `Real: ${fijo(MU, 1)} soles`, { w: 600, halo: C.escena }) + txt(0, h - 7, fijo(lo, 1)) + txt(w, h - 7, fijo(hi, 1), { a: "end" })
+      + (n < N && !uno ? apunta([2, 20], [w / 2 - (w * EE(n)) / 12 - 8, h - 92], w < 560 ? ["cada punto, una", "muestra: toca uno"] : ["cada punto es el promedio", "de una muestra: toca uno"], { a: "start" }) : ""));
+    const u = prom.at(-1)!, e = uno ? prom[elegida] - MU : 0;
+    nota.textContent = uno ? `Arriba, en negro, los ${n} hogares de esta muestra. Su promedio es ${fijo(prom[elegida], 1)} soles, ${Math.abs(e) < 0.05 ? "igual al valor real" : `${fijo(Math.abs(e), 1)} ${e > 0 ? "más" : "menos"} que el valor real`}.` : n === N ? "Se entrevistó a todos: el promedio siempre coincide con el valor real." : `La última muestra dio ${fijo(u, 1)} soles. Los ${prom.length} promedios se alejan del valor real ${fijo(Math.sqrt(media(prom.map((x) => (x - MU) ** 2))), 2)} soles por lo general. La fórmula da ${fijo(EE(n), 2)}.`;
   };
   const meta = () => { const s = new Set(sel); return TODOS.map((k) => (parte === "n" ? (s.has(k) ? GASTO[k] : 0.6) : parte === "N" ? (s.has(k) ? 0.6 : GASTO[k]) : parte === "S" ? Math.abs(GASTO[k] - MU) * 1.5 : GASTO[k])); };
   const pasa = () => { para(); const a = altura, b = meta(); para = anima(FIGURA, (u) => { altura = u === 1 ? b : b.map((x, i) => a[i] + (x - a[i]) * u); ciudad.pon(sel, altura); }); };
+  const elegir = (i: number) => { elegida = i; sel = muestras[i]; pinta(); pasa(); };
+  // De un promedio al siguiente, en orden. Se empieza por la última muestra.
+  const vecino = (paso: number) => { const o = prom.map((_, i) => i).sort((a, b) => prom[a] - prom[b]), i = o.indexOf(elegida < 0 ? prom.length - 1 : elegida); elegir(o[Math.max(0, Math.min(o.length - 1, i + paso))]); };
+  m.s.addEventListener("click", (e) => { if (n === N) return; const q = punto(m.s, e), d = sitios(prom, cuadro()).p.map((p) => Math.hypot(p[0] - q[0], p[1] - q[1])), i = d.indexOf(Math.min(...d)); if (d[i] < 24) elegir(i); });
+  m.s.style.cursor = "pointer";
   const f = fila(c.raiz);
   boton(f, "Tomar una muestra", () => { saca(1); pinta(true); pasa(); }, true);
   boton(f, "Tomar 100", () => { saca(100); pinta(); pasa(); });
-  mando(c.raiz, { rotulo: "Hogares por muestra", min: 10, max: 900, paso: 10, valor: n, alMover: (v) => { n = v; prom = []; saca(120); pinta(); altura = meta(); ciudad.pon(sel, altura); lee(); } });
+  const g = fila(c.raiz);
+  boton(g, "Promedio menor", () => vecino(-1)); boton(g, "Promedio mayor", () => vecino(1));
+  mando(c.raiz, { rotulo: "Hogares por muestra", min: 10, max: 900, paso: 10, valor: n, alMover: (v) => { n = v; prom = []; muestras = []; saca(120); pinta(); altura = meta(); ciudad.pon(sel, altura); lee(); } });
   el("p", "rotulo", "Toca cada parte de la fórmula y mira la ciudad", c.raiz);
   const caja = el("div", "", "", c.raiz), explica = dice(c.raiz, "4.4em");
   const lee = () => {
@@ -121,7 +129,7 @@ export const poblacionMuestra: Figura = (c) => {
   let n = 100;
   const r: Azar = azar(8), ciudad = ciudad3d(c, "Los 900 hogares de La Ciudad; en negro, los de la muestra."), f = fila(c.raiz), nota = dice(c.raiz);
   const saca = () => { const s = sortea(TODOS, n, r); ciudad.pon(s, GASTO); nota.textContent = `Los 900 hogares gastan ${fijo(MU, 1)} soles en promedio. Los ${n} de esta muestra, ${fijo(promedio(s), 1)}.`; };
-  boton(f, "Sortear otra muestra", saca, true);
+  boton(f, NOMBRE.otraMuestra, saca, true);
   mando(c.raiz, { rotulo: "Hogares en la muestra", min: 5, max: 400, paso: 5, valor: n, alMover: (v) => { n = v; saca(); } });
   saca();
 };
@@ -133,7 +141,6 @@ export const sumatoria: Figura = (c) => {
   elige(c.raiz, [["suma", "Sumar yᵢ"], ["cuadrados", "Sumar yᵢ²"], ["desvios", "Sumar yᵢ − 5"]], modo, (v) => { modo = v; i = 0; pinta(); });
   const s = svg(c.raiz, "Los términos de la suma uno por uno"), g = fila(c.raiz), nota = dice(c.raiz);
   boton(g, "Sumar el siguiente", () => { i = i >= 4 ? 0 : i + 1; pinta(); }, true);
-  boton(g, "Empezar otra vez", () => { i = 0; pinta(); });
   const pinta = () => {
     const t = CASAS.map(f[modo]), W = s.ancho(), cel = Math.min(130, W / 4.2);
     s.pon(W, 232, CASAS.map((y, k) => { const x = k * cel + 2, on = k < i; return rec(x, 50, cel - 12, 74, on ? C.muestra : C.poblacion, filete) + txt(x + (cel - 12) / 2, 98, num(t[k]), { a: "middle", t: 30, lectura: true, color: on ? "#fff" : C.tinta }) + txt(x + (cel - 12) / 2, 150, `i = ${k + 1}`, { a: "middle", t: 16 }) + txt(x + (cel - 12) / 2, 172, `y = ${y}`, { a: "middle" }); }).join("") + txt(2, 28, `Σ ${rot[modo]}, de i = 1 a 4`, { t: 22, lectura: true }) + apunta([cel * 1.5 - 6, 222], [cel * 0.5 + 22, 156], ["la i dice qué casa toca"], { debajo: true, curva: 0.2 }));
@@ -150,9 +157,9 @@ export const contar: Figura = (c) => {
   const m = mando(d, { rotulo: "Casas visitadas, n", min: 1, max: g, paso: 1, valor: n, alMover: (v) => { n = v; pinta(); } });
   const pinta = () => {
     const l = combina([...Array(g).keys()], n), W = s.ancho(), u = 13, an = g * u + 18, col = Math.max(1, Math.floor(W / an)), filas = Math.ceil(l.length / col), T = 46;
-    s.pon(W, filas * 30 + 6 + T, l.map((p, k) => { const x = (k % col) * an + 2, y = Math.floor(k / col) * 30 + 4 + T; return [...Array(g).keys()].map((i) => rec(x + i * u, y, u, 20, p.includes(i) ? (i === 0 ? C.estimacion : C.muestra) : C.poblacion, `stroke="${C.tinta}" stroke-width="1.5"`)).join(""); }).join("") + apunta([2, 18], [2 + (n * u) / 2, T], [n === g ? "las visitas todas" : W < 560 ? "una muestra; en blanco, las no visitadas" : "cada tira es una muestra; en blanco, las casas no visitadas"], { a: "start" }));
+    s.pon(W, filas * 30 + 6 + T, l.map((p, k) => { const x = (k % col) * an + 2, y = Math.floor(k / col) * 30 + 4 + T; return [...Array(g).keys()].map((i) => rec(x + i * u, y, u, 20, p.includes(i) ? C.muestra : C.poblacion, `stroke="${C.tinta}" stroke-width="1.5"`) + (i === 0 && p.includes(0) ? circ(x + u / 2, y + 10, 3.6, C.poblacion) : "")).join(""); }).join("") + apunta([2, 18], [2 + (n * u) / 2, T], [n === g ? "las visitas todas" : W < 560 ? "una muestra; en blanco, las no visitadas" : "cada tira es una muestra; en blanco, las casas no visitadas"], { a: "start" }));
     const con = l.filter((p) => p.includes(0)).length;
-    nota.textContent = `Hay ${l.length} ${l.length === 1 ? "muestra posible" : "muestras posibles"}. La primera casa, en azul, está en ${con}: ${con}/${l.length} = ${num(con / l.length)}, que es n/N = ${n}/${g}.`;
+    nota.textContent = `Hay ${l.length} ${l.length === 1 ? "muestra posible" : "muestras posibles"}. La primera casa, con un punto blanco, está en ${con}: ${con}/${l.length} = ${num(con / l.length)}, que es n/N = ${n}/${g}.`;
   };
   c.dibuja(pinta);
 };
@@ -164,7 +171,7 @@ export const cuatroVarianzas: Figura = (c) => {
   let x = sortea(TODOS, n, r).map((k) => GASTO[k]);
   const saca = () => { x = sortea(TODOS, n, r).map((k) => GASTO[k]); pinta(); };
   mando(c.raiz, { rotulo: "Hogares en la muestra", min: 2, max: 100, paso: 1, valor: n, alMover: (v) => { n = v; saca(); } });
-  boton(fila(c.raiz), "Sortear otra muestra", saca, true);
+  boton(fila(c.raiz), NOMBRE.otraMuestra, saca, true);
   const pinta = () => {
     const f = 1 - n / N, v: [string, number, string, string][] = [["S²", S2C, C.poblacion, "población"], ["s²", S2(x), C.muestra, "la muestra"], ["V(ȳ)", (f * S2C) / n, C.poblacion, "del promedio"], ["V̂(ȳ)", (f * S2(x)) / n, C.estimacion, "la estimada"]];
     const W = s.ancho(), corta = W < 560, cel = W / 4, u = (cel - 14) / Math.sqrt(S2C * 1.9), H = 60 + Math.sqrt(S2C * 1.9) * u + (corta ? 110 : 96), b = H - 62;
@@ -217,8 +224,9 @@ export const margen: Figura = (c) => {
   let e = 0.05, p = 0.5;
   const s = svg(c.raiz, "Tamaño de muestra según el margen"), nota = dice(c.raiz);
   const n = (m: number) => (1.96 ** 2 * p * (1 - p)) / m ** 2;
-  mando(c.raiz, { rotulo: "Margen de error", min: 0.01, max: 0.1, paso: 0.005, valor: e, formato: (v) => `± ${num(v * 100, 1)} puntos`, alMover: (v) => { e = v; pinta(); } });
-  mando(c.raiz, { rotulo: "Proporción esperada", min: 0.05, max: 0.95, paso: 0.05, valor: p, formato: (v) => `${Math.round(v * 100)} %`, alMover: (v) => { p = v; pinta(); } });
+  const m1 = mando(c.raiz, { rotulo: "Margen de error", min: 0.01, max: 0.1, paso: 0.005, valor: e, formato: (v) => `± ${num(v * 100, 1)} puntos`, alMover: (v) => { e = v; pinta(); } });
+  const m2 = mando(c.raiz, { rotulo: "Proporción esperada", min: 0.05, max: 0.95, paso: 0.05, valor: p, formato: (v) => `${Math.round(v * 100)} %`, alMover: (v) => { p = v; pinta(); } });
+  casos([m1, m2], [["Encuesta nacional", [0.03, 0.5]], ["Sondeo breve", [0.1, 0.5]], ["Hecho poco frecuente", [0.03, 0.05]]]);
   const pinta = () => {
     const W = s.ancho(), H = 300, X = (m: number) => 10 + ((m - 0.01) / 0.09) * (W - 20), Y = (k: number) => H - 28 - (Math.min(k, 2600) / 2600) * (H - 50), q = [...Array(91).keys()].map((i) => 0.01 + i / 1000).filter((m) => n(m) <= 2600), N1 = Math.ceil(n(e) - 1e-9);
     s.pon(W, H, quebrada(q.map((m) => [X(m), Y(n(m))]), C.estimacion, 5) + lin([X(e), H - 28], [X(e), Y(n(e))], C.tinta, 3) + circ(X(e), Y(n(e)), 9, C.estimacion, filete) + txt(Math.min(X(e) + 14, W - 130), Math.max(24, Y(n(e)) - 8), `${N1} personas`, { t: 18, w: 600, halo: C.escena }) + lin([0, H - 28], [W, H - 28]) + txt(10, H - 7, "± 1") + txt(W - 10, H - 7, "± 10 puntos", { a: "end" })

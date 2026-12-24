@@ -1,5 +1,5 @@
 import { azar, fijo, normal, num, suma } from "../comun/numeros";
-import { anima, boton, C, circ, dice, el, elige, fila, FIGURA, filete, flecha, lin, mando, quebrada, real, rec, svg, txt, arrastra, type Figura, type P2 } from "./kit";
+import { anima, arrastra, boton, C, circ, dice, el, elige, FIGURA, fila, filete, flecha, lin, mando, NOMBRE, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 import { espacio3d, type V3 } from "./espacio";
 import { conNotas, encima } from "./notas";
 import { lupa, nivel, plano } from "./plano";
@@ -27,13 +27,13 @@ export const altura: Figura = (c) => {
 export const derivada: Figura = (c) => {
   let n = 400, z = 0;
   const f = (x: number) => 98 / Math.sqrt(x), d = (x: number) => -49 / x ** 1.5, Z = [1, 4, 20, 100], s = svg(c.raiz, "Curva del margen de error con una lupa sobre un punto"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Encuestas", min: 100, max: 1600, paso: 50, valor: n, alMover: (v) => { n = v; pinta(); } });
+  mando(g, { rotulo: "Entrevistas", min: 100, max: 1600, paso: 50, valor: n, alMover: (v) => { n = v; pinta(); } });
   mando(g, { rotulo: "Aumento de la lupa", min: 0, max: 3, paso: 1, valor: z, formato: (v) => `${Z[v]} ${Z[v] === 1 ? "vez" : "veces"}`, alMover: (v) => { z = v; pinta(); } });
   const pinta = () => {
-    const W = s.ancho(), H = 330, p = plano(W, H, { x: [0, 1800], y: [0, 11], xs: [400, 900, 1600], ys: [0, 5, 10], rx: "encuestas" }), k = Z[z], a = (0.85 * n) / k, r = Math.min(92, W * 0.2), cx = W - r - 10, cy = r + 8, o = d(n), sec = (f(n + a) - f(n - a)) / (2 * a), L = Math.min(300, n - 60);
+    const W = s.ancho(), H = 330, p = plano(W, H, { x: [0, 1800], y: [0, 11], xs: [400, 900, 1600], ys: [0, 5, 10], rx: "entrevistas" }), k = Z[z], a = (0.85 * n) / k, r = Math.min(92, W * 0.2), cx = W - r - 10, cy = r + 8, o = d(n), sec = (f(n + a) - f(n - a)) / (2 * a), L = Math.min(300, n - 60);
     const N = conNotas(W, H, p.marco + lin([p.X(n - L), p.Y(f(n) - o * L)], [p.X(n + 400), p.Y(f(n) + o * 400)], C.estimacion, 3) + p.curva(f, C.tinta, 4, "", 80) + lin([p.X(n), p.Y(f(n))], [cx - r * 0.72, cy + r * 0.72], C.tinta, 1.6, CORTADA) + circ(p.X(n), p.Y(f(n)), 8, C.tinta, 'stroke="#fff" stroke-width="2"') + lupa(cx, cy, r, f, n, a, Math.max(-o * a * 1.5, 1e-9), o), { ry: "margen, en puntos", arriba: [p.X(n) < cx - r - 12 && { q: [p.X(n), p.Y(f(n))], t: "la recta azul toca la curva aquí" }, { q: [cx, cy - r], t: k < 20 ? "la lupa: curva y recta se separan en los bordes" : "de cerca, curva y recta son casi lo mismo" }] });
     s.pon(W, N.H, N.s);
-    nota.textContent = `Con ${n} encuestas el margen es de ${fijo(f(n), 1)} puntos y la derivada, de ${M(fijo(o * 100, 2))} por cada 100 encuestas. ${k === 1 ? "Sin aumento, la curva se despega de la recta azul." : k < 100 ? `De un borde a otro de la lupa la pendiente promedio es ${M(fijo(sec * 100, 2))}.` : "Con este aumento, la curva y su tangente ya no se distinguen."}`;
+    nota.textContent = `Con ${n} entrevistas el margen es de ${fijo(f(n), 1)} puntos y la derivada, de ${M(fijo(o * 100, 2))} por cada 100 entrevistas. ${k === 1 ? "Sin aumento, la curva se despega de la recta azul." : k < 100 ? `De un borde a otro de la lupa la pendiente promedio es ${M(fijo(sec * 100, 2))}.` : "Con este aumento, la curva y su tangente ya no se distinguen."}`;
   };
   c.dibuja(pinta);
 };
@@ -86,18 +86,18 @@ export const minimo: Figura = (c) => {
   c.dibuja(pinta);
 };
 
-/** Soles por encuesta efectiva según cuántas haces por manzana. */
+/** Soles por entrevista efectiva según cuántas haces por manzana. */
 export const optimoManzana: Figura = (c) => {
   let b = 20, ro = 0.1, c1 = 90;
-  const s = svg(c.raiz, "Costo por encuesta efectiva y sus dos partes, según las encuestas por manzana"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Encuestas por manzana", min: 1, max: 30, paso: 1, valor: b, alMover: (v) => { b = v; pinta(); } });
-  mando(g, { rotulo: "Llegar a una manzana, en soles", min: 10, max: 200, paso: 10, valor: c1, alMover: (v) => { c1 = v; pinta(); } });
-  mando(g, { rotulo: "Parecido entre vecinos", min: 0.02, max: 0.4, paso: 0.02, valor: ro, formato: (v) => fijo(v, 2), alMover: (v) => { ro = v; pinta(); } });
+  const s = svg(c.raiz, "Costo por entrevista efectiva y sus dos partes, según las entrevistas por manzana"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  mando(g, { rotulo: NOMBRE.porManzana, min: 1, max: 30, paso: 1, valor: b, alMover: (v) => { b = v; pinta(); } });
+  mando(g, { rotulo: NOMBRE.llegar, min: 10, max: 200, paso: 10, valor: c1, formato: (v) => `${v} soles`, alMover: (v) => { c1 = v; pinta(); } });
+  mando(g, { rotulo: NOMBRE.icc(), min: 0.02, max: 0.4, paso: 0.02, valor: ro, formato: (v) => fijo(v, 2), alMover: (v) => { ro = v; pinta(); } });
   const pinta = () => {
-    const A = c1 * (1 - ro), B = 10 * ro, K = c1 * ro + 10 * (1 - ro), f = (x: number) => K + A / x + B * x, o = Math.sqrt(A / B), oe = Math.max(1, Math.min(30, o)), W = s.ancho(), H = 330, yM = Math.max(80, f(oe) * 2.3), p = plano(W, H, { x: [0, 31], y: [0, yM], xs: [1, 10, 20, 30], ys: [0, Math.round(yM / 20) * 10], rx: "encuestas por manzana" }), d = -A / (b * b) + B;
-    const N = conNotas(W, H, p.marco + p.curva((x) => A / x, C.tinta, 2, CORTADA, 0.5) + p.curva((x) => B * x, C.tinta, 2, CORTADA) + p.curva(f, C.tinta, 5, "", 0.5) + (o <= 30 ? real([p.X(o), p.Y(f(o))], [p.X(o), p.Y(0)], 3) : "") + p.curva((x) => f(b) + d * (x - b), C.estimacion, 4, "", Math.max(0.5, b - 4), Math.min(31, b + 4)) + (f(b) < yM ? circ(p.X(b), p.Y(f(b)), 8, C.tinta, 'stroke="#fff" stroke-width="2"') : "") + txt(p.X(30), p.Y(B * 30) - 8, "vecinos parecidos", { a: "end", t: 14 }) + txt(p.X(30), p.Y(A / 30) + (B * 30 < A / 30 + yM * 0.08 && B * 30 > A / 30 ? 16 : -8), "viajes", { a: "end", t: 14 }), { ry: "soles por encuesta efectiva", arriba: [{ q: [p.X(oe), p.Y(f(oe))], t: o <= 30 ? "el punto más barato" : "sigue bajando: conviene agregar" }, oe < 20 && f(28) < yM && { q: [p.X(28), p.Y(f(28))], t: "muchas: los vecinos repiten la respuesta" }, oe > 4 && f(Math.max(1, oe / 4)) < yM && { q: [p.X(Math.max(1, oe / 4)), p.Y(f(Math.max(1, oe / 4)))], t: "pocas: casi todo el gasto es viaje" }] });
+    const A = c1 * (1 - ro), B = 10 * ro, K = c1 * ro + 10 * (1 - ro), f = (x: number) => K + A / x + B * x, o = Math.sqrt(A / B), oe = Math.max(1, Math.min(30, o)), W = s.ancho(), H = 330, yM = Math.max(80, f(oe) * 2.3), p = plano(W, H, { x: [0, 31], y: [0, yM], xs: [1, 10, 20, 30], ys: [0, Math.round(yM / 20) * 10], rx: "entrevistas por manzana" }), d = -A / (b * b) + B;
+    const N = conNotas(W, H, p.marco + p.curva((x) => A / x, C.tinta, 2, CORTADA, 0.5) + p.curva((x) => B * x, C.tinta, 2, CORTADA) + p.curva(f, C.tinta, 5, "", 0.5) + (o <= 30 ? real([p.X(o), p.Y(f(o))], [p.X(o), p.Y(0)], 3) : "") + p.curva((x) => f(b) + d * (x - b), C.estimacion, 4, "", Math.max(0.5, b - 4), Math.min(31, b + 4)) + (f(b) < yM ? circ(p.X(b), p.Y(f(b)), 8, C.tinta, 'stroke="#fff" stroke-width="2"') : "") + txt(p.X(30), p.Y(B * 30) - 8, "vecinos parecidos", { a: "end", t: 14 }) + txt(p.X(30), p.Y(A / 30) + (B * 30 < A / 30 + yM * 0.08 && B * 30 > A / 30 ? 16 : -8), "viajes", { a: "end", t: 14 }), { ry: "soles por entrevista efectiva", arriba: [{ q: [p.X(oe), p.Y(f(oe))], t: o <= 30 ? "el punto más barato" : "sigue bajando: conviene agregar" }, oe < 20 && f(28) < yM && { q: [p.X(28), p.Y(f(28))], t: "muchas: los vecinos repiten la respuesta" }, oe > 4 && f(Math.max(1, oe / 4)) < yM && { q: [p.X(Math.max(1, oe / 4)), p.Y(f(Math.max(1, oe / 4)))], t: "pocas: casi todo el gasto es viaje" }] });
     s.pon(W, N.H, N.s);
-    nota.textContent = `Con ${b} por manzana, cada encuesta efectiva cuesta ${fijo(f(b) + 1e-9, 1)} soles y la pendiente es ${M(fijo(d, 2))}: ${Math.abs(d) < 0.03 ? "estás en el fondo." : d < 0 ? "conviene agregar." : "conviene quitar."} Lo mejor es ${fijo(o, 1)}, a ${fijo(f(o), 1)} soles. Ahí las dos curvas finas se cruzan.`;
+    nota.textContent = `Con ${b} por manzana, cada entrevista efectiva cuesta ${fijo(f(b) + 1e-9, 1)} soles y la pendiente es ${M(fijo(d, 2))}: ${Math.abs(d) < 0.03 ? "estás en el fondo." : d < 0 ? "conviene agregar." : "conviene quitar."} Lo mejor es ${fijo(o, 1)}, a ${fijo(f(o), 1)} soles. Ahí las dos curvas finas se cruzan.`;
   };
   c.dibuja(pinta);
 };
@@ -106,7 +106,7 @@ export const optimoManzana: Figura = (c) => {
 export const parcial: Figura = (c) => {
   let x = 8, z = 30, k = 1.5;
   const f = (a: number, b: number) => 500 + 80 * a + 20 * b + k * a * b, E = (a: number, b: number): V3 => [(a / 16) * 4 - 2, ((b - 20) / 40) * 4 - 2, ((f(a, b) - 500) / 4200) * 3.2 - 1.2];
-  const e = espacio3d(c, c.raiz, "Superficie del ingreso según estudios y edad, con un corte a edad constante.", { vistas: [["Volver al inicio", { y: -0.6, p: 0.3 }], ["Mirar el corte de frente", { y: 0, p: 0.12 }]], centro: [0, 0, 0.35], alcance: 3.5, H: 370 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  const e = espacio3d(c, c.raiz, "Superficie del ingreso según estudios y edad, con un corte a edad constante.", { vistas: [[NOMBRE.vista, { y: -0.6, p: 0.3 }], ["Mirar el corte de frente", { y: 0, p: 0.12 }]], centro: [0, 0, 0.35], alcance: 3.5, H: 370 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   mando(g, { rotulo: "Años de estudio", min: 0, max: 16, paso: 1, valor: x, alMover: (v) => { x = v; pinta(); } });
   mando(g, { rotulo: "Edad", min: 20, max: 60, paso: 5, valor: z, alMover: (v) => { z = v; pinta(); } });
   mando(g, { rotulo: "Interacción", min: -1, max: 3, paso: 0.5, valor: k, formato: num, alMover: (v) => { k = v; pinta(); } });
@@ -129,7 +129,6 @@ export const dosMandos: Figura = (c) => {
   const Y = [6, 6, 12], sce = (p: number, q: number) => suma(Y.map((y, i) => (y - p - q * (i + 1)) ** 2)), g = (p: number, q: number): P2 => [-2 * suma(Y.map((y, i) => y - p - q * (i + 1))), -2 * suma(Y.map((y, i) => (i + 1) * (y - p - q * (i + 1))))];
   const s = svg(c.raiz, "A la izquierda, tres hogares y una recta. A la derecha, el mapa de todas las rectas."), nota = dice(c.raiz), f = fila(c.raiz);
   boton(f, "Bajar por el valle", () => { para(); let n = 0; const K = [[a, b]] as P2[]; while (n++ < 60) { const [p, q] = K[K.length - 1], [u, v] = g(p, q), l = (u * u + v * v) / (6 * u * u + 24 * u * v + 28 * v * v || 1); K.push([p - l * u, q - l * v]); if (Math.hypot(u, v) < 0.05) break; } camino = [[a, b]]; para = anima(FIGURA, (t) => { const i = Math.min(K.length - 1, Math.round(t * (K.length - 1))); [a, b] = K[i]; camino = K.slice(0, i + 1); pinta(); }); }, true);
-  boton(f, "Empezar de nuevo", () => { para(); a = 6; b = 1; camino = [[6, 1]]; pinta(); });
   let mapa = { x: (v: number) => v, y: (v: number) => v }, ox = 0;
   const ponlo = (p: number, q: number) => { para(); a = Math.max(-4, Math.min(10, p)); b = Math.max(-1, Math.min(6, q)); camino = [[a, b]]; pinta(); };
   const pinta = () => {

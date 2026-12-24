@@ -142,11 +142,11 @@ export const mita: Figura = (c) => {
   const falsas = recuerda<number>(), cuenta = () => { falsa = falsas(String(suav), () => { const r = azar(500 + suav); return [...Array(150)].filter(() => Math.abs(t(mapa(r))) > 1.96).length / 150; }); };
   mando(g, { rotulo: "Cuánto se parecen los vecinos", min: 0, max: 6, paso: 1, valor: suav, alMover: (v) => { suav = v; cuenta(); pinta(); } });
   boton(fila(c.raiz), "Otro mapa", () => { sem++; pinta(); }, true);
-  const T = ["#ffffff", "#d3ddf0", "#9fb6df", "#5f84c6", C.estimacion];
+  const T = ["#ffffff", "#cfd1d4", "#94989f", "#565b64", C.muestra];
   const pinta = () => {
     const z = mapa(azar(sem * 13 + 1)), W = s.ancho(), u = W / K, H = u * F + 40, q = t(z);
-    s.pon(W, H, [...z].map((v, i) => rec((i % K) * u + 0.5, Math.floor(i / K) * u + 37, u - 1, u - 1, T[Math.max(0, Math.min(4, Math.floor(v / 0.8 + 2.5)))])).join("") + real([W / 2, 34], [W / 2, H], 4) + apunta([W / 2 - 24, 16], [W / 2 - 6, 30], W < 560 ? ["sin efecto"] : ["esta frontera no tuvo efecto"], { a: "end", curva: 0.04 }));
-    nota.textContent = `Más azul, más consumo. La frontera no tuvo ningún efecto. En este mapa el cociente t es ${fijo(Math.abs(q), 1)}: ${Math.abs(q) > 1.96 ? "parece un efecto claro." : "no llama la atención."} De 150 mapas así, el ${Math.round(falsa * 100)} % "encuentra" un efecto con el error común.`;
+    s.pon(W, H, [...z].map((v, i) => rec((i % K) * u + 0.5, Math.floor(i / K) * u + 37, u - 1, u - 1, T[Math.max(0, Math.min(4, Math.floor(v / 0.8 + 2.5)))])).join("") + lin([W / 2, 34], [W / 2, H], "#fff", 7) + lin([W / 2, 34], [W / 2, H], C.tinta, 3, 'stroke-dasharray="9 7"') + apunta([W / 2 - 24, 16], [W / 2 - 6, 30], W < 560 ? ["sin efecto"] : ["esta frontera no tuvo efecto"], { a: "end", curva: 0.04 }));
+    nota.textContent = `Más oscuro, más consumo. La frontera no tuvo ningún efecto. En este mapa el cociente t es ${fijo(Math.abs(q), 1)}: ${Math.abs(q) > 1.96 ? "parece un efecto claro." : "no llama la atención."} De 150 mapas así, el ${Math.round(falsa * 100)} % "encuentra" un efecto con el error común.`;
   };
   cuenta(); c.dibuja(pinta);
 };

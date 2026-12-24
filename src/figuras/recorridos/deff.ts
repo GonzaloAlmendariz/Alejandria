@@ -14,10 +14,10 @@ export const figura: Figura = (c) => {
     lee: "tú cuentas una vez, y cada vecino tuyo que también respondió repite una parte.",
     pasos: [
       { titulo: "Doce entrevistas", dice: () => `Vienen de ${n / b === 1 ? "una manzana" : `${n / b} manzanas`}, ${b === 1 ? "una en cada una" : `${b} en cada una`}. La tabla cruza cada entrevista con todas: ahí se mira cuánto se parecen dos respuestas.` },
-      { titulo: "Parecido consigo misma", parte: "uno", ms: 1500, dice: () => "La diagonal: una respuesta se parece del todo a sí misma. En un sorteo simple solo cuenta esto, un cuadro lleno por fila." },
-      { titulo: "Parecido con sus vecinos", parte: "vecinos", ms: 1700, dice: () => (b === 1 ? "Con una entrevista por manzana no hay vecinos en la muestra. No se agrega nada." : `Dos de la misma manzana se parecen en parte. Con ρ = ${num(ro)}, cada cuadro se llena hasta ${num(ro)}. En cada fila hay ${b - 1}. Entre manzanas distintas, nada.`) },
-      { titulo: "Suma de cada fila", parte: "deff", ms: 1900, dice: () => `Un cuadro lleno${b === 1 ? "" : ` más ${b - 1} de ${num(ro)}`}: cada fila mide ${num(de())}. Ese largo es el efecto de diseño: la varianza del promedio es ${num(de())} veces la de un sorteo simple.` },
-      { titulo: "Muestra efectiva", parte: "ef", ms: 1200, dice: () => `${n} entre ${num(de())} es ${fijo(ef(), 1)}. Hiciste ${n} entrevistas y sabes lo mismo que con ${fijo(ef(), 1)} sorteadas de toda la ciudad.` },
+      { titulo: "Parecido consigo misma", parte: "uno", dice: () => "La diagonal: una respuesta se parece del todo a sí misma. En un sorteo simple solo cuenta esto, un cuadro lleno por fila." },
+      { titulo: "Parecido con sus vecinos", parte: "vecinos", acciones: 2, dice: () => (b === 1 ? "Con una entrevista por manzana no hay vecinos en la muestra. No se agrega nada." : `Dos de la misma manzana se parecen en parte. Con ρ = ${num(ro)}, cada cuadro se llena hasta ${num(ro)}. En cada fila hay ${b - 1}. Entre manzanas distintas, nada.`) },
+      { titulo: "Suma de cada fila", parte: "deff", acciones: 2, dice: () => `Un cuadro lleno${b === 1 ? "" : ` más ${b - 1} de ${num(ro)}`}: cada fila mide ${num(de())}. Ese largo es el efecto de diseño: la varianza del promedio es ${num(de())} veces la de un sorteo simple.` },
+      { titulo: "Muestra efectiva", parte: "ef", dice: () => `${n} entre ${num(de())} es ${fijo(ef(), 1)}. Hiciste ${n} entrevistas y sabes lo mismo que con ${fijo(ef(), 1)} sorteadas de toda la ciudad.` },
     ],
     dibuja: (t) => pinta(t),
   });
@@ -36,7 +36,7 @@ export const figura: Figura = (c) => {
       q += `<path d="${d}" fill="${C.poblacion}"/><clipPath id="${id}"><rect x="${cx - k}" y="0" width="${2 * k * lleno}" height="100"/></clipPath><path d="${d}" fill="${C.muestra}" clip-path="url(#${id})"/><path d="${d}" fill="none" ${filete}/>`;
     }
     for (let g = 0; g < n / b; g++) q += lin([X(g * b) + 4, 74], [X((g + 1) * b) - 4, 74], C.tinta, 3);
-    q += txt(x0, 22, e === 1 ? `Valen por ${fijo(vale, 1)}` : n / b === 1 ? "Una manzana" : `${n / b} manzanas`, { w: 600 });
+    q += txt(x0, 22, e === 1 ? `Equivalen a ${fijo(vale, 1)}` : n / b === 1 ? "Una manzana" : `${n / b} manzanas`, { w: 600 });
     // La tabla
     const red = 1 - suave(Math.min(1, f * 2));
     if (red > 0) for (let i = 0; i <= n; i++) q += lin([X(0), Y(i)], [X(n), Y(i)], C.tinta, 1, `opacity="${0.35 * red}"`) + lin([X(i), Y(0)], [X(i), Y(n)], C.tinta, 1, `opacity="${0.35 * red}"`);
