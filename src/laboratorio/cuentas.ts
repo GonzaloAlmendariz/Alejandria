@@ -102,3 +102,11 @@ export const REGIONES = [45, 41, 47, 43, 48, 40, 46, 44, 42, 45];
 /** Error de una región con n entrevistas y un efecto de diseño de 1.5 por las manzanas. */
 export const errorRegion = (p: number, n: number) => 100 * Math.sqrt(((p / 100) * (1 - p / 100) * 1.5) / n);
 export const encuestaRegiones = (n: number, r: Azar) => REGIONES.map((p) => p + errorRegion(p, n) * normal(r));
+
+/** Ancho del tramo central con 95 de cada 100 en una montaña dibujada por columnas de igual ancho. */
+export function tramoDibujado(altura: number[], paso: number) {
+  const total = altura.reduce((a, b) => a + b, 0);
+  if (!total) return 0;
+  const corte = (p: number) => { let van = 0; for (let i = 0; i < altura.length; i++) { if (altura[i] && van + altura[i] >= p * total) return (i + (p * total - van) / altura[i]) * paso; van += altura[i]; } return altura.length * paso; };
+  return corte(0.975) - corte(0.025);
+}

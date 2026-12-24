@@ -70,6 +70,7 @@ Lo que hace lo mismo se mueve igual en toda la app. Hay cuatro tiempos, y ningun
 
 - **Una curva para lo que llega** y otra para lo que cambia de lugar.
 - **Tocar otra vez lleva al final,** para no esperar cuando se repite una acción.
+- **El título de una ficha viaja** desde el renglón que se tocó hasta su lugar, y regresa al volver. El resto de la página aparece sin moverse.
 - Con "reducir movimiento" se ve el resultado, sin recorrido.
 
 ## Vacío, espera y error

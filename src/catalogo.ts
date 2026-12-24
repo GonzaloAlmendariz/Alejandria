@@ -20,6 +20,12 @@ export const lista = (c: (typeof CAPITULOS)[number]) => c.fichas.length > 0 && c
 /** Los capítulos de los que un capítulo usa fichas, y los que usan las suyas. */
 export const usaDe = (n: number) => [...new Set(fichas.filter((f) => f.cap === n).flatMap((f) => f.necesita.map((x) => porId.get(x)!.cap)))].filter((c) => c !== n).sort((a, b) => a - b);
 export const usadoPor = (n: number) => [...new Set(fichas.filter((f) => f.necesita.some((x) => porId.get(x)!.cap === n)).map((f) => f.cap))].filter((c) => c !== n).sort((a, b) => a - b);
+/** Las fichas que una demostración menciona y que no están entre sus previas, directas ni lejanas. */
+export function soloDemostracion(id: string) {
+  const v = new Set<string>(), entra = (x: string) => { for (const y of porId.get(x)!.necesita) if (!v.has(y)) { v.add(y); entra(y); } };
+  entra(id);
+  return porId.get(id)!.cita.filter((x) => !v.has(x));
+}
 /** "los capítulos 2, 5 y 6". */
 export const enLista = (l: number[]) => (l.length > 1 ? `los capítulos ${l.slice(0, -1).join(", ")} y ${l.at(-1)}` : `el capítulo ${l[0]}`);
 /** Los símbolos pesan casi tanto como el resto del catálogo y solo los usa el Índice: llegan cuando se piden. */

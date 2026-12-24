@@ -6,6 +6,7 @@ import { mezcla } from "../comun/numeros";
 import { useFoco, useHoy, useRecuerdo } from "../comun/ritmo";
 import { CAPITULOS, enLista, fichas, parteDe, porId, usadoPor, usaDe } from "../catalogo";
 import { NoEncontrada } from "../comun/Aviso";
+import { VerCamino } from "../comun/Camino";
 import { Boton, Html, Marca, Portada, ve } from "../comun/piezas";
 import { baja } from "../comun/salto";
 import { Figura } from "../figuras";
@@ -25,7 +26,7 @@ export function Capitulo({ n }: { n: number }) {
     <Barra n={n} partes={[["fichas", "Fichas"], ...(g?.entrada.length ? [["entrada", "Prueba de entrada"]] : []), ...(g?.secciones.length ? [["recorrido", g.secciones.some((x) => x.tipo === "figura") ? "Figuras" : "Lectura"]] : []), ...(sin < c.fichas.length ? [["mezcla", "Problemas"]] : []), ["sigue", n < 20 ? "Capítulos siguientes" : "Capítulo anterior"]] as [string, string][]} />
     {g?.texto && <div className="banda" style={{ paddingBottom: 0 }}><div className="ancho"><h2>Presentación</h2><div style={{ marginTop: 16 }}><Html html={g.texto} /></div></div></div>}
     <div className="banda" id="fichas"><div className="ancho"><h2>Fichas</h2>{sin > 0 && <div className="borrador" style={{ marginTop: 20, maxWidth: 592 }}><b>Capítulo sin terminar</b><p className="aviso">{sin === c.fichas.length ? "Sus fichas todavía no están escritas." : `Faltan ${sin} de ${c.fichas.length} fichas.`}</p></div>}
-      <ol className="lista">{c.fichas.map((f) => <li key={f.id}><a className="item" href={`#/ficha/${f.id}`}><b className="con-marca"><Marca estado={avanceDe(f.id, eventos, f.clases).estado} />{f.titulo}</b><span className="r" dangerouslySetInnerHTML={{ __html: f.escrita ? f.respuesta : "Por escribir." }} /><span className="menor">{f.borrador ? "Borrador" : f.escrita ? f.completa ? "Ficha completa" : "Ficha breve" : ""}<br />{DICE[avanceDe(f.id, eventos, f.clases).estado]}</span></a></li>)}</ol>
+      <ol className="lista">{c.fichas.map((f) => <li key={f.id}><a className="item" href={`#/ficha/${f.id}`}><b className="con-marca"><Marca estado={avanceDe(f.id, eventos, f.clases).estado} /><span data-titulo>{f.titulo}</span></b><span className="r" dangerouslySetInnerHTML={{ __html: f.escrita ? f.respuesta : "Por escribir." }} /><span className="menor">{f.borrador ? "Borrador" : f.escrita ? f.completa ? "Ficha completa" : "Ficha breve" : ""}<br />{DICE[avanceDe(f.id, eventos, f.clases).estado]}</span></a></li>)}</ol>
     </div></div>
     {g && g.entrada.length > 0 && <Entrada g={g} />}
     <div id="recorrido" />
@@ -47,7 +48,7 @@ function Partida({ n }: { n: number }) {
   const estados = c.fichas.map((f) => avanceDe(f.id, eventos, f.clases).estado), van = estados.filter((e) => e !== "sin ver" && e !== "vista").length, flojas = estados.filter((e) => e === "por afirmar").length;
   return <div className="partida"><div className="boton">{x && <a className="b" href={`#/ficha/${x.ficha.id}`}>{x.que !== "estudiar" ? ROTULO[x.que] : van ? "Seguir con" : "Empezar por"} {x.ficha.titulo}</a>}</div>
     <p>{van ? `${van} de ${c.fichas.length} fichas con respuestas${flojas ? `, ${flojas} por consolidar` : ""}. ` : `${c.fichas.length} fichas. `}{usa.length ? `Usa ${enLista(usa)}.` : "No necesita otros capítulos."}</p>
-    {x && x.antes.length > 0 && <p>Antes conviene ver: {x.antes.map((k, i) => <span key={k}>{i ? ", " : ""}<a href={`#/ficha/${k}`}>{porId.get(k)!.titulo}</a></span>)}.</p>}</div>;
+    {x && x.antes.length > 0 && <p>Antes conviene ver: {x.antes.map((k, i) => <span key={k}>{i ? ", " : ""}<a href={`#/ficha/${k}`}>{porId.get(k)!.titulo}</a></span>)}. <VerCamino id={x.ficha.id} rotulo="Camino completo" /></p>}</div>;
 }
 
 /** La misma barra de la ficha, con las partes del capítulo. Marca la que se está leyendo. */

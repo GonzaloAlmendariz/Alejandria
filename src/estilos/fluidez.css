@@ -3,3 +3,13 @@
   [data-por-partes]{overflow-x:clip} /* una nota que aún no se coloca no ensancha la página */
   [data-por-partes] :is(section:not(.escena),#s-uso,.paso,.pro>li):not([data-ya]){content-visibility:auto;contain-intrinsic-size:auto 600px}
 }
+/* El título que viaja del renglón a la ficha y de vuelta (src/comun/paso.ts). La cabecera no se mueve y el texto nuevo aparece cuando el título está llegando. */
+main a[data-tocado]{background:var(--papel-2)}
+[data-viaja]{view-transition-name:titulo;width:fit-content}
+[data-paso] .cab{view-transition-name:cabecera}
+::view-transition-group(titulo){animation-duration:var(--m-estado);animation-timing-function:var(--curva-cambia)}
+/* Viaja un solo título: con los dos a la vez, uno de una línea y otro de dos se leen dobles. */
+::view-transition-old(titulo){display:none}::view-transition-new(titulo){animation:none}
+::view-transition-group(cabecera),::view-transition-old(cabecera),::view-transition-new(cabecera){animation-duration:var(--m-pulsar)}
+::view-transition-old(root){animation-duration:var(--m-pulsar)}
+::view-transition-new(root){animation-duration:var(--m-pantalla);animation-delay:var(--m-pulsar);animation-fill-mode:both}
