@@ -10,7 +10,13 @@ declare global { interface Window { alejandriaEscritorio?: Puente & { escritorio
 export const enIpad = !window.alejandriaEscritorio && location.protocol === "https:" && location.hostname.endsWith(".ts.net");
 /** Abierta desde el ícono de la pantalla de inicio. Safari y el ícono guardan sus datos por separado. */
 export const instalada = matchMedia("(display-mode: standalone)").matches;
-const SIN_MAC = "La Mac no responde.";
+/** Qué falta para llegar a la carpeta desde el iPad. Si puede ser más de una cosa, las nombra todas. */
+const SIN = {
+  red: "Este iPad no tiene conexión.",
+  mac: "La Mac no responde. Revisa que esté encendida y que Tailscale esté conectado en los dos equipos.",
+  lenta: "La Mac tarda en responder.",
+  cerrada: "Alejandría está cerrada en la Mac. Ábrela allí.",
+};
 
 /** La carpeta: por Electron en la app, por el servidor local en un navegador, por la red privada en el iPad. */
 function buscaPuente(): Puente | null {
@@ -18,9 +24,9 @@ function buscaPuente(): Puente | null {
   if (!enIpad && !/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return null;
   const pide = async (cuerpo?: Evento[]): Promise<Respuesta> => {
     let r: Response;
-    try { r = await fetch("/api/avance", { method: cuerpo ? "POST" : "GET", headers: { "X-Alejandria": "1", "Content-Type": "application/json" }, body: cuerpo && JSON.stringify(cuerpo), signal: enIpad ? AbortSignal.timeout(20_000) : undefined }); } catch (e) { if (enIpad) throw new Error(SIN_MAC); throw e; }
+    try { r = await fetch("/api/avance", { method: cuerpo ? "POST" : "GET", headers: { "X-Alejandria": "1", "Content-Type": "application/json" }, body: cuerpo && JSON.stringify(cuerpo), signal: enIpad ? AbortSignal.timeout(20_000) : undefined }); } catch (e) { if (!enIpad) throw e; throw new Error(!navigator.onLine ? SIN.red : e instanceof DOMException && e.name === "TimeoutError" ? SIN.lenta : SIN.mac); }
     // Con la Mac encendida y Alejandría cerrada contesta Tailscale, y no con nuestros datos.
-    if (enIpad && !r.headers.get("content-type")?.includes("json")) throw new Error(SIN_MAC);
+    if (enIpad && !r.headers.get("content-type")?.includes("json")) throw new Error(SIN.cerrada);
     return r.json();
   };
   return { leer: () => pide(), guardar: (e) => pide(e) };
