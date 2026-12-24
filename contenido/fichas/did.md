@@ -16,7 +16,7 @@ apuesta:
   o: [7 puntos, 12 puntos, 3 puntos]
   x: "12 es todo lo que subió. Los otros subieron 5 sin programa. Y 3 es comparar solo el final, cuando ya partían distintos."
 confunde:
-  - [sesgo-seleccion, "Comparar solo después arrastra la diferencia de partida. Aquí se resta."]
+  - [sesgo-seleccion, "**\"Los dos grupos deben partir del mismo nivel.\"** Es falso. La diferencia de partida se resta. Lo que hace falta es que, sin el programa, los dos hubieran cambiado igual. Comparar solo después sí arrastra esa diferencia."]
   - [paralelas, "Esa es la condición que hace que esta resta sea un efecto."]
 ---
 ## Notación
@@ -81,6 +81,8 @@ $$V(\text{DD})=\frac{\n{1}{4\sigma^2}}{\n{2}{n}}\,\n{3}{(1-r)}$$
 Si encuestas a **otras personas** cada vez, $r=0$ y queda $4\sigma^2/n$.
 
 ## Demostración
+**El plan.** El grupo con programa cambia por dos motivos: el programa y lo que habría pasado de todos modos. Para separarlos se suma y se resta su resultado sin programa. El segundo motivo es igual al cambio del otro grupo, y al restar se cancela. Después se comprueba que una regresión da ese mismo número, y se calcula su varianza.
+
 ### 1. Cambio del grupo con programa
 En el grupo 1, el cambio esperado es $E[Y_{i1}(1)-Y_{i0}(0)\mid G=1]$, por el supuesto 2. Suma y resta $Y_{i1}(0)$:
 :::anota

@@ -134,4 +134,16 @@ assert 300 * F(1, 20) + 50 * F(1, 5) == 25 and F(1, 20) * 200 == 10 and F(1, 5) 
 assert F(9 + 1 + 1 + 1 + 16, 4) == 7 and (1 - F(2, 5)) * F(7, 2) == F(21, 10) and F(2, 5) * F(1, 4) == F(1, 10)
 assert F(1, 3) * F(2**2 + 7**2 + 5**2, 2) == 13 and F(10 * 4 + 90 * F(2, 5), 100) == F(76, 100) and 9 + 4 - 2 * 3 == 7
 assert 1 - F(150, 1200) == F(7, 8) and round(0.875 * 36 / 150, 2) == 0.21 and round(raiz(0.21), 3) == 0.458 and round(2.576 / 1.96, 3) == 1.314
+# errores comunes, en "Se confunde con"
+assert 1**2 + 2**2 == 5 and (1 + 2) ** 2 == 9
+assert round(raiz(81.4), 2) == 9.02 and round(1 - 1 / raiz(2), 2) == 0.29
+# todas las redes con dos casas, en la ficha del intervalo
+redes = []
+for m in muestras(4, 2):
+    y = [CASAS[i] for i in m]
+    mitad = 1.96 * raiz((1 - F(2, 4)) * S2(y) / 2)
+    redes.append((round(float(media(y)) - mitad, 1), round(float(media(y)) + mitad, 1), abs(float(media(y)) - 5) <= mitad))
+assert redes == [(1.6, 4.4, False), (1.2, 6.8, True), (0.8, 9.2, True), (3.6, 6.4, True), (3.2, 8.8, True), (5.6, 8.4, False)]
+dice("intervalo", "1.6 a 4.4 | No", "1.2 a 6.8 | Sí", "0.8 a 9.2 | Sí", "3.6 a 6.4 | Sí", "3.2 a 8.8 | Sí", "5.6 a 8.4 | No", "4 de 6")
+dice("sumatorias", "suman 5", "es 9"), dice("error-estandar", "es de 9.02"), dice("cuanta-gente", "Baja 29 %")
 print("Capítulo 1: teoremas, ejemplos y problemas, sin diferencias.")

@@ -17,7 +17,7 @@ apuesta:
   o: [En el chico, En el grande, En los dos igual]
   x: "En el estudio chico el corte queda lejos. Solo pasan los resultados grandes, y muchos son grandes por casualidad."
 confunde:
-  - [valor-p, "El valor p se calcula con tus datos. El poder se calcula antes, con el efecto que quieres poder ver."]
+  - [valor-p, "**\"Si un estudio chico da un resultado estadísticamente significativo, el efecto debe ser grande.\"** Es falso. Con poco poder solo pasan el corte los resultados más grandes, y muchos lo son por azar. El valor p se calcula con tus datos. El poder, antes, con el efecto que quieres detectar."]
   - [emd, "Es la misma cuenta despejando otra cosa: allí fijas el poder y buscas el efecto."]
 ---
 ## Notación
@@ -73,6 +73,8 @@ $$n=\frac{2(z_{\alpha/2}+z_\beta)^2\n{1}{S^2}}{\n{2}{\delta^2}}$$
 Todo efecto que pasa el corte mide más de $1.96\operatorname{SE}$. Si $\delta$ es menor que eso, todos los que se anuncian están exagerados o tienen el signo al revés.
 
 ## Demostración
+**El plan.** El efecto estimado cambia de un estudio a otro y sigue una campana centrada en el efecto real. El poder es la parte de esa campana que pasa el corte, así que se calcula como un área. (b) y (c) despejan de ahí el efecto y la muestra. (d) mira cómo son los resultados que pasan.
+
 ### 1. Efecto en errores estándar
 $\hat\delta$ sigue una campana con centro en $\delta$ y ancho $\operatorname{SE}$. Entonces $\hat\delta/\operatorname{SE}$ sigue una de ancho 1, con centro en $k=\delta/\operatorname{SE}$. Anuncias si cae a la derecha de $z_{\alpha/2}$ o a la izquierda de $-z_{\alpha/2}$.
 :::cuenta En la Ciudad

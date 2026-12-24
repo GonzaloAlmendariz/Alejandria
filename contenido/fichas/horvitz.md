@@ -13,7 +13,7 @@ formula: |
   lee | divide cada dato entre su probabilidad de salir y súmalos todos.
 figura: horvitz
 confunde:
-  - [peso, "Es la misma suma de $w_iy_i$. Aquí interesa cuánto cambia de una muestra a otra."]
+  - [peso, "**\"Como es insesgado con cualquier diseño, da igual qué probabilidades se usen.\"** Es falso. Todas aciertan en promedio, y algunas con mucho más error. En la otra ficha está la misma suma de $w_iy_i$. Aquí interesa cuánto cambia de una muestra a otra."]
 ---
 ## La idea
 Que sea insesgado ya está probado en la ficha de [[peso|peso]]: cada probabilidad se cancela. Falta saber cuándo es preciso.

@@ -11,7 +11,7 @@ formula: |
 figura: debil
 calculadora: debil
 confunde:
-  - [iv, "Allá la duda es si hay otra vía. Aquí, si el instrumento es bastante fuerte."]
+  - [iv, "**\"Un instrumento débil solo agranda el error estándar.\"** Es falso. El resultado también puede acercarse al de la regresión común, con su sesgo, y el intervalo habitual no lo muestra. En la otra ficha la duda es si hay otra vía. Aquí, si el instrumento es bastante fuerte."]
 ---
 ## La idea
 El estimador es un cociente, $\hat\rho/\hat\pi$. Si $\hat\pi$ está cerca de cero, un poco de azar abajo cambia todo:

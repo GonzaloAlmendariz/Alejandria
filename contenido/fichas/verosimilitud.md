@@ -14,7 +14,7 @@ apuesta:
   o: ["2.3 veces", "20 veces", "1.4 veces"]
   x: "Con diez hogares, el 50 % todavía es una explicación razonable. Con 70 de 100, el mismo porcentaje, la ventaja sube a unas 3700 veces."
 confunde:
-  - [conjugados, "Para volverla una probabilidad del valor real hace falta agregar lo que creías antes. Eso es Bayes."]
+  - [conjugados, "**\"La verosimilitud de 70 % es la probabilidad de que el valor real sea 70 %.\"** Es falso. Es la probabilidad de estos datos si el valor real fuera 70 %. Para la otra hace falta agregar lo que creías antes. Eso es Bayes."]
   - [valor-p, "El valor p mira un solo valor y también cuenta resultados que no viste. La verosimilitud compara valores usando solo lo que viste."]
 ---
 ## Notación
@@ -58,6 +58,8 @@ Multiplicar $L$ por un número que no depende de $p$ no cambia la cumbre ni las 
 Con $m$ veces más datos y la misma proporción, la razón entre dos valores se eleva a la $m$.
 
 ## Demostración
+**El plan.** Hay que probar que ningún valor explica los datos mejor que $k/n$, y los valores son infinitos. El logaritmo convierte los productos en sumas. Después se usa una desigualdad que vale para cualquier número positivo, y al aplicarla el lado derecho se cancela. (b) y (c) salen de las reglas de fracciones y potencias.
+
 ### 1. Probabilidad de las respuestas
 Cada sí tiene probabilidad $p$ y cada no, $1-p$. Como son independientes, se multiplican: $p$ aparece $k$ veces y $1-p$, $n-k$ veces.
 :::anota

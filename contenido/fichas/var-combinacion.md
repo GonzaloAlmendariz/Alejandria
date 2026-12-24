@@ -16,7 +16,7 @@ apuesta:
   o: ["4", "10", "16"]
   x: "5 + 5 − 2 × 3. Lo que comparten se cancela al restar."
 confunde:
-  - [covarianza, "Allá son dos variables. Aquí, cualquier cantidad, y cualquier combinación, con una sola fórmula."]
+  - [covarianza, "**\"Al restar dos estimaciones, sus varianzas se restan.\"** Es falso. Se suman, y se quita dos veces la covarianza: con varianzas de 5 y covarianza de 3 da 4. En la otra ficha son dos variables. Aquí, cualquier cantidad, y cualquier combinación, con una sola fórmula."]
 ---
 ## Notación
 :::anota
@@ -59,6 +59,8 @@ $$V(\n{1}{A\mathbf x})=\n{2}{A\,\Sigma\,A'}$$
 :::
 
 ## Demostración
+**El plan.** El cuadrado de una combinación tiene un término por cada pareja de variables, y son muchos. Se abre una sola vez, con sumas, y la esperanza convierte cada producto en una covarianza. Después se reconoce que esa doble suma es una multiplicación de matrices. (c) repite lo mismo con dos combinaciones.
+
 ### 1. Desarrollo del cuadrado
 Llama $z_i=x_i-E(x_i)$ a cada desvío. El desvío de la combinación es $\sum a_iz_i$, y su varianza,
 :::anota

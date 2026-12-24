@@ -19,8 +19,8 @@ apuesta:
   o: [Más que el gasto real, "El gasto real, porque hubo sorteo", Menos que el gasto real]
   x: "Siete de cada diez respuestas vienen del distrito que más gasta. Sale cerca de 27.7 y el real es 21.6. El sorteo fue justo dentro de cada distrito, no entre distritos."
 confunde:
+  - [calibracion, "**\"Si hubo sorteo, no hacen falta pesos.\"** Es falso si unos tenían más probabilidad de salir que otros: el promedio sin pesos se inclina hacia ellos. Calibrar es un paso posterior, que ajusta los pesos con datos de fuera, como un censo."]
   - [peso-idea, "Allí está la idea y el total. Aquí, el promedio ponderado, el sesgo de no ponderar y los pesos por etapas."]
-  - [calibracion, "Calibrar ajusta estos pesos con datos de fuera, como un censo."]
 ---
 ## Notación
 De las cuatro casas, D entra siempre y se sortea una de las otras tres.
@@ -81,6 +81,8 @@ $$w_i=\n{1}{w_{\text{grupo}}}\cdot\n{2}{w_{\text{persona en el grupo}}}$$
 Multiplicar todos los pesos por el mismo número no cambia $\bar y_w$.
 
 ## Demostración
+**El plan.** Quien tiene más probabilidad de salir aparece de más. Si su dato se divide entre esa probabilidad, al calcular la esperanza las dos se cancelan, y eso da (a). (b) muestra qué queda si no se divide: una covarianza. (c) y (d) son reglas de probabilidades y de fracciones.
+
 ### 1. Cancelación de las probabilidades
 Escribe la suma sobre toda la población, con las indicadoras, que son 1 si la casa salió y 0 si no:
 :::anota

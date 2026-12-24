@@ -10,7 +10,7 @@ formula: |
   2 abajo | una por la otra, sin preguntar nada más
 figura: cuadro
 confunde:
-  - [condicional, "Condicionar es una cuenta que siempre puedes hacer. La independencia es el caso en que esa cuenta no cambia nada."]
+  - [condicional, "**\"Si dos cosas no pueden ocurrir juntas, son independientes.\"** Es falso, salvo que una de ellas sea imposible. Al saber que ocurrió una, la otra queda descartada. Condicionar es una cuenta que siempre se puede hacer, y hay independencia cuando no cambia nada."]
   - [covarianza, "Covarianza cero solo dice que no hay relación en línea recta. La independencia pide mucho más."]
 ---
 ## La idea

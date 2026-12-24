@@ -13,7 +13,7 @@ formula: |
   lee | los que contestaron, con su parte, más los que faltaron, con la suya.
 figura: segunda-visita
 confunde:
-  - [no-responde, "El ajuste por celdas supone cómo son quienes faltan. Aquí les preguntas a algunos."]
+  - [no-responde, "**\"Si faltan cientos, no sirve insistir con unos pocos.\"** Es falso si esos pocos se sortean, porque representan a todos los que faltaron. El ajuste por celdas supone cómo son quienes faltan. Aquí les preguntas a algunos."]
 ---
 ## La idea
 Visitaste $n$ casas. Contestaron $n_1$ y faltaron $n_2$. En vez de salir a buscar casas nuevas, sortea $m$ de las $n_2$ y dedícales más esfuerzo: otro horario, otro encuestador, un incentivo.

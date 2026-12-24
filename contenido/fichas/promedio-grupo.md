@@ -15,8 +15,8 @@ apuesta:
   o: ["15", "16", "Falta saber la nota de cada uno"]
   x: "Cada aula cuenta según su tamaño: (30 × 14 + 10 × 18)/40 = 15. El 16 trata a las dos como si fueran iguales."
 confunde:
+  - [peso-idea, "**\"El promedio de todos es el promedio de los promedios.\"** Es falso si los grupos tienen tamaños distintos. Cada uno cuenta según su tamaño. Aquí el peso es de un grupo entero. Allí, de cada persona."]
   - [esperanza, "La esperanza es un número. El promedio por grupo cambia según el grupo, y por eso puede ser una variable."]
-  - [peso-idea, "Aquí el peso es de un grupo entero. Allí, de cada persona."]
 ---
 ## Notación
 La barra se lee "dado". A la derecha va lo que ya sabes:
@@ -70,6 +70,8 @@ $$\operatorname{Cov}\bigl(\n{1}{Y-E(Y\mid G)},\,\n{2}{h(G)}\bigr)=0$$
 :::
 
 ## Demostración
+**El plan.** Hay que pasar del promedio de cada grupo al de todos. Cada promedio se escribe como una suma de valores por probabilidades, y se cambia el orden de las sumas. Eso da (a). Dentro de un grupo, lo que depende solo del grupo es un número fijo, y de ahí salen (b) y (c).
+
 ### 1. Promedio de los promedios
 $E(Y\mid G)$ vale $E(Y\mid G=g)$ con probabilidad $P(G=g)$. Su esperanza es, entonces, la suma ponderada de la figura:
 :::anota

@@ -16,7 +16,7 @@ apuesta:
   o: [La suma de ingreso y gasto, La diferencia entre ingreso y gasto, Varían lo mismo]
   x: "Al sumar, las distancias al promedio se refuerzan. Al restar, se cancelan en parte. La diferencia entre las dos varianzas es cuatro veces la covarianza."
 confunde:
-  - [independencia, "Si son independientes, la covarianza es cero. Al revés no vale: puede ser cero y que una dependa por completo de la otra."]
+  - [independencia, "**\"Si la covarianza es cero, las variables no tienen relación.\"** Es falso. No tienen relación en línea recta, y aun así una puede depender por completo de la otra. En el otro sentido sí vale: si son independientes, la covarianza es cero."]
   - [varianzas, "La varianza es la covarianza de una variable consigo misma."]
 ---
 ## Notación
@@ -72,6 +72,8 @@ $$\n{1}{-1}\le\operatorname{Corr}(X,Y)\le\n{2}{1}$$
 :::
 
 ## Demostración
+**El plan.** Las tres partes salen de abrir un producto y reconocer lo que queda. En (a) es el de las dos distancias. En (b) es el cuadrado de una suma, y ahí aparece la covarianza. Para (c) se usa que una varianza nunca es negativa: aplicada a la suma y a la resta, deja a la correlación entre −1 y 1.
+
 Llama $\mu_X$ y $\mu_Y$ a las dos esperanzas, y $\sigma_X$ y $\sigma_Y$ a las dos desviaciones estándar.
 ### 1. Desarrollo del producto
 :::anota

@@ -17,7 +17,7 @@ apuesta:
   o: [Hacia arriba, Hacia abajo, "Queda bien, porque las aulas se sortearon"]
   x: "Las aulas se sortearon por igual, los alumnos no. Quien lleva seis cursos tiene seis maneras de aparecer."
 confunde:
-  - [dos-etapas, "Allí cada alumno está en una sola aula."]
+  - [dos-etapas, "**\"Si las aulas se sortearon por igual, los alumnos también.\"** Es falso si unos llevan más cursos que otros. Quien está en seis aulas tiene más opciones de salir que quien está en una. En la otra ficha, cada alumno está en una sola aula."]
   - [referidos, "Es la misma corrección, con contactos en vez de cursos."]
 ---
 ## Notación
@@ -66,6 +66,8 @@ $$\frac{\sum_i\n{1}{L_i}y_i}{\sum_iL_i}=\n{2}{\bar y_{\mathcal U}}+\n{3}{\frac{\
 :::
 
 ## Demostración
+**El plan.** Un alumno puede entrar por varias aulas, y calcular su probabilidad es difícil. En vez de eso, su dato se reparte en partes iguales entre sus aulas. Así, al sumar todas las aulas cada alumno cuenta una vez, y basta usar Horvitz-Thompson con las aulas. (b) muestra qué pasa si no se reparte.
+
 ### 1. Suma por aulas y suma por personas
 Suma $z_g$ sobre **todas** las aulas del marco. La persona $i$ aparece en $L_i$ de ellas, y en cada una aporta $y_i/L_i$. En total aporta $y_i$:
 :::anota

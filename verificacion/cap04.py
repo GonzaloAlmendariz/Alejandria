@@ -192,4 +192,7 @@ assert round(98 / sqrt(1200), 1) == 2.8 and round(2 * 98 / sqrt(1200), 1) == 5.7
 assert round(1.5 + 1.645 * 1.8, 3) == 4.461 and round(0.95**20, 2) == 0.36 and round(1 - 0.95**20, 2) == 0.64 and round(1 - 0.95**10, 3) == 0.401
 assert round(sqrt(7 / 8), 2) == 0.94 and round(sqrt(1.9 / 300), 3) == 0.080 and round(2.776 * 5 / sqrt(5), 2) == 6.21 and round(2.26 * 1.90, 2) == 4.29
 assert round(0.8**4 * 0.2 / 0.5**5, 2) == 2.62 and round(2.277**4, 1) == 26.9 and F(55, 100) * 200 == 110 and F(3, 10) * 120 == 36
+# errores comunes, en "Se confunde con"
+assert abs(Phi(1.96 - 1.96) + Phi(-1.96 - 1.96) - 0.5) < 0.001 and round(1 - 0.95**20, 2) == 0.64
+dice("emd", "uno de 1.96 errores estándar lo detecta la mitad de las veces"), dice("muchas", "casi dos de cada tres veces")
 print("Capítulo 4: permutaciones, poder, muestras y verosimilitud, sin diferencias.")

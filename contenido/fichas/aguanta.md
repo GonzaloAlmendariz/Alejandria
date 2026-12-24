@@ -12,7 +12,7 @@ formula: |
 figura: aguanta
 calculadora: aguanta
 confunde:
-  - [paralelas, "Allá se discute si el supuesto es creíble. Aquí se mide cuánto importa que falle."]
+  - [paralelas, "**\"El resultado solo sirve si el supuesto se cumple exactamente.\"** Es falso. La conclusión puede mantenerse aunque falle un poco, y aquí se calcula cuánto. En la otra ficha se discute si el supuesto es creíble."]
 ---
 ## La idea
 Las tendencias paralelas casi nunca se cumplen exactamente. Por eso conviene saber **cuánto puede fallar** el supuesto.

@@ -13,7 +13,7 @@ formula: |
 figura: ficha-tecnica
 calculadora: deff
 confunde:
-  - [intervalo, "El margen de la ficha es el de un porcentaje cercano a 50 con toda la muestra. Cada dato y cada subgrupo tiene el suyo."]
+  - [intervalo, "**\"El margen de ±3 puntos vale para todos los resultados del informe.\"** Es falso. Es el de un porcentaje cercano a 50 con toda la muestra. Cada dato y cada subgrupo tiene el suyo."]
 ---
 ## La idea
 Una ficha técnica dice cómo se hizo una encuesta. Conviene revisarla en este orden:

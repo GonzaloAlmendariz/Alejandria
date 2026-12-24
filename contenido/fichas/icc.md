@@ -16,8 +16,8 @@ apuesta:
   o: [Baja, "Queda igual, porque el gasto es el mismo", Sube]
   x: "Al mezclarse, cada manzana se parece más a la ciudad entera. Elegir unas u otras importa menos."
 confunde:
+  - [entre-dentro, "**\"Una correlación de 0.05 se puede ignorar.\"** Es falso si hay muchas entrevistas por grupo. Con 20 por manzana, la varianza casi se duplica. La otra ficha tiene la misma partición de la varianza. Aquí se pone en la escala de una correlación."]
   - [covarianza, "Allí se correlacionan dos variables de la misma persona. Aquí, la misma variable en dos personas del mismo grupo."]
-  - [entre-dentro, "Es la misma partición de la varianza, puesta en la escala de una correlación."]
 ---
 ## Notación
 Las cuatro casas gastan 2, 4, 6 y 8. A y B forman una manzana; C y D, la otra.
@@ -69,6 +69,8 @@ $$\n{1}{\frac{\text{SC}_{\text{entre}}}{\text{SC}_{\text{total}}}}=\frac{\n{2}{1
 :::
 
 ## Demostración
+**El plan.** La correlación intraclase se define con parejas de vecinos, que son muchísimas. Pero el cuadrado de la suma de un grupo ya contiene todos sus productos de parejas, y no hace falta recorrerlas. Con eso la ICC se escribe con las sumas de cuadrados entre y dentro, y de esa fórmula salen las tres partes.
+
 ### 1. Cuadrado de la suma de un grupo
 En un grupo, la suma de los $d$ es $B(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})$. Al cuadrado, una suma da sus cuadrados más todos los productos de parejas:
 :::anota

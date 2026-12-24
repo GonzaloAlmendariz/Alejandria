@@ -12,7 +12,7 @@ formula: |
   lee | si llegar es caro, haz más entrevistas por manzana, y si los vecinos se parecen, menos.
 figura: cuantos-manzana
 confunde:
-  - [deff, "El efecto de diseño dice cuánto pierdes con un $b$ dado. Aquí se elige el $b$ según el costo."]
+  - [deff, "**\"Como es barato entrevistar a un vecino más, conviene hacer muchas por manzana.\"** Es falso a partir de cierto número, porque los vecinos se parecen y cada uno agrega menos. El efecto de diseño dice cuánto pierdes con un $b$ dado. Aquí se elige el $b$ según el costo."]
 ---
 ## La idea
 Llegar a una manzana cuesta $c_1$: pasajes, permisos, el tiempo de ubicarse. Cada entrevista cuesta $c_2$. Pocas entrevistas por manzana gastan todo en pasajes. Muchas repiten información.

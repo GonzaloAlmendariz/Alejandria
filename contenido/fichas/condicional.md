@@ -16,8 +16,8 @@ apuesta:
   o: [No se sabe solo con ese dato, El 70 %, El 30 %]
   x: "Son dos preguntas con el mismo numerador y otro denominador. Para la segunda te falta saber cuántos hogares gastan poco en toda la ciudad."
 confunde:
+  - [valor-p, "**\"Si el 70 % de los hogares del distrito 1 gasta poco, el 70 % de los que gastan poco vive ahí.\"** Es falso. Las dos partes tienen el mismo numerador y distinto denominador. Con el valor p se comete el mismo error: es la probabilidad de los datos si no hay efecto, y se lee al revés."]
   - [independencia, "Si A y B son independientes, condicionar no cambia nada. En general sí cambia."]
-  - [valor-p, "El valor p es la probabilidad de los datos si no hay efecto. No es la probabilidad de que no haya efecto."]
 ---
 ## Notación
 Tres signos nuevos, todos para decir de quiénes hablas:
@@ -78,6 +78,8 @@ $$P(B\mid A)=\frac{{\n{1}{P(A\mid B)\,P(B)}}}{\n{2}{P(A)}}$$
 :::
 
 ## Demostración
+**El plan.** Las tres partes miran la misma casilla de una tabla, la de los que cumplen $A$ y $B$. A esa casilla se llega desde la fila o desde la columna. (a) la escribe de una manera, (b) suma las casillas de una misma línea y (c) iguala las dos maneras y despeja.
+
 ### 1. Despeje de la definición
 Multiplica la definición por $P(B)$. **Queda probado (a).** Con el distrito 1:
 :::anota

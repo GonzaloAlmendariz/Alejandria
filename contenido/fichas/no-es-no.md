@@ -11,7 +11,7 @@ formula: |
   3 abajo | y hacia arriba
 figura: no-es-no
 confunde:
-  - [poder, "El poder avisa antes si el estudio puede ver algo. Aquí ya tienes el resultado y decides qué escribir."]
+  - [poder, "**\"No es estadísticamente significativo, así que el programa no sirve.\"** Es falso. Puede servir y que falten datos para verlo. El intervalo dice qué efectos siguen siendo posibles. El poder avisa antes si el estudio puede ver algo."]
 ---
 ## La idea
 Un intervalo de la diferencia va de $-1$ a 9 puntos.

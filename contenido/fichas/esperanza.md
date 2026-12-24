@@ -16,7 +16,7 @@ apuesta:
   o: [El promedio verdadero exacto, Algo cercano al verdadero, Depende de cuánto gaste cada casa]
   x: "Sale exacto, gasten lo que gasten las casas. Una muestra suelta puede fallar, pero las fallas hacia arriba y hacia abajo se compensan."
 confunde:
-  - [varianzas, "La esperanza dice dónde está el centro de los resultados. La varianza, cuánto se separan de él."]
+  - [varianzas, "**\"Insesgado quiere decir que el resultado está cerca del real.\"** Es falso. Los resultados de todas las muestras posibles promedian el valor real, y uno solo puede quedar lejos. Cuánto se alejan lo dice la varianza."]
   - [limite-central, "Insesgado habla de todas las muestras posibles del mismo tamaño. Los grandes números hablan de una sola muestra que crece."]
 ---
 ## Notación
@@ -85,7 +85,8 @@ $$\n{1}{E(\bar y)}=\n{2}{\bar y_{\mathcal U}}$$
 :::
 
 ## Demostración
-La idea es volver al sorteo. Cada muestra posible $\mathcal S$ tiene una probabilidad $P(\mathcal S)$, y una vez que sale, $X$ e $Y$ toman valores concretos, $X(\mathcal S)$ e $Y(\mathcal S)$.
+**El plan.** Cuesta calcular la esperanza de una suma sin saber si $X$ e $Y$ se influyen. La salida es volver al sorteo. Cada muestra posible $\mathcal S$ tiene una probabilidad $P(\mathcal S)$, y una vez que sale, $X$ e $Y$ toman valores concretos, $X(\mathcal S)$ e $Y(\mathcal S)$. Al sumar muestra por muestra, las dos partes se separan solas. (c) aplica esa regla al promedio.
+
 ### 1. Suma sobre las muestras
 :::anota
 $$E(X)=\n{1}{\sum_{\mathcal S}}{\n{2}{X(\mathcal S)}}\,\n{3}{P(\mathcal S)}$$

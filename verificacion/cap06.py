@@ -160,4 +160,7 @@ cerca((1 + 29 * .3) / 600, .0162, 5e-5), cerca((1 + 59 * .3) / 1200, .0156, 5e-5
 assert [round(1 + 19 * r, 2) for r in (0.02, 0.2)] == [1.38, 4.8]
 assert round(1.7 * sqrt(1 + 24 * 0.77), 1) == 7.5
 assert F(10 * 300, 2000) == F(3, 2) and round(25 / 24, 2) == 1.04
+# errores comunes, en "Se confunde con"
+assert round(60 / 0.10) == 600 and round(1 + 19 * 0.05, 2) == 1.95
+dice("deff", "no pasa de 600"), dice("icc", "Con 20 por manzana, la varianza casi se duplica")
 print("Capítulo 6: conglomerados, ICC, efecto de diseño, dos etapas y cubo, sin diferencias.")

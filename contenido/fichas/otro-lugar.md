@@ -10,7 +10,7 @@ formula: |
   2 abajo | el efecto que mediste en ese grupo
 figura: otro-lugar
 confunde:
-  - [dos-sorteos, "Esa ficha dice qué garantiza cada sorteo. Esta, qué revisar cuando no tienes ninguna garantía."]
+  - [dos-sorteos, "**\"Si el experimento está bien hecho, el efecto será igual en otro lugar.\"** Es falso. Un buen experimento mide el efecto donde se hizo. La otra ficha dice qué garantiza cada sorteo. Esta, qué revisar cuando no hay ninguna garantía."]
 ---
 ## La idea
 Un buen experimento dice qué pasó ahí. Para llevarlo a otro sitio hay que preguntar qué cambia:

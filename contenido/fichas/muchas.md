@@ -11,7 +11,7 @@ formula: |
   lee | la probabilidad de al menos una falsa alarma es 1 menos la de que no haya ninguna.
 figura: muchas
 confunde:
-  - [valor-p, "El 5 % de falsas alarmas vale para una prueba elegida antes. Aquí hay muchas, o la elegiste al verlas."]
+  - [valor-p, "**\"Hay una diferencia con p menor que 0.05, así que es poco probable que sea azar.\"** Es falso si se probaron muchas. En 20 pruebas sin ninguna diferencia real, alguna pasa el corte casi dos de cada tres veces. El 5 % de falsas alarmas vale para una prueba elegida antes."]
 ---
 ## La idea
 Cada prueba da una falsa alarma 5 de cada 100 veces. Si haces $m$ pruebas independientes y no hay nada que encontrar, la probabilidad de no tener ninguna falsa alarma es $0.95^m$. Con 20 cruces:

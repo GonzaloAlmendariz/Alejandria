@@ -11,7 +11,7 @@ formula: |
   lee | forman un ángulo recto: avanzar por una no te mueve en la otra.
 figura: perpendicular
 confunde:
-  - [independencia, "Dos variables independientes tienen correlación cero. Al revés no siempre es cierto."]
+  - [independencia, "**\"Si la correlación es cero, las dos columnas son perpendiculares.\"** Es falso mientras no se les reste su promedio. Con edades e ingresos, que son positivos, el producto punto nunca da cero. Dos variables independientes tienen correlación cero. Al revés no siempre es cierto."]
 ---
 ## La idea
 El coseno de 90 grados es cero. Por eso basta mirar el producto punto: si da cero, las flechas son perpendiculares. No importa cuántas personas haya, aunque no se pueda dibujar.

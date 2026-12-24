@@ -6,7 +6,7 @@ preguntas: ["¿Qué diferencia hay entre parámetro y estimador?", "¿A quién r
 respuesta: La población es todo el grupo sobre el que quieres hablar. La muestra es la parte que observas.
 figura: poblacion-muestra
 confunde:
-  - [sorteado, "La población y sus valores están quietos. Lo que cambia de un sorteo a otro es quién entra en la muestra."]
+  - [sorteado, "**\"Una muestra grande siempre se parece a la población.\"** Es falso. Depende de cómo se eligió, y una muestra grande de voluntarios puede quedar lejos. La población y sus valores están quietos. Lo que cambia de un sorteo a otro es quién entra en la muestra."]
 ---
 ## La idea
 Quieres saber cuánto gastan al día los hogares de una ciudad. La **población** son todos esos hogares, y su promedio es un número que existe aunque nadie lo haya calculado. A un número así, que describe a la población entera, se le llama **parámetro**.

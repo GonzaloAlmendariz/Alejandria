@@ -15,7 +15,7 @@ apuesta:
   o: [No se puede saber solo con eso, La B, La A]
   x: "Depende de cuánto se diferencian quienes contestan y quienes no. Una tasa alta pone un límite al sesgo, pero no lo mide."
 confunde:
-  - [peso, "El peso del diseño corrige las probabilidades que tú pusiste. Aquí quien decide es la persona."]
+  - [peso, "**\"Si contesta poca gente, basta con entrevistar a más.\"** Es falso si contestar se relaciona con lo que preguntas, porque los nuevos casos traen el mismo sesgo. El peso del diseño corrige las probabilidades que tú pusiste. Aquí quien decide es la persona."]
   - [sesgo-seleccion, "Es el mismo mecanismo: quién queda en tu tabla no es casualidad."]
 ---
 ## Notación
@@ -76,6 +76,8 @@ $$\text{sesgo}=\n{1}{\sum_hW_h}\,\frac{\n{2}{\operatorname{Cov}_h(\varphi,y)}}{\
 :::
 
 ## Demostración
+**El plan.** Cada persona contesta con su propia probabilidad, y eso está mezclado con su respuesta. El promedio de ese producto se separa en dos: el producto de los promedios y una covarianza. La covarianza es el sesgo. (b) es el caso de quienes contestan siempre o nunca, y (c) repite la cuenta dentro de cada celda.
+
 ### 1. División entre $N$
 :::anota
 $$\bar y_\varphi=\frac{\n{1}{\frac1N}\sum\varphi_iy_i}{\frac1N\sum\varphi_i}=\frac{\frac1N\sum\varphi_iy_i}{\n{2}{\bar\varphi}}$$

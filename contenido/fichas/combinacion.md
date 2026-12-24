@@ -17,7 +17,7 @@ apuesta:
   o: ["A todos", "Solo a los que quedan entre las dos", "Solo a los que tienen coordenadas enteras"]
   x: "Puedes estirarlas, encogerlas y darles vuelta. Dos direcciones distintas bastan para toda la hoja."
 confunde:
-  - [rango, "Allá se pregunta si alguna flecha sobra. Aquí, adónde llegas con las que tienes."]
+  - [rango, "**\"Con dos flechas siempre se llega a toda la hoja.\"** Es falso si están en la misma recta: solo se llega a los puntos de esa recta. En la otra ficha se pregunta si alguna flecha sobra. Aquí, adónde llegas con las que tienes."]
 ---
 ## Notación
 :::anota
@@ -61,6 +61,8 @@ $$b=\frac{u_1p_2-p_1u_2}{D}$$
 Si $\mathbf v=k\,\mathbf u$, todas las combinaciones caen en la recta de $\mathbf u$.
 
 ## Demostración
+**El plan.** Llegar a un punto es acertar en todas sus coordenadas a la vez, y cada una da una ecuación. En la hoja son dos, con dos incógnitas. Se elimina una, se despeja la otra y aparece el número $D$. Si no es cero, hay un solo par de coeficientes. (c) es el caso en que una flecha es la otra estirada.
+
 ### 1. Suma y multiplicación
 :::anota
 $$(a\mathbf u+b\mathbf v)+(c\mathbf u+d\mathbf v)=\n{1}{(a+c)}\mathbf u+\n{2}{(b+d)}\mathbf v$$

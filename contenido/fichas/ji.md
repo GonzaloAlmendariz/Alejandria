@@ -11,7 +11,7 @@ formula: |
 figura: ji
 calculadora: ji
 confunde:
-  - [independencia, "La independencia es la hipótesis. Chi cuadrado mide qué tan lejos quedaron tus datos."]
+  - [independencia, "**\"Un chi cuadrado grande indica una relación fuerte.\"** Es falso. También crece con la cantidad de casos: con el doble de gente y los mismos porcentajes, se duplica. La independencia es la hipótesis. Chi cuadrado mide qué tan lejos quedaron los datos."]
   - [rao-scott, "En una encuesta por manzanas o con pesos, el chi cuadrado común da demasiadas falsas alarmas."]
 ---
 ## La idea

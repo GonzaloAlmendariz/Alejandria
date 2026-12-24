@@ -17,7 +17,7 @@ apuesta:
   o: ["2 + 3 × personas", "0 + 4 × personas", "6 + 1 × personas"]
   x: "Sus errores al cuadrado suman 6. Las otras suman 8 y 14."
 confunde:
-  - [recta, "Es el mismo cálculo. Allá se minimiza con sumas. Aquí se ve por qué, y sirve con cualquier número de variables."]
+  - [recta, "**\"En el gráfico de puntos, el error forma un ángulo recto con la recta.\"** Es falso. Ahí el error es vertical: va del gasto a su predicción. El ángulo recto está en el dibujo donde cada eje es una persona. Es el mismo cálculo de la otra ficha, y sirve con cualquier número de variables."]
 ---
 ## Notación
 :::anota
@@ -77,6 +77,8 @@ $$\begin{aligned}&\n{1}{\sum(y_i-\bar y)^2}\\&\quad=\n{2}{\sum(\hat y_i-\bar y)^
 y $R^2=\cos^2\theta$, con $\theta$ el ángulo entre $\mathbf y$ y $\hat{\mathbf y}$ sin su promedio.
 
 ## Demostración
+**El plan.** Hay infinitas combinaciones de las columnas, y se busca la más cercana a $\mathbf y$. Se prueba que es la que deja el error en ángulo recto: cualquier otra suma un cuadrado, y sin ángulo recto todavía se puede mejorar. Ese ángulo, escrito columna por columna, da las ecuaciones. El triángulo que se forma da el $R^2$.
+
 ### 1. Distancia mínima con ángulo recto
 Toma cualquier otra lista de coeficientes $\mathbf c$. Escribe su error así:
 :::anota

@@ -16,8 +16,8 @@ apuesta:
   o: ["No, el vale tampoco debe actuar por otra vía", "Sí, el sorteo garantiza todo", "Sí, si la muestra es grande"]
   x: "Si el vale también trae un bono de pasaje, el ingreso cambia por otra vía. El sorteo no evita eso."
 confunde:
+  - [omitida, "**\"El mejor instrumento es el que más se relaciona con el resultado.\"** Es falso. Debe cambiar la participación, y llegar al resultado solo por esa vía. Un control corrige por una variable que mediste. Un instrumento sirve aunque no sepas qué falta."]
   - [ofrecido, "El mismo cálculo con dos grupos. Aquí el instrumento puede ser cualquier variable, y casi nunca la sorteaste tú."]
-  - [omitida, "Un control corrige por una variable que mediste. Un instrumento sirve aunque no sepas qué falta."]
 ---
 ## Notación
 :::anota
@@ -70,6 +70,8 @@ $$\n{1}{\beta}+\frac{\n{2}{\gamma}}{\n{3}{\pi}}$$
 :::
 
 ## Demostración
+**El plan.** La participación se relaciona con cosas que no mediste, y por eso la regresión común tiene sesgo. El instrumento no se relaciona con ellas. Si las covarianzas se toman con $Z$, esa parte vale cero y se despeja $\beta$. (b) es el caso de dos grupos, y (c) repite la cuenta cuando $Z$ también actúa por otra vía.
+
 ### 1. Covarianzas con $Z$
 :::anota
 $$\operatorname{Cov}(Z,Y)=\n{1}{\beta}\operatorname{Cov}(Z,D)+\n{2}{\operatorname{Cov}(Z,u)}$$

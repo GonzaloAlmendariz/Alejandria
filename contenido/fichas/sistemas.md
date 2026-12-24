@@ -16,7 +16,7 @@ apuesta:
   o: ["No, una puede repetir o contradecir a las otras", "Sí, si los números son distintos de cero", "Sí, siempre"]
   x: "Contar ecuaciones no basta. Importa que cada una diga algo nuevo y que no se contradigan."
 confunde:
-  - [calibracion, "Calibrar es un caso: las incógnitas corrigen los pesos y cada total del censo es una ecuación."]
+  - [calibracion, "**\"Un sistema de ecuaciones lineales puede tener exactamente dos soluciones.\"** Es falso. Si hay dos, toda la recta que pasa por ellas también cumple, y son infinitas. Calibrar es un caso de sistema: las incógnitas corrigen los pesos y cada total del censo es una ecuación."]
 ---
 ## Notación
 :::anota
@@ -57,6 +57,8 @@ Hay una solución, ninguna o infinitas. No puede haber dos, ni siete.
 Si hay tantas ecuaciones como incógnitas, y la eliminación encuentra un pivote en cada fila, hay una sola solución, para cualquier $\mathbf b$.
 
 ## Demostración
+**El plan.** Con las incógnitas mezcladas no se puede despejar ninguna. Se eliminan de una en una, y primero se prueba que eso no cambia las soluciones, porque cada movimiento se puede deshacer. (b) muestra que con dos soluciones ya hay infinitas. (c) despeja desde la última ecuación hacia arriba.
+
 ### 1. Movimientos reversibles
 Si $\mathbf x$ cumple las ecuaciones viejas, cumple las nuevas, porque son sumas y múltiplos de ellas. Y cada movimiento tiene su contrario: volver a intercambiar, dividir entre el mismo número, restar lo que se sumó. Así que lo que cumple las nuevas cumple las viejas. **Queda probado (a).**
 ### 2. Recta de soluciones

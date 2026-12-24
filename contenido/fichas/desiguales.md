@@ -13,7 +13,7 @@ formula: |
 figura: desiguales
 calculadora: desiguales
 confunde:
-  - [deff, "Ese junta todo: pesos, estratos y conglomerados. Este es solo el efecto de los pesos."]
+  - [deff, "**\"Mil entrevistas con pesos valen por mil.\"** Es falso si los pesos son desiguales. Valen por menos, porque unas pocas deciden el resultado. El efecto de diseño junta pesos, estratos y conglomerados. Este es solo el de los pesos."]
   - [recorte, "Recortar los pesos grandes baja este costo y agrega un poco de sesgo."]
 ---
 ## La idea

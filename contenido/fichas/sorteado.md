@@ -10,7 +10,7 @@ formula: |
   2 abajo | 1 si salió sorteada, 0 si no
 figura: indicadoras
 confunde:
-  - [peso-idea, "Que todos tengan la misma probabilidad de salir no basta para una muestra aleatoria simple. También cada conjunto de n personas debe tener la misma."]
+  - [peso-idea, "**\"Si todos tienen la misma probabilidad de salir, es una muestra aleatoria simple.\"** Es falso. También cada conjunto de n personas debe tener la misma. En la otra ficha, esa probabilidad se usa para calcular el peso."]
 ---
 ## La idea
 Una casa gasta 8 soles al día, la sorteen o no. Ese 8 no tiene nada de aleatorio. Lo que nadie sabe antes del sorteo es si esa casa va a estar en la muestra.

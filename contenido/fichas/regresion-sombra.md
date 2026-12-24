@@ -11,7 +11,7 @@ formula: |
   3 arriba | tus datos
 figura: regresion-sombra
 confunde:
-  - [proyeccion, "Allá se demuestra que la sombra es lo más cercano. Aquí se usa para hallar varianzas y para saber qué punto pesa más."]
+  - [proyeccion, "**\"El punto con más palanca es el que tiene el residuo más grande.\"** Es falso. La palanca depende solo de las x, y un punto así atrae la recta, de modo que su residuo suele ser chico. En la otra ficha se demuestra que la sombra es lo más cercano. Aquí se usa para hallar varianzas."]
 ---
 ## La idea
 De las ecuaciones normales, $\mathbf b=(X'X)^{-1}X'\mathbf y$. Entonces $\hat{\mathbf y}=X\mathbf b=H\mathbf y$. La matriz $H$ le pone el sombrero a $\mathbf y$: es la que proyecta.
@@ -35,6 +35,8 @@ $$V(\mathbf b)=\n{1}{\sigma^2}\,\n{2}{(X'X)^{-1}}$$
 **Gauss-Markov.** Con esos supuestos, y si el modelo es correcto en promedio, ninguna otra combinación lineal de los datos que no tenga sesgo es más precisa que mínimos cuadrados. No pide que los errores sean normales.
 
 ## Demostración
+**El plan.** $\mathbf b$ es una matriz fija por los datos, y de ahí sale su varianza. Para Gauss-Markov se toma otro estimador sin sesgo y se mira en qué se diferencia del de mínimos cuadrados. Esa diferencia es perpendicular a las columnas, así que solo agrega varianza. La suma de las palancas sale de cambiar el orden de un producto.
+
 ### Varianza de los coeficientes
 $\mathbf b=A\mathbf y$, con $A=(X'X)^{-1}X'$. Entonces
 :::anota

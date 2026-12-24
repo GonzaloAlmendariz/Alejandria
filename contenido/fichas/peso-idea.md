@@ -10,6 +10,8 @@ formula: |
   2 abajo | la probabilidad que tenía de salir
 figura: peso-idea
 calculadora: peso
+confunde:
+  - [peso, "**\"La respuesta de quien pesa más es más importante.\"** Es falso. Representa a más personas, porque tenía menos probabilidad de salir. La otra ficha usa el peso en promedios y en sorteos por etapas."]
 ---
 ## La idea
 Sorteas 8 casas de 40. Cada casa visitada representa a 5: a ella misma y a otras 4 que no visitaste. Ese 5 es su **peso**, o **factor de expansión** (*sampling weight*).

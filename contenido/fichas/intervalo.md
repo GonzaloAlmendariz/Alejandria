@@ -13,7 +13,7 @@ formula: |
 figura: redes
 calculadora: intervalo
 confunde:
-  - [error-estandar, "El error estándar es el ingrediente. El intervalo suma y resta unas dos veces ese número."]
+  - [error-estandar, "**\"Hay 95 % de probabilidad de que el valor real esté entre 49 y 55.\"** Es falso una vez calculado el intervalo: contiene el valor real o no lo contiene. El 95 % cuenta en cuántas muestras acierta el método. El intervalo suma y resta unas dos veces el error estándar."]
 ---
 ## La idea
 Imagina que lanzas una red alrededor de tu promedio. El valor real está quieto en algún sitio que no ves. Unas redes lo contienen y otras no. Con 95 % de confianza, si repitieras la encuesta muchas veces, unas 95 de cada 100 redes lo contendrían.
@@ -28,7 +28,18 @@ lee | la probabilidad de que tu promedio caiga a menos de 1.96 errores estándar
 :::
 El número que multiplica se llama $z$. Es 1.645 para 90 %, 1.96 para 95 % y 2.576 para 99 %. Más confianza pide una red más ancha.
 
-**El 95 % describe al método.** El intervalo de tu informe ya contiene el valor real o no lo contiene, y no tienes cómo saberlo.
+**El 95 % describe al método.** El valor real está quieto. Lo que cambia de una muestra a otra es la red. En las cuatro casas el promedio real es 5, y estas son todas las redes posibles con dos casas:
+
+| Muestra | Red | Contiene el 5 |
+|:--|:--|:--|
+| A y B | 1.6 a 4.4 | No |
+| A y C | 1.2 a 6.8 | Sí |
+| A y D | 0.8 a 9.2 | Sí |
+| B y C | 3.6 a 6.4 | Sí |
+| B y D | 3.2 a 8.8 | Sí |
+| C y D | 5.6 a 8.4 | No |
+
+Cada una acierta o falla, y el porcentaje sale de contarlas: aquí son 4 de 6. Queda lejos del 95 % porque con dos casas el 1.96 se queda corto. La red de tu informe también acertó o falló, y no tienes cómo saberlo.
 
 ## Un ejemplo resuelto
 En 400 hogares sorteados, el agua cuesta en promedio 52 soles al mes, con error estándar de 1.5.

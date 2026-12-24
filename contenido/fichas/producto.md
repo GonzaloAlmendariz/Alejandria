@@ -11,7 +11,7 @@ formula: |
   3 abajo | uno de la columna $j$ de $B$
 figura: producto
 confunde:
-  - [matriz, "Allá una matriz mueve un punto. Aquí se juntan dos movimientos en uno."]
+  - [matriz, "**\"En AB actúa primero A, porque se escribe primero.\"** Es falso. Actúa primero B, que es la que queda junto al punto. En la otra ficha una matriz mueve un punto. Aquí se juntan dos movimientos en uno."]
 ---
 ## La idea
 Mueves la hoja con $B$ y después con $A$. El resultado es otro movimiento lineal, así que tiene su propia matriz. Esa es $AB$. Se lee de derecha a izquierda:

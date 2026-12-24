@@ -12,7 +12,7 @@ formula: |
   lee | el total de una cosa entre el total de la otra, los dos de la misma muestra.
 figura: razon
 confunde:
-  - [recta, "La razón es una recta obligada a pasar por el origen. La recta libre también usa el punto de partida."]
+  - [recta, "**\"La razón es el promedio de las divisiones de cada persona.\"** Es falso. Primero se suman los dos totales y después se divide, y el resultado suele ser distinto. La razón también es una recta obligada a pasar por el origen. La recta libre usa además el punto de partida."]
   - [calibracion, "Ajustar los pesos para que cuadren con un total conocido generaliza esta idea."]
 ---
 ## La idea
