@@ -37,6 +37,9 @@ $$\n{1}{n}=\n{2}{c}\,\n{3}{b}$$
 - $\text{deft}=\sqrt{\text{deff}}$ | **Cociente de errores estándar.** | $1.55$
 - $n_{\text{ef}}=n/\text{deff}$ | **Muestra efectiva.** | $0.83$
 
+## Figura recorrido-deff | Efecto de diseño en una tabla
+Doce entrevistas y una tabla de doce por doce. El efecto de diseño es el largo de cada fila.
+
 ## Definición y supuestos
 :::anota
 $$\text{deff}=\frac{\n{1}{V(\text{estimador con tu diseño})}}{\n{2}{V(\text{estimador con muestra simple del mismo tamaño})}}$$

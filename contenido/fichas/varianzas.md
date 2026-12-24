@@ -34,6 +34,9 @@ $$\n{1}{\widehat V}(\n{2}{\bar y})$$
 - $\sigma^2$ | **La misma idea que $S^2$, dividiendo entre $N$.** Muchos libros la usan. $$\sigma^2=\frac1N\sum_{i=1}^{N}(y_i-\bar y_{\mathcal U})^2=\frac{N-1}N\,S^2$$ | $5$
 - $S,\;s$ | **Las raíces, o desviaciones estándar.** Vuelven a las unidades de los datos. | $S=2.58$
 
+## Figura recorrido-varianzas | De la distancia a la varianza
+El mismo cálculo se aplica a tres listas: las cuatro casas, tu muestra y los promedios posibles.
+
 ## Definición y supuestos
 :::boceto cuadrados 2 4 6 8
 

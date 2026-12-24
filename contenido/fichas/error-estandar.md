@@ -48,6 +48,9 @@ Los símbolos son los de la lista de Lohr (3.ª edición). Cuidado con dos eses:
 ## Figura indicadoras | Las indicadoras, en las cuatro casas
 Elige una muestra. Las casas que salen se ponen negras y su $Z$ pasa a 1. Los gastos no cambian nunca: solo cambian los ceros y los unos.
 
+## Figura recorrido-promedio | Del hogar al promedio
+Un promedio varía menos que un hogar. Aquí se ve por qué la fórmula divide entre la raíz de $n$.
+
 ## Definición y supuestos
 **Muestra aleatoria simple.** Se eligen $n$ unidades distintas de las $N$, de modo que cada conjunto posible de $n$ unidades tenga la misma probabilidad de salir:
 

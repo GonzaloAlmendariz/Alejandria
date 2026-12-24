@@ -37,6 +37,9 @@ $$\bar y_{\text{str}}=\n{1}{\sum_h}\n{2}{W_h}\,\n{3}{\bar y_h}$$
 - $S_h^2$ | **La varianza dentro del estrato,** entre $N_h-1$. | $2$ y $2$
 - $\bar y_{\text{str}}=\sum_hW_h\bar y_h$ | **El promedio estratificado.** | con A y D, $\tfrac12\cdot2+\tfrac12\cdot8=5$
 
+## Figura recorrido-estratos | Muestra con una casa por calle
+Las cuatro casas, sorteadas con calles y sin ellas. Al visitar una casa por calle, algunas muestras dejan de ser posibles.
+
 ## Definición y supuestos
 :::boceto calles 2 4 6 8
 
