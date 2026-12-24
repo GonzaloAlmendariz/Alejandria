@@ -186,7 +186,7 @@ it("toda fórmula principal dice cómo se lee", () => {
 });
 
 it("una nota empieza por su parte para quien la escucha, y calla si no sabe decirla", () => {
-  expect([["V(X)"], ["1-\\frac nN"], ["\\hat\\theta"], ["P(A\\mid B)"], ["(b-1)"], ["N(N-1)"], ["\\sum_h"], ["\\ln"]].map(([t]) => voz(t))).toEqual(["V de X", "1 menos n entre N", "theta estimado", "P de A dado B", "", "", "suma de h", ""]);
+  expect([["V(X)"], ["1-\\frac nN"], ["\\hat\\theta"], ["P(A\\mid B)"], ["(b-1)"], ["N(N-1)"], ["\\sum_h"], ["\\ln"], ["P(1-P)"]].map(([t]) => voz(t))).toEqual(["V de X", "1 menos n entre N", "theta estimado", "P de A dado B", "", "", "suma de h", "", ""]);
   expect(partes("\\n{1}{\\frac1{N-1}}\\n{2}{y_i}")).toEqual({ 1: "\\frac1{N-1}", 2: "y_i" });
   expect(fichas.find((f) => f.id === "varianzas")!.formula).toContain('<span class="oculto">V de X: </span>');
 });

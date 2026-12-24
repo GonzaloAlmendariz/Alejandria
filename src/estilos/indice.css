@@ -35,7 +35,7 @@
 .simbolos>li{grid-template-columns:88px minmax(0,1fr);gap:12px}.simbolos li li a{padding:8px 0;justify-self:start}
 .lohr li{grid-template-columns:48px minmax(0,1fr)}.enlaces{grid-column:2}.enlaces a{padding:8px 0}}
 @media (max-height:480px){.tira{position:static}}
-/* Camino hasta una ficha (src/comun/Camino.tsx). Se abre desde la ficha y desde el capítulo, con las filas de las listas. */
+/* Camino hasta una ficha (src/comun/VerCamino.tsx). Se abre desde la ficha y desde el capítulo, con las filas de las listas. */
 .ver-camino{display:inline;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .vecinas .ver-camino{display:block;min-height:var(--toque);font:var(--t-control)}
 .camino{padding:32px}.camino h2{margin:4px 0 12px;padding:0;border:0;font:500 32px/36px var(--lectura)}.camino h3{margin:24px 0 8px;font:500 22px/28px var(--lectura)}

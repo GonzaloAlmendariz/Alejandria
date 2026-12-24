@@ -302,6 +302,7 @@ try {
     await ir("deff"); assert.equal(await c.count(), 0); await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(200); await ir("icc"); await ir("varianzas"); assert.equal(await dice(), "Efecto de diseño, Correlación intraclase, Cuatro varianzas");
     await c.getByText("Efecto de diseño").click(); await p.locator("[data-ficha=deff]").waitFor(); await p.waitForTimeout(500); const y = await p.evaluate(() => scrollY); assert(Math.abs(y - 1500) < 60, `volvió a ${y}`); assert.equal(await dice(), "Efecto de diseño, Correlación intraclase, Cuatro varianzas");
     await p.reload(); await p.locator("[data-ficha=deff]").waitFor(); await p.evaluate(() => scrollTo(0, 0)); await c.getByText("Cuatro varianzas").click(); await p.locator("[data-ficha=varianzas]").waitFor(); await p.goBack(); await p.locator("[data-ficha=icc]").waitFor(); await ir("fpc"); assert.equal(await dice(), "Efecto de diseño, Correlación intraclase, Corrección por población finita");
+    await c.getByText("Efecto de diseño").click(); await p.locator("[data-ficha=deff]").waitFor(); await p.evaluate(() => { location.hash = "/indice"; }); await p.locator(".indice").waitFor(); await p.goBack(); await p.locator("[data-ficha=deff]").waitFor(); assert.equal(await c.count(), 0, "ofrece fichas que ya no están en el historial"); await ir("fpc"); assert.equal(await dice(), "Efecto de diseño, Corrección por población finita");
     await p.keyboard.press("Control+k"); await p.locator(".buscador input").fill("poder"); await p.locator("#hall button").first().waitFor(); await p.waitForTimeout(300); await p.keyboard.press("Enter"); await p.locator("[data-ficha]:not([data-ficha=fpc])").waitFor(); assert.equal(await c.count(), 0);
   });
   await paso("el formulario agrega, quita, deshace y conserva la hoja, y en papel solo sale la hoja", async () => {
@@ -310,7 +311,13 @@ try {
     await n.filter({ hasText: "Límite" }).nth(1).waitFor(); const van = await n.count(); assert(van >= 2 && van >= antes);
     await p.getByRole("button", { name: "Quitar Peso muestral" }).click(); assert.equal(await n.count(), van - 1); await p.getByRole("button", { name: "Deshacer" }).click(); assert.equal(await n.count(), van);
     await p.evaluate(() => { location.hash = "/indice"; }); await p.locator(".indice").waitFor(); await p.evaluate(() => { location.hash = "/formulario"; }); await n.first().waitFor(); assert.equal(await n.count(), van);
+    await p.getByRole("button", { name: "Vaciar la hoja" }).click(); assert.equal(await n.count(), 0); await p.getByRole("button", { name: "Deshacer" }).click(); assert.equal(await n.count(), van);
     await p.emulateMedia({ media: "print" }); assert(!(await p.locator(".formulario .elige").isVisible()) && !(await p.getByRole("button", { name: /^Quitar/ }).first().isVisible()) && await n.first().isVisible()); await p.emulateMedia({ media: "screen" });
+  });
+  await paso("copiar el código de R no lleva la salida, y cambiar la base deja cada bloque en su lugar", async () => {
+    await va("/ficha/pesos-regresion"); await p.evaluate(() => { Object.defineProperty(navigator, "clipboard", { value: { writeText: async (t) => { window.copiado = t; } } }); });
+    await p.locator("#s-r").getByLabel("Base", { exact: true }).fill("encuesta"); await p.locator("#s-r").getByText("Copiar el código").click(); const t = await p.evaluate(() => window.copiado);
+    assert(!/Estimate|Pr\(/.test(t), "copió la salida"); assert(/data = encuesta/.test(t)); assert(/svydesign[\s\S]*data = encuesta/.test(await p.locator("#s-r pre>code").last().innerText())); await p.locator("#s-r").getByText("Nombres del ejemplo").click();
   });
   await paso("la prueba de entrada se conserva, dice su alcance y el teclado sigue en la pregunta", async () => {
     await va("/capitulo/7"); await p.locator("#entrada .opciones button").first().focus(); await p.keyboard.press("Enter"); await p.locator("#entrada .dicho").waitFor();

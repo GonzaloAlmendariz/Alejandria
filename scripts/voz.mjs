@@ -50,9 +50,10 @@ function lee(s) {
     if (t) partes.push(t);
   }
   // "P ( A )" se dice "P de A". Un paréntesis que agrupa una cuenta se queda sin decir, y la parte también.
+  // "P ( 1 menos P )" es un producto y no una función: tampoco se dice.
   // Sola, una suma dice sobre qué se suma. Con algo detrás, basta con lo que se suma.
   let t = partes.join(" ") + (partes.length === 1 ? sobre : "");
-  for (let antes = ""; antes !== t; ) { antes = t; t = t.replace(FUNCION, (_, a, f, d) => `${a}${f} de ${d}`); }
+  for (let antes = ""; antes !== t; ) { antes = t; t = t.replace(FUNCION, (_, a, f, d) => (/^[PfFLI]$/.test(f) && d.split(" ").includes(f) ? no() : `${a}${f} de ${d}`)); }
   if (/[()]/.test(t)) no();
   t = t.replace(/ ,/g, ",").replace(/ +/g, " ").replace(/(\d) (?=\d{3}\b)/g, "$1").trim();
   return t;

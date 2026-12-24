@@ -26,9 +26,9 @@ protocol.registerSchemesAsPrivileged([{ scheme: ESQUEMA, privileges: { standard:
 const { TIPOS } = ipad;
 let ventana = null;
 /** Fichas abiertas en otra ventana. La principal manda en el menú, salvo que una de estas esté al frente. */
-const otras = new Map();
-const alFrente = () => [...otras.values()].find((w) => w.isFocused()) ?? ventana;
-const avisaCambio = (menos) => { for (const w of [ventana, ...otras.values()]) if (w && w.webContents !== menos) w.webContents.send("avance:cambio"); };
+const otras = new Set();
+const alFrente = () => [...otras].find((w) => w.isFocused()) ?? ventana;
+const avisaCambio = (menos) => { for (const w of [ventana, ...otras]) if (w && w.webContents !== menos) w.webContents.send("avance:cambio"); };
 let almacen = null;
 const inicio = creaInicio({ casa: app.getPath("home") });
 const confiable = (url) => politica.esConfiable(url, DEV);
@@ -281,19 +281,16 @@ async function pruebaDeHumo(win) {
 /** Una ficha en su propia ventana, en la mitad derecha de la pantalla. Si ya está abierta, pasa al frente. */
 async function abreOtra(id) {
   if (!/^[a-z0-9-]{1,80}$/.test(id)) throw new Error("Ninguna ficha tiene esa dirección.");
-  const abierta = otras.get(id);
+  // La ficha que muestra ahora, o la pedida si todavía está cargando.
+  const abierta = [...otras].find((w) => (/#\/ficha\/([a-z0-9-]+)/.exec(w.webContents.getURL())?.[1] ?? (w.webContents.isLoading() ? w.pedida : "")) === id);
   if (abierta) { if (abierta.isMinimized()) abierta.restore(); abierta.focus(); return; }
   const win = new BrowserWindow({ title: "Alejandría", ...mitadDerecha(screen.getDisplayMatching((ventana ?? BrowserWindow.getAllWindows()[0]).getBounds()).workArea, otras.size), minWidth: MINIMO.ancho, minHeight: MINIMO.alto, show: false, backgroundColor: "#ffffff", webPreferences: SEGURA });
-  otras.set(id, win);
+  win.pedida = id;
+  otras.add(win);
   win.once("ready-to-show", () => win.show());
   for (const cambio of ["focus", "blur"]) win.on(cambio, actualizaMenu);
-  for (const cambio of ["did-navigate", "did-navigate-in-page"]) win.webContents.on(cambio, () => {
-    actualizaMenu();
-    // En esa ventana se puede pasar a otra ficha: la clave sigue a la que muestra.
-    const va = /#\/ficha\/([a-z0-9-]+)/.exec(win.webContents.getURL())?.[1] ?? `ventana-${win.id}`;
-    for (const [k, w] of otras) if (w === win && k !== va) { otras.delete(k); otras.set(otras.has(va) ? `ventana-${win.id}` : va, win); break; }
-  });
-  win.on("closed", () => { for (const [k, w] of otras) if (w === win) otras.delete(k); actualizaMenu(); });
+  for (const cambio of ["did-navigate", "did-navigate-in-page"]) win.webContents.on(cambio, actualizaMenu);
+  win.on("closed", () => { otras.delete(win); actualizaMenu(); });
   cuida(win);
   await win.loadURL(`${DEV ? `${DEV}/` : `${ESQUEMA}://${ANFITRION}/index.html`}?otra#/ficha/${id}`);
 }

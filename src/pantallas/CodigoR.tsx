@@ -4,7 +4,8 @@ import { Boton, Copiable, Html } from "../comun/piezas";
 import { numerosDe, useEscritos } from "../comun/propios";
 import { useBorrador } from "../comun/ritmo";
 
-const textos = (html: string) => [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("pre")].map((p) => p.textContent!);
+/** Solo el código: la salida de R también va en un pre. */
+const textos = (html: string) => [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("pre>code")].map((p) => p.textContent!);
 const lee = (t: string): Partial<Nombres> => { try { return JSON.parse(t) as Partial<Nombres>; } catch { return {}; } };
 
 /** El código de R de una ficha. Usa los números de su calculadora si se cambiaron, y los nombres de la base si se escribieron. */

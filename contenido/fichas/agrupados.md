@@ -247,11 +247,11 @@ Por la ficha de la recta, bastan los promedios de cada valor de $x$, con peso ig
 ## En R
 ```r
 library(estimatr)
-# datos inventados: seis aulas de cuatro alumnos; usa tu base
-base <- data.frame(aula = rep(1:6, each = 4), programa = rep(c(1, 0), each = 12),
+# datos inventados: seis aulas de cuatro alumnos
+aulas <- data.frame(aula = rep(1:6, each = 4), programa = rep(c(1, 0), each = 12),
   nota = c(14, 15, 13, 16,  12, 11, 13, 12,  16, 17, 15, 14,
            11, 12, 10, 13,  13, 14, 12, 13,  10, 11, 9, 12))
-m <- lm_robust(nota ~ programa, data = base, clusters = aula)     # CR2
+m <- lm_robust(nota ~ programa, data = aulas, clusters = aula)     # CR2
 round(summary(m)$coefficients["programa", ], 2)
 ```
 

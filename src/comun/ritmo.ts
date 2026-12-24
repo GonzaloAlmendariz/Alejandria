@@ -56,7 +56,11 @@ export const nuevoCamino = (r: string) => { deCero = !location.hash.endsWith(r);
 const esFicha = (h: string) => /^#\/ficha\/([^/]+)/.exec(h)?.[1];
 const suyo = () => (de("camino").l ?? []) as Parada[], lugarEn = (k: string) => (de(k).n ?? 0) as number;
 function anda(antes: string, sigue: boolean) {
-  de(aqui).n ??= antes === aqui ? 0 : lugarEn(antes) + 1;
+  if (de(aqui).n === undefined) {
+    de(aqui).n = antes === aqui ? 0 : lugarEn(antes) + 1;
+    // Una parada nueva borra del historial las que estaban adelante: ya no se puede volver a ellas.
+    de("camino").l = suyo().filter((p) => p.n < lugarEn(aqui));
+  }
   const id = esFicha(hash);
   if (id) de("camino").l = sigueCamino(suyo(), { id, k: aqui, n: lugarEn(aqui) }, sigue ? antes : null);
 }
