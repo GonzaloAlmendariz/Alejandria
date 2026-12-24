@@ -53,6 +53,7 @@ orden: 1
 titulo: La montaña de promedios
 capitulo: 1
 fichas: [error-estandar]    # la primera recibe la explicación escrita y el gemelo
+antes: varianzas            # opcional: la ficha que se entiende mejor después de esta dinámica; Estudiar la ofrece en su primer paso
 linea: "Una frase para la lista."
 apuesta:
   p: "La pregunta de la apuesta."
