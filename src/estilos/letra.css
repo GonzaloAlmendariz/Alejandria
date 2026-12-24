@@ -4,12 +4,17 @@
 :root[data-letra=grande]{--letra:1.25;--letra-titulo:1.1}
 :root[data-letra=muy-grande]{--letra:1.5;--letra-titulo:1.2}
 }
+/* En la columna lateral y en Notación hay poco ancho. La letra crece hasta 125 %, y las fórmulas de la columna conservan su tamaño. */
+@media screen and (min-width:641px){:root[data-letra] :is(.lado,.nota){--letra:1.25}:root[data-letra] .lado .ec{font-size:calc(.92em/var(--letra))}}
 /* En el teléfono crece solo el texto: una fórmula más grande obligaría a deslizarla. */
 @media screen and (max-width:640px){
 :root[data-letra=grande]{--letra:1.12;--letra-titulo:1.05;--sobra:1.12}
 :root[data-letra=muy-grande]{--letra:1.25;--letra-titulo:1.1;--sobra:1.25}
 :root[data-letra] :is(.cab,.nav,nota-formula,.formula,.rec-ec){--letra:1}
+:root[data-letra] .regla{--letra:1}:root[data-letra] .regla label{font:500 16px/24px var(--interfaz)}
+:root[data-letra] .item .katex{font-size:calc(1.04em/var(--sobra))}
 :root[data-letra] nota-formula:not(.formula *){font-size:calc(1em/var(--sobra))}
 :root[data-letra] :is(.leer,.lado,.tres) .ec:not(nota-formula *){font-size:calc(.9em/var(--sobra))}
 }
+:root[data-letra] code{overflow-wrap:anywhere}
 .muestra-letra{padding:16px 0;border-bottom:1px solid var(--linea)}
