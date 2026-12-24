@@ -4,6 +4,7 @@ import { contextoDe } from "../avance/repaso";
 import { dia } from "../avance/eventos";
 import { abiertas } from "../catalogo";
 import { fijo, mezcla, num } from "../comun/numeros";
+import { Notacion } from "../comun/Notacion";
 import { Boton, Html } from "../comun/piezas";
 import { abreAyuda, ayudaDe, useMarcha } from "../ejercicios/hoy";
 import { decimalesDe, juzga, leeRespuesta, type Clave, type Juicio } from "../ejercicios/juzga";
@@ -115,7 +116,7 @@ export function UnProblema({ p, n, ficha, clave, alResponder, de }: { de?: Ficha
 /** Los datos de la ficha que un problema da por sabidos. Fuera de su ficha no están a la vista. */
 export const Contexto = ({ f, p }: { f: Ficha; p: Problema }) => <>{p.datos && <div className="contexto"><p className="rotulo">Datos del problema</p><Html html={p.datos} /></div>}{contextoDe(f, p).map((c, i) => <details className="contexto" key={i} open={"p" in c && c.p.html.length < 900}><summary>{c.titulo}</summary>{"p" in c ? <Html html={c.p.html} /> : <>
   <Html html={c.s.html} />
-  {c.s.filas && <dl className="nota">{c.s.filas.map((x, k) => <div key={k}><Html html={x[0]} como="dt" clase="" /><Html html={x[1]} como="dd" clase="" /><Html html={x[2]} como="dd" clase="" /></div>)}</dl>}
+  <Notacion s={c.s} />
   {c.s.partes?.map((x, k) => <div key={k}><Html html={x.titulo} como="h4" clase="" /><Html html={x.html} /></div>)}</>}</details>)}</>;
 
 const parrafos = (t: string) => t.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`).split(/\n\n+/).map((x) => `<p>${x.replace(/\n/g, "<br>")}</p>`).join("");

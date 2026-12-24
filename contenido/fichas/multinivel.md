@@ -34,6 +34,11 @@ $$\text{ICC}=\frac{\n{1}{\tau^2}}{\n{2}{\tau^2+\sigma^2}}$$
 - $\bar y_g,\;n_g$ | **El promedio observado y cuántos alumnos.** | $80$ y $5$
 - $\lambda_g$ | **Cuánto se confía en los datos propios.** Entre 0 y 1. | $0.36$
 - $\text{ICC}=\dfrac{\tau^2}{\tau^2+\sigma^2}$ | **La correlación intraclase** en este modelo. | $0.10$
+- $\varepsilon_{ig},\;\bar\varepsilon_g$ | **Lo propio de cada alumno** y su promedio en el aula. |
+- $v,\;q$ | **Dos nombres cortos para la demostración:** $v=\tau^2$ y $q=\sigma^2/n_g$. |
+
+### Símbolos de fichas anteriores
+- $\text{ECM}$ | **Error cuadrático medio:** la varianza más el sesgo al cuadrado. |
 
 ## Definición y supuestos
 :::anota

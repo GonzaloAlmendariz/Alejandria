@@ -23,6 +23,10 @@ confunde:
 - $V(n)$ | **La varianza del promedio,** $S^2/n$, sin corrección por población finita. |
 - $V(n)-V(n+1)$ | **Lo que baja la varianza con la siguiente.** Es el cambio exacto. |
 - $-V'(n)$ | **Lo que dice la derivada:** $S^2/n^2$. |
+- $k$ | **Por cuánto se multiplica la muestra.** | 2 o 4
+
+### Símbolos de fichas anteriores
+- $S,\;S^2$ | **La desviación estándar y la varianza** de la gente en la población. |
 
 :::anota
 $$\n{1}{V}(\n{2}{n})=\frac{\n{3}{S^2}}{\n{4}{n}}$$

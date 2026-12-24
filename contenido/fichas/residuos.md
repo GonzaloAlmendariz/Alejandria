@@ -38,6 +38,15 @@ $$\n{1}{\tilde x}_{\n{2}{i}}$$
 - $\tilde x_i$ | **El residuo de $x$.** Lo que sobra al predecir $x$ con $z$. | $-2,2,-2,2$
 - $\tilde y_i$ | **El residuo de $y$** al predecirla con $z$. | $-2,2,-2,2$
 - $R^2_{x\mid z}$ | **Qué parte de $x$ ya explica $z$.** | $0.5$
+- $\hat x_i$ | **Lo que $z$ predice de $x$.** Aquí es el promedio de la zona. | $8,8,12,12$
+- $\bar x_{g(i)}$ | **El promedio de $x$ en el grupo de la casa $i$.** | $8$ y $12$
+- $\hat\alpha,\;\hat\beta,\;\hat\gamma$ | **El punto de partida, lo que agrega $x$ y lo que agrega $z$.** | $10$, $1$ y $8$
+- $e_i$ | **El residuo de la larga:** lo que no acierta en la casa $i$. | $0$ en las cuatro
+- $w_i$ | **El valor de una variable incluida** en la casa $i$, o un 1 si es el intercepto. |
+- $t$ | **Un cambio pequeño en un coeficiente.** Solo sirve para la prueba. |
+
+### Símbolos de fichas anteriores
+- $\bar x$ | **El promedio de $x$ en las cuatro casas.** | $10$
 
 ## Definición y supuestos
 La regresión larga elige $\hat\alpha,\hat\beta$ y $\hat\gamma$ para que $\sum e_i^2$ sea lo más chica posible. $z$ puede ser una variable o varias, y se llama **variable de control** o **covariable** (*covariate*).

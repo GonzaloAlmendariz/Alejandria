@@ -7,7 +7,7 @@ export type Problema = {
   /** Los datos que el problema da por sabidos. */ datos?: string; contexto?: string[];
 };
 export type TipoSeccion = "idea" | "notacion" | "supuestos" | "teorema" | "demostracion" | "amano" | "ejemplo" | "problemas" | "novale" | "r" | "informe" | "lecturas" | "explica" | "figura";
-export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string };
+export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; previas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string };
 export type Base = {
   id: string; cap: number; completa: boolean; titulo: string; necesita: string[]; mejor: string[]; en: string; simbolos: string[]; alias: string[]; preguntas: string[];
   borrador?: boolean; falta?: string; respuesta: string; respuestaLlana: string; figura?: string; calculadora?: string; ejercicios: string[]; lohr: string[];

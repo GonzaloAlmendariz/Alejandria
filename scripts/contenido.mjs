@@ -192,13 +192,14 @@ export function compilaFicha(archivo, temario) {
       if (!tipo) throw new Error(`sección desconocida "${titulo}"`);
       const s = { tipo, titulo };
       if (tipo === "notacion") {
-        const lineas = dentro.split("\n");
-        s.html = texto(lineas.filter((l) => !l.startsWith("- ")).join("\n"));
-        s.filas = lineas.filter((l) => l.startsWith("- ")).map((l) => {
+        const [propios, previos = ""] = dentro.split("### Símbolos de fichas anteriores\n");
+        s.html = texto(propios.split("\n").filter((l) => !l.startsWith("- ")).join("\n"));
+        [s.filas, s.previas] = [propios, previos].map((x) => x.split("\n").filter((l) => l.startsWith("- ")).map((l) => {
           const x = l.slice(2).replace(/ \|$/, " | ").split(" | ");
           if (x.length !== 3) throw new Error(`notación: esperaba tres columnas en "${l}"`);
           return x.map((y) => (y.trim() ? texto(y, false) : "").replace(/^<p>([\s\S]*)<\/p>\n?$/, (t, u) => (u.includes("<p>") ? t : u)));
-        });
+        }));
+        if (!s.previas.length) delete s.previas;
       } else if (tipo === "problemas") {
         const [intro, ps] = corta(dentro, "###");
         s.html = texto(intro); s.problemas = ps.map((p) => problema(p, id));
