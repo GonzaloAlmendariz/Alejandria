@@ -18,7 +18,8 @@ const abreAyuda = (clave: string, cual: "pista" | "solucion") => { abiertaHoy.se
 const pidePorcentaje = (p: Problema) => Math.abs(p.respuesta!.valor) >= 1 && /%|porcentaje|por ciento|puntos|de cada (100|cien)/i.test(p.html);
 
 /** Un problema escrito en la ficha. La primera respuesta del intento es la que cuenta. */
-export function UnProblema({ p, n, ficha, clave, alResponder }: { p: Problema; n: number; ficha: string; clave: string; alResponder?: (r: Anota) => void }) {
+/** Con `de`, la ficha de origen, muestra los datos que ahí se dan por sabidos. */
+export function UnProblema({ p, n, ficha, clave, alResponder, de }: { de?: Ficha; p: Problema; n: number; ficha: string; clave: string; alResponder?: (r: Anota) => void }) {
   const [texto, ponTexto] = useState(""), [dicho, ponDicho] = useState(""), [bien, ponBien] = useState<boolean | null>(null), [pistas, ponPistas] = useState(0), [ve, ponVe] = useState(false), [contado, ponContado] = useState(false), [toca, ponToca] = useState(-1);
   const orden = useMemo(() => mezcla(p.opciones?.length ?? 0), [p]);
   const abierta = !p.respuesta && !p.opciones, id = `${clave}-r`;
@@ -42,6 +43,7 @@ export function UnProblema({ p, n, ficha, clave, alResponder }: { p: Problema; n
   return <li><span className="num" aria-hidden="true">{n}</span><div>
     <h3 dangerouslySetInnerHTML={{ __html: p.titulo }} />
     <Html html={p.html} />
+    {de && <Contexto f={de} p={p} />}
     {p.respuesta && <form className="resp" onSubmit={comprueba}><label htmlFor={id}>Respuesta<input id={id} value={texto} onChange={(e) => ponTexto(e.target.value)} autoComplete="off" inputMode="text" /></label><button className="b">Comprobar</button></form>}
     {p.opciones && <div className="opciones">{orden.map((i) => <button key={i} type="button" className="b dos" aria-pressed={toca === i} onClick={() => { ponToca(i); ponDicho(p.opciones![i].dice || (i === 0 ? "Correcto." : "No es esa.")); cuenta(i === 0, "elegir"); }} dangerouslySetInnerHTML={{ __html: p.opciones![i].html }} />)}</div>}
     <div aria-live="polite">{dicho && <div className="dicho"><b>{bien ? "Bien" : bien === false ? "Todavía no" : "Falta un número"}</b><Html html={dicho} clase="aviso" /></div>}</div>
@@ -59,7 +61,7 @@ export function UnProblema({ p, n, ficha, clave, alResponder }: { p: Problema; n
 }
 
 /** Los datos de la ficha que un problema da por sabidos. Fuera de su ficha no están a la vista. */
-export const Contexto = ({ f, p }: { f: Ficha; p: Problema }) => <>{p.datos && <div className="contexto"><p className="rotulo">Datos del problema</p><Html html={p.datos} /></div>}{contextoDe(f, p).map((c, i) => <details className="contexto" key={i} open={"p" in c}><summary>{c.titulo}</summary>{"p" in c ? <Html html={c.p.html} /> : <>
+export const Contexto = ({ f, p }: { f: Ficha; p: Problema }) => <>{p.datos && <div className="contexto"><p className="rotulo">Datos del problema</p><Html html={p.datos} /></div>}{contextoDe(f, p).map((c, i) => <details className="contexto" key={i} open={"p" in c && c.p.html.length < 900}><summary>{c.titulo}</summary>{"p" in c ? <Html html={c.p.html} /> : <>
   <Html html={c.s.html} />
   {c.s.filas && <dl className="nota">{c.s.filas.map((x, k) => <div key={k}><Html html={x[0]} como="dt" clase="" /><Html html={x[1]} como="dd" clase="" /><Html html={x[2]} como="dd" clase="" /></div>)}</dl>}
   {c.s.partes?.map((x, k) => <div key={k}><Html html={x.titulo} como="h4" clase="" /><Html html={x.html} /></div>)}</>}</details>)}</>;
