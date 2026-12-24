@@ -16,7 +16,7 @@ function texto(e: Element): string {
 
 /** Una letra con raya, sombrero u otra marca encima. */
 function acento(e: Element): string | null {
-  const a = e.matches(".accent") ? e : e.querySelector(":scope>.accent"), base = a && [...a.querySelectorAll(".mord")].find((x) => !x.closest(".accent-body"));
+  const a = e.matches(".katex-accent") ? e : e.querySelector(":scope>.katex-accent"), base = a && [...a.querySelectorAll(".mord")].find((x) => !x.closest(".accent-body"));
   if (!a || !base) return null;
   const m = limpia(a.querySelector(".accent-body")?.textContent ?? "");
   const marca = a.querySelector("svg") || /[\^ˆ]/.test(m) ? "hat" : /[ˉ¯]/.test(m) ? "bar" : /[~˜]/.test(m) ? "til" : m || "hat";
@@ -44,12 +44,12 @@ export function claves(e: Element): string[] {
 
 /** De un trozo cualquiera, el símbolo entero al que pertenece: la letra con su acento, su subíndice y su exponente. */
 function entero(t: Element): Element | null {
-  let e = t.closest(".mord,.mop,.accent"), m = e;
+  let e = t.closest(".mord,.mop,.katex-accent"), m = e;
   while (e && !e.matches(".base")) {
-    if (e.querySelector(":scope>.msupsub") || e.querySelector(":scope>.accent")) m = e;
+    if (e.querySelector(":scope>.msupsub") || e.querySelector(":scope>.katex-accent")) m = e;
     const pa: Element | null = e.parentElement;
     if (!pa || pa.matches(".base,.mfrac,.delimsizing,.minner,.vlist>span>.mord:not(.mtight)")) break;
-    e = pa.closest(".mord,.mop,.accent,.msupsub");
+    e = pa.closest(".mord,.mop,.katex-accent,.msupsub");
     if (e?.matches(".minner") || e?.querySelector(".mfrac,.minner")) break;
   }
   return m;
@@ -62,12 +62,15 @@ export function tabla(filas: [string, string, string][]): Map<string, Renglon> {
     const caja = document.createElement("div");
     caja.innerHTML = simbolo;
     for (const k of caja.querySelectorAll(".katex-html")) {
-      const sueltas = [...k.querySelectorAll(".mord,.mop")].filter((x) => { const p = x.parentElement!.closest(".mord,.accent"); return !p || !k.contains(p); }), t = limpia(k.textContent!);
+      const sueltas = [...k.querySelectorAll(".mord,.mop")].filter((x) => { const p = x.parentElement!.closest(".mord,.katex-accent"); return !p || !k.contains(p); }), t = limpia(k.textContent!);
       for (const x of t.includes("=") || (t.includes("(") && !t.includes(",")) ? sueltas.slice(0, 1) : sueltas) { const c = claves(x)[0]; if (c && !T.has(c)) T.set(c, { simbolo, que, casas }); }
     }
   }
   return T;
 }
+
+/** Los lugares de una fórmula donde está un símbolo. */
+export const donde = (formula: Element, letra: string) => [...formula.querySelectorAll<HTMLElement>(".katex-html .mord,.katex-html .mop")].filter((e) => entero(e) === e && claves(e).includes(letra));
 
 /** Los símbolos de una fórmula que tienen renglón, en el orden en que se leen. */
 export const definidos = (formula: Element, T: Map<string, Renglon>) => [...formula.querySelectorAll<HTMLElement>(".katex-html .mord,.katex-html .mop")].flatMap((e) => { const clave = entero(e) === e ? claves(e).find((c) => T.has(c)) : undefined; return clave ? [{ e, clave }] : []; });

@@ -1,6 +1,6 @@
 import { azar, combina, fijo, media, num, S2, sortea, suma, type Azar } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, EE, GASTO, manzana, MU, TODOS } from "./ciudad3d";
-import { apunta, boton, C, casos, circ, dice, el, elige, fila, filete, lin, mando, montana, NOMBRE, real, rec, svg, txt, type Figura } from "./kit";
+import { apunta, boton, C, casos, circ, cuenta, dato, dice, el, elige, fila, filete, lin, mando, montana, NOMBRE, real, rec, svg, txt, type Figura } from "./kit";
 
 const LETRAS = "ABCD", CASAS = [2, 4, 6, 8], pct = (v: number) => `${Math.round(v * 100)} %`;
 const frac = (v: number) => ({ 0: "0", 0.25: "1/4", 0.5: "1/2", 1: "1" } as Record<string, string>)[v] ?? (Math.abs(v - 1 / 3) < 1e-6 ? "1/3" : Math.abs(v - 2 / 3) < 1e-6 ? "2/3" : num(v));
@@ -109,13 +109,14 @@ export const reparto: Figura = (c) => {
 export const desiguales: Figura = (c) => {
   let k = 7, q = 0.3;
   const s = svg(c.raiz, "Cien entrevistas y su muestra efectiva"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  const m1 = mando(g, { rotulo: "Peso del grupo mayor", min: 1, max: 20, paso: 0.5, valor: k, formato: (v) => `${num(v)} veces`, alMover: (v) => { k = v; pinta(); } });
-  const m2 = mando(g, { rotulo: "Entrevistas de peso mayor", min: 0.05, max: 0.95, paso: 0.05, valor: q, formato: (v) => `${Math.round(v * 100)} de 100`, alMover: (v) => { q = v; pinta(); } });
+  const m1 = mando(g, { rotulo: "Peso del grupo mayor", letra: "w_i", min: 1, max: 20, paso: 0.5, valor: k, formato: (v) => `${num(v)} veces`, alMover: (v) => { k = v; pinta(); } });
+  const m2 = mando(g, { rotulo: "Entrevistas de peso mayor", letra: "w_i", min: 0.05, max: 0.95, paso: 0.05, valor: q, formato: (v) => `${Math.round(v * 100)} de 100`, alMover: (v) => { q = v; pinta(); } });
   casos([m1, m2], [["Pesos iguales", [1, 0.3]], ["Sobremuestra moderada", [3, 0.3]], ["Unos pocos deciden", [15, 0.3]]]);
   const pinta = () => {
     const m = Math.round(100 * q), w = [...Array(100).keys()].map((i) => (i < m ? k : 1)), ne = suma(w) ** 2 / suma(w.map((x) => x * x)), W = s.ancho(), col = 20, u = W / col, R = u * 0.47, G = 40, H = 5 * u + 160;
     s.pon(W, H, `<g transform="translate(0 ${G})">` + w.map((x, i) => circ((i % col) * u + u / 2, Math.floor(i / col) * u + u / 2, Math.max(1.6, R * Math.sqrt(x / k)), C.muestra)).join("") + rec(0, 5 * u + 34, W, 26, C.poblacion, filete) + rec(0, 5 * u + 34, (ne / 100) * W, 26, C.muestra) + txt(0, 5 * u + 24, `Equivalen a ${Math.round(ne)}`, { w: 600 }) + "</g>"
       + apunta([4, 16], [u / 2, G - 2], ["círculo grande: representa a muchos"], { a: "start", curva: 0.1 }) + apunta([W * 0.5, H - 12], [Math.max(14, (ne / 100) * W * 0.6), G + 5 * u + 66], k === 1 ? ["todo negro: cuentan las 100"] : ["negro: muestra efectiva"], { debajo: true }));
+    cuenta(c.raiz, `= (${dato(m2, m)} × ${dato(m1, num(k))} + ${dato(m2, 100 - m)} × 1)<sup>2</sup> / (${dato(m2, m)} × ${dato(m1, num(k))}<sup>2</sup> + ${dato(m2, 100 - m)} × 1<sup>2</sup>) = <b>${fijo(ne, 1)}</b>`);
     nota.textContent = `El área de cada círculo es su peso. ${k === 1 ? "Con pesos iguales no se pierde precisión." : `Unas pocas entrevistas deciden el promedio, y las 100 rinden como ${Math.round(ne)} de peso parejo. La varianza se multiplica por ${fijo(100 / ne, 2)}.`}`;
   };
   c.dibuja(pinta);
@@ -128,7 +129,7 @@ export const sistematico: Figura = (c) => {
   elige(c.raiz, [["manzanas", "Lista por manzanas"], ["gasto", "Ordenada por gasto"], ["azar", "Revuelta"]], lista, (v) => { lista = v; pinta(); }, "Orden de la lista");
   const ciudad = ciudad3d(c, "Los hogares elegidos por el salto, en negro."), s = svg(c.raiz, "Promedio según el arranque"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   const mA = mando(g, { rotulo: "Casa de arranque", min: 1, max: 25, paso: 1, valor: 1, alMover: (v) => { arr = v - 1; pinta(); } });
-  mando(g, { rotulo: "Salto", min: 20, max: 30, paso: 1, valor: salto, formato: (v) => `una de cada ${v}`, alMover: (v) => { salto = v; mA.limite(v); arr = Math.min(arr, v - 1); mA.pon(arr + 1); pinta(); } });
+  const mk = mando(g, { rotulo: "Salto", letra: "k", min: 20, max: 30, paso: 1, valor: salto, formato: (v) => `una de cada ${v}`, alMover: (v) => { salto = v; mA.limite(v); arr = Math.min(arr, v - 1); mA.pon(arr + 1); pinta(); } });
   const b = boton(fila(c.raiz), "Las esquinas gastan 12 soles más", () => { esq = !esq; b.setAttribute("aria-pressed", String(esq)); pinta(); }, true);
   b.setAttribute("aria-pressed", "true");
   const pinta = () => {
@@ -139,6 +140,7 @@ export const sistematico: Figura = (c) => {
     const H = 106 + 13 * Math.max(7, ...Object.values(alto)), ks = m.map((v) => Math.round(X(v) / 13)), yo = ks[arr], izq = yo * 13 < W / 2, otro = izq ? Math.max(...ks) : Math.min(...ks), corta = W < 560, mio = m.slice(0, arr + 1).filter((_, i) => ks[i] === yo).length;
     s.pon(W, H, real([X(mu), 70], [X(mu), H - 26], 3) + lin([0, H - 26], [W, H - 26]) + m.map((v, i) => { const k = Math.round(X(v) / 13), q = (pila[k] = (pila[k] ?? 0) + 1); return circ(k * 13, H - 34 - (q - 1) * 13, 6, i === arr ? C.muestra : C.estimacion); }).join("") + txt(X(mu), 62, "promedio real", { a: "middle", w: 600 }) + [-10, -5, 5, 10].map((d) => txt(X(mu + d), H - 7, `${d > 0 ? "+" : "−"}${Math.abs(d)}`, { a: "middle" })).join("")
       + apunta([izq ? 4 : W - 4, 16], [yo * 13 + (izq ? -4 : 4), H - 44 - (mio - 1) * 13], corta ? ["arranque"] : [`si se empieza en la ${arr + 1}`], { a: izq ? "start" : "end", curva: izq ? 0.1 : -0.1 }) + apunta([izq ? W - 4 : 4, 16], [otro * 13, H - 46 - ((alto[otro] ?? 1) - 1) * 13], corta ? ["otro arranque"] : ["si se empieza en otra casa"], { a: izq ? "end" : "start", curva: izq ? -0.1 : 0.1 }));
+    cuenta(c.raiz, `= 1/${dato(mk, salto)} = <b>${num(1 / salto, 3)}</b>`);
     nota.textContent = `Solo hay ${salto} muestras posibles: una por cada arranque. Error estándar de ${fijo(ee, 2)}, contra ${fijo(simple, 2)} de una muestra simple. ${esq && lista === "manzanas" && salto === 25 ? "Cada manzana tiene 25 casas, así que el salto cae siempre en la misma posición. Si la primera es una esquina, todas lo son." : ee < simple * 0.75 ? "El orden de la lista ayuda: el salto reparte la muestra por toda la ciudad." : ee > simple * 1.3 ? "El salto coincide a medias con el patrón de la lista." : "Con este orden, se parece a una muestra simple."}`;
   };
   c.dibuja(pinta);

@@ -98,6 +98,24 @@ async function mueve(p) {
     }, ["inversa", "producto"].includes(nombre)); // Al combinar matrices, las flechas crecen sin límite: eso es lo que muestran.
     mal.slice(0, 4).forEach((x) => falla(p.donde, `figura ${nombre}, ${x}`));
     if (await f.evaluate((e) => [...e.querySelectorAll("[aria-live]")].some((x) => x.textContent === "No se pudo copiar."))) falla(p.donde, `la figura ${nombre} no se pudo copiar`);
+    // La cuenta bajo la fórmula se rehace con los números que muestra, y la letra del mando está en la fórmula.
+    const cuentas = await f.evaluate((e) => {
+      const r = new Set(), formula = document.querySelector(".fic .formula");
+      if (!e.dataset.cuenta || !location.hash.startsWith("#/ficha/")) return [];
+      if (!formula?.querySelector(".con-numeros")) return ["la fórmula no muestra la cuenta"];
+      for (const i of e.querySelectorAll(".regla[data-letra]>input")) { const antes = i.value; for (const v of [i.min, (Number(i.min) + 3 * Number(i.max)) / 4, i.max, antes]) {
+        i.value = v; i.dispatchEvent(new Event("input", { bubbles: true }));
+        const letra = i.closest(".regla").dataset.letra, [, ex, res] = e.dataset.cuenta.replace(/<sup>2<\/sup>/g, "**2").replace(/<[^>]+>/g, "").replace(/(\d) (?=\d{3})/g, "$1").split(/[=≈]/), q = parseFloat(res) / (res.includes("%") ? 100 : 1);
+        const sale = Function(`return ${ex.replace(/×/g, "*").replace(/−/g, "-").replace(/√/g, "Math.sqrt")}`)(), dec = (res.match(/\.(\d+)/)?.[1].length ?? 0) + (res.includes("%") ? 2 : 0);
+        if (Math.abs(sale - q) > Math.max(0.6 * 10 ** -dec, Math.abs(sale) * 0.004)) r.add(`la cuenta dice ${res} y da ${sale}: ${ex}`);
+        if (!formula.querySelector(".katex-html .movido")) r.add(`la letra ${letra} no está en la fórmula`);
+        if (!formula.querySelector(".dato.movido")) r.add(`${letra} no tiene número en la cuenta`);
+      } }
+      document.querySelector("h1").click();
+      if (formula.querySelector(".movido")) r.add("la marca queda después de soltar el mando");
+      return [...r];
+    });
+    cuentas.slice(0, 4).forEach((x) => falla(p.donde, `figura ${nombre}, ${x}`));
     const vuelve = await f.evaluate((e) => { const b = [...e.querySelectorAll("button")].find((x) => x.textContent === "Reiniciar la figura"); b?.click(); return Boolean(b); });
     const luego = vuelve ? await foto() : antes;
     if (luego !== antes) { let i = 0; while (luego[i] === antes[i]) i++; falla(p.donde, `la figura ${nombre} no vuelve a su estado inicial al reiniciarla: "${antes.slice(i - 30, i + 30)}" y después "${luego.slice(i - 30, i + 30)}"`); }

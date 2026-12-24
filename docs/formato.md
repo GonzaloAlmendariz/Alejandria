@@ -116,6 +116,8 @@ lee | la fórmula completa, dicha en voz alta.
 
 `casos([m1, m2], [["Estudio chico", [40, 3]]])` agrega los casos con nombre, con un valor por mando. Los nombres que se repiten entre figuras están en `NOMBRE`. El botón "Reiniciar la figura" lo pone `index.tsx`.
 
+Si un mando es una letra de la fórmula principal, lleva `letra` ("b", "ρ", "w_i", "hat(θ)") y la figura llama a `cuenta(c.raiz, ...)` en cada dibujo, con la fórmula escrita en números: `= 1 + (${dato(m1, b)} − 1) × ${dato(m2, "0.10")} = <b>3.40</b>`. Al mover el mando se marca su letra, y tocar un número lleva a su mando. Solo se anota cuando el resultado es el mismo que da la figura. `qa:navegador` rehace la cuenta.
+
 ### Qué revisar en una ficha
 1. La fórmula de la cabecera, con sus partes señaladas.
 2. La figura, con dos o tres flechas que digan qué mirar.

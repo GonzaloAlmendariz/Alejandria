@@ -1,6 +1,6 @@
 import { azar, combina, cuantil, fijo, media, normal, num, Phi, S2, suma, tCuantil, tFuera } from "../comun/numeros";
 import { GASTO } from "./ciudad3d";
-import { anima, apunta, boton, C, CAMBIO, casos, circ, dice, el, elige, FIGURA, fila, filete, flechita, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, apunta, boton, C, CAMBIO, casos, circ, cuenta, dato, dice, el, elige, FIGURA, fila, filete, flechita, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 
 const punteado = 'stroke-dasharray="7 6"', pct = (v: number) => `${Math.round(v * 100)} %`, eje = (X: (v: number) => number, vs: number[], y: number, f: (v: number) => string = num) => vs.map((v) => txt(X(v), y, f(v), { a: "middle" })).join("");
 const campana = (z: number) => Math.exp((-z * z) / 2);
@@ -143,13 +143,14 @@ export const tamano: Figura = (c) => {
 export const emd: Figura = (c) => {
   let n = 450, P = 0.5, deff = 1;
   const s = svg(c.raiz, "Efecto mínimo detectable según la muestra"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  const m1 = mando(g, { rotulo: "Hogares en el estudio", min: 100, max: 2000, paso: 50, valor: n, alMover: (v) => { n = v; pinta(); } });
-  const m2 = mando(g, { rotulo: "Reciben el programa", min: 0.1, max: 0.9, paso: 0.05, valor: P, formato: pct, alMover: (v) => { P = v; pinta(); } });
+  const m1 = mando(g, { rotulo: "Hogares en el estudio", letra: "n", min: 100, max: 2000, paso: 50, valor: n, alMover: (v) => { n = v; pinta(); } });
+  const m2 = mando(g, { rotulo: "Reciben el programa", letra: "P", min: 0.1, max: 0.9, paso: 0.05, valor: P, formato: pct, alMover: (v) => { P = v; pinta(); } });
   const m3 = mando(g, { rotulo: "Efecto de diseño", min: 1, max: 8, paso: 0.5, valor: deff, formato: num, alMover: (v) => { deff = v; pinta(); } });
   casos([m1, m2, m3], [["Muestra chica", [200, 0.5, 1]], ["Muestra grande", [1800, 0.5, 1]], ["Pocos con programa", [450, 0.1, 1]]]);
   const pinta = () => {
     const f = (m: number) => 2.801585 * 9.02 * Math.sqrt(deff / (P * (1 - P) * m)), W = s.ancho(), H = 280, pie = H - 28, X = (m: number) => ((m - 100) / 1900) * (W - 20) + 10, Y = (v: number) => pie - (Math.min(v, 14) / 14) * (pie - 30), e = f(n);
     s.pon(W, H, pol([[X(100), Y(14)], ...[...Array(61).keys()].map((i) => { const m = 100 + (1900 * i) / 60; return [X(m), Y(f(m))] as P2; }), [X(2000), Y(14)]], C.poblacion, 'opacity=".55"') + apunta([X(n) > W * 0.6 ? X(n) - 20 : X(n) + 20, 60], [X(n) + 2, Y(e) - 12], ["tu estudio"], { a: X(n) > W * 0.6 ? "end" : "start", curva: 0.1 }) + curva(X, Y, f, 100, 2000, C.estimacion, 4) + real([0, Y(3)], [W, Y(3)], 3) + txt(W - 24, Y(3) - 12, "el programa da 3 soles", { a: "end", w: 600 }) + circ(X(n), Y(e), 9, C.muestra) + txt(W - 4, 22, "efecto mínimo detectable", { a: "end", w: 600 }) + lin([0, pie], [W, pie]) + eje(X, [500, 1000, 1500], H - 8));
+    cuenta(c.raiz, `≈ 2.8 × √( 9.02<sup>2</sup>${deff > 1 ? ` × ${dato(m3, num(deff))}` : ""} / (${dato(m2, fijo(P, 2))} × (1 − ${dato(m2, fijo(P, 2))}) × ${dato(m1, n)}) ) = <b>${num(e, 1)}</b>`);
     nota.textContent = `Este diseño detecta efectos de ${num(e, 1)} soles o más, con poder de 80 %. ${e <= 3 ? "Alcanza para un programa que da 3." : "Un programa que da 3 pasaría inadvertido demasiadas veces."}`;
   };
   c.dibuja(pinta);

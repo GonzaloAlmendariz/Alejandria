@@ -142,10 +142,11 @@ export function tocable(i: HTMLInputElement) {
 }
 
 let serie = 0;
-export function mando(padre: HTMLElement, o: { rotulo: string; min: number; max: number; paso: number; valor: number; formato?: (v: number) => string; alMover: (v: number) => void }) {
+export function mando(padre: HTMLElement, o: { rotulo: string; /** El símbolo que mueve en la fórmula de la ficha, como lo nombra src/comun/simbolos.ts: "b", "ρ", "w_i", "hat(θ)". */ letra?: string; min: number; max: number; paso: number; valor: number; formato?: (v: number) => string; alMover: (v: number) => void }) {
   const d = el("div", "regla", "", padre), id = `m-${++serie}`;
   const l = el("label", "", "", d), n = el("span", "", o.rotulo, l), s = el("output", "", "", l), i = el("input", "", "", d);
   l.htmlFor = id; i.id = id; i.type = "range";
+  if (o.letra) d.dataset.letra = o.letra;
   i.min = String(o.min); i.max = String(o.max); i.step = String(o.paso); i.value = String(o.valor);
   const f = o.formato ?? String, pinta = (v: number) => { s.textContent = f(v); i.setAttribute("aria-valuetext", f(v)); };
   pinta(o.valor);
@@ -161,6 +162,10 @@ export function mando(padre: HTMLElement, o: { rotulo: string; min: number; max:
 }
 
 export type Mando = ReturnType<typeof mando>;
+/** Un número de la cuenta que sale de un mando. */
+export const dato = (m: Mando, t: string | number) => `<button type="button" class="dato" data-mando="${m.caja.querySelector("input")!.id}">${t}</button>`;
+/** La fórmula de la ficha con los números de la figura. La muestra src/pantallas/Cuenta.tsx; si la figura no la da, la ficha queda sin ella. */
+export function cuenta(raiz: HTMLElement, html: string) { raiz.dataset.cuenta = html; raiz.dispatchEvent(new Event("cuenta", { bubbles: true })); }
 /** Casos con nombre: cada botón lleva los mandos a unos valores que conviene mirar. Van sobre los mandos. */
 export function casos(ms: Mando[], lista: [string, number[]][]) {
   const f = el("div", "fila"), igual = (v: number[]) => ms.every((m, i) => Math.abs(m.valor() - v[i]) < 1e-9), primero = ms[0].caja;

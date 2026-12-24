@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, S2, sortea, suma, type Azar } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, EE, GASTO, manzana, MANZANAS, MU, PARADAS, TODOS } from "./ciudad3d";
-import { anima, apunta, boton, C, casos, circ, dice, el, elige, entre, FIGURA, fila, filete, lin, mando, montana, NOMBRE, pol, quebrada, real, rec, recuerda, svg, txt, viajes, type Figura, type P2 } from "./kit";
+import { anima, apunta, boton, C, casos, circ, cuenta, dato, dice, el, elige, entre, FIGURA, fila, filete, lin, mando, montana, NOMBRE, pol, quebrada, real, rec, recuerda, svg, txt, viajes, type Figura, type P2 } from "./kit";
 
 const pct = (v: number) => `${Math.round(v * 100)} %`, punteado = 'stroke-dasharray="7 6"';
 /** Correlación intraclase con manzanas iguales de 25. */
@@ -58,13 +58,14 @@ export const cuantasValen: Figura = (c) => {
   let b = 20, r = 0.1;
   const s = svg(c.raiz, "1200 entrevistas; llenas, las que equivalen a un sorteo simple"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   const B = [1, 2, 4, 5, 8, 10, 12, 15, 20, 24, 25, 30, 40];
-  const m1 = mando(g, { rotulo: NOMBRE.porManzana, min: 0, max: B.length - 1, paso: 1, valor: B.indexOf(b), formato: (v) => String(B[v]), alMover: (v) => { b = B[v]; pinta(); } });
-  const m2 = mando(g, { rotulo: NOMBRE.icc(), min: 0, max: 0.5, paso: 0.01, valor: r, formato: (v) => fijo(v, 2), alMover: (v) => { r = v; pinta(); } });
+  const m1 = mando(g, { rotulo: NOMBRE.porManzana, letra: "b", min: 0, max: B.length - 1, paso: 1, valor: B.indexOf(b), formato: (v) => String(B[v]), alMover: (v) => { b = B[v]; pinta(); } });
+  const m2 = mando(g, { rotulo: NOMBRE.icc(), letra: "ICC", min: 0, max: 0.5, paso: 0.01, valor: r, formato: (v) => fijo(v, 2), alMover: (v) => { r = v; pinta(); } });
   casos([m1, m2], [["Vecinos distintos entre sí", [8, 0]], ["Caso habitual", [8, 0.05]], ["Vecinos muy parecidos", [8, 0.3]]]);
   const pinta = () => {
     const d = 1 + (b - 1) * r, ne = 1200 / d, W = s.ancho(), col = 60, u = W / col, G = 40, H = 20 * u + 92 + G + 44, mar = 98 / Math.sqrt(ne), X = (v: number) => W / 2 + (v / 13) * (W / 2);
     s.pon(W, H, `<g transform="translate(0 ${G})">` + rec(0, 0, col * u, 20 * u, C.poblacion) + [...Array(1200).keys()].map((i) => (i < Math.round(ne) ? rec((i % col) * u + 0.5, Math.floor(i / col) * u + 0.5, u - 1, u - 1, C.muestra) : "")).join("") + txt(0, 20 * u + 26, "Margen de un porcentaje cercano a 50", { w: 600 }) + rec(X(-mar), 20 * u + 42, X(mar) - X(-mar), 20, C.estimacion) + lin([X(-98 / Math.sqrt(1200)), 20 * u + 38], [X(-98 / Math.sqrt(1200)), 20 * u + 66], C.tinta, 3) + lin([X(98 / Math.sqrt(1200)), 20 * u + 38], [X(98 / Math.sqrt(1200)), 20 * u + 66], C.tinta, 3) + txt(X(0), 20 * u + 86, `±${fijo(mar, 1)} puntos; entre marcas, el del sorteo simple`, { a: "middle", t: 14 }) + "</g>"
       + apunta([4, 16], [W * 0.12, G + 4], W < 560 ? ["lo efectivo"] : ["en negro, la muestra efectiva"], { a: "start", curva: 0.1 }) + ((20 - ne / 60) * u > 34 ? `<text class="mano" x="${W / 2}" y="${G + (Math.ceil(ne / 60) + 20) * u * 0.5 + 6}" text-anchor="middle" font-size="18" fill="${C.tinta}">lo blanco: vecinos que repiten</text>` : "") + apunta([W - 4, H - 6], [Math.min(W - 26, X(mar) + 5), G + 20 * u + 56], W < 560 ? ["el margen correcto"] : ["azul: el margen correcto"], { a: "end", debajo: true, curva: 0.4 }));
+    cuenta(c.raiz, `= 1 + (${dato(m1, b)} − 1) × ${dato(m2, fijo(r, 2))} = <b>${fijo(d, 2)}</b>`);
     nota.textContent = `${1200 / b} manzanas de ${b}. Efecto de diseño: 1 + ${b - 1} × ${fijo(r, 2)} = ${fijo(d, 2)}. Las 1200 entrevistas equivalen a ${Math.round(ne)}.`;
   };
   c.dibuja(pinta);
@@ -74,14 +75,15 @@ export const cuantasValen: Figura = (c) => {
 export const cuantosManzana: Figura = (c) => {
   let k = 10, r = 0.08;
   const s = svg(c.raiz, "Error estándar según entrevistas por manzana, con el mismo presupuesto"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  const m1 = mando(g, { rotulo: NOMBRE.llegar, min: 1, max: 100, paso: 1, valor: k, formato: (v) => `${v} entrevistas`, alMover: (v) => { k = v; pinta(); } });
-  const m2 = mando(g, { rotulo: NOMBRE.icc(), min: 0.01, max: 0.5, paso: 0.01, valor: r, formato: (v) => fijo(v, 2), alMover: (v) => { r = v; pinta(); } });
+  const m1 = mando(g, { rotulo: NOMBRE.llegar, letra: "c_1", min: 1, max: 100, paso: 1, valor: k, formato: (v) => `${v} entrevistas`, alMover: (v) => { k = v; pinta(); } });
+  const m2 = mando(g, { rotulo: NOMBRE.icc(), letra: "ρ", min: 0.01, max: 0.5, paso: 0.01, valor: r, formato: (v) => fijo(v, 2), alMover: (v) => { r = v; pinta(); } });
   casos([m1, m2], [["Viaje barato", [2, 0.08]], ["Viaje caro", [50, 0.08]], ["Vecinos muy parecidos", [10, 0.4]]]);
   const pinta = () => {
     const f = (b: number) => Math.sqrt(((k + b) * (1 - r + b * r)) / b), o = Math.sqrt((k * (1 - r)) / r), W = s.ancho(), H = 282, pie = H - 28, m = f(Math.min(40, Math.max(1, o))), X = (b: number) => ((b - 1) / 39) * (W - 20) + 10, Y = (v: number) => pie - 24 - Math.min(1.05, v / m - 1) * (pie - 100), bs = Math.max(1, Math.min(40, Math.round(o)));
     s.pon(W, H, quebrada([...Array(118).keys()].map((i) => { const b = 1 + i / 3; return [X(b), Y(f(b))] as P2; }), C.estimacion, 4) + lin([X(Math.min(40, Math.max(1, o))), Y(m)], [X(Math.min(40, Math.max(1, o))), pie], C.tinta, 2, punteado) + circ(X(bs), Y(f(bs)), 9, C.muestra) + txt(X(bs) + (bs > 28 ? -14 : 14), pie - 6, `${bs} por manzana`, { w: 600, a: bs > 28 ? "end" : "start" }) + txt(0, 18, "error estándar, con el mismo gasto", { w: 600 }) + lin([0, pie], [W, pie]) + [1, 10, 20, 30, 40].map((b) => txt(X(b), H - 8, b, { a: "middle" })).join("")
       + (bs > 4 ? apunta([W * 0.3, 52], [X(Math.max(1.4, bs * 0.3)) + 6, Y(f(Math.max(1.4, bs * 0.3))) - 2], W < 560 ? ["mucho gasto en viajes"] : ["muy pocas por manzana: casi todo se gasta en viajes"], { a: "start", curva: 0.05 }) : "") + (bs < 28 ? apunta([W - 4, 92], [X(36), Y(f(36)) - 8], W < 560 ? ["repiten lo mismo"] : ["demasiadas: los vecinos repiten"], { a: "end", curva: 0.1 }) : ""));
     const dob = f(Math.min(40, 2 * bs)) / m - 1;
+    cuenta(c.raiz, `= √( ${dato(m1, k)}/1 × (1 − ${dato(m2, fijo(r, 2))})/${dato(m2, fijo(r, 2))} ) = <b>${fijo(o, 1)}</b>`);
     nota.textContent = `${o > 40 ? "Lo mejor sería pasar de 40 por manzana." : `Lo mejor es entrevistar a unos ${bs} por manzana.`} ${2 * bs <= 40 ? `Con el doble, ${2 * bs}, el error sube solo ${pct(dob)}: cerca del mínimo la curva es plana.` : ""} Si llegar cuesta más, conviene hacer más entrevistas en cada manzana. Si los vecinos se parecen más, conviene ir a más manzanas.`;
   };
   c.dibuja(pinta);

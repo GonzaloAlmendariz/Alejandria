@@ -5,13 +5,14 @@ import { useDespues } from "../comun/ritmo";
 import { llega } from "../comun/salto";
 import { citado, enunciado, type Citado } from "../comun/citado";
 import { ajustaFormulas } from "../comun/cabe";
+import { mandoDe, mueve } from "./Cuenta";
 import { traeFicha } from "../catalogo";
 import { definidos, tabla } from "../comun/simbolos";
 import type { Ficha } from "../tipos";
 
 type Suelto = { e: HTMLElement; clave: string };
 type Abierto = { clave: string; citado?: Citado; margen: HTMLElement | null };
-const FORMULA = ".anota-ec,.ec,.katex", AJENO = "button,a,input,summary,.termino,.escena,.nota dt,.significado", CERCA = 22;
+const FORMULA = ".anota-ec,.ec,.katex", AJENO = "button,a,input,summary,.termino,.escena,.nota dt,.significado,.con-numeros", CERCA = 22;
 
 /** El margen empieza debajo del título de la sección, que queda fijo al bajar. El título reserva el alto del margen para que al final los dos suban juntos. */
 const mideTitulo = (ancho: HTMLElement, h2: HTMLElement) => {
@@ -107,11 +108,13 @@ export function Significado({ f, modo }: { f: Ficha; modo: string }) {
 
   const r = abierto && T.get(abierto.clave), c = abierto?.citado;
   if (!abierto || (!r && !c)) return null;
+  const mando = r && !tocado.current?.closest("section") && mandoDe(tocado.current!);
   return createPortal(<aside ref={hoja} tabIndex={-1} className={`significado ${abierto.margen ? "al-margen" : "abajo"}`} role="status">
     <div className="titulo"><Html html={c ? c.titulo : r!.simbolo} clase="" como="div" /><Boton className="chico" onClick={cierra}>Cerrar</Boton></div>
     {c ? <>{c.partes.map((p, i) => <div className="resultado" key={i}>{p.titulo && <Html html={p.titulo} como="h4" clase="" />}<Html html={p.html} /></div>)}{c.ficha && <Boton className="chico" onClick={() => ve(`/ficha/${c.ficha}`)}>Abrir la ficha</Boton>}</> : <>
       <Html html={r!.que} />
       {r!.casas.replace(/<[^>]*>/g, "").trim() && <div className="valor"><p className="rotulo">En el ejemplo de la ficha</p><Html html={r!.casas} clase="" /></div>}
+      {mando && <Boton className="chico" onClick={() => { pon(null); mueve(mando); }}>Mover en la figura</Boton>}
     </>}
   </aside>, abierto.margen ?? document.body);
 }
