@@ -19,16 +19,16 @@ export const signo = (x: string) => {
   return GRIEGAS[s.toLowerCase()] ?? s.replace(/^(sigma|mu|rho|pi|beta|lambda|alpha)(?=[²_])/i, (_, g: string) => GRIEGAS[g.toLowerCase()]);
 };
 
-type Doc = { id: string; titulo: string; en: string; alias: string; simbolos: string; preguntas: string; respuesta: string; notas: string };
+type Doc = { id: string; titulo: string; en: string; alias: string; simbolos: string; preguntas: string; respuesta: string; notas: string; cotidianas: string };
 
 type Busca = (consulta: string) => string[];
 /** Arma el índice de a pocas fichas: quien lo llama decide cuándo seguir, para no trabar la pantalla. */
 export function* armaBuscador(fichas: Resumen[], notas: Record<string, string> = {}, propios: Record<string, string[]> = {}): Generator<void, Busca> {
-  const m = new MiniSearch<Doc>({ fields: ["titulo", "en", "alias", "simbolos", "preguntas", "respuesta", "notas"], tokenize: corta, processTerm: (t) => (VACIAS.has(t) ? null : raiz(t)) });
-  const clave = (s: string) => corta(s).filter((t) => !VACIAS.has(t)).map(raiz).join(" "), nombres: { id: string; n: string[] }[] = [];
+  const m = new MiniSearch<Doc>({ fields: ["titulo", "en", "alias", "simbolos", "preguntas", "respuesta", "notas", "cotidianas"], tokenize: corta, processTerm: (t) => (VACIAS.has(t) ? null : raiz(t)) });
+  const clave = (s: string) => corta(s).filter((t) => !VACIAS.has(t)).map(raiz).join(" "), nombres: { id: string; n: string[]; dicho: string[] }[] = [];
   for (const [i, f] of fichas.entries()) {
-    m.add({ id: f.id, titulo: f.titulo, en: f.en, alias: [...f.alias, ...(propios[f.id] ?? [])].join(" ; "), simbolos: f.simbolos.join(" ; "), preguntas: f.preguntas.join(" ; "), respuesta: f.respuestaLlana, notas: notas[f.id] ?? "" });
-    nombres.push({ id: f.id, n: [f.titulo, f.en, ...f.alias, ...(propios[f.id] ?? [])].map(clave) });
+    m.add({ id: f.id, titulo: f.titulo, en: f.en, alias: [...f.alias, ...(propios[f.id] ?? [])].join(" ; "), simbolos: f.simbolos.join(" ; "), preguntas: f.preguntas.join(" ; "), respuesta: f.respuestaLlana, notas: notas[f.id] ?? "", cotidianas: f.cotidianas.join(" ; ") });
+    nombres.push({ id: f.id, n: [f.titulo, f.en, ...f.alias, ...(propios[f.id] ?? [])].map(clave), dicho: f.cotidianas.map(clave) });
     if (i % 5 === 4) yield;
   }
   return (consulta) => {
@@ -39,10 +39,11 @@ export function* armaBuscador(fichas: Resumen[], notas: Record<string, string> =
     const flojos = exactos.length || s.length > 6 ? [] : fichas.filter((f) => f.simbolos.some((x) => signo(x).toLowerCase() === s.toLowerCase())).map((f) => f.id);
     const nombre = k ? nombres.filter((x) => x.n.includes(k)).map((x) => x.id) : [];
     const empieza = k.length >= 2 ? nombres.filter((x) => x.n.some((n) => n.startsWith(k))).map((x) => x.id) : [];
+    const dicho = k ? nombres.filter((x) => x.dicho.includes(k)).map((x) => x.id) : [];
     const n = palabras.length;
-    const texto = n ? m.search(q, { boost: { titulo: 6, en: 4, alias: 4, preguntas: 3, simbolos: 2, notas: 1.5, respuesta: 1 }, prefix: (t) => t.length >= 3, fuzzy: (t) => (t.length >= 5 ? 0.25 : false), weights: { fuzzy: 0.35, prefix: 0.6 }, combineWith: "OR" })
+    const texto = n ? m.search(q, { boost: { titulo: 6, en: 4, alias: 4, preguntas: 3, simbolos: 2, cotidianas: 2, notas: 1.5, respuesta: 1 }, prefix: (t) => t.length >= 3, fuzzy: (t) => (t.length >= 5 ? 0.25 : false), weights: { fuzzy: 0.35, prefix: 0.6 }, combineWith: "OR" })
       .map((r) => { const c = new Set(r.queryTerms).size / n; return { id: r.id as string, c, p: r.score * c ** 1.5 }; }).filter((r, _, l) => r.c >= (l.some((x) => x.c >= 0.5) ? 0.5 : 0.3)).sort((a, b) => b.p - a.p).map((r) => r.id) : [];
-    return [...new Set([...exactos, ...nombre, ...flojos, ...empieza, ...texto])];
+    return [...new Set([...exactos, ...nombre, ...flojos, ...empieza, ...dicho, ...texto])];
   };
 }
 

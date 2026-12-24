@@ -1,7 +1,7 @@
 ---
 en: inclusion probability
 simbolos: ["πᵢ", "π", "πᵢⱼ", "p(s)"]
-alias: [probabilidad de selección, probabilidad de inclusión, probabilidad conjunta, inclusion probability, second order inclusion probability, diseño muestral, probabilidad final de selección, representativa]
+alias: [probabilidad de selección, probabilidad de inclusión, probabilidad conjunta, inclusion probability, second order inclusion probability, diseño muestral, probabilidad final de selección, representativa, selección dentro del hogar]
 preguntas: ["¿Qué probabilidad tenía cada hogar de salir?", "Si todos tienen la misma probabilidad, ¿es una muestra aleatoria simple?"]
 respuesta: "Es la probabilidad de que un hogar salga en la muestra. Se lee del diseño, que es la lista de muestras posibles."
 formula: |
