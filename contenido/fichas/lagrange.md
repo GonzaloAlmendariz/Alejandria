@@ -195,7 +195,7 @@ Se duplica todo.
 $n_h$ es proporcional a $B$.
 :::
 :::solución
-120 y 120.
+Con 3000 soles le tocan 60 a cada zona: $60\cdot10+60\cdot40=3000$. El doble de presupuesto duplica las dos, y Centro queda con 120.
 :::
 ### Valor de λ con más presupuesto
 Con 6000 soles, ¿qué le pasa a $\lambda$?

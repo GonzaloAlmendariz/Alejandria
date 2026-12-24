@@ -158,7 +158,7 @@ Ese es el corrimiento de la actitud. Falta $e$ elevado a eso.
 $e^{0.5}$.
 :::
 :::solución
-$1.65$, igual en todos los cortes.
+Los momios se multiplican por $e^\beta$: $e^{0.5}=1.65$. Es igual en todos los cortes.
 :::
 ### De un corte a un porcentaje
 $\theta_3=0.4$ y $\beta=0.9$. ¿Qué proporción responde 4 o 5 cuando $x=1$?

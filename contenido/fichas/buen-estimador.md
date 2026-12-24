@@ -86,7 +86,7 @@ Varía más: necesita más.
 $400\cdot1.571$.
 :::
 :::solución
-628.
+La varianza se divide entre $n$. Para compensar una varianza 1.571 veces mayor, $n$ crece igual: $400\cdot1.571=628.4$, unas 628.
 :::
 ### Cota de Chebyshev
 Un estimador insesgado tiene error estándar de 2. ¿Cuál es la cota de la probabilidad de fallar por más de 10?

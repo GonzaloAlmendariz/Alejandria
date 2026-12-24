@@ -189,7 +189,7 @@ Ese año los últimos ya tienen programa.
 ¿Quién sirve de comparación?
 :::
 :::solución
-Hasta 2009.
+Para comparar hace falta un distrito que todavía no recibe el programa. Los últimos entran en 2010, así que el último año con comparación es 2009.
 :::
 ### ¿Se arregla el supuesto?
 Usas un método nuevo que evita las comparaciones prohibidas. ¿Qué supuesto ya no necesitas?

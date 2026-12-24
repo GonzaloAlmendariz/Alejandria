@@ -90,7 +90,7 @@ Esas son las falsas alarmas.
 $0.121+0.028$.
 :::
 :::solución
-0.149.
+Si la proporción es 70 %, 9 síes de 10 salen con probabilidad 0.121, y 10 de 10, con 0.028. El poder es la suma: 0.149.
 :::
 ### Rendimiento de un resultado
 Un resultado tiene probabilidad de 0.02 según la primera hipótesis y de 0.10 según la otra. ¿Cuánto rinde por unidad?

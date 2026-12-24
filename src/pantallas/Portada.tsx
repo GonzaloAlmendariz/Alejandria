@@ -40,7 +40,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
       <div className="partes">{PARTES.map((p) => <article key={p.clave}><Lamina n={p.caps[0]} /><h3 style={{ marginTop: 16 }}>{p.titulo}</h3><Caps ns={p.caps} /></article>)}</div>
     </div></div>
     <div className="banda recorridos"><div className="ancho"><h2>Recorridos por objetivo</h2><p className="leer" style={{ marginTop: 12 }}>Cada recorrido reúne los capítulos de ese objetivo y las fichas de otros capítulos que hacen falta.</p>
-      <div className="partes">{RUTAS.map(([t, ns, x]) => <article key={t}><h3>{t}</h3><p className="menor" style={{ marginBottom: 12 }}>{x}</p><Caps ns={ns} /><p className="menor" style={{ marginTop: 16 }}>Fichas de otros capítulos: {deFuera(ns).map((x, k) => <span key={x.id}>{k ? ", " : ""}<a href={`#/ficha/${x.id}`}>{x.titulo}</a> ({x.cap})</span>)}.</p></article>)}</div>
+      <div className="partes">{RUTAS.map(([t, ns, x]) => <article key={t}><h3>{t}</h3><p className="menor" style={{ marginBottom: 12 }}>{x}</p><Caps ns={ns} /><p className="menor" style={{ marginTop: 16 }}>Fichas de otros capítulos: {deFuera(ns).map((x, k) => <span key={x.id}>{k ? ", " : ""}<a href={`#/ficha/${x.id}`} style={{ color: "inherit", textUnderlineOffset: 3 }}>{x.titulo}</a> ({x.cap})</span>)}.</p></article>)}</div>
     </div></div>
   </>;
 }

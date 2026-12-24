@@ -229,7 +229,7 @@ Tu base tiene 1200 encuestas y los pesos suman 1 000 000. ¿Qué tamaño tiene t
 ¿A cuánta gente entrevistaste?
 :::
 :::solución
-1200. En R, `svydesign()` lo sabe. `lm()` con `weights` no calcula bien los errores de una encuesta.
+Son 1200. En R, `svydesign()` lo sabe. `lm()` con `weights` no calcula bien los errores de una encuesta.
 :::
 ### Cuándo da lo mismo
 Usa el teorema (b) para explicar en qué dos situaciones ponderar no cambia lo que esperas del promedio.

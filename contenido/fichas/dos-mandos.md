@@ -93,7 +93,7 @@ Se resta: $a=\bar y-b\bar x$.
 $50-30$.
 :::
 :::solución
-20.
+La recta pasa por los dos promedios: $a=50-3\cdot10=20$.
 :::
 
 ## Cuándo no vale

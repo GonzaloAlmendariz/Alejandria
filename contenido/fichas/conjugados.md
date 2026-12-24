@@ -111,7 +111,7 @@ Es sobre el total, 200.
 $20/200$.
 :::
 :::solución
-10 %.
+Beta(10, 10) equivale a 20 encuestas. Con las 180 nuevas son 200, y $20/200=0.10$, el 10 %.
 :::
 ### Ningún sí entre 30
 0 de 30 conocen un programa. Empiezas con Beta(1, 1). ¿Qué dice el promedio de después?

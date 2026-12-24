@@ -145,7 +145,7 @@ Ese es el cambio total. Falta dividir entre los años.
 $(29-26)/2$.
 :::
 :::solución
-1.5 puntos por año.
+Sube de 26 a 29 % en 2 años: $(29-26)/2=1.5$ puntos por año.
 :::
 ### Altura final
 Una aprobación empieza en 50. Baja 4 puntos por mes durante 3 meses y luego sube 2 por mes durante 5. ¿En cuánto termina?
@@ -159,7 +159,7 @@ La primera pendiente es negativa.
 $50-12+10$.
 :::
 :::solución
-48.
+Baja $4\cdot3=12$ y sube $2\cdot5=10$. Termina en $50-12+10=48$.
 :::
 ### Pendiente de ocho meses
 En ese mismo caso, ¿cuál fue la pendiente de los 8 meses?

@@ -185,7 +185,7 @@ Dos signos menos: se suma.
 $1+6/20$.
 :::
 :::solución
-1.3.
+El paso es la pendiente entre la curvatura: $6/20=0.3$. Como la pendiente es positiva, avanza a $1+0.3=1.3$.
 :::
 ### Falta de convergencia
 Una variable predice sin fallar quién votó: todos los de un grupo votaron. ¿Por qué R avisa que no converge?

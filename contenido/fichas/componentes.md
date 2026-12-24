@@ -150,7 +150,7 @@ El valor propio es 2.2, y se divide entre 4.
 $2.2/4$.
 :::
 :::solución
-55 %.
+El primer valor propio es $1+3\cdot0.4=2.2$. Los cuatro suman 4, porque cada pregunta aporta 1. Junta $2.2/4=0.55$, el 55 %.
 :::
 ### Puntaje de un hogar
 Un hogar tiene internet, y no tiene refrigeradora ni auto. Con los pesos del ejemplo, ¿cuál es su puntaje?

@@ -161,7 +161,7 @@ Usaste la altura al final de cada tramo.
 $0+1+4$.
 :::
 :::solución
-5. El valor real, 9, queda entre 5 y 14.
+Los tramos miden 1 y empiezan en 0, 1 y 2. Sus alturas son 0, 1 y 4, que suman 5. El valor real, 9, queda entre 5 y 14.
 :::
 ### Primeras dos horas
 En el ejemplo, ¿cuántas encuestas se hicieron en las primeras dos horas?
@@ -175,7 +175,7 @@ Eso sería a 12 por hora desde el comienzo.
 $F(2)=6\cdot4-8$.
 :::
 :::solución
-16.
+El ritmo es $12x-3x^2$ y lo acumulado, $6x^2-x^3$. En dos horas: $6\cdot4-8=16$.
 :::
 ### Unidades de una integral
 Una curva muestra soles gastados por día, a lo largo de un mes. ¿Qué es el área debajo?

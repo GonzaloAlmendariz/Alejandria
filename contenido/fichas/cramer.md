@@ -91,7 +91,7 @@ Es el piso entre la varianza.
 $2/2.5$.
 :::
 :::solución
-80 %.
+Se divide el piso entre la varianza que tienes: $2/2.5=0.80$, el 80 %.
 :::
 ### Varianza menor que la cota
 Un estimador tiene varianza menor que $1/I$. ¿Qué pudo pasar?
