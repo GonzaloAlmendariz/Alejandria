@@ -192,6 +192,17 @@ Los trabajadores se diferencian en unos 3.81 cientos de soles. El promedio de ci
 $S^2$ y $V(\bar y)$ existen, pero hacen falta los sueldos de toda la empresa.
 :::
 
+:::completa
+- Personas | 5 | 4 | 6 | 9
+- Suma de las distancias al cuadrado | 58 | 36 | 70 | 144
+- Divisor :: las personas menos una | 4 | 3 | 5 | [8]
+- Varianza :: la suma entre el divisor | 14.5 | 12 | 14 | [18]
+- Desviación estándar :: la raíz de la varianza | 3.81 | 3.46 | [3.74] | [4.24]
+- Error estándar :: la desviación entre la raíz de las personas | 1.70 | [1.73] | [1.53] | [1.41]
+si Varianza | 11.60 | 9 | 11.67 | 16 | Dividiste entre las personas. Va una menos.
+si Error estándar | 0.76 | 0.87 | 0.62 | 0.47 | Dividiste entre las personas. Va su raíz.
+:::
+
 ## Problemas
 ### Varianza en dólares
 Los gastos de una muestra tienen varianza 36 en soles al cuadrado. Los pasas a dólares dividiendo entre 4. ¿Cuál es la nueva varianza?

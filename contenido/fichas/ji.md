@@ -39,6 +39,17 @@ $$\chi^2=\frac{{\n{1}{10^2}}}{\n{2}{110}}+\frac{10^2}{90}+\frac{10^2}{110}+\frac
 :::
 El valor p es 0.044. Por el otro camino, $z=0.10/\sqrt{0.55\cdot0.45\,(2/200)}=2.01$, y $2.01^2=4.04$.
 
+:::completa
+- Personas en cada grupo | 200 | 100 | 150 | 300
+- Dicen que sí en el grupo A | 120 | 60 | 90 | 160
+- Dicen que sí en el grupo B | 100 | 40 | 70 | 120
+- Los que esperabas en cada grupo :: el promedio de los dos | 110 | 50 | 80 | [140]
+- Distancia :: los del grupo A menos los que esperabas | 10 | 10 | [10] | [20]
+- Chi cuadrado :: la distancia al cuadrado entre lo esperado, sumada en las cuatro casillas | 4.04 | [8.00] | [5.36] | [10.71]
+si Distancia | 20 | 20 | 20 | 40 | Esa es la distancia entre los dos grupos. Va la distancia hasta lo que esperabas.
+si Chi cuadrado | 1.82 | 4.00 | 2.50 | 5.71 | Sumaste solo las casillas del sí. Faltan las dos del no.
+:::
+
 ## Problemas
 ### Frecuencia esperada
 De 300 encuestados, 120 son jóvenes y 90 usan el servicio. Si no hubiera relación, ¿cuántos jóvenes lo usarían?

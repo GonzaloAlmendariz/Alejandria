@@ -5,6 +5,7 @@ import { Boton, Html, ve } from "../comun/piezas";
 import { seMuestra } from "../ejercicios/variantes";
 import { esRecorrido, Figura } from "../figuras";
 import type { Ficha as F, Lado, Parte, Seccion } from "../tipos";
+import { Completa } from "./Completa";
 import { ConVariantes, UnProblema } from "./Problemas";
 
 export const nombre = (id: string) => porId.get(id)?.titulo ?? id;
@@ -60,5 +61,6 @@ export function UnaSeccion({ s, f }: { s: Seccion; f: F }) {
   return <section id={id} className="banda"><div className="ancho"><h2>{s.titulo}</h2>
     {s.tipo === "notacion" ? <><div style={{ marginTop: 16 }}><Html html={s.html} /></div><Notacion s={s} /></>
       : s.lados?.length ? <Libre s={s} /> : <div style={{ marginTop: 16 }}><Html html={s.html} /></div>}
-    {s.partes?.map((p, i) => <Paso key={i} p={p} />)}</div></section>;
+    {s.partes?.map((p, i) => <Paso key={i} p={p} />)}
+    {s.completa && <Completa key={f.id} c={s.completa} ficha={f.id} />}</div></section>;
 }

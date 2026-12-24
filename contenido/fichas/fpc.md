@@ -159,6 +159,17 @@ $$\n{1}{\sqrt{1-\tfrac{120}{300}}}\cdot\n{2}{\frac{15}{\sqrt{120}}}=\n{3}{1.06}$
 Tus 120 docentes equivalen a $120/0.6=200$ de una red enorme.
 :::
 
+:::completa
+- Población | 300 | 400 | 5000 | 1000
+- Muestra | 120 | 100 | 500 | 200
+- Desviación estándar | 15 | 20 | 12 | 24
+- Parte sin entrevistar :: 1 menos la muestra entre la población | 0.6 | 0.75 | 0.9 | [0.8]
+- Error sin corregir :: la desviación entre la raíz de la muestra | 1.37 | 2 | [0.54] | [1.70]
+- Error corregido :: el error por la raíz de la parte sin entrevistar | 1.06 | [1.73] | [0.51] | [1.52]
+si Parte sin entrevistar | 0.40 | 0.25 | 0.1000 | 0.20 | Esa es la parte entrevistada. Va la que falta.
+si Error corregido | 0.82 | 1.50 | 0.48 | 1.36 | Multiplicaste por la parte sin entrevistar. Va su raíz.
+:::
+
 ## Problemas
 ### Corrección con 180 de 500
 Entrevistas a 180 de 500 socios. ¿Por cuánto se multiplica el error estándar gracias a la corrección?

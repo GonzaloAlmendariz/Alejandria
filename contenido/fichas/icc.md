@@ -160,6 +160,15 @@ Es enorme. Está así para que el efecto se vea. En la realidad:
 En el control de la figura, 0.28 se parece a un colegio y 0.05, a un barrio. Desde el capítulo 7, la Ciudad usa 0.28.
 :::
 
+:::completa
+- Hogares por manzana | 25 | 20 | 10 | 5
+- Parte dentro de las manzanas, en % | 22.4 | 90 | 80 | 60
+- Corrección por tamaño :: los hogares entre los hogares menos uno | 1.042 | 1.053 | 1.111 | [1.25]
+- Parte corregida :: la corrección por la parte de adentro | 0.233 | 0.947 | [0.889] | [0.75]
+- Correlación intraclase :: 1 menos la parte corregida | 0.77 | [0.05] | [0.11] | [0.25]
+si Correlación intraclase | 0.78 | 0.1000 | 0.2000 | 0.40 | Restaste la parte de adentro sin corregir. Primero va por la corrección.
+:::
+
 ## Problemas
 ### ICC con tres manzanas
 Tres manzanas de dos hogares gastan (10, 12), (14, 16) y (18, 20). El promedio es 15. ¿Cuánto vale la ICC?

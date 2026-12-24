@@ -151,6 +151,25 @@ function compilaModelo({ arg, dentro }) {
   return { pregunta: texto(arg, true), html: texto(lineas.filter((l) => !/^(- |falta \| )/.test(l)).join("\n")), ideas, falta: texto(falta.slice(8), true) };
 }
 
+/** El mismo cálculo del ejemplo con otros datos. En cada caso se piden más pasos: los que van entre corchetes. */
+function compilaCompleta({ dentro }) {
+  const lineas = dentro.split("\n"), de = (marca) => lineas.filter((l) => l.startsWith(marca)).map((l) => l.slice(marca.length).split(" | ").map((x) => x.trim())), n = (t) => Number(t.replace("−", "-"));
+  const errores = de("si "), tol = new Map(de("tol ").map(([f, t]) => [f, Number(t)])), filas = de("- ").map(([titulo, ...celdas]) => {
+    const [nombre, como] = titulo.split(" :: "), suyos = errores.filter(([f]) => f === nombre);
+    return { nombre: texto(nombre, true), llano: nombre.replaceAll("$", ""), ...(como && { como: texto(como, true) }), celdas: celdas.map((c, i) => {
+      const pide = /^\[(.+)\]$/.exec(c)?.[1];
+      if (!pide) return { ve: c };
+      const e = suyos.map((x) => ({ valor: n(x[i + 1]), dice: texto(x.at(-1)) }));
+      if (![n(pide), ...e.map((x) => x.valor)].every(Number.isFinite)) throw new Error(`:::completa: número ilegible en "${nombre}"`);
+      return { ve: pide, valor: n(pide), tol: tol.get(nombre) ?? 0.6 * 10 ** -(pide.split(".")[1]?.length ?? 0), errores: e };
+    }) };
+  });
+  const casos = filas[0]?.celdas.length, sueltas = [...errores.map(([f]) => f), ...tol.keys()].filter((x) => !de("- ").some(([t]) => t.split(" :: ")[0] === x));
+  if (!casos || filas.some((f) => f.celdas.length !== casos)) throw new Error(":::completa: todas las filas llevan los mismos casos");
+  if (sueltas.length) throw new Error(`:::completa: "${sueltas[0]}" no es una fila`);
+  return { filas };
+}
+
 export function leeTemario(raiz) {
   return fs.readFileSync(path.join(raiz, "contenido/temario.txt"), "utf8").split("\n").filter((l) => l && !l.startsWith("#")).map((l) => {
     const [id, cap, clase, titulo, necesita, mejor] = l.split("|");
@@ -229,9 +248,10 @@ export function compilaFicha(archivo, temario) {
         s.html = texto(intro); s.problemas = ps.map((p) => problema(p, id));
       } else {
         const [intro, ps] = corta(dentro, "###");
-        const [t, todos] = bloques(intro), l = todos.filter((x) => x.tipo !== "modelo"), modelo = todos.find((x) => x.tipo === "modelo");
+        const [t, todos] = bloques(intro), l = todos.filter((x) => !["modelo", "completa"].includes(x.tipo)), completa = todos.find((x) => x.tipo === "completa"), modelo = todos.find((x) => x.tipo === "modelo");
         s.html = texto(t); s.lados = lados(l, id);
         if (modelo) s.modelo = compilaModelo(modelo);
+        if (completa) s.completa = compilaCompleta(completa);
         s.partes = ps.map(([pt, pc]) => { const [a, b] = bloques(pc); return { titulo: texto(pt, true), html: texto(a), lados: lados(b, id) }; });
       }
       f.secciones.push(s);

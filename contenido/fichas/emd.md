@@ -40,6 +40,17 @@ $$2.8\cdot\n{1}{9.02}\,\sqrt{\frac1{\n{2}{0.25}\cdot\n{3}{900}}}\approx1.7$$
 
 La razón de esa diferencia está en el capítulo 6.
 
+:::completa
+- Desviación estándar, en soles | 9.02 | 12 | 20 | 15
+- Hogares | 900 | 600 | 400 | 1000
+- Parte con programa | 0.5 | 0.5 | 0.5 | 0.3
+- Hogares por las dos partes :: los hogares, por la parte con programa y por la parte sin él | 225 | 150 | 100 | [210]
+- Error estándar :: la desviación entre la raíz de lo anterior | 0.60 | 0.98 | [2.00] | [1.04]
+- Efecto mínimo detectable :: 2.8 por el error estándar | 1.7 | [2.7] | [5.6] | [2.9]
+si Hogares por las dos partes | 450 | 300 | 200 | 300 | Falta multiplicar por la parte sin programa.
+si Efecto mínimo detectable | 1.18 | 1.92 | 3.92 | 2.03 | Usaste 1.96, y así el efecto se detecta la mitad de las veces. Para 80 % de poder va 2.8.
+:::
+
 ## Problemas
 ### Efecto mínimo con 400 personas
 Tu presupuesto da para 400 personas, la mitad con programa. La desviación estándar es 20 puntos. ¿Cuál es el efecto mínimo detectable?

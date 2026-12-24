@@ -163,6 +163,20 @@ $$E(X)=\n{1}{300\cdot0.05}+\n{2}{50\cdot0.2}+\n{3}{0\cdot0.75}=\n{4}{25}$$
 Nadie recibe 25 soles. La esperanza no es el resultado más probable, que aquí es 0. Es el promedio de todos los resultados.
 :::
 
+:::completa
+- Inscritos | 200 | 200 | 100 | 500
+- Vales grandes | 10 | 5 | 4 | 10
+- Soles de cada uno | 300 | 200 | 100 | 500
+- Vales chicos | 40 | 20 | 10 | 50
+- Soles de cada vale chico | 50 | 30 | 30 | 80
+- Aporte de los grandes :: soles por la probabilidad de recibirlos | 15 | 5 | 4 | [10]
+- Aporte de los chicos :: la misma cuenta, con los vales chicos | 10 | 3 | [3] | [8]
+- Esperanza :: la suma de los dos aportes | 25 | [8] | [7] | [18]
+si Aporte de los grandes | 3000 | 1000 | 400 | 5000 | Son todos los soles de los vales grandes. Falta dividirlos entre los inscritos.
+si Aporte de los chicos | 2000 | 600 | 300 | 4000 | Son todos los soles de los vales chicos. Falta dividirlos entre los inscritos.
+si Esperanza | 12.50 | 4 | 3.50 | 9 | Dividiste entre dos. Cada aporte ya lleva su probabilidad, así que solo se suman.
+:::
+
 ## Problemas
 ### Dado cargado
 Un dado muestra el 6 con probabilidad 0.5 y cada uno de los otros números con 0.1. ¿Cuál es su esperanza?

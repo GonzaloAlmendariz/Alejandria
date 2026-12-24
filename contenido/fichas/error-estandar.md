@@ -435,6 +435,19 @@ La varianza estimada viene de (b) y (c). El 1.96 no: supone que la montaña de p
 El SE saldría 0.49 en vez de 0.46. Con 150 de 1200 se nota poco. Con 600 de 1200 saldría 1.4 veces más grande de lo debido.
 :::
 
+:::completa
+- Población | 1200 | 1000 | 2000 | 1500
+- Muestra | 150 | 100 | 400 | 300
+- Varianza de la muestra | 36 | 25 | 64 | 81
+- Parte sin entrevistar :: 1 menos la muestra entre la población | 0.875 | 0.9 | 0.8 | [0.8]
+- Varianza del promedio :: la varianza entre la muestra, por la parte sin entrevistar | 0.21 | 0.225 | 0.128 | [0.216]
+- Error estándar :: la raíz de la varianza del promedio | 0.458 | 0.474 | [0.358] | [0.465]
+- Margen al 95 % :: 1.96 por el error estándar | 0.90 | [0.93] | [0.70] | [0.91]
+si Parte sin entrevistar | 0.1250 | 0.1000 | 0.20 | 0.20 | Esa es la parte entrevistada. Va la que falta.
+si Varianza del promedio | 0.24 | 0.250 | 0.1600 | 0.270 | Falta multiplicar por la parte sin entrevistar.
+si Margen al 95 % | 1.80 | 1.86 | 1.40 | 1.82 | Ese es el ancho de todo el intervalo. El margen es la mitad.
+:::
+
 ## Problemas
 Van de menos a más, sin figura. Hazlos en papel antes de abrir la solución.
 

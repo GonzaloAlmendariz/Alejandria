@@ -146,6 +146,17 @@ El corte era 0.05 en los dos casos. Cambió el poder.
 Es la condicional al revés: de los anunciados, cuántos sirven.
 :::
 
+:::completa
+- Programas evaluados | 1000 | 1000 | 1000 | 2000
+- Los que funcionan | 100 | 200 | 100 | 400
+- Poder, en % | 80 | 80 | 50 | 60
+- Aciertos :: los que funcionan, por el poder | 80 | 160 | 50 | [240]
+- Falsas alarmas :: 5 % de los que no funcionan | 45 | 40 | [45] | [80]
+- Proporción de anuncios falsos :: las falsas alarmas entre todo lo anunciado | 0.36 | [0.20] | [0.47] | [0.25]
+si Falsas alarmas | 50 | 50 | 50 | 100 | Tomaste el 5 % de todos. Solo cuentan los que no funcionan.
+si Proporción de anuncios falsos | 0.56 | 0.25 | 0.90 | 0.33 | Dividiste entre los aciertos. Lo anunciado son los aciertos y las falsas alarmas juntos.
+:::
+
 ## Problemas
 ### Poder con un efecto de 5 puntos
 El efecto que te importa es de 5 puntos y el error estándar de la diferencia será de 2. ¿Qué poder tienes? Responde en porcentaje.

@@ -52,6 +52,17 @@ $$\frac{\n{1}{459}}{\n{2}{0.75}}=\n{3}{612}$$
 3 arriba | a los que hay que ir a buscar
 :::
 
+:::completa
+- Porcentaje esperado | 70 | 50 | 20 | 35
+- Margen, en puntos | 4 | 5 | 3 | 4
+- Población | 5000 | 2000 | 10000 | 3000
+- Con población enorme :: $1.96^2$ por el porcentaje y por lo que le falta para 100, entre el margen al cuadrado | 504.2 | 384.2 | 683.0 | [546.2]
+- Con corrección :: lo anterior entre 1 más lo anterior sobre la población | 458.0 | 322.3 | [639.3] | [462.1]
+- Entrevistas :: se redondea hacia arriba | 459 | [323] | [640] | [463]
+si Entrevistas | 458 | 322 | 639 | 462 | Redondeaste hacia abajo, y el margen queda un poco mayor del que pediste.
+tol Con corrección | 0.1
+:::
+
 ## Problemas
 ### Margen de 4 puntos
 ¿Cuántas personas hacen falta para un margen de 4 puntos con 95 % de confianza, si no sabes nada de la proporción y la población es enorme?
