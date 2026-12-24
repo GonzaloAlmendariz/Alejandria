@@ -1,15 +1,21 @@
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { CAPITULOS } from "../catalogo";
 import { circ, lin, pol } from "../figuras/kit";
 
 const T = "#15171b", A = "#f3be3e", R = "#cf3a26";
-/** Una ventana por capítulo, que se abre al tocarla: 0 apagada, 1 encendida a medias y 2 entera. `nuevas` son las que se acaban de ganar, y se encienden una vez.
+/** Con el dedo las ventanas quedan muy chicas para acertar. Ahí son solo dibujo, y los capítulos se abren desde el temario. */
+const conRaton = matchMedia("(hover:hover) and (min-width:761px)");
+const oye = (f: () => void) => { conRaton.addEventListener("change", f); return () => conRaton.removeEventListener("change", f); };
+
+/** Una ventana por capítulo, que con el ratón lo abre: 0 apagada, 1 encendida a medias y 2 entera. `nuevas` son las que se acaban de ganar, y se encienden una vez.
  *  El temario de la Portada tiene los mismos enlaces y las mismas marcas, así que el dibujo no se lee dos veces ni se recorre con el teclado. */
 export function Faro({ luces, nuevas }: { luces: number[]; nuevas: ReadonlySet<number> }) {
+  const abre = useSyncExternalStore(oye, () => conRaton.matches);
   const dibujo = useMemo(() => {
     const ventana = (cap: number, x: number, y: number, w: number, h: number) => {
       const l = luces[cap - 1], alto = l === 2 ? h : h / 2;
-      return `<a href="#/capitulo/${cap}" tabindex="-1"><title>${cap}. ${CAPITULOS[cap - 1].titulo}</title><rect x="${x - 12}" y="${y - 9}" width="${w + 24}" height="${h + 18}" fill="transparent"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${T}"/>${l ? `<rect x="${x}" y="${y + h - alto}" width="${w}" height="${alto}" fill="${A}"${nuevas.has(cap) ? ' class="nueva"' : ""}/>` : ""}</a>`;
+      const vidrio = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${T}"/>${l ? `<rect x="${x}" y="${y + h - alto}" width="${w}" height="${alto}" fill="${A}"${nuevas.has(cap) ? ' class="nueva"' : ""}/>` : ""}`;
+      return abre ? `<a href="#/capitulo/${cap}" tabindex="-1"><title>${cap}. ${CAPITULOS[cap - 1].titulo}</title><rect x="${x - 12}" y="${y - 9}" width="${w + 24}" height="${h + 18}" fill="transparent"/>${vidrio}</a>` : vidrio;
     };
     let s = `<rect width="760" height="960" fill="var(--parte-estadistica)"/>`;
     s += pol([[452, 158], [-20, 10], [-20, 300]], "#fff", 'opacity=".13"') + pol([[452, 158], [-20, 88], [-20, 222]], "#fff", 'opacity=".17"') + pol([[452, 158], [780, 40], [780, 276]], "#fff", 'opacity=".13"') + pol([[452, 158], [780, 104], [780, 212]], "#fff", 'opacity=".17"');
@@ -31,6 +37,6 @@ export function Faro({ luces, nuevas }: { luces: number[]; nuevas: ReadonlySet<n
     for (const x of [430, 443.5, 457, 471]) s += `<rect x="${x}" y="132" width="3" height="52" fill="${T}"/>`;
     s += `<path d="M422 132a30 30 0 0 1 60 0z" fill="${T}"/><rect x="450.500" y="78" width="3" height="28" fill="${T}"/>${circ(452, 78, 5, T)}`;
     return s + `<g transform="translate(0 94)"><g class="bote">${pol([[118, 806], [118, 716], [176, 806]], R)}${pol([[110, 806], [110, 738], [70, 806]], "#fff")}${pol([[58, 814], [186, 814], [168, 836], [78, 836]], T)}</g></g>`;
-  }, [luces, nuevas]);
+  }, [luces, nuevas, abre]);
   return <svg viewBox="0 0 760 960" aria-hidden="true" dangerouslySetInnerHTML={{ __html: dibujo }} />;
 }
