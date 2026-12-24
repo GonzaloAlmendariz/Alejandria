@@ -1,12 +1,12 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { avanceDe, conocidas, dia, paraHoy, type Datos, type Evento } from "../src/avance/eventos";
-import { pendientes, sabidas, siguientes } from "../src/avance/siguiente";
+import { pendientes, puntoDePartida, sabidas, siguientes } from "../src/avance/siguiente";
 import { todo } from "../scripts/contenido.mjs";
 
 type Nodo = { id: string; cap: number; titulo: string; necesita: string[]; escrita: boolean };
 const t = todo(path.resolve(import.meta.dirname, "..")) as { temario: Omit<Nodo, "escrita">[]; fichas: { id: string }[] }, hechas = new Set(t.fichas.map((f) => f.id));
-const fichas: Nodo[] = t.temario.map((f) => ({ ...f, escrita: hechas.has(f.id) })), porId = new Map(fichas.map((f) => [f.id, f]));
+const fichas: (Nodo & { clases: number })[] = t.temario.map((f) => ({ ...f, clases: 2, escrita: hechas.has(f.id) })), porId = new Map(fichas.map((f) => [f.id, f]));
 const DIA = 86_400_000, cero = Date.UTC(2026, 0, 5, 15);
 let n = 0;
 const ev = (d: Datos, t = cero): Evento => ({ v: 1, id: `evento-${++n}-prueba`, t: t + n, aparato: "eq-prueba", ...d });
@@ -43,5 +43,13 @@ describe("ficha siguiente", () => {
     expect(avanceDe(id, [m]).debe).toBe(hoy + 7); expect(paraHoy(fichas, [m], hoy + 6)).toEqual([]); expect(paraHoy(fichas, [m], hoy + 7).map((x) => x.id)).toEqual([id]);
     expect(conocidas([m, marca(id, "")]).size).toBe(0); expect(avanceDe(id, [m, marca(id, "")]).debe).toBeNull();
     expect(avanceDe(id, [m, responde(id, cero + 7 * DIA)]).debe, "con una respuesta manda la respuesta").toBe(hoy + 9);
+  });
+  it("el capítulo abre por su primera ficha, sigue la misma regla que la ficha y nombra lo que falta de otros capítulos", () => {
+    const suyas = (n: number) => fichas.filter((f) => f.cap === n), hoy = dia(cero), parte = (n: number, e: Evento[], d = hoy) => puntoDePartida(n, fichas, e, d);
+    for (let n = 1; n <= 20; n++) expect(parte(n, [])).toMatchObject({ ficha: { id: suyas(n)[0].id }, que: "estudiar" });
+    const x = parte(8, [])!; expect(x.antes).toEqual(x.ficha.necesita.filter((y) => porId.get(y)!.cap !== 8));
+    const uno = [responde(suyas(1)[0].id)]; expect(parte(1, uno)!.ficha.id).toBe(siguientes(fichas, uno, { desde: suyas(1)[0].id }).find((y) => porId.get(y.id)!.cap === 1)!.id);
+    const todas = suyas(1).map((f) => responde(f.id)); expect(parte(1, todas)).toBeNull(); expect(parte(1, todas, hoy + 2)).toMatchObject({ que: "repasar" });
+    expect(parte(1, [...todas, ev({ tipo: "respuesta", ficha: suyas(1)[3].id, ejercicio: "x", bien: false, ayuda: false, clase: "calcular" })])).toMatchObject({ que: "consolidar", ficha: { id: suyas(1)[3].id } });
   });
 });
