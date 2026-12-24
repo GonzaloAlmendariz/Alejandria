@@ -42,7 +42,7 @@ $$\n{1}{I(\theta)}=\n{2}{n}\,\n{3}{i(\theta)}$$
 3 arriba | lo que informa una sola persona
 :::
 
-Supuestos, los mismos de la ficha anterior, y además:
+Supuestos, los mismos de [[maximo-curva|Máxima verosimilitud]], y además:
 1. La muestra es grande y la cumbre está cerca de $\theta_0$.
 1. $\theta_0$ no está en un borde.
 1. $\ell$ se parece a una parábola en el tramo que importa.

@@ -197,7 +197,7 @@ Una parte $p$ de la gente recibió el programa. Demuestra que $\tau=p\,\tau_T+(1
 Es un promedio partido en dos grupos.
 :::
 :::solución
-Es la esperanza total del capítulo 2 aplicada a $\tau_i$, con $T$ como grupo. En las casas: $\tfrac12\cdot2.5+\tfrac12\cdot0.5=1.5$. Si el programa llega a quienes más ayuda, $\tau_T$ es mayor que $\tau$.
+Es la [[promedio-grupo|esperanza total]] aplicada a $\tau_i$, con $T$ como grupo. En las casas: $\tfrac12\cdot2.5+\tfrac12\cdot0.5=1.5$. Si el programa llega a quienes más ayuda, $\tau_T$ es mayor que $\tau$.
 :::
 ### Efecto constante
 Con un programa, el ingreso tiene desviación estándar de 30, y sin él, de 20. ¿Es posible que el efecto haya sido el mismo para todos?

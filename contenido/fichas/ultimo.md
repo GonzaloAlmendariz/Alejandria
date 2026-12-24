@@ -106,7 +106,7 @@ $$E\Bigl(\frac{\n{1}{s_z^2}}c\Bigr)=\frac{\n{2}{\tau^2}}c=\n{3}{V(\bar z)}$$
 :::
 **Queda probado (a).**
 :::usa n-1
-La misma cuenta del capítulo 1, con UPM en vez de hogares.
+La misma cuenta de la [[n-1|división entre $n-1$]], con UPM en vez de hogares.
 :::
 :::cuenta Con manzanas y casas
 Cada $z$ vale 2, 4, 6 u 8 con probabilidad $\tfrac14$, así que $\tau^2=5$ y $V(\bar z)=2.5$. La estimación de esta muestra fue 9. En las 16 muestras posibles, el promedio de esas estimaciones es 2.5.

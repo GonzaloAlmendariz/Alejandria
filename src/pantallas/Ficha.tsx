@@ -1,7 +1,7 @@
 import { EnRepaso } from "../comun/EnRepaso";
 import { useEffect, useRef, useState } from "react";
 import { anota, avanceActual, useAvance } from "../avance/almacen";
-import { abiertas, CAPITULOS, dinamicas, fichas, historias, porId, traeFicha } from "../catalogo";
+import { abiertas, CAPITULOS, dinamicas, fichas, guiasDe, historias, porId, traeFicha } from "../catalogo";
 import { pasoGuardado } from "../avance/estudio";
 import { guardadas } from "../avance/eventos";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
@@ -20,6 +20,7 @@ import { CodigoR } from "./CodigoR";
 import { FRASES } from "../comun/frases";
 import { FraseViva } from "./FraseViva";
 import { Notas } from "./Notas";
+import { Parecidos } from "./Parecidos";
 import { Partes } from "./Partes";
 import { useReparto } from "./reparto";
 import { grupoDe, MismoCaso } from "./MismoCaso";
@@ -76,10 +77,10 @@ export function Ficha({ id }: { id: string }) {
     {veces > 0 && <SeccionSiguiente key={id} id={id} />}
     <div className="banda" id="s-uso"><div className="ancho cuatro">
       {s("novale") && <Bloque s={s("novale")!} />}
-      {f.confunde.length > 0 && <section><h2>Conceptos parecidos</h2><div className="liga">{f.confunde.map((x) => <div key={x.con}><Html html={x.dice} /><Boton style={{ marginTop: 8 }} onClick={() => ve(`/ficha/${x.con}`)}>{nombre(x.con)}</Boton></div>)}</div></section>}
+      <Parecidos key={id} f={f} />
       {s("r") && <CodigoR key={id} s={s("r")!} cual={f.calculadora} />}
       {s("informe") && <Bloque s={s("informe")!} />}
-      <section><h2>Fichas relacionadas</h2>{f.necesita.length > 0 && <><p className="rotulo">Fichas previas</p><div className="fila" style={{ margin: "8px 0 16px" }}>{f.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div><p style={{ marginBottom: 16 }}><VerCamino id={id} rotulo="Camino hasta esta ficha" /></p></>}{despues.length > 0 && <><p className="rotulo">Fichas siguientes</p><div className="fila" style={{ marginTop: 8 }}>{despues.map((x) => <Boton key={x.id} onClick={() => ve(`/ficha/${x.id}`)}>{x.titulo}</Boton>)}</div></>}</section>
+      <section><h2>Fichas relacionadas</h2>{f.necesita.length > 0 && <><p className="rotulo">Fichas previas</p><div className="fila" style={{ margin: "8px 0 16px" }}>{f.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div><p style={{ marginBottom: 16 }}><VerCamino id={id} rotulo="Camino hasta esta ficha" /></p></>}{despues.length > 0 && <><p className="rotulo">Fichas siguientes</p><div className="fila" style={{ marginTop: 8 }}>{despues.map((x) => <Boton key={x.id} onClick={() => ve(`/ficha/${x.id}`)}>{x.titulo}</Boton>)}</div></>}{guiasDe(id).length > 0 && <><p className="rotulo" style={{ marginTop: 16 }}>Guías de trabajo</p><div className="fila" style={{ marginTop: 8 }}>{guiasDe(id).map((g) => <Boton key={g.id} onClick={() => ve(`/guia/${g.id}${g.paso ? `/${g.paso}` : ""}`)}>{g.titulo}{g.paso ? `, paso ${g.paso}` : ""}</Boton>)}</div></>}</section>
       {s("lecturas") && <Bloque s={s("lecturas")!} />}
       {historias.filter((h) => h.fichas.includes(id)).map((h) => <section key={h.id}><h2>Historia, {h.cuando}</h2><p className="aviso">{h.linea}</p><Boton style={{ marginTop: 12 }} onClick={() => ve(`/historia/${h.id}`)}>{h.titulo}</Boton></section>)}
       {dinamicas.filter((d) => d.fichas.includes(id)).map((d) => <section key={d.id}><h2>Laboratorio</h2><p className="aviso">{d.linea}</p><Boton style={{ marginTop: 12 }} onClick={() => ve(`/laboratorio/${d.id}`)}>{d.titulo}</Boton></section>)}

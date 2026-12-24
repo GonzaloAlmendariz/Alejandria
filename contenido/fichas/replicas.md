@@ -169,7 +169,7 @@ $$\sqrt{\n{1}{\tfrac34}\cdot\n{2}{0.0101}}=\n{3}{0.087}$$
 3 arriba | 8.7 puntos de error estándar
 :::
 
-La fórmula por linealización, del capítulo 17, da 0.085. Con cien alumnos independientes habría dado 0.049.
+La fórmula por [[delta|linealización]] da 0.085. Con cien alumnos independientes habría dado 0.049.
 
 :::nota Bases con pesos replicados
 No necesitas saber estratos ni UPM. ERCE 2019, por ejemplo, entrega 100 pesos con la variante de Fay. El manual de la base indica el método y las constantes: úsalos tal como están.

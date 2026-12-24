@@ -40,7 +40,7 @@ lee | cuánto se diferencian los hogares, repartido entre la raíz de cuántos v
 - **"Se lee"** dice la fórmula completa en una frase que se pueda decir en voz alta. Va en la fórmula principal de la ficha.
 - En el teléfono, la fórmula se achica hasta 18 px para verse entera. Si las flechas no caben, pasan a ser números.
 - **Tocar un símbolo muestra su significado,** tomado de los renglones de Notación. Sale en el margen, o abajo si no hay margen. Un símbolo sin renglón no responde.
-- **La barra de partes marca dónde se está.** A la derecha de la línea van Límites, En R y Para el informe. Si una ficha no tiene una de esas secciones, su nombre no aparece.
+- **La barra de partes marca dónde se está.** A la derecha de la línea van Límites, Código en R y Texto para el informe. Si una ficha no tiene una de esas secciones, su nombre no aparece.
 - **Un salto se puede deshacer.** Hasta dos pantallas, la página se desplaza. Más lejos cambia de una vez y el título de llegada se dibuja. Durante medio minuto, un botón ofrece volver al mismo renglón.
 
 ## Bocetos

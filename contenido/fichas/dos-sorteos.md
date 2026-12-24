@@ -75,7 +75,7 @@ Aquí $S_1^2$, $S_0^2$ y $S_\tau^2$ son de la población entera.
 **El plan.** Los dos sorteos actúan a la vez, y juntos complican la cuenta. Se separan: primero se deja fija la muestra y solo actúa el sorteo del programa, y después se promedia sobre las muestras. La varianza también se parte así, y al sumar las dos partes un término se cancela.
 
 ### 1. Muestra fija
-Una vez que sabes quiénes entraron, solo queda el segundo sorteo. Es el teorema de la ficha anterior, con el estudio en el papel de la población. **Queda probado (a).** Aunque la muestra sea de voluntarios, estimas un efecto causal: el que tuvo en ellos.
+Una vez que sabes quiénes entraron, solo queda el segundo sorteo. Es el teorema de la [[sorteo|asignación por sorteo]], con el estudio en el papel de la población. **Queda probado (a).** Aunque la muestra sea de voluntarios, estimas un efecto causal: el que tuvo en ellos.
 :::usa sorteo
 La diferencia de medias es insesgada para quienes entraron al sorteo.
 :::
