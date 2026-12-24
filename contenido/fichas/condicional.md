@@ -151,7 +151,7 @@ La sospecha subió de 4 % a 27 %. Alcanza para volver a llamar. No alcanza para 
 ## Problemas
 ### Porcentaje con el otro denominador
 En La Ciudad, 262 hogares gastan menos de 16 soles: 158 viven en el distrito 1, 98 en el 2 y 6 en el 3. Cada distrito tiene 225 hogares. De los que gastan poco, ¿qué porcentaje vive en el distrito 2?
-:::respuesta 37.4 0.2
+:::respuesta 37.4 0.2 %
 Correcto: 98 de 262.
 :::
 :::si 43.6
@@ -172,7 +172,7 @@ $$\frac{\n{1}{98}}{\n{2}{262}}\approx0.374$$
 :::
 ### Jóvenes entre quienes contestan
 Los jóvenes son el 40 % de la población. Contesta el 20 % de los jóvenes y el 50 % de los demás. De las respuestas que recibes, ¿qué porcentaje es de jóvenes?
-:::respuesta 21.05 0.4
+:::respuesta 21.05 0.4 %
 Correcto. Son el 40 % de la población y apenas el 21 % de tus datos. Por eso se pondera.
 :::
 :::si 40
@@ -197,7 +197,7 @@ $$\frac{\n{1}{8}}{\n{2}{8+30}}\approx0.21$$
 :::
 ### Segunda alerta
 Vuelve a las mil encuestas del ejemplo. Una segunda revisión tiene las mismas tasas y, dentro de las malas y dentro de las buenas, no depende de la primera. También marca la encuesta. ¿Cuál es ahora la probabilidad de que sea mala, en porcentaje?
-:::respuesta 77.1 0.4
+:::respuesta 77.1 0.4 %
 Correcto, siempre que no dependan una de la otra. Si las dos miran la duración, la segunda casi repite a la primera.
 :::
 :::si 27.3

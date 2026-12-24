@@ -13,6 +13,7 @@ import { Calculadora } from "./Calculadora";
 import { Estudiar } from "./Estudiar";
 import { Notas } from "./Notas";
 import { useReparto } from "./reparto";
+import { grupoDe, MismoCaso } from "./MismoCaso";
 import { nombre, UnaSeccion } from "./Secciones";
 
 /** El texto para el informe, sin las notas a mano. */
@@ -40,6 +41,7 @@ export function Ficha({ id }: { id: string }) {
   if (!f) return <div className="banda"><div className="ancho">{migas}<h1>{base.titulo}</h1><Espera>Abriendo la ficha.</Espera></div></div>;
   const s = (t: string) => f.secciones.find((x) => x.tipo === t), teoria = f.secciones.filter((x) => TEORIA.includes(x.tipo)), veces = eventos.filter((e) => e.tipo === "respuesta" && e.ficha === id).length;
   const modos = <div className="fila modo" role="group" aria-label="Modo"><Boton aria-pressed={modo === "consultar"} onClick={() => ponModo("consultar")}>Consultar</Boton><Boton aria-pressed={modo === "estudiar"} onClick={() => ponModo("estudiar")}>Estudiar</Boton></div>;
+  const grupo = grupoDe(id);
   if (modo === "estudiar") return <Estudiar f={f} modos={modos} migas={migas} />;
   return <article data-ficha={id} data-por-partes="" ref={hoja}>
     <Entrada f={f}>
@@ -57,6 +59,7 @@ export function Ficha({ id }: { id: string }) {
     <nav className="salta" aria-label="Partes de la ficha"><div className="fila">{f.secciones.filter((x) => ATAJOS[x.tipo]).map((x) => <Boton key={x.tipo} className="chico" onClick={() => baja(`s-${x.tipo}`)}>{ATAJOS[x.tipo]}</Boton>)}<Boton className="chico" onClick={() => baja("s-uso")}>Uso</Boton></div></nav>
     {teoria.map((x, i) => <UnaSeccion key={i} s={x} f={f} />)}
     {s("problemas") && <UnaSeccion s={s("problemas")!} f={f} />}
+    {grupo && <MismoCaso key={grupo.id} g={grupo} id={id} />}
     {veces > 0 && <SeccionSiguiente key={id} id={id} />}
     <div className="banda" id="s-uso"><div className="ancho cuatro">
       {s("novale") && <Bloque s={s("novale")!} />}

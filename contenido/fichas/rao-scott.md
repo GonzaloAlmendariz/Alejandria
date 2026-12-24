@@ -175,7 +175,7 @@ Hay varias comparaciones a la vez, cada una con su divisor. La versión de prime
 ## Problemas
 ### Porcentaje de falsas alarmas
 Comparas escuelas rurales y urbanas con la chi cuadrado común, y el divisor correcto es 4. ¿Qué porcentaje de las veces verás una diferencia que no existe?
-:::respuesta 32.7 0.6
+:::respuesta 32.7 0.6 %
 Correcto: una de cada tres.
 :::
 :::si 5

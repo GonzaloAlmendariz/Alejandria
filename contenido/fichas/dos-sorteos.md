@@ -141,7 +141,7 @@ Es la casilla de abajo a la izquierda. El efecto es causal, para esa gente.
 :::
 ### Efecto con otra composición
 En el estudio, el 80 % vive en la ciudad y el efecto es de 5 puntos allí y de 1 en el campo. En el país, el 50 % vive en la ciudad. Si dentro de cada zona el efecto fuera el mismo, ¿cuánto sería en el país?
-:::respuesta 3
+:::respuesta 3 puntos
 Correcto: 0.5 × 5 + 0.5 × 1.
 :::
 :::si 4.2

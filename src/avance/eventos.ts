@@ -1,6 +1,6 @@
 /** El avance es una lista de hechos que solo crece. Todo lo demás se calcula a partir de ella. */
 export type Datos =
-  | { tipo: "respuesta"; ficha: string; ejercicio: string; semilla?: number; bien: boolean; ayuda: boolean; clase: Clase }
+  | { tipo: "respuesta"; ficha: string; ejercicio: string; semilla?: number; bien: boolean; ayuda: boolean; clase: Clase; /** El error previsto que se reconoció: su número en la ficha, o su nombre en un ejercicio con números que cambian. */ error?: string }
   | { tipo: "abrio"; ficha: string }
   | { tipo: "nota"; ficha: string; clase: "duda" | "ejemplo" | "correccion" | "explicacion"; texto: string }
   | { tipo: "anula"; de: string }
@@ -116,3 +116,9 @@ export function conocidas(eventos: Evento[]) {
   for (const e of eventos) if (e.tipo === "ajuste" && e.clave.startsWith("conocida:")) { const k = e.clave.slice(9); if (e.valor) m.set(k, e.t); else m.delete(k); }
   return m;
 }
+/** Prefijo del ajuste que saca una búsqueda de la lista de Ajustes. */
+export const FUERA = "busqueda-fuera:";
+export const quitadas = (eventos: Evento[]) => {
+  const m = new Map(eventos.flatMap((e) => (e.tipo === "ajuste" && e.clave.startsWith(FUERA) ? [[e.clave.slice(FUERA.length), e.valor] as const] : [])));
+  return new Set([...m].filter(([, v]) => v).map(([k]) => k));
+};
