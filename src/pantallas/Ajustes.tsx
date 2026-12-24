@@ -4,7 +4,7 @@ import { asignadas, FUERA, quitadas } from "../avance/eventos";
 import { cuando, estadoDe, registros, type Estado } from "../avance/estado";
 import { notasEnTexto, tablaDeRespuestas } from "../avance/salidas";
 import { llano } from "../buscador/buscar";
-import { sinResultado } from "../buscador/Buscador";
+import { sinResultado } from "../buscador/filas";
 import { edicionLohr, fichas, porId } from "../catalogo";
 import { Boton, ve } from "../comun/piezas";
 import { EnLaMac, saca, sacaCopia, SinInternet, useIpad } from "./Ipad";
