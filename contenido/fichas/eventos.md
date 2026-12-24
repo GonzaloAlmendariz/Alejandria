@@ -139,8 +139,11 @@ Cada brecha tiene error estándar de 1.5, con encuestas independientes en cada p
 :::respuesta 2.121 0.01
 Correcto.
 :::
-:::si 1.5
+:::si 1.5 resta
 La referencia también tiene error.
+:::
+:::pista
+El valor de cada año se mide contra el período de referencia. ¿Cuántas brechas entran en la cuenta?
 :::
 :::pista
 $\sqrt{2\cdot1.5^2}$.
@@ -153,7 +156,7 @@ Con los mismos números, promedias $\hat\theta_0,\hat\theta_1$ y $\hat\theta_2$.
 :::respuesta 1.732 0.01
 Correcto. No baja como $1/\sqrt3$, porque los tres comparten la referencia.
 :::
-:::si 1.225
+:::si 1.225 vecinos
 Los trataste como independientes.
 :::
 :::pista

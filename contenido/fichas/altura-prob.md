@@ -130,6 +130,9 @@ Esa es la altura. Falta el ancho.
 Se divide entre el ancho total, que es 20, no 40.
 :::
 :::pista
+La probabilidad es un área. ¿Cuánto mide de ancho el tramo que va de 36 al final?
+:::
+:::pista
 $4\cdot0.05$.
 :::
 :::solución

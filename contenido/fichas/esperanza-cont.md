@@ -96,11 +96,14 @@ El bus pasa cada 15 minutos y llegas en un momento cualquiera. ¿Cuál es la des
 :::respuesta 4.33 0.02
 Correcto.
 :::
-:::si 18.75
+:::si 18.75 sin-raiz
 Esa es la varianza.
 :::
 :::si 7.5
 Ese es el promedio.
+:::
+:::pista
+La espera es uniforme entre 0 y lo que tarda en pasar el siguiente bus. ¿Cuál es la varianza de una uniforme?
 :::
 :::pista
 $15/\sqrt{12}$.

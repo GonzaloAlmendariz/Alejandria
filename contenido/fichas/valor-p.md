@@ -163,7 +163,7 @@ $$\frac{\n{1}{1}+560}{\n{2}{1}+10\,000}\approx0.0561$$
 ### Interpretación de un valor p de 0.03
 La diferencia entre dos grupos sale con p = 0.03. ¿Qué puedes afirmar?
 :::opciones
-- Si no hubiera diferencia real, algo así o más extremo saldría 3 de cada 100 veces :: Correcto. Es una frase sobre los datos, suponiendo que no hay diferencia.
+- Si no hubiera diferencia, algo así o más extremo saldría 3 de cada 100 veces :: Correcto. Es una frase sobre los datos, suponiendo que no hay diferencia.
 - Hay 3 % de probabilidad de que no haya diferencia :: Eso es la condicional al revés. Para decirlo necesitas también qué tan creíble era antes.
 - La diferencia es grande :: El valor p mezcla tamaño y cantidad de casos. Con mucha gente, una diferencia minúscula da un p muy chico.
 :::

@@ -46,7 +46,7 @@ Tu presupuesto da para 400 personas, la mitad con programa. La desviación está
 :::respuesta 5.6 0.03
 Correcto.
 :::
-:::si 2.8
+:::si 2.8 resta
 Dividiste 20 entre la raíz de 400. Esa es la fórmula de un solo promedio, y aquí restas dos.
 :::
 :::si 3.92
@@ -88,7 +88,7 @@ Correcto. Por eso tantos hallazgos por subgrupo no se repiten.
 :::si 4
 Ese es solo el doble de error. Falta que el efecto buscado es la mitad.
 :::
-:::si 8
+:::si 8 raiz-del-tamano
 Los dos factores entran al cuadrado.
 :::
 :::pista

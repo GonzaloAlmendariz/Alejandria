@@ -50,7 +50,7 @@ Con 5 casos, ¿qué parte del error estándar usual obtiene el bootstrap? Respon
 :::respuesta 89.4 0.5 %
 Correcto: falta más del 10 %.
 :::
-:::si 80
+:::si 80 sin-raiz
 Esa es la razón entre varianzas. Falta la raíz.
 :::
 :::pista
@@ -66,7 +66,7 @@ $$\sqrt{\frac{\n{1}{4}}{\n{2}{5}}}\approx0.894$$
 ### Remuestreo de aulas
 Encuestaste a todos los alumnos de 40 aulas elegidas al azar. ¿Cómo haces el bootstrap?
 :::opciones
-- Sorteas 40 aulas con reemplazo y te quedas con todos sus alumnos :: Correcto. Así repites lo que hiciste en campo.
+- Sorteas aulas y te quedas con sus alumnos :: Correcto. Son 40 aulas con reemplazo, con todos sus alumnos. Así repites lo que hiciste en campo.
 - Sorteas alumnos de toda la lista :: Separas las aulas y se pierde el parecido entre compañeros.
 - Sorteas alumnos dentro de cada aula :: Dejas fijas las aulas. Falta lo que cambiaría si te hubieran tocado otras, que suele ser lo más importante.
 :::

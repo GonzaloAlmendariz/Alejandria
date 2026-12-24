@@ -197,7 +197,7 @@ $x=1,2,3$ y los residuos son $1,-2,1$. ¿Cuánto vale el error robusto de la pen
 :::respuesta 0.707 0.003
 Correcto. Con tres casos no es confiable, pero la cuenta es la misma con tres mil.
 :::
-:::si 0.5
+:::si 0.5 sin-raiz
 Falta la raíz.
 :::
 :::pista
@@ -209,7 +209,7 @@ $\sqrt2/2=0.707$.
 ### Programa asignado por aula
 Tu base son 1000 alumnos de 40 aulas, y el programa se asignó por aula. ¿Basta con el error robusto?
 :::opciones
-- No, los alumnos de un aula se parecen y el supuesto 2 falla :: Correcto. Hay que agrupar por aula.
+- No, los alumnos de un aula se parecen :: Correcto. Por eso falla el supuesto 2. Hay que agrupar por aula.
 - Sí, para eso es robusto :: Solo es robusto a dispersiones distintas.
 - Sí, porque son 1000 :: Con 40 asignaciones, lo que cuenta es el número de aulas.
 :::

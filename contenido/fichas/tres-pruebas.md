@@ -85,6 +85,9 @@ Correcto.
 Esa es la de puntaje, con el error de la hipótesis.
 :::
 :::pista
+La prueba de Wald usa la varianza calculada con lo que viste, no con 50 %.
+:::
+:::pista
 $0.0025/(0.45\cdot0.55/100)$.
 :::
 :::solución

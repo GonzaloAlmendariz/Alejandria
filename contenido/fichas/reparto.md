@@ -82,7 +82,7 @@ Empatan, así que tocan 200 y 200.
 ### Reparto para 25 regiones
 Tienes que publicar resultados de cada una de las 25 regiones con precisión parecida. ¿Qué haces?
 :::opciones
-- Un reparto parejo, o casi, y pesos para el total nacional :: Correcto. El error de una región depende de cuántas entrevistas tiene, no de cuánta gente vive ahí.
+- Un reparto parejo, con pesos :: Correcto. Los pesos recuperan el total nacional. El error de una región depende de cuántas entrevistas tiene, no de cuánta gente vive ahí.
 - Proporcional, porque es el más justo :: Lima se llevaría un tercio de la muestra y Madre de Dios, unas pocas entrevistas.
 - Neyman, porque es el óptimo :: Es óptimo para el promedio nacional. No es lo que te pidieron.
 :::

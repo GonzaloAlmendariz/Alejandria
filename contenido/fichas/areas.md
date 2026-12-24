@@ -76,7 +76,7 @@ $$\n{1}{0.5}\cdot44+\n{2}{0.5}\cdot38=41$$
 ### Reclamo de un alcalde
 El alcalde del distrito 2 dice que le bajaste el 50 % a 40 %. ¿Qué respondes?
 :::opciones
-- Que 50 venía de muy pocas entrevistas, con un margen de unos 16 puntos, y que 40 combina eso con el censo :: Correcto. Y muestra las dos cifras.
+- Que el 50 venía de pocas entrevistas :: Correcto. Su margen era de unos 16 puntos, y el 40 lo combina con el censo. Y muestra las dos cifras.
 - Que el modelo es más objetivo :: El modelo también se equivoca. Pesa más aquí porque hay pocos datos.
 - Que se corrige el año que viene :: Si faltan entrevistas en su distrito, se puede pedir más muestra. No hay nada mal calculado.
 :::

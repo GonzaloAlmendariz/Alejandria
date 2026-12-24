@@ -165,7 +165,7 @@ $$\n{1}{30\cdot9}+\n{2}{10\cdot15}=420$$
 2 abajo | hombres jóvenes
 :::
 :::
-### Ecuación redundante
+### Cuarta condición
 Agregas una cuarta condición: que los hombres sean 420. ¿Qué pasa?
 :::opciones
 - Nada, ya se cumplía :: Correcto. Es el total menos las mujeres. No dice nada nuevo.

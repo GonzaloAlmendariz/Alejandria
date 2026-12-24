@@ -67,6 +67,9 @@ Ese es a los 0 años.
 Eso es lo que cambia el efecto con cada año.
 :::
 :::pista
+Junta todos los términos que llevan $x$ y saca $x$ como factor.
+:::
+:::pista
 $3-0.1\cdot40$.
 :::
 :::solución

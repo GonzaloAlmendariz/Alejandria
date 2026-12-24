@@ -158,8 +158,11 @@ Si acepta solo la mitad, el efecto de ofrecer es la mitad del de recibir. La mue
 :::respuesta 4
 Correcto. Aumentar la participación suele costar menos que cuadruplicar la muestra.
 :::
-:::si 2
+:::si 2 raiz-del-tamano
 El efecto baja a la mitad, pero entra al cuadrado.
+:::
+:::pista
+Si el efecto se reduce, el error estándar tiene que reducirse igual. ¿Cuánta gente hace falta para eso?
 :::
 :::pista
 $1/0.5^2$.

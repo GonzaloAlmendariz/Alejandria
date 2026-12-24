@@ -161,6 +161,9 @@ Correcto. Los pesos son iguales: es casi el promedio simple.
 El valor propio es 2.2, y se divide entre 4.
 :::
 :::pista
+Con variables estandarizadas, ¿cuánto suman todos los valores propios?
+:::
+:::pista
 $2.2/4$.
 :::
 :::solución

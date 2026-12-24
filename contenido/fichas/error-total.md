@@ -146,7 +146,7 @@ Veinte encuestadores hacen 60 entrevistas cada uno. La correlación entre las re
 :::respuesta 433 2
 Correcto. Con cuarenta encuestadores de 30, valdrían 642.
 :::
-:::si 1164
+:::si 1164 vecinos
 No basta con descontar un 3 %. Cada respuesta se parece a otras 59.
 :::
 :::pista
@@ -172,6 +172,9 @@ Ese es el de antes, cuando los sesgos se compensaban.
 Los sesgos se suman con su signo, y la varianza se suma al cuadrado.
 :::
 :::pista
+Sin la medición queda un solo sesgo. Combínalo con el error estándar como los dos lados de un triángulo recto.
+:::
+:::pista
 $\sqrt{4^2+1^2}$.
 :::
 :::solución
@@ -190,10 +193,10 @@ La lista de teléfonos no incluye a quienes cambiaron de número este año. ¿Qu
 :::solución
 De cobertura.
 :::
-### Una pregunta doble
+### Ahorro propio y de la familia
 Preguntas "¿usted y su familia ahorran?" y unos contestan por ellos y otros por el hogar. ¿Qué error es?
 :::opciones
-- De medición, por una pregunta que junta dos cosas :: Correcto. Dos personas en la misma situación contestan distinto.
+- De medición :: Correcto. La pregunta junta dos cosas. Dos personas en la misma situación contestan distinto.
 - De ajuste :: Los pesos no pueden saber qué entendió cada quien.
 - De cobertura :: Las personas estaban en la lista.
 :::
