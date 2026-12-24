@@ -35,7 +35,7 @@ export const cuotas: Figura = (c) => {
   const ciudad = ciudad3d(c, "En negro, los hogares entrevistados, 25 en cada distrito."), s = svg(c.raiz, "Promedios de 500 encuestas"), nota = dice(c.raiz);
   boton(fila(c.raiz), "Otra encuesta", () => { sem++; pinta(); }, true);
   const pinta = () => {
-    const r = azar(15), v = [...Array(500)].map(() => media(F[que](r).map((k) => Y[k]))), z = F[que](azar(sem * 23)), W = s.ancho(), H = 170, lo = 14, hi = 27, X = (x: number) => ((x - lo) / (hi - lo)) * W;
+    const r = azar(15), v = [...Array(500)].map(() => media(F[que](r).map((k) => Y[k]))), z = F[que](azar(sem * 23)), W = s.ancho(), H = 154, lo = 14, hi = 27, X = (x: number) => ((x - lo) / (hi - lo)) * W;
     ciudad.pon(z, Y);
     const m5 = media(v);
     s.pon(W, H + 40, baja(40, montana(v, { w: W, h: H, lo, hi, casillas: Math.round(W / 7), minimo: 60 }) + lin([0, H - 28], [W, H - 28]) + real([X(MU), 18], [X(MU), H - 28], 3) + [15, 20, 25].map((x) => txt(X(x), H - 6, x, { a: "middle" })).join(""))

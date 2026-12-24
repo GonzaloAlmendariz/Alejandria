@@ -115,6 +115,7 @@
 .fic>.escena>.figura{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end}
 .fic>.escena>.figura>*{flex:1 1 100%}
 .fic>.escena>.figura>.regla,.fic>.escena>.figura .mandos .regla{flex:1 1 240px;width:auto;max-width:none}
+.fic>.escena>.figura[data-franja]>.regla,.fic>.escena>.figura[data-franja] .mandos .regla{flex:0 0 100%}
 .fic>.escena>.figura>:is(.b,.fila){flex:0 1 auto}
 }
 @media screen and (min-width:1200px){

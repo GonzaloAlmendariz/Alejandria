@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
-import { boton, fila, NOMBRE, type Figura as Hace } from "./kit";
+import { franja } from "./franja";
+import { copia, sePuedeCopiar } from "./copia";
+import { boton, el, fila, NOMBRE, type Figura as Hace } from "./kit";
 
 /** Cada figura vive en el módulo de su capítulo y se carga cuando hace falta. */
 const MODULOS = import.meta.glob<Record<string, Hace>>("./cap*.ts");
@@ -17,10 +19,11 @@ export function monta(raiz: HTMLElement, hace: Hace) {
   const dibujos: (() => void)[] = [], salidas: (() => void)[] = [];
   raiz.innerHTML = "";
   hace({ raiz, dibuja: (f) => { dibujos.push(f); f(); }, alSalir: (f) => salidas.push(f) });
+  const fija = franja(raiz);
   let ancho = raiz.clientWidth;
-  const mira = new ResizeObserver(() => { if (Math.abs(raiz.clientWidth - ancho) > 1) { ancho = raiz.clientWidth; dibujos.forEach((f) => f()); } });
+  const mira = new ResizeObserver(() => { if (Math.abs(raiz.clientWidth - ancho) > 1) { ancho = raiz.clientWidth; dibujos.forEach((f) => f()); fija.mide(); } });
   mira.observe(raiz);
-  return () => { mira.disconnect(); salidas.forEach((f) => f()); raiz.innerHTML = ""; };
+  return () => { mira.disconnect(); fija.quita(); salidas.forEach((f) => f()); raiz.innerHTML = ""; };
 }
 
 export function Figura({ nombre, cap }: { nombre: string; cap: number }) {
@@ -33,7 +36,16 @@ export function Figura({ nombre, cap }: { nombre: string; cap: number }) {
       if (!hace) throw new Error(`No existe la figura ${nombre} del capítulo ${cap}`);
       quita = monta(raiz, hace);
       // Los recorridos ya tienen "Volver a empezar".
-      if (!esRecorrido(nombre) && raiz.querySelector("input,[data-asa],.b:not(.dos)")) boton(fila(raiz), NOMBRE.reinicia, () => { quita(); pone(hace); raiz.querySelector<HTMLElement>(":scope>.fila:last-child>.b")?.focus({ preventScroll: true }); }).classList.add("chico");
+      if (esRecorrido(nombre)) return;
+      const cambia = raiz.querySelector("input,[data-asa],.b:not(.dos)"), copiable = sePuedeCopiar(raiz);
+      if (!cambia && !copiable) return;
+      const f = fila(raiz);
+      f.classList.add("acciones");
+      if (cambia) boton(f, NOMBRE.reinicia, () => { quita(); pone(hace); raiz.querySelector<HTMLElement>(":scope>.acciones>.b")?.focus({ preventScroll: true }); }).classList.add("chico");
+      if (!copiable) return;
+      boton(f, NOMBRE.copia, () => { dicho.textContent = "Copiando."; copia(raiz).then((t) => { dicho.textContent = t; }, () => { dicho.textContent = "No se pudo copiar."; }); }).classList.add("chico");
+      const dicho = el("span", "menor", "", f);
+      dicho.setAttribute("aria-live", "polite");
     };
     if (esRecorrido(nombre)) { const ya = porPasos.get(nombre); if (ya) pone(ya); else void traeRecorrido(nombre).then(pone); }
     else { const ya = cargados.get(cap); if (ya) pone(ya[camel(nombre)]); else void traeFiguras(cap).then((m) => m && pone(m[camel(nombre)])); }
