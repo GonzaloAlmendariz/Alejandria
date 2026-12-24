@@ -1,4 +1,31 @@
-/* Repaso: mapa de avance. */
+/* Repaso: la sesión, los plazos, las fechas y el mapa de avance. */
+.rep-cuenta{display:flex;align-items:center;gap:16px;margin:24px 0;min-height:var(--toque)}
+.rep-cuenta>div{display:flex;gap:4px}.rep-cuenta i{width:32px;height:8px;border:var(--filete) solid var(--linea-control)}.rep-cuenta i.ya{background:var(--tinta);border-color:var(--tinta)}
+.rep-cuenta .menor,.rep-cuenta .b{white-space:nowrap}.rep-cuenta .b{margin-left:auto}
+.rep-turno{border-top:var(--filete) solid var(--tinta);padding-top:32px;min-height:420px;animation:rep-entra var(--m-estado) var(--curva-entra)}
+@keyframes rep-entra{from{opacity:0;transform:translateX(16px)}}
+.rep-problema,.rep-resultado{max-width:var(--columna);scroll-margin-top:96px}.rep-problema:focus{outline:none}.rep-problema h3{margin-bottom:12px}
+.rep-problema .opciones .b:disabled{opacity:1;cursor:default}
+.rep-seguridad{margin-top:24px}.rep-seguridad .fila{margin-top:8px}
+.rep-resultado{margin-top:32px;padding-top:24px;border-top:var(--filete) solid var(--tinta);animation:rep-entra var(--m-estado) var(--curva-entra)}
+.rep-resultado h3{margin-bottom:8px}.rep-origen{margin-top:24px}.rep-origen a{color:inherit;text-underline-offset:3px}
+.rep-resultado>.fila{position:sticky;bottom:0;z-index:2;background:var(--papel);margin-top:16px;padding:12px 0}
+.rep-plazos{display:flex;margin:16px 0 24px;max-width:var(--columna);padding-left:2px}
+.rep-plazos span{flex:1;height:44px;display:grid;place-items:center;border:var(--filete) solid var(--linea-control);margin-left:-2px;font:var(--t-nota);font-weight:500;position:relative}
+.rep-plazos .es{background:var(--tinta);border-color:var(--tinta);color:var(--papel);z-index:1;animation:rep-marca var(--m-estado) var(--curva-cambia)}
+@keyframes rep-marca{from{background:var(--papel);color:var(--tinta)}}
+.rep-plazos .era::after{content:"";position:absolute;inset:auto 0 -10px;height:4px;background:var(--linea-control)}
+.rep-cierre{margin-top:24px}.rep-cierre>.leer:focus{outline:none}.rep-cierre>.fila{margin-top:24px}
+.rep-cierre .lista>li{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:16px;align-items:center}
+.rep-fechas{margin-top:48px}.rep-fechas>div{border-top:var(--filete) solid var(--tinta);margin-top:24px}
+.rep-fechas details{border-bottom:1px solid var(--linea)}.rep-fechas summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;cursor:pointer;font:var(--t-lectura);list-style:none}
+.rep-fechas summary::-webkit-details-marker{display:none}.rep-fechas summary b{font-weight:500}
+.rep-fechas summary span::after{content:"";display:inline-block;width:8px;height:8px;margin:0 4px 4px 16px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.rep-fechas details[open] summary span::after{transform:rotate(225deg);margin-bottom:0}
+.rep-fechas ul{padding:0 0 16px;list-style:none}.rep-fechas li{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.rep-fechas li a{color:inherit;text-decoration:none;font:var(--t-control);padding:10px 0;flex:1}.rep-fechas li:hover{background:var(--papel-2)}.rep-fechas li .menor{white-space:nowrap}
+@media screen and (min-width:1000px){.rep-turno{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;align-items:start}.rep-resultado{margin-top:0;padding-top:0;border-top:0}}
+@media (max-width:860px){.rep-seguridad,.rep-resultado>.fila{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:2;background:var(--papel);padding:12px 0}}
+@media (max-width:640px){.rep-cuenta{gap:12px}.rep-cuenta>div{flex:1}.rep-cuenta i{flex:1;max-width:28px;width:auto}.rep-cuenta .b{padding-inline:12px}.rep-seguridad .b{flex:1 1 40%}.rep-cierre .lista>li{grid-template-columns:minmax(0,1fr) auto}}
+@media print{.rep-seguridad,.rep-resultado>.fila{position:static}}
 .mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px 40px;margin-top:24px}
 .mapa>div>a{color:inherit;text-decoration:none;font:var(--t-control);display:block;padding:4px 0}
 .mapa>div>div{display:flex;flex-wrap:wrap;gap:4px}
