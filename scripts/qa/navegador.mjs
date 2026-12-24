@@ -68,8 +68,8 @@ async function mueve(p) {
   for (const f of await p.$$("[data-figura]")) {
     const nombre = await f.getAttribute("data-figura");
     await p.waitForFunction((e) => e.childElementCount > 0, f).catch(() => falla(p.donde, `la figura ${nombre} no se dibujó`));
-    // Lo que se ve y el valor de cada mando. Los identificadores cambian cada vez que la figura se monta.
-    const foto = () => f.evaluate((e) => e.innerHTML.replace(/[a-z]+-\d+/g, "") + [...e.querySelectorAll("input")].map((i) => i.value)), antes = await foto();
+    // Lo que se ve y el valor de cada mando. Los identificadores cambian cada vez que la figura se monta, y un mando queda fijo según lo que se haya bajado.
+    const foto = () => f.evaluate((e) => e.innerHTML.replace(/[a-z]+-\d+| fija/g, "") + [...e.querySelectorAll("input")].map((i) => i.value)), antes = await foto();
     for (const m of await f.$$("input[type=range]")) for (const k of ["min", "max", "medio"]) await m.evaluate((e, k) => { e.value = k === "medio" ? (Number(e.min) + Number(e.max)) / 2 : e[k]; e.dispatchEvent(new Event("input", { bubbles: true })); }, k);
     const n = await f.$$eval("button", (l) => l.length);
     for (let i = 0; i < n; i++) await f.evaluate((e, i) => e.querySelectorAll("button")[i]?.click(), i);
@@ -90,11 +90,12 @@ async function mueve(p) {
       for (const i of e.querySelectorAll("input[type=range]")) { const antes = i.value; for (const v of [i.min, i.max, antes]) { i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); mira(`con ${i.closest(".regla")?.querySelector("span").textContent} en ${v}`); } }
       mira("al abrir");
       return [...r];
-    }, nombre === "inversa"); // Cerca de no tener inversa, las flechas crecen sin límite: eso es lo que muestra.
+    }, ["inversa", "producto"].includes(nombre)); // Al combinar matrices, las flechas crecen sin límite: eso es lo que muestran.
     mal.slice(0, 4).forEach((x) => falla(p.donde, `figura ${nombre}, ${x}`));
     if (await f.evaluate((e) => [...e.querySelectorAll("[aria-live]")].some((x) => x.textContent === "No se pudo copiar."))) falla(p.donde, `la figura ${nombre} no se pudo copiar`);
     const vuelve = await f.evaluate((e) => { const b = [...e.querySelectorAll("button")].find((x) => x.textContent === "Reiniciar la figura"); b?.click(); return Boolean(b); });
-    if (vuelve && (await foto()) !== antes) falla(p.donde, `la figura ${nombre} no vuelve a su estado inicial al reiniciarla`);
+    const luego = vuelve ? await foto() : antes;
+    if (luego !== antes) { let i = 0; while (luego[i] === antes[i]) i++; falla(p.donde, `la figura ${nombre} no vuelve a su estado inicial al reiniciarla: "${antes.slice(i - 30, i + 30)}" y después "${luego.slice(i - 30, i + 30)}"`); }
   }
 }
 

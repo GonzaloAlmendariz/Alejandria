@@ -25,11 +25,12 @@ export const baraja: Figura = (c) => {
     if (vistas.length >= 70) vistas = [];
     const de = ahora ?? SI, a = TODAS[Math.floor(r() * 70)];
     ahora = a;
-    para = anima(vistas.length < 3 ? FIGURA : CAMBIO, (u) => {
+    const viaja = (u: number) => {
       if (u < 1) return pinta(1, de, u);
       vistas.push(dif(a));
       para = anima(CAMBIO, (v) => pinta(v));
-    });
+    };
+    para = vistas.length < 3 ? anima(FIGURA, viaja) : anima(CAMBIO, viaja);
   }, true);
   boton(f, "Ver las 70", () => { para(); ahora = null; vistas = TODAS.map(dif); pinta(); });
   mando(c.raiz, { rotulo: "Gasto del quinto hogar", min: 11, max: 20, paso: 1, valor: 15, alMover: (v) => { para(); y15 = v; ahora = null; if (vistas.length) vistas = TODAS.map(dif); pinta(); } });

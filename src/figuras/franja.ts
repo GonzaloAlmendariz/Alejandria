@@ -31,5 +31,8 @@ export function franja(raiz: HTMLElement) {
   raiz.addEventListener("pointerdown", usa);
   raiz.addEventListener("keydown", usa);
   mide();
-  return { mide, quita() { mira?.disconnect(); raiz.removeEventListener("click", rehecho); raiz.removeEventListener("pointerdown", usa); raiz.removeEventListener("keydown", usa); delete raiz.dataset.franja; } };
+  // Con las letras puestas, el texto puede ocupar otro alto.
+  let fuera = false;
+  if (document.fonts.status !== "loaded") void document.fonts.ready.then(() => { if (!fuera) mide(); });
+  return { mide, quita() { fuera = true; mira?.disconnect(); raiz.removeEventListener("click", rehecho); raiz.removeEventListener("pointerdown", usa); raiz.removeEventListener("keydown", usa); delete raiz.dataset.franja; } };
 }
