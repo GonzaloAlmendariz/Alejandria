@@ -16,3 +16,10 @@ body:has(.consulta){padding-bottom:0}
 .corregida dd{margin:0;font:400 17px/26px var(--lectura)}
 .fic:not(.sola)>.txt>.corregida{grid-row:2;margin-bottom:28px}
 @media print{.corregida{display:none}}
+/* Camino de la consulta (src/pantallas/Camino.tsx). */
+.camino-consulta{border-bottom:1px solid var(--linea);padding:0 var(--borde)}
+.camino-consulta .fila{flex-wrap:nowrap;gap:0 24px;max-width:var(--ancho);margin:0 auto;overflow-x:auto;position:relative}
+.camino-consulta :is(.b.dos.chico,span){flex:none;white-space:nowrap;background:none;border:0;padding:10px 0;min-height:44px;font:500 14px/24px var(--interfaz)}
+.camino-consulta .b.dos.chico{color:var(--tinta-2)}.camino-consulta .b.dos.chico:hover{color:var(--tinta)}
+.camino-consulta span{box-shadow:inset 0 -4px 0 var(--tinta)}
+@media print{.camino-consulta{display:none}}

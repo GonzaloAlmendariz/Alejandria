@@ -297,6 +297,13 @@ try {
     await s.getByText("Quitar").click(); await s.locator(".dice").waitFor({ state: "detached" }); await s.getByText("Deshacer").click(); await s.locator(".dice").waitFor();
     await l.getByText("Ver el paso").click(); await p.waitForTimeout(900); const y = (await s.boundingBox()).y; assert(y > 0 && y < 500, `el paso quedó en ${y}`);
   });
+  await paso("el camino de la consulta vuelve al punto donde se dejó cada ficha y empieza de cero desde el buscador", async () => {
+    await va("/indice"); const ir = async (x) => { await p.evaluate((x) => { location.hash = `/ficha/${x}`; }, x); await p.locator(`[data-ficha=${x}]`).waitFor(); }, c = p.locator(".camino-consulta"), dice = async () => (await c.innerText()).split(/\n+/).filter(Boolean).join(", ");
+    await ir("deff"); assert.equal(await c.count(), 0); await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(200); await ir("icc"); await ir("varianzas"); assert.equal(await dice(), "Efecto de diseño, Correlación intraclase, Cuatro varianzas");
+    await c.getByText("Efecto de diseño").click(); await p.locator("[data-ficha=deff]").waitFor(); await p.waitForTimeout(500); const y = await p.evaluate(() => scrollY); assert(Math.abs(y - 1500) < 60, `volvió a ${y}`); assert.equal(await dice(), "Efecto de diseño, Correlación intraclase, Cuatro varianzas");
+    await p.reload(); await p.locator("[data-ficha=deff]").waitFor(); await p.evaluate(() => scrollTo(0, 0)); await c.getByText("Cuatro varianzas").click(); await p.locator("[data-ficha=varianzas]").waitFor(); await p.goBack(); await p.locator("[data-ficha=icc]").waitFor(); await ir("fpc"); assert.equal(await dice(), "Efecto de diseño, Correlación intraclase, Corrección por población finita");
+    await p.keyboard.press("Control+k"); await p.locator(".buscador input").fill("poder"); await p.locator("#hall button").first().waitFor(); await p.waitForTimeout(300); await p.keyboard.press("Enter"); await p.locator("[data-ficha]:not([data-ficha=fpc])").waitFor(); assert.equal(await c.count(), 0);
+  });
   await paso("la prueba de entrada se conserva, dice su alcance y el teclado sigue en la pregunta", async () => {
     await va("/capitulo/7"); await p.locator("#entrada .opciones button").first().focus(); await p.keyboard.press("Enter"); await p.locator("#entrada .dicho").waitFor();
     assert(await p.evaluate(() => document.activeElement.className === "dicho"), "el foco no pasó a la explicación");
