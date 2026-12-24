@@ -140,7 +140,7 @@ Los pesos son 0.6 y 0.4. En el año 5 los donantes valen 50 y 40, y la región, 
 :::respuesta 6
 Correcto.
 :::
-:::si 7
+:::si 7 sin-pesos
 Usaste el promedio simple de los donantes.
 :::
 :::pista
@@ -186,7 +186,7 @@ $\sqrt{4\cdot1.25}=\sqrt5=2.24$.
 ### Región fuera del rango de los donantes
 Tu región siempre fue más rica que cualquier donante. ¿Puede el control sintético copiarla?
 :::opciones
-- No, un promedio con pesos positivos queda entre los donantes :: Correcto. Se puede intentar con los cambios, en vez de los niveles, y decirlo.
+- No, queda entre los donantes :: Correcto. Los pesos son positivos. Se puede intentar con los cambios, en vez de los niveles, y decirlo.
 - Sí, con pesos grandes :: Los pesos suman 1.
 - Sí, con más años previos :: Más años no agregan donantes más ricos.
 :::

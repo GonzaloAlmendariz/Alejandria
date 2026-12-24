@@ -45,7 +45,7 @@ De 300 encuestados, 120 son jóvenes y 90 usan el servicio. Si no hubiera relaci
 :::respuesta 36
 Correcto: 120 × 90/300.
 :::
-:::si 45
+:::si 45 sin-pesos
 Repartiste los 90 por mitades. Los jóvenes son el 40 %, no el 50.
 :::
 :::pista

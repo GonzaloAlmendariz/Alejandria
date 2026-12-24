@@ -67,6 +67,9 @@ Falta la raíz.
 Usaste solo la razón de costos. Falta el parecido.
 :::
 :::pista
+Influyen dos cosas: cuánto cuesta llegar frente a entrevistar, y cuánto difieren los vecinos frente a cuánto se parecen.
+:::
+:::pista
 $180/20=9$ y $(1-0.1)/0.1=9$.
 :::
 :::solución

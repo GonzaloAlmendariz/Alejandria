@@ -58,10 +58,10 @@ De 60 colegios del mismo tamaño sorteas 6 y encuestas a todos sus alumnos. La v
 :::respuesta 3.674 0.02
 Correcto.
 :::
-:::si 3.873
+:::si 3.873 finita
 Falta la corrección por población finita: visitaste 6 de 60.
 :::
-:::si 13.5
+:::si 13.5 sin-raiz
 Falta la raíz.
 :::
 :::pista

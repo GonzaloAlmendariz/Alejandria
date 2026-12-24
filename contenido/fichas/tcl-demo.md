@@ -93,6 +93,9 @@ Correcto. Va con la raíz.
 Hay $\sqrt n$ en el denominador.
 :::
 :::pista
+La cota tiene $\sqrt n$ en el denominador.
+:::
+:::pista
 $\sqrt{400/100}$.
 :::
 :::solución
@@ -105,6 +108,9 @@ Correcto. Con 0.5 sería 1: por eso las proporciones extremas necesitan muestras
 :::
 :::si 0.82
 Falta dividir entre la raíz de $p(1-p)$.
+:::
+:::pista
+Haz primero el numerador y después la raíz del denominador.
 :::
 :::pista
 $0.82/0.3$.

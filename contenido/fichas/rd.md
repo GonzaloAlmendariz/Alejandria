@@ -157,7 +157,7 @@ Con dos rectas y casos repartidos por igual, reduces la ventana a la mitad. ¿Po
 :::respuesta 1.414 0.01
 Correcto. Quedan la mitad de los casos.
 :::
-:::si 2
+:::si 2 sin-raiz
 Ese es el factor de la varianza.
 :::
 :::pista

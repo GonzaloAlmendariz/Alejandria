@@ -156,7 +156,7 @@ Correcto.
 :::si 6
 Esa es la desviación entre colegios. Falta dividir entre $\sqrt3$.
 :::
-:::si 2.828
+:::si 2.828 n-menos-1
 Dividiste entre $c$ y no entre $c-1$.
 :::
 :::pista
@@ -174,7 +174,7 @@ Una encuesta tiene 24 estratos y 2 UPM en cada uno, con 960 entrevistas. ¿Cuán
 :::respuesta 24
 Correcto: 48 UPM menos 24 estratos.
 :::
-:::si 959
+:::si 959 vecinos
 Las entrevistas no cuentan. Cuentan las UPM.
 :::
 :::si 47
@@ -268,3 +268,10 @@ sd(z) / sqrt(5)          # 2.07
 1. Dónde quedó la variación entre alumnos, si no la calculaste.
 1. Por qué declarar el aula en vez del colegio subestima el error.
 1. Hacia qué lado se equivoca cuando el sorteo es sin reemplazo.
+:::modelo Por qué declarar el aula en vez del colegio achica el error.
+Dos aulas de un mismo colegio se parecen. Si se declara el aula, el programa las cuenta como dos datos separados y no ve ese parecido. Trabaja como si hubiera más unidades independientes de las que hay. El error sale corto y el intervalo, demasiado angosto.
+- Lo primero que se sorteó fue el colegio.
+- El parecido entre aulas de un colegio queda fuera.
+- El error sale más chico que el real.
+falta | Creer que un error más chico es una mejora.
+:::

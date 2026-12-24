@@ -168,6 +168,9 @@ Correcto.
 Al revés: la muestra tenía pocos hombres, así que cada uno debe pesar más.
 :::
 :::pista
+La muestra representa menos hombres de los que hay. ¿El peso debe subir o bajar, y en qué proporción?
+:::
+:::pista
 $20\cdot\dfrac{1500}{1200}$.
 :::
 :::solución
@@ -273,3 +276,10 @@ unique(round(weights(rk), 2))             # 8.67 15.98 6.25 11.51
 1. Por qué ningún otro juego de pesos queda más cerca.
 1. Qué parte de tu error se va y cuál se queda.
 1. Una variable que pondrías y otra que no, en tu próxima encuesta.
+:::modelo Qué parte del error se va y cuál se queda.
+Se va la parte que explican las variables con las que se calibró, porque esos totales ya salen exactos. Se queda la parte que esas variables no explican. Si a igual sexo y edad contestan menos quienes desconfían, calibrar por sexo y edad no corrige la confianza.
+- Los totales de las variables usadas salen exactos.
+- El error que queda es el de los residuos.
+- Sirve si la variable va con lo que se mide.
+falta | Decir que la muestra ya es representativa porque coincide con el censo.
+:::

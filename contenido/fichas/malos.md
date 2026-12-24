@@ -189,7 +189,7 @@ $$\frac{\n{1}{0.6\cdot0.3}}{\n{2}{0.6\cdot0.3}}=1$$
 ### Análisis de quienes terminaron
 Un programa de 12 semanas se sorteó. Abandonó el 40 % del grupo tratado y el 10 % del de control. Comparas solo a quienes terminaron. ¿Qué problema hay?
 :::opciones
-- Terminar es consecuencia del programa y, quizá, del resultado :: Correcto. El sorteo ya no protege la comparación.
+- Terminar es consecuencia del programa :: Correcto. Y quizá del resultado. El sorteo ya no protege la comparación.
 - Ninguno, porque hubo sorteo :: Lo hubo al entrar. Los que quedan ya no son una muestra sorteada.
 - Solo se pierde precisión :: Se pierde también la semejanza entre los grupos.
 :::

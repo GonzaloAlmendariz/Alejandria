@@ -165,6 +165,9 @@ No se eleva el error al cuadrado. Se multiplica por la pendiente.
 La pendiente es $2\cdot10$.
 :::
 :::pista
+¿Qué tan rápido crece $\theta^2$ cerca de 10? Esa pendiente agranda el error.
+:::
+:::pista
 $20\cdot0.5$.
 :::
 :::solución
@@ -177,6 +180,9 @@ Correcto. Para el intervalo, conviene calcularlo en logaritmo y después transfo
 :::
 :::si 0.05
 Falta multiplicar por la pendiente, que es $e^{0.20}$.
+:::
+:::pista
+La derivada de $e^x$ es $e^x$. Evalúala en el coeficiente.
 :::
 :::pista
 $1.221\cdot0.05$.
@@ -196,6 +202,9 @@ Falta dividir entre $\bar x$.
 Falta dividir la varianza entre los 10 conglomerados.
 :::
 :::pista
+Primero halla el error estándar del promedio de los residuos. Después pásalo a la escala de la razón.
+:::
+:::pista
 $\sqrt{160/10}/40$.
 :::
 :::solución
@@ -205,7 +214,7 @@ $$\frac{\n{1}{\sqrt{160/10}}}{\n{2}{40}}=\frac4{40}=0.1$$
 2 abajo | personas por conglomerado
 :::
 :::
-### Pendiente igual a cero
+### Error de p(1 − p) en 0.5
 Quieres el error de $\hat p(1-\hat p)$ y $\hat p=0.5$. El método delta da cero. ¿Por qué?
 :::opciones
 - Ahí la pendiente es cero :: Correcto. Es una cima: la recta es plana y no recoge la curvatura. Hace falta la parábola.

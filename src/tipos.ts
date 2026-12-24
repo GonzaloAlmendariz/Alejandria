@@ -1,18 +1,19 @@
 export type Lado = { tipo: "usa" | "casas" | "nota" | "cuenta"; titulo: string; html: string; ficha?: string };
 export type Parte = { titulo: string; html: string; lados: Lado[] };
 export type Problema = {
-  titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string; /** "%", "soles", "puntos"... Se ve dentro del campo. */ unidad?: string }; errores: { valor: number; dice: string; /** Nombre del error en un ejercicio con números que cambian. */ id?: string }[];
+  titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string; /** "%", "soles", "puntos"... Se ve dentro del campo. */ unidad?: string }; errores: { valor: number; dice: string; /** Nombre del error en un ejercicio con números que cambian. */ id?: string; /** Uno de src/ejercicios/familias.mjs. */ familia?: string }[];
   opciones?: { html: string; dice: string }[]; pistas: string[]; solucion: string;
   /** De dónde salen los datos que el enunciado da por sabidos: "p1", "ejemplo"... */
   /** Los datos que el problema da por sabidos. */ datos?: string; contexto?: string[];
 };
 export type TipoSeccion = "idea" | "notacion" | "supuestos" | "teorema" | "demostracion" | "amano" | "ejemplo" | "problemas" | "novale" | "r" | "informe" | "lecturas" | "explica" | "figura";
-export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; previas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string };
+export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; previas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string; /** Con qué comparar la explicación propia. */ modelo?: Modelo };
+export type Modelo = { pregunta: string; html: string; ideas: string[]; falta: string };
 export type Base = {
   id: string; cap: number; completa: boolean; titulo: string; necesita: string[]; mejor: string[]; en: string; simbolos: string[]; alias: string[]; preguntas: string[];
   borrador?: boolean; falta?: string; respuesta: string; respuestaLlana: string; figura?: string; calculadora?: string; ejercicios: string[]; lohr: string[];
 };
-export type Resumen = Base & { escrita: boolean; /** Palabras para buscarla que no son su nombre. */ cotidianas: string[]; clases: number; partes: TipoSeccion[]; problemas: string[] };
+export type Resumen = Base & { escrita: boolean; /** Palabras para buscarla que no son su nombre. */ cotidianas: string[]; clases: number; /** De qué familia es cada error previsto: "agrupados-p1:1.48". */ familias?: Record<string, string>; partes: TipoSeccion[]; problemas: string[] };
 export type Ficha = Base & { formula: string; apuesta: { p: string; o: string[]; x: string } | null; confunde: { con: string; dice: string }[]; secciones: Seccion[] };
 export type Capitulo = {
   n: number; pregunta: string; texto: string; entrada: { ficha: string; p: string; o: string[]; x: string }[];

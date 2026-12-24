@@ -163,8 +163,11 @@ La segunda derivada en la cumbre es $-100$. ¿Cuál es el error estándar?
 :::respuesta 0.1
 Correcto.
 :::
-:::si 0.01
+:::si 0.01 sin-raiz
 Falta la raíz.
+:::
+:::pista
+La curvatura es la segunda derivada con el signo cambiado. ¿Qué relación tiene con la varianza?
 :::
 :::pista
 $1/\sqrt{100}$.
@@ -179,6 +182,9 @@ Correcto. El error es 0.021.
 :::
 :::si 18
 Esa es $np(1-p)$, la de la escala del logit.
+:::
+:::pista
+Primero halla la proporción. La curvatura es la inversa de la varianza de esa proporción.
 :::
 :::pista
 $200/(0.1\cdot0.9)$.
@@ -207,7 +213,7 @@ $$\n{1}{\frac{256}{64}}=4\qquad\frac1{\n{2}{\sqrt4}}=0.5$$
 ### Verosimilitud asimétrica
 Con 1 sí de 20, el intervalo de más y menos 1.96 errores va de $-0.05$ a $0.15$. ¿Qué falló?
 :::opciones
-- El cerro es muy asimétrico y la parábola no se parece :: Correcto. Está pegado al borde. Conviene el intervalo por razón de verosimilitud, o el de Wilson.
+- La parábola no se parece al cerro :: Correcto. El cerro es muy asimétrico. Está pegado al borde. Conviene el intervalo por razón de verosimilitud, o el de Wilson.
 - La cumbre está mal calculada :: Es 0.05, y está bien.
 - El error estándar debería ser cero :: Eso pasaría con 0 de 20, y tampoco sería correcto.
 :::

@@ -19,7 +19,8 @@ La idea, Notación, Definición y supuestos, Teorema, Demostración, Comprobarlo
 Se abren con `:::` y se cierran con `:::`.
 
 - Al lado de un paso: `:::usa id-de-ficha`, `:::casas`, `:::nota Título`, `:::cuenta Título`.
-- En un problema: `:::respuesta valor [tolerancia] [unidad]` (la unidad, como `%`, `soles` o `puntos`, se ve dentro del campo), `:::si valor` para un error previsible, `:::opciones` (la primera es la correcta, `texto :: explicación`), `:::pista` y `:::solución`. En pantalla las opciones cambian de orden: la solución no dice "la primera" ni "la segunda". Si empieza con "La primera.", la app pone en su lugar el texto de la opción correcta.
+- En `## Explica`, `:::modelo Pregunta` da un texto con el que comparar la explicación propia: el párrafo, una línea `- idea` por cada idea que lleva y `falta | ` con la omisión más frecuente. Aparece después de escribir y la app no califica.
+- En un problema: `:::respuesta valor [tolerancia] [unidad]` (la unidad, como `%`, `soles` o `puntos`, se ve dentro del campo), `:::si valor [familia]` para un error previsible (las familias están en `src/ejercicios/familias.mjs` y permiten reconocer el mismo error en fichas distintas), `:::opciones` (la primera es la correcta, `texto :: explicación`), `:::pista` y `:::solución`. En pantalla las opciones cambian de orden: la solución no dice "la primera" ni "la segunda". Si empieza con "La primera.", la app pone en su lugar el texto de la opción correcta.
 - Un problema que se apoya en el ejemplo o en un problema anterior ("con esos números") se anota en `contenido/contexto.yml`, con un texto corto que da solo los datos que faltan o con el lugar de la ficha que se muestra. El Repaso y los problemas mezclados los muestran junto a él.
 - En un capítulo: `:::margen Título`.
 

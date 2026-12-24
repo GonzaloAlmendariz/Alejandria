@@ -142,6 +142,9 @@ Correcto. Otra cosa es si la distancia es un buen instrumento.
 Multiplicaste. Se divide.
 :::
 :::pista
+Los 45 soles los produjo solo la parte que se capacitó por vivir cerca.
+:::
+:::pista
 $45/0.30$.
 :::
 :::solución
@@ -185,7 +188,7 @@ $20/0.4=50$.
 ### Instrumento para el servicio militar
 Quieres el efecto de hacer servicio militar sobre el delito. ¿Qué instrumento es mejor?
 :::opciones
-- Un sorteo por número de documento que decide a quién llaman :: Correcto. Es el que se usó en Argentina. Queda por discutir si ser llamado cambia algo más.
+- Un sorteo que decide a quién llaman :: Correcto. Es el que se usó en Argentina. Queda por discutir si ser llamado cambia algo más.
 - Tener un padre militar :: Cambia la crianza, el barrio y el ingreso. Influye por muchas vías.
 - Haber querido hacer el servicio :: Es justo lo que no se puede comparar.
 :::

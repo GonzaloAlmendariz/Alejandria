@@ -194,6 +194,9 @@ Correcto. En Centro bajaría 0.002. Por eso conviene mover entrevistas.
 Esa es la de Centro.
 :::
 :::pista
+Deriva $1/n$. Lo que se gana depende del tamaño que ya tiene esa zona.
+:::
+:::pista
 $28.44/30^2$.
 :::
 :::solución

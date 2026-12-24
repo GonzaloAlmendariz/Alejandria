@@ -152,7 +152,7 @@ Tres preguntas tienen varianza 1 y covarianza 0.5 entre cada par. ¿Cuánto vale
 :::respuesta 0.75
 Correcto.
 :::
-:::si 0.5
+:::si 0.5 n-menos-1
 Falta el factor $\tfrac k{k-1}$, que es 1.5.
 :::
 :::pista
@@ -185,6 +185,9 @@ Multiplicaste. Para deshacer el ruido se divide.
 :::
 :::si 0.5
 Dividiste entre el producto. Va su raíz.
+:::
+:::pista
+El ruido achica la correlación. Al quitarlo tiene que salir más grande.
 :::
 :::pista
 $0.28/\sqrt{0.56}$.

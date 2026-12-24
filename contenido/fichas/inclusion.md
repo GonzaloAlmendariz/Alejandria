@@ -277,3 +277,10 @@ sapply(1:4, function(i) mean(colSums(una == i))) # 0.5 0.5 0.5 0.5
 1. Por qué las probabilidades de inclusión suman $n$ y no 1.
 1. Dos diseños con las mismas probabilidades y distinto error.
 1. Por qué una lista incompleta no se corrige con pesos.
+:::modelo Por qué las probabilidades de inclusión suman $n$ y no 1.
+Cada probabilidad dice si una casa entra o no, y entran varias a la vez. Al sumarlas se obtiene cuántas casas entran en promedio. Si la muestra siempre tiene $n$ casas, la suma es $n$. Con cuatro casas y dos sorteadas, cada una tiene 1/2, y $4 \times \tfrac{1}{2} = 2$.
+- Entran varias casas a la vez.
+- La suma de las indicadoras es el tamaño de la muestra.
+- La esperanza de cada indicadora es su probabilidad.
+falta | Pensar que las casas compiten por un solo lugar. Las probabilidades suman 1 solo cuando sale una.
+:::

@@ -194,7 +194,7 @@ Para comparar hace falta un distrito que todavía no recibe el programa. Los úl
 ### Supuesto que ya no hace falta
 Usas un método nuevo que evita las comparaciones prohibidas. ¿Qué supuesto ya no necesitas?
 :::opciones
-- Que el efecto sea igual para todos y en todo momento :: Correcto. Las tendencias paralelas y la falta de anticipación siguen haciendo falta.
+- Que el efecto sea constante :: Correcto. Debe ser igual para todos y en todo momento. Las tendencias paralelas y la falta de anticipación siguen haciendo falta.
 - Tendencias paralelas :: La comparación sigue dependiendo de ese supuesto.
 - Que no haya derrames :: Ningún método lo resuelve solo.
 :::
