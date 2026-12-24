@@ -32,7 +32,9 @@ function clave() {
   history.replaceState({ k: nueva }, "");
   return nueva;
 }
-let aqui = clave();
+let aqui = clave(), hash = location.hash;
+// Pedir la pantalla en la que ya se está, por ejemplo "Índice" en el Índice, borra la clave de la parada: se vuelve a poner para no perder el lugar.
+addEventListener("popstate", () => { if (location.hash === hash && !(history.state as { k?: string } | null)?.k) history.replaceState({ k: aqui }, ""); });
 if (vuelta) recuerdos[aqui] = vuelta.recuerdo;
 let meta = recuerdos[aqui]?.y ?? 0;
 const de = (k: string) => (recuerdos[k] ??= {});
@@ -42,7 +44,7 @@ addEventListener("pagehide", guarda);
 document.addEventListener("visibilitychange", () => { if (document.hidden) guarda(); });
 
 /** Se llama justo antes de cambiar de pantalla. */
-export function cambia(antes: number) { de(aqui).y = antes; aqui = clave(); meta = de(aqui).y ?? 0; }
+export function cambia(antes: number) { de(aqui).y = antes; aqui = clave(); hash = location.hash; meta = de(aqui).y ?? 0; }
 
 /** Pone la página donde estaba y la sostiene mientras llegan las figuras, que le cambian el alto. */
 export function ponLugar() {
