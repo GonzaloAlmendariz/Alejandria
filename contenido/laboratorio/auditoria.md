@@ -10,6 +10,9 @@ apuesta:
   max: 100
   rangos:
     - [90, 100, "Ese es el nivel que anuncia la ficha. Vale para cien hogares sorteados uno por uno, y aquí se sortearon cuatro manzanas."]
+segunda:
+  - [[2, 0], "Ahora los vecinos de esa ciudad casi no se parecen."]
+  - [[0, 0], "Ahora los vecinos de esa ciudad se parecen mucho."]
 ---
 Recibes un informe para revisar: "100 hogares, 95 % de confianza". El margen se calculó como si los cien se hubieran sorteado uno por uno. La nota al pie dice que se entrevistó a cuatro manzanas completas, de 25 hogares cada una.
 

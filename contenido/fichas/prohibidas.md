@@ -15,8 +15,8 @@ apuesta:
   o: ["Sí, y sin nada de azar", "No, debe quedar entre 2 y 6", "Solo con muy pocos datos"]
   x: "Una de sus comparaciones resta parte de un efecto que todavía está creciendo."
 confunde:
+  - [panel, "**\"Con efectos fijos de grupo y de año, la regresión da el efecto promedio.\"** Es falso si el programa llega en fechas distintas y su efecto cambia con el tiempo. Los efectos fijos están bien definidos. El problema es que usan como control a quienes ya lo recibieron."]
   - [eventos, "Allí todos empiezan a la vez. Aquí las fechas distintas crean malas comparaciones."]
-  - [panel, "Los efectos fijos de grupo y de año están bien definidos. El problema es lo que comparan con fechas distintas."]
 ---
 ## Notación
 Dos manzanas y tres años. Sin programa, las dos irían 10, 11, 12.
@@ -72,6 +72,8 @@ $$\hat\beta=\n{1}{a}+\n{2}{\frac{c-b}2}$$
 Si el efecto no cambia con el tiempo ni entre grupos, $a=b=c$, y $\hat\beta$ es ese efecto.
 
 ## Demostración
+**El plan.** La regresión da un solo número y no dice qué comparó. Para verlo se calcula el residuo de $D$, que es el peso de cada promedio en la cuenta. Al agrupar esos pesos aparecen dos dobles restas, una permitida y otra prohibida. Después se reemplaza cada promedio por lo que contiene y se ve qué aporta cada una.
+
 ### 1. Residuo de $D$
 Por la ficha de residuos, $\hat\beta=\sum\tilde Dy/\sum\tilde D^2$, donde $\tilde D$ es $D$ sin lo que explican el grupo y el año. Con una tabla completa, eso es
 :::anota
@@ -194,7 +196,7 @@ Para comparar hace falta un distrito que todavía no recibe el programa. Los úl
 ### Supuesto que ya no hace falta
 Usas un método nuevo que evita las comparaciones prohibidas. ¿Qué supuesto ya no necesitas?
 :::opciones
-- Que el efecto sea igual para todos y en todo momento :: Correcto. Las tendencias paralelas y la falta de anticipación siguen haciendo falta.
+- Que el efecto sea constante :: Correcto. Debe ser igual para todos y en todo momento. Las tendencias paralelas y la falta de anticipación siguen haciendo falta.
 - Tendencias paralelas :: La comparación sigue dependiendo de ese supuesto.
 - Que no haya derrames :: Ningún método lo resuelve solo.
 :::

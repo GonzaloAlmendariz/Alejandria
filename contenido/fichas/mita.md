@@ -6,8 +6,8 @@ preguntas: ["¿Se puede usar una frontera como corte?", "¿Qué encontró Dell s
 respuesta: "Una frontera antigua sirve de corte: compara pueblos a cada lado. Como los pueblos vecinos se parecen, el error es mayor."
 figura: mita
 confunde:
+  - [agrupados, "**\"Cien pueblos junto a la frontera son cien datos independientes.\"** Es falso. Los pueblos vecinos se parecen, y el error es mayor que el de la fórmula común. En la otra ficha se sabe quién pertenece a cada grupo. Entre pueblos cercanos no hay un límite claro."]
   - [rd, "Allá la distancia al corte es un puntaje. Aquí es un mapa, con dos dimensiones y vecinos parecidos."]
-  - [agrupados, "Allá se sabe quién pertenece a cada grupo. Entre pueblos cercanos no hay un límite claro."]
 ---
 ## La idea
 Entre 1573 y 1812, ciertas comunidades del sur andino tuvieron que mandar a parte de sus hombres a las minas de Potosí y Huancavelica. Otras, al otro lado de una línea, no. Melissa Dell (2010) comparó hoy a los hogares cerca de esa línea.
@@ -55,7 +55,7 @@ En el mismo caso, la correlación entre vecinos es 0.1. ¿Cuánto vale el error 
 :::respuesta 0.195 0.003
 Correcto. El cociente queda en 1.5.
 :::
-:::si 0.141
+:::si 0.141 vecinos
 Ese es sin tomar en cuenta a los vecinos.
 :::
 :::pista

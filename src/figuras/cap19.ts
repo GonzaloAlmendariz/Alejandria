@@ -32,7 +32,7 @@ export const componentes: Figura = (c) => {
   let ro = 0.5, m = 3, u = 0, para = () => {};
   const r = azar(7), Z = [...Array(110)].map(() => [normal(r), normal(r), normal(r)] as V3);
   elige(c.raiz, [[3, "Las tres"], [2, "Dos componentes"], [1, "Uno solo"]] as const, 3, (v) => { para(); const de = u; m = v; para = anima(FIGURA, (t) => { u = de + ((v === 3 ? 0 : 1) - de) * t; pinta(); }) });
-  const e = espacio3d(c, c.raiz, "Nube de hogares en tres preguntas, con sus componentes.", { vistas: [[NOMBRE.vista, { y: -0.6, p: 0.35 }], ["Desde la primera dirección", { y: 0.785, p: 0.61 }]], centro: [0, 0, 0], alcance: 3, H: 420 }), nota = dice(c.raiz);
+  const e = espacio3d(c, c.raiz, "Nube de hogares en tres preguntas, con sus componentes.", { vistas: [[NOMBRE.vista, { y: -0.6, p: 0.35 }], ["Desde la primera dirección", { y: 0.785, p: 0.61 }]], centro: [0, 0, 0], alcance: 3.25, H: 420 }), nota = dice(c.raiz);
   mando(c.raiz, { rotulo: "Correlación entre las preguntas", min: 0, max: 0.9, paso: 0.1, valor: ro, formato: (v) => num(v, 1), alMover: (v) => { ro = v; pinta(); } });
   const pinta = () => {
     const S = [[1, ro, ro], [ro, 1, ro], [ro, ro, 1]], { l, v } = propiosDe(S), pt = Z.map((z) => { const w = l.map((x, j) => Math.sqrt(Math.max(0, x)) * z[j]); return [0, 1, 2].map((i) => w.reduce((a, x, j) => a + x * v[j][i], 0)) as unknown as V3; });

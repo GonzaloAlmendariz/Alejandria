@@ -86,7 +86,7 @@ Correcto.
 :::si 0.6
 Ese es solo el dato nuevo.
 :::
-:::si 0.5
+:::si 0.5 sin-pesos
 Promediaste 0.4 y 0.6 por igual. Pesan 10 y 20.
 :::
 :::pista
@@ -106,6 +106,9 @@ Correcto.
 :::
 :::si 11.1
 Es sobre el total, 200.
+:::
+:::pista
+Una Beta(a, b) vale por a + b encuestas. ¿Cuántas hay en total?
 :::
 :::pista
 $20/200$.

@@ -12,8 +12,8 @@ formula: |
   4 abajo | hogares, y qué parte recibe el programa
 figura: sortear-manzanas
 confunde:
+  - [sorteo, "**\"Con 2000 hogares por lado, el experimento es grande.\"** Es falso si vienen de pocas manzanas. Lo que se sortea son manzanas, y su número decide el error. Por eso, permutar hogares daría un valor p equivocado."]
   - [conglomerados, "Allí las manzanas se sortean para encuestar. Aquí, para recibir el programa."]
-  - [sorteo, "Con grupos, lo que se sortea son manzanas. Permutar hogares daría un valor p equivocado."]
 ---
 ## La idea
 A veces no se puede sortear por persona. Un curso de radio llega a todo el pueblo y una mejora de la pista, a toda la cuadra. A veces no conviene, porque los vecinos se contagian: ve [[derrames|derrames]].
@@ -56,10 +56,10 @@ Se sortean 40 comunidades, 20 y 20, con 25 hogares encuestados en cada una. La d
 :::respuesta 3.27 0.04
 Correcto.
 :::
-:::si 1.77
+:::si 1.77 vecinos
 Trataste a los 1000 hogares como si se hubieran sorteado uno por uno.
 :::
-:::si 6.02
+:::si 6.02 sin-raiz
 Multiplicaste por el efecto de diseño. Va su raíz.
 :::
 :::pista

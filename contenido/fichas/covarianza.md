@@ -16,7 +16,7 @@ apuesta:
   o: [La suma de ingreso y gasto, La diferencia entre ingreso y gasto, Varían lo mismo]
   x: "Al sumar, las distancias al promedio se refuerzan. Al restar, se cancelan en parte. La diferencia entre las dos varianzas es cuatro veces la covarianza."
 confunde:
-  - [independencia, "Si son independientes, la covarianza es cero. Al revés no vale: puede ser cero y que una dependa por completo de la otra."]
+  - [independencia, "**\"Si la covarianza es cero, las variables no tienen relación.\"** Es falso. No tienen relación en línea recta, y aun así una puede depender por completo de la otra. En el otro sentido sí vale: si son independientes, la covarianza es cero."]
   - [varianzas, "La varianza es la covarianza de una variable consigo misma."]
 ---
 ## Notación
@@ -72,6 +72,8 @@ $$\n{1}{-1}\le\operatorname{Corr}(X,Y)\le\n{2}{1}$$
 :::
 
 ## Demostración
+**El plan.** Las tres partes salen de abrir un producto y reconocer lo que queda. En (a) es el de las dos distancias. En (b) es el cuadrado de una suma, y ahí aparece la covarianza. Para (c) se usa que una varianza nunca es negativa: aplicada a la suma y a la resta, deja a la correlación entre −1 y 1.
+
 Llama $\mu_X$ y $\mu_Y$ a las dos esperanzas, y $\sigma_X$ y $\sigma_Y$ a las dos desviaciones estándar.
 ### 1. Desarrollo del producto
 :::anota
@@ -156,16 +158,16 @@ $V(X)=9$, $V(Y)=4$ y $\operatorname{Cov}(X,Y)=3$. ¿Cuánto vale $V(X-Y)$?
 :::respuesta 7
 Correcto: 9 + 4 − 6.
 :::
-:::si 13
+:::si 13 resta
 Eso valdría si la covarianza fuera cero.
 :::
-:::si 5
+:::si 5 resta
 Las varianzas nunca se restan: b = −1 entra al cuadrado.
 :::
-:::si 19
+:::si 19 resta
 Esa es la de la suma. Con la resta, el término del medio cambia de signo.
 :::
-:::si 10
+:::si 10 resta
 La covarianza entra dos veces.
 :::
 :::pista
@@ -192,7 +194,7 @@ Se divide entre las dos desviaciones estándar.
 :::solución
 $3/(3\cdot2)=0.5$.
 :::
-### Covarianza cero con dependencia
+### Una variable y su cuadrado
 $X$ vale −1, 0 o 1 con la misma probabilidad, y $Y=X^2$. ¿Qué es cierto?
 :::opciones
 - La covarianza es cero, aunque Y depende por completo de X :: Correcto. La covarianza solo ve la parte recta de una relación.
@@ -210,10 +212,10 @@ Diez vecinos de una manzana tienen todos varianza $\sigma^2=4$, y cada pareja ti
 :::respuesta 0.76
 Correcto. Parecerse un poco casi duplica la varianza.
 :::
-:::si 0.4
+:::si 0.4 vecinos
 Eso sería si no se parecieran en nada: σ²/n.
 :::
-:::si 0.58
+:::si 0.58 resta
 Contaste cada pareja una vez. Son 10 × 9 = 90 covarianzas.
 :::
 :::pista
@@ -260,3 +262,10 @@ var(x - y)   # 1.333333
 1. Por qué restar dos cosas que van juntas da algo que varía poco.
 1. Por qué la correlación no puede pasar de 1.
 1. Un ejemplo con covarianza cero y dependencia total.
+:::modelo Por qué restar dos cosas que van juntas da algo que varía poco.
+Si las dos suben y bajan a la vez, la resta elimina lo que tienen en común. En la fórmula, la covarianza entra dos veces y restando: con varianzas 9 y 4 y covarianza 3, la resta tiene varianza $9 + 4 - 6 = 7$. Sin covarianza tendría 13.
+- Lo común se cancela.
+- Las dos varianzas se suman.
+- La covarianza entra dos veces y con signo menos.
+falta | Restar las varianzas.
+:::

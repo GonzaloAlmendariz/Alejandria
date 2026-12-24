@@ -15,7 +15,7 @@ export const montana: Juego = (m) => {
   const b = banco(m, {
     rotulo: "Recta con los gastos promedio de muchas muestras.", eje: () => [Math.floor(MU - 6), Math.ceil(MU + 6)], pie: "Gasto promedio de la muestra, en soles", veces: () => veces,
     una: (r) => ({ x: promedio(GASTO, sortea(TODOS, n, r)) }), diceUno: (y) => `Esta muestra de ${n} hogares promedia ${soles(y.x)}. Otra daría otro valor.`,
-    botones: ["Sacar una muestra", "Repetir mil veces"], linea: () => [MU, "Promedio real"], apuesta: (v) => [MU - v / 2, MU + v / 2], antes: true,
+    botones: ["Sacar una muestra", "Repetir mil veces"], linea: () => [MU, "Promedio real"], apuesta: (v) => [MU - v / 2, MU + v / 2], deRecta: (x) => 2 * Math.abs(x - MU), antes: true,
     cuenta: (l) => { const o = l.map((y) => y.x).sort((a, c) => a - c), k = o.length; return { real: t(), decision: `n=${n}`, dice: `Con ${n} hogares, 95 de cada 100 promedios cayeron en un tramo de ${soles(o[Math.floor(k * 0.975)] - o[Math.floor(k * 0.025)])}. La fórmula daba ${fijo(t(), 1)}.` }; },
   });
   return b;
@@ -74,7 +74,7 @@ export const filtro: Juego = (m) => {
   };
   const b = boton(f, "Preguntar en los 900 hogares", () => {
     if (paso < 2) { paso = 2; b.textContent = "Ver solo a los que contestaron que sí"; return pinta(); }
-    if (paso === 2) { paso = 3; pinta(); b.textContent = "Ver otra vez a los 900"; b.classList.add("dos"); m.revela({ real: cuenta().p }); return; }
+    if (paso === 2) { paso = 3; pinta(); b.textContent = "Ver otra vez a los 900"; b.classList.add("dos"); m.revela({ real: cuenta().p, decision: N === 90 && si === 0.9 && falsa === 0.15 ? "" : `${N / 9} ${num(si)} ${num(falsa)}` }); return; }
     paso = 2; b.textContent = "Ver solo a los que contestaron que sí"; pinta();
   }, true);
   f.hidden = true;
@@ -99,7 +99,7 @@ export const aQuien: Juego = (m) => {
   const b = banco(m, {
     rotulo: "Diferencias entre quienes recibieron el programa y quienes no.", eje: () => [-16, 16], pie: "Los que recibieron menos los que no, en soles",
     alRevelar: () => { g.hidden = false; }, una: (r) => ({ x: brecha(Y(), reparte(como, Y(), r)) + 3 }), diceUno: (y) => `Los que recibieron el programa gastan ${soles(Math.abs(y.x))} ${y.x < 0 ? "menos" : "más"} que los demás.`,
-    botones: ["Repartir y comparar", "Repetir mil veces"], linea: () => [3, "Efecto real"], apuesta: (v) => [v, v], antes: true,
+    botones: ["Repartir y comparar", "Repetir mil veces"], linea: () => [3, "Efecto real"], apuesta: (v) => [v, v], deRecta: (x) => x, antes: true,
     cuenta: (l) => {
       const r = media(l.map((y) => y.x)), o = l.map((y) => y.x).sort((a, c) => a - c);
       return { real: r, decision: como === "distritos" || como === "manzana" ? `${como} ${barrio}` : como, dice: fija() ? `Este reparto elige siempre a los mismos hogares, y la diferencia siempre es ${fijo(r, 1)}. El efecto del programa es 3.` : `La diferencia promedio es ${fijo(r, 1)} y el efecto del programa es 3. En un solo reparto, 95 de cada 100 veces queda entre ${fijo(o[Math.floor(o.length * 0.025)], 1)} y ${fijo(o[Math.floor(o.length * 0.975) - 1], 1)}.` };
@@ -114,7 +114,7 @@ export const publica: Juego = (m) => {
   const b = banco(m, {
     rotulo: "Efectos que encontraron muchos equipos. En azul, los publicados.", eje: () => [-15, 25], pie: "Efecto que encontró cada equipo, en puntos",
     una: (r) => { const e = estudio(5, n, r); return { x: e.d, si: e.sale }; }, diceUno: (y) => `El equipo encontró ${fijo(y.x, 1)} puntos. ${y.si ? "Es estadísticamente significativo y se publica." : "No es estadísticamente significativo y no se publica."}`,
-    botones: ["Hacer un estudio", "Simular mil equipos"], linea: () => [5, "Efecto real"], apuesta: (v) => [v, v], antes: true,
+    botones: ["Hacer un estudio", "Simular mil equipos"], linea: () => [5, "Efecto real"], apuesta: (v) => [v, v], deRecta: (x) => x, antes: true,
     cuenta: (l) => { const s = l.filter((y) => y.si), r = media(s.map((y) => y.x)); return { real: r, decision: `n=${n}`, dice: `Publican ${fijo((100 * s.length) / l.length, 0)} de cada 100 equipos, los azules. El efecto publicado promedia ${fijo(r, 1)} puntos y el real es 5.` }; },
   });
   return b;

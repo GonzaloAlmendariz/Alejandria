@@ -1,37 +1,52 @@
-import { useMemo } from "react";
-import { CAPITULOS, edicionLohr, fichas, guias, historias, lohr } from "../catalogo";
-import { llano } from "../buscador/buscar";
-import { Aviso } from "../comun/Aviso";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useAvance } from "../avance/almacen";
+import { avanceDe } from "../avance/eventos";
+import { creaBuscador } from "../buscador/buscar";
+import { creaCoincide, creaFiltro, filtraSimbolos, type Simbolo } from "../buscador/filtro";
+import { cargaSimbolos, fichas, guias, historias } from "../catalogo";
+import { Aviso, Espera } from "../comun/Aviso";
 import { Boton } from "../comun/piezas";
 import { useRecuerdo } from "../comun/ritmo";
-import type { Resumen } from "../tipos";
+import { Capitulos, Letras, Lohr, Parecidas, seccionesLohr, Simbolos } from "./ListasIndice";
 
-const Fila = ({ f, nombre, sinCapitulo }: { f: Resumen; nombre?: string; sinCapitulo?: boolean }) => <a className="item" href={`#/ficha/${f.id}`}><span><b>{nombre ?? f.titulo}</b><span className="menor" lang={nombre ? "es" : "en"}>{nombre ? `ver ${f.titulo}` : f.en}</span></span><span className="r" dangerouslySetInnerHTML={{ __html: nombre ? "" : f.escrita ? f.respuesta : "Por escribir." }} />{!sinCapitulo && <span className="menor">Capítulo {f.cap}<br />{CAPITULOS[f.cap - 1].titulo}</span>}</a>;
+const LISTAS = [["capitulos", "Capítulos"], ["letras", "De la A a la Z"], ["simbolos", "Símbolos"], ["libro", "Secciones de Lohr"], ["hacer", "Guías de trabajo"], ["historias", "Historias"]] as const;
+type Lista = (typeof LISTAS)[number][0];
 
-const LISTAS = [["hacer", "Guías de trabajo"], ["letras", "De la A a la Z"], ["simbolos", "Símbolos"], ["capitulos", "Capítulos"], ["libro", "Secciones de Lohr"], ["historias", "Historias"]] as const;
+const filtra = creaFiltro(fichas);
+/** Se arma la primera vez que hace falta: solo si ninguna ficha tiene todas las palabras. */
+let busca: ReturnType<typeof creaBuscador> | undefined;
+const parecidas = (q: string) => (busca ??= creaBuscador(fichas))(q).hallazgos.slice(0, 7);
 
 export function Indice() {
-  const [ver, pon] = useRecuerdo<"hacer" | "letras" | "simbolos" | "capitulos" | "libro" | "historias">("orden", guias.length ? "hacer" : "letras"), [filtro, ponFiltro] = useRecuerdo("filtro", "");
-  const q = llano(filtro.trim()), pasa = (...t: string[]) => !q || t.some((x) => llano(x).includes(q));
-  const letras = useMemo(() => {
-    const e = fichas.flatMap((f) => [{ n: f.titulo, f, r: false }, ...f.alias.map((n) => ({ n, f, r: true }))]).filter((x) => pasa(x.n, x.f.en, x.f.titulo));
-    const g = new Map<string, typeof e>();
-    const limpio = (s: string) => llano(s).replace(/^[^\p{L}]*/u, "");
-    e.sort((a, b) => limpio(a.n).localeCompare(limpio(b.n), "es")).forEach((x) => { const l = limpio(x.n)[0]?.toUpperCase() ?? "#"; g.set(l, [...(g.get(l) ?? []), x]); });
-    return [...g];
+  const [ver, pon] = useRecuerdo<Lista>("orden", "capitulos", true), [filtro, ponFiltro] = useRecuerdo("filtro", ""), q = useDeferredValue(filtro).trim();
+  const { eventos } = useAvance(), estados = useMemo(() => new Map(fichas.map((f) => [f.id, avanceDe(f.id, eventos, f.clases).estado])), [eventos]);
+  const [signos, ponSignos] = useState<Simbolo[] | null>(null), [falla, ponFalla] = useState(0), pide = ver === "simbolos" || q !== "";
+  useEffect(() => { if (pide && !signos) void cargaSimbolos().then((m) => ponSignos(m.default), () => ponFalla((n) => Math.max(1, n))); }, [pide, signos, falla]);
+  const r = useMemo(() => {
+    if (!q) return null;
+    const firmes = filtra(q), coincide = creaCoincide(q), l = firmes.length ? firmes : parecidas(q);
+    return { l, cercanas: !firmes.length && l.length > 0, hallo: new Map((firmes.length ? firmes : []).map((x) => [x.id, x.motivo])), coincide, guias: guias.filter((g) => coincide(g.titulo, ...g.preguntas)), historias: historias.filter((h) => coincide(h.titulo, h.linea, h.lugar)) };
   }, [q]);
-  const simbolos = useMemo(() => { const m = new Map<string, Resumen[]>(); fichas.forEach((f) => f.simbolos.forEach((s) => m.set(s, [...(m.get(s) ?? []), f]))); return [...m].filter(([s, l]) => pasa(s, ...l.map((f) => f.titulo))).sort(([a], [b]) => a.localeCompare(b)); }, [q]);
-  // Cuántos resultados da el filtro en cada lista, para avisar y ofrecer la que sí tiene.
-  const cuantos = useMemo(() => !q ? null : { letras: letras.length, simbolos: simbolos.length, capitulos: fichas.filter((f) => pasa(f.titulo, f.en, ...f.alias)).length, libro: lohr.reduce((a, x) => { const l = fichas.filter((f) => f.lohr.includes(x.clave)); return a + (l.length && pasa(x.clave, x.tema, ...l.map((f) => f.titulo)) ? 1 : 0); }, 0), historias: historias.filter((h) => pasa(h.titulo, h.linea, h.lugar)).length }, [q, letras, simbolos]);
-  return <div className="banda"><div className="ancho"><h1>Índice</h1>
-    <div className="fila" role="group" aria-label="Orden del índice" style={{ margin: "24px 0 20px" }}>{LISTAS.map(([k, t]) => <Boton key={k} aria-pressed={ver === k} onClick={() => pon(k)}>{t}</Boton>)}</div>
-    {ver !== "hacer" && <label className="etiqueta">Filtrar<input className="campo" type="search" style={{ marginTop: 8, maxWidth: 592, display: "block" }} value={filtro} onChange={(e) => ponFiltro(e.target.value)} /></label>}
-    {ver === "hacer" && <ul className="lista">{guias.map((g) => <li key={g.id}><a className="item" href={`#/guia/${g.id}`}><b>{g.titulo}</b><span className="r">{g.preguntas[0]}</span><span className="menor">{g.pasos.length} pasos</span></a></li>)}</ul>}
-    {ver === "letras" && <div style={{ marginTop: 32 }}>{letras.length ? letras.map(([l, x]) => <section className="letra" key={l}><b aria-hidden="true">{l}</b><ul>{x.map((y) => <li key={y.n + y.f.id}><Fila f={y.f} nombre={y.r ? y.n[0].toUpperCase() + y.n.slice(1) : undefined} /></li>)}</ul></section>) : null}</div>}
-    {ver === "simbolos" && <><p className="leer" style={{ marginTop: 16 }}>Un mismo símbolo puede tener significados distintos. La lista reúne todos sus usos en la app.</p><ul className="lista">{simbolos.map(([s, l]) => <li key={s}><div className="item" style={{ gridTemplateColumns: "minmax(0,160px) minmax(0,1fr)" }}><b style={{ fontSize: 28 }}>{s}</b><div className="fila">{l.map((f) => <a key={f.id} className="b dos" style={{ textDecoration: "none" }} href={`#/ficha/${f.id}`}>{f.titulo}, capítulo {f.cap}</a>)}</div></div></li>)}</ul></>}
-    {ver === "capitulos" && CAPITULOS.map((c) => { const l = c.fichas.filter((f) => pasa(f.titulo, f.en, ...f.alias)); return l.length > 0 && <section key={c.n} style={{ marginTop: 48 }}><h2><a href={`#/capitulo/${c.n}`} style={{ color: "inherit", textDecoration: "none" }}>{c.n}. {c.titulo}</a></h2><ul className="lista">{l.map((f) => <li key={f.id}><Fila f={f} sinCapitulo /></li>)}</ul></section>; })}
-    {ver === "libro" && <><p className="leer" style={{ marginTop: 16 }}>Fichas que preparan cada sección del libro. Las secciones y páginas son de la {edicionLohr}.ª edición.</p>{[...new Set(lohr.map((x) => x.clave.split(".")[0]))].map((c) => { const l = lohr.filter((x) => x.clave.split(".")[0] === c).map((x) => ({ ...x, f: fichas.filter((f) => f.lohr.includes(x.clave)) })).filter((x) => x.f.length && pasa(x.clave, x.tema, ...x.f.map((f) => f.titulo))); return l.length > 0 && <section key={c} style={{ marginTop: 48 }}><h2>{c === "A" ? "Apéndice A" : `Capítulo ${c} de Lohr`}</h2><ul className="lista">{l.map((x) => <li key={x.clave}><div className="item libro"><b>{x.seccion}</b><span className="r">{x.tema}<span className="menor">Página {x.pagina}</span></span><div className="fila">{x.f.map((f) => <a key={f.id} className="b dos chico" href={`#/ficha/${f.id}`}>{f.titulo}</a>)}</div></div></li>)}</ul></section>; })}</>}
-    {ver === "historias" && <ul className="lista">{historias.filter((h) => pasa(h.titulo, h.linea, h.lugar)).map((h) => <li key={h.id}><a className="item" href={`#/historia/${h.id}`}><b>{h.titulo}</b><span className="r">{h.linea}</span><span className="menor">{h.cuando}<br />{h.lugar}</span></a></li>)}</ul>}
-    {cuantos && ver !== "hacer" && cuantos[ver] === 0 && <Aviso titulo={`No hay resultados para "${filtro.trim()}"`} causa={LISTAS.some(([k]) => k !== "hacer" && cuantos[k] > 0) ? "El texto aparece en otras listas." : "El texto tampoco aparece en las demás listas."}>{LISTAS.map(([k, t]) => k !== "hacer" && cuantos[k] > 0 && <Boton key={k} onClick={() => pon(k)}>{t}: {cuantos[k]}</Boton>)}<Boton onClick={() => ponFiltro("")}>Quitar el filtro</Boton></Aviso>}
+  const simbolos = useMemo(() => (signos && q ? filtraSimbolos(signos, q) : signos ?? []), [signos, q]), secciones = useMemo(() => (r ? seccionesLohr(r.hallo, r.coincide) : seccionesLohr(null, () => true)), [r]);
+  const cuantos: Record<Lista, number> | null = r && { capitulos: r.l.length, letras: r.l.length, simbolos: simbolos.length, libro: secciones.length, hacer: r.guias.length, historias: r.historias.length };
+  const [dice, ponDice] = useState(""), n = cuantos?.[ver], rotulo = LISTAS.find(([k]) => k === ver)![1];
+  // El lector de pantalla lo dice al dejar de escribir, no en cada letra.
+  useEffect(() => { const t = setTimeout(() => ponDice(n === undefined ? "" : `${rotulo}: ${n} ${n === 1 ? "resultado" : "resultados"}`), 600); return () => clearTimeout(t); }, [n, rotulo, q]);
+  const alPrimero = (e: React.KeyboardEvent) => { if (e.key !== "ArrowDown") return; const a = document.querySelector<HTMLElement>("#lista-indice a"); if (a) { e.preventDefault(); a.focus(); } };
+  const conFichas = ver === "capitulos" || ver === "letras", gs = r ? r.guias : guias, hs = r ? r.historias : historias;
+  return <div className="banda indice"><div className="ancho"><h1>Índice</h1>
+    <label className="etiqueta">Filtrar<input className="campo" type="search" value={filtro} onChange={(e) => ponFiltro(e.target.value)} onKeyDown={alPrimero} /></label>
+    <div className="fila listas" role="group" aria-label="Listas del índice">{LISTAS.map(([k, t]) => <Boton key={k} aria-pressed={ver === k} onClick={() => pon(k)}>{t}{cuantos && <span className="cuenta">{k === "simbolos" && !signos ? "" : cuantos[k]}</span>}</Boton>)}</div>
+    <p className="oculto" role="status">{dice}</p>
+    <div id="lista-indice">
+      {n === 0 && (ver !== "simbolos" || signos) ? <Aviso titulo={`No hay resultados para "${q}"`} causa={LISTAS.some(([k]) => cuantos![k] > 0) ? "El texto aparece en otras listas." : "El texto tampoco aparece en las demás listas."}>{LISTAS.map(([k, t]) => cuantos![k] > 0 && <Boton key={k} onClick={() => pon(k)}>{t}: {cuantos![k]}</Boton>)}<Boton onClick={() => ponFiltro("")}>Quitar el filtro</Boton></Aviso>
+        : r?.cercanas && conFichas ? <Parecidas l={r.l} estados={estados} />
+        : ver === "capitulos" ? <Capitulos hallo={r?.hallo ?? null} estados={estados} />
+        : ver === "letras" ? <Letras hallo={r?.hallo ?? null} coincide={r?.coincide ?? (() => true)} />
+        : ver === "simbolos" ? (signos ? <Simbolos l={simbolos} filtrado={Boolean(r)} /> : falla ? <Aviso titulo="No se pudo abrir la lista de símbolos" causa="Las demás listas están disponibles."><Boton principal onClick={() => ponFalla(falla + 1)}>Reintentar</Boton></Aviso> : <Espera>Abriendo los símbolos.</Espera>)
+        : ver === "libro" ? <Lohr l={secciones} filtrado={Boolean(r)} />
+        : ver === "hacer" ? <ul className="lista" style={{ marginTop: 24 }}>{gs.map((g) => <li key={g.id}><a className="item" href={`#/guia/${g.id}`}><b>{g.titulo}</b><span className="r">{g.preguntas[0]}</span><span className="menor">{g.pasos.length} pasos</span></a></li>)}</ul>
+        : <ul className="lista" style={{ marginTop: 24 }}>{hs.map((h) => <li key={h.id}><a className="item" href={`#/historia/${h.id}`}><b>{h.titulo}</b><span className="r">{h.linea}</span><span className="menor">{h.cuando}<br />{h.lugar}</span></a></li>)}</ul>}
+    </div>
   </div></div>;
 }

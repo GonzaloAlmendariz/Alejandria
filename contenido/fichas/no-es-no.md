@@ -11,7 +11,7 @@ formula: |
   3 abajo | y hacia arriba
 figura: no-es-no
 confunde:
-  - [poder, "El poder avisa antes si el estudio puede ver algo. Aquí ya tienes el resultado y decides qué escribir."]
+  - [poder, "**\"No es estadísticamente significativo, así que el programa no sirve.\"** Es falso. Puede servir y que falten datos para verlo. El intervalo dice qué efectos siguen siendo posibles. El poder avisa antes si el estudio puede ver algo."]
 ---
 ## La idea
 Un intervalo de la diferencia va de $-1$ a 9 puntos.
@@ -52,6 +52,9 @@ Usaste el 1.96 del 95 %.
 Sumaste un solo error estándar.
 :::
 :::pista
+Para un intervalo de 90 %, el multiplicador no es 1.96.
+:::
+:::pista
 $1.5+1.645\cdot1.8$.
 :::
 :::solución
@@ -66,7 +69,7 @@ Tampoco es significativo, así que la conclusión es que no se sabe.
 ### Dos estudios no significativos
 El estudio A da un intervalo de $-0.4$ a 0.6. El B, de $-9$ a 12. Lo más chico que importa es 2. ¿Qué concluyes?
 :::opciones
-- A descarta efectos que importan y B no dice casi nada :: Correcto. Los dos incluyen el cero, y solo uno informa.
+- A descarta efectos que importan y B no :: Correcto. Los dos incluyen el cero, y solo uno informa.
 - Los dos muestran que no hay efecto :: B es compatible con efectos de 10. Eso no es una ausencia.
 - Se contradicen :: Todo el intervalo de A está dentro del de B.
 :::

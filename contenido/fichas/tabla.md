@@ -87,6 +87,9 @@ Correcto. Con 40 aulas convendría la t, que da 0.96.
 Restaste un solo error estándar.
 :::
 :::pista
+El número entre paréntesis es el error estándar.
+:::
+:::pista
 $4.8-1.96\cdot1.9$.
 :::
 :::solución

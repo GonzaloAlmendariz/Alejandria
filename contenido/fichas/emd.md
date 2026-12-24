@@ -12,7 +12,7 @@ formula: |
 figura: emd
 calculadora: emd
 confunde:
-  - [tamano, "Es la misma cuenta al revés: aquí la gente ya está fija y buscas el efecto."]
+  - [tamano, "**\"El estudio no puede detectar efectos menores que el mínimo detectable.\"** Es falso. Puede, pero menos seguido: uno de 1.96 errores estándar lo detecta la mitad de las veces. El tamaño de muestra es la misma cuenta al revés. Aquí la gente ya está fija y buscas el efecto."]
 ---
 ## La idea
 Antes de gastar en una evaluación, pregunta qué efecto podría ver. Si el mínimo detectable es de 8 puntos y nadie espera más de 3, es casi seguro que el estudio no encontrará una diferencia significativa.
@@ -46,7 +46,7 @@ Tu presupuesto da para 400 personas, la mitad con programa. La desviación está
 :::respuesta 5.6 0.03
 Correcto.
 :::
-:::si 2.8
+:::si 2.8 resta
 Dividiste 20 entre la raíz de 400. Esa es la fórmula de un solo promedio, y aquí restas dos.
 :::
 :::si 3.92
@@ -88,7 +88,7 @@ Correcto. Por eso tantos hallazgos por subgrupo no se repiten.
 :::si 4
 Ese es solo el doble de error. Falta que el efecto buscado es la mitad.
 :::
-:::si 8
+:::si 8 raiz-del-tamano
 Los dos factores entran al cuadrado.
 :::
 :::pista

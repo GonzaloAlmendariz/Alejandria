@@ -17,8 +17,8 @@ apuesta:
   o: [Casi igual en los dos, En la ciudad por mucho, En el país por mucho]
   x: "La corrección es 0.990 en la ciudad y 0.99997 en el país. En error estándar la diferencia es de medio por ciento."
 confunde:
+  - [cuanta-gente, "**\"Un país de 30 millones necesita una muestra mucho mayor que una ciudad de 100 000.\"** Es falso. Lo que cuenta es a cuánta gente entrevistas. El tamaño de la población se nota solo si entrevistas a buena parte de ella. La otra cuenta supone una población enorme, y con esta corrección se ajusta."]
   - [n-1, "Dividir entre n − 1 corrige la varianza de los datos. Esta corrección es de la varianza del promedio, y se debe a que no repites personas."]
-  - [cuanta-gente, "La cuenta de cuánta gente supone una población enorme. Con esta corrección la ajustas."]
 ---
 ## Notación
 Aquí aparecen dos letras parecidas que no son lo mismo:
@@ -63,6 +63,8 @@ $$n=\frac{{\n{1}{n_0}}}{\n{2}{1+n_0/N}}$$
 :::
 
 ## Demostración
+**El plan.** Sin reemplazo, cada extracción depende de las anteriores y hace falta su covarianza. Para hallarla se vacía la bolsa: si salen todos los papeles, la suma no puede variar, y de ahí se despeja. Con esa covarianza, la varianza del promedio es una suma.
+
 Es un camino distinto al de la ficha de [[error-estandar|error estándar]]. Allí se sumaba sobre las personas, con $Z_i$. Aquí se suma sobre las extracciones, con $Y_k$: $\bar y=\tfrac1n(Y_1+\cdots+Y_n)$.
 ### 1. Varianza de una extracción
 Antes de sacar nada, el papel número $k$ puede ser cualquiera de los $N$ con igual probabilidad. Así que toda extracción, sea la primera o la última, tiene
@@ -158,7 +160,7 @@ Entrevistas a 180 de 500 socios. ¿Por cuánto se multiplica el error estándar 
 :::respuesta 0.8
 Correcto: √0.64.
 :::
-:::si 0.64
+:::si 0.64 sin-raiz
 Ese factor es para la varianza. El error estándar lleva la raíz.
 :::
 :::si 0.6
@@ -178,7 +180,7 @@ Una calculadora te pide 385 encuestas, suponiendo una población enorme. Tu univ
 :::respuesta 278 0.5
 Correcto. Se redondea hacia arriba.
 :::
-:::si 385
+:::si 385 finita
 Esa es para una población enorme. Usa (c).
 :::
 :::si 236.8
@@ -200,7 +202,7 @@ Muchos manuales dicen que la corrección se puede ignorar si entrevistas a menos
 :::respuesta 2.6 0.06 %
 Correcto, un 2.6 %. La regla es razonable, y el error va hacia el lado prudente.
 :::
-:::si 5.26
+:::si 5.26 sin-raiz
 Eso es para la varianza. Falta la raíz.
 :::
 :::si 5
@@ -256,3 +258,10 @@ ceiling(385 / (1 + 385 / 1000))    # 278
 1. Por qué se puede calcular esa covarianza vaciando la bolsa.
 1. Por qué casi no importa si el país tiene 3 o 30 millones de habitantes.
 1. Un caso en que entrevistaste a todos y aun así no debes usarla.
+:::modelo Por qué dos extracciones sin reemplazo tienen covarianza negativa.
+El número de lugares es fijo. Si una casa sale, queda un lugar menos para las demás, y la probabilidad de otra baja de $n/N$ a $(n - 1)/(N - 1)$. Que una salga hace menos probable que salga la otra. Eso es una covarianza negativa.
+- Los lugares son fijos.
+- La casa que salió no vuelve a la bolsa.
+- La probabilidad de la otra baja.
+falta | Decir que son independientes porque las dos salieron al azar.
+:::

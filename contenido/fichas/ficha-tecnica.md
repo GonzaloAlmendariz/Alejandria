@@ -13,7 +13,7 @@ formula: |
 figura: ficha-tecnica
 calculadora: deff
 confunde:
-  - [intervalo, "El margen de la ficha es el de un porcentaje cercano a 50 con toda la muestra. Cada dato y cada subgrupo tiene el suyo."]
+  - [intervalo, "**\"El margen de ±3 puntos vale para todos los resultados del informe.\"** Es falso. Es el de un porcentaje cercano a 50 con toda la muestra. Cada dato y cada subgrupo tiene el suyo."]
 ---
 ## La idea
 Una ficha técnica dice cómo se hizo una encuesta. Conviene revisarla en este orden:
@@ -56,10 +56,10 @@ Una ficha dice: "1000 entrevistas en 100 manzanas, margen de ±3.1 puntos". Sup�
 :::respuesta 4.06 0.05 puntos
 Correcto: un punto más de lo publicado.
 :::
-:::si 3.1
+:::si 3.1 vecinos
 Ese es el de una muestra simple.
 :::
-:::si 5.33
+:::si 5.33 sin-raiz
 Multiplicaste por el efecto de diseño. Va su raíz.
 :::
 :::pista
@@ -75,7 +75,7 @@ $$\text{deff}=1+\n{1}{9}\cdot0.08=1.72\qquad3.099\cdot\n{2}{\sqrt{1.72}}\approx4
 ### Encuesta por internet con cuotas
 "Encuesta a 2400 personas mayores de edad, por internet, con cuotas de sexo, edad y región. Margen de error de ±2 puntos." ¿Cuál es el problema más grave?
 :::opciones
-- No hubo sorteo, así que ese margen no significa lo que dice :: Correcto. La fórmula mide el azar de un sorteo, y aquí no lo hubo.
+- Sin sorteo, ese margen no vale :: Correcto. La fórmula mide el azar de un sorteo, y aquí no lo hubo.
 - 2400 personas son pocas para un país :: Son muchas. El tamaño de la población casi no importa.
 - El margen debería ser de 1 punto :: $98/\sqrt{2400}=2.0$. La cuenta está bien hecha, para otro tipo de muestra.
 :::

@@ -10,7 +10,7 @@ formula: |
   2 abajo | lo que también ganó el vecino
 figura: derrames
 confunde:
-  - [ofrecido, "Allí alguien del control consigue el programa. Aquí no lo recibe y aun así le cambia algo."]
+  - [ofrecido, "**\"Si al control también le va mejor, el programa sirve menos.\"** Es falso si mejoró gracias al programa. La diferencia entre los grupos se achica y esconde parte del efecto. En la otra ficha alguien del control consigue el programa. Aquí no lo recibe y aun así le cambia algo."]
 ---
 ## La idea
 Vacunas a la mitad de un barrio. La otra mitad se enferma menos, porque hay menos contagio. Si comparas las dos mitades, el programa parece chico: el control también mejoró.

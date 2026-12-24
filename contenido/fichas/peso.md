@@ -19,8 +19,8 @@ apuesta:
   o: [Más que el gasto real, "El gasto real, porque hubo sorteo", Menos que el gasto real]
   x: "Siete de cada diez respuestas vienen del distrito que más gasta. Sale cerca de 27.7 y el real es 21.6. El sorteo fue justo dentro de cada distrito, no entre distritos."
 confunde:
+  - [calibracion, "**\"Si hubo sorteo, no hacen falta pesos.\"** Es falso si unos tenían más probabilidad de salir que otros: el promedio sin pesos se inclina hacia ellos. Calibrar es un paso posterior, que ajusta los pesos con datos de fuera, como un censo."]
   - [peso-idea, "Allí está la idea y el total. Aquí, el promedio ponderado, el sesgo de no ponderar y los pesos por etapas."]
-  - [calibracion, "Calibrar ajusta estos pesos con datos de fuera, como un censo."]
 ---
 ## Notación
 De las cuatro casas, D entra siempre y se sortea una de las otras tres.
@@ -81,6 +81,8 @@ $$w_i=\n{1}{w_{\text{grupo}}}\cdot\n{2}{w_{\text{persona en el grupo}}}$$
 Multiplicar todos los pesos por el mismo número no cambia $\bar y_w$.
 
 ## Demostración
+**El plan.** Quien tiene más probabilidad de salir aparece de más. Si su dato se divide entre esa probabilidad, al calcular la esperanza las dos se cancelan, y eso da (a). (b) muestra qué queda si no se divide: una covarianza. (c) y (d) son reglas de probabilidades y de fracciones.
+
 ### 1. Cancelación de las probabilidades
 Escribe la suma sobre toda la población, con las indicadoras, que son 1 si la casa salió y 0 si no:
 :::anota
@@ -202,7 +204,7 @@ Correcto: 50 en vez de 38.
 :::si 38
 Ese es el porcentaje correcto. Falta compararlo con el que sale sin peso.
 :::
-:::si 50
+:::si 50 sin-pesos
 Ese es el promedio sin peso.
 :::
 :::pista
@@ -276,7 +278,7 @@ svymean(~aprueba, d)
 :::
 
 ## Dónde leerlo
-- @lohr(2.4) introduce los pesos con la muestra simple. @lohr(3.3) los usa con estratos.
+- @lohr(2.4) introduce los pesos con la muestra simple. @lohr(3.3) los usa con estratos y @lohr(7.2) los calcula para una muestra compleja.
 - La ficha técnica de la ENAHO define su factor básico de la misma manera, y luego lo ajusta.
 
 ## Explícalo sin mirar
@@ -284,3 +286,10 @@ svymean(~aprueba, d)
 1. Cuándo el promedio sin peso tiene sesgo y hacia dónde.
 1. Por qué los pesos de cada etapa se multiplican.
 1. Por qué pesos que suman un millón no dan un millón de encuestas.
+:::modelo Cuándo el promedio sin peso tiene sesgo y hacia dónde.
+Tiene sesgo cuando la probabilidad de salir está relacionada con lo que se mide. Si salen más quienes tienen valores altos, el promedio sale alto. Ejemplo: dos zonas de 800 000 y 200 000 personas, con 600 encuestas cada una, y 40 y 60 % de respuestas a favor. Sin peso sale 50 %. Con peso, 44 %.
+- No basta con que las probabilidades sean distintas.
+- Tienen que ir juntas con lo que se mide.
+- El sesgo va hacia el grupo que aparece de más.
+falta | Decir que ponderar siempre cambia el resultado. Si la probabilidad no va con la respuesta, los dos promedios apuntan al mismo valor.
+:::

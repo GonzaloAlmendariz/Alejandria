@@ -13,7 +13,7 @@ formula: |
 figura: desiguales
 calculadora: desiguales
 confunde:
-  - [deff, "Ese junta todo: pesos, estratos y conglomerados. Este es solo el efecto de los pesos."]
+  - [deff, "**\"Mil entrevistas con pesos valen por mil.\"** Es falso si los pesos son desiguales. Valen por menos, porque unas pocas deciden el resultado. El efecto de diseño junta pesos, estratos y conglomerados. Este es solo el de los pesos."]
   - [recorte, "Recortar los pesos grandes baja este costo y agrega un poco de sesgo."]
 ---
 ## La idea
@@ -89,10 +89,10 @@ Haces 1000 encuestas y el efecto de los pesos es 1.6. ¿Cuál es el margen, en p
 :::respuesta 3.92 0.03 puntos
 Correcto. Sin contar los pesos habrías publicado 3.1.
 :::
-:::si 3.1
+:::si 3.1 vecinos
 Ese es el de una muestra simple, sin contar los pesos.
 :::
-:::si 4.96
+:::si 4.96 sin-raiz
 Multiplicaste el margen por 1.6. El margen se multiplica por la raíz.
 :::
 :::pista

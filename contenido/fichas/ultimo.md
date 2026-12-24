@@ -17,7 +17,7 @@ apuesta:
   o: [El colegio, El aula, "Los dos, en dos análisis separados"]
   x: "Dos aulas de un mismo colegio también se parecen. Si declaras el aula, ese parecido se pierde y el error sale chico."
 confunde:
-  - [conglomerados, "Allí se calcula el error verdadero, con toda la población a la vista. Aquí se estima con una sola muestra."]
+  - [conglomerados, "**\"Para estimar el error hay que medir por separado lo que varía cada etapa.\"** Es falso. Basta con un número por cada unidad que se sorteó primero, porque ya trae lo que pasó adentro. En la otra ficha el error se calcula con toda la población a la vista. Aquí se estima con una sola muestra."]
   - [deff, "El efecto de diseño dice cuánto cambió el error. El conglomerado último es la manera de estimarlo."]
 ---
 ## Notación
@@ -80,6 +80,8 @@ $$E\bigl[\widehat V\bigr]-V=\frac{\n{1}{S_b^2}}{\n{2}{C}}$$
 :::
 
 ## Demostración
+**El plan.** El error tiene una fuente por etapa, y parece que habría que medirlas todas. Pero cada unidad que se sorteó primero da un solo número, y en él ya está lo que pasó adentro. Basta medir cuánto varían esos números. Los pasos 4 y 5 calculan cuánto sobra si se sortearon sin reemplazo.
+
 ### 1. Varianza de un promedio de UPM
 Los $z_g$ son $c$ números independientes, con el mismo promedio $\theta$ y la misma varianza, que llamo $\tau^2$. Entonces $V(\bar z)=\tau^2/c$.
 :::usa independencia
@@ -156,7 +158,7 @@ Correcto.
 :::si 6
 Esa es la desviación entre colegios. Falta dividir entre $\sqrt3$.
 :::
-:::si 2.828
+:::si 2.828 n-menos-1
 Dividiste entre $c$ y no entre $c-1$.
 :::
 :::pista
@@ -174,7 +176,7 @@ Una encuesta tiene 24 estratos y 2 UPM en cada uno, con 960 entrevistas. ¿Cuán
 :::respuesta 24
 Correcto: 48 UPM menos 24 estratos.
 :::
-:::si 959
+:::si 959 vecinos
 Las entrevistas no cuentan. Cuentan las UPM.
 :::
 :::si 47
@@ -268,3 +270,10 @@ sd(z) / sqrt(5)          # 2.07
 1. Dónde quedó la variación entre alumnos, si no la calculaste.
 1. Por qué declarar el aula en vez del colegio subestima el error.
 1. Hacia qué lado se equivoca cuando el sorteo es sin reemplazo.
+:::modelo Por qué declarar el aula en vez del colegio achica el error.
+Dos aulas de un mismo colegio se parecen. Si se declara el aula, el programa las cuenta como dos datos separados y no ve ese parecido. Trabaja como si hubiera más unidades independientes de las que hay. El error sale corto y el intervalo, demasiado angosto.
+- Lo primero que se sorteó fue el colegio.
+- El parecido entre aulas de un colegio queda fuera.
+- El error sale más chico que el real.
+falta | Creer que un error más chico es una mejora.
+:::

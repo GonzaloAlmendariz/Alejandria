@@ -17,7 +17,7 @@ apuesta:
   o: [En la de sexo, En la de turno, Igual en las dos]
   x: "Cada aula tiene mujeres y varones, y lo particular de esa aula afecta a los dos por igual. Por turno, dos aulas muy favorables bastan para producir una diferencia."
 confunde:
-  - [ji, "Es la prueba de partida, para personas sorteadas una por una."]
+  - [ji, "**\"El chi cuadrado común sirve para cualquier encuesta.\"** Es falso con conglomerados. Supone personas sorteadas una por una, y si no lo fueron da falsas alarmas de más, o de menos cuando se compara dentro de las mismas aulas."]
   - [deff, "El divisor es un efecto de diseño, pero de la diferencia entre grupos y no de un porcentaje."]
 ---
 ## Notación
@@ -76,6 +76,8 @@ $$\begin{aligned}\text{entre aulas:}&\quad\delta=\n{1}{1+(b-1)\rho}\\[14pt]\text
 "Dentro" quiere decir que cada aula aporta la mitad a cada grupo.
 
 ## Demostración
+**El plan.** El chi cuadrado suma cuatro casillas, y así no se ve qué tiene que ver con el diseño. Las cuatro tienen la misma distancia, y todo se reduce a una diferencia al cuadrado entre su varianza. Esa varianza es la de personas independientes. Al cambiarla por la del diseño aparece $\delta$, que se calcula en los dos últimos pasos.
+
 ### 1. Diferencia en las cuatro casillas
 En la fila 1 esperas $n_1p$ síes y hubo $n_1p_1$. Como $p=\tfrac{n_1p_1+n_2p_2}{n_1+n_2}$, la distancia es
 :::anota
@@ -178,7 +180,7 @@ Comparas escuelas rurales y urbanas con la chi cuadrado común, y el divisor cor
 :::respuesta 32.7 0.6 %
 Correcto: una de cada tres.
 :::
-:::si 5
+:::si 5 vecinos
 Ese es el valor nominal. El corte de 1.96 equivale aquí a 0.98.
 :::
 :::si 20
@@ -290,3 +292,10 @@ svychisq(~turno + resp, d)    # F = 3.07, p = 0.118
 1. Qué se cancela al comparar mujeres y varones de la misma aula.
 1. Qué le pasa a la tasa de falsas alarmas si ignoras las aulas.
 1. Qué escribirías en tu informe, además de "chi cuadrado".
+:::modelo Qué se cancela al comparar mujeres y varones de la misma aula.
+Lo que tiene de particular cada aula. Si un aula es muy entusiasta, sube la respuesta de sus mujeres y también la de sus varones. Al restar los dos grupos, ese entusiasmo desaparece. Por turno no se cancela, porque cada aula está en un solo grupo.
+- El efecto del aula entra en los dos grupos.
+- Al restar se va.
+- La comparación puede ser más precisa que con personas sueltas.
+falta | Decir que el conglomerado siempre agranda el error. En esta comparación lo achica.
+:::

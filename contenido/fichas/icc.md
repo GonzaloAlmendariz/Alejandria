@@ -16,8 +16,8 @@ apuesta:
   o: [Baja, "Queda igual, porque el gasto es el mismo", Sube]
   x: "Al mezclarse, cada manzana se parece más a la ciudad entera. Elegir unas u otras importa menos."
 confunde:
+  - [entre-dentro, "**\"Una correlación de 0.05 se puede ignorar.\"** Es falso si hay muchas entrevistas por grupo. Con 20 por manzana, la varianza casi se duplica. La otra ficha tiene la misma partición de la varianza. Aquí se pone en la escala de una correlación."]
   - [covarianza, "Allí se correlacionan dos variables de la misma persona. Aquí, la misma variable en dos personas del mismo grupo."]
-  - [entre-dentro, "Es la misma partición de la varianza, puesta en la escala de una correlación."]
 ---
 ## Notación
 Las cuatro casas gastan 2, 4, 6 y 8. A y B forman una manzana; C y D, la otra.
@@ -69,6 +69,8 @@ $$\n{1}{\frac{\text{SC}_{\text{entre}}}{\text{SC}_{\text{total}}}}=\frac{\n{2}{1
 :::
 
 ## Demostración
+**El plan.** La correlación intraclase se define con parejas de vecinos, que son muchísimas. Pero el cuadrado de la suma de un grupo ya contiene todos sus productos de parejas, y no hace falta recorrerlas. Con eso la ICC se escribe con las sumas de cuadrados entre y dentro, y de esa fórmula salen las tres partes.
+
 ### 1. Cuadrado de la suma de un grupo
 En un grupo, la suma de los $d$ es $B(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})$. Al cuadrado, una suma da sus cuadrados más todos los productos de parejas:
 :::anota
@@ -153,7 +155,7 @@ Tres manzanas de dos hogares gastan (10, 12), (14, 16) y (18, 20). El promedio e
 :::respuesta 0.8286 0.005
 Correcto: los vecinos se parecen mucho.
 :::
-:::si 0.9143
+:::si 0.9143 n-menos-1
 Olvidaste el factor $B/(B-1)$, que aquí es 2.
 :::
 :::si 0.1714
@@ -209,6 +211,9 @@ Correcto. Aunque la ICC fuera cero, sería 10 %: los promedios de grupos armados
 La ICC no es directamente esa proporción. Usa la parte (c).
 :::
 :::pista
+Usa la parte (c): la parte entre grupos depende del tamaño del grupo y de la ICC.
+:::
+:::pista
 $(1+9\cdot0.2)/10$.
 :::
 :::solución
@@ -262,3 +267,10 @@ icc(c(2, 4, 6, 8), c(1, 1, 2, 2))  # 0.6
 1. Por qué puede ser negativa.
 1. Por qué los promedios de grupos armados al azar también son distintos.
 1. Una variable con ICC alta y otra con ICC casi cero, de tus encuestas.
+:::modelo Por qué la ICC puede ser negativa.
+La ICC compara a dos personas del mismo grupo con dos personas cualesquiera. Es negativa si las del mismo grupo se parecen menos que dos al azar. Con los valores 2 y 8 en un grupo, y 4 y 6 en el otro, los dos promedios son 5. Toda la variación está dentro y la ICC es −1.
+- Es una correlación entre parejas del mismo grupo.
+- Negativa quiere decir más distintas que dos cualesquiera.
+- Tiene un límite: $-1/(B - 1)$.
+falta | Leerla como un porcentaje de la varianza, que nunca sería negativo.
+:::

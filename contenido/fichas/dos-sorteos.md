@@ -14,7 +14,7 @@ apuesta:
   o: [Que en el país van juntos, Que el deporte hace dormir mejor, Ninguna de las dos cosas]
   x: "El sorteo de la muestra permite hablar del país. Pero nadie sorteó quién hace deporte, así que no sabes si es la causa."
 confunde:
-  - [sorteo, "Esa ficha trata solo del segundo sorteo."]
+  - [sorteo, "**\"Si el programa se sorteó bien, el resultado vale para todo el país.\"** Es falso. Ese sorteo permite medir el efecto en quienes participaron. Para hablar del país hay que sortear también a quién se estudia. La otra ficha trata solo del sorteo del programa."]
   - [sorteado, "Esa trata solo del primero."]
 ---
 ## Notación
@@ -66,6 +66,8 @@ $$V(\hat\tau)=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}}-\frac{S_\tau^2}{\n{2}{N
 Aquí $S_1^2$, $S_0^2$ y $S_\tau^2$ son de la población entera.
 
 ## Demostración
+**El plan.** Los dos sorteos actúan a la vez, y juntos complican la cuenta. Se separan: primero se deja fija la muestra y solo actúa el sorteo del programa, y después se promedia sobre las muestras. La varianza también se parte así, y al sumar las dos partes un término se cancela.
+
 ### 1. Muestra fija
 Una vez que sabes quiénes entraron, solo queda el segundo sorteo. Es el teorema de la ficha anterior, con el estudio en el papel de la población. **Queda probado (a).** Aunque la muestra sea de voluntarios, estimas un efecto causal: el que tuvo en ellos.
 :::usa sorteo
@@ -144,7 +146,7 @@ En el estudio, el 80 % vive en la ciudad y el efecto es de 5 puntos allí y de 1
 :::respuesta 3 puntos
 Correcto: 0.5 × 5 + 0.5 × 1.
 :::
-:::si 4.2
+:::si 4.2 sin-pesos
 Ese es el efecto promedio en el estudio. Usa los pesos del país.
 :::
 :::pista

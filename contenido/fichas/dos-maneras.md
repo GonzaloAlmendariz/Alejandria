@@ -17,7 +17,7 @@ apuesta:
   o: ["3, uno por persona", "2, uno por variable", "6, uno por dato"]
   x: "La flecha de una variable tiene un número por persona. Cada número avanza por su propio eje."
 confunde:
-  - [punto, "Allá se comparan dos flechas por su ángulo. Aquí se aprende a ver una variable como flecha."]
+  - [punto, "**\"Una base solo se puede dibujar con un punto por persona.\"** Es falso. También se dibuja con una flecha por variable, en un espacio con un eje por persona. La otra ficha compara dos de esas flechas por su ángulo."]
 ---
 ## Notación
 :::anota
@@ -72,6 +72,8 @@ $$\lVert\mathbf x\rVert^2=\n{1}{n\bar x^2}+\n{2}{(n-1)S^2}$$
 :::
 
 ## Demostración
+**El plan.** Una flecha con muchos ejes no se puede dibujar, pero su largo sí se calcula: cada persona agrega un eje perpendicular, y se usa Pitágoras cada vez. Eso da (a). Sin el promedio, ese largo al cuadrado es la varianza por $n-1$. (c) junta las dos partes, y el cruce vale cero porque las distancias al promedio suman cero.
+
 ### 1. Largo con dos personas
 :::boceto pitagoras 4 3
 
@@ -166,7 +168,7 @@ Correcto.
 :::si 26
 Ese es el largo al cuadrado sin el promedio. Falta dividir entre $n-1$.
 :::
-:::si 8.67
+:::si 8.67 n-menos-1
 Dividiste entre 3. Con $n=3$, se divide entre 2.
 :::
 :::pista
@@ -183,7 +185,7 @@ Correcto. No hizo falta ver los datos.
 :::si 180
 Falta dividir entre $n-1=4$.
 :::
-:::si 36
+:::si 36 n-menos-1
 Dividiste entre 5.
 :::
 :::pista

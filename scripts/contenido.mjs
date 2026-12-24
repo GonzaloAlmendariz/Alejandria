@@ -6,6 +6,8 @@ import katex from "katex";
 import MarkdownIt from "markdown-it";
 import { load as yaml } from "js-yaml";
 import { BANCO } from "../src/ejercicios/banco.mjs";
+import { FAMILIAS } from "../src/ejercicios/familias.mjs";
+import { simbolos } from "./indice-simbolos.mjs";
 
 const md = new MarkdownIt({ html: true, typographer: false });
 
@@ -123,7 +125,11 @@ function problema([titulo, cuerpo], donde) {
       const [, de, unidad] = arg.match(/^([-\d.\s]*)(.*)$/), [valor, tol] = de.trim().split(/\s+/).map(Number);
       if (!de.trim() || !Number.isFinite(valor)) throw new Error(`${donde}: respuesta sin número en "${titulo}"`);
       p.respuesta = { valor, tol: Number.isFinite(tol) ? tol : Math.max(0.0006, Math.abs(valor) * 0.004), dice: texto(dentro), ...(unidad && { unidad }) };
-    } else if (tipo === "si") p.errores.push({ valor: Number(arg), dice: texto(dentro) });
+    } else if (tipo === "si") {
+      const [valor, familia] = arg.split(/\s+/);
+      if (!Number.isFinite(Number(valor)) || (familia && !(familia in FAMILIAS))) throw new Error(`${donde}: error previsto "${arg}" en "${titulo}"`);
+      p.errores.push({ valor: Number(valor), dice: texto(dentro), ...(familia && { familia }) });
+    }
     else if (tipo === "opciones") {
       // La primera opción es la correcta; la app las mezcla. Después de " :: " va lo que se contesta.
       p.opciones = dentro.split("\n").filter(Boolean).map((l) => {
@@ -136,6 +142,13 @@ function problema([titulo, cuerpo], donde) {
   }
   if (!p.solucion) throw new Error(`${donde}: el problema "${titulo}" no tiene solución`);
   return p;
+}
+
+/** Una respuesta modelo: la pregunta, el texto, las ideas que lleva y la que más se suele omitir. */
+function compilaModelo({ arg, dentro }) {
+  const lineas = dentro.split("\n"), ideas = lineas.filter((l) => l.startsWith("- ")).map((l) => texto(l.slice(2), true)), falta = lineas.find((l) => l.startsWith("falta | "));
+  if (!arg || !ideas.length || !falta) throw new Error(`:::modelo necesita la pregunta, sus ideas y "falta |"`);
+  return { pregunta: texto(arg, true), html: texto(lineas.filter((l) => !/^(- |falta \| )/.test(l)).join("\n")), ideas, falta: texto(falta.slice(8), true) };
 }
 
 export function leeTemario(raiz) {
@@ -216,8 +229,9 @@ export function compilaFicha(archivo, temario) {
         s.html = texto(intro); s.problemas = ps.map((p) => problema(p, id));
       } else {
         const [intro, ps] = corta(dentro, "###");
-        const [t, l] = bloques(intro);
+        const [t, todos] = bloques(intro), l = todos.filter((x) => x.tipo !== "modelo"), modelo = todos.find((x) => x.tipo === "modelo");
         s.html = texto(t); s.lados = lados(l, id);
+        if (modelo) s.modelo = compilaModelo(modelo);
         s.partes = ps.map(([pt, pc]) => { const [a, b] = bloques(pc); return { titulo: texto(pt, true), html: texto(a), lados: lados(b, id) }; });
       }
       f.secciones.push(s);
@@ -232,7 +246,8 @@ export function compilaFicha(archivo, temario) {
 /** Lo que necesitan el índice, el buscador y las vistas breves. La teoría y la fórmula viajan con cada ficha. */
 export function resumen(f) {
   const { secciones, apuesta, confunde, formula: _, ...r } = f;
-  return { ...r, cotidianas: COTIDIANAS[f.id] ?? [], formas: FORMAS[f.id] ?? [], funciones: deR(secciones.find((s) => s.tipo === "r")?.html ?? ""), escrita: true, clases: clases(f), partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
+  const familias = Object.fromEntries(secciones.flatMap((s) => (s.problemas ?? []).flatMap((p, k) => p.errores.filter((e) => e.familia).map((e) => [`${f.id}-p${k + 1}:${e.valor}`, e.familia]))));
+  return { ...r, ...(Object.keys(familias).length && { familias }), cotidianas: COTIDIANAS[f.id] ?? [], formas: FORMAS[f.id] ?? [], funciones: deR(secciones.find((s) => s.tipo === "r")?.html ?? ""), escrita: true, clases: clases(f), partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
 }
 
 export function compilaCapitulo(archivo) {
@@ -255,8 +270,9 @@ const conDatos = (arg) => { if (!arg) return undefined; const [cual, ...d] = arg
 
 export function compilaGuia(archivo) {
   const [c, cuerpo] = cabecera(archivo);
-  const [intro, pasos] = corta(cuerpo, "##");
+  const [intro, partes] = corta(cuerpo, "##"), r = partes.find(([t]) => t === "En R"), pasos = partes.filter((x) => x !== r);
   return {
+    codigo: r && texto(r[1]),
     id: path.basename(archivo, ".md"), orden: c.orden, titulo: c.titulo, preguntas: c.preguntas ?? [], html: texto(intro),
     pasos: pasos.map(([titulo, d]) => {
       const [t, l] = bloques(d), extra = l.find((x) => !["calculadora", "copia", "campos"].includes(x.tipo));
@@ -286,7 +302,7 @@ export function compilaDinamica(archivo) {
   const { p: pregunta, unidad = "", o, min = 0, max, rangos = [] } = c.apuesta;
   return {
     id, orden: c.orden, titulo: c.titulo, capitulo: c.capitulo, fichas: c.fichas, linea: c.linea, html: texto(encargo), despues: texto(p["Después"]), senal: texto(p["Señal de aprendizaje"]),
-    apuesta: { p: texto(pregunta, true), unidad, o, min, max, rangos: rangos.map(([de, a, dice, solo]) => ({ de, a, dice: texto(dice, true), solo: solo && [solo].flat() })) }, gemelo: problema(corta(p.Gemelo, "###")[1][0], id),
+    apuesta: { p: texto(pregunta, true), unidad, o, min, max, rangos: rangos.map(([de, a, dice, solo]) => ({ de, a, dice: texto(dice, true), solo: solo && [solo].flat() })) }, segunda: (c.segunda ?? []).map(([mandos, dice]) => ({ mandos, dice: texto(dice, true) })), gemelo: problema(corta(p.Gemelo, "###")[1][0], id),
   };
 }
 
@@ -307,13 +323,14 @@ export function todo(raiz) {
   return { temario, fichas, capitulos: lista(raiz, "capitulos").map(compilaCapitulo), guias: lista(raiz, "guias").map(compilaGuia).sort((a, b) => a.orden - b.orden), historias: lista(raiz, "historias").map(compilaHistoria).sort((a, b) => a.anio - b.anio), dinamicas: lista(raiz, "laboratorio").map(compilaDinamica).sort((a, b) => a.orden - b.orden), diseno: compilaDiseno(path.join(raiz, "contenido/diseno.md")) };
 }
 
-/** Complemento de Vite: "virtual:catalogo" y cada ficha por separado, para que la app abra rápido. */
+/** Complemento de Vite: "virtual:catalogo", los símbolos del Índice y cada ficha por separado, para que la app abra rápido. */
 export function complementoContenido(raiz) {
-  const CAT = "\0virtual:catalogo", FI = "\0virtual:ficha/";
+  const CAT = "\0virtual:catalogo", FI = "\0virtual:ficha/", SIM = "\0virtual:simbolos";
   return {
     name: "alejandria-contenido",
     resolveId(id) {
       if (id === "virtual:catalogo") return CAT;
+      if (id === "virtual:simbolos") return SIM;
       if (id.startsWith("virtual:ficha/")) return "\0" + id;
     },
     load(id) {
@@ -323,6 +340,7 @@ export function complementoContenido(raiz) {
         const cargas = t.fichas.map((f) => `${JSON.stringify(f.id)}:()=>import(${JSON.stringify("virtual:ficha/" + f.id)})`).join(",");
         return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const dinamicas=${JSON.stringify(t.dinamicas)};export const diseno=${JSON.stringify(t.diseno)};export const sentidos=${JSON.stringify(SENTIDOS)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
       }
+      if (id === SIM) return `export default ${JSON.stringify(simbolos(todo(raiz).fichas))}`;
       if (id.startsWith(FI)) return `export default ${JSON.stringify(compilaFicha(path.join(raiz, "contenido/fichas", id.slice(FI.length) + ".md"), leeTemario(raiz)))}`;
     },
     configureServer(s) { s.watcher.add(path.join(raiz, "contenido")); },

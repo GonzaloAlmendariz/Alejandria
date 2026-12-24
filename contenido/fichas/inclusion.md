@@ -15,8 +15,8 @@ apuesta:
   o: ["No necesariamente", "Sí, eso la define", "Solo si salen más de 30"]
   x: "Falta saber qué grupos pueden salir juntos. Cuatro manzanas enteras también dan 1/9 a cada hogar, y son una muestra muy distinta."
 confunde:
+  - [sorteado, "**\"Si todos tienen la misma probabilidad de salir, el error es el de una muestra simple.\"** Es falso. También importa qué pares pueden salir juntos. El sorteo simple es un diseño entre muchos, y este concepto sirve para todos."]
   - [peso-idea, "El peso es su inverso: si sales 1 de cada 9 veces, representas a 9."]
-  - [sorteado, "El sorteo simple es un diseño entre muchos. Este concepto sirve para todos."]
 ---
 ## Notación
 Cuatro casas en dos calles: A y B en una, C y D en la otra. Se sortea una casa de cada calle.
@@ -76,6 +76,8 @@ $$\n{1}{\sum_{i=1}^N\pi_i}=\n{2}{E(\text{tamaño de la muestra})}$$
 Dos diseños pueden tener las mismas $\pi_i$ y distintas $\pi_{ij}$. Entonces sus errores pueden ser distintos.
 
 ## Demostración
+**El plan.** Un diseño puede tener muchísimas muestras posibles. En vez de recorrerlas, se mira una casa con una variable que vale 1 o 0, y su promedio es la probabilidad de salir. Con dos casas se hace lo mismo con el producto. Para (d) basta un ejemplo: dos diseños con las mismas $\pi_i$ y distinto error.
+
 ### 1. Variable que vale 0 o 1
 $Z_i$ vale 1 en las muestras que contienen a $i$ y 0 en las demás. Su promedio sobre todos los sorteos es la suma de las probabilidades de las primeras:
 :::anota
@@ -277,3 +279,10 @@ sapply(1:4, function(i) mean(colSums(una == i))) # 0.5 0.5 0.5 0.5
 1. Por qué las probabilidades de inclusión suman $n$ y no 1.
 1. Dos diseños con las mismas probabilidades y distinto error.
 1. Por qué una lista incompleta no se corrige con pesos.
+:::modelo Por qué las probabilidades de inclusión suman $n$ y no 1.
+Cada probabilidad dice si una casa entra o no, y entran varias a la vez. Al sumarlas se obtiene cuántas casas entran en promedio. Si la muestra siempre tiene $n$ casas, la suma es $n$. Con cuatro casas y dos sorteadas, cada una tiene 1/2, y $4 \times \tfrac{1}{2} = 2$.
+- Entran varias casas a la vez.
+- La suma de las indicadoras es el tamaño de la muestra.
+- La esperanza de cada indicadora es su probabilidad.
+falta | Pensar que las casas compiten por un solo lugar. Las probabilidades suman 1 solo cuando sale una.
+:::

@@ -16,8 +16,8 @@ apuesta:
   o: ["No, el vale tampoco debe actuar por otra vía", "Sí, el sorteo garantiza todo", "Sí, si la muestra es grande"]
   x: "Si el vale también trae un bono de pasaje, el ingreso cambia por otra vía. El sorteo no evita eso."
 confunde:
+  - [omitida, "**\"El mejor instrumento es el que más se relaciona con el resultado.\"** Es falso. Debe cambiar la participación, y llegar al resultado solo por esa vía. Un control corrige por una variable que mediste. Un instrumento sirve aunque no sepas qué falta."]
   - [ofrecido, "El mismo cálculo con dos grupos. Aquí el instrumento puede ser cualquier variable, y casi nunca la sorteaste tú."]
-  - [omitida, "Un control corrige por una variable que mediste. Un instrumento sirve aunque no sepas qué falta."]
 ---
 ## Notación
 :::anota
@@ -70,6 +70,8 @@ $$\n{1}{\beta}+\frac{\n{2}{\gamma}}{\n{3}{\pi}}$$
 :::
 
 ## Demostración
+**El plan.** La participación se relaciona con cosas que no mediste, y por eso la regresión común tiene sesgo. El instrumento no se relaciona con ellas. Si las covarianzas se toman con $Z$, esa parte vale cero y se despeja $\beta$. (b) es el caso de dos grupos, y (c) repite la cuenta cuando $Z$ también actúa por otra vía.
+
 ### 1. Covarianzas con $Z$
 :::anota
 $$\operatorname{Cov}(Z,Y)=\n{1}{\beta}\operatorname{Cov}(Z,D)+\n{2}{\operatorname{Cov}(Z,u)}$$
@@ -142,6 +144,9 @@ Correcto. Otra cosa es si la distancia es un buen instrumento.
 Multiplicaste. Se divide.
 :::
 :::pista
+Los 45 soles los produjo solo la parte que se capacitó por vivir cerca.
+:::
+:::pista
 $45/0.30$.
 :::
 :::solución
@@ -185,7 +190,7 @@ $20/0.4=50$.
 ### Instrumento para el servicio militar
 Quieres el efecto de hacer servicio militar sobre el delito. ¿Qué instrumento es mejor?
 :::opciones
-- Un sorteo por número de documento que decide a quién llaman :: Correcto. Es el que se usó en Argentina. Queda por discutir si ser llamado cambia algo más.
+- Un sorteo que decide a quién llaman :: Correcto. Es el que se usó en Argentina. Queda por discutir si ser llamado cambia algo más.
 - Tener un padre militar :: Cambia la crianza, el barrio y el ingreso. Influye por muchas vías.
 - Haber querido hacer el servicio :: Es justo lo que no se puede comparar.
 :::

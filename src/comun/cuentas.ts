@@ -1,5 +1,5 @@
 import { propios } from "./algebra";
-import { cuantil, fijo, lee, media, Phi, S2, Sxy, tCuantil } from "./numeros";
+import { cuantil, fijo, lee, leeLista, media, Phi, S2, Sxy, tCuantil } from "./numeros";
 
 type Campo = [clave: string, rotulo: string, inicial: string];
 /** En los campos de `listas` se escriben varios números; llegan en el segundo argumento. Los de `opcionales` pueden quedar vacíos. */
@@ -325,3 +325,11 @@ export const comoSeLee = (rotulo: string) => ({
 export const inicio = (cual: string, datos: Record<string, string> = {}): Record<string, string> => Object.fromEntries(CUENTAS[cual].campos.map(([k, , v]) => [k, datos[k] ?? v]));
 /** Los números de los campos. Uno vacío es NaN. */
 export const numeros = (cual: string, x: Record<string, string>): Record<string, number> => Object.fromEntries(CUENTAS[cual].campos.map(([k, r]) => [k, lee(x[k], comoSeLee(r))]));
+
+/** Lo que da una calculadora con esos textos en sus campos: el resultado, o lo que falta o está mal escrito. */
+export function resultado(cual: string, x: Record<string, string>) {
+  const c = CUENTAS[cual], v = numeros(cual, x), es = (k: string) => c.listas?.includes(k), listas = Object.fromEntries((c.listas ?? []).map((k) => [k, leeLista(x[k], comoSeLee(c.campos.find(([z]) => z === k)![1]))]));
+  const malo = c.campos.find(([k]) => x[k].trim() && (es(k) ? listas[k].some(Number.isNaN) : Number.isNaN(v[k]))), falta = c.campos.find(([k]) => !x[k].trim() && !c.opcionales?.includes(k));
+  const r = malo ? (es(malo[0]) ? `En "${malo[1]}" hay un valor que no es un número.` : `"${x[malo[0]]}" no es un número.`) : falta ? `Falta: ${falta[1]}.` : c.hace(v, listas);
+  return { r, v, listas, malo };
+}

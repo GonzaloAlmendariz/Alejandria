@@ -49,6 +49,9 @@ Ese es el que sale controlando.
 Un año de estudios no da el empleo seguro: sube la probabilidad en 0.10.
 :::
 :::pista
+Sin controlar el empleo, el coeficiente junta dos caminos: el directo y el que pasa por el empleo.
+:::
+:::pista
 $50+1200\cdot0.10$.
 :::
 :::solución

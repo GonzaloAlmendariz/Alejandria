@@ -15,7 +15,7 @@ apuesta:
   o: [Que gastan menos que las otras, Que gastan más que las otras, Que gastan lo mismo]
   x: "Ya gastaban mucho menos antes. El programa las ayuda, pero no alcanza a borrar esa distancia. Lo que ves mezcla las dos cosas."
 confunde:
-  - [sesgo-seleccion, "El contrafactual es lo que falta. El sesgo de selección es el error que cometes al reemplazarlo con un grupo distinto."]
+  - [sesgo-seleccion, "**\"El contrafactual es cómo estaba la gente antes del programa.\"** Es falso. Es cómo estaría ahora sin él, y mientras tanto pudieron cambiar otras cosas. El sesgo de selección es el error de reemplazarlo con un grupo distinto."]
   - [esperanza, "Un efecto promedio es el promedio de muchos efectos. Puede ser cero aunque a unos los ayude y a otros los perjudique."]
 ---
 ## Notación
@@ -83,6 +83,8 @@ $$(\n{1}{\sigma_1}-\n{2}{\sigma_0})^2\le \n{3}{V(\tau_i)}\le(\sigma_1+\sigma_0)^
 :::
 
 ## Demostración
+**El plan.** De cada persona solo se ve uno de sus dos resultados, y su efecto no se puede calcular. Una variable de ceros y unos indica cuál se ve. Los promedios sí se pueden separar, y de ahí sale (b). Para saber cuánto varía el efecto hace falta una covarianza que nadie ve, así que solo se acota.
+
 ### 1. Variable de ceros y unos
 Prueba con los dos valores de $T_i$:
 :::anota
@@ -198,7 +200,7 @@ Es la esperanza total del capítulo 2 aplicada a $\tau_i$, con $T$ como grupo. E
 ### Efecto constante
 Con un programa, el ingreso tiene desviación estándar de 30, y sin él, de 20. ¿Es posible que el efecto haya sido el mismo para todos?
 :::opciones
-- No: si fuera el mismo, las dos desviaciones serían iguales :: Correcto. Sumar una constante no cambia la dispersión.
+- No, las dos desviaciones serían iguales :: Correcto. Un mismo efecto para todos es una constante. Sumar una constante no cambia la dispersión.
 - Sí, si el efecto fue de 10 :: Sumar 10 a todos mueve el promedio, no la desviación.
 - No se puede decir nada del efecto :: No se puede calcular, pero sí acotar: su desviación es de al menos 10.
 :::

@@ -16,7 +16,7 @@ apuesta:
   o: [A quienes sacaron cerca de 14, A todos los becados, A todos los postulantes]
   x: "Quien sacó 19 no tiene con quién compararse cerca. Si se quiere mover un poco el corte, este resultado es el que interesa."
 confunde:
-  - [filtraciones, "Allá cruzar el corte sube la probabilidad de entrar. Aquí la decide."]
+  - [filtraciones, "**\"A los dos lados del corte la gente es igual, así que basta restar los promedios.\"** Es falso si el puntaje también se relaciona con el resultado. Por eso se usa una recta a cada lado. En la otra ficha, cruzar el corte sube la probabilidad de entrar. Aquí la decide."]
   - [mita, "Es la misma idea, con una frontera en un mapa en vez de un puntaje."]
 ---
 ## Notación
@@ -58,6 +58,8 @@ $$\n{1}{\frac{8\sigma^2}m}\quad\text{en vez de}\quad\n{2}{\frac{2\sigma^2}m}$$
 :::
 
 ## Demostración
+**El plan.** En el corte no hay con quién comparar: de un lado todos reciben y del otro, nadie. Se llega a él por los dos lados, y el salto que queda es el efecto. (b) mide cuánto se equivoca quien compara los promedios de una ventana. (c) calcula cuánta precisión se pierde al corregir eso con dos rectas.
+
 ### 1. Límites en el corte
 Por arriba todos reciben: el promedio de $Y$ es $E[Y(1)\mid R=r]$, y al acercarse llega a $E[Y(1)\mid R=c]$, porque no salta. Por abajo nadie recibe, y llega a $E[Y(0)\mid R=c]$. Resta. **Queda probado (a).**
 :::usa metodos
@@ -157,7 +159,7 @@ Con dos rectas y casos repartidos por igual, reduces la ventana a la mitad. ¿Po
 :::respuesta 1.414 0.01
 Correcto. Quedan la mitad de los casos.
 :::
-:::si 2
+:::si 2 sin-raiz
 Ese es el factor de la varianza.
 :::
 :::pista

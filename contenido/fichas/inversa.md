@@ -12,7 +12,7 @@ formula: |
 figura: inversa
 calculadora: inversa
 confunde:
-  - [sistemas, "Resolver un sistema no necesita la inversa. Eliminar es más rápido y más exacto."]
+  - [sistemas, "**\"La inversa se obtiene al invertir cada número de la matriz.\"** Es falso, salvo en una matriz diagonal. Es la matriz que deshace el movimiento completo. Para resolver un sistema no hace falta: eliminar es más rápido y más exacto."]
 ---
 ## La idea
 Si $A$ mueve la hoja, $A^{-1}$ la devuelve a su lugar:
@@ -34,6 +34,8 @@ $$(AB)^{-1}=\n{1}{B^{-1}}\n{2}{A^{-1}}$$
 **Determinante cercano a cero.** Volver de una hoja muy delgada obliga a estirar mucho. Un cambio pequeño en $\mathbf b$ se vuelve enorme en $\mathbf x$. Eso les pasa a los coeficientes cuando dos variables dicen casi lo mismo.
 
 ## Demostración
+**El plan.** La fórmula de dos por dos se comprueba: se multiplica por la matriz original y tiene que salir la identidad. Con ella se lee la casilla que da la varianza de un coeficiente. Al compararla con el caso de una sola variable, se ve cuánto crece esa varianza cuando las dos comparten información.
+
 ### Fórmula de dos por dos
 Multiplica, fila por columna:
 :::anota
@@ -102,7 +104,7 @@ Dos variables tienen correlación de 0.8. ¿Por cuánto se multiplica el error e
 :::respuesta 1.67
 Correcto.
 :::
-:::si 2.78
+:::si 2.78 sin-raiz
 Ese es el VIF, que va con la varianza. Falta la raíz.
 :::
 :::pista

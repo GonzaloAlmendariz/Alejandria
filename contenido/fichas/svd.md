@@ -72,6 +72,9 @@ Correcto.
 Falta dividir entre $n-1$.
 :::
 :::pista
+El valor propio es una varianza. El valor singular es una longitud, sin elevar ni dividir.
+:::
+:::pista
 $20^2/50$.
 :::
 :::solución
@@ -88,6 +91,9 @@ Correcto.
 :::
 :::si 54.5
 Se elevan al cuadrado antes de dividir.
+:::
+:::pista
+Eleva cada valor al cuadrado antes de comparar.
 :::
 :::pista
 $36/(36+9+4)$.

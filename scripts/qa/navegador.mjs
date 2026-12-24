@@ -39,6 +39,7 @@ async function mide(p) {
     for (const t of document.querySelectorAll(".lienzo text")) { const c = t.getBoundingClientRect(), s = t.ownerSVGElement.getBoundingClientRect(); if (c.width && (c.left < s.left - 6 || c.right > s.right + 6)) fuera.push(`letrero cortado en la figura: ${t.textContent}`); }
     // Con letra grande una fórmula larga se desliza dentro de su renglón, como en el teléfono.
     if (ancho > 900 && !document.documentElement.dataset.letra) for (const h of document.querySelectorAll(".ec, .ec .katex-display, .ec .katex")) if (h.scrollWidth > h.clientWidth + 3) fuera.push(`fórmula cortada: ${h.textContent.slice(0, 40)}`);
+    if (ancho <= 900) for (const h of document.querySelectorAll("[data-ficha] .ec:not(:has(nota-formula)),.anota-ec")) if (h.clientWidth && h.scrollWidth > h.clientWidth + 3) { if (h.closest(".fic")) fuera.push(`fórmula principal cortada: ${h.textContent.slice(0, 40)}`); else if (!h.classList.contains("hay-mas")) fuera.push(`fórmula cortada sin aviso: ${h.textContent.slice(0, 40)}`); }
     for (const h of document.querySelectorAll(".nota dt")) { const d = h.getBoundingClientRect(); for (const b of h.querySelectorAll(".katex-html .base")) if (b.getBoundingClientRect().right > d.right + 9) { fuera.push(`símbolo encimado: ${h.textContent.slice(0, 30)}`); break; } }
     for (const f of document.querySelectorAll("nota-formula.flechas")) {
       const m = f.getBoundingClientRect(), l = [...f.querySelectorAll(".anota-notas>li,.anota-lee,.anota-ec>*")].map((e) => [e, e.getBoundingClientRect()]).filter(([, c]) => c.width);
@@ -63,7 +64,7 @@ async function huecos(p) {
     const m = e.getBoundingClientRect(), l = [...document.querySelectorAll(".fic>.txt>*")].map((x) => x.getBoundingClientRect()).filter((c) => c.height && c.left >= m.right - 1 && c.top < m.bottom).sort((a, b) => a.top - b.top);
     let texto = 0, fin = l[0]?.bottom ?? 0;
     for (const c of l.slice(1)) { texto = Math.max(texto, c.top - fin - 32); fin = Math.max(fin, c.bottom); }
-    return [["junto a la figura", e.clientHeight - 64 - e.firstElementChild.offsetHeight], ["en la columna del texto", texto]].filter(([, n]) => n > 240).map(([d, n]) => `quedan ${Math.round(n)}px vacíos ${d}`);
+    return [["junto a la figura", e.clientHeight - 64 - e.firstElementChild.offsetHeight - (parseFloat(e.parentElement.style.getPropertyValue("--bajo")) || 0)], ["en la columna del texto", texto]].filter(([, n]) => n > 240).map(([d, n]) => `quedan ${Math.round(n)}px vacíos ${d}`);
   });
   r.forEach((x) => falla(p.donde, x));
 }
@@ -71,15 +72,34 @@ async function mueve(p) {
   for (const f of await p.$$("[data-figura]")) {
     const nombre = await f.getAttribute("data-figura");
     await p.waitForFunction((e) => e.childElementCount > 0, f).catch(() => falla(p.donde, `la figura ${nombre} no se dibujó`));
-    // Lo que se ve y el valor de cada mando. Los identificadores cambian cada vez que la figura se monta.
-    const foto = () => f.evaluate((e) => e.innerHTML.replace(/[a-z]+-\d+/g, "") + [...e.querySelectorAll("input")].map((i) => i.value)), antes = await foto();
+    // Lo que se ve y el valor de cada mando. Los identificadores cambian cada vez que la figura se monta, y un mando queda fijo según lo que se haya bajado.
+    const foto = () => f.evaluate((e) => e.innerHTML.replace(/[a-z]+-\d+| fija/g, "") + [...e.querySelectorAll("input")].map((i) => i.value)), antes = await foto();
     for (const m of await f.$$("input[type=range]")) for (const k of ["min", "max", "medio"]) await m.evaluate((e, k) => { e.value = k === "medio" ? (Number(e.min) + Number(e.max)) / 2 : e[k]; e.dispatchEvent(new Event("input", { bubbles: true })); }, k);
     const n = await f.$$eval("button", (l) => l.length);
     for (let i = 0; i < n; i++) await f.evaluate((e, i) => e.querySelectorAll("button")[i]?.click(), i);
     const t = await f.innerText();
     if (/NaN|undefined|Infinity|∞/.test(t) || (await f.innerHTML()).includes("NaN")) falla(p.donde, `la figura ${nombre} muestra un valor roto`);
+    // La letra de la figura se lee, y con cada mando en sus extremos ningún rótulo queda fuera del dibujo.
+    const mal = await f.evaluate((e, sinTope) => {
+      const r = new Set(), mira = (cuando) => { for (const s of e.querySelectorAll("svg.lienzo")) {
+        const m = s.getBoundingClientRect(), k = m.width / s.viewBox.baseVal.width;
+        if (!m.width) continue;
+        for (const t of s.querySelectorAll("text")) {
+          const c = t.getBoundingClientRect(), z = parseFloat(getComputedStyle(t).fontSize) * k, q = t.textContent.slice(0, 24);
+          if (!c.width || !q.trim()) continue;
+          if (z < 11.5) r.add(`letra de ${z.toFixed(1)}px: ${q}`);
+          if (!sinTope && (c.left < m.left - 12 || c.right > m.right + 12 || c.top < m.top - 12 || c.bottom > m.bottom + 12)) r.add(`rótulo fuera del dibujo ${cuando}: ${q}`);
+        }
+      } };
+      for (const i of e.querySelectorAll("input[type=range]")) { const antes = i.value; for (const v of [i.min, i.max, antes]) { i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); mira(`con ${i.closest(".regla")?.querySelector("span").textContent} en ${v}`); } }
+      mira("al abrir");
+      return [...r];
+    }, ["inversa", "producto"].includes(nombre)); // Al combinar matrices, las flechas crecen sin límite: eso es lo que muestran.
+    mal.slice(0, 4).forEach((x) => falla(p.donde, `figura ${nombre}, ${x}`));
+    if (await f.evaluate((e) => [...e.querySelectorAll("[aria-live]")].some((x) => x.textContent === "No se pudo copiar."))) falla(p.donde, `la figura ${nombre} no se pudo copiar`);
     const vuelve = await f.evaluate((e) => { const b = [...e.querySelectorAll("button")].find((x) => x.textContent === "Reiniciar la figura"); b?.click(); return Boolean(b); });
-    if (vuelve && (await foto()) !== antes) falla(p.donde, `la figura ${nombre} no vuelve a su estado inicial al reiniciarla`);
+    const luego = vuelve ? await foto() : antes;
+    if (luego !== antes) { let i = 0; while (luego[i] === antes[i]) i++; falla(p.donde, `la figura ${nombre} no vuelve a su estado inicial al reiniciarla: "${antes.slice(i - 30, i + 30)}" y después "${luego.slice(i - 30, i + 30)}"`); }
   }
 }
 
@@ -119,13 +139,13 @@ try {
       if (!/^Aciertos: \d de \d$/.test(await p.locator("#metodo p.leer").innerText())) falla(p.donde, "los casos no terminan"); await mide(p);
     }
   });
-  if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });
+  if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .listas button")) { await t.click(); await p.waitForSelector("#lista-indice li"); await mide(p); for (const c of await p.$$("#lista-indice .chico")) { await c.click(); await mide(p); await c.click(); } } });
   // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
   if (!solo) trabajos.push(async (p) => {
     await abre(p, "/indice", "main h1"); await p.getByRole("button", { name: "Capítulos", exact: true }).click(); await p.evaluate(() => scrollTo(0, 3000));
     await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.waitForSelector("[data-ficha=varianzas]"); await p.getByText("Ir a los problemas").click(); await p.waitForTimeout(800);
     const y = await p.evaluate(() => Math.round(document.querySelector("#s-problemas").getBoundingClientRect().top)); if (y < 60 || y > 170) falla(p.donde, `el salto a los problemas cayó a ${y} px`);
-    await p.goBack(); await p.waitForSelector(".letra, .lista"); await p.waitForTimeout(300);
+    await p.goBack(); await p.waitForSelector("#lista-indice li"); await p.waitForTimeout(300);
     const v = await p.evaluate(() => scrollY); if (Math.abs(v - 3000) > 2) falla(p.donde, `al volver al índice quedó en ${v} y estaba en 3000`);
   });
   // El laboratorio se juega entero: mandos, apuesta, revelar, explicar y el gemelo.

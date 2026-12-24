@@ -16,7 +16,7 @@ apuesta:
   o: ["0.067", "0.05", "Tan chico como quieras, si el efecto es enorme"]
   x: "Son 15 regiones contando la tuya. El valor más chico sale si la tuya es la más extrema: 1 de 15."
 confunde:
-  - [did, "Allá el grupo de comparación se elige y todos pesan igual. Aquí los pesos se buscan para copiar el pasado."]
+  - [did, "**\"El control sintético es la región que más se parece a la tuya.\"** Es falso. Es una mezcla de varias, y puede que ninguna se parezca por separado. En la doble resta el grupo de comparación se elige y todos pesan igual. Aquí los pesos se buscan para copiar el pasado."]
   - [emparejar, "Emparejar busca personas parecidas en variables. Aquí se busca copiar una trayectoria."]
 ---
 ## Notación
@@ -69,6 +69,8 @@ $$V(\hat\tau_t)=\sigma^2\Bigl(\n{1}{1}+\n{2}{\sum_jw_j^2}\Bigr)$$
 :::
 
 ## Demostración
+**El plan.** Nadie vio tu región sin la política. Se usa un modelo donde cada región tiene una parte común a todas y otra propia. Al restar la región sintética, la parte común se cancela porque los pesos suman 1. Quedan el efecto, un paréntesis que se anula si los pesos copian bien el pasado y la variación al azar, de la que sale la varianza.
+
 ### 1. Resta de la región sintética
 :::anota
 $$\begin{aligned}Y_{1t}-\sum_jw_jY_{jt}&=\tau_t+\n{1}{\delta_t\Bigl(1-\sum_jw_j\Bigr)}\\&\quad+\lambda_t\Bigl(\mu_1-\sum_jw_j\mu_j\Bigr)\\&\quad+\varepsilon_{1t}-\sum_jw_j\varepsilon_{jt}\end{aligned}$$
@@ -140,7 +142,7 @@ Los pesos son 0.6 y 0.4. En el año 5 los donantes valen 50 y 40, y la región, 
 :::respuesta 6
 Correcto.
 :::
-:::si 7
+:::si 7 sin-pesos
 Usaste el promedio simple de los donantes.
 :::
 :::pista
@@ -186,7 +188,7 @@ $\sqrt{4\cdot1.25}=\sqrt5=2.24$.
 ### Región fuera del rango de los donantes
 Tu región siempre fue más rica que cualquier donante. ¿Puede el control sintético copiarla?
 :::opciones
-- No, un promedio con pesos positivos queda entre los donantes :: Correcto. Se puede intentar con los cambios, en vez de los niveles, y decirlo.
+- No, queda entre los donantes :: Correcto. Los pesos son positivos. Se puede intentar con los cambios, en vez de los niveles, y decirlo.
 - Sí, con pesos grandes :: Los pesos suman 1.
 - Sí, con más años previos :: Más años no agregan donantes más ricos.
 :::

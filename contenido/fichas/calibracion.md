@@ -18,7 +18,7 @@ apuesta:
   o: ["Solo la parte que se explica por sexo y edad", "Sí, por completo", "No, calibrar no cambia ningún resultado"]
   x: "Lo que sexo y edad no explican sigue igual que antes. Si quienes desconfían contestan menos, a igual sexo y edad, el sesgo se queda."
 confunde:
-  - [estratos, "Los estratos se fijan antes de sortear. Posestratificar ajusta después, cuando el azar ya decidió cuántos salieron de cada grupo."]
+  - [estratos, "**\"Si la muestra ya coincide con el censo, no queda sesgo.\"** Es falso. Solo se corrige lo que explican las variables que usaste, como sexo y edad. Los estratos se fijan antes de sortear. Posestratificar ajusta después, cuando el azar ya decidió cuántos salieron de cada grupo."]
   - [cubo, "El cubo consigue que los totales coincidan al sortear. Calibrar los iguala al final."]
 ---
 ## Notación
@@ -83,6 +83,8 @@ $$\n{1}{\sum_{\mathcal S}w_iy_i-\sum_{\mathcal U}y_i}=\n{2}{\sum_{\mathcal S}w_i
 :::
 
 ## Demostración
+**El plan.** Muchos juegos de pesos cumplen los totales, y hay que probar cuál se aleja menos de los del diseño. Se toma otro cualquiera y se compara con el candidato. Al abrir el cuadrado, el cruce vale cero porque los dos cumplen los mismos totales, y lo que sobra nunca es negativo. (b) y (c) usan la forma de esos pesos.
+
 ### 1. Comparación con otros pesos
 Sean $v_i$ otros pesos que también cumplen los totales. Escribe $v_i-d_i=(v_i-w_i)+(w_i-d_i)$, eleva al cuadrado, divide entre $d_i$ y suma:
 :::anota
@@ -166,6 +168,9 @@ Correcto.
 :::
 :::si 16
 Al revés: la muestra tenía pocos hombres, así que cada uno debe pesar más.
+:::
+:::pista
+La muestra representa menos hombres de los que hay. ¿El peso debe subir o bajar, y en qué proporción?
 :::
 :::pista
 $20\cdot\dfrac{1500}{1200}$.
@@ -273,3 +278,10 @@ unique(round(weights(rk), 2))             # 8.67 15.98 6.25 11.51
 1. Por qué ningún otro juego de pesos queda más cerca.
 1. Qué parte de tu error se va y cuál se queda.
 1. Una variable que pondrías y otra que no, en tu próxima encuesta.
+:::modelo Qué parte del error se va y cuál se queda.
+Se va la parte que explican las variables con las que se calibró, porque esos totales ya salen exactos. Se queda la parte que esas variables no explican. Si a igual sexo y edad contestan menos quienes desconfían, calibrar por sexo y edad no corrige la confianza.
+- Los totales de las variables usadas salen exactos.
+- El error que queda es el de los residuos.
+- Sirve si la variable va con lo que se mide.
+falta | Decir que la muestra ya es representativa porque coincide con el censo.
+:::
