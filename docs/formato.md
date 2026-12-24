@@ -7,6 +7,8 @@ El id, el título, el capítulo, la clase y lo que necesita salen de `contenido/
 
 `alias` lleva solo nombres del concepto, porque salen en el índice de la A a la Z. Las palabras con las que alguien lo buscaría sin saber cómo se llama ("nadie abrió la puerta", "sirvió el proyecto") van en `contenido/cotidianas.yml`, que solo usa el buscador.
 
+También son del buscador `contenido/formas.yml`, con las maneras usuales de escribir la fórmula de cada ficha ("s/√n"), y `contenido/sentidos.yml`, con las palabras que nombran varias cosas ("media", "error", "β") y sus dos a cuatro significados. Las funciones del código de R se leen solas.
+
 El primer par de `confunde` nombra el error más común: la lectura equivocada entre comillas y en negrita, "Es falso" (con su condición, si depende) y por qué. Después puede decir en qué se distingue de la otra ficha. Si lleva una cifra, se comprueba en `verificacion/`.
 
 ## Secciones
@@ -30,7 +32,7 @@ Un término enlazado es `[[id|texto]]` y una cita, `@lohr(2.3)`.
 En `verificacion/capNN.py`, `comprueba("id", …)` recibe los valores recalculados de cada `:::respuesta`, en orden. Si falta una ficha, `npm run cuentas` falla.
 
 ## Guías, `contenido/guias/<id>.md`
-Cabecera: `orden`, `titulo` y `preguntas` (como las buscaría). El cuerpo son entre tres y cinco pasos con `##`. Un paso puede llevar `:::calculadora <id> campo=valor` con una calculadora ya rellena, y `:::copia` con un texto listo para copiar. Los números que salen de una calculadora van entre llaves, como `{entrevistas}`, y se calculan en `src/pantallas/textoGuia.ts`.
+Cabecera: `orden`, `titulo` y `preguntas` (como las buscaría). El cuerpo son entre tres y cinco pasos con `##`. Un paso puede llevar `:::calculadora <id> campo=valor` con una calculadora ya rellena, y `:::copia` con un texto listo para copiar.
 
 Una guía que se llena con datos propios tiene un modelo en `src/guias/`, anotado por su id en `src/guias/index.ts`. Sus pasos dicen qué campos llevan con `:::campos clave clave`, y todos alimentan un solo resultado, con su texto para copiar. En ese texto, lo que falta completar va entre corchetes. Cada modelo se rehace por otro camino en `verificacion/guias_datos.py`.
 
@@ -50,6 +52,7 @@ apuesta:
   min: -100                 # si no se pone, no acepta negativos; también hay `max`
   rangos:
     - [20, 1000, "Qué confundió quien apostó en este rango."]
+    - [3, 3, "Un número exacto se explica aunque haya quedado cerca.", pobres]   # el cuarto dato, si va, es la decisión con la que vale, o una lista
 ```
 El cuerpo es el encargo. Después van `## Después` (la explicación), `## Señal de aprendizaje` y `## Gemelo`, con un solo problema en el formato de las fichas. La figura se llama igual que el archivo en `JUEGOS`, dentro de `src/laboratorio/juegos.ts`, y sus números se rehacen en `verificacion/laboratorio.py`.
 
@@ -101,3 +104,7 @@ lee | la fórmula completa, dicha en voz alta.
 7. El texto alrededor: borra lo que la nota ya dice, y lo que serviría para cualquier otro tema.
 
 Para mirarla: `node scripts/qa/navegador.mjs --solo=<ficha> --fotos=<carpeta>`, después de `npm run build`. La prueba falla si dos notas se pisan o se salen.
+
+## Casos para elegir el método
+
+`contenido/casos.json` tiene los casos de "Elección del método". `caso` lleva entre corchetes el único dato que decide y ese dato se señala al responder. `metodo` es el correcto, `porque` lo explica y `otros` trae dos métodos más, cada uno con lo que le falta para servir en ese caso. `caps` dice en qué capítulos aparece. En el Repaso salen los casos de las fichas ya abiertas. Lo que se responde aquí no entra en el avance.

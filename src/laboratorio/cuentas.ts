@@ -18,6 +18,11 @@ export const dosEtapas = (m: number, k: number, porDistrito: boolean, r: Azar) =
 
 export const COSTO = { total: 2400, llegar: 60, encuesta: 15 };
 export const cuesta = (m: number, k: number) => m * (COSTO.llegar + k * COSTO.encuesta);
+/** Los diseños que caben más cerca de uno que no: con menos hogares por manzana y con menos manzanas. */
+export function cercanos(m: number, k: number, porDistrito: boolean): [number, number][] {
+  const k2 = Math.floor((COSTO.total / m - COSTO.llegar) / COSTO.encuesta), m2 = Math.floor(COSTO.total / cuesta(1, k) / (porDistrito ? 4 : 1)) * (porDistrito ? 4 : 1);
+  return [...(k2 >= 1 ? [[m, k2] as [number, number]] : []), ...(m2 >= (porDistrito ? 4 : 2) ? [[m2, k] as [number, number]] : [])];
+}
 /** El mejor diseño que cabe en el presupuesto. */
 export function mejor(Y: number[], porDistrito: boolean) {
   let r = { m: 0, k: 0, e: Infinity };
@@ -37,10 +42,15 @@ export function reparte(como: Reparto, Y: number[], r: Azar): number[] {
   if (como === "pobres") return [...TODOS].sort((a, b) => Y[a] - Y[b]).slice(0, 450);
   if (como === "distritos") return DISTRITOS.map((l) => ({ l, m: promedio(Y, l) })).sort((a, b) => a.m - b.m).slice(0, 2).flatMap((x) => x.l);
   // Se anota más quien gasta más, con bastante azar de por medio.
-  if (como === "anotan") return TODOS.map((k) => [k, Y[k] + 12 * normal(r)]).sort((a, b) => b[1] - a[1]).slice(0, 450).map(([k]) => k);
+  if (como === "anotan") { const v = Float64Array.from(TODOS, (k) => Y[k] + 12 * normal(r)), corte = v.slice().sort()[450]; return TODOS.filter((k) => v[k] >= corte); }
   return como === "hogar" ? sortea(TODOS, 450, r) : sortea(MANZANAS, 18, r).flat();
 }
-export function brecha(Y: number[], entran: number[]) { const s = new Set(entran); return promedio(Y, entran) - promedio(Y, TODOS.filter((k) => !s.has(k))); }
+export function brecha(Y: number[], entran: number[]) {
+  let dentro = 0, todo = 0;
+  for (const k of entran) dentro += Y[k];
+  for (const y of Y) todo += y;
+  return dentro / entran.length - (todo - dentro) / (Y.length - entran.length);
+}
 
 /** Un estudio con dos grupos iguales y desviación 20. */
 export function estudio(efecto: number, n: number, r: Azar) {
