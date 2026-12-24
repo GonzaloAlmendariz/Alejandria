@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Boton } from "../comun/piezas";
-import { baja, vuelve, type Lugar, type Salto } from "../comun/salto";
+import type { Lugar } from "../comun/ritmo";
+import { baja, vuelve, type Salto } from "../comun/salto";
 import type { Ficha } from "../tipos";
 
 const TEORIA: Record<string, string> = { notacion: "Notación", supuestos: "Definición", teorema: "Teorema", demostracion: "Demostración", amano: "A mano", ejemplo: "Ejemplo", problemas: "Problemas", idea: "La idea" };
