@@ -221,9 +221,9 @@ No hace falta. En el experimento, a la gente se le dijo. En los otros dos, la le
 
 ## En R
 ```r
-# lo que ves = efecto + sesgo, en La Ciudad
-g   <- ciudad$gasto
-rec <- rank(g) <= 450
+# lo que ves = efecto + sesgo
+g   <- 21.6 + (1:900 - 450.5) / 30           # 900 gastos inventados, con promedio 21.6
+rec <- rank(g) <= 450                        # el programa va a la mitad que gasta menos
 mean((g + 3 * rec)[rec]) - mean(g[!rec])     # -12.0
 mean(g[rec]) - mean(g[!rec])                 # -15.0: el sesgo
 ```

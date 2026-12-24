@@ -236,10 +236,15 @@ Solo en un caso: cuando las dos probabilidades suman 1, como 0.3 y 0.7. En gener
 ## En R
 ```r
 library(estimatr)
+set.seed(1)                                    # datos inventados: usa tu base, con x e y
+base <- data.frame(x = runif(200, 1, 10))
+base$y <- 5 + 2 * base$x + rnorm(200, sd = base$x)
+
 lm_robust(y ~ x, data = base)                  # HC2 por defecto
 lm_robust(y ~ x, data = base, se_type = "HC3")
 
-u <- x - mean(x); e <- resid(lm(y ~ x))        # a mano
+u <- base$x - mean(base$x)                     # a mano, sin el ajuste de HC2
+e <- resid(lm(y ~ x, data = base))
 sqrt(sum(u^2 * e^2)) / sum(u^2)
 ```
 

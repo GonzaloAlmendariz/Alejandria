@@ -236,6 +236,8 @@ $b_{\text{corta}}=\hat\beta+\hat\gamma_1\hat\delta_1+\hat\gamma_2\hat\delta_2$. 
 
 ## En R
 ```r
+casas <- data.frame(x = c(6, 10, 10, 14), z = c(0, 0, 1, 1),
+                    y = c(16, 20, 28, 32))
 corta <- coef(lm(y ~ x, casas))["x"]
 larga <- coef(lm(y ~ x + z, casas))
 delta <- coef(lm(z ~ x, casas))["x"]
