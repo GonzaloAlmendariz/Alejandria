@@ -184,7 +184,7 @@ Hace falta que en cada nivel haya gente con programa y gente sin él. Y todo dep
 :::
 ### Diferencia con efecto constante
 Todas las casas ganan 2 soles con el programa y lo reciben A y B. ¿Qué diferencia ves?
-:::respuesta -2
+:::respuesta -2 soles
 Correcto. El sesgo sigue siendo −4: depende de quién entra, no de cuánto ayuda.
 :::
 :::si 2

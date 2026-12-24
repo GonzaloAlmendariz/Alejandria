@@ -1,7 +1,7 @@
 export type Lado = { tipo: "usa" | "casas" | "nota" | "cuenta"; titulo: string; html: string; ficha?: string };
 export type Parte = { titulo: string; html: string; lados: Lado[] };
 export type Problema = {
-  titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string }; errores: { valor: number; dice: string }[];
+  titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string; /** "%", "soles", "puntos"... Se ve dentro del campo. */ unidad?: string }; errores: { valor: number; dice: string; /** Nombre del error en un ejercicio con números que cambian. */ id?: string }[];
   opciones?: { html: string; dice: string }[]; pistas: string[]; solucion: string;
   /** De dónde salen los datos que el enunciado da por sabidos: "p1", "ejemplo"... */
   /** Los datos que el problema da por sabidos. */ datos?: string; contexto?: string[];

@@ -164,7 +164,7 @@ $-9+1=-8$.
 :::
 ### Doble del óptimo
 Por logística haces el doble de entrevistas por manzana que el óptimo. ¿En qué porcentaje sube la parte del costo que depende de $b$?
-:::respuesta 25
+:::respuesta 25 %
 Correcto. Hacer la mitad cuesta lo mismo.
 :::
 :::si 100

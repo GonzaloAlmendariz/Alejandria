@@ -42,7 +42,7 @@ La muestra tiene exactamente las mujeres, los hombres, los jóvenes y los mayore
 ## Problemas
 ### Visitas también de noche
 Con visitas también de noche, 7 de cada 10 entrevistas son a quienes pasan el día en casa. ¿Qué porcentaje de trabajadores sale?
-:::respuesta 45
+:::respuesta 45 %
 Correcto. Cambiar el horario ayudó más que cualquier cuota.
 :::
 :::si 50

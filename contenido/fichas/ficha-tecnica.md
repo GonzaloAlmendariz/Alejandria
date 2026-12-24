@@ -53,7 +53,7 @@ Muchas encuestas serias publican el margen simple porque es más fácil de expli
 ## Problemas
 ### Margen con efecto de diseño
 Una ficha dice: "1000 entrevistas en 100 manzanas, margen de ±3.1 puntos". Supón una correlación intraclase de 0.08. ¿Cuál es el margen con el diseño?
-:::respuesta 4.06 0.05
+:::respuesta 4.06 0.05 puntos
 Correcto: un punto más de lo publicado.
 :::
 :::si 3.1

@@ -121,7 +121,7 @@ $$\n{1}{\frac{90}9}-\n{2}{\frac{90}{10}}=10-9=1$$
 :::
 ### Diferencia porcentual con la derivada
 Con $n=50$, ¿en qué porcentaje se pasa la derivada?
-:::respuesta 2
+:::respuesta 2 %
 Correcto. Con muestras del tamaño usual, casi no se nota.
 :::
 :::si 0.02

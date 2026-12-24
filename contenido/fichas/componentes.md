@@ -126,7 +126,7 @@ Después se ordenan los hogares y se cortan en quintiles. El puntaje no tiene un
 ## Problemas
 ### Porcentaje del primer componente
 Los valores propios de cinco preguntas estandarizadas son 2.5, 1, 0.7, 0.5 y 0.3. ¿Qué porcentaje junta el primero?
-:::respuesta 50
+:::respuesta 50 %
 Correcto.
 :::
 :::si 2.5
@@ -140,7 +140,7 @@ $2.5/5=50\,\%$.
 :::
 ### Correlaciones iguales
 Cuatro preguntas tienen correlación de 0.4 entre todas. El primer valor propio es $1+3\cdot0.4$. ¿Qué porcentaje junta?
-:::respuesta 55
+:::respuesta 55 %
 Correcto. Los pesos son iguales: es casi el promedio simple.
 :::
 :::si 40
