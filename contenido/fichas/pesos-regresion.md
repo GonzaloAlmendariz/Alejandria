@@ -32,6 +32,16 @@ $$\n{1}{\bar x}_{\n{2}{w}}$$
 - $B$ | **La pendiente censal.** La que saldría con toda la población. | $2.0$
 - $N_g,\;\beta_g$ | **Tamaño y pendiente de la zona $g$.** | $800,200$ y $1,3$
 - $V_g$ | **La varianza de $x$ dentro de la zona.** | $1$ y $4$
+- $x,\;y$ | **La variable que explica y el resultado.** |
+- $q_i$ | **Cualquier dato de la persona $i$.** Sirve para decir que los pesos expanden bien todo. |
+- $g$ | **La zona.** | norte y sur
+
+### Símbolos de fichas anteriores
+- $\mathcal S,\;\mathcal U$ | **La muestra y la población.** |
+- $\bar x_{\mathcal U}$ | **El promedio de $x$ en la población.** |
+- $\tilde x_i$ | **La distancia de $x_i$ al promedio de su zona.** |
+- $\varepsilon_i$ | **Lo que el modelo no explica** en la persona $i$. |
+- $a,\;b$ | **La altura y la pendiente** de una recta cualquiera. |
 
 ## Definición y supuestos
 La recta ponderada es la que hace más chica esta suma:

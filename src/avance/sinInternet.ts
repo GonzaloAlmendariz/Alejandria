@@ -2,7 +2,9 @@ import { useSyncExternalStore } from "react";
 import { enIpad } from "./almacen";
 
 export type SinInternet = "no" | "bajando" | "listo" | "nueva" | "fallo";
-let estado: SinInternet = "no", registro: ServiceWorkerRegistration | undefined;
+/** Archivos guardados y los que son en total. Vacío mientras no se sabe. */
+type Descarga = { van: number; de: number } | null;
+let estado: SinInternet = "no", descarga: Descarga = null, registro: ServiceWorkerRegistration | undefined;
 const oyentes = new Set<() => void>();
 const pon = (e: SinInternet) => { estado = e; oyentes.forEach((f) => f()); };
 
@@ -17,6 +19,12 @@ export async function preparaSinInternet() {
   if (!enIpad || !("serviceWorker" in navigator)) return;
   void navigator.storage?.persist?.().catch(() => false);
   pon("bajando");
+  navigator.serviceWorker.addEventListener("message", ({ data }) => {
+    if (typeof data?.van !== "number" || typeof data.de !== "number") return;
+    descarga = { van: Math.max(data.van, descarga?.van ?? 0), de: data.de }; // los avisos pueden llegar en desorden
+    oyentes.forEach((f) => f());
+  });
+  navigator.serviceWorker.startMessages();
   try {
     const r = registro = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     const sigue = (w: ServiceWorker | null) => w?.addEventListener("statechange", () => mira(r));
@@ -37,3 +45,4 @@ export function pasaALaNueva() {
 
 const suscribe = (f: () => void) => { oyentes.add(f); return () => { oyentes.delete(f); }; };
 export const useSinInternet = () => useSyncExternalStore(suscribe, () => estado);
+export const useDescarga = () => useSyncExternalStore(suscribe, () => descarga);

@@ -35,6 +35,12 @@ $$\n{1}{\sum_g}\;\n{2}{\sum_{i\in g}}u_ie_i$$
 - $\rho_x$ | **Cuánto se parece $x$ dentro del grupo.** $$\rho_x=\frac{\sum_g\sum_{i\ne j}u_iu_j}{(B-1)\sum u_i^2}$$ | $1$ si $x$ es igual en toda el aula
 - $e_i$ | **El residuo** de la regresión. |
 
+### Símbolos de fichas anteriores
+- $\varepsilon_i$ | **El error del caso $i$:** lo que el modelo no explica. |
+- $\sigma^2$ | **La varianza de los errores.** En (b), la misma para todos. |
+- $b,\;\beta$ | **La pendiente calculada y la del modelo.** |
+- $u_g$ | **El valor de $u$ en el grupo $g$,** cuando es igual para todos sus casos. |
+
 ## Definición y supuestos
 1. $Y_i=\alpha+\beta x_i+\varepsilon_i$, con $E(\varepsilon_i)=0$.
 1. Casos de grupos **distintos** no se correlacionan. Dentro del grupo puede haber cualquier correlación.

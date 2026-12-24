@@ -21,10 +21,15 @@ confunde:
 ## Notación
 - $c_1$ | **Llegar a una manzana.** | 90 soles
 - $c_2$ | **Hacer una entrevista** estando ahí. | 10 soles
-- $b$ | **Encuestas por manzana.** | 9
+- $b$ | **Entrevistas por manzana.** | 9
 - $\rho$ | **Cuánto se parecen los vecinos,** la correlación intraclase. | 0.10
 - $\text{deff}$ | **Efecto de diseño,** $1+(b-1)\rho$. | 1.8
 - $g(b)$ | **Soles por entrevista efectiva.** | 36
+- $b^*$ | **El número óptimo por manzana.** | 9
+- $c$ | **Cuántas manzanas se visitan.** Se cancela en la cuenta. | 50
+- $A,\;B$ | **Dos nombres cortos:** $A=c_1(1-\rho)$ y $B=c_2\rho$. | 81 y 1
+- $K$ | **La parte del costo que no depende de $b$.** | 18
+- $k$ | **Cuántas veces el óptimo** usas. | 1.67
 
 :::anota
 $$\text{deff}=\n{1}{1}+\n{2}{(b-1)}\,\n{3}{\rho}$$

@@ -35,6 +35,11 @@ $$\n{1}{\hat\theta}_{\n{2}{3}}$$
 - $\hat\theta_5$ | **El resultado final,** ya ponderado. | $57$
 - $e_k$ | **Cada paso:** la diferencia entre un valor y el anterior. | $2,-1,-4,-3,3$
 - $m,\;\rho_e$ | **Entrevistas por encuestador** y correlación entre las respuestas que recoge uno mismo. |
+- $k$ | **El número del paso,** de 1 a 5. | $3$: quién contestó
+
+### Símbolos de fichas anteriores
+- $\bar y,\;n$ | **El promedio de las respuestas y cuántas son.** |
+- $\sigma^2$ | **La varianza de las respuestas** de una persona a otra. |
 
 ## Definición y supuestos
 El error de una encuesta nace en cinco lugares:
