@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { anota, elige, enIpad, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
 import { asignadas } from "../avance/eventos";
-import { sinResultado } from "../buscador/Buscador";
+import { sinResultado } from "../buscador/filas";
 import { edicionLohr, fichas, porId } from "../catalogo";
 import { Boton, ve } from "../comun/piezas";
 import { EnElIpad, registros, sacaCopia } from "./Ipad";

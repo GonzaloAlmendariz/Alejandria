@@ -1,12 +1,12 @@
 import path from "node:path";
 import { expect, it } from "vitest";
-import { creaBuscador } from "../src/buscador/buscar";
-import type { Resumen } from "../src/tipos";
+import { creaBuscador, creaBuscaGuia, creaSentidos, formula } from "../src/buscador/buscar";
+import type { Resumen, Sentidos } from "../src/tipos";
 // @ts-expect-error módulo de construcción sin tipos
-import { COTIDIANAS, resumen, todo } from "../scripts/contenido.mjs";
+import { COTIDIANAS, FORMAS, resumen, SENTIDOS, todo } from "../scripts/contenido.mjs";
 
-const { fichas } = todo(path.resolve(import.meta.dirname, "..")) as { fichas: Parameters<typeof resumen>[0][] };
-const busca = creaBuscador(fichas.map(resumen) as Resumen[]), escritas = new Set((fichas as unknown as { id: string }[]).map((f) => f.id));
+const { fichas, guias } = todo(path.resolve(import.meta.dirname, "..")) as { fichas: Parameters<typeof resumen>[0][]; guias: Parameters<typeof creaBuscaGuia>[0] };
+const resumidas = fichas.map(resumen) as Resumen[], completo = creaBuscador(resumidas), busca = (q: string) => completo(q).hallazgos.map((x) => x.id), escritas = new Set((fichas as unknown as { id: string }[]).map((f) => f.id));
 
 /** Cómo pregunta una persona, y qué ficha debe salir entre las tres primeras. */
 const CONSULTAS: [string, string[]][] = [
@@ -49,6 +49,29 @@ it.each([
   ["r cuadrado", "proyeccion"], ["datos faltantes", "no-responde"], ["hipergeometrica", "fpc"], ["puntaje z", "limite-central"], ["media", "esperanza"],
   ["por que n-1", "n-1"], ["dos grupos, dos momentos", "did"], ["dibujar las causas", "causas"], ["serviria en otro lugar", "otro-lugar"], ["valor p, barajando ocho hogares", "valor-p"],
 ])("%s", (q, id) => expect(busca(q).slice(0, 3)).toContain(id));
-it("cada línea de cotidianas.yml es de una ficha, con textos", () => {
-  for (const [id, l] of Object.entries(COTIDIANAS as Record<string, unknown>)) { expect(escritas.has(id), id).toBe(true); expect(Array.isArray(l) && l.length > 0 && l.every((x) => typeof x === "string" && x), id).toBe(true); }
+it("cada línea de cotidianas.yml y formas.yml es de una ficha, con textos", () => {
+  for (const [id, l] of [COTIDIANAS, FORMAS].flatMap((x) => Object.entries(x as Record<string, unknown>))) { expect(escritas.has(id), id).toBe(true); expect(Array.isArray(l) && l.length > 0 && l.every((x) => typeof x === "string" && x), id).toBe(true); }
+});
+
+it.each([
+  ["s/√n", "error-estandar"], ["s / sqrt(n)", "error-estandar"], ["sqrt(p*(1-p)/n)", "cuanta-gente"], ["1+(b-1)ρ", "deff"], ["1 + (m-1) rho", "deff"], ["y barra", "error-estandar"], ["sigma cuadrado", "varianzas"], ["(X'X)^-1 X'y", "proyeccion"], ["N/n", "peso-idea"],
+])("la fórmula %s", (q, id) => expect(busca(q).slice(0, 3)).toContain(id));
+it("una fórmula es la misma se escriba como se escriba", () => { expect(formula("s/\\sqrt{n}")).toBe(formula("s / √(n)")); expect(formula("\\sigma^2")).toBe("σ²"); expect(formula("media")).toBe("media"); });
+it("dice por qué salió cada resultado", () => {
+  const motivo = (q: string, id: string, c = completo) => c(q).hallazgos.find((x) => x.id === id)?.motivo;
+  expect(motivo("factor de expansion", "peso-idea")).toBe("También se llama factor de expansión"); expect(motivo("svyratio", "razon")).toBe("Usa svyratio en su código de R"); expect(motivo("s/√n", "error-estandar")).toBe("Usa esta fórmula");
+  expect(motivo("error estandar", "error-estandar")).toBe(""); expect(motivo("cuantos alumnos por aula", "cuantos-manzana")).toMatch(/^Responde: ¿Cuántos alumnos/);
+  const propio = creaBuscador(resumidas, { deff: "El caso del zapallo que vimos en la reunión con el cliente de siempre en Lima" }, { icc: ["cosa rara de aulas"] });
+  expect(motivo("zapallo", "deff", propio)).toBe('En tus notas: "El caso del zapallo que vimos en la reunión con…"'); expect(propio("cosa rara de aulas").hallazgos[0].id).toBe("icc");
+});
+it.each(["machine learning", "redes neuronales", "blockchain ethereum"])("avisa que %s no tiene ficha", (q) => expect(completo(q).firme).toBe(false));
+it.each(["error estandar", "varianza", "s²", "svymean", "nadie abrio"])("no avisa de más con %s", (q) => expect(completo(q).firme).toBe(true));
+it("los significados son de dos a cuatro, de fichas que existen, y se piden por palabra o por símbolo", () => {
+  for (const { palabras, sentidos } of SENTIDOS as Sentidos[]) { expect(sentidos.length, palabras[0]).toBeGreaterThan(1); expect(sentidos.length, palabras[0]).toBeLessThan(5); for (const x of sentidos) expect(escritas.has(x.ficha), x.ficha).toBe(true); }
+  const s = creaSentidos(SENTIDOS as Sentidos[]); expect(s("Media")).toHaveLength(4); expect(s("beta")).toEqual(s("β")); expect(s("media ponderada")).toEqual([]);
+});
+it("la guía sale con una tarea y no con el nombre de una ficha", () => {
+  const guia = creaBuscaGuia(guias), arriba = (q: string) => (completo(q).comienza ? undefined : guia(q)?.id);
+  expect(arriba("cuantos alumnos entrevisto por aula")).toBe("alumnos-aula"); expect(arriba("que metodo de evaluacion uso")).toBe("funciono");
+  for (const f of resumidas) for (let i = 2; i <= f.titulo.length; i += 1) expect(arriba(f.titulo.slice(0, i)), f.titulo.slice(0, i)).toBeUndefined();
 });

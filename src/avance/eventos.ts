@@ -98,3 +98,11 @@ export function guardadas(eventos: Evento[]) {
 
 /** La ficha asignada a cada búsqueda sin resultado. Vale la última elección. */
 export const asignadas = (eventos: Evento[]) => new Map(eventos.flatMap((e) => (e.tipo === "ajuste" && e.clave.startsWith("alias:") ? [[e.clave.slice(6), e.valor] as const] : [])));
+
+/** Búsquedas que se cerraron sin abrir ningún resultado, de la más reciente a la más antigua. Un valor vacío la quita de la lista. */
+export const SIN_ABRIR = "sin-abrir:";
+export function sinAbrir(eventos: Evento[]) {
+  const m = new Map<string, boolean>();
+  for (const e of eventos) if (e.tipo === "ajuste" && e.clave.startsWith(SIN_ABRIR)) { const k = e.clave.slice(SIN_ABRIR.length); m.delete(k); m.set(k, Boolean(e.valor)); }
+  return [...m].filter(([, v]) => v).map(([k]) => k).reverse();
+}
