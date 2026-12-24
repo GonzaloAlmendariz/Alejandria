@@ -21,9 +21,9 @@ confunde:
 ---
 ## Notación
 - $f$ | **La curva.** | margen de error según $n$
-- $x$ | **El punto** donde miras. | 400 encuestas
+- $x$ | **El punto** donde miras. | 400 entrevistas
 - $h$ | **Un paso chico** desde $x$. |
-- $f'(x)$ | **La derivada** en $x$. También se escribe $\tfrac{dy}{dx}$. | $-0.0061$ puntos por encuesta
+- $f'(x)$ | **La derivada** en $x$. También se escribe $\tfrac{dy}{dx}$. | $-0.0061$ puntos por entrevista
 - $\lim_{h\to0}$ | **A qué número se acerca** algo cuando el paso se achica. |
 
 La otra forma de escribirla recuerda de dónde sale:
@@ -111,7 +111,7 @@ El margen de error de una muestra simple, en puntos y en el peor caso, es
 $$E(n)=\n{1}{1.96}\cdot\frac{\n{2}{50}}{\n{3}{\sqrt n}}=\frac{98}{\sqrt n}$$
 1 arriba | el número del 95 % de confianza
 2 arriba | lo más que puede variar un porcentaje
-3 abajo | la raíz de cuántas encuestas hiciste
+3 abajo | la raíz de cuántas entrevistas hiciste
 :::
 Su derivada sale de la última de las cuatro:
 :::anota
@@ -121,13 +121,13 @@ $$E'(n)=\n{1}{-}\frac{\n{2}{49}}{\n{3}{n\sqrt n}}$$
 3 abajo | crece mucho más rápido que $\sqrt n$
 :::
 
-| $n$ | Margen | Derivada, por encuesta | Por cada 100 |
+| $n$ | Margen | Derivada, por entrevista | Por cada 100 |
 |---|---|---|---|
 | 100 | 9.8 | −0.049 | −4.9 |
 | 400 | 4.9 | −0.0061 | −0.61 |
 | 1600 | 2.45 | −0.00077 | −0.08 |
 
-Al pasar de 100 a 400, el margen se divide entre 2 y la derivada entre 8. El aporte de cada encuesta cae mucho más rápido que el margen.
+Al pasar de 100 a 400, el margen se divide entre 2 y la derivada entre 8. El aporte de cada entrevista cae mucho más rápido que el margen.
 
 ## Problemas
 ### Derivada del cuadrado
@@ -158,13 +158,13 @@ $(26.01-25)/0.1$.
 :::solución
 $2x+h=10.1$.
 :::
-### Derivada del margen con 900 encuestas
-Con $E(n)=98/\sqrt n$, ¿cuánto vale la derivada en $n=900$, por cada 100 encuestas?
+### Derivada del margen con 900 entrevistas
+Con $E(n)=98/\sqrt n$, ¿cuánto vale la derivada en $n=900$, por cada 100 entrevistas?
 :::respuesta -0.18 0.005
 Correcto.
 :::
 :::si -0.0018
-Esa es por cada encuesta. Multiplica por 100.
+Esa es por cada entrevista. Multiplica por 100.
 :::
 :::si 3.27
 Ese es el margen, la altura.
@@ -175,9 +175,9 @@ $-49/(900\cdot30)$, por 100.
 :::solución
 :::anota
 $$\frac{-49}{\n{1}{900}\cdot\n{2}{30}}=\n{3}{-0.0018}$$
-1 abajo | las encuestas
+1 abajo | las entrevistas
 2 abajo | su raíz
-3 arriba | puntos por una sola encuesta
+3 arriba | puntos por una sola entrevista
 :::
 Por cada 100, $-0.18$ puntos.
 :::
@@ -204,7 +204,7 @@ Trabajar más horas sube el ingreso, pero cada hora adicional suma menos que la 
 
 ## Cuándo no vale
 - **En saltos y esquinas** no hay derivada. En una [[rd|regresión discontinua]] se miran por separado la izquierda y la derecha.
-- **Es local.** Lo que dice en 400 encuestas no vale en 4000.
+- **Es local.** Lo que dice en 400 entrevistas no vale en 4000.
 - **Con datos sueltos no hay curva.** La derivada corresponde al modelo que ajustaste.
 
 ## En R
@@ -225,4 +225,4 @@ D(quote(98 / sqrt(n)), "n")       # la fórmula
 ## Explícalo sin mirar
 1. Qué se achica en la definición, y por qué no se pone cero.
 1. Qué se ve con la lupa.
-1. Qué dice la derivada del margen de error sobre agregar encuestas.
+1. Qué dice la derivada del margen de error sobre agregar entrevistas.

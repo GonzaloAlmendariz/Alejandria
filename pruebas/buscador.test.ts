@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { creaBuscador } from "../src/buscador/buscar";
 import type { Resumen } from "../src/tipos";
 // @ts-expect-error módulo de construcción sin tipos
-import { resumen, todo } from "../scripts/contenido.mjs";
+import { COTIDIANAS, resumen, todo } from "../scripts/contenido.mjs";
 
 const { fichas } = todo(path.resolve(import.meta.dirname, "..")) as { fichas: Parameters<typeof resumen>[0][] };
 const busca = creaBuscador(fichas.map(resumen) as Resumen[]), escritas = new Set((fichas as unknown as { id: string }[]).map((f) => f.id));
@@ -42,3 +42,13 @@ const CONSULTAS: [string, string[]][] = [
 it.each(CONSULTAS.filter(([, ok]) => ok.some((x) => escritas.has(x))))("%s", (q, ok) => { const r = busca(q).slice(0, 3); expect(r.some((x) => ok.includes(x)), `salió ${r.join(", ")}`).toBe(true); });
 // "Cadena" sí está en dos fichas: las muestras por referidos y la regla de la cadena.
 it.each([["cadenas de markov", 2], ["clima en lima", 1], ["zzzz", 0]] as const)("no inventa resultados para %s", (q, tope) => { expect(busca(q).slice(0, 3).length).toBeLessThanOrEqual(tope); });
+
+/** Con palabras de todos los días, sin el nombre del concepto. Salen de contenido/cotidianas.yml y de los títulos anteriores. */
+it.each([
+  ["nadie abrio la puerta", "no-responde"], ["las señoras mienten por vergüenza", "sensible"], ["una persona cuenta por varias", "peso-idea"], ["encuesta en facebook", "mal-elegidos"],
+  ["r cuadrado", "proyeccion"], ["datos faltantes", "no-responde"], ["hipergeometrica", "fpc"], ["puntaje z", "limite-central"], ["media", "esperanza"],
+  ["por que n-1", "n-1"], ["dos grupos, dos momentos", "did"], ["dibujar las causas", "causas"], ["serviria en otro lugar", "otro-lugar"], ["valor p, barajando ocho hogares", "valor-p"],
+])("%s", (q, id) => expect(busca(q).slice(0, 3)).toContain(id));
+it("cada línea de cotidianas.yml es de una ficha, con textos", () => {
+  for (const [id, l] of Object.entries(COTIDIANAS as Record<string, unknown>)) { expect(escritas.has(id), id).toBe(true); expect(Array.isArray(l) && l.length > 0 && l.every((x) => typeof x === "string" && x), id).toBe(true); }
+});

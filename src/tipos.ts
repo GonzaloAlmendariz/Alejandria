@@ -12,7 +12,7 @@ export type Base = {
   id: string; cap: number; completa: boolean; titulo: string; necesita: string[]; mejor: string[]; en: string; simbolos: string[]; alias: string[]; preguntas: string[];
   borrador?: boolean; falta?: string; respuesta: string; respuestaLlana: string; figura?: string; calculadora?: string; ejercicios: string[]; lohr: string[];
 };
-export type Resumen = Base & { escrita: boolean; clases: number; partes: TipoSeccion[]; problemas: string[] };
+export type Resumen = Base & { escrita: boolean; /** Palabras para buscarla que no son su nombre. */ cotidianas: string[]; clases: number; partes: TipoSeccion[]; problemas: string[] };
 export type Ficha = Base & { formula: string; apuesta: { p: string; o: string[]; x: string } | null; confunde: { con: string; dice: string }[]; secciones: Seccion[] };
 export type Capitulo = {
   n: number; pregunta: string; texto: string; entrada: { ficha: string; p: string; o: string[]; x: string }[];

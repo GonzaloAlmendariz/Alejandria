@@ -1,5 +1,5 @@
 import { azar, fijo, media, normal, num, suma } from "../comun/numeros";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, flechita, lin, mando, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { apunta, boton, C, casos, circ, dice, el, elige, fila, filete, flechita, lin, mando, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 
 const BORDE = 'stroke="#fff" stroke-width="2"', CORTADA = 'stroke-dasharray="8 7"';
 
@@ -7,8 +7,9 @@ const BORDE = 'stroke="#fff" stroke-width="2"', CORTADA = 'stroke-dasharray="8 7
 export const did: Figura = (c) => {
   let c0 = 2, c1 = 5;
   const s = svg(c.raiz, "Dos grupos antes y después, con el camino que habría seguido el grupo con programa"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Cambio sin programa", min: -3, max: 6, paso: 1, valor: c0, alMover: (v) => { c0 = v; pinta(); } });
-  mando(g, { rotulo: "Cambio con programa", min: -3, max: 9, paso: 1, valor: c1, alMover: (v) => { c1 = v; pinta(); } });
+  const m1 = mando(g, { rotulo: "Cambio sin programa", min: -3, max: 6, paso: 1, valor: c0, alMover: (v) => { c0 = v; pinta(); } });
+  const m2 = mando(g, { rotulo: "Cambio con programa", min: -3, max: 9, paso: 1, valor: c1, alMover: (v) => { c1 = v; pinta(); } });
+  casos([m1, m2], [["Con efecto", [2, 5]], ["Mismo cambio, sin efecto", [4, 4]], ["Los dos bajan", [-3, -1]]]);
   const pinta = () => {
     const W = s.ancho(), corta = W < 560, H = 320, x0 = 46, x1 = W - 82, Y = (v: number) => H - 78 - ((v - 6) / 14.5) * (H - 94), cf = 10 + c0, f = 10 + c1, z = 12 + c0;
     const sep = (v: number, o: number) => (Math.abs(v - o) < 1.2 ? (v >= o ? -9 : 11) : 0);
@@ -43,10 +44,10 @@ export const paralelas: Figura = (c) => {
   const pinta = () => {
     const N0 = [900, 950, 1000, 1050, 1100, 1150], V = N0.map((v, i) => v - 450 + d * (i - 3)), T = V.map((v, i) => v + (i > 3 ? 60 : 0)), CF = N0.map((v) => (esc === "soles" ? T[3] + v - N0[3] : (T[3] * v) / N0[3])), W = s.ancho(), corta = W < 560, H = 340, X = (i: number) => 14 + (i / 5) * (W - 28), Y = (v: number) => H - 62 - ((v - 430) / 760) * (H - 78), L = (a: number[], de = 0) => a.slice(de).map((v, i) => [X(i + de), Y(v)] as P2);
     const est = T[5] - CF[5], sesgo = est - 60;
-    s.pon(W, H, lin([X(3.5), 6], [X(3.5), H - 26], C.tinta, 2, 'stroke-dasharray="3 6"') + txt(X(3.5) - 6, H - 34, "programa", { a: "end" }) + quebrada(L(N0), C.tinta, 3) + L(N0).map((p) => circ(...p, 5, C.poblacion, filete)).join("") + quebrada(L(CF, 3), C.estimacion, 4, CORTADA) + quebrada(L(V, 3), C.real, 4) + quebrada(L(T), C.muestra, 5) + L(T).map((p) => circ(...p, 6, C.muestra, BORDE)).join("") + ["−4", "−3", "−2", "−1", "0", "1"].map((t, i) => txt(X(i), H - 6, t, { a: i === 0 ? "start" : i === 5 ? "end" : "middle" })).join("")
+    s.pon(W, H, lin([X(3.5), 6], [X(3.5), H - 26], C.tinta, 2, 'stroke-dasharray="3 6"') + txt(X(3.5) - 6, H - 34, "programa", { a: "end" }) + quebrada(L(N0), C.tinta, 3) + L(N0).map((p) => circ(...p, 5, C.poblacion, filete)).join("") + quebrada(L(V, 3), "#fff", 13) + quebrada(L(V, 3), C.real, 10) + quebrada(L(CF, 3), "#fff", 5) + quebrada(L(CF, 3), C.estimacion, 4, CORTADA) + quebrada(L(T), C.muestra, 5) + L(T).map((p) => circ(...p, 6, C.muestra, BORDE)).join("") + ["−4", "−3", "−2", "−1", "0", "1"].map((t, i) => txt(X(i), H - 6, t, { a: i === 0 ? "start" : i === 5 ? "end" : "middle" })).join("")
       + apunta([X(1), Y(800)], [X(1.25), Y((N0[1] * 3 + N0[2]) / 4) + 9], d ? ["antes ya no iban igual"] : ["antes subían igual"], { debajo: true, a: corta ? "start" : "middle", curva: 0.1 }) + flechita([X(1.1) + (corta ? 40 : 0), Y(800) + 8], [X(1.5), Y((V[1] + V[2]) / 2) - 10], -0.1)
       + apunta([W - 4, H - 38], [X(4.6), Y(V[4] * 0.4 + V[5] * 0.6) + 8], corta ? ["sin programa"] : ["el camino sin programa"], { a: "end", debajo: true }));
-    nota.textContent = `Rojo, lo que habría pasado de verdad; azul cortado, lo que se supone. El efecto real es 60 y el estimado, ${fijo(est, 0)}. ${Math.abs(sesgo) < 1 ? "El supuesto se cumple." : `El sesgo es ${fijo(sesgo, 0)}${esc === "soles" ? ", y ya se veía antes: los dos grupos no iban paralelos." : ". Al pasar a porcentaje cambia el camino supuesto."}`}`;
+    nota.textContent = `Rojo, lo que habría pasado de verdad; azul cortado, lo que se supone. El efecto real es 60 y el estimado, ${fijo(est, 0)}. ${Math.abs(sesgo) < 1 ? "El supuesto se cumple y las dos líneas coinciden." : `El sesgo es ${fijo(sesgo, 0)}${esc === "soles" ? ", y ya se veía antes: los dos grupos no iban paralelos." : ". Al pasar a porcentaje cambia el camino supuesto."}`}`;
   };
   c.dibuja(pinta);
 };
@@ -58,8 +59,8 @@ export const eventos: Figura = (c) => {
   mando(g, { rotulo: "Tendencia previa", min: -1.5, max: 1.5, paso: 0.25, valor: 0, formato: (v) => num(v, 2), alMover: (v) => { pend = v; pinta(); } });
   boton(fila(c.raiz), "Otra encuesta", () => { sem++; pinta(); }, true);
   const pinta = () => {
-    const r = azar(sem * 71), D = K.map((k, i) => EF[i] + pend * (k + 1) + normal(r) * 0.8), th = D.map((v) => v - D[3]), ee = 1.96 * 0.8 * Math.SQRT2, W = s.ancho(), corta = W < 560, H = 330, X = (i: number) => 40 + (i / 6) * (W - 58), Y = (v: number) => H - 34 - ((v + 8) / 20) * (H - 86), pre = th.slice(0, 3);
-    s.pon(W, H, [-5, 0, 5, 10].map((v) => lin([32, Y(v)], [W, Y(v)], C.tinta, v ? 0.8 : 2.4, v ? 'stroke-dasharray="3 6"' : "") + txt(0, Y(v) + 5, String(v).replace("-", "−"))).join("") + lin([X(3.5), 40], [X(3.5), H - 32], C.tinta, 2, 'stroke-dasharray="3 6"') + th.map((v, i) => (i === 3 ? "" : lin([X(i), Y(Math.max(-7.9, v - ee))], [X(i), Y(Math.min(11.9, v + ee))], C.estimacion, 4)) + real([X(i) - 10, Y(EF[i] + pend * K[i] + pend)], [X(i) + 10, Y(EF[i] + pend * K[i] + pend)], 3) + circ(X(i), Y(v), 7, i === 3 ? "#fff" : C.estimacion, i === 3 ? filete : BORDE)).join("") + K.map((k, i) => txt(X(i), H - 8, String(k).replace("-", "−"), { a: "middle" })).join("")
+    const r = azar(sem * 71), D = K.map((k, i) => EF[i] + pend * (k + 1) + normal(r) * 0.8), th = D.map((v) => v - D[3]), ee = 1.96 * 0.8 * Math.SQRT2, W = s.ancho(), corta = W < 680, H = 330, X = (i: number) => 40 + (i / 6) * (W - 58), Y = (v: number) => H - 34 - ((v + 8) / 20) * (H - 86), pre = th.slice(0, 3);
+    s.pon(W, H, [-5, 0, 5, 10].map((v) => lin([32, Y(v)], [W, Y(v)], C.tinta, v ? 0.8 : 2.4, v ? 'stroke-dasharray="3 6"' : "") + txt(0, Y(v) + 5, String(v).replace("-", "−"))).join("") + lin([X(3.5), 40], [X(3.5), H - 32], C.tinta, 2, 'stroke-dasharray="3 6"') + th.map((v, i) => (i === 3 ? "" : lin([X(i), Y(Math.max(-7.9, v - ee))], [X(i), Y(Math.min(11.9, v + ee))], C.estimacion, 4)) + real([X(i) - 17, Y(EF[i] + pend * K[i] + pend)], [X(i) + 17, Y(EF[i] + pend * K[i] + pend)], 3) + circ(X(i), Y(v), 7, i === 3 ? "#fff" : C.estimacion, i === 3 ? filete : BORDE)).join("") + K.map((k, i) => txt(X(i), H - 8, String(k).replace("-", "−"), { a: "middle" })).join("")
       + apunta([X(2.45), 18], [X(3) - 4, Y(0) - 11], corta ? ["referencia"] : ["la referencia, siempre en cero"], { curva: 0.06 }) + apunta([W - 2, 18], [X(5), Y(Math.min(11.9, th[5] + ee)) - 5], corta ? ["margen de error"] : ["la línea es el margen de error"], { a: "end" }));
     nota.textContent = `Rojo, el valor real de cada período. ${pend ? "La pendiente ya estaba antes del programa y sigue después. No es parte del efecto." : pre.every((v) => v > 0.4) ? "Los tres previos salieron arriba, juntos: fue la referencia, que salió baja." : pre.every((v) => v < -0.4) ? "Los tres previos salieron abajo, juntos: fue la referencia, que salió alta." : "Antes, alrededor de cero. Después, un efecto que crece."}`;
   };

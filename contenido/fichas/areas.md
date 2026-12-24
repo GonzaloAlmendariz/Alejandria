@@ -2,19 +2,19 @@
 en: small area estimation, Fay-Herriot
 simbolos: ["γ"]
 alias: [estimación en áreas pequeñas, small area estimation, sae, fay herriot, mapa de pobreza, estimador compuesto, estimar por distrito, estimador sintético, dominios pequeños, mrp, post-estratificación con regresión multinivel]
-preguntas: ["¿Cómo doy resultados por distrito si tengo pocas encuestas?", "¿Cómo se hace un mapa de pobreza?"]
+preguntas: ["¿Cómo doy resultados por distrito si tengo pocas entrevistas?", "¿Cómo se hace un mapa de pobreza?"]
 respuesta: "Combina la encuesta de cada distrito con lo que predice un modelo. Pesa más la fuente que tiene menos error."
 formula: |
   $$\hat\theta_d=\n{1}{\gamma_d}\,\n{2}{\hat y_d}+\n{3}{(1-\gamma_d)}\,\n{4}{m_d}$$
   1 arriba | cuánto pesa la encuesta del distrito
-  2 abajo | lo que dicen sus pocas encuestas
+  2 abajo | lo que dicen sus pocas entrevistas
   3 arriba | el resto del peso
   4 abajo | lo que predice el modelo
   lee | la estimación combina la encuesta del distrito con la predicción del modelo.
 figura: areas
 calculadora: areas
 confunde:
-  - [multinivel, "**\"La estimación de un distrito sale solo de sus encuestas.\"** Es falso con esta técnica. Una parte viene del modelo, y en un distrito sin encuestas, toda. En el multinivel, las aulas se acercan a un mismo promedio. Aquí cada distrito se acerca a su propia predicción."]
+  - [multinivel, "**\"La estimación de un distrito sale solo de sus entrevistas.\"** Es falso con esta técnica. Una parte viene del modelo, y en un distrito sin entrevistas, toda. En el multinivel, las aulas se acercan a un mismo promedio. Aquí cada distrito se acerca a su propia predicción."]
   - [subgrupos, "Un subgrupo grande se estima con sus propios datos. Esto es para cuando no alcanza."]
 ---
 ## La idea
@@ -31,7 +31,7 @@ $$\gamma_d=\frac{\n{1}{a}}{a+\n{2}{v_d}}$$
 2 abajo | cuánto falla la encuesta en ese distrito, al cuadrado
 :::
 
-Con muchas encuestas, $v_d$ es chico y pesa más el distrito. Sin ninguna, todo el peso va al modelo. El error cuadrático de la mezcla es $\gamma_dv_d$, menor que el de las dos fuentes por separado.
+Con muchas entrevistas, $v_d$ es chico y pesa más el distrito. Sin ninguna, todo el peso va al modelo. El error cuadrático de la mezcla es $\gamma_dv_d$, menor que el de las dos fuentes por separado.
 
 ## Un ejemplo resuelto
 El modelo predice 38 % de hogares sin desagüe para dos distritos parecidos, y falla por unos 4 puntos.
@@ -41,12 +41,12 @@ El modelo predice 38 % de hogares sin desagüe para dos distritos parecidos, y f
 | 1 | 30 | 3 | 0.64 | 32.9 | 2.4 |
 | 2 | 50 | 8 | 0.20 | 40.4 | 3.6 |
 
-El segundo tenía muy pocas encuestas, y su estimación queda cerca del modelo. La del primero queda más cerca de su propia encuesta.
+El segundo tenía muy pocas entrevistas, y su estimación queda cerca del modelo. La del primero queda más cerca de su propia encuesta.
 
 El distrito 2, por partes:
 :::anota
 $$\n{1}{0.2}\cdot\n{2}{50}+\n{3}{0.8}\cdot\n{4}{38}=40.4$$
-1 arriba | $16/(16+64)$: pocas encuestas, poco peso
+1 arriba | $16/(16+64)$: pocas entrevistas, poco peso
 2 abajo | lo que dieron
 3 arriba | el resto del peso
 4 abajo | lo que dice el modelo
@@ -76,9 +76,9 @@ $$\n{1}{0.5}\cdot44+\n{2}{0.5}\cdot38=41$$
 ### Reclamo de un alcalde
 El alcalde del distrito 2 dice que le bajaste el 50 % a 40 %. ¿Qué respondes?
 :::opciones
-- Que 50 venía de muy pocas encuestas, con un margen de unos 16 puntos, y que 40 combina eso con el censo :: Correcto. Y muestra las dos cifras.
+- Que 50 venía de muy pocas entrevistas, con un margen de unos 16 puntos, y que 40 combina eso con el censo :: Correcto. Y muestra las dos cifras.
 - Que el modelo es más objetivo :: El modelo también se equivoca. Pesa más aquí porque hay pocos datos.
-- Que se corrige el año que viene :: Si faltan encuestas en su distrito, se puede pedir más muestra. No hay nada mal calculado.
+- Que se corrige el año que viene :: Si faltan entrevistas en su distrito, se puede pedir más muestra. No hay nada mal calculado.
 :::
 :::pista
 ¿Cuánto es dos errores estándar del directo?
@@ -89,7 +89,7 @@ La primera.
 
 ## Cuándo no vale
 - **Un distrito atípico queda subestimado o sobrestimado.** Si pasa algo que el modelo no conoce, la mezcla lo acerca a los demás. Por eso se publican también los directos y se avisa cuáles dependen casi por completo del modelo.
-- **Los errores $v_d$ se suponen conocidos.** Con 10 encuestas, el error estándar también es una estimación muy mala.
+- **Los errores $v_d$ se suponen conocidos.** Con 10 entrevistas, el error estándar también es una estimación muy mala.
 - **Ajusta los totales.** La suma de los distritos debe coincidir con el dato nacional que sí es confiable.
 
 ## En R

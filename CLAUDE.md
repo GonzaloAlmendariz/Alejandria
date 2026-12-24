@@ -39,7 +39,7 @@ Quien lee no conoce la notación matemática. Cada sección de una ficha con una
 - `src/laboratorio/`: las dinámicas. `cuentas.ts` tiene las simulaciones sin pantalla, `banco.ts` la figura común y `juegos.ts` cada dinámica. El valor real no se dibuja antes de la apuesta.
 - `electron/ipad.cjs`: el acceso desde el iPad por Tailscale. Escucha solo en 127.0.0.1 y atiende solo a la cuenta dueña; nunca se usa Funnel. `scripts/sw.js` guarda la app para abrirla sin internet.
 - `src/avance/` y `electron/avance.cjs`: el avance. `src/buscador/`: la búsqueda.
-- `verificacion/capNN.py`: rehace con fracciones los teoremas, ejemplos y respuestas de cada capítulo. `guias.py`, `historias.py` y `laboratorio.py` hacen lo mismo con lo demás.
+- `verificacion/capNN.py`: rehace con fracciones los teoremas, ejemplos y respuestas de cada capítulo. `guias.py`, `historias.py` y `laboratorio.py` hacen lo mismo con lo demás. `calculadoras.py` rehace las calculadoras por otro camino y la usa `pruebas/calculadoras.test.ts`: una calculadora nueva lleva su caso ahí.
 
 ## Antes de dar algo por hecho
 ```

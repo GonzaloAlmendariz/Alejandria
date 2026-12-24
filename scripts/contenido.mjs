@@ -151,6 +151,8 @@ const SECCIONES = {
   "En R": "r", "Para el informe": "informe", "De vuelta a Lohr": "lecturas", "Dónde leerlo": "lecturas", "Explícalo sin mirar": "explica",
 };
 
+/** Palabras de todos los días que llevan a cada ficha. Solo las usa el buscador. */
+export const COTIDIANAS = yaml(fs.readFileSync(path.join(import.meta.dirname, "../contenido/cotidianas.yml"), "utf8"));
 const CONTEXTO = yaml(fs.readFileSync(path.join(import.meta.dirname, "../contenido/contexto.yml"), "utf8"));
 /** Los problemas que no se entienden solos dicen de dónde salen sus datos. */
 function ponContexto(f) {
@@ -217,7 +219,7 @@ export function compilaFicha(archivo, temario) {
 /** Lo que necesitan el índice, el buscador y las vistas breves. La teoría y la fórmula viajan con cada ficha. */
 export function resumen(f) {
   const { secciones, apuesta, confunde, formula: _, ...r } = f;
-  return { ...r, escrita: true, clases: clases(f), partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
+  return { ...r, cotidianas: COTIDIANAS[f.id] ?? [], escrita: true, clases: clases(f), partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
 }
 
 export function compilaCapitulo(archivo) {
@@ -304,7 +306,7 @@ export function complementoContenido(raiz) {
     load(id) {
       if (id === CAT) {
         const t = todo(raiz), hechas = new Map(t.fichas.map((f) => [f.id, f]));
-        const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, en: "", simbolos: [], alias: [], preguntas: [], respuesta: "", respuestaLlana: "", clases: 0, partes: [], problemas: [], ejercicios: [] }));
+        const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, en: "", simbolos: [], alias: [], cotidianas: [], preguntas: [], respuesta: "", respuestaLlana: "", clases: 0, partes: [], problemas: [], ejercicios: [] }));
         const cargas = t.fichas.map((f) => `${JSON.stringify(f.id)}:()=>import(${JSON.stringify("virtual:ficha/" + f.id)})`).join(",");
         return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const dinamicas=${JSON.stringify(t.dinamicas)};export const diseno=${JSON.stringify(t.diseno)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
       }

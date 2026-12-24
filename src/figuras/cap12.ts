@@ -1,5 +1,5 @@
 import { azar, fijo, normal, num, Phi, suma } from "../comun/numeros";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, flecha, flechita, lin, mando, pol, quebrada, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { apunta, boton, C, circ, dice, el, elige, fila, filete, flecha, flechita, lin, mando, NOMBRE, pol, quebrada, rec, svg, txt, type Figura, type P2 } from "./kit";
 
 /** Deja sitio arriba para las notas a mano. */
 const baja = (alto: number, d: string) => `<g transform="translate(0 ${alto})">${d}</g>`;
@@ -11,7 +11,7 @@ export const agrupados: Figura = (c) => {
   let que = "aula", icc = 0.2;
   elige(c.raiz, [["aula", "Aulas enteras"], ["dentro", "La mitad de cada aula"]], que, (v) => { que = v; pinta(); }, "Unidad de asignación");
   const s = svg(c.raiz, "Cuarenta aulas de 25 alumnos; en negro, quienes recibieron el programa"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), r = azar(4);
-  mando(g, { rotulo: "Parecido entre compañeros", min: 0, max: 0.5, paso: 0.01, valor: icc, formato: (v) => fijo(v, 2), alMover: (v) => { icc = v; pinta(); } });
+  mando(g, { rotulo: NOMBRE.icc("compañeros"), min: 0, max: 0.5, paso: 0.01, valor: icc, formato: (v) => fijo(v, 2), alMover: (v) => { icc = v; pinta(); } });
   const orden = [...Array(40).keys()].map((k) => [r(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), toca = new Set(orden.slice(0, 20)), alum = orden.map(() => { const o = [...Array(25).keys()].map((k) => [r(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); return new Set(o.slice(0, 12 + (r() < 0.5 ? 1 : 0))); });
   const pinta = () => {
     const W = s.ancho(), col = W > 460 ? 10 : 8, fil = 40 / col, a = W / col, u = (a - 7) / 5, H = fil * a + 96, f = que === "aula" ? 1 + 24 * icc : 1 - icc, falsa = 2 * (1 - Phi(1.96 / Math.sqrt(f))), B = (e: number) => Math.min(W, (e / 3.7) * W), y = fil * a;
@@ -21,7 +21,7 @@ export const agrupados: Figura = (c) => {
     s.pon(W, H + 38, baja(38, q + txt(0, y + 16, "error común", { w: 600 }) + rec(0, y + 22, B(1), 13, C.estimacion) + txt(0, y + 62, "error verdadero", { w: 600 }) + rec(0, y + 68, B(Math.sqrt(f)), 13, C.real, 'stroke="#fff" stroke-width="2"')
       + mano(W - 2, y + 34, [corta ? "lo que dice la fórmula" : "lo que dice la fórmula común"], "end") + flechita([W - (corta ? 190 : 250), y + 29], [B(1) + 7, y + 29], -0.08))
       + apunta([2, 16], [(aula + 0.4) * a, 34], [que === "aula" ? "esta aula entera recibió el programa" : "aquí lo recibió la mitad del aula"], { a: "start" }));
-    nota.textContent = `La varianza verdadera es ${num(f, 2)} veces la común. ${que === "aula" ? `Los 1000 alumnos valen por ${Math.round(1000 / f)}. Si el programa no sirve, el error común dirá que sí el ${Math.round(falsa * 100)} % de las veces.` : icc ? "Al sortear dentro del aula, lo que comparten los compañeros se cancela, y el error verdadero es menor que el común." : "Sin parecido, los dos diseños tienen el mismo error."}`;
+    nota.textContent = `La varianza verdadera es ${num(f, 2)} veces la común. ${que === "aula" ? `Los 1000 alumnos equivalen a ${Math.round(1000 / f)}. Si el programa no sirve, el error común dirá que sí el ${Math.round(falsa * 100)} % de las veces.` : icc ? "Al sortear dentro del aula, lo que comparten los compañeros se cancela, y el error verdadero es menor que el común." : "Sin parecido, los dos diseños tienen el mismo error."}`;
   };
   c.dibuja(pinta);
 };
@@ -83,7 +83,7 @@ export const multinivel: Figura = (c) => {
   let icc = 0.1;
   const A = [[5, 80], [25, 80], [8, 45], [40, 66], [6, 72], [30, 52], [12, 58], [35, 71], [4, 41], [20, 63], [10, 50], [28, 47]], mu = 60;
   const s = svg(c.raiz, "Doce aulas: promedio crudo y estimado"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Correlación intraclase", min: 0, max: 0.5, paso: 0.01, valor: icc, formato: (v) => fijo(v, 2), alMover: (v) => { icc = v; pinta(); } });
+  mando(g, { rotulo: NOMBRE.icc("compañeros"), min: 0, max: 0.5, paso: 0.01, valor: icc, formato: (v) => fijo(v, 2), alMover: (v) => { icc = v; pinta(); } });
   const pinta = () => {
     const E = A.map(([n, y]) => ({ n, y, e: mu + ((n * icc) / (1 + (n - 1) * icc)) * (y - mu) })).sort((a, b) => b.y - a.y || a.n - b.n), W = s.ancho(), h = 25, H = E.length * h + 58, X = (v: number) => 96 + ((v - 38) / 45) * (W - 112);
     const corta = W < 560;

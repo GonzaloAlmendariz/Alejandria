@@ -1,7 +1,7 @@
 ---
 en: p-value and permutation test
 simbolos: [p, "p-value"]
-alias: [p valor, pvalue, significativo, significancia estadística, significación, prueba de hipótesis, hipótesis nula, prueba de permutación, randomization inference, "0.05", "p < 0.05", "* ** ***", asterisco, null hypothesis]
+alias: [p valor, pvalue, significativo, significancia estadística, significación, prueba de hipótesis, hipótesis nula, prueba de permutación, randomization inference, "0.05", "p < 0.05", "* ** ***", asterisco, null hypothesis, H0]
 preguntas: ["¿Mi resultado pudo salir por casualidad?", "¿Qué significa el asterisco de la tabla?", "¿Qué significa p menor que 0.05?"]
 respuesta: "Es qué tan seguido saldría una diferencia como la tuya, o mayor, si el programa no hubiera hecho nada."
 formula: |

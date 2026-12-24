@@ -5,6 +5,8 @@ El id, el título, el capítulo, la clase y lo que necesita salen de `contenido/
 ## Cabecera
 `en`, `simbolos`, `alias`, `preguntas`, `respuesta` (hasta 25 palabras), `formula`, `figura`, `calculadora`, `ejercicios` (ids del banco), `apuesta` (`p`, `o` con la correcta primero, `x`), `confunde` (pares id y texto), `borrador`, `falta`.
 
+`alias` lleva solo nombres del concepto, porque salen en el índice de la A a la Z. Las palabras con las que alguien lo buscaría sin saber cómo se llama ("nadie abrió la puerta", "sirvió el proyecto") van en `contenido/cotidianas.yml`, que solo usa el buscador.
+
 El primer par de `confunde` nombra el error más común: la lectura equivocada entre comillas y en negrita, "Es falso" (con su condición, si depende) y por qué. Después puede decir en qué se distingue de la otra ficha. Si lleva una cifra, se comprueba en `verificacion/`.
 
 ## Secciones
@@ -83,6 +85,8 @@ lee | la fórmula completa, dicha en voz alta.
 
 ### En las figuras
 `apunta([x, y], [x, y], ["primer renglón", "segundo"], { a, curva, debajo })`, de `kit.ts`, escribe la nota y dibuja su flecha. `flechita(desde, hasta, curva)` dibuja solo la flecha. En pantallas angostas usa notas de dos o tres palabras.
+
+`casos([m1, m2], [["Estudio chico", [40, 3]]])` agrega los casos con nombre, con un valor por mando. Los nombres que se repiten entre figuras están en `NOMBRE`. El botón "Reiniciar la figura" lo pone `index.tsx`.
 
 ### Qué revisar en una ficha
 1. La fórmula de la cabecera, con sus partes señaladas.

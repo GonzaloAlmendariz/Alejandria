@@ -13,7 +13,7 @@ it("los tiempos y las curvas son los mismos en los estilos y en las figuras", ()
   expect([de("curva-entra"), de("curva-cambia")]).toEqual([T.ENTRA, T.CAMBIA].map((c) => `cubic-bezier(${c.join(",")})`));
 });
 it("nada elige su propia duración", () => {
-  for (const d of ["figuras", "laboratorio"]) for (const a of fs.readdirSync(path.join(src, d)).filter((x) => x.endsWith(".ts"))) expect(lee(d, a).match(/\banima\([^,]*\d[^,]*,/)?.[0], a).toBeUndefined();
+  for (const d of ["figuras", "figuras/recorridos", "laboratorio"]) for (const a of fs.readdirSync(path.join(src, d)).filter((x) => x.endsWith(".ts"))) expect(lee(d, a).match(/\banima\([^,]*\d[^,]*,|\bms: ?\d+/)?.[0], a).toBeUndefined();
   for (const a of fs.readdirSync(path.join(src, "estilos")).filter((x) => x !== "variables.css")) expect(lee("estilos", a).match(/(?:transition|animation)[^;}]*?[\s:]\.?\d[\d.]*m?s\b/)?.[0], a).toBeUndefined();
 });
 it("la curva empieza en 0, termina en 1 y nunca retrocede", () => {
