@@ -25,4 +25,4 @@ nota-formula.numerada p>[data-n]{background:var(--marcador)}.anota-num.seguido{p
 .salida-r pre{margin:0;font:1em/2 var(--codigo);white-space:pre}
 .salida-r nota-formula.numerada .anota-ec{padding:24px 0 32px}
 .salida-r .larga pre{margin-bottom:16px}
-@media print{.salida-r .anota-ec{font-size:13px}}
+@media print{.salida-r .anota-ec{font-size:14px}}
