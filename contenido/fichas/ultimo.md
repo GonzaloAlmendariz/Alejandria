@@ -1,7 +1,7 @@
 ---
 en: ultimate cluster variance estimator
 simbolos: [UPM, PSU, gl]
-alias: [conglomerado último, último conglomerado, unidad primaria de muestreo, UPM, ultimate cluster, varianza de Taylor, linealización, svydesign, error estándar con diseño, with replacement variance, grados de libertad del diseño]
+alias: [conglomerado último, último conglomerado, unidad primaria de muestreo, UPM, ultimate cluster, varianza de Taylor, linealización, svydesign, error estándar con diseño, with replacement variance, grados de libertad del diseño, lonely psu]
 preguntas: ["¿Qué declaro como conglomerado si sorteé colegios y después aulas?", "¿Cómo calculo el error de una encuesta de varias etapas?", "¿Cuántos grados de libertad tiene mi encuesta?"]
 respuesta: "Para estimar el error basta un número por cada unidad que se sorteó primero. Lo que pasó después ya está incluido en ese número."
 formula: |
