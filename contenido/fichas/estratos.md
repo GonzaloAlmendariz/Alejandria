@@ -36,6 +36,11 @@ $$\bar y_{\text{str}}=\n{1}{\sum_h}\n{2}{W_h}\,\n{3}{\bar y_h}$$
 - $\bar y_h$ | **El promedio de tu muestra** en ese estrato. | cambia
 - $S_h^2$ | **La varianza dentro del estrato,** entre $N_h-1$. | $2$ y $2$
 - $\bar y_{\text{str}}=\sum_hW_h\bar y_h$ | **El promedio estratificado.** | con A y D, $\tfrac12\cdot2+\tfrac12\cdot8=5$
+- $f=n/N$ | **Qué parte de la población entrevistas.** | $\tfrac12$
+- $V_{\text{prop}}$ | **La varianza con reparto proporcional.** $V_{\text{simple}}$ es la de una muestra simple. | $\tfrac12$ y $\tfrac53$
+
+### Símbolos de fichas anteriores
+- $\bar y_{\mathcal U}$ | **El promedio real de todos.** | $5$
 
 ## Figura recorrido-estratos | Muestra con una casa por calle
 Las cuatro casas, sorteadas con calles y sin ellas. Al visitar una casa por calle, algunas muestras dejan de ser posibles.
@@ -120,6 +125,9 @@ $$V_{\text{prop}}=\sum_h\n{1}{\frac{W_h^2}{n_h}}(1-f)S_h^2=\frac{1-f}{\n{2}{n}}\
 3 arriba | y queda una sola
 :::
 La simple es $\tfrac{1-f}nS^2$. Resta. **Queda probado (c).**
+:::cuenta En las cuatro casas
+$\tfrac{1/2}2\bigl(\tfrac12\cdot2+\tfrac12\cdot2\bigr)=\tfrac12$, el mismo número del paso 2.
+:::
 :::nota Comparación con igual tamaño
 Es la misma cantidad de gente. Solo cambia $S^2$ por el promedio de las varianzas de dentro.
 :::

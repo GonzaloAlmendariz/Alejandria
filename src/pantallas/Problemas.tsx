@@ -14,15 +14,15 @@ import type { Ficha, Parte, Problema } from "../tipos";
 type Anota = { bien: boolean; ayuda: boolean };
 type Previsto = Problema["errores"][number];
 
-const claveDe = (p: Problema): Clave => ({ ...p.respuesta!, proporcion: /proporci[oó]n|probabilidad|porcentaje|poder|por ciento/i.test(p.html), dudoso: Math.abs(p.respuesta!.valor) >= 1 && /%|porcentaje|por ciento|puntos|de cada (100|cien)/i.test(p.html) });
-const TITULOS: Record<Juicio<Previsto>["que"], string> = { bien: "Correcto", mal: "Incorrecto", vacio: "Falta un número", precision: "Falta precisión", porcentaje: "Falta pasar a porcentaje", proporcion: "Falta pasar a proporción", unidad: "Otra unidad" };
+export const claveDe = (p: Problema): Clave => ({ ...p.respuesta!, proporcion: /proporci[oó]n|probabilidad|porcentaje|poder|por ciento/i.test(p.html), dudoso: Math.abs(p.respuesta!.valor) >= 1 && /%|porcentaje|por ciento|puntos|de cada (100|cien)/i.test(p.html) });
+export const TITULOS: Record<Juicio<Previsto>["que"], string> = { bien: "Correcto", mal: "Incorrecto", vacio: "Falta un número", precision: "Falta precisión", porcentaje: "Falta pasar a porcentaje", proporcion: "Falta pasar a proporción", unidad: "Otra unidad" };
 const DECIMALES = ["", "un decimal", "dos decimales", "tres decimales", "cuatro decimales", "cinco decimales", "seis decimales"];
 const cifra = (v: number) => num(v, Math.abs(v) < 0.1 ? 5 : 4);
 /** El título ya dice si está bien: el texto empieza por lo que agrega. */
-const sinTitulo = (html: string) => { const t = html.replace(/^(\s*<p>)?\s*Correcto[.:]\s*(\p{Ll}?)/u, (_, p = "", l: string) => p + l.toUpperCase()); return /^\s*(<p>\s*<\/p>)?\s*$/.test(t) ? "" : t; };
+export const sinTitulo = (html: string) => { const t = html.replace(/^(\s*<p>)?\s*Correcto[.:]\s*(\p{Ll}?)/u, (_, p = "", l: string) => p + l.toUpperCase()); return /^\s*(<p>\s*<\/p>)?\s*$/.test(t) ? "" : t; };
 
 /** Lo que se contesta a un número. */
-function respondeA(p: Problema, j: Juicio<Previsto>, clave: Clave, distintos: number, quedan: number, abierta: boolean) {
+export function respondeA(p: Problema, j: Juicio<Previsto>, clave: Clave, distintos: number, quedan: number, abierta: boolean) {
   switch (j.que) {
     case "bien": return sinTitulo(p.respuesta!.dice);
     case "vacio": return "<p>Escribe un número, una fracción o una cuenta, como −3/50 o √12.</p>";
@@ -35,7 +35,7 @@ function respondeA(p: Problema, j: Juicio<Previsto>, clave: Clave, distintos: nu
 }
 
 /** Las partes del teorema que un texto cita por su letra, como "Usa (a)". En Estudiar y en Repaso el teorema no está a la vista. */
-function citadas(html: string, f?: Ficha): Parte[] {
+export function citadas(html: string, f?: Ficha): Parte[] {
   const partes = f?.secciones.find((s) => s.tipo === "teorema")?.partes;
   if (!partes || !/\([a-h]\)/.test(html)) return [];
   const b = new DOMParser().parseFromString(html, "text/html").body;
@@ -44,11 +44,11 @@ function citadas(html: string, f?: Ficha): Parte[] {
   return partes.filter((x) => letras.has(/^([a-h])\./.exec(x.titulo)?.[1] ?? ""));
 }
 
-const dedo = matchMedia("(pointer: coarse)").matches;
+export const dedo = matchMedia("(pointer: coarse)").matches;
 const TECLAS = [["−", "Menos"], ["/", "Dividido entre"], ["√", "Raíz"], ["(", "Abrir paréntesis"], [")", "Cerrar paréntesis"]] as const;
 
-/** El campo de la respuesta, con su unidad, los decimales que hacen falta y lo que se leyó si se escribió una cuenta. */
-function Campo({ id, clave, texto, pon, comprueba }: { id: string; clave: Clave; texto: string; pon: (t: string) => void; comprueba: () => void }) {
+/** El campo de la respuesta, con su unidad, los decimales que hacen falta y lo que se leyó si se escribió una cuenta. Con `sinBoton`, quien lo usa pone los suyos; con `fijo`, ya no se cambia. */
+export function Campo({ id, clave, texto, pon, comprueba, sinBoton, fijo }: { id: string; clave: Clave; texto: string; pon: (t: string) => void; comprueba: () => void; sinBoton?: boolean; fijo?: boolean }) {
   const ref = useRef<HTMLInputElement>(null), [leido, ponLeido] = useState(""), d = decimalesDe(clave), u = clave.unidad;
   useEffect(() => {
     ponLeido("");
@@ -61,10 +61,10 @@ function Campo({ id, clave, texto, pon, comprueba }: { id: string; clave: Clave;
   }, [texto]);
   const mete = (t: string) => { const i = ref.current!; i.focus(); i.setRangeText(t, i.selectionStart ?? i.value.length, i.selectionEnd ?? i.value.length, "end"); pon(i.value); };
   return <form className="resp" onSubmit={(e) => { e.preventDefault(); comprueba(); }}>
-    <label htmlFor={id}>Respuesta{d > 0 && `, con ${DECIMALES[d]}`}<span className="con-unidad"><input ref={ref} id={id} value={texto} onChange={(e) => pon(e.target.value)} autoComplete="off" inputMode={dedo ? "decimal" : "text"} aria-describedby={u ? `${id}-u` : undefined} />{u && <span className="unidad" id={`${id}-u`}>{u}</span>}</span></label>
-    <button className="b">Comprobar</button>
+    <label htmlFor={id}>Respuesta{d > 0 && `, con ${DECIMALES[d]}`}<span className="con-unidad"><input ref={ref} id={id} value={texto} readOnly={fijo} onChange={(e) => pon(e.target.value)} autoComplete="off" inputMode={dedo ? "decimal" : "text"} aria-describedby={u ? `${id}-u` : undefined} />{u && <span className="unidad" id={`${id}-u`}>{u}</span>}</span></label>
+    {!sinBoton && <button className="b">Comprobar</button>}
     <output className="leido" htmlFor={id}>{leido}</output>
-    <div className="teclas" role="group" aria-label="Signos">{TECLAS.map(([t, n]) => <button key={t} type="button" className="b dos" aria-label={n} onPointerDown={(e) => e.preventDefault()} onClick={() => mete(t)}>{t}</button>)}</div>
+    {!fijo && <div className="teclas" role="group" aria-label="Signos">{TECLAS.map(([t, n]) => <button key={t} type="button" className="b dos" aria-label={n} onPointerDown={(e) => e.preventDefault()} onClick={() => mete(t)}>{t}</button>)}</div>}
   </form>;
 }
 
@@ -121,18 +121,21 @@ export const Contexto = ({ f, p }: { f: Ficha; p: Problema }) => <>{p.datos && <
 
 const parrafos = (t: string) => t.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`).split(/\n\n+/).map((x) => `<p>${x.replace(/\n/g, "<br>")}</p>`).join("");
 
+/** El problema que sale de un ejercicio con esos números. */
+export function problemaDe(id: string, semilla: number): Problema {
+  const v = variante(id, semilla), e = v.plantilla;
+  const dato = (f: string | ((p: any, c: any) => string)) => (typeof f === "function" ? f(v.p, v.c) : f);
+  return {
+    titulo: e.titulo, html: parrafos(e.forma === "linea" ? v.enunciado.replace("Toca la línea donde se equivoca y escribe el número que debió salir.", "Busca la línea donde se equivoca y escribe el número que debió salir ahí.") : v.enunciado),
+    respuesta: v.valor === undefined ? undefined : { valor: v.valor, tol: v.tol, dice: `<p>El resultado es ${fijo(v.valor, e.decimales ?? 2)}.</p>` },
+    errores: (e.errores ?? []).map((x) => ({ id: x.id, valor: x.valor(v.p, v.c), dice: `<p>${x.dice(v.p, v.c)}</p>` })).filter((x) => Number.isFinite(x.valor)),
+    pistas: e.pistas.map((x) => parrafos(dato(x))), solucion: e.solucion(v.p, v.c).map(parrafos).join(""),
+  };
+}
+
 /** Ejercicio con números que cambian. Cada variante es un intento nuevo. */
 export function ConVariantes({ id, ficha, n, semilla: inicial, alResponder }: { id: string; ficha: string; n: number; semilla?: number; alResponder?: (r: Anota) => void }) {
-  const [semilla, ponSemilla] = useState(inicial ?? 1), v = useMemo(() => variante(id, semilla), [id, semilla]), e = v.plantilla;
-  const p: Problema = useMemo(() => {
-    const dato = (f: string | ((p: any, c: any) => string)) => (typeof f === "function" ? f(v.p, v.c) : f);
-    return {
-      titulo: e.titulo, html: parrafos(e.forma === "linea" ? v.enunciado.replace("Toca la línea donde se equivoca y escribe el número que debió salir.", "Busca la línea donde se equivoca y escribe el número que debió salir ahí.") : v.enunciado),
-      respuesta: v.valor === undefined ? undefined : { valor: v.valor, tol: v.tol, dice: `<p>El resultado es ${fijo(v.valor, e.decimales ?? 2)}.</p>` },
-      errores: (e.errores ?? []).map((x) => ({ id: x.id, valor: x.valor(v.p, v.c), dice: `<p>${x.dice(v.p, v.c)}</p>` })).filter((x) => Number.isFinite(x.valor)),
-      pistas: e.pistas.map((x) => parrafos(dato(x))), solucion: e.solucion(v.p, v.c).map(parrafos).join(""),
-    };
-  }, [e, v]);
+  const [semilla, ponSemilla] = useState(inicial ?? 1), p = useMemo(() => problemaDe(id, semilla), [id, semilla]);
   return <><UnProblema key={`${id}-${semilla}`} p={p} n={n} ficha={ficha} clave={`${id}@${semilla}`} alResponder={alResponder} />
     {inicial === undefined && <li style={{ borderTop: 0, paddingTop: 0 }}><span /><div><Boton onClick={() => ponSemilla(semilla + 1)}>Cambiar los números</Boton></div></li>}</>;
 }

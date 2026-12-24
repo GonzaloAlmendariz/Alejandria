@@ -41,6 +41,8 @@ $$Y_{\n{1}{A}}(\n{2}{1})=\n{3}{5}$$
 - $\tau_i$ | **El efecto en $i$.** No se puede observar. | $\tau_A=3$
 - $\tau$ | **El efecto promedio en todos** (ATE, por sus siglas en inglés). | $1.5$
 - $\tau_T$ | **El efecto promedio en quienes lo recibieron** (ATT). | con A y B: $2.5$
+- $\bar Y(1),\;\bar Y(0)$ | **El promedio si todos recibieran el programa** y si nadie lo recibiera. | $6.5$ y $5$
+- $\sigma_1,\;\sigma_0$ | **La desviación estándar** de los gastos con programa y sin él, entre $N$. | $1.12$ y $2.24$
 
 ## Definición y supuestos
 El efecto de un programa en una persona es la diferencia entre sus dos resultados posibles. Si la casa A recibió el programa:

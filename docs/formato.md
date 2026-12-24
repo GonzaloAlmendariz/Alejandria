@@ -59,7 +59,11 @@ apuesta:
   rangos:
     - [20, 1000, "Qué confundió quien apostó en este rango."]
     - [3, 3, "Un número exacto se explica aunque haya quedado cerca.", pobres]   # el cuarto dato, si va, es la decisión con la que vale, o una lista
+segunda:                    # casos para volver a apostar con otros datos; se usa el primero que cambie algo
+  - [[0, null], "Ahora cada muestra tiene 25 hogares en lugar de 100."]
 ```
+En `segunda`, la primera lista dice dónde va cada mando, en el orden en que aparecen: el valor de una regla, el número de opción de un grupo, contando desde 0, o `null` para no moverlo.
+
 El cuerpo es el encargo. Después van `## Después` (la explicación), `## Señal de aprendizaje` y `## Gemelo`, con un solo problema en el formato de las fichas. La figura se llama igual que el archivo en `JUEGOS`, dentro de `src/laboratorio/juegos.ts`, y sus números se rehacen en `verificacion/laboratorio.py`.
 
 ## Capítulos, `contenido/capitulos/NN.md`

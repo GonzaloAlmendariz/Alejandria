@@ -31,6 +31,8 @@ $$\n{1}{1}\cdot\mathbf 1\;\n{2}{-1}\cdot\text{norte}\;\n{2}{-1}\cdot\text{sur}=\
 - $\mathbf d$ | **Coeficientes que dan cero.** | $(1,-1,-1)$
 - $\text{rango}(X)$ | **El mayor número de columnas** que son independientes entre sí. | 2
 - $\mathbf b$ | **Los coeficientes** de la regresión. | $(20,-8,0)$
+- $\mathbf x_1,\dots,\mathbf x_p$ | **Las columnas de $X$.** |
+- $t$ | **Cuántas veces sumas $\mathbf d$.** Puede ser cualquier número. |
 
 ## Definición y supuestos
 Las columnas de $X$ son **independientes** si la única combinación que da cero es la que no usa ninguna:
@@ -79,6 +81,9 @@ Al revés, si dos listas de coeficientes $\mathbf b$ y $\mathbf c$ dan lo mismo,
 :::usa matriz
 Una matriz respeta sumas y múltiplos.
 :::
+:::cuenta Norte y sur
+Con $t=12$, $(20,-8,0)$ pasa a $(32,-20,-12)$. En el norte sale $12$ y en el sur, $20$, con las dos listas.
+:::
 ### 3. Paso a $X'X$
 Si $X\mathbf d=\mathbf 0$, multiplica por $X'$ y sale $X'X\mathbf d=\mathbf 0$. Al revés, si $X'X\mathbf d=\mathbf 0$, multiplica por $\mathbf d'$:
 :::anota
@@ -90,6 +95,9 @@ $$\n{1}{\mathbf d'X'}\,\n{2}{X\mathbf d}=\lVert X\mathbf d\rVert^2=\n{3}{0}$$
 Una flecha de largo cero es cero en todo: $X\mathbf d=\mathbf 0$. **Queda probado (c),** con (b) aplicado a $X'X$.
 :::usa punto
 El producto de una flecha por sí misma es su largo al cuadrado.
+:::
+:::cuenta Dos hogares en cada zona
+$X'X\mathbf d=\begin{pmatrix}4&2&2\\2&2&0\\2&0&2\end{pmatrix}\begin{pmatrix}1\\-1\\-1\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix}$.
 :::
 
 ## Un ejemplo resuelto

@@ -1,5 +1,5 @@
 ---
-orden: 9
+orden: 11
 titulo: Dirección del sesgo
 capitulo: 11
 fichas: [omitida, malos]

@@ -31,6 +31,13 @@ $$\operatorname{Cov}(\n{1}{X},\n{2}{Y})=\n{3}{-}\tfrac1{12}$$
 - $\operatorname{Cov}(X,Y)$ | **La covarianza.** Sus unidades son las de $X$ por las de $Y$. | $-\tfrac1{12}$
 - $S_{xy}$ | **La covarianza en una población,** con dos datos por unidad. $$S_{xy}=\frac1{N-1}\sum_{i=1}^{N}(x_i-\bar x_{\mathcal U})(y_i-\bar y_{\mathcal U})$$ | para una lista
 - $\operatorname{Corr}(X,Y)$ | **La correlación,** también $\rho$ o $r$. No tiene unidades y va de −1 a 1. $$\frac{\operatorname{Cov}(X,Y)}{\sqrt{V(X)\,V(Y)}}$$ | $-\tfrac13$
+- $\mu_X,\;\mu_Y$ | **Las dos esperanzas.** | $\tfrac12$ y $\tfrac12$
+- $\sigma_X,\;\sigma_Y$ | **Las dos desviaciones estándar.** | $\tfrac12$ y $\tfrac12$
+- $U,\;W$ | **Las distancias al centro,** $X-\mu_X$ e $Y-\mu_Y$. Solo aparecen en el paso 2. |
+
+### Símbolos de fichas anteriores
+- $a,\;b$ | **Constantes** que multiplican a $X$ y a $Y$. |
+- $Z_A,\;Z_B$ | **Si salieron la casa A y la casa B:** 1 si sí, 0 si no. |
 
 ## Figura recorrido-covarianza | Covarianza con rectángulos
 Cada hogar aporta un rectángulo. La fórmula suma sus áreas, resta las que van al revés y divide el resultado.

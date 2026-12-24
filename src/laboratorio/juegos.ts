@@ -1,8 +1,8 @@
-import { azar, fijo, media, num, sortea } from "../comun/numeros";
+import { azar, fijo, media, num, sortea, type Azar } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, distrito, EE, GASTO, MANZANAS, MU, PARADAS, TODOS } from "../figuras/ciudad3d";
 import { boton, C, circ, dice, el, elige, fila, filete, lin, mando, real, rec, svg, txt, type Figura } from "../figuras/kit";
 import { banco, grupo, marcas, soles, type Juego } from "./banco";
-import { audita, brecha, cercanos, COSTO, cuesta, dosEtapas, errorDeDos, errorDosEtapas, estudio, mejor, mide, NOMBRES, ordenaBien, promedio, PUEBLOS, repite, reparte, REPARTOS, visita, VISITAS, type Barrio, type Medida, type Reparto, type Visita } from "./cuentas";
+import { audita, brecha, cercanos, COSTO, cuesta, dosEtapas, encuestaRegiones, errorCuatro, errorDeDos, errorDosEtapas, errorRegion, estudio, mejor, mide, NOMBRES, ordenaBien, PILOTOS, promedio, PUEBLOS, REGIONES, repite, reparte, REPARTOS, segunPiloto, visita, VISITAS, type Barrio, type Medida, type Reparto, type Visita } from "./cuentas";
 
 const desvio = (l: { x: number }[]) => Math.sqrt(media(l.map((y) => (y.x - MU) ** 2)));
 
@@ -15,7 +15,7 @@ export const montana: Juego = (m) => {
   const b = banco(m, {
     rotulo: "Recta con los gastos promedio de muchas muestras.", eje: () => [Math.floor(MU - 6), Math.ceil(MU + 6)], pie: "Gasto promedio de la muestra, en soles", veces: () => veces,
     una: (r) => ({ x: promedio(GASTO, sortea(TODOS, n, r)) }), diceUno: (y) => `Esta muestra de ${n} hogares promedia ${soles(y.x)}. Otra daría otro valor.`,
-    botones: ["Sacar una muestra", "Repetir mil veces"], linea: () => [MU, "Promedio real"], apuesta: (v) => [MU - v / 2, MU + v / 2], antes: true,
+    botones: ["Sacar una muestra", "Repetir mil veces"], linea: () => [MU, "Promedio real"], apuesta: (v) => [MU - v / 2, MU + v / 2], deRecta: (x) => 2 * Math.abs(x - MU), antes: true,
     cuenta: (l) => { const o = l.map((y) => y.x).sort((a, c) => a - c), k = o.length; return { real: t(), decision: `n=${n}`, dice: `Con ${n} hogares, 95 de cada 100 promedios cayeron en un tramo de ${soles(o[Math.floor(k * 0.975)] - o[Math.floor(k * 0.025)])}. La fórmula daba ${fijo(t(), 1)}.` }; },
   });
   return b;
@@ -74,7 +74,7 @@ export const filtro: Juego = (m) => {
   };
   const b = boton(f, "Preguntar en los 900 hogares", () => {
     if (paso < 2) { paso = 2; b.textContent = "Ver solo a los que contestaron que sí"; return pinta(); }
-    if (paso === 2) { paso = 3; pinta(); b.textContent = "Ver otra vez a los 900"; b.classList.add("dos"); m.revela({ real: cuenta().p }); return; }
+    if (paso === 2) { paso = 3; pinta(); b.textContent = "Ver otra vez a los 900"; b.classList.add("dos"); m.revela({ real: cuenta().p, decision: N === 90 && si === 0.9 && falsa === 0.15 ? "" : `${N / 9} ${num(si)} ${num(falsa)}` }); return; }
     paso = 2; b.textContent = "Ver solo a los que contestaron que sí"; pinta();
   }, true);
   f.hidden = true;
@@ -99,7 +99,7 @@ export const aQuien: Juego = (m) => {
   const b = banco(m, {
     rotulo: "Diferencias entre quienes recibieron el programa y quienes no.", eje: () => [-16, 16], pie: "Los que recibieron menos los que no, en soles",
     alRevelar: () => { g.hidden = false; }, una: (r) => ({ x: brecha(Y(), reparte(como, Y(), r)) + 3 }), diceUno: (y) => `Los que recibieron el programa gastan ${soles(Math.abs(y.x))} ${y.x < 0 ? "menos" : "más"} que los demás.`,
-    botones: ["Repartir y comparar", "Repetir mil veces"], linea: () => [3, "Efecto real"], apuesta: (v) => [v, v], antes: true,
+    botones: ["Repartir y comparar", "Repetir mil veces"], linea: () => [3, "Efecto real"], apuesta: (v) => [v, v], deRecta: (x) => x, antes: true,
     cuenta: (l) => {
       const r = media(l.map((y) => y.x)), o = l.map((y) => y.x).sort((a, c) => a - c);
       return { real: r, decision: como === "distritos" || como === "manzana" ? `${como} ${barrio}` : como, dice: fija() ? `Este reparto elige siempre a los mismos hogares, y la diferencia siempre es ${fijo(r, 1)}. El efecto del programa es 3.` : `La diferencia promedio es ${fijo(r, 1)} y el efecto del programa es 3. En un solo reparto, 95 de cada 100 veces queda entre ${fijo(o[Math.floor(o.length * 0.025)], 1)} y ${fijo(o[Math.floor(o.length * 0.975) - 1], 1)}.` };
@@ -114,7 +114,7 @@ export const publica: Juego = (m) => {
   const b = banco(m, {
     rotulo: "Efectos que encontraron muchos equipos. En azul, los publicados.", eje: () => [-15, 25], pie: "Efecto que encontró cada equipo, en puntos",
     una: (r) => { const e = estudio(5, n, r); return { x: e.d, si: e.sale }; }, diceUno: (y) => `El equipo encontró ${fijo(y.x, 1)} puntos. ${y.si ? "Es estadísticamente significativo y se publica." : "No es estadísticamente significativo y no se publica."}`,
-    botones: ["Hacer un estudio", "Simular mil equipos"], linea: () => [5, "Efecto real"], apuesta: (v) => [v, v], antes: true,
+    botones: ["Hacer un estudio", "Simular mil equipos"], linea: () => [5, "Efecto real"], apuesta: (v) => [v, v], deRecta: (x) => x, antes: true,
     cuenta: (l) => { const s = l.filter((y) => y.si), r = media(s.map((y) => y.x)); return { real: r, decision: `n=${n}`, dice: `Publican ${fijo((100 * s.length) / l.length, 0)} de cada 100 equipos, los azules. El efecto publicado promedia ${fijo(r, 1)} puntos y el real es 5.` }; },
   });
   return b;
@@ -184,7 +184,7 @@ export const encargo: Juego = (m) => {
   const ajusta = () => { if (dist) M = Math.max(4, Math.round(M / 4) * 4); mm.pon(M); pone(); };
   const cabe = () => cuesta(M, K) <= COSTO.total;
   const pone = () => {
-    gasto.textContent = `${M} manzanas y ${M * K} encuestas: S/ ${cuesta(M, K)} de ${COSTO.total}.${cabe() ? "" : ` Faltan S/ ${cuesta(M, K) - COSTO.total}. Diseños cercanos que sí alcanzan:`}`;
+    gasto.textContent = `${M} manzanas y ${M * K} entrevistas: S/ ${cuesta(M, K)} de ${COSTO.total}.${cabe() ? "" : ` Faltan S/ ${cuesta(M, K) - COSTO.total}. Diseños cercanos que sí alcanzan:`}`;
     caben = cabe() ? [] : cercanos(M, K, dist);
     salidas.hidden = !caben.length;
     bs.forEach((x, i) => { x.hidden = !caben[i]; if (caben[i]) x.textContent = `${caben[i][0]} manzanas de ${caben[i][1]}`; });
@@ -240,7 +240,7 @@ export const segunda: Juego = (m) => {
     rotulo: "Promedios de muchas encuestas con este trabajo de campo.", eje: () => [Math.floor(MU - 8), Math.ceil(MU + 6)], pie: "Gasto promedio de quienes contestaron, en soles",
     una: (r) => { const v = visita(como, Y, r); return { x: v.m, toques: v.toques, casos: v.quien.length }; }, diceUno: (y) => `Esta encuesta da ${soles(y.x)}. El promedio no muestra quiénes faltaron.`,
     botones: ["Salir a campo", "Repetir mil veces"], linea: () => [MU, "Promedio real"], apuesta: (v) => [MU + v, MU + v],
-    cuenta: (l) => { const r = media(l.map((y) => y.x)) - MU; return { real: r, decision: como, dice: `En promedio queda ${soles(Math.abs(r))} por ${r < 0 ? "debajo" : "encima"}. Requiere unas ${fijo(media(l.map((y) => y.toques)), 0)} visitas y reúne ${fijo(media(l.map((y) => y.casos)), 0)} encuestas.` }; },
+    cuenta: (l) => { const r = media(l.map((y) => y.x)) - MU; return { real: r, decision: como, dice: `En promedio queda ${soles(Math.abs(r))} por ${r < 0 ? "debajo" : "encima"}. Requiere unas ${fijo(media(l.map((y) => y.toques)), 0)} visitas y reúne ${fijo(media(l.map((y) => y.casos)), 0)} entrevistas.` }; },
   });
   return b;
 };
@@ -280,7 +280,53 @@ export const multa: Juego = (m) => {
   return { alApostar(v) { ap = v; f.hidden = false; } };
 };
 
-export const JUEGOS: Record<string, Juego> = { montana, inventa, filtro, "a-quien": aQuien, publica, "sube-baja": subeBaja, encargo, auditoria, segunda, multa };
+export const piloto: Juego = (m) => {
+  let cual: keyof typeof PILOTOS = "iguales", k = 5;
+  m.mandos.hidden = true;
+  elige(grupo(m, "Distritos"), [["iguales", "Casi iguales"], ["distintos", "Muy distintos"]], cual, (v) => { cual = v; b.rehace(); });
+  elige(grupo(m, "Hogares de la prueba piloto en cada distrito"), [[3, "3"], [5, "5"], [10, "10"]], k, (v) => { k = v; b.rehace(); });
+  const igual = () => errorCuatro([25, 25, 25, 25], PILOTOS[cual]);
+  const b = banco(m, {
+    rotulo: "Error de muchos repartos. En azul, los que mejoran; en blanco, los que empeoran.", eje: () => (cual === "iguales" ? [0.7, 1.1] : [0.6, 1]), pie: "Error estándar del promedio, en soles",
+    una: (r) => { const y = segunPiloto(PILOTOS[cual], k, r); return { x: y.x, n: y.n, si: y.x <= igual() + 1e-9 }; },
+    diceUno: (y) => `La prueba piloto lleva a repartir ${y.n.join(", ")}. El error es ${fijo(y.x, 2)} soles, y con 25 en cada distrito sería ${fijo(igual(), 2)}.`,
+    botones: ["Hacer una prueba piloto", "Repetir mil veces"], linea: () => [igual(), "Por igual"], comparada: true,
+    cuenta: (l) => { const p = (100 * l.filter((y) => !y.si).length) / l.length, sube = (100 * (media(l.map((y) => y.x)) / igual() - 1)); return { real: p, decision: `${cual} k=${k}`, dice: `Seguir la prueba piloto da más error que repartir por igual ${fijo(p, 0)} de cada 100 veces. En promedio, el error ${sube > 0 ? "sube" : "baja"} ${fijo(Math.abs(sube), 0)} %.` }; },
+  });
+  return b;
+};
+
+export const regiones: Juego = (m) => {
+  const P = REGIONES, N = "ABCDEFGHIJ", verdad = 4;
+  let n = 100, visto = false, tanda = 0, y: number[] = [], orden: number[] = [], veces: number[] = [];
+  m.mandos.hidden = true;
+  elige(grupo(m, "Entrevistas en cada región"), [[100, "100"], [400, "400"], [1600, "1600"]], n, (v) => { n = v; cien(); });
+  const error = (p: number) => errorRegion(p, n), una = (r: Azar) => encuestaRegiones(n, r), primera = (l: number[]) => l.indexOf(Math.max(...l));
+  const s = svg(m.raiz, "Resultado de diez regiones, ordenado de mayor a menor."), habla = dice(m.raiz, "96px"), f = fila(m.raiz);
+  const pinta = () => {
+    if (!y.length) return void s.pon(s.ancho(), 1, "");
+    const w = s.ancho(), corta = w < 560, H = corta ? 30 : 32, x0 = corta ? 28 : 92, x1 = visto ? w - (corta ? 92 : 190) : w - 14, X = (v: number) => x0 + ((Math.max(20, Math.min(70, v)) - 20) / 50) * (x1 - x0), alto = 32 + 10 * H;
+    let d = [20, 30, 40, 50, 60, 70].map((v) => lin([X(v), 28], [X(v), alto], C.tinta, 1, 'opacity=".25"') + txt(X(v), alto + 20, v, { a: "middle" })).join("") + txt((x0 + x1) / 2, alto + 44, "Aprobación, de cada 100", { a: "middle" });
+    if (visto) d += txt(w, 16, corta ? "Veces primera" : "Veces que sale primera", { a: "end" });
+    orden.forEach((i, j) => {
+      const c = 32 + j * H + 14, e = 1.96 * error(P[i]);
+      d += txt(0, c + 5, corta ? N[i] : `Región ${N[i]}`, { w: visto && i === verdad ? 700 : 500 }) + lin([X(y[i] - e), c], [X(y[i] + e), c], C.estimacion, 3) + circ(X(y[i]), c, 7, C.estimacion, filete);
+      if (visto) d += real([X(P[i]), c - 10], [X(P[i]), c + 10]) + rec(x1 + 24, c - 8, veces[i] * (corta ? 0.5 : 1.3), 16, C.tinta) + txt(w, c + 5, veces[i], { a: "end", w: i === verdad ? 700 : 500 });
+    });
+    s.pon(w, alto + 50, d);
+    if (!visto) habla.innerHTML = `Salió primera la región ${N[orden[0]]}, con ${fijo(y[orden[0]], 0)} de cada 100. El círculo es el resultado y la línea, su margen.`;
+    else habla.innerHTML = `La región E está primera de verdad, con 48, y sale primera ${veces[verdad]} de cada 100 veces. En esta encuesta ${orden[0] === verdad ? "salió primera" : `salió primera la ${N[orden[0]]}, que en realidad tiene ${P[orden[0]]}`}, con ${fijo(y[orden[0]], 0)}.`;
+  };
+  const saca = () => { y = una(azar(m.semilla + 31 * ++tanda)); orden = y.map((_, i) => i).sort((a, b) => y[b] - y[a]); };
+  const cien = () => { const c = Array<number>(10).fill(0); for (const l of repite(4000, 12, una)) c[primera(l)]++; veces = c.map((x) => Math.round(x / 40)); saca(); pinta(); };
+  const b1 = boton(f, "Ver el resultado de una encuesta", () => { saca(); b1.hidden = true; b2.hidden = false; pinta(); }, true);
+  const b2 = boton(f, "Repetir la encuesta", () => { const antes = visto; visto = true; cien(); b2.textContent = "Ver otra encuesta"; b2.classList.add("dos"); if (!antes) m.revela({ real: veces[verdad], decision: `n=${n}` }); }, true);
+  f.hidden = b2.hidden = true;
+  m.dibuja(pinta);
+  return { alApostar() { f.hidden = false; } };
+};
+
+export const JUEGOS: Record<string, Juego> = { montana, inventa, filtro, "a-quien": aQuien, publica, "sube-baja": subeBaja, encargo, auditoria, segunda, multa, piloto, regiones };
 
 /** La Ciudad para recorrer, sin preguntas. */
 export const laCiudad: Figura = (c) => {

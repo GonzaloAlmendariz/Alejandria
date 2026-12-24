@@ -35,6 +35,10 @@ $$\n{1}{\bar z}=\frac{\n{2}{z_1}+\n{3}{z_2}}{2}=\frac{2+8}2=5$$
 - $s_z^2$ | **La varianza muestral de los $z_g$,** entre $c-1$. | $18$
 - $\widehat V(\bar z)$ | **La varianza estimada:** $s_z^2/c$. | $9$
 - $S_b^2$ | **La varianza real entre UPM,** si se sortean sin reemplazo. | $8$
+- $\tau^2$ | **La varianza real de los $z_g$** de un sorteo a otro. Se lee "tau". | $5$, con reemplazo
+- $C$ | **Cuántas UPM hay en total.** | $2$
+- $\mu_g,\;V_g$ | **El promedio real de la UPM $g$** y la varianza de su estimación $z_g$. | $3$ y $7$, y $1$ en las dos
+- $\overline V$ | **El promedio de los $V_g$.** | $1$
 
 ## Definición y supuestos
 La **unidad primaria de muestreo** es lo primero que se sorteó: el conglomerado de la ENAHO, el colegio, la facultad. Todo lo que salió de una misma UPM forma un **conglomerado último**.
@@ -87,6 +91,9 @@ Los $z_g$ son $c$ números independientes, con el mismo promedio $\theta$ y la m
 :::usa independencia
 La varianza de un promedio de independientes.
 :::
+:::cuenta De dos a veinte UPM
+Con $\tau^2=5$ y dos UPM, la varianza es $2.5$ y el error, $1.58$. Con veinte, $5/20=0.25$ y el error baja a $0.5$.
+:::
 :::nota Componentes de $\tau^2$
 La diferencia entre UPM, la que hay entre aulas de una UPM y la que hay entre alumnos. No hace falta separarlas.
 :::
@@ -109,6 +116,9 @@ El estimador es una suma de estimadores independientes, uno por estrato. Las var
 :::usa estratos
 Sorteos separados son independientes.
 :::
+:::cuenta Dos estratos inventados
+En uno salen 4 y 6: $s_z^2=2$ y aporta $1$. En el otro, 10 y 16: $s_z^2=18$ y aporta $9$. La suma es $10$, con $4-2=2$ grados de libertad.
+:::
 ### 4. Error real sin reemplazo
 Llama $\mu_g$ al promedio real de la UPM $g$, y $V_g$ a la varianza de su estimación $z_g$. Separa qué UPM salieron y qué pasó adentro:
 :::anota
@@ -120,6 +130,9 @@ donde $\overline V$ es el promedio de los $V_g$.
 :::usa conglomerados
 El primer sumando es el de UPM completas. El segundo, el de la última parte de [[dos-etapas|dos etapas]].
 :::
+:::cuenta Con las dos manzanas
+Son todas las que hay, así que $1-\tfrac22=0$. Solo queda lo de adentro: $\tfrac12=0.5$.
+:::
 ### 5. Esperanza del estimador
 Si fijas qué UPM salieron, $E(s_z^2)$ es la varianza muestral de sus $\mu_g$ más el promedio de sus $V_g$. Al promediar sobre los sorteos da $S_b^2+\overline V$. Divide entre $c$ y resta el error verdadero:
 :::anota
@@ -129,6 +142,9 @@ $$\n{1}{\frac{S_b^2+\overline V}c}-V=\frac{S_b^2}c-\n{2}{\Bigl(1-\frac cC\Bigr)\
 3 arriba | lo que sobra: nunca es negativo
 :::
 **Queda probado (c).** En promedio sobrestima la varianza, y muy poco si hay muchas UPM.
+:::cuenta Con las dos manzanas
+$\tfrac{8+1}2-0.5=4$, que es $S_b^2/C=\tfrac82$. Con 2 de 100 manzanas, la diferencia sería 50 veces menor.
+:::
 
 ## Un ejemplo resuelto
 Cinco manzanas sorteadas dan promedios de 18, 25, 21, 30 y 26 soles, con diez hogares en cada una.

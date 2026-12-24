@@ -189,7 +189,7 @@ Esa es por cada entrevista. Multiplica por 100.
 Ese es el margen, la altura.
 :::
 :::pista
-Escribe $1/\sqrt n$ como una potencia y derívala. Al final, cambia la unidad a cien encuestas.
+Escribe $1/\sqrt n$ como una potencia y derívala. Al final, cambia la unidad a cien entrevistas.
 :::
 :::pista
 $-49/(900\cdot30)$, por 100.

@@ -2,7 +2,7 @@
 en: conditional probability and Bayes' theorem
 simbolos: ["P(A|B)", "P(B|A)", "A ∩ B"]
 alias: [probabilidad condicional, teorema de Bayes, regla de Bayes, probabilidad conjunta, probabilidad total, falso positivo, tabla cruzada, bayes]
-preguntas: ["¿Porcentaje por fila o por columna?", "¿Porcentaje de quiénes?", "Mi alerta se encendió, ¿qué tan probable es que la encuesta sea mala?"]
+preguntas: ["¿Porcentaje por fila o por columna?", "¿Porcentaje de quiénes?", "Mi alerta se encendió, ¿qué tan probable es que la entrevista sea mala?"]
 respuesta: "Condicionar es cambiar entre quiénes divides. De los que cumplen B, ¿qué parte cumple A?"
 formula: |
   $$\n{1}{P(A\mid B)}=\frac{{\n{2}{P(A\cap B)}}}{\n{3}{P(B)}}$$
@@ -34,6 +34,7 @@ La última columna usa el pueblo de cuatro casas del capítulo 1, del que sortea
 - $B^c$ | **Que no pase $B$.** | la casa A no sale
 - $P(B)$ | **La probabilidad de $B$.** | $\tfrac36=\tfrac12$
 - $P(A\mid B)$ | **La probabilidad de $A$ si ya sabes que pasó $B$.** La barra se lee "dado". | $\tfrac13$
+- $B_k$ | **Uno de los grupos** que se reparten todos los casos, sin repetirse. | sale A, no sale A
 
 ## Definición y supuestos
 Con los hogares del distrito 1 de La Ciudad:
@@ -120,11 +121,11 @@ Divide entre $P(A)$. **Queda probado (c).** En la tabla, Bayes es la misma casil
 $$P(A\mid D)=\frac{\tfrac13\cdot\tfrac12}{\tfrac12}=\tfrac13$$
 :::
 
-## Figura alerta | Composición de las encuestas marcadas
-Son mil encuestas inventadas. Una alerta automática marca las sospechosas. Mueve los tres mandos y mira de qué están hechas las marcadas.
+## Figura alerta | Composición de las entrevistas marcadas
+Son mil entrevistas inventadas. Una alerta automática marca las sospechosas. Mueve los tres mandos y mira de qué están hechas las marcadas.
 
 ## Un ejemplo resuelto
-De 1000 encuestas, 40 tienen problemas serios. Tu alerta detecta el 90 % de las malas y marca por error el 10 % de las buenas. Se enciende para una encuesta. ¿Qué tan probable es que sea mala?
+De 1000 entrevistas, 40 tienen problemas serios. Tu alerta detecta el 90 % de las malas y marca por error el 10 % de las buenas. Se enciende para una entrevista. ¿Qué tan probable es que sea mala?
 
 **Primero, la tabla con personas.** Es más segura que la fórmula.
 
@@ -147,7 +148,7 @@ $$\frac{{\n{1}{0.9\cdot0.04}}}{0.9\cdot0.04+\n{2}{0.1\cdot0.96}}=\frac{0.036}{0.
 2 abajo | buenas que marca por error
 :::
 :::nota Uso del resultado
-La sospecha subió de 4 % a 27 %. Alcanza para volver a llamar. No alcanza para anular la encuesta ni para acusar al encuestador: casi tres de cada cuatro marcadas están bien.
+La sospecha subió de 4 % a 27 %. Alcanza para volver a llamar. No alcanza para anular la entrevista ni para acusar al encuestador: casi tres de cada cuatro marcadas están bien.
 :::
 
 ## Problemas
@@ -198,7 +199,7 @@ $$\frac{\n{1}{8}}{\n{2}{8+30}}\approx0.21$$
 :::
 :::
 ### Segunda alerta
-Vuelve a las mil encuestas del ejemplo. Una segunda revisión tiene las mismas tasas y, dentro de las malas y dentro de las buenas, no depende de la primera. También marca la encuesta. ¿Cuál es ahora la probabilidad de que sea mala, en porcentaje?
+Vuelve a las mil entrevistas del ejemplo. Una segunda revisión tiene las mismas tasas y, dentro de las malas y dentro de las buenas, no depende de la primera. También marca la entrevista. ¿Cuál es ahora la probabilidad de que sea mala, en porcentaje?
 :::respuesta 77.1 0.4 %
 Correcto, siempre que no dependan una de la otra. Si las dos miran la duración, la segunda casi repite a la primera.
 :::
