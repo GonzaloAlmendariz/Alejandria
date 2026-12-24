@@ -9,6 +9,8 @@ const variable = (nombre) => (env, empaquetada) => (empaquetada ? undefined : en
 const servidorDev = variable("ALEJANDRIA_DEV_URL");
 const carpetaDePrueba = variable("ALEJANDRIA_CARPETA");
 const datosDePrueba = variable("ALEJANDRIA_DATOS");
+/** Al iniciar sesión la app se abre sin ventana, solo para atender al iPad. */
+const oculta = (env) => env.ALEJANDRIA_OCULTA === "1";
 const humo = (env, empaquetada) => !empaquetada && env.ALEJANDRIA_HUMO === "1";
 
 function esConfiable(destino, dev) {
@@ -20,4 +22,4 @@ function esConfiable(destino, dev) {
   }
 }
 
-module.exports = { ESQUEMA, ANFITRION, servidorDev, carpetaDePrueba, datosDePrueba, humo, esConfiable };
+module.exports = { ESQUEMA, ANFITRION, servidorDev, carpetaDePrueba, datosDePrueba, humo, oculta, esConfiable };

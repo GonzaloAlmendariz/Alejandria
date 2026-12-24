@@ -36,6 +36,7 @@ async function mide(p) {
     for (const e of document.querySelectorAll("main button, main a:not(p a, li a), main input")) { const c = e.getBoundingClientRect(); if (c.width && c.height && (c.height < 24 || c.width < 24)) fuera.push(`control chico: ${e.textContent.slice(0, 30)} ${Math.round(c.width)}x${Math.round(c.height)}`); }
     for (const t of document.querySelectorAll(".lienzo text")) { const c = t.getBoundingClientRect(), s = t.ownerSVGElement.getBoundingClientRect(); if (c.width && (c.left < s.left - 6 || c.right > s.right + 6)) fuera.push(`letrero cortado en la figura: ${t.textContent}`); }
     if (ancho > 900) for (const h of document.querySelectorAll(".ec, .ec .katex-display, .ec .katex")) if (h.scrollWidth > h.clientWidth + 3) fuera.push(`fórmula cortada: ${h.textContent.slice(0, 40)}`);
+    if (ancho <= 900) for (const h of document.querySelectorAll("[data-ficha] .ec:not(:has(nota-formula)),.anota-ec")) if (h.clientWidth && h.scrollWidth > h.clientWidth + 3) { if (h.closest(".fic")) fuera.push(`fórmula principal cortada: ${h.textContent.slice(0, 40)}`); else if (!h.classList.contains("hay-mas")) fuera.push(`fórmula cortada sin aviso: ${h.textContent.slice(0, 40)}`); }
     for (const h of document.querySelectorAll(".nota dt")) { const d = h.getBoundingClientRect(); for (const b of h.querySelectorAll(".katex-html .base")) if (b.getBoundingClientRect().right > d.right + 9) { fuera.push(`símbolo encimado: ${h.textContent.slice(0, 30)}`); break; } }
     for (const f of document.querySelectorAll("nota-formula.flechas")) {
       const m = f.getBoundingClientRect(), l = [...f.querySelectorAll(".anota-notas>li,.anota-lee,.anota-ec>*")].map((e) => [e, e.getBoundingClientRect()]).filter(([, c]) => c.width);
@@ -60,7 +61,7 @@ async function huecos(p) {
     const m = e.getBoundingClientRect(), l = [...document.querySelectorAll(".fic>.txt>*")].map((x) => x.getBoundingClientRect()).filter((c) => c.height && c.left >= m.right - 1 && c.top < m.bottom).sort((a, b) => a.top - b.top);
     let texto = 0, fin = l[0]?.bottom ?? 0;
     for (const c of l.slice(1)) { texto = Math.max(texto, c.top - fin - 32); fin = Math.max(fin, c.bottom); }
-    return [["junto a la figura", e.clientHeight - 64 - e.firstElementChild.offsetHeight], ["en la columna del texto", texto]].filter(([, n]) => n > 240).map(([d, n]) => `quedan ${Math.round(n)}px vacíos ${d}`);
+    return [["junto a la figura", e.clientHeight - 64 - e.firstElementChild.offsetHeight - (parseFloat(e.parentElement.style.getPropertyValue("--bajo")) || 0)], ["en la columna del texto", texto]].filter(([, n]) => n > 240).map(([d, n]) => `quedan ${Math.round(n)}px vacíos ${d}`);
   });
   r.forEach((x) => falla(p.donde, x));
 }

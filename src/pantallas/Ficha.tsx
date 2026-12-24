@@ -4,6 +4,7 @@ import { abiertas, CAPITULOS, dinamicas, fichas, historias, porId, traeFicha } f
 import { pasoGuardado } from "../avance/estudio";
 import { guardadas } from "../avance/eventos";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
+import { ajustaFormulas } from "../comun/cabe";
 import { SeccionSiguiente } from "../comun/FichaSiguiente";
 import { abreBuscador, baja, Boton, Copiable, Html, ve } from "../comun/piezas";
 import { usePorPartes, useRecuerdo } from "../comun/ritmo";
@@ -34,6 +35,7 @@ export function Ficha({ id }: { id: string }) {
     return () => { vale = false; };
   }, [id, vez]);
   usePorPartes(hoja, modo + Boolean(f));
+  useEffect(() => (hoja.current ? ajustaFormulas(hoja.current) : undefined), [modo, f]);
   if (!base) return <NoEncontrada titulo="Ficha no encontrada" causa="Ninguna ficha tiene esta dirección. Es posible que haya cambiado de nombre." />;
   const cap = CAPITULOS[base.cap - 1], despues = fichas.filter((x) => x.necesita.includes(id));
   const migas = <nav className="migas" aria-label="Ubicación"><a href={`#/capitulo/${cap.n}`}>Capítulo {cap.n}: {cap.titulo}</a></nav>;
