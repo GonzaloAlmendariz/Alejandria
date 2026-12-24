@@ -115,6 +115,7 @@
 .fic>.escena>.figura{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end}
 .fic>.escena>.figura>*{flex:1 1 100%}
 .fic>.escena>.figura>.regla,.fic>.escena>.figura .mandos .regla{flex:1 1 240px;width:auto;max-width:none}
+.fic>.escena>.figura[data-franja]>.regla,.fic>.escena>.figura[data-franja] .mandos .regla{flex:0 0 100%}
 .fic>.escena>.figura>:is(.b,.fila){flex:0 1 auto}
 }
 @media screen and (min-width:1200px){
@@ -134,3 +135,11 @@
 .siguiente summary::before{content:"";width:7px;height:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.siguiente details[open] summary::before{transform:rotate(90deg)}.siguiente summary::-webkit-details-marker{display:none}
 .siguiente li{font:var(--t-nota);margin-top:4px}
 @media print{#s-siguiente{display:none}}
+/* Los números de la frase que se arrastran. */
+.frase-viva>p:first-child{font:400 26px/44px var(--lectura);max-width:760px}
+.frase-viva [role=slider]{padding:0 6px;background:var(--marcador);border-bottom:3px solid var(--azul-texto);font:inherit;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.frase-viva output{font-weight:600;color:var(--azul-texto)}
+.barra-viva{height:28px;max-width:760px;margin:20px 0 8px;border:var(--filete) solid var(--tinta);background:var(--papel)}.barra-viva i{display:block;height:100%;background:var(--dato-estimacion)}
+.frase-viva .b{margin-top:16px}
+@media (max-width:640px){.frase-viva>p:first-child{font-size:22px;line-height:40px}}
+@media print{#s-frase{display:none}}
