@@ -1,6 +1,6 @@
 import { azar, fijo, normal, num } from "../comun/numeros";
 import { propios as propiosDe } from "../comun/algebra";
-import { anima, boton, C, circ, dice, el, elige, FIGURA, fila, filete, flecha, lin, mando, pol, quebrada, real, rec, recuerda, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, boton, C, circ, dice, el, elige, FIGURA, fila, filete, flecha, lin, mando, NOMBRE, pol, quebrada, real, rec, recuerda, svg, txt, type Figura, type P2 } from "./kit";
 import { espacio3d, pun, type V3 } from "./espacio";
 import { conNotas, encima } from "./notas";
 
@@ -32,7 +32,7 @@ export const componentes: Figura = (c) => {
   let ro = 0.5, m = 3, u = 0, para = () => {};
   const r = azar(7), Z = [...Array(110)].map(() => [normal(r), normal(r), normal(r)] as V3);
   elige(c.raiz, [[3, "Las tres"], [2, "Dos componentes"], [1, "Uno solo"]] as const, 3, (v) => { para(); const de = u; m = v; para = anima(FIGURA, (t) => { u = de + ((v === 3 ? 0 : 1) - de) * t; pinta(); }) });
-  const e = espacio3d(c, c.raiz, "Nube de hogares en tres preguntas, con sus componentes.", { vistas: [["Volver al inicio", { y: -0.6, p: 0.35 }], ["Desde la primera dirección", { y: 0.785, p: 0.61 }]], centro: [0, 0, 0], alcance: 3, H: 420 }), nota = dice(c.raiz);
+  const e = espacio3d(c, c.raiz, "Nube de hogares en tres preguntas, con sus componentes.", { vistas: [[NOMBRE.vista, { y: -0.6, p: 0.35 }], ["Desde la primera dirección", { y: 0.785, p: 0.61 }]], centro: [0, 0, 0], alcance: 3, H: 420 }), nota = dice(c.raiz);
   mando(c.raiz, { rotulo: "Correlación entre las preguntas", min: 0, max: 0.9, paso: 0.1, valor: ro, formato: (v) => num(v, 1), alMover: (v) => { ro = v; pinta(); } });
   const pinta = () => {
     const S = [[1, ro, ro], [ro, 1, ro], [ro, ro, 1]], { l, v } = propiosDe(S), pt = Z.map((z) => { const w = l.map((x, j) => Math.sqrt(Math.max(0, x)) * z[j]); return [0, 1, 2].map((i) => w.reduce((a, x, j) => a + x * v[j][i], 0)) as unknown as V3; });
@@ -59,7 +59,7 @@ export const espectral: Figura = (c) => {
   let k = 1, u = 3, para = () => {};
   const s = svg(c.raiz, "Un círculo que se convierte en elipse en tres pasos", "corta"), nota = dice(c.raiz), f = fila(c.raiz);
   const ir = (a: number) => { para(); const de = u, h = Math.abs(a - de); if (h < 0.01) return; para = anima(FIGURA, (t) => { u = de + (a - de) * t; pinta(); }); };
-  boton(f, "Los tres pasos", () => { u = 0; ir(3); }, true); ["Gira", "Estira", "Gira de vuelta"].forEach((n, i) => boton(f, n, () => ir(i + 1))); boton(f, "Empezar de nuevo", () => ir(0));
+  boton(f, "Los tres pasos", () => { u = 0; ir(3); }, true); ["Gira", "Estira", "Gira de vuelta"].forEach((n, i) => boton(f, n, () => ir(i + 1))); boton(f, "Ver el círculo", () => ir(0));
   mando(c.raiz, { rotulo: "Covarianza", min: -1.5, max: 1.5, paso: 0.25, valor: k, formato: num, alMover: (v) => { k = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), H = 330, z = Math.min(W, 460) / 8.4, O: P2 = [W / 2, H / 2], a = Math.min(1, u), b = Math.max(0, Math.min(1, u - 1)), d = Math.max(0, u - 2), l1 = 1 + b * (2 + k - 1), l2 = 1 + b * (2 - k - 1), R = 1;

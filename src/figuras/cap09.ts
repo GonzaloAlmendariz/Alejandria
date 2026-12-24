@@ -1,5 +1,5 @@
 import { azar, fijo, media, normal, num, Phi, S2, suma, Sxy } from "../comun/numeros";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, pol, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, NOMBRE, pol, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 
 /** Deja sitio arriba para las notas a mano. */
 const baja = (alto: number, d: string) => `<g transform="translate(0 ${alto})">${d}</g>`;
@@ -9,12 +9,12 @@ const signo = (v: number, d = 1) => `${v > 0 ? "+" : ""}${num(v, d)}`;
 export const trianguloEcm: Figura = (c) => {
   let i = 1, b = 5;
   const NN = [300, 600, 1200, 2400, 5000, 10000], s = svg(c.raiz, "Triángulo: el sesgo es un lado, el error estándar el otro y el error total el más largo"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Encuestas", min: 0, max: 5, paso: 1, valor: i, formato: (v) => String(NN[v]), alMover: (v) => { i = v; pinta(); } });
+  mando(g, { rotulo: "Entrevistas", min: 0, max: 5, paso: 1, valor: i, formato: (v) => String(NN[v]), alMover: (v) => { i = v; pinta(); } });
   mando(g, { rotulo: "Sesgo, en puntos", min: 0, max: 6, paso: 0.5, valor: b, formato: (v) => num(v, 1), alMover: (v) => { b = v; pinta(); } });
   const pinta = () => {
     const se = 50 / Math.sqrt(NN[i]), t = Math.hypot(se, b), W = s.ancho(), u = Math.min(70, (W - 40) / 6.4), H = 3 * u + 150, x0 = 14, y0 = H - 96, x1 = x0 + b * u, y1 = y0 - se * u, k = b ? b / se : 0, cob = Phi(1.96 - k) - Phi(-1.96 - k);
     s.pon(W, H, (b ? pol([[x0, y0], [x1, y0], [x1, y1]], "rgba(255,255,255,.5)") : "") + lin([x0, y0], [x1, y0], C.muestra, 6) + lin([x1, y0], [x1, y1], C.poblacion, 6) + lin([x0, y0], [x1, y1], C.estimacion, 6) + txt(x0, y0 + 26, `sesgo ${num(b, 1)}`, { w: 600 }) + txt(Math.min(x1 + 8, W - 4), y1 - 12, `error estándar ${fijo(se, 2)}`, { a: x1 > W * 0.6 ? "end" : "start", w: 600 }) + txt(x0, 20, `error total (raíz del ECM) ${fijo(t, 2)}`, { w: 600 })
-      + (b ? apunta([x0, y0 + 66], [x0 + Math.max(16, b * u * 0.42), y0 + 6], ["este lado", "no cambia"], { a: "start", debajo: true, curva: 0.12 }) : "") + apunta([Math.min(W - 4, Math.max(x1 + 150, 270)), y0 + 66], [x1 + 6, (y0 + y1) / 2], ["este se encoge", "con más encuestas"], { a: "end", debajo: true, curva: -0.2 }));
+      + (b ? apunta([x0, y0 + 66], [x0 + Math.max(16, b * u * 0.42), y0 + 6], ["este lado", "no cambia"], { a: "start", debajo: true, curva: 0.12 }) : "") + apunta([Math.min(W - 4, Math.max(x1 + 150, 270)), y0 + 66], [x1 + 6, (y0 + y1) / 2], ["este se encoge", "con más entrevistas"], { a: "end", debajo: true, curva: -0.2 }));
     nota.textContent = `Con ${NN[i]} encuestas, el lado largo mide ${fijo(t, 2)}. El intervalo del 95 % contiene el valor real el ${num(cob * 100, 1)} % de las veces. ${b === 0 ? "Sin sesgo, todo el error se encoge con la muestra." : k > 3 ? "El intervalo quedó angosto alrededor de un valor equivocado." : "Más encuestas reducen un solo lado."}`;
   };
   c.dibuja(pinta);
@@ -71,7 +71,7 @@ export const validez: Figura = (c) => {
 export const modo: Figura = (c) => {
   let rho = 0.03, m = 40;
   const q = azar(71), U = [...Array(12)].map(() => normal(q)), E = [...Array(12)].map(() => normal(q)), s = svg(c.raiz, "Promedio de lo que recogió cada encuestador"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Parecido entre las respuestas de un encuestador", min: 0, max: 0.15, paso: 0.005, valor: rho, formato: (v) => fijo(v, 3), alMover: (v) => { rho = v; pinta(); } });
+  mando(g, { rotulo: NOMBRE.icc("entrevistas de un encuestador"), min: 0, max: 0.15, paso: 0.005, valor: rho, formato: (v) => fijo(v, 3), alMover: (v) => { rho = v; pinta(); } });
   mando(g, { rotulo: "Entrevistas por encuestador", min: 5, max: 150, paso: 5, valor: m, alMover: (v) => { m = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), H = 220, w = W / 12, y = (v: number) => H / 2 - 6 - v * 20, val = U.map((u, i) => 50 + 10 * (u * Math.sqrt(rho) + E[i] * Math.sqrt((1 - rho) / m))), d = 1 + (m - 1) * rho, azarSolo = 10 * Math.sqrt(1 / m);

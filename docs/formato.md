@@ -86,6 +86,8 @@ lee | la fórmula completa, dicha en voz alta.
 ### En las figuras
 `apunta([x, y], [x, y], ["primer renglón", "segundo"], { a, curva, debajo })`, de `kit.ts`, escribe la nota y dibuja su flecha. `flechita(desde, hasta, curva)` dibuja solo la flecha. En pantallas angostas usa notas de dos o tres palabras.
 
+`casos([m1, m2], [["Estudio chico", [40, 3]]])` agrega los casos con nombre, con un valor por mando. Los nombres que se repiten entre figuras están en `NOMBRE`. El botón "Reiniciar la figura" lo pone `index.tsx`.
+
 ### Qué revisar en una ficha
 1. La fórmula de la cabecera, con sus partes señaladas.
 2. La figura, con dos o tres flechas que digan qué mirar.

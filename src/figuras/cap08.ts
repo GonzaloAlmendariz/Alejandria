@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, sortea, suma, type Azar } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, MU, PARADAS, TODOS } from "./ciudad3d";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, montana, quebrada, real, rec, recuerda, svg, txt, type Figura, type P2 } from "./kit";
+import { apunta, boton, C, casos, circ, dice, el, elige, fila, filete, lin, mando, montana, quebrada, real, rec, recuerda, svg, txt, type Figura, type P2 } from "./kit";
 
 const Y = PARADAS.mezclados;
 
@@ -8,13 +8,14 @@ const Y = PARADAS.mezclados;
 export const noResponde: Figura = (c) => {
   let k = 1, n = 100, aj = false, sem = 1;
   const ciudad = ciudad3d(c, "En negro, los hogares sorteados que contestaron."), s = svg(c.raiz, "Promedios de 500 encuestas y el valor real"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Falta de respuesta de quien más gasta", min: 0, max: 2, paso: 0.1, valor: k, formato: (v) => (v ? fijo(v, 1) : "nada"), alMover: (v) => { k = v; pinta(); } });
+  const m1 = mando(g, { rotulo: "Falta de respuesta de quien más gasta", min: 0, max: 2, paso: 0.1, valor: k, formato: (v) => (v ? fijo(v, 1) : "nada"), alMover: (v) => { k = v; pinta(); } });
   elige(c.raiz, [[100, "100 sorteados"], [400, "400 sorteados"]], n, (v) => { n = v; pinta(); }, "Tamaño");
   elige(c.raiz, [["no", "Sin ajustar"], ["si", "Ajustado por distrito"]], "no", (v) => { aj = v === "si"; pinta(); }, "Pesos");
   boton(fila(c.raiz), "Otra encuesta", () => { sem++; pinta(); }, true);
   // Quiénes salen sorteados y con qué suerte no depende de los mandos de abajo: solo se saca una vez por tamaño.
   const sorteadas = recuerda<{ i: number; u: number }[][]>(), barrio = new Int8Array(900);
   DISTRITOS.forEach((d, h) => d.forEach((i) => { barrio[i] = h; }));
+  casos([m1], [["Responden por igual", [0]], ["Los de más gasto responden menos", [1]], ["Diferencia extrema", [2]]]);
   const pinta = () => {
     const fi = Y.map((v) => 1 / (1 + Math.exp((k * (v - MU)) / 9 - 0.3))), encuesta = (r: Azar) => sortea(TODOS, n, r).filter((i) => r() < fi[i]);
     const est = (l: { i: number; u: number }[]) => {
@@ -32,7 +33,7 @@ export const noResponde: Figura = (c) => {
     s.pon(W, H, `<g transform="translate(0 56)">${montana(v, { w: W, h: H - 56, lo, hi, casillas: cas, minimo: 60 })}</g>` + lin([0, H - 28], [W, H - 28]) + real([X(MU), 52], [X(MU), H - 28], 3) + [15, 20, 25].map((x) => txt(X(x), H - 6, x, { a: "middle" })).join("")
       + apunta([W - 4, 18], [X(MU) + 5, 60], W < 560 ? ["el gasto real"] : ["el gasto real de la ciudad"], { a: "end", curva: -0.08 }) + apunta([4, 18], [X(va) - 6, alto - 6], W < 560 ? ["lo que se obtiene"] : ["lo que se obtiene con quienes abrieron"], { a: "start", curva: 0.08 }));
     const b = va - MU;
-    nota.textContent = `De ${n} hogares sorteados contestaron ${z.length}. Los promedios se juntan alrededor de ${fijo(va, 1)}, y el real es ${fijo(MU, 1)}: un sesgo de ${num(b, 1)} soles. ${Math.abs(b) < 0.05 ? "Falta gente y no hay sesgo, porque contestar no depende del gasto." : aj ? "Ajustar por distrito quita una parte. Dentro de cada distrito, quien más gasta sigue abriendo menos." : n === 400 ? "Con más encuestas la montaña se angosta en el mismo lugar equivocado." : "El azar no lo va a compensar."}`;
+    nota.textContent = `De ${n} hogares sorteados contestaron ${z.length}. Los promedios se juntan alrededor de ${fijo(va, 1)}, y el real es ${fijo(MU, 1)}: un sesgo de ${num(b, 1)} soles. ${Math.abs(b) < 0.05 ? "Falta gente y no hay sesgo, porque contestar no depende del gasto." : aj ? "Ajustar por distrito quita una parte. Dentro de cada distrito, quien más gasta sigue abriendo menos." : n === 400 ? "Con más entrevistas la montaña se angosta en el mismo lugar equivocado." : "El azar no lo va a compensar."}`;
   };
   c.dibuja(pinta);
 };
@@ -45,7 +46,6 @@ export const calibracion: Figura = (c) => {
   const ajusta = (t: [number[], number][]) => { w = [...w]; for (const [k, meta] of t) { const a = meta / suma(k.map((i) => w[i])); k.forEach((i) => (w[i] *= a)); } pasos++; pinta(); };
   boton(f, "Ajustar el sexo", () => ajusta([[[0, 1], 500], [[2, 3], 500]]), true);
   boton(f, "Ajustar la sede", () => ajusta([[[0, 2], 600], [[1, 3], 400]]), true);
-  boton(f, "Empezar de nuevo", () => { w = [...D]; pasos = 0; pinta(); });
   const pinta = () => {
     const W = s.ancho(), T = Math.min(300, W * 0.72), x0 = (W - T) / 2, tot = suma(w), ok = (a: number, b: number) => Math.abs(a - b) < 0.5;
     let o = "";

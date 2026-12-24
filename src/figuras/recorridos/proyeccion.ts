@@ -20,10 +20,10 @@ export const figura: Figura = (c) => {
     lee: "lo que falta entre el gasto y la recta queda en ángulo recto con el plano.",
     pasos: [
       { titulo: "Tres gastos en un punto", dice: () => "Tres hogares de 1, 2 y 3 personas gastan 6, 6 y 12 soles. Los tres gastos juntos, (6, 6, 12), son la dirección de un solo punto en el espacio: un número por cada lado. La flecha sale de (8, 8, 8), el promedio." },
-      { titulo: "Plano de las rectas posibles", parte: "plano", ms: 1500, dice: () => "Cada recta propone tres gastos, uno por hogar. También es un punto. Todas las rectas posibles forman un plano, y el gasto real no está en él." },
-      { titulo: "Error de la recta elegida", parte: "error", ms: 1300, dice: () => `Tu recta falla por ${error(parte).map((v) => num(v)).join(", ")}. Los tres errores forman la línea punteada entre el plano y el gasto real. Su largo al cuadrado es ${num(resto(parte))}.` },
-      { titulo: "Error más corto", parte: "error", ms: 1900, dice: () => `Al mover la recta, el punto azul se mueve por el plano. El largo al cuadrado baja hasta 6, y ahí la recta es 2 + 3 × personas.` },
-      { titulo: "Ángulo recto con el plano", parte: "X", ms: 1700, dice: () => "Si la línea estuviera inclinada, mover el punto la acortaría. Los errores 1, −2 y 1 suman cero, y multiplicados por las personas también: 1 − 4 + 3 = 0. Al abrir el paréntesis salen las ecuaciones normales: 3a + 6b = 24 y 6a + 14b = 54." },
+      { titulo: "Plano de las rectas posibles", parte: "plano", dice: () => "Cada recta propone tres gastos, uno por hogar. También es un punto. Todas las rectas posibles forman un plano, y el gasto real no está en él." },
+      { titulo: "Error de la recta elegida", parte: "error", dice: () => `Tu recta falla por ${error(parte).map((v) => num(v)).join(", ")}. Los tres errores forman la línea punteada entre el plano y el gasto real. Su largo al cuadrado es ${num(resto(parte))}.` },
+      { titulo: "Error más corto", parte: "error", acciones: 2, dice: () => `Al mover la recta, el punto azul se mueve por el plano. El largo al cuadrado baja hasta 6, y ahí la recta es 2 + 3 × personas.` },
+      { titulo: "Ángulo recto con el plano", parte: "X", acciones: 2, dice: () => "Si la línea estuviera inclinada, mover el punto la acortaría. Los errores 1, −2 y 1 suman cero, y multiplicados por las personas también: 1 − 4 + 3 = 0. Al abrir el paréntesis salen las ecuaciones normales: 3a + 6b = 24 y 6a + 14b = 54." },
     ],
     dibuja: (t) => pinta(t),
   });
