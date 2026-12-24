@@ -1,4 +1,4 @@
-import { CAMBIA, curva } from "../comun/tiempos";
+import { CAMBIA, CAMBIO, curva, FIGURA } from "../comun/tiempos";
 
 export { CAMBIO, FIGURA } from "../comun/tiempos";
 /** Piezas para dibujar figuras sin librerías: SVG como texto, mandos y redibujo al cambiar de tamaño. */
@@ -184,6 +184,15 @@ export function anima(ms: number, paso: (u: number) => void) {
   id = requestAnimationFrame(f);
   return para;
 }
+
+/** Las mismas piezas pasan de un estado al otro. Las tres primeras veces se ve el recorrido entero; después, uno corto. Empezar otro o mover un mando corta el anterior. */
+export function viajes(c: Caja) {
+  let n = 0, para = () => {};
+  const corta = () => { para(); para = () => {}; };
+  c.alSalir(corta);
+  return { va(paso: (u: number) => void) { corta(); para = n++ < 3 ? anima(FIGURA, paso) : anima(CAMBIO, paso); }, corta };
+}
+export const entre = (a: number, b: number, u: number) => a + (b - a) * u;
 
 /** Posición del puntero en unidades del dibujo. */
 export const punto = (s: SVGSVGElement, e: PointerEvent): P2 => {

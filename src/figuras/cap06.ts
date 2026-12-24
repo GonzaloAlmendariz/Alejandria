@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, S2, sortea, suma, type Azar } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, EE, GASTO, manzana, MANZANAS, MU, PARADAS, TODOS } from "./ciudad3d";
-import { anima, apunta, boton, C, casos, circ, dice, el, elige, FIGURA, fila, filete, lin, mando, montana, NOMBRE, pol, quebrada, real, rec, recuerda, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, apunta, boton, C, casos, circ, dice, el, elige, entre, FIGURA, fila, filete, lin, mando, montana, NOMBRE, pol, quebrada, real, rec, recuerda, svg, txt, viajes, type Figura, type P2 } from "./kit";
 
 const pct = (v: number) => `${Math.round(v * 100)} %`, punteado = 'stroke-dasharray="7 6"';
 /** Correlación intraclase con manzanas iguales de 25. */
@@ -10,17 +10,20 @@ const entreManzanas = (y: number[]) => S2(MANZANAS.map((z) => media(z.map((k) =>
 /** Las mismas manzanas, como estratos y como conglomerados. */
 export const conglomerados: Figura = (c) => {
   let que = "cong", sem = 1;
+  const viaje = viajes(c), van = recuerda<number[]>();
   const F: Record<string, { t: string; f: (r: Azar) => number[]; ee: number; d: string }> = {
     estr: { t: "Tres hogares de cada manzana", f: (r) => MANZANAS.flatMap((m) => sortea(m, 3, r)), ee: Math.sqrt((0.88 * media(MANZANAS.map((m) => S2(m.map((k) => GASTO[k]))))) / 108), d: "Se visitan las 36 manzanas. Las diferencias entre manzanas no agregan error, porque todas están en la muestra." },
     simp: { t: "108 hogares al azar", f: (r) => sortea(TODOS, 108, r), ee: EE(108), d: "No se toman en cuenta las manzanas. Hay que recorrer casi todas." },
     cong: { t: "Cuatro manzanas completas", f: (r) => sortea([...MANZANAS.keys()], 4, r).flatMap((m) => MANZANAS[m]), ee: Math.sqrt(((1 - 4 / 36) * entreManzanas(GASTO)) / 4), d: "Se visitan solo cuatro manzanas. Si salen cuatro ricas o cuatro pobres, el promedio se aleja mucho del real." },
   };
-  elige(c.raiz, Object.entries(F).map(([k, v]) => [k, v.t] as const), que, (v) => { que = v; pinta(); }, "Uso de las manzanas");
+  elige(c.raiz, Object.entries(F).map(([k, v]) => [k, v.t] as const), que, (v) => { const de = que, m = muestra(de); que = v; viaje.va((u) => pinta(de, m, u)); }, "Uso de las manzanas");
   const ciudad = ciudad3d(c, "La Ciudad con los hogares elegidos en negro."), s = svg(c.raiz, "Promedios de 600 muestras"), nota = dice(c.raiz);
-  boton(fila(c.raiz), NOMBRE.otraMuestra, () => { sem++; pinta(); }, true);
-  const pinta = () => {
-    const d = F[que], m = d.f(azar(sem * 19)), r = azar(3), v = [...Array(600)].map(() => media(d.f(r).map((k) => GASTO[k]))), W = s.ancho(), H = 226, lo = 8, hi = 36, X = (x: number) => ((x - lo) / (hi - lo)) * W;
-    ciudad.pon(m);
+  boton(fila(c.raiz), NOMBRE.otraMuestra, () => { viaje.corta(); sem++; pinta(); }, true);
+  const muestra = (q: string) => F[q].f(azar(sem * 19)).sort((a, b) => a - b), promedios = (q: string) => van(q, () => { const r = azar(3); return [...Array(600)].map(() => media(F[q].f(r).map((k) => GASTO[k]))).sort((a, b) => a - b); });
+  // Al cambiar de diseño, los hogares elegidos cambian de una esquina a la otra y cada promedio va del lugar que tenía al que le toca.
+  const pinta = (de = que, antes: number[] = [], u = 1) => {
+    const d = F[que], m = muestra(que), a = promedios(de), v = promedios(que).map((x, i) => entre(a[i], x, u)), W = s.ancho(), H = 226, lo = 8, hi = 36, X = (x: number) => ((x - lo) / (hi - lo)) * W;
+    ciudad.pon(u < 1 ? [...m.filter((k) => k < 900 * u), ...antes.filter((k) => k >= 900 * u)] : m);
     s.pon(W, H, `<g transform="translate(0 46)">${montana(v, { w: W, h: H - 46, lo, hi, casillas: Math.round(W / 7), minimo: 60 })}</g>` + lin([0, H - 28], [W, H - 28]) + real([X(MU), 64], [X(MU), H - 28], 3) + apunta([4, 18], [X(MU) - 8, 74], ["el promedio real"], { a: "start", curva: 0.08 }) + apunta([W - 4, 18], [X(MU + d.ee * 1.2) + 5, que === "cong" ? H - 72 : H - 90], que === "cong" ? ["cuatro manzanas ricas", "dan este promedio"] : W < 560 ? ["bien junta"] : ["bien junta: casi todos", "los sorteos aciertan"], { a: "end", curva: -0.1 }) + [10, 15, 20, 25, 30, 35].map((x) => txt(X(x), H - 8, x, { a: "middle" })).join(""));
     nota.textContent = `Esta muestra da ${fijo(media(m.map((k) => GASTO[k])), 1)} y el real es ${fijo(MU, 1)}. Error estándar: ${fijo(d.ee, 2)} soles. ${d.d}`;
   };
@@ -30,15 +33,20 @@ export const conglomerados: Figura = (c) => {
 /** Mudar hogares sin cambiar lo que gastan. */
 export const mudanza: Figura = (c) => {
   let p = 0;
-  const orden = sortea(TODOS, 900, azar(14)), ciudad = ciudad3d(c, "La Ciudad mientras los hogares cambian de sitio; en negro, los que se mudaron."), s = svg(c.raiz, "Promedio de cada una de las 36 manzanas"), nota = dice(c.raiz);
-  const m = mando(c.raiz, { rotulo: "Hogares que se mudan", min: 0, max: 1, paso: 0.05, valor: 0, formato: pct, alMover: (v) => { p = v; pinta(); } }), f = fila(c.raiz);
-  for (const [t, v] of [["Nadie", 0], ["La mitad", 0.5], ["Casi todos", 0.8]] as const) boton(f, t, () => { p = v; m.pon(v); pinta(); });
-  const pinta = () => {
-    const q = orden.slice(0, Math.round(p * 900)), d = sortea(q, q.length, azar(91)), y = [...GASTO];
-    q.forEach((k, i) => (y[k] = GASTO[d[i]]));
-    ciudad.pon([], y);
-    const g = MANZANAS.map((z) => media(z.map((k) => y[k]))).sort((a, b) => a - b), W = s.ancho(), H = 234, w = W / 36, Y = (v: number) => H - 6 - v * 4, i = icc(y), ee = Math.sqrt(((1 - 4 / 36) * entreManzanas(y)) / 4), de = (ee / EE(100)) ** 2;
-    s.pon(W, H, txt(0, 18, "Promedio de cada manzana, de menor a mayor", { w: 600 }) + g.map((v, k) => rec(k * w + 1, Y(v), w - 2, H - 6 - Y(v), C.poblacion, `stroke="${C.tinta}" stroke-width="1"`)).join("") + real([0, Y(MU)], [W, Y(MU)], 3) + lin([0, H - 6], [W, H - 6])
+  const viaje = viajes(c), orden = sortea(TODOS, 900, azar(14)), ciudad = ciudad3d(c, "La Ciudad mientras los hogares cambian de sitio."), s = svg(c.raiz, "Promedio de cada una de las 36 manzanas"), nota = dice(c.raiz);
+  const m = mando(c.raiz, { rotulo: "Hogares que se mudan", min: 0, max: 1, paso: 0.05, valor: 0, formato: pct, alMover: (v) => { viaje.corta(); p = v; pinta(); } }), f = fila(c.raiz);
+  for (const [t, v] of [["Nadie", 0], ["La mitad", 0.5], ["Casi todos", 0.8]] as const) boton(f, t, () => { const de = ver; p = v; m.pon(v); viaje.va((u) => pinta(de, u)); });
+  const reparte = () => { const q = orden.slice(0, Math.round(p * 900)), d = sortea(q, q.length, azar(91)), y = [...GASTO]; q.forEach((k, i) => (y[k] = GASTO[d[i]])); return y; };
+  /** El lugar de cada manzana, de menor a mayor promedio. */
+  const lugares = (g: number[]) => { const l: number[] = []; g.map((v, k) => [v, k]).sort((a, b) => a[0] - b[0]).forEach(([, k], i) => (l[k] = i)); return l; };
+  let ver = [...GASTO];
+  // Cada manzana es la misma barra durante todo el cambio: va de su lugar anterior al nuevo.
+  const pinta = (antes: number[] = [], u = 1) => {
+    const y = reparte();
+    ver = u < 1 ? y.map((v, k) => entre(antes[k], v, u)) : y;
+    ciudad.pon([], ver);
+    const prom = (l: number[]) => MANZANAS.map((z) => media(z.map((k) => l[k]))), fin = prom(y), g = [...fin].sort((a, b) => a - b), va = lugares(fin), viene = u < 1 ? lugares(prom(antes)) : va, barras = prom(ver).map((v, k) => [entre(viene[k], va[k], u), v]).sort((a, b) => b[1] - a[1]), W = s.ancho(), H = 234, w = W / 36, Y = (v: number) => H - 6 - v * 4, i = icc(y), ee = Math.sqrt(((1 - 4 / 36) * entreManzanas(y)) / 4), de = (ee / EE(100)) ** 2;
+    s.pon(W, H, txt(0, 18, "Promedio de cada manzana, de menor a mayor", { w: 600 }) + barras.map(([k, v]) => rec(k * w + 1, Y(v), w - 2, H - 6 - Y(v), C.poblacion, `stroke="${C.tinta}" stroke-width="1"`)).join("") + real([0, Y(MU)], [W, Y(MU)], 3) + lin([0, H - 6], [W, H - 6])
       + apunta([4, 48], [w * 2, Y(g[1]) - 6], W < 560 ? ["la más pobre"] : ["la manzana más pobre"], { a: "start" }) + (W < 560 ? "" : apunta([W * 0.62, 48], [W * 0.62, Y(MU) - 6], [i > 0.1 ? "sin parecido, todas llegarían aquí" : "ya casi todas llegan al promedio"])));
     nota.textContent = `Correlación intraclase: ${fijo(i, 2)}. Cuatro manzanas completas dan un error de ${fijo(ee, 2)}, y sus 100 hogares equivalen a ${Math.max(1, Math.round(100 / de))} de un sorteo simple. ${i > 0.6 ? "Los vecinos se parecen mucho: después del primero, los demás aportan poca información." : i > 0.1 ? "Los vecinos se parecen en parte, como en el rendimiento de los alumnos de un mismo colegio." : "Cada manzana es casi tan variada como la ciudad."} La gente y sus gastos son los mismos: solo cambió quién vive al lado de quién.`;
   };
