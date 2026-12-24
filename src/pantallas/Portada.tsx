@@ -59,7 +59,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
     <Filas titulo="Fichas leídas que se corrigieron" n={4} todas="fichas" l={[...corrige].filter(([x]) => porId.has(x)).map(([x, c]) => <a key={x} href={`#/ficha/${x}`}><span><span data-titulo>{porId.get(x)!.titulo}</span><small className="menor">{[...new Set(c.map((y) => y.parte))].join(" y ")}</small></span></a>)} />
     <Filas titulo="Dudas anotadas" todas="dudas" l={dudas.map((e) => e.tipo === "nota" && <a key={e.id} href={`#/ficha/${e.ficha}`}><span><span className="port-corta">{e.texto}</span><small className="menor">{porId.get(e.ficha)!.titulo}{e.paso && `, ${e.paso.titulo}`}</small></span></a>)} n={4} />
     {guias.length > 0 && <Filas titulo="Guías de trabajo" l={guias.map((g) => <a key={g.id} href={`#/guia/${g.id}`}>{g.titulo}</a>)} />}
-    <Filas titulo="Fichas guardadas" todas="fichas" l={[...guardo].reverse().map((x) => <a key={x} href={`#/ficha/${x}`}><span><span data-titulo>{porId.get(x)!.titulo}</span><small className="menor">Capítulo {porId.get(x)!.cap}</small></span></a>)} n={8} />
+    <Filas titulo="Fichas guardadas" todas="fichas" l={[...guardo].reverse().map((x) => <a key={x} href={`#/ficha/${x}`}><span><span data-titulo>{porId.get(x)!.titulo}</span><small className="menor">Capítulo {porId.get(x)!.cap}</small></span></a>)} n={8} pie={<Boton onClick={() => ve("/formulario")}>Formulario para imprimir</Boton>} />
     <div className="banda" id="temario"><div className="ancho"><h2>Temario</h2>
       <div className="objetivo"><div className="fila" role="group" aria-label="Objetivo de estudio">{OBJETIVOS.map((o) => <Boton key={o.clave} className="dos" aria-pressed={o === objetivo} onClick={() => { if (o !== objetivo) anota({ tipo: "ajuste", clave: "objetivo", valor: o.clave }); }}>{o.titulo}</Boton>)}</div>
         <p className="menor" aria-live="polite">{objetivo.caps.length ? `${objetivo.caps.length} capítulos${fuera.length ? ` y ${fuera.length} ${fuera.length === 1 ? "ficha" : "fichas"} de otros capítulos` : ""}.` : "Veinte capítulos. Los tres últimos son opcionales."}{luces.some(Boolean) && " Ventana a medias: capítulo con respuestas. Ventana entera: la mitad de sus fichas dominadas."}</p></div>
@@ -110,7 +110,7 @@ function Capitulo({ n, luz, va, faltan }: { n: number; luz: number; va: boolean;
 const Renglon = ({ rotulo, boton, children }: { rotulo: string; boton?: ReactNode; children: ReactNode }) => <section className="port-renglon"><div><h2 className="rotulo">{rotulo}</h2>{children}</div>{boton}</section>;
 
 /** Una sección de enlaces en columnas. Con `n`, se ven los primeros y un botón muestra el resto. Si sobra una sola fila, se ven todos. */
-function Filas({ titulo, l, n = Infinity, todas }: { titulo: string; l: ReactNode[]; n?: number; todas?: string }) {
+function Filas({ titulo, l, n = Infinity, todas, pie }: { titulo: string; l: ReactNode[]; n?: number; todas?: string; pie?: ReactNode }) {
   const [abierta, pon] = useState(false), hay = l.length > n + 4;
-  return l.length ? <div className="banda"><div className="ancho"><h2>{titulo}</h2><div className="guias">{hay && !abierta ? l.slice(0, n) : l}</div>{hay && <div className="fila"><Boton aria-expanded={abierta} onClick={() => pon(!abierta)}>{abierta ? "Ver menos" : `Ver las ${l.length} ${todas}`}</Boton></div>}</div></div> : null;
+  return l.length ? <div className="banda"><div className="ancho"><h2>{titulo}</h2><div className="guias">{hay && !abierta ? l.slice(0, n) : l}</div>{(hay || pie) && <div className="fila">{hay && <Boton aria-expanded={abierta} onClick={() => pon(!abierta)}>{abierta ? "Ver menos" : `Ver las ${l.length} ${todas}`}</Boton>}{pie}</div>}</div></div> : null;
 }

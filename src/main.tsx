@@ -25,6 +25,7 @@ import "./estilos/diseno.css";
 import "./estilos/figuras.css";
 import "./estilos/anotada.css";
 import "./estilos/buscador.css";
+import "./estilos/formulario.css";
 import "./estilos/impresion.css";
 import "./estilos/recorrido.css";
 import "./estilos/fluidez.css";
@@ -51,6 +52,7 @@ import { llenaCalculadora } from "./pantallas/Calculadora";
 import { Consulta, enConsulta } from "./pantallas/Consulta";
 import { Diseno } from "./pantallas/Diseno";
 import { Ficha } from "./pantallas/Ficha";
+import { Formulario } from "./pantallas/Formulario";
 import { Guia } from "./pantallas/Guia";
 import { Historia } from "./pantallas/Historias";
 import { Historial } from "./pantallas/Historial";
@@ -77,7 +79,7 @@ addEventListener("letra", letra);
 const ruta = () => location.hash.replace(/^#\/?/, "").split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
 const MENU = [["", "Portada"], ["indice", "Índice"], ["laboratorio", "Laboratorio"], ["repaso", "Repaso"], ["ajustes", "Ajustes"]] as const;
 /** Las pantallas que no están en el menú, y la opción a la que pertenecen. */
-const DENTRO: Record<string, string> = { ficha: "indice", capitulo: "indice", guia: "indice", historia: "indice", diseno: "ajustes" };
+const DENTRO: Record<string, string> = { ficha: "indice", capitulo: "indice", guia: "indice", historia: "indice", formulario: "indice", diseno: "ajustes" };
 
 function App() {
   const [r, pon] = useState(ruta), [busca, ponBusca] = useState(false);
@@ -100,7 +102,7 @@ function App() {
     return () => { removeEventListener("keydown", f); removeEventListener("buscar", abre); };
   }, []);
   const [p = "", x = "", y = ""] = r;
-  const titulo = p === "ficha" ? porId.get(x)?.titulo : p === "capitulo" ? CAPITULOS[Number(x) - 1]?.titulo : p === "guia" ? guias.find((g) => g.id === x)?.titulo : p === "historia" ? historias.find((h) => h.id === x)?.titulo : p === "laboratorio" && x ? dinamicas.find((d) => d.id === x)?.titulo : MENU.find(([k]) => k === p && k)?.[1];
+  const titulo = p === "ficha" ? porId.get(x)?.titulo : p === "capitulo" ? CAPITULOS[Number(x) - 1]?.titulo : p === "guia" ? guias.find((g) => g.id === x)?.titulo : p === "historia" ? historias.find((h) => h.id === x)?.titulo : p === "laboratorio" && x ? dinamicas.find((d) => d.id === x)?.titulo : p === "formulario" ? "Formulario" : MENU.find(([k]) => k === p && k)?.[1];
   useEffect(() => { document.title = titulo ? `${titulo}, Alejandría` : "Alejandría"; }, [titulo]);
   return <>
     <header className="cab"><div>
@@ -108,7 +110,7 @@ function App() {
       <nav className="nav" aria-label="Pantallas">{MENU.map(([k, t]) => <a key={k} href={`#/${k}`} aria-current={p === k ? "page" : DENTRO[p] === k ? "true" : undefined}>{t}</a>)}</nav>
       <button type="button" className="buscar-b" onClick={() => ponBusca(true)}>Buscar <kbd>{/Mac/.test(navigator.userAgent) ? "Cmd K" : "Ctrl K"}</kbd></button>
     </div></header>
-    <main><Red key={r.join("/")}>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso guia={x} key={x} /> : p === "guia" ? <Guia id={x} paso={Number(y)} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? (x === "historial" ? <Historial /> : <Ajustes />) : <Portada abreBuscador={abreBuscador} />}</Red></main>
+    <main><Red key={r.join("/")}>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "formulario" ? <Formulario /> : p === "repaso" ? <Repaso guia={x} key={x} /> : p === "guia" ? <Guia id={x} paso={Number(y)} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? (x === "historial" ? <Historial /> : <Ajustes />) : <Portada abreBuscador={abreBuscador} />}</Red></main>
     <AvisoGuardado enAjustes={p === "ajustes"} />
     <Buscador abierto={busca} cierra={() => ponBusca(false)} /><VistaBreve />
   </>;
