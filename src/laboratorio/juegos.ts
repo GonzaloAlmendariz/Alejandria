@@ -1,8 +1,10 @@
 import { azar, fijo, media, num, sortea, type Azar } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, distrito, EE, GASTO, MANZANAS, MU, PARADAS, TODOS } from "../figuras/ciudad3d";
 import { boton, C, circ, dice, el, elige, fila, filete, lin, mando, real, rec, svg, txt, type Figura } from "../figuras/kit";
-import { banco, grupo, marcas, soles, type Juego } from "./banco";
-import { audita, brecha, cercanos, COSTO, cuesta, dosEtapas, encuestaRegiones, errorCuatro, errorDeDos, errorDosEtapas, errorRegion, estudio, mejor, mide, NOMBRES, ordenaBien, PILOTOS, promedio, PUEBLOS, REGIONES, repite, reparte, REPARTOS, segunPiloto, visita, VISITAS, type Barrio, type Medida, type Reparto, type Visita } from "./cuentas";
+import { banco, grupo, marcas, oculto, soles, type Juego } from "./banco";
+import { ojo } from "./parcelas";
+import { sinPrograma } from "./sinPrograma";
+import { audita, brecha, cercanos, COSTO, cuesta, dosEtapas, encuestaRegiones, errorCuatro, errorDeDos, errorDosEtapas, errorRegion, estudio, mejor, mide, NOMBRES, ordenaBien, PILOTOS, promedio, PUEBLOS, REGIONES, repite, reparte, REPARTOS, segunPiloto, tramoDibujado, visita, VISITAS, type Barrio, type Medida, type Reparto, type Visita } from "./cuentas";
 
 const desvio = (l: { x: number }[]) => Math.sqrt(media(l.map((y) => (y.x - MU) ** 2)));
 
@@ -12,13 +14,26 @@ export const montana: Juego = (m) => {
   const t = () => 2 * 1.96 * EE(n);
   elige(grupo(m, "Hogares en cada muestra"), [[25, "25"], [100, "100"], [400, "400"]], n, (v) => { n = v; b.rehace(); });
   elige(grupo(m, "Repeticiones"), [[1000, "Mil"], [10000, "Diez mil"]], veces, (v) => { veces = v; b.rehace(); });
+  // El dibujo: veinte columnas de 2 soles, con alturas de 0 a 9. Se guarda con la apuesta en dos números de diez cifras.
+  const altura = Array<number>(20).fill(0), LO = 2, PASO = 2;
+  const lee = () => { `${campos.map((c) => c.value.padStart(10, "0")).join("")}`.split("").forEach((x, i) => { altura[i] = Number(x); }); };
+  const campos = [0, 1].map(() => oculto(m, 0, () => { lee(); b.pinta(); }));
+  const guarda = () => campos.forEach((c, k) => { c.value = String(Number(altura.slice(k * 10, k * 10 + 10).join(""))); });
+  const forma = el("div", "forma", "", m.raiz), dibujo = {
+    lo: LO, paso: PASO, altura, activo: false,
+    pon(i: number, h: number) { altura[i] = h; guarda(); const x = tramoDibujado(altura, PASO); b.previo(x || NaN); m.propone(x); },
+  };
+  el("p", "rotulo", "Forma de apostar", forma);
+  const escribe = () => { dibujo.activo = false; altura.fill(0); guarda(); };
+  const modo = elige(forma, [["ancho", "Escribir el ancho"], ["dibujo", "Dibujar la montaña"]], "ancho", (v) => { if (v === "dibujo") dibujo.activo = true; else escribe(); b.pinta(); });
+  const centro = () => altura.reduce((s, y, i) => s + y * (LO + (i + 0.5) * PASO), 0) / altura.reduce((s, y) => s + y, 0);
   const b = banco(m, {
     rotulo: "Recta con los gastos promedio de muchas muestras.", eje: () => [Math.floor(MU - 6), Math.ceil(MU + 6)], pie: "Gasto promedio de la muestra, en soles", veces: () => veces,
     una: (r) => ({ x: promedio(GASTO, sortea(TODOS, n, r)) }), diceUno: (y) => `Esta muestra de ${n} hogares promedia ${soles(y.x)}. Otra daría otro valor.`,
-    botones: ["Sacar una muestra", "Repetir mil veces"], linea: () => [MU, "Promedio real"], apuesta: (v) => [MU - v / 2, MU + v / 2], deRecta: (x) => 2 * Math.abs(x - MU), antes: true,
-    cuenta: (l) => { const o = l.map((y) => y.x).sort((a, c) => a - c), k = o.length; return { real: t(), decision: `n=${n}`, dice: `Con ${n} hogares, 95 de cada 100 promedios cayeron en un tramo de ${soles(o[Math.floor(k * 0.975)] - o[Math.floor(k * 0.025)])}. La fórmula daba ${fijo(t(), 1)}.` }; },
+    botones: ["Sacar una muestra", "Repetir mil veces"], linea: () => [MU, "Promedio real"], apuesta: (v) => [MU - v / 2, MU + v / 2], deRecta: (x) => 2 * Math.abs(x - MU), antes: true, dibujo,
+    cuenta: (l) => { const o = l.map((y) => y.x).sort((a, c) => a - c), k = o.length; return { real: t(), decision: `n=${n}`, dice: `Con ${n} hogares, 95 de cada 100 promedios cayeron en un tramo de ${soles(o[Math.floor(k * 0.975)] - o[Math.floor(k * 0.025)])}. La fórmula daba ${fijo(t(), 1)}.${altura.some(Boolean) ? ` La línea punteada es el dibujo, con centro en ${fijo(centro(), 1)}. El promedio real es ${fijo(MU, 1)}.` : ""}` }; },
   });
-  return b;
+  return { ...b, previo(v) { if (dibujo.activo) { escribe(); modo.pinta("ancho"); } b.previo(v); }, alApostar(v) { forma.hidden = true; b.alApostar(v); } };
 };
 
 export const inventa: Juego = (m) => {
@@ -189,7 +204,7 @@ export const encargo: Juego = (m) => {
     salidas.hidden = !caben.length;
     bs.forEach((x, i) => { x.hidden = !caben[i]; if (caben[i]) x.textContent = `${caben[i][0]} manzanas de ${caben[i][1]}`; });
     ciudad.pon(dosEtapas(M, K, dist, azar(m.semilla)), Y());
-    m.listo(cabe());
+    m.listo(cabe() ? "" : "El diseño supera el presupuesto. Cambia el número de manzanas o de hogares.");
     if (cabe()) b.rehace(); else b.noSimula(`Este diseño cuesta S/ ${cuesta(M, K)}, más de los ${COSTO.total} del presupuesto, y no se simula.`);
   };
   const b = banco(m, {
@@ -326,7 +341,7 @@ export const regiones: Juego = (m) => {
   return { alApostar() { f.hidden = false; } };
 };
 
-export const JUEGOS: Record<string, Juego> = { montana, inventa, filtro, "a-quien": aQuien, publica, "sube-baja": subeBaja, encargo, auditoria, segunda, multa, piloto, regiones };
+export const JUEGOS: Record<string, Juego> = { montana, inventa, filtro, "a-quien": aQuien, publica, "sube-baja": subeBaja, encargo, auditoria, segunda, multa, piloto, regiones, ojo, "sin-programa": sinPrograma };
 
 /** La Ciudad para recorrer, sin preguntas. */
 export const laCiudad: Figura = (c) => {

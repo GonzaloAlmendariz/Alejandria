@@ -188,6 +188,16 @@ try {
     await p.locator(".tras").getByText("el ancho se duplica").waitFor(); await p.locator(".tras").getByText("Primer caso").waitFor(); await foto(p.locator("#mesa"), "segunda-apuesta");
     await espera(() => lineas().some((e) => e.tipo === "dinamica" && e.dinamica === "montana" && e.decision === "n=25"), "no guardó la segunda"); await va("/laboratorio"); await p.getByRole("button", { name: /La montaña de promedios/ }).click(); await p.getByText("Última: apuesta 13.3, resultado 7.").waitFor(); await foto(p.locator(".historial"), "historial");
   });
+  await paso("laboratorio: las parcelas elegidas a ojo vuelven con la apuesta", async () => {
+    await va("/laboratorio/ojo"); await p.getByText("Elige cinco parcelas en el mapa.").waitFor(); assert(await p.locator("[data-seguridad=creo]").isDisabled());
+    for (const i of [2, 6, 8, 4, 12]) await p.locator(`[data-i="${i}"]`).click();
+    await p.locator(".cifra input").fill("4"); await p.locator("[data-seguridad=creo]").click(); await va("/laboratorio"); await va("/laboratorio/ojo"); await p.getByText("5 de 5 parcelas elegidas").waitFor(); await revela();
+    await espera(() => lineas().some((e) => e.tipo === "dinamica" && e.dinamica === "ojo" && e.decision === "a ojo 7.4"), "no guardó la muestra a ojo"); await foto(p.locator("#mesa"), "parcelas");
+  });
+  await paso("laboratorio: la montaña dibujada da el ancho y vuelve con la apuesta", async () => {
+    await va("/laboratorio/montana"); await p.locator(".forma button").nth(1).click(); const c = p.locator("[data-columna]"); await c.focus(); await p.keyboard.press("ArrowUp"); assert.equal(await p.locator(".cifra input").inputValue(), "1.9"); await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowUp"); assert.equal(await p.locator(".cifra input").inputValue(), "3.8");
+    await p.locator("[data-seguridad=creo]").click(); await va("/laboratorio"); await va("/laboratorio/montana"); await revela(); await p.getByText("La línea punteada es el dibujo, con centro en 22.0").waitFor(); await foto(p.locator("#mesa"), "montana-dibujada");
+  });
   await paso("un problema de la ficha conserva su respuesta y cuenta un solo intento al día", async () => {
     assert.equal(await responde("icc", 1, "998"), "Incorrecto"); const cuantas = () => lineas().filter((e) => e.tipo === "respuesta" && e.ejercicio === "icc-p1").length;
     await espera(() => cuantas() === 1, "no llegó"); await p.evaluate(() => { location.hash = "/ficha/deff"; }); await p.getByRole("heading", { level: 1, name: /Efecto de diseño/ }).waitFor();

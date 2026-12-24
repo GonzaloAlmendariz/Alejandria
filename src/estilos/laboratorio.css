@@ -41,3 +41,14 @@
 .historial .cifras{font:500 15px/24px var(--interfaz)}
 .cuadros{display:flex;flex-wrap:wrap;gap:6px}.cuadros i{width:18px;height:18px;border:2px solid var(--tinta)}.cuadros .si{background:var(--tinta)}
 @media (min-width:861px){.historial :is(.escala,button){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.historial .escala>div,.historial .pista,.historial .menor,.historial .cifras{grid-column:2}}
+
+/* El mapa de parcelas y la forma de apostar. */
+.decision:not(:has(>:not([type=hidden]))){display:none}
+.ciudad-marco.parcelas{display:block}.parcelas svg{margin:0 auto 0 0}.parcelas rect{cursor:pointer}.parcelas rect:focus-visible{outline:none;stroke:var(--azul);stroke-width:5}
+.parcelas .dice{margin-top:12px}
+.forma{margin-bottom:24px}.forma>.fila{margin-top:8px}
+[data-columna]{cursor:ns-resize}
+@media screen and (min-width:1000px){
+.ancho:has(>.figura:not(.jugada)>.parcelas){display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+main .ancho:has(>.figura:not(.jugada)>.parcelas)>.figura{grid-column:1}main .ancho>.figura:has(>.parcelas):not(.jugada)+.apuesta{grid-column:2;margin-top:0;padding-top:0;border-top:0}
+}

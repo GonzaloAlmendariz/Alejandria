@@ -6,12 +6,26 @@ import { GASTO, MU, PARADAS } from "../src/figuras/ciudad3d";
 import { todo } from "../scripts/contenido.mjs";
 import { JUEGOS } from "../src/laboratorio";
 import { apuestas, calibra, cerca, compara, explica, historial, porRevisar, sinResultado, type Apuesta } from "../src/laboratorio/apuestas";
+import { cincoAlAzar, CUADROS, PROMEDIO } from "../src/laboratorio/parcelas";
+import { CON, conRitmo, paralelo } from "../src/laboratorio/sinPrograma";
 import type { Dinamica, Ficha } from "../src/tipos";
-import { audita, brecha, cercanos, cuesta, dosEtapas, encuestaRegiones, errorCuatro, errorDosEtapas, estudio, mejor, ordenaBien, PILOTOS, promedio, REGIONES, repite, reparte, segunPiloto, visita, VISITAS, type Medida } from "../src/laboratorio/cuentas";
+import { audita, brecha, cercanos, cuesta, dosEtapas, encuestaRegiones, errorCuatro, errorDosEtapas, estudio, mejor, ordenaBien, PILOTOS, promedio, REGIONES, repite, reparte, segunPiloto, tramoDibujado, visita, VISITAS, type Medida } from "../src/laboratorio/cuentas";
 
 const desv = (l: number[], c = media(l)) => Math.sqrt(media(l.map((x) => (x - c) ** 2)));
 
 describe("laboratorio", () => {
+  it("cinco parcelas al azar aciertan en promedio y un punto del mapa favorece a las grandes", () => {
+    expect(CUADROS.length).toBe(101); expect(CUADROS.reduce((a, b) => a + b)).toBe(200);
+    expect(Math.abs(media(repite(8000, 3, (r) => cincoAlAzar("parcela", r))) - PROMEDIO)).toBeLessThan(0.05);
+    expect(Math.abs(media(repite(8000, 3, (r) => cincoAlAzar("punto", r))) - 6.07)).toBeLessThan(0.1);
+  });
+  it("la doble resta y el ritmo previo dan los puntos del texto", () => { expect([paralelo(CON.igual), paralelo(CON.mas), conRitmo(CON.igual), conRitmo(CON.mas)]).toEqual([19, 19, 19, 21]); });
+  it("el ancho de una montaña dibujada", () => {
+    expect(tramoDibujado([0, 0, 0], 2)).toBe(0);
+    expect(tramoDibujado([0, 5, 0], 2)).toBeCloseTo(1.9);
+    expect(tramoDibujado([5, 5, 5, 5], 2)).toBeCloseTo(7.6);
+    expect(tramoDibujado([1, 0, 0, 9], 2)).toBeCloseTo(2 * (3 + 0.875 / 0.9 - 0.25));
+  });
   it("seguir una prueba piloto chica empeora el reparto si los distritos se parecen", () => {
     const prueba = (S: number[]) => { const l = repite(4000, 21, (r) => segunPiloto(S, 5, r)), igual = errorCuatro([25, 25, 25, 25], S); for (const y of l.slice(0, 50)) { expect(y.n.reduce((a, b) => a + b)).toBe(100); expect(Math.min(...y.n)).toBeGreaterThanOrEqual(5); } return [media(l.map((y) => (y.x > igual + 1e-9 ? 100 : 0))), 100 * (media(l.map((y) => y.x)) / igual - 1)]; };
     const [peor, sube] = prueba(PILOTOS.iguales), [mal, baja] = prueba(PILOTOS.distintos);
@@ -120,10 +134,13 @@ it("el historial cuenta la primera apuesta de cada pregunta y separa los signos 
   const e = (t: number, dinamica: string, apuesta: number, real: number, decision: string, cerca = false) => ({ v: 1, id: String(t), t, aparato: "eq-prueba", tipo: "dinamica", dinamica, apuesta, real, decision, cerca, seguridad: "seguro", semilla: t }) as Apuesta;
   const l = [e(1, "montana", 33, 3.3, "n=100"), e(2, "montana", 3.3, 3.3, "n=100", true), e(3, "a-quien", 3, -12, "pobres"), e(4, "multa", 2, 1.2, "")];
   expect(historial(l).map((x) => [x.id, x.va && Math.round(x.va), x.vz])).toEqual([["montana", 10, null], ["a-quien", null, null]]);
-  expect(porRevisar(l).map((x) => x.id)).toEqual(["3", "1"]); // repetir la misma pregunta no la saca
+  const otros = (id: string) => id !== "piloto";
+  expect(porRevisar(l, otros).map((x) => x.id)).toEqual(["3", "1"]); // repetir la misma pregunta no la saca
   const m = [...l, e(5, "montana", 7, 7, "n=25", true)];
+  const n = [e(6, "piloto", 20, 91, "k"), e(7, "piloto", 90, 91, "k", true)]; // sin otros datos, repetirla sí la saca
+  expect(porRevisar(n.slice(0, 1), otros).length).toBe(1); expect(porRevisar(n, otros)).toEqual([]);
   expect(historial(m)[0].vz).toBe(1);
-  expect(porRevisar(m).map((x) => x.id)).toEqual(["3"]);
+  expect(porRevisar(m, otros).map((x) => x.id)).toEqual(["3"]);
 });
 it("recuerda la apuesta sin resultado y no califica la de la multa", () => {
   const base = { v: 1, aparato: "eq-prueba", apuesta: 2, seguridad: "seguro" } as const;
