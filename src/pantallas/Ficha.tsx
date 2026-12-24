@@ -16,6 +16,7 @@ import { Notas } from "./Notas";
 import { useReparto } from "./reparto";
 import { grupoDe, MismoCaso } from "./MismoCaso";
 import { nombre, UnaSeccion } from "./Secciones";
+import { Significado } from "./Significado";
 
 /** El texto para el informe, sin las notas a mano. */
 const sinNotas = (html: string) => { const b = new DOMParser().parseFromString(html, "text/html").body; b.querySelectorAll(".anota-notas,.anota-lee").forEach((x) => x.remove()); return b.textContent!.trim(); };
@@ -44,8 +45,8 @@ export function Ficha({ id }: { id: string }) {
   const s = (t: string) => f.secciones.find((x) => x.tipo === t), teoria = f.secciones.filter((x) => TEORIA.includes(x.tipo)), veces = eventos.filter((e) => e.tipo === "respuesta" && e.ficha === id).length;
   const modos = <div className="fila modo" role="group" aria-label="Modo"><Boton aria-pressed={modo === "consultar"} onClick={() => ponModo("consultar")}>Consultar</Boton><Boton aria-pressed={modo === "estudiar"} onClick={() => ponModo("estudiar")}>Estudiar</Boton></div>;
   const grupo = grupoDe(id);
-  if (modo === "estudiar") return <Estudiar f={f} modos={modos} migas={migas} />;
-  return <article data-ficha={id} data-por-partes="" ref={hoja}>
+  if (modo === "estudiar") return <><Estudiar f={f} modos={modos} migas={migas} /><Significado f={f} modo={modo} /></>;
+  return <><article data-ficha={id} data-por-partes="" ref={hoja}>
     <Entrada f={f}>
       {f.figura && <div className="escena"><Figura nombre={f.figura} cap={f.cap} /></div>}
       <div className="txt">{migas}
@@ -75,7 +76,7 @@ export function Ficha({ id }: { id: string }) {
       {s("explica") && <Bloque s={s("explica")!} />}
       <section><h2>Notas</h2>{veces > 0 && <p className="menor" style={{ marginBottom: 12 }}>Has respondido {veces} {veces === 1 ? "problema" : "problemas"} de esta ficha.</p>}<Notas ficha={id} /></section>
     </div></div>
-  </article>;
+  </article><Significado f={f} modo={modo} /></>;
 }
 
 const Vecinas = ({ rotulo, ids }: { rotulo: string; ids: string[] }) => (ids.length ? <div><p className="rotulo" style={{ marginBottom: 8 }}>{rotulo}</p>{ids.slice(0, 3).map((x) => <a key={x} href={`#/ficha/${x}`}>{nombre(x)}</a>)}</div> : null);

@@ -118,6 +118,18 @@ try {
     }
   });
   if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });
+  // Un símbolo tocado muestra su significado, también con el teclado, y Escape lo cierra.
+  if (!solo) trabajos.push(async (p, tel) => {
+    await abre(p, "/ficha/error-estandar", "[data-ficha=error-estandar]"); await p.waitForSelector("#s-demostracion .definido", { state: "attached" });
+    const paso = p.locator("#s-demostracion .paso").nth(3), hay = () => p.locator(".significado").count(), s = paso.locator(".anota-ec .definido").first();
+    await s.scrollIntoViewIfNeeded(); const q = await s.boundingBox(), x = q.x + q.width / 2, y = q.y + q.height / 2;
+    await (tel ? p.touchscreen.tap(x, y) : p.mouse.click(x, y)); await p.waitForTimeout(100);
+    if (!(await hay())) falla(p.donde, "tocar un símbolo no muestra su significado"); else { await mide(p); if (await p.locator(".significado").evaluate((e) => getComputedStyle(e).position) !== (tel ? "fixed" : "sticky")) falla(p.donde, "el significado no sale en su sitio"); }
+    await p.keyboard.press("Escape"); if (await hay()) falla(p.donde, "Escape no cierra el significado");
+    await paso.locator(".anota-ec").first().focus(); await p.keyboard.press("ArrowRight"); await p.keyboard.press("ArrowRight"); await p.keyboard.press("Enter"); await p.waitForTimeout(100);
+    if (!(await hay())) falla(p.donde, "con el teclado no se ve el significado de un símbolo");
+    if (!tel) { await p.locator(".pasos button").nth(5).click(); await p.waitForTimeout(200); if ((await p.locator(".pasos [aria-current]").innerText()).trim()[0] !== "6") falla(p.donde, "los pasos del margen no marcan el actual"); }
+  });
   // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
   if (!solo) trabajos.push(async (p) => {
     await abre(p, "/indice", "main h1"); await p.getByRole("button", { name: "Capítulos", exact: true }).click(); await p.evaluate(() => scrollTo(0, 3000));
