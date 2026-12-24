@@ -4,6 +4,8 @@ import { abiertas, CAPITULOS, porId, traeFicha } from "../catalogo";
 import type { Estado } from "../avance/eventos";
 
 export const Html = ({ html, clase = "leer", como: E = "div" }: { html: string; clase?: string; como?: "div" | "p" | "span" | "dd" | "dt" | "h3" | "h4" | "b" }) => <E className={clase || undefined} dangerouslySetInnerHTML={{ __html: html }} />;
+/** El texto de un título, con sus fórmulas en letras corrientes. */
+export const llano = (html: string) => { if (!html.includes("<")) return html; const b = new DOMParser().parseFromString(html, "text/html").body; b.querySelectorAll(".katex-html,annotation").forEach((x) => x.remove()); return b.textContent!.replace(/\s+/g, " ").trim(); };
 export const Portada = ({ n }: { n: number }) => <svg viewBox="0 0 400 283" aria-hidden="true" dangerouslySetInnerHTML={{ __html: portadas[n - 1] }} />;
 export const Boton = ({ children, principal, ...r }: { children: ReactNode; principal?: boolean } & React.ButtonHTMLAttributes<HTMLButtonElement>) => <button type="button" {...r} className={`${principal ? "b" : "b dos"} ${r.className ?? ""}`}>{children}</button>;
 

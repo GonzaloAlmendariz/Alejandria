@@ -78,6 +78,9 @@ En `segunda`, la primera lista dice dónde va cada mando, en el orden en que apa
 
 El cuerpo es el encargo. Después van `## Después` (la explicación), `## Señal de aprendizaje` y `## Gemelo`, con un solo problema en el formato de las fichas. La figura se llama igual que el archivo en `JUEGOS`, dentro de `src/laboratorio/juegos.ts`, y sus números se rehacen en `verificacion/laboratorio.py`.
 
+## Notas junto a un paso
+Una nota propia guarda la sección y el título del paso donde se escribió. Si el título de un paso cambia, sus notas dejan de verse al lado y quedan en la lista del final con el título anterior: conviene no cambiarlo sin motivo. En una misma sección no se repiten títulos de pasos.
+
 ## Correcciones, `contenido/correcciones.json`
 Cuando se corrige un error de una ficha (un número, una explicación, un código o una calculadora), se agrega una entrada: `id`, `fecha` del PR, `parte` con el nombre que se ve en pantalla, `fichas`, `antes`, `ahora` y `motivo`. Quien ya leyó esa ficha ve el aviso al abrirla y en la Portada. Los cambios de estilo no llevan entrada. El `id` no se cambia después: con él se anota que la corrección se leyó.
 

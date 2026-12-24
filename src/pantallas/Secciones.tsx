@@ -1,18 +1,19 @@
 import { useEffect, useRef } from "react";
 import { parteDe, porId } from "../catalogo";
 import { Notacion } from "../comun/Notacion";
-import { Boton, Html, ve } from "../comun/piezas";
+import { Boton, Html, llano, ve } from "../comun/piezas";
 import { seMuestra } from "../ejercicios/variantes";
 import { esRecorrido, Figura } from "../figuras";
 import type { Ficha as F, Lado, Parte, Seccion } from "../tipos";
+import { NotaPaso } from "./NotaPaso";
 import { Repite } from "./Repite";
 import { ConVariantes, UnProblema } from "./Problemas";
 import { Pasos } from "./Significado";
 
 export const nombre = (id: string) => porId.get(id)?.titulo ?? id;
 
-const Lados = ({ l }: { l: Lado[] }) => <aside>{l.map((x, i) => <div key={i} className={`lado l-${x.tipo}`}><Html html={x.titulo} como="h4" clase="" /><Html html={x.html} clase="" />{x.ficha && (x.que === "ficha" ? <Boton onClick={() => ve(`/ficha/${x.ficha}`)}>{nombre(x.ficha)}</Boton> : <Boton data-regla={x.ficha} data-cita={x.que} aria-label={`${nombre(x.ficha)}, ver la regla`}>{nombre(x.ficha)}</Boton>)}</div>)}</aside>;
-const Paso = ({ p }: { p: Parte }) => <section className="paso"><div><Html html={p.titulo} como="h3" clase="" /><Html html={p.html} /></div><Lados l={p.lados} /></section>;
+const Lados = ({ l, children }: { l: Lado[]; children?: React.ReactNode }) => <aside>{l.map((x, i) => <div key={i} className={`lado l-${x.tipo}`}><Html html={x.titulo} como="h4" clase="" /><Html html={x.html} clase="" />{x.ficha && (x.que === "ficha" ? <Boton onClick={() => ve(`/ficha/${x.ficha}`)}>{nombre(x.ficha)}</Boton> : <Boton data-regla={x.ficha} data-cita={x.que} aria-label={`${nombre(x.ficha)}, ver la regla`}>{nombre(x.ficha)}</Boton>)}</div>)}{children}</aside>;
+const Paso = ({ p, en, ficha }: { p: Parte; en: string; ficha: string }) => { const titulo = llano(p.titulo); return <section className="paso" data-titulo-paso={titulo}><div><Html html={p.titulo} como="h3" clase="" /><Html html={p.html} /></div><Lados l={p.lados}><NotaPaso key={`${ficha} ${titulo}`} ficha={ficha} paso={{ en, titulo }} /></Lados></section>; };
 const Libre = ({ s }: { s: Seccion }) => (s.html || s.lados?.length ? <div className="paso libre"><Html html={s.html} /><Lados l={s.lados ?? []} /></div> : null);
 
 /** Las partes de un teorema, en columnas. La que lleva una fórmula larga se ensancha y las demás ceden sitio. Si aun así no caben, hay menos columnas. */
@@ -53,7 +54,7 @@ export function UnaSeccion({ s, f }: { s: Seccion; f: F }) {
   if (s.tipo === "teorema") {
     const letra = /^[a-e]\. /, dentro = (s.partes ?? []).filter((p) => letra.test(p.titulo)), fuera = (s.partes ?? []).filter((p) => !letra.test(p.titulo));
     return <section id={id}><div className={`teorema ${parteDe(f.cap).clave}`}><div className="banda"><div className="ancho"><h2>Teorema</h2><Html html={s.html} />{dentro.length > 0 && <Tres partes={dentro} />}</div></div></div>
-      {(fuera.length > 0 || (s.lados?.length ?? 0) > 0) && <div className="banda"><div className="ancho">{(s.lados?.length ?? 0) > 0 && <Lados l={s.lados!} />}{fuera.map((p, i) => <Paso key={i} p={p} />)}</div></div>}</section>;
+      {(fuera.length > 0 || (s.lados?.length ?? 0) > 0) && <div className="banda"><div className="ancho">{(s.lados?.length ?? 0) > 0 && <Lados l={s.lados!} />}{fuera.map((p, i) => <Paso key={i} p={p} en={s.tipo} ficha={f.id} />)}</div></div>}</section>;
   }
   if (s.tipo === "problemas") {
     const varia = f.ejercicios.filter(seMuestra), base = s.problemas!.length;
@@ -62,6 +63,6 @@ export function UnaSeccion({ s, f }: { s: Seccion; f: F }) {
   return <section id={id} className="banda"><div className="ancho"><h2>{s.titulo}</h2>
     {s.tipo === "notacion" ? <><div style={{ marginTop: 16 }}><Html html={s.html} /></div><Notacion s={s} /><p className="menor" style={{ marginTop: 16 }}>Al tocar un símbolo en cualquier fórmula se ve su significado.</p></>
       : s.lados?.length ? <Libre s={s} /> : <div style={{ marginTop: 16 }}><Html html={s.html} /></div>}
-    {s.partes?.map((p, i) => <Paso key={i} p={p} />)}{s.tipo === "demostracion" && (s.partes?.length ?? 0) > 1 && <Pasos titulos={s.partes!.map((p) => p.titulo)} />}
+    {s.partes?.map((p, i) => <Paso key={i} p={p} en={s.tipo} ficha={f.id} />)}{s.tipo === "demostracion" && (s.partes?.length ?? 0) > 1 && <Pasos titulos={s.partes!.map((p) => p.titulo)} />}
     {s.repite && <Repite key={f.id} c={s.repite} ficha={f.id} />}</div></section>;
 }

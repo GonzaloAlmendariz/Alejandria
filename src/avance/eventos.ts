@@ -2,7 +2,7 @@
 export type Datos =
   | { tipo: "respuesta"; ficha: string; ejercicio: string; semilla?: number; bien: boolean; ayuda: boolean; clase: Clase; /** El error previsto que se reconoció: su número en la ficha, o su nombre en un ejercicio con números que cambian. */ error?: string; /** Solo en el Repaso: qué tan segura fue la respuesta. */ seguridad?: Seguridad }
   | { tipo: "abrio"; ficha: string }
-  | { tipo: "nota"; ficha: string; clase: "duda" | "ejemplo" | "correccion" | "explicacion"; texto: string }
+  | { tipo: "nota"; ficha: string; clase: "duda" | "ejemplo" | "correccion" | "explicacion"; texto: string; /** Solo si se escribió junto a un paso de la ficha. */ paso?: PasoDeNota }
   /** Quita un registro sin borrarlo. Si a este lo anula otro, el registro vuelve. `carga` dice que se quitó al deshacer una copia cargada. */
   | { tipo: "anula"; de: string; carga?: string }
   | { tipo: "ajuste"; clave: string; valor: string }
@@ -12,7 +12,10 @@ export type Datos =
   | { tipo: "dinamica"; dinamica: string; apuesta: number; seguridad: Seguridad; real: number; /** Falta donde nadie conoce el valor real. */ cerca?: boolean; decision: string; semilla: number };
 export type Seguridad = "tanteo" | "creo" | "seguro";
 export type Clase = "calcular" | "elegir" | "explicar" | "demostrar";
+/** El paso de una nota: el tipo de sección y el título, sin fórmulas armadas. */
+export type PasoDeNota = { en: string; titulo: string };
 export type Evento = Datos & { v: 1; id: string; t: number; aparato: string };
+export type Nota = Extract<Evento, { tipo: "nota" }>;
 
 export const ESCALERA = [2, 7, 21, 60, 120];
 /** Parte del plazo que debe haber pasado para que un acierto lo alargue. */

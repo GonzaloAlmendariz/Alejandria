@@ -1,0 +1,11 @@
+/* Notas propias al lado de un paso (src/pantallas/NotaPaso.tsx). */
+.nota-paso{display:grid;gap:12px;align-content:start;justify-items:start}.nota-paso>*{max-width:100%}
+.nota-paso>:is(.propia,.escribe){width:100%}
+.nota-paso .propia{border-top:3px solid var(--tinta);padding-top:12px}
+.nota-paso .dice{font:400 20px/28px var(--mano);white-space:pre-wrap;overflow-wrap:anywhere}
+.nota-paso .fila{gap:8px;margin-top:8px}.nota-paso .quitada{margin:0;align-items:center}
+.nota-paso .escribe .b{min-height:44px;padding:8px 12px;font:500 14px/24px var(--interfaz)}
+.nota-paso [role=status]:not(:empty){display:block;margin:8px 0 0!important}
+.notas .del-paso{font:var(--t-nota);margin-bottom:4px}
+@media (min-width:641px){.notas li:has(.del-paso){grid-template-columns:120px minmax(0,1fr)}.notas li:has(.del-paso)>.fila{grid-column:2}}
+@media print{.nota-paso{display:none}}
