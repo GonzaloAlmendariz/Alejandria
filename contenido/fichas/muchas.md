@@ -2,31 +2,31 @@
 en: multiple comparisons
 simbolos: [FWER, FDR]
 alias: [comparaciones múltiples, bonferroni, benjamini, hochberg, tasa de falsos descubrimientos, false discovery rate, p-hacking, pescar resultados, muchos cruces, "p.adjust", multiple testing]
-preguntas: ["Hice muchos cruces y algunos salieron significativos, ¿son de verdad?", "¿Tengo que corregir los valores p?"]
+preguntas: ["Hice muchos cruces y algunos salieron significativos, ¿son reales?", "¿Tengo que corregir los valores p?"]
 respuesta: "Con 20 cruces sin ninguna diferencia real, casi dos de cada tres veces algo sale significativo. Si pruebas mucho, exige más."
 formula: |
   $$P(\text{alguna falsa alarma})=1-(\n{1}{1-\alpha})^{\n{2}{m}}$$
-  1 arriba | que una prueba no suene
+  1 arriba | que una prueba no dé falsa alarma
   2 abajo | cuántas pruebas hiciste
-  lee | la probabilidad de que suene alguna es 1 menos la de que callen todas.
+  lee | la probabilidad de al menos una falsa alarma es 1 menos la de que no haya ninguna.
 figura: muchas
 confunde:
   - [valor-p, "El 5 % de falsas alarmas vale para una prueba elegida antes. Aquí hay muchas, o la elegiste al verlas."]
 ---
 ## La idea
-Cada prueba da una falsa alarma 5 de cada 100 veces. Si haces $m$ pruebas independientes y no hay nada que encontrar, la probabilidad de que todas callen es $0.95^m$. Con 20 cruces:
+Cada prueba da una falsa alarma 5 de cada 100 veces. Si haces $m$ pruebas independientes y no hay nada que encontrar, la probabilidad de no tener ninguna falsa alarma es $0.95^m$. Con 20 cruces:
 :::anota
 $$1-\n{1}{0.95^{20}}\approx1-\n{2}{0.36}=\n{3}{0.64}$$
 1 arriba | 0.95 por sí mismo, 20 veces
-2 abajo | que callen los veinte
-3 arriba | que suene alguno
+2 abajo | ninguna falsa alarma en los veinte
+3 arriba | al menos una
 :::
 
 **Dos maneras de corregir.**
 
-**Bonferroni** cuida que no haya ni una falsa alarma: usa $\alpha/m$ como corte. La prueba es una línea. La probabilidad de que suene alguna no pasa de la suma de las probabilidades de cada una: $m\cdot\alpha/m=\alpha$. Vale aunque los cruces no sean independientes.
+**Bonferroni** controla la probabilidad de tener al menos una falsa alarma: usa $\alpha/m$ como corte. La demostración es corta. Esa probabilidad no pasa de la suma de las probabilidades de cada una: $m\cdot\alpha/m=\alpha$. Vale aunque los cruces no sean independientes.
 
-**Benjamini-Hochberg** acepta algunas, y cuida qué parte de tus anuncios son falsos. Ordena los valores p de menor a mayor. Busca el último que cumpla esto:
+**Benjamini-Hochberg** acepta algunas y controla qué parte de tus anuncios es falsa. Ordena los valores p de menor a mayor. Busca el último que cumpla esto:
 :::anota
 $$\n{1}{p_{(i)}}\le\n{2}{\alpha}\cdot\frac{\n{3}{i}}{\n{4}{m}}$$
 1 arriba | el valor p del puesto $i$
@@ -36,7 +36,7 @@ $$\n{1}{p_{(i)}}\le\n{2}{\alpha}\cdot\frac{\n{3}{i}}{\n{4}{m}}$$
 :::
 Anuncia ese y todos los anteriores. En promedio, no más del 5 % de lo anunciado será falso, si las pruebas son independientes. Aquí se enuncia sin demostrar.
 
-**No hace falta pescar para caer.** Basta con que la comparación que reportas dependa de lo que viste en los datos.
+**El problema también aparece con una sola prueba,** si la comparación que reportas depende de lo que viste en los datos.
 
 ## Un ejemplo resuelto
 Cinco cruces, con valores p de 0.001, 0.012, 0.021, 0.045 y 0.30.
@@ -52,7 +52,7 @@ $$0.05\cdot\frac{\n{1}{3}}{\n{2}{5}}=0.03$$
 :::
 
 ## Problemas
-### Diez cruces
+### Falsa alarma en diez cruces
 Haces 10 cruces independientes y no hay ninguna diferencia real. ¿Qué probabilidad hay de que alguno salga con p menor que 0.05? Responde en porcentaje.
 :::respuesta 40.1 0.3
 Correcto.
@@ -64,16 +64,16 @@ Sumaste 10 veces 5 %. Esa suma cuenta más de una vez los casos con varias falsa
 Esa es la probabilidad de que no salga ninguno.
 :::
 :::pista
-Empieza por la probabilidad de que los diez callen.
+Empieza por la probabilidad de que ninguno dé falsa alarma.
 :::
 :::solución
 :::anota
 $$1-\n{1}{0.95^{10}}\approx\n{2}{0.401}$$
-1 abajo | que los diez callen
-2 arriba | que suene alguno
+1 abajo | ninguna en los diez
+2 arriba | al menos una
 :::
 :::
-### Cuántos pasan
+### Cruces que pasan la corrección
 Cuatro valores p: 0.004, 0.020, 0.030 y 0.200. ¿Cuántos pasan con Benjamini-Hochberg al 5 %?
 :::respuesta 3
 Correcto.
@@ -93,8 +93,8 @@ $0.004\le0.0125$, $0.020\le0.025$, $0.030\le0.0375$ y $0.200>0.05$. Pasan los tr
 
 ## Cuándo no vale
 - **Si las pruebas no comparten una pregunta,** no hay por qué corregirlas juntas. Decide antes cuáles forman una familia.
-- **Corregir baja el poder.** La otra salida es estimar todos los grupos juntos y acercar los extremos al centro: [[multinivel|multinivel]].
-- **Mirar antes de tiempo también es probar varias veces.** Si revisas los datos cinco veces y paras cuando $p<0.05$, la falsa alarma sube de 5 a cerca de 14 %.
+- **Corregir baja el poder.** Otra opción es estimar todos los grupos juntos y acercar los extremos al centro: [[multinivel|multinivel]].
+- **Revisar los datos antes de terminar también cuenta como varias pruebas.** Si revisas los datos cinco veces y paras cuando $p<0.05$, la falsa alarma sube de 5 a cerca de 14 %.
 
 ## En R
 ```r

@@ -9,7 +9,7 @@ formula: |
   1 abajo | promedio con pesos
   2 arriba | cada dato, por las casas que representa
   3 abajo | todas las casas representadas
-  4 arriba | por cuántas casas habla la casa $i$
+  4 arriba | a cuántas casas representa la casa $i$
   5 abajo | su probabilidad de salir
 figura: peso-ciudad
 calculadora: peso
@@ -17,7 +17,7 @@ ejercicios: [c02-pesos-11]
 apuesta:
   p: "Los cuatro distritos tienen 225 hogares. Haces 70 entrevistas en el que más gasta y 10 en cada uno de los otros. Si promedias las cien respuestas tal como llegaron, ¿qué sale?"
   o: [Más que el gasto real, "El gasto real, porque hubo sorteo", Menos que el gasto real]
-  x: "Siete de cada diez voces vienen del distrito que más gasta. Sale cerca de 27.7 y el real es 21.6. El sorteo fue justo dentro de cada distrito, no entre distritos."
+  x: "Siete de cada diez respuestas vienen del distrito que más gasta. Sale cerca de 27.7 y el real es 21.6. El sorteo fue justo dentro de cada distrito, no entre distritos."
 confunde:
   - [peso-idea, "Allí está la idea y el total. Aquí, el promedio ponderado, el sesgo de no ponderar y los pesos por etapas."]
   - [calibracion, "Calibrar ajusta estos pesos con datos de fuera, como un censo."]
@@ -28,7 +28,7 @@ De las cuatro casas, D entra siempre y se sortea una de las otras tres.
 $$\n{1}{w}_{\n{2}{A}}=\frac1{\n{3}{1/3}}=3$$
 1 arriba | w de weight, peso en inglés
 2 abajo | de qué casa es
-3 abajo | A sale una de cada tres veces, y habla por tres
+3 abajo | A sale una de cada tres veces, y representa a tres
 :::
 - $\pi_i$ | **La probabilidad de salir.** | $\tfrac13,\tfrac13,\tfrac13,1$
 - $w_i=1/\pi_i$ | **El peso de diseño.** A cuántas casas representa. | $3,3,3,1$
@@ -42,9 +42,9 @@ $$\n{1}{w}_{\n{2}{A}}=\frac1{\n{3}{1/3}}=3$$
 El **peso de diseño** de una unidad es $w_i=1/\pi_i$. La **media ponderada** divide el total estimado entre la suma de los pesos.
 :::anota
 $$\bar y_w=\frac{\n{1}{3\cdot4}+\n{2}{1\cdot8}}{\n{3}{3+1}}=\frac{20}4=5$$
-1 arriba | B gasta 4 y habla por tres casas
-2 arriba | D gasta 8 y habla solo por ella
-3 abajo | entre las dos hablan por cuatro casas
+1 arriba | B gasta 4 y representa a tres casas
+2 arriba | D gasta 8 y solo se representa a ella
+3 abajo | entre las dos representan a cuatro casas
 lee | multiplica cada dato por las casas que representa, suma, y divide entre todas las casas representadas.
 :::
 
@@ -54,14 +54,14 @@ Se supone que:
 1. Todos los elegidos respondieron. Si no, hace falta un ajuste.
 
 ## Teorema
-### a. El total es insesgado
+### a. Total insesgado
 :::anota
 $$\n{1}{E(\hat t\,)}=\n{2}{t},\qquad E(\hat N)=\n{3}{N}$$
 1 arriba | el centro de todos los totales que podrían salirte
-2 abajo | el total de verdad
-3 arriba | cuántas casas hay de verdad
+2 abajo | el total real
+3 arriba | cuántas casas hay en realidad
 :::
-### b. Lo que pasa sin pesos
+### b. Sesgo del promedio sin pesos
 Con tamaño fijo $n$ y $\bar\pi=n/N$,
 :::anota
 $$\n{1}{E(\bar y)-\bar y_{\mathcal U}}=\frac{\n{2}{\operatorname{Cov}(\pi,y)}}{\n{3}{\bar\pi}}$$
@@ -70,18 +70,18 @@ $$\n{1}{E(\bar y)-\bar y_{\mathcal U}}=\frac{\n{2}{\operatorname{Cov}(\pi,y)}}{\
 3 abajo | la probabilidad de salir, en promedio
 :::
 Hay sesgo cuando la probabilidad de salir va con lo que mides.
-### c. Por etapas se multiplican
+### c. Pesos en dos etapas
 Si primero sale el grupo y después la persona,
 :::anota
 $$w_i=\n{1}{w_{\text{grupo}}}\cdot\n{2}{w_{\text{persona en el grupo}}}$$
 1 arriba | cuántas aulas representa su aula
 2 abajo | cuántos compañeros representa él
 :::
-### d. La escala no importa
+### d. Escala de los pesos
 Multiplicar todos los pesos por el mismo número no cambia $\bar y_w$.
 
 ## Demostración
-### 1. Cada probabilidad se cancela
+### 1. Cancelación de las probabilidades
 Escribe la suma sobre toda la población, con las indicadoras, que son 1 si la casa salió y 0 si no:
 :::anota
 $$\begin{aligned}\hat t&=\sum_{i=1}^N\frac{y_i}{\pi_i}\,\n{1}{Z_i}\\[16pt]E(\hat t\,)&=\sum_{i=1}^N\frac{y_i}{\n{2}{\pi_i}}\,\n{3}{\pi_i}=\sum_{i=1}^Ny_i=t\end{aligned}$$
@@ -96,7 +96,7 @@ $E(Z_i)=\pi_i$, con cualquier diseño.
 :::cuenta En las cuatro casas
 Los totales posibles son $3\cdot2+8=14$, $20$ y $26$. Promedian 20.
 :::
-### 2. Sin pesos cada quien cuenta según su probabilidad
+### 2. Esperanza del promedio sin pesos
 $\bar y=\tfrac1n\sum_iy_iZ_i$, así que $E(\bar y)=\tfrac1n\sum_i\pi_iy_i$. Resta el promedio real, que es $\tfrac1N\sum_iy_i$, y usa que $\bar\pi=n/N$:
 :::anota
 $$\begin{aligned}E(\bar y)-\bar y_{\mathcal U}&=\frac1n\sum_{i=1}^N(\n{1}{\pi_i-\bar\pi})\,y_i\\[16pt]&=\n{2}{\frac Nn}\cdot\n{3}{\frac1N\sum_{i=1}^N(\pi_i-\bar\pi)(y_i-\bar y_{\mathcal U})}\end{aligned}$$
@@ -111,7 +111,7 @@ Aquí divide entre $N$: recorre la población completa.
 :::cuenta En las cuatro casas
 Sin peso, los promedios son 5, 6 y 7, y su centro es 6. El real es 5. La covarianza es $\tfrac12$ y $\bar\pi=\tfrac12$: el sesgo es 1.
 :::
-### 3. Dos etapas
+### 3. Probabilidad en dos etapas
 La probabilidad de salir es la del grupo por la de la persona dentro de su grupo: $\pi_i=\pi_g\,\pi_{i\mid g}$. La raya vertical se lee "si ya salió".
 :::anota
 $$w_i=\frac1{\pi_g\,\n{1}{\pi_{i\mid g}}}=\n{2}{\frac1{\pi_g}}\cdot\n{3}{\frac1{\pi_{i\mid g}}}$$
@@ -120,7 +120,7 @@ $$w_i=\frac1{\pi_g\,\n{1}{\pi_{i\mid g}}}=\n{2}{\frac1{\pi_g}}\cdot\n{3}{\frac1{
 3 abajo | peso de la persona adentro
 :::
 **Queda probado (c).**
-### 4. El factor se cancela
+### 4. Cancelación del factor
 Con pesos $c\,w_i$, la $c$ sale de la suma de arriba y de la de abajo:
 :::anota
 $$\frac{\sum \n{1}{c}\,w_iy_i}{\sum \n{2}{c}\,w_i}=\frac{\sum w_iy_i}{\sum w_i}$$
@@ -128,8 +128,8 @@ $$\frac{\sum \n{1}{c}\,w_iy_i}{\sum \n{2}{c}\,w_i}=\frac{\sum w_iy_i}{\sum w_i}$
 2 abajo | y todo lo de abajo: se cancelan
 :::
 **Queda probado (d).** Los totales sí cambian: para un total, los pesos tienen que sumar cerca de $N$.
-:::nota La media ponderada no es exactamente insesgada
-Es una división entre dos números que cambian con la muestra. En las cuatro casas da 3.5, 5 y 6.5, que promedian 5, porque ahí $\hat N$ siempre es 4. En general le queda un sesgo chico, que se apaga al crecer la muestra: ve [[razon|razón]].
+:::nota Sesgo de la media ponderada
+Es una división entre dos números que cambian con la muestra. En las cuatro casas da 3.5, 5 y 6.5, que promedian 5, porque ahí $\hat N$ siempre es 4. En general le queda un sesgo chico, que disminuye al crecer la muestra: ve [[razon|razón]].
 :::
 
 ## Un ejemplo resuelto
@@ -142,7 +142,7 @@ Una encuesta entrevista a 600 personas en la zona A, que tiene 800 000 adultos, 
 $$w_A=\frac{\n{1}{800\,000}}{\n{2}{600}}=\n{3}{1333.3}\qquad w_B=\frac{200\,000}{600}=333.3$$
 1 arriba | adultos que viven en A
 2 abajo | a cuántos entrevistaste ahí
-3 abajo | cada entrevistado de A habla por 1333
+3 abajo | cada entrevistado de A representa a 1333
 :::
 
 **Con peso:**
@@ -154,15 +154,15 @@ $$\frac{\n{1}{600\cdot1333.3}\cdot\n{2}{0.40}+\n{3}{600\cdot333.3}\cdot0.60}{\n{
 4 abajo | los adultos de las dos zonas
 :::
 La zona A tiene cuatro veces más gente y debe contar cuatro veces más.
-:::nota Dentro de una zona no hace falta
+:::nota Porcentaje dentro de una zona
 En la zona A todos pesan igual. Su 40 % es el mismo con peso o sin él.
 :::
 
 ## Problemas
-### Un distrito
+### Peso en un distrito
 Un distrito tiene 225 hogares y entrevistas a 15, sorteados. ¿Cuánto pesa cada uno?
 :::respuesta 15
-Correcto: cada uno habla por él y por otros 14.
+Correcto: cada uno se representa a él y a otros 14.
 :::
 :::si 0.0667
 Esa es la probabilidad de salir. El peso es su inverso.
@@ -173,7 +173,7 @@ Esa es la probabilidad de salir. El peso es su inverso.
 :::solución
 $\pi=15/225=1/15$ y $w=15$.
 :::
-### Aulas de distinto tamaño
+### Peso de un alumno
 Sorteas 40 aulas de 200 y 10 alumnos en cada una. ¿Cuánto pesa un alumno de un aula de 40?
 :::respuesta 20
 Correcto. Uno de un aula de 25 pesa 12.5.
@@ -190,11 +190,11 @@ Peso del aula por peso del alumno dentro del aula.
 :::solución
 :::anota
 $$\n{1}{\frac{200}{40}}\cdot\n{2}{\frac{40}{10}}=5\cdot4=20$$
-1 arriba | cada aula sorteada habla por 5
-2 abajo | cada alumno habla por 4 de su aula
+1 arriba | cada aula sorteada representa a 5
+2 abajo | cada alumno representa a 4 de su aula
 :::
 :::
-### ¿Cuánto te equivocas?
+### Sesgo de no ponderar
 En una región vive el 80 % de la gente y el 30 % usa un servicio. En la otra vive el 20 % y lo usa el 70 %. Encuestaste al mismo número en cada una. ¿Cuántos puntos de sesgo tiene el promedio sin peso?
 :::respuesta 12
 Correcto: 50 en vez de 38.
@@ -218,12 +218,12 @@ $$\n{1}{\frac{30+70}2}=50\qquad \n{2}{0.8}\cdot30+\n{3}{0.2}\cdot70=38$$
 
 La diferencia es 12.
 :::
-### Pesos que suman un millón
+### Tamaño de muestra y suma de pesos
 Tu base tiene 1200 encuestas y los pesos suman 1 000 000. ¿Qué tamaño tiene tu muestra?
 :::opciones
 - 1200 :: Correcto. Los pesos dicen a quién representa cada encuesta. No crean encuestas nuevas.
 - 1 000 000 :: Con ese $n$, casi todo saldría significativo. Es un error frecuente al usar los pesos como si fueran frecuencias.
-- Entre 1200 y 1 000 000, según los pesos :: Puede valer menos de 1200, si los pesos son muy desiguales, pero nunca más.
+- Entre 1200 y 1 000 000, según los pesos :: Puede equivaler a menos de 1200, si los pesos son muy desiguales, pero nunca más.
 :::
 :::pista
 ¿A cuánta gente entrevistaste?
@@ -231,27 +231,27 @@ Tu base tiene 1200 encuestas y los pesos suman 1 000 000. ¿Qué tamaño tiene t
 :::solución
 Son 1200. En R, `svydesign()` lo sabe. `lm()` con `weights` no calcula bien los errores de una encuesta.
 :::
-### Cuándo da lo mismo
+### Casos en que ponderar no cambia el resultado
 Usa el teorema (b) para explicar en qué dos situaciones ponderar no cambia lo que esperas del promedio.
 :::pista
 ¿Cuándo es cero una covarianza?
 :::
 :::solución
-Cuando $\pi$ no varía, porque todos tenían la misma probabilidad. Y cuando varía sin relación con $y$: por ejemplo, si sobremuestreas un distrito cuyo gasto es igual al de los demás. En el segundo caso ponderar cuesta precisión sin corregir nada, pero solo lo sabes para las variables que ya mediste.
+Cuando $\pi$ no varía, porque todos tenían la misma probabilidad. Y cuando varía sin relación con $y$: por ejemplo, si sobremuestreas un distrito cuyo gasto es igual al de los demás. En el segundo caso ponderar resta precisión sin corregir nada, pero solo lo sabes para las variables que ya mediste.
 :::
 
 ## Cuándo no vale
-- **Con cuotas en la última etapa** no hay probabilidades conocidas. El peso descansa en suponer que quienes aceptaron se parecen a los demás.
-- **No recupera a quien no podía salir.** Si el distrito que más gasta no está en la lista, la Ciudad da 18.2 por más que ponderes.
-- **No trae el error.** Para eso hacen falta los estratos y los conglomerados.
-- **Pesos muy desiguales cuestan precisión:** ve [[desiguales|el costo de pesos desiguales]].
+- **Con cuotas en la última etapa** no hay probabilidades conocidas. El peso depende de suponer que quienes aceptaron se parecen a los demás.
+- **No recupera a quien no podía salir.** Si el distrito que más gasta no está en la lista, la Ciudad da 18.2 aunque ponderes.
+- **No basta para calcular el error.** También hacen falta los estratos y los conglomerados.
+- **Los pesos muy desiguales restan precisión:** ve [[desiguales|efecto de los pesos desiguales]].
 
 :::anota
 $$\pi_i=0\;\Rightarrow\;w_i=\n{1}{\frac10}$$
-1 abajo | no existe: quien no podía salir no tiene quien hable por él
+1 abajo | no existe: nadie representa a quien no podía salir
 :::
 
-## Figura mismo-peso | Mismo peso, distinto error
+## Figura mismo-peso | Error de cuatro diseños con igual peso
 Los cuatro diseños dan a cada hogar un peso de 9. Compara las montañas.
 
 ## En R

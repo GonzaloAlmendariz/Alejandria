@@ -20,16 +20,16 @@ Un sorteo público muchas veces es más justo que "el primero que llegue" o que 
 
 Lo que no se justifica es quitarle a alguien algo que ya le correspondía para tener con quién comparar.
 
-**Maneras de sortear sin negar:**
+**Sorteos que no niegan el programa:**
 1. **El orden de entrada.** Todos lo reciben, unos este año y otros el siguiente. Los del segundo grupo son el control mientras esperan.
 1. **Dos versiones.** Todos reciben algo, y sorteas cuál.
-1. **La invitación.** El programa está abierto para todos, y sorteas a quién animas a inscribirse. Se analiza como [[ofrecido|lo ofrecido y lo recibido]].
+1. **La invitación.** El programa está abierto para todos, y sorteas a quién animas a inscribirse. Se analiza como [[ofrecido|el efecto de ofrecer y de recibir]].
 1. **Alrededor del corte.** Los más pobres entran seguro, los menos pobres no, y sorteas a los que están en medio.
 
 **Antes de empezar:** la gente tiene que saber que participa, poder negarse sin perder nada, y entender el sorteo. Si trabajas con personas, un comité de ética lo revisa antes y no después.
 
 ## Problemas
-### El orden de entrada
+### Control en una entrada por etapas
 Un programa llegará a 120 colegios en tres años, 40 por año, y se sortea el orden. Al final del primer año, ¿cuántos colegios sirven de control?
 :::respuesta 80
 Correcto: los que todavía no entran.
@@ -51,7 +51,7 @@ $$\n{1}{120}-\n{2}{40}=80$$
 :::
 Al final del segundo año quedan 40, y al final del tercero, ninguno. Los efectos a largo plazo no se pueden medir así.
 :::
-### ¿Cuál se puede sortear?
+### Casos en que corresponde sortear
 ¿En cuál de estos casos un sorteo es razonable?
 :::opciones
 - 300 cupos para un curso al que se inscribieron 900 :: Correcto. No alcanza para todos, y nadie pierde algo que tenía.
@@ -67,7 +67,7 @@ El curso, porque los cupos no alcanzan. Con el tratamiento probado se puede comp
 
 ## Cuándo no vale
 - **Si la espera cambia a la gente.** Quien sabe que le toca el año siguiente puede posponer decisiones, y deja de ser un buen control.
-- **Consentir no es firmar.** Si negarse le cuesta algo a la persona, no es un consentimiento.
+- **Una firma no basta como consentimiento.** Si negarse le cuesta algo a la persona, no decidió libremente.
 
 ## Dónde leerlo
 La evaluación de impacto en la práctica, capítulo 13, sobre ética, y capítulo 4, sobre maneras de sortear.

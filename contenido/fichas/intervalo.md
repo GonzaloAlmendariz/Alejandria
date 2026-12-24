@@ -3,7 +3,7 @@ en: confidence interval
 simbolos: [IC, CI, z]
 alias: [nivel de confianza, rango de confianza, "1.96"]
 preguntas: ["¿Cómo explico el 95 % de confianza?", "¿Entre qué valores está el resultado real?"]
-respuesta: Es un rango calculado con un método que atrapa el valor verdadero en unas 95 de cada 100 muestras.
+respuesta: Es un rango calculado con un método que contiene el valor real en unas 95 de cada 100 muestras.
 formula: |
   $$\n{1}{\bar y}{\n{2}{\pm}} \n{3}{z}\cdot\n{4}{\operatorname{SE}(\bar y)}$$
   1 arriba | el promedio de tu muestra
@@ -16,9 +16,9 @@ confunde:
   - [error-estandar, "El error estándar es el ingrediente. El intervalo suma y resta unas dos veces ese número."]
 ---
 ## La idea
-Imagina que lanzas una red alrededor de tu promedio. El valor real está quieto en algún sitio que no ves. Unas redes lo atrapan y otras no. Con 95 % de confianza, si repitieras la encuesta muchas veces, unas 95 de cada 100 redes lo atraparían.
+Imagina que lanzas una red alrededor de tu promedio. El valor real está quieto en algún sitio que no ves. Unas redes lo contienen y otras no. Con 95 % de confianza, si repitieras la encuesta muchas veces, unas 95 de cada 100 redes lo contendrían.
 
-El ancho sale de la montaña de promedios. Si tiene forma de campana, el 95 % de las muestras cae a menos de 1.96 errores estándar del valor real. Y si tu promedio está a menos de 1.96 errores estándar del valor real, el valor real está a menos de 1.96 errores estándar de tu promedio. Eso es todo el truco:
+El ancho sale de la montaña de promedios. Si tiene forma de campana, el 95 % de las muestras cae a menos de 1.96 errores estándar del valor real. Y si tu promedio está a menos de 1.96 errores estándar del valor real, el valor real está a menos de 1.96 errores estándar de tu promedio:
 :::anota
 $$P\bigl(\n{1}{|\bar y-\bar y_{\mathcal U}|}\le\n{2}{1.96\operatorname{SE}}\bigr)\approx\n{3}{0.95}$$
 1 arriba | a qué distancia cayó tu promedio del real
@@ -28,7 +28,7 @@ lee | la probabilidad de que tu promedio caiga a menos de 1.96 errores estándar
 :::
 El número que multiplica se llama $z$. Es 1.645 para 90 %, 1.96 para 95 % y 2.576 para 99 %. Más confianza pide una red más ancha.
 
-**El 95 % es del método.** El intervalo de tu informe ya lo atrapó o no lo atrapó, y no tienes cómo saberlo.
+**El 95 % describe al método.** El intervalo de tu informe ya contiene el valor real o no lo contiene, y no tienes cómo saberlo.
 
 ## Un ejemplo resuelto
 En 400 hogares sorteados, el agua cuesta en promedio 52 soles al mes, con error estándar de 1.5.
@@ -41,7 +41,7 @@ $$\n{1}{52}\pm\n{2}{1.96\cdot1.5}=52\pm2.94\;\Rightarrow\;\n{3}{(49.1,\;54.9)}$$
 Con 99 % el margen sube a $2.576\cdot1.5=3.86$ y el intervalo va de 48.1 a 55.9.
 
 ## Problemas
-### El límite de arriba
+### Límite superior
 Un promedio de 40 con error estándar de 2.5. ¿Hasta dónde llega por arriba el intervalo del 95 %?
 :::respuesta 44.9 0.05
 Correcto.
@@ -65,7 +65,7 @@ $$40+\n{1}{1.96}\cdot\n{2}{2.5}=44.9$$
 2 abajo | un error estándar
 :::
 :::
-### ¿Cuál frase es correcta?
+### Interpretación del 95 %
 Tu intervalo del 95 % para el gasto promedio va de 49 a 55 soles.
 :::opciones
 - El método que usamos acierta en unas 95 de cada 100 muestras :: Correcto. El porcentaje describe al método.
@@ -78,7 +78,7 @@ Tu intervalo del 95 % para el gasto promedio va de 49 a 55 soles.
 :::solución
 La primera. Para poder decir que hay 95 % de probabilidad hace falta otro marco, el de [[conjugados|un intervalo bayesiano]], que parte de otros supuestos.
 :::
-### Más confianza, más ancho
+### Ancho con 99 % de confianza
 ¿Por cuánto se multiplica el ancho al pasar de 95 % a 99 % con los mismos datos?
 :::respuesta 1.314 0.006
 Correcto: 31 % más ancho.
@@ -98,9 +98,9 @@ $$\frac{\n{1}{2.576}}{\n{2}{1.96}}=1.314$$
 :::
 
 ## Cuándo no vale
-- **Con muestras chicas** el 1.96 se queda corto y se usa la t: [[t-no-z|por qué t y no z]].
-- **Con proporciones muy cercanas a 0 o a 100 %** la campana no encaja y el intervalo puede dar valores imposibles.
-- **Si la muestra está mal elegida,** todas las redes caen lejos. El intervalo mide el azar del sorteo y no los demás errores.
+- **Con muestras chicas** el 1.96 se queda corto y se usa la t: [[t-no-z|distribución t]].
+- **Con proporciones muy cercanas a 0 o a 100 %** la forma de campana deja de servir y el intervalo puede dar valores imposibles.
+- **Si la muestra está mal elegida,** todos los intervalos quedan lejos del valor real. El intervalo mide el azar del sorteo y no los demás errores.
 
 ## En R
 ```r

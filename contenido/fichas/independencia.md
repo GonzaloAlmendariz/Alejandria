@@ -14,7 +14,7 @@ confunde:
   - [covarianza, "Covarianza cero solo dice que no hay relación en línea recta. La independencia pide mucho más."]
 ---
 ## La idea
-Lanzas una moneda y sorteas un hogar. Saber que salió cara no te dice nada sobre el hogar. Eso es independencia:
+Lanzas una moneda y sorteas un hogar. Saber que salió cara no te dice nada sobre el hogar. Son independientes:
 :::anota
 $$\n{1}{P(A\mid B)}=\n{2}{P(A)}$$
 1 arriba | la probabilidad del hogar, sabiendo que salió cara
@@ -31,7 +31,7 @@ $$\n{1}{0.70}\ne\n{2}{0.29}$$
 2 abajo | los que gastan poco, en toda la ciudad
 :::
 
-**Que no puedan ocurrir juntas no es independencia.** Un hogar no puede vivir en el distrito 1 y en el 4. Si sabes que vive en el 1, la probabilidad del 4 cae de 25 % a cero. Es la dependencia más fuerte que hay.
+**Dos sucesos que no pueden ocurrir juntos son dependientes.** Un hogar no puede vivir en el distrito 1 y en el 4. Si sabes que vive en el 1, la probabilidad del 4 cae de 25 % a cero. Es la dependencia más fuerte que hay.
 
 Para **variables**, la condición tiene que cumplirse para todos sus valores. Entonces $E(XY)=E(X)E(Y)$ y la covarianza es cero:
 :::anota
@@ -41,7 +41,7 @@ $$\begin{aligned}E(XY)&=\sum_x\sum_yxy\,\n{1}{P(X=x)P(Y=y)}\\[16pt]&=\sum_xx\,P(
 :::
 
 ## Problemas
-### Tres llamadas
+### Al menos una respuesta en tres llamadas
 Cada llamada tiene probabilidad 0.4 de que contesten, y supones que las llamadas son independientes. Haces tres. ¿Cuál es la probabilidad de que contesten al menos una vez?
 :::respuesta 0.784
 Correcto.
@@ -66,7 +66,7 @@ $$1-\n{1}{0.6}^{\n{2}{3}}=0.784$$
 :::
 En la práctica quien no contesta la primera suele ser de los que nunca contestan, así que la cifra real será menor.
 :::
-### ¿Son independientes?
+### Sorteo sin devolver el primero
 Sacas dos hogares de una lista de 10, sin devolver el primero. ¿Son independientes "el primero vive en el centro" y "el segundo vive en el centro"?
 :::opciones
 - No, porque el primero cambia lo que queda en la lista :: Correcto. Con 4 del centro entre 10, la segunda probabilidad es 3/9 o 4/9 según qué salió.

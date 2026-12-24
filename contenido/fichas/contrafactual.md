@@ -19,7 +19,7 @@ confunde:
   - [esperanza, "Un efecto promedio es el promedio de muchos efectos. Puede ser cero aunque a unos los ayude y a otros los perjudique."]
 ---
 ## Notación
-Son las cuatro casas de siempre. Ahora cada una tiene dos gastos posibles, y solo uno llega a ocurrir.
+Son las cuatro casas del capítulo 1. Ahora cada una tiene dos gastos posibles, y solo uno llega a ocurrir.
 :::anota
 $$Y_{\n{1}{A}}(\n{2}{1})=\n{3}{5}$$
 1 abajo | de qué casa hablas
@@ -49,31 +49,31 @@ $$\tau_A=\n{1}{5}-\n{2}{\boxed{\;?\;}}$$
 1 arriba | lo que gastó: lo ves
 2 abajo | lo que habría gastado: no lo verás nunca
 :::
-**A cada persona siempre le falta un dato.** Es el problema de fondo de toda evaluación, y ninguna muestra grande lo resuelve.
+**A cada persona siempre le falta un dato.** Es el problema central de toda evaluación, y una muestra más grande no lo resuelve.
 
 Un antes y después tampoco. Usa el pasado como si fuera el contrafactual, y en un año cambian muchas otras cosas.
 
 Para que $Y_i(1)$ y $Y_i(0)$ tengan sentido se supone que:
 1. "Recibir el programa" quiere decir lo mismo para todos.
 1. Lo que le pasa a $i$ no depende de si otros lo recibieron. Cuando no se cumple hay [[derrames|derrames]].
-:::nota No es "si el programa no existiera"
+:::nota Alcance del contrafactual
 El contrafactual es que esa persona no lo reciba. Si el programa no existiera, también cambiarían sus vecinos, los precios y muchas cosas más.
 :::
 
 ## Teorema
-### a. Lo observado
+### a. Resultado observado
 :::anota
 $$Y_i=\n{1}{T_i}Y_i(1)+\n{2}{(1-T_i)}Y_i(0)$$
 1 arriba | 1 si lo recibió: deja pasar este
 2 abajo | entonces este es 0 y borra al otro
 :::
-### b. Promedio de efectos
+### b. Efecto promedio
 :::anota
 $$\tau=\n{1}{\bar Y(1)}-\n{2}{\bar Y(0)}$$
 1 arriba | el promedio, si todos lo recibieran
 2 abajo | el promedio, si nadie lo recibiera
 :::
-### c. Lo que nunca se sabrá
+### c. Variación del efecto
 Aunque conocieras $\bar Y(1)$, $\bar Y(0)$ y las dos varianzas, solo podrías acotar cuánto varía el efecto entre personas:
 :::anota
 $$(\n{1}{\sigma_1}-\n{2}{\sigma_0})^2\le \n{3}{V(\tau_i)}\le(\sigma_1+\sigma_0)^2$$
@@ -83,35 +83,35 @@ $$(\n{1}{\sigma_1}-\n{2}{\sigma_0})^2\le \n{3}{V(\tau_i)}\le(\sigma_1+\sigma_0)^
 :::
 
 ## Demostración
-### 1. Un interruptor
+### 1. Variable de ceros y unos
 Prueba con los dos valores de $T_i$:
 :::anota
 $$\begin{aligned}T_i=1:\quad&1\cdot Y_i(1)+\n{1}{0\cdot Y_i(0)}\\[16pt]T_i=0:\quad&\n{2}{0\cdot Y_i(1)}+1\cdot Y_i(0)\end{aligned}$$
 1 derecha | se borra lo que no ocurrió
 2 derecha | ahora se borra lo otro
 :::
-**Queda probado (a).** Es el mismo truco de $Z_i$ en el muestreo: una variable de ceros y unos que decide qué se ve.
+**Queda probado (a).** Funciona como $Z_i$ en el muestreo: una variable de ceros y unos que decide qué se ve.
 :::usa sorteado
 Allí $Z_i$ decidía a quién ves. Aquí $T_i$ decide cuál de sus dos resultados ves.
 :::
 :::cuenta En las cuatro casas
 Si reciben A y B, ves 5, 6, 6 y 8.
 :::
-### 2. Restar promedios
+### 2. Resta de promedios
 :::anota
 $$\tau=\n{1}{\frac1N\sum_{i=1}^{N}}\bigl[\n{2}{Y_i(1)-Y_i(0)}\bigr]=\n{3}{\bar Y(1)-\bar Y(0)}$$
 1 abajo | el promedio de todos los efectos
 2 arriba | el efecto en cada uno: nunca se ve
 3 abajo | dos promedios: estos sí se pueden estimar
 :::
-Una suma de restas es la resta de las sumas. **Queda probado (b).** Es la salida del problema: no puedes conocer ningún efecto individual, pero sí puedes aspirar a estimar dos promedios.
+Una suma de restas es la resta de las sumas. **Queda probado (b).** Ningún efecto individual se puede conocer, pero los dos promedios sí se pueden estimar.
 :::usa sumatorias
 Una suma de sumas se puede partir.
 :::
 :::cuenta En las cuatro casas
 $$\tfrac{5+6+7+8}4-5=6.5-5=1.5$$
 :::
-### 3. La varianza del efecto
+### 3. Varianza del efecto
 Es la varianza de una resta:
 :::anota
 $$V(\tau_i)=\n{1}{\sigma_1^2+\sigma_0^2}-2\n{2}{\operatorname{Cov}\bigl(Y_i(1),Y_i(0)\bigr)}$$
@@ -146,7 +146,7 @@ $$\n{1}{6.5}-\n{2}{8}=-1.5$$
 **El efecto en A y B** es $(3+2)/2=2.5$. Ninguna de las dos comparaciones lo encontró. La primera le sumó la cosecha y la segunda le restó la distancia que ya había.
 
 ## Problemas
-### Separar las dos cosas
+### Efecto y diferencia observada
 Quienes recibieron un programa gastan 19 en promedio y los demás, 22. Por un registro sabes que, sin el programa, los primeros habrían gastado 16. ¿Cuál es el efecto en ellos?
 :::respuesta 3
 Correcto. El programa ayudó aunque la comparación simple diga −3.
@@ -168,7 +168,7 @@ $$\n{1}{19}-\n{2}{16}=3$$
 :::
 El resto, $16-22=-6$, es sesgo de selección. Los dos suman el $-3$ que se ve.
 :::
-### Efectos escondidos
+### Efecto promedio de cero
 A la mitad de las personas un programa les suma 4 puntos y a la otra mitad les quita 4. ¿Cuánto vale el efecto promedio?
 :::respuesta 0
 Correcto. Un promedio de cero no quiere decir que el programa no haga nada.
@@ -187,7 +187,7 @@ $$\n{1}{\tfrac12\cdot4}+\n{2}{\tfrac12\cdot(-4)}=0$$
 :::
 Por eso conviene decidir de antemano en qué grupos vas a mirar por separado.
 :::
-### En todos y en quienes lo recibieron
+### ATE y ATT
 Una parte $p$ de la gente recibió el programa. Demuestra que $\tau=p\,\tau_T+(1-p)\,\tau_C$, donde $\tau_C$ es el efecto que habría tenido en los demás. Compruébalo cuando reciben A y B.
 :::pista
 Es un promedio partido en dos grupos.
@@ -195,7 +195,7 @@ Es un promedio partido en dos grupos.
 :::solución
 Es la esperanza total del capítulo 2 aplicada a $\tau_i$, con $T$ como grupo. En las casas: $\tfrac12\cdot2.5+\tfrac12\cdot0.5=1.5$. Si el programa llega a quienes más ayuda, $\tau_T$ es mayor que $\tau$.
 :::
-### ¿A todos les hizo algo?
+### Efecto constante
 Con un programa, el ingreso tiene desviación estándar de 30, y sin él, de 20. ¿Es posible que el efecto haya sido el mismo para todos?
 :::opciones
 - No: si fuera el mismo, las dos desviaciones serían iguales :: Correcto. Sumar una constante no cambia la dispersión.
@@ -211,8 +211,8 @@ $V(\tau_i)\ge(30-20)^2=100$. El efecto varía entre personas con una desviación
 
 ## Cuándo no vale
 - **Si "no recibir" no está claro.** ¿Comparado con nada, o con el programa anterior? Son dos contrafactuales y dos efectos.
-- **Si no se puede imaginar el cambio.** "El efecto de ser mujer" no define qué se cambiaría ni cómo. Mejor preguntar por algo concreto, como el efecto de un nombre en un currículum.
-- **El grupo de control no es el contrafactual.** Es un reemplazo. Cada método de esta parte es una razón distinta para creer que el reemplazo es bueno.
+- **Si no se puede imaginar el cambio.** "El efecto de ser mujer" no define qué se cambiaría ni cómo. Conviene preguntar por algo concreto, como el efecto de un nombre en un currículum.
+- **El grupo de control solo reemplaza al contrafactual.** Cada método de esta parte da una razón distinta para aceptar ese reemplazo.
 
 ## En R
 ```r
@@ -225,7 +225,7 @@ mean((y1 - y0)[c("A", "B")]) # 2.5, en quienes lo recibieron
 ## Para el informe
 :::anota
 "El efecto se define como la diferencia entre el gasto de los hogares con el programa y {1:el que habrían tenido, en los mismos meses, sin él}."
-1 abajo | el contrafactual, dicho sin jerga
+1 abajo | el contrafactual, en palabras simples
 :::
 
 ## Dónde leerlo

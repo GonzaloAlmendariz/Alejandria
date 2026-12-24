@@ -3,7 +3,7 @@ en: summation notation
 simbolos: ["Σ"]
 alias: [sumatoria, sigma mayúscula, notación de suma, índice, doble suma]
 preguntas: ["¿Cómo se lee una sumatoria?", "¿Qué puedo sacar fuera de una suma?"]
-respuesta: "Σ es una orden: recorre los elementos de una lista y ve sumando lo que está a su derecha."
+respuesta: "El signo Σ indica una suma: recorre los elementos de una lista y suma lo que está a su derecha."
 formula: |
   $$\n{1}{\sum}_{\n{2}{i=1}}^{\n{3}{N}}{\n{4}{y_i}}=y_1+y_2+\cdots+y_N$$
   1 arriba | suma
@@ -65,7 +65,7 @@ $$\begin{aligned}\sum_{i=1}^{N}(y_i-\bar y_{\mathcal U})&=\sum_{i=1}^{N}y_i-\n{1
 La primera línea usa la regla 2 y la segunda, la regla 3.
 
 ## Problemas
-### Una constante adentro
+### Suma con una constante
 Con $y$ = 2, 4, 6 y 8, calcula $\sum_{i=1}^{4}(3y_i+1)$.
 :::respuesta 64
 Correcto: 3 × 20 + 4 = 64.
@@ -86,7 +86,7 @@ $$\sum_{i=1}^{4}(3y_i+1)=\n{1}{3\sum_{i=1}^{4}y_i}+\n{2}{4\cdot1}=3\cdot20+4=64$
 2 abajo | el 1 se suma en las cuatro vueltas
 :::
 :::
-### Los productos cruzados
+### Productos cruzados
 Tres hogares tienen 1, 2 y 5 personas. ¿Cuánto vale $\sum_{i=1}^{3}\sum_{j\ne i}y_iy_j$?
 :::respuesta 34
 Correcto. Cada pareja entra dos veces.
@@ -108,7 +108,7 @@ $$\n{1}{8^2}-\n{2}{(1+4+25)}=64-30=34$$
 :::
 Por el otro camino: $2\,(1\cdot2+1\cdot5+2\cdot5)=2\cdot17=34$.
 :::
-### La otra forma de la varianza
+### Forma alternativa de la suma de cuadrados
 Demuestra que $\sum_{i=1}^{N}(y_i-\bar y_{\mathcal U})^2=\sum_{i=1}^{N}y_i^2-N\bar y_{\mathcal U}^2$.
 :::pista
 Abre el cuadrado y aplica las reglas 1, 2 y 3. Recuerda que $\sum y_i=N\bar y_{\mathcal U}$.

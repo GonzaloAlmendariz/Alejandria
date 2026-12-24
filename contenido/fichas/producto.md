@@ -21,7 +21,7 @@ $$AB\mathbf v=\n{1}{A}(\n{2}{B\mathbf v})$$
 2 abajo | primero mueve $B$
 :::
 
-**Cómo se calcula.** La flecha $\mathbf j$ va primero a la columna $\mathbf b_j$, y después $A$ la lleva a $A\mathbf b_j$. Entonces:
+**Cálculo.** La flecha $\mathbf j$ va primero a la columna $\mathbf b_j$, y después $A$ la lleva a $A\mathbf b_j$. Entonces:
 $$\text{columna } j \text{ de } AB = A\,\mathbf b_j$$
 Mirando una sola casilla, es **fila de $A$ por columna de $B$**:
 :::anota
@@ -38,7 +38,7 @@ $$(AB)_{ij}=\n{1}{a_{i1}}\n{2}{b_{1j}}+\n{3}{a_{i2}b_{2j}}+\cdots$$
 
 **La transpuesta,** $A'$, cambia filas por columnas. Cumple $(AB)'=B'A'$: la casilla $(i,j)$ de $(AB)'$ es la fila $j$ de $A$ por la columna $i$ de $B$, que es la fila $i$ de $B'$ por la columna $j$ de $A'$.
 
-**La que más vas a ver es $X'X$.** Cada casilla multiplica dos columnas de tu base, persona por persona, y suma. Con una columna de unos y otra $x$:
+**La matriz $X'X$.** Es la que más se usa en regresión. Cada casilla multiplica dos columnas de tu base, persona por persona, y suma. Con una columna de unos y otra $x$:
 :::anota
 $$X'X=\begin{pmatrix}\n{1}{n}&\n{2}{\sum x_i}\\\sum x_i&\n{3}{\sum x_i^2}\end{pmatrix}$$
 1 arriba | cuántas personas hay
@@ -50,7 +50,7 @@ $$X'\mathbf y=\begin{pmatrix}\n{1}{\sum y_i}\\\n{2}{\sum x_iy_i}\end{pmatrix}$$
 1 arriba | la suma de lo que quieres explicar
 2 abajo | cada $x$ por su $y$, y se suma
 :::
-Por muchas personas que haya, toda la regresión cabe en esas dos tablas pequeñas.
+Aunque haya muchas personas, la regresión solo necesita esas dos tablas pequeñas.
 
 ## Un ejemplo resuelto
 **Primero inclinar, después girar.** Inclinar lleva $\mathbf j$ a $(1,1)$. Girar un cuarto de vuelta lleva $(a,b)$ a $(-b,a)$.
@@ -70,7 +70,7 @@ $$X'X=\begin{pmatrix}3&6\\6&\n{1}{14}\end{pmatrix}\qquad X'\mathbf y=\begin{pmat
 :::
 
 ## Problemas
-### Una casilla
+### Casilla de un producto
 $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ y $B=\begin{pmatrix}1&4\\5&-2\end{pmatrix}$. ¿Qué número va arriba a la derecha en $AB$?
 :::respuesta 6
 Correcto.
@@ -91,7 +91,7 @@ $$\n{1}{2\cdot4}+\n{2}{1\cdot(-2)}=6$$
 2 abajo | segundo por segundo
 :::
 :::
-### ¿De qué tamaño?
+### Tamaño de X'X
 $X$ tiene 800 personas y 4 columnas. ¿Cuántas casillas tiene $X'X$?
 :::respuesta 16
 Correcto. Es de $4\times4$.
@@ -108,7 +108,7 @@ $(4\times800)(800\times4)$.
 :::solución
 $4\cdot4=16$.
 :::
-### Leer la diagonal
+### Diagonal de X'X
 Una columna de $X$ vale 1 si la persona es mujer y 0 si no. Hay 480 mujeres entre 900 personas. ¿Qué número aparece en su lugar de la diagonal de $X'X$?
 :::respuesta 480
 Correcto. Uno al cuadrado sigue siendo uno.

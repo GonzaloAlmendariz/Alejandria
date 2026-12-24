@@ -16,10 +16,10 @@ Si la muestra se elige por manzanas o por aulas, los vecinos se parecen y cada e
 :::
 
 ## Grupo más pequeño del informe
-El margen anterior es para el total. Si el informe da un dato por región, cada región necesita su propio margen, y ese requisito suele decidir el tamaño. Revisa [[publicable|cuándo un dato se publica]].
+El margen anterior es para el total. Si el informe da un dato por región, cada región necesita su propio margen, y ese requisito suele decidir el tamaño. Revisa [[publicable|criterios para publicar un dato]].
 
 ## Falta de respuesta
-Si se espera que responda el 65 %, hay que visitar 860 viviendas para obtener 559 respuestas. Eso repone la cantidad y no corrige las diferencias entre quienes responden y quienes no. Ese problema está en [[no-responde|cuándo sesga no contestar]].
+Si se espera que responda el 65 %, hay que visitar 860 viviendas para obtener 559 respuestas. Eso repone la cantidad y no corrige las diferencias entre quienes responden y quienes no. Ese problema está en [[no-responde|sesgo por falta de respuesta]].
 
 ## Texto para la propuesta
 El texto usa los números de las calculadoras. Si el presupuesto se reduce, escribe las entrevistas posibles en la segunda y el margen se vuelve a calcular.

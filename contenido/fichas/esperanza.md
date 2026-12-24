@@ -45,7 +45,7 @@ $$E(X)=\n{1}{\sum_{x}}{\n{2}{x\,}}{\n{3}{P(X=x)}}$$
 3 abajo | su peso: lo frecuente cuenta más
 lee | multiplica cada resultado por su probabilidad y suma.
 :::
-Si todos los resultados pesan igual, es el promedio de siempre.
+Si todos los resultados pesan igual, es el promedio simple.
 
 Un estimador es **insesgado** cuando su esperanza es justo lo que quieres saber. Si no, la diferencia es su **sesgo**:
 :::anota
@@ -65,19 +65,19 @@ $$\begin{aligned}E(\bar y)&=3\cdot\tfrac16+4\cdot\tfrac16+5\cdot\tfrac26\\&\quad
 
 ## Teorema
 Para dos variables aleatorias $X$ e $Y$ y dos constantes $a$ y $b$:
-### a. La esperanza es lineal
+### a. Linealidad
 :::anota
 $$E(\n{1}{aX+bY})=\n{2}{a}E(X)+bE(Y)$$
 1 abajo | dos cosas al azar, combinadas
 2 arriba | un número fijo: sale tal cual
 :::
-### b. Una indicadora
+### b. Esperanza de una indicadora
 :::anota
 $$\n{1}{E(Z)}=\n{2}{P(Z=1)}$$
 1 arriba | el promedio de unos y ceros
 2 abajo | la parte de unos
 :::
-### c. La media de una muestra aleatoria simple
+### c. Media de una muestra aleatoria simple
 :::anota
 $$\n{1}{E(\bar y)}=\n{2}{\bar y_{\mathcal U}}$$
 1 arriba | el promedio de todas las muestras posibles
@@ -86,7 +86,7 @@ $$\n{1}{E(\bar y)}=\n{2}{\bar y_{\mathcal U}}$$
 
 ## Demostración
 La idea es volver al sorteo. Cada muestra posible $\mathcal S$ tiene una probabilidad $P(\mathcal S)$, y una vez que sale, $X$ e $Y$ toman valores concretos, $X(\mathcal S)$ e $Y(\mathcal S)$.
-### 1. Sumar sobre las muestras y no sobre los valores
+### 1. Suma sobre las muestras
 :::anota
 $$E(X)=\n{1}{\sum_{\mathcal S}}{\n{2}{X(\mathcal S)}}\,\n{3}{P(\mathcal S)}$$
 1 abajo | ahora recorre muestras, no resultados
@@ -100,7 +100,7 @@ Qué muestras existen y cuánto pesa cada una.
 :::casas
 A y D da 5, y B y C también. En la definición aparecen juntas como $5\cdot\tfrac26$; aquí, como $5\cdot\tfrac16+5\cdot\tfrac16$.
 :::
-### 2. Partir la suma
+### 2. Separación de la suma
 :::anota
 $$\begin{aligned}&E(aX+bY)\\[4pt]&\quad=\sum_{\mathcal S}\bigl[\n{1}{aX(\mathcal S)+bY(\mathcal S)}\bigr]P(\mathcal S)\\[16pt]&\quad=\n{2}{a\sum_{\mathcal S}X(\mathcal S)P(\mathcal S)}\\[4pt]&\qquad+b\sum_{\mathcal S}Y(\mathcal S)P(\mathcal S)\\[16pt]&\quad=a\n{3}{E(X)}+bE(Y)\end{aligned}$$
 1 derecha | lo que vale la combinación en esa muestra
@@ -115,7 +115,7 @@ Una constante sale de la suma y una suma de sumas se puede partir.
 Sean $X=Z_A$ e $Y=Z_B$. Su suma vale 2 en una pareja, 1 en cuatro y 0 en una:
 $$\tfrac16(2+4+0)=1=\tfrac12+\tfrac12$$
 :::
-### 3. Una variable que vale 0 o 1
+### 3. Variable que vale 0 o 1
 :::anota
 $$E(Z)=\n{1}{1\cdot P(Z=1)}+\n{2}{0\cdot P(Z=0)}=P(Z=1)$$
 1 arriba | las veces que sale
@@ -125,7 +125,7 @@ $$E(Z)=\n{1}{1\cdot P(Z=1)}+\n{2}{0\cdot P(Z=0)}=P(Z=1)$$
 :::casas
 La casa A está en 3 de las 6 parejas: $E(Z_A)=\tfrac36$.
 :::
-### 4. El promedio de la muestra
+### 4. Promedio de la muestra
 Escribe $\bar y$ con las indicadoras. Cada $y_i$ es una constante, así que entra (a), y para $E(Z_i)$ entra (b):
 :::anota
 $$\begin{aligned}E(\bar y)&=E\Bigl(\n{1}{\frac1n\sum_{i=1}^{N}Z_iy_i}\Bigr)\\[16pt]&=\frac1n\sum_{i=1}^{N}y_i\,\n{2}{E(Z_i)}\\[16pt]&=\frac1n\sum_{i=1}^{N}y_i\cdot\n{3}{\frac nN}=\bar y_{\mathcal U}\end{aligned}$$
@@ -153,12 +153,12 @@ $$E(X)=\n{1}{300\cdot0.05}+\n{2}{50\cdot0.2}+\n{3}{0\cdot0.75}=\n{4}{25}$$
 4 abajo | soles por inscrito
 :::
 **El mismo resultado por otro camino.** Se reparten $10\cdot300+40\cdot50=5000$ soles entre 200 personas: 25 por persona. La esperanza es el promedio de la población de inscritos.
-:::nota Lo que no dice
+:::nota Límite de la esperanza
 Nadie recibe 25 soles. La esperanza no es el resultado más probable, que aquí es 0. Es el promedio de todos los resultados.
 :::
 
 ## Problemas
-### Un dado cargado
+### Dado cargado
 Un dado muestra el 6 con probabilidad 0.5 y cada uno de los otros números con 0.1. ¿Cuál es su esperanza?
 :::respuesta 4.5
 Correcto.
@@ -179,7 +179,7 @@ $$\n{1}{0.1}\,(1+2+3+4+5)+\n{2}{0.5\cdot6}=4.5$$
 2 arriba | el 6 pesa cinco veces más
 :::
 :::
-### Con dependencia y todo
+### Suma de tres indicadoras
 En una muestra aleatoria simple de 30 entre 120 personas, ¿cuál es la esperanza de $Z_1+Z_2+Z_3$?
 :::respuesta 0.75
 Correcto. No importó que las tres dependan entre sí.
@@ -196,7 +196,7 @@ Usa (a) con a = b = 1, y después (b).
 :::solución
 $3\cdot\tfrac{30}{120}=0.75$. La linealidad no pide independencia.
 :::
-### ¿Está sesgado?
+### Error de una muestra y sesgo
 Entrevistas a 100 hogares sorteados y su promedio sale 3 soles por encima del de la ciudad. ¿Qué puedes decir del método?
 :::opciones
 - Nada todavía: el sesgo se mide sobre todas las muestras posibles :: Correcto. Una muestra puede fallar aunque el método sea insesgado.
@@ -209,7 +209,7 @@ Entrevistas a 100 hogares sorteados y su promedio sale 3 soles por encima del de
 :::solución
 Con una sola muestra no se puede juzgar el sesgo. Se demuestra con la teoría, como en el paso 4, o se revisa repitiendo muchas veces.
 :::
-### Pesos que suman uno
+### Promedio con pesos distintos
 Un colega propone estimar la media con $\hat m=\sum_{i=1}^{n}c_iY_i$, donde las $Y_i$ son los $n$ datos en el orden en que salieron, cada uno con $E(Y_i)=\bar y_{\mathcal U}$. ¿Qué deben cumplir las constantes $c_i$ para que $\hat m$ sea insesgado? Demuéstralo.
 :::pista
 Aplica la linealidad y exige que el resultado sea $\bar y_{\mathcal U}$ sea cual sea ese número.
@@ -218,12 +218,12 @@ Aplica la linealidad y exige que el resultado sea $\bar y_{\mathcal U}$ sea cual
 :::anota
 $$E(\n{1}{\hat m})=\n{3}{\sum_{i=1}^{n}c_i}\n{2}{E(Y_i)}=\bar y_{\mathcal U}\sum_{i=1}^{n}c_i$$
 1 arriba | el sombrero: calculado con tus datos
-2 abajo | cada dato apunta al promedio real
+2 abajo | la esperanza de cada dato es el promedio real
 3 arriba | tiene que valer 1
 :::
 Es igual a $\bar y_{\mathcal U}$ para cualquier población solo si $\sum c_i=1$. La media usa $c_i=1/n$, pero no es la única. Quedarse con el primer dato, $c_1=1$, también es insesgado. Lo que distingue a la media es que varía menos.
 :::
-### El producto no se parte
+### Esperanza de un producto
 Encuentra en las cuatro casas un ejemplo de que $E(XY)$ puede ser distinto de $E(X)E(Y)$.
 :::pista
 Prueba con las indicadoras de dos casas.

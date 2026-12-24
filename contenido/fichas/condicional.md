@@ -48,7 +48,7 @@ Al saber que pasó $B$, los demás resultados dejan de contar. $B$ es ahora el t
 
 Solo se necesita una condición: $P(B)>0$. No hace falta que $B$ ocurra antes que $A$, ni que lo cause.
 
-**Un hábito que evita casi todos los errores:** empieza la frase por el denominador. "De los hogares del distrito 1, el 70 % gasta poco." Si no puedes empezarla con "de los", todavía no sabes qué porcentaje es.
+**Para evitar la confusión,** empieza la frase por el denominador: "De los hogares del distrito 1, el 70 % gasta poco."
 :::casas
 La casa A está en 3 parejas: AB, AC y AD. D está en una de ellas.
 $$P(D\mid A)=\tfrac13$$
@@ -69,8 +69,8 @@ $$P(A)=\n{1}{\sum_{k}}{\n{2}{P(B_k)}}\,\n{3}{P(A\mid B_k)}$$
 2 arriba | el tamaño del grupo
 3 abajo | qué parte de ese grupo cumple $A$
 :::
-Los $B_k$ no se pisan y entre todos cubren todo.
-### c. Bayes
+Los $B_k$ no se superponen y entre todos cubren todos los casos.
+### c. Teorema de Bayes
 :::anota
 $$P(B\mid A)=\frac{{\n{1}{P(A\mid B)\,P(B)}}}{\n{2}{P(A)}}$$
 1 arriba | los que cumplen las dos cosas
@@ -78,7 +78,7 @@ $$P(B\mid A)=\frac{{\n{1}{P(A\mid B)\,P(B)}}}{\n{2}{P(A)}}$$
 :::
 
 ## Demostración
-### 1. Despejar
+### 1. Despeje de la definición
 Multiplica la definición por $P(B)$. **Queda probado (a).** Con el distrito 1:
 :::anota
 $$\n{1}{\frac{225}{900}}\cdot\n{2}{\frac{158}{225}}=\n{3}{\frac{158}{900}}$$
@@ -90,7 +90,7 @@ $$\n{1}{\frac{225}{900}}\cdot\n{2}{\frac{158}{225}}=\n{3}{\frac{158}{900}}$$
 $$P(A\text{ y }D)=\tfrac12\cdot\tfrac13=\tfrac16$$
 Es una de las seis parejas.
 :::
-### 2. Partir por grupos
+### 2. División por grupos
 Cada resultado de $A$ está en uno y solo uno de los grupos $B_k$. Entonces las partes $A\cap B_k$ no se repiten y suman $A$:
 :::anota
 $$P(A)=\sum_k\n{1}{P(A\cap B_k)}=\sum_k\n{2}{P(B_k)\,P(A\mid B_k)}$$
@@ -99,13 +99,13 @@ $$P(A)=\sum_k\n{1}{P(A\cap B_k)}=\sum_k\n{2}{P(B_k)\,P(A\mid B_k)}$$
 :::
 **Queda probado (b).**
 :::usa sumatorias
-Una suma se puede partir en grupos que no se pisen.
+Una suma se puede separar en grupos que no se superpongan.
 :::
 :::casas
 Los dos grupos son "sale A" y "no sale A":
 $$P(D)=\tfrac12\cdot\tfrac13+\tfrac12\cdot\tfrac23=\tfrac12$$
 :::
-### 3. La misma casilla, contada desde dos lados
+### 3. Dos formas de la misma casilla
 $A\cap B$ y $B\cap A$ son lo mismo. Aplica (a) en los dos sentidos:
 :::anota
 $$\n{1}{P(A)\,P(B\mid A)}=\n{2}{P(A\cap B)}=\n{3}{P(B)\,P(A\mid B)}$$
@@ -113,12 +113,12 @@ $$\n{1}{P(A)\,P(B\mid A)}=\n{2}{P(A\cap B)}=\n{3}{P(B)\,P(A\mid B)}$$
 2 abajo | la misma casilla
 3 arriba | empezando por $B$
 :::
-Divide entre $P(A)$. **Queda probado (c).** Bayes no agrega nada nuevo a la tabla: es la misma casilla dividida entre el otro total.
+Divide entre $P(A)$. **Queda probado (c).** En la tabla, Bayes es la misma casilla dividida entre el otro total.
 :::casas
 $$P(A\mid D)=\frac{\tfrac13\cdot\tfrac12}{\tfrac12}=\tfrac13$$
 :::
 
-## Figura alerta | Mil encuestas y una alerta
+## Figura alerta | Composición de las encuestas marcadas
 Son mil encuestas inventadas. Una alerta automática marca las sospechosas. Mueve los tres mandos y mira de qué están hechas las marcadas.
 
 ## Un ejemplo resuelto
@@ -144,12 +144,12 @@ $$\frac{{\n{1}{0.9\cdot0.04}}}{0.9\cdot0.04+\n{2}{0.1\cdot0.96}}=\frac{0.036}{0.
 1 arriba | malas que la alerta detecta
 2 abajo | buenas que marca por error
 :::
-:::nota Cómo usarlo
+:::nota Uso del resultado
 La sospecha subió de 4 % a 27 %. Alcanza para volver a llamar. No alcanza para anular la encuesta ni para acusar al encuestador: casi tres de cada cuatro marcadas están bien.
 :::
 
 ## Problemas
-### Del otro lado
+### Porcentaje con el otro denominador
 En La Ciudad, 262 hogares gastan menos de 16 soles: 158 viven en el distrito 1, 98 en el 2 y 6 en el 3. Cada distrito tiene 225 hogares. De los que gastan poco, ¿qué porcentaje vive en el distrito 2?
 :::respuesta 37.4 0.2
 Correcto: 98 de 262.
@@ -170,7 +170,7 @@ $$\frac{\n{1}{98}}{\n{2}{262}}\approx0.374$$
 2 abajo | todos los que gastan poco
 :::
 :::
-### Quién contestó
+### Jóvenes entre quienes contestan
 Los jóvenes son el 40 % de la población. Contesta el 20 % de los jóvenes y el 50 % de los demás. De las respuestas que recibes, ¿qué porcentaje es de jóvenes?
 :::respuesta 21.05 0.4
 Correcto. Son el 40 % de la población y apenas el 21 % de tus datos. Por eso se pondera.
@@ -195,10 +195,10 @@ $$\frac{\n{1}{8}}{\n{2}{8+30}}\approx0.21$$
 2 abajo | más la mitad de los otros 60
 :::
 :::
-### Una segunda alerta
+### Segunda alerta
 Vuelve a las mil encuestas del ejemplo. Una segunda revisión tiene las mismas tasas y, dentro de las malas y dentro de las buenas, no depende de la primera. También marca la encuesta. ¿Cuál es ahora la probabilidad de que sea mala, en porcentaje?
 :::respuesta 77.1 0.4
-Correcto. Pero solo si de verdad no dependen: si las dos miran la duración, la segunda casi repite a la primera.
+Correcto, siempre que no dependan una de la otra. Si las dos miran la duración, la segunda casi repite a la primera.
 :::
 :::si 27.3
 Esa es la de una sola alerta. Vuelve a aplicar las tasas a las 132 marcadas.
@@ -212,7 +212,7 @@ De las 36 malas y las 96 buenas ya marcadas, ¿cuántas marca la segunda?
 :::solución
 $36\cdot0.9=32.4$ malas y $96\cdot0.1=9.6$ buenas. $32.4/42\approx77$ %.
 :::
-### ¿Cuándo da lo mismo?
+### Condicionales iguales
 Sean $P(A)$ y $P(B)$ mayores que cero. Demuestra que $P(A\mid B)=P(B\mid A)$ solo si $P(A)=P(B)$ o si $A$ y $B$ nunca ocurren juntos.
 :::pista
 Escribe las dos con la definición y réstalas.
@@ -225,7 +225,7 @@ $$P(A\mid B)-P(B\mid A)=\n{1}{P(A\cap B)}\Bigl[\n{2}{\frac1{P(B)}-\frac1{P(A)}}\
 :::
 Un producto es cero solo si uno de sus factores lo es: o $P(A\cap B)=0$, o $P(A)=P(B)$.
 :::
-### Condicional sobre condicional
+### Producto de tres condicionales
 Demuestra que $P(A\cap B\cap C)=P(C)\,P(B\mid C)\,P(A\mid B\cap C)$ y úsalo para hallar la probabilidad de que una muestra de tres, sacada de $N$ unidades, esté formada por tres unidades dadas.
 :::pista
 Aplica (a) dos veces. Después piensa en las extracciones una por una.

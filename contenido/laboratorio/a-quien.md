@@ -17,7 +17,7 @@ Elige cómo repartirlo. El resultado es el promedio de los que entraron menos el
 ## Después
 La diferencia observada es el efecto más la diferencia que ya había. El programa dirigido a los pobres parece perjudicial. El que llegó a los acomodados parece un éxito. En los dos el efecto fue de 3 soles.
 
-Entrevistar a más hogares no lo corrige: aquí se midieron los 900. Lo corrige el sorteo, que hace que la diferencia de partida sea cero en promedio, aunque en un sorteo concreto los grupos no sean iguales. Está en [[sesgo-seleccion|sesgo de selección]] y en [[sorteo|por qué funciona el sorteo]].
+Entrevistar a más hogares no lo corrige: aquí se midieron los 900. Lo corrige el sorteo, que hace que la diferencia de partida sea cero en promedio, aunque en un sorteo concreto los grupos no sean iguales. Está en [[sesgo-seleccion|sesgo de selección]] y en [[sorteo|asignación por sorteo]].
 
 Sortear manzanas también es justo, pero cuesta más de cuatro veces en precisión, porque los vecinos se parecen.
 

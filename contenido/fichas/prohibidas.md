@@ -3,7 +3,7 @@ en: staggered adoption, forbidden comparisons, two-way fixed effects bias
 simbolos: [TWFE, "ATT(g,t)"]
 alias: [entrada escalonada, adopción escalonada, staggered, comparaciones prohibidas, forbidden comparisons, goodman bacon, callaway sant'anna, sun abraham, pesos negativos, twfe, implementación por etapas, borusyak]
 preguntas: ["El programa llegó en años distintos, ¿puedo usar efectos fijos?", "¿Por qué la regresión da cero si todos los efectos son positivos?"]
-respuesta: "Quien ya recibió el programa no sirve para saber qué le habría pasado a quien recién lo recibe. La regresión habitual los compara igual."
+respuesta: "Quien ya recibió el programa no sirve para saber qué le habría pasado a quien recién lo recibe. La regresión habitual hace esa comparación de todos modos."
 formula: |
   $$\hat\beta=\tfrac12\,\n{1}{\text{permitida}}+\tfrac12\,\n{2}{\text{prohibida}}$$
   1 arriba | contra quien todavía no recibe
@@ -55,24 +55,24 @@ Se supone que las tendencias sin programa son paralelas y que nadie se anticipa.
 - **Comparación prohibida:** la tardía, del año 2 al 3, contra la temprana, que ya recibió.
 
 ## Teorema
-### a. Lo que hace la regresión
+### a. Descomposición de la regresión
 :::anota
 $$\begin{aligned}\hat\beta&=\tfrac12\n{1}{\bigl[(E_2-E_1)-(L_2-L_1)\bigr]}\\[4pt]&\quad+\tfrac12\n{2}{\bigl[(L_3-L_2)-(E_3-E_2)\bigr]}\end{aligned}$$
 1 arriba | permitida: la tardía todavía no recibe
 2 abajo | prohibida: la temprana ya recibió
 :::
-### b. Lo que estima
+### b. Valor que estima
 La permitida da $a$. La prohibida da $c-(b-a)$. Entonces
 :::anota
 $$\hat\beta=\n{1}{a}+\n{2}{\frac{c-b}2}$$
 1 arriba | el efecto del primer año
 2 abajo | si $b$ creció mucho, esto resta
 :::
-### c. Cuándo acierta
+### c. Caso sin sesgo
 Si el efecto no cambia con el tiempo ni entre grupos, $a=b=c$, y $\hat\beta$ es ese efecto.
 
 ## Demostración
-### 1. Lo que sobra de $D$
+### 1. Residuo de $D$
 Por la ficha de residuos, $\hat\beta=\sum\tilde Dy/\sum\tilde D^2$, donde $\tilde D$ es $D$ sin lo que explican el grupo y el año. Con una tabla completa, eso es
 :::anota
 $$\tilde D_{gt}=\n{1}{D_{gt}}-\n{2}{\bar D_g}-\n{3}{\bar D_t}+\n{4}{\bar D}$$
@@ -86,11 +86,11 @@ Las filas de $D$ son $0,1,1$ y $0,0,1$. Sus promedios son $\tfrac23$ y $\tfrac13
 $$\begin{aligned}\text{temprana:}\;&-\tfrac16,\;\tfrac13,\;\n{1}{-\tfrac16}\\[6pt]\text{tardía:}\;&\tfrac16,\;-\tfrac13,\;\tfrac16\end{aligned}$$
 1 derecha | año 3: tiene programa y pesa en contra
 :::
-Mientras mejor le va a la temprana en el año 3, más baja $\hat\beta$.
+Mientras más alto es el resultado de la temprana en el año 3, más baja $\hat\beta$.
 :::usa residuos
 Controlar es usar solo lo que sobra de la variable.
 :::
-### 2. Hacer la cuenta
+### 2. Cálculo del coeficiente
 $\sum\tilde D^2=4\cdot\tfrac1{36}+2\cdot\tfrac19=\tfrac13$. Multiplica por 3:
 :::anota
 $$\hat\beta=\tfrac12\bigl(-E_1+\n{1}{2E_2}-E_3+L_1-\n{1}{2L_2}+L_3\bigr)$$
@@ -100,7 +100,7 @@ $$\hat\beta=\tfrac12\bigl(-E_1+\n{1}{2E_2}-E_3+L_1-\n{1}{2L_2}+L_3\bigr)$$
 :::cuenta Con la tabla
 $\tfrac12(-10+26-18+10-22+14)=0$.
 :::
-### 3. Qué ve cada comparación
+### 3. Valor de cada comparación
 Llama $s_2,s_3$ a los cambios sin programa, iguales en las dos.
 - Permitida: $(s_2+a)-s_2=a$.
 - Prohibida: el efecto de la temprana pasa de $a$ a $b$, y ese cambio también se resta.
@@ -117,7 +117,7 @@ Cada corchete es una doble resta.
 :::
 
 ## Un ejemplo resuelto
-**Cómo se arregla.** Compara a cada grupo solo con quienes **todavía no** reciben o **nunca** recibieron, y calcula un efecto por grupo y año: $\text{ATT}(g,t)$. Agrega una manzana que nunca recibe, con 10, 11 y 12.
+**Solución.** Compara a cada grupo solo con quienes **todavía no** reciben o **nunca** recibieron, y calcula un efecto por grupo y año: $\text{ATT}(g,t)$. Agrega una manzana que nunca recibe, con 10, 11 y 12.
 
 | Efecto | Cuenta | Da |
 |---|---|---|
@@ -134,14 +134,14 @@ $$\n{1}{(18-10)}-\n{2}{(12-10)}=6$$
 
 El promedio es 3.33. La regresión habitual, con esas mismas tres manzanas, da 2.
 
-Después **eliges cómo promediar**: por año desde el programa, por grupo, por población. Es una decisión tuya y se puede explicar. La regresión la tomaba por ti, y con pesos negativos.
+Después **eliges cómo promediar**: por año desde el programa, por grupo, por población. Es una decisión tuya y se puede explicar. La regresión la toma sin avisar, y puede usar pesos negativos.
 
-:::nota Por qué importa en el Perú
+:::nota Un caso peruano
 Los programas rara vez empiezan el mismo día. Juntos entró a 70 distritos en 2005, a 251 más en 2006 y a 317 más en 2007.
 :::
 
 ## Problemas
-### La prohibida
+### Resultado con efecto creciente
 Los efectos de la temprana son 1 y luego 4. El de la tardía, 3. ¿Cuánto da la regresión habitual?
 :::respuesta 0.5
 Correcto. Los tres efectos son de 1 o más.
@@ -163,10 +163,10 @@ $$\n{1}{1}+\frac{\n{2}{3}-\n{3}{4}}{2}=0.5$$
 3 arriba | la temprana, segundo año
 :::
 :::
-### Hacerla negativa
+### Efecto que vuelve negativa la regresión
 La temprana tiene efecto 2 en su primer año y la tardía también. ¿Qué efecto debe tener la temprana en su segundo año para que la regresión dé −2?
 :::respuesta 10
-Correcto. Mientras más útil el programa, peor se ve.
+Correcto. Mientras más crece el efecto, más baja el coeficiente.
 :::
 :::si 6
 Con 6 da cero.
@@ -177,7 +177,7 @@ Despeja $b$ en $-2=2+\tfrac{2-b}2$.
 :::solución
 $-8=2-b$, $b=10$.
 :::
-### Hasta cuándo
+### Último año con comparación
 Todos los distritos terminan recibiendo el programa, y los últimos entran en 2010. ¿Hasta qué año puedes estimar efectos sin comparaciones prohibidas?
 :::respuesta 2009 0.4
 Correcto. Desde 2010 no queda nadie sin programa.
@@ -191,11 +191,11 @@ Ese año los últimos ya tienen programa.
 :::solución
 Para comparar hace falta un distrito que todavía no recibe el programa. Los últimos entran en 2010, así que el último año con comparación es 2009.
 :::
-### ¿Se arregla el supuesto?
+### Supuesto que ya no hace falta
 Usas un método nuevo que evita las comparaciones prohibidas. ¿Qué supuesto ya no necesitas?
 :::opciones
 - Que el efecto sea igual para todos y en todo momento :: Correcto. Las tendencias paralelas y la falta de anticipación siguen haciendo falta.
-- Tendencias paralelas :: Sigue siendo el corazón de la comparación.
+- Tendencias paralelas :: La comparación sigue dependiendo de ese supuesto.
 - Que no haya derrames :: Ningún método lo resuelve solo.
 :::
 :::pista
@@ -204,13 +204,13 @@ Usas un método nuevo que evita las comparaciones prohibidas. ¿Qué supuesto ya
 :::solución
 La primera.
 :::
-### El efecto se apaga
-El efecto de la temprana baja de $a$ a $b<a$, y la tardía repite el primer año, $c=a$. ¿La regresión habitual exagera o se queda corta frente al promedio de los tres?
+### Efecto que disminuye
+El efecto de la temprana baja de $a$ a $b<a$, y la tardía repite el primer año, $c=a$. ¿La regresión habitual da más o menos que el promedio de los tres?
 :::pista
 Compara $a+\tfrac{a-b}2$ con $\tfrac{2a+b}3$.
 :::
 :::solución
-$\tfrac{3a-b}2-\tfrac{2a+b}3=\tfrac{5(a-b)}6>0$. Exagera. La prohibida atribuye a la tardía lo que en realidad es el efecto de la temprana al apagarse.
+$\tfrac{3a-b}2-\tfrac{2a+b}3=\tfrac{5(a-b)}6>0$. Da más. La prohibida atribuye a la tardía lo que en realidad es la caída del efecto en la temprana.
 :::
 
 ## Cuándo no vale
@@ -243,6 +243,6 @@ aggte(m, type = "dynamic")
 
 ## Explícalo sin mirar
 1. La tabla de seis números y las dos comparaciones.
-1. Por qué un efecto que crece empuja el resultado hacia abajo.
-1. Qué arreglan los métodos nuevos y qué no.
+1. Por qué un efecto que crece baja el resultado.
+1. Qué corrigen los métodos nuevos y qué no.
 1. Un programa peruano que haya entrado por etapas y a quién usarías para comparar.

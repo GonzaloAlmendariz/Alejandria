@@ -53,29 +53,29 @@ lee | suma las distancias al promedio, cada una al cuadrado, y repártelas entre
 
 Para una variable aleatoria $X$, la varianza es la esperanza de su distancia al centro, al cuadrado:
 $$V(X)=E\bigl[(X-E(X))^2\bigr]$$
-La $E$ hace aquí el trabajo de $\sum$ y de la división juntas: promedia todo lo que puede salir. Se eleva al cuadrado por dos razones. Las distancias sin cuadrado se cancelan siempre. Y el cuadrado hace que las varianzas se puedan sumar, algo que las distancias en valor absoluto no permiten.
+La $E$ hace aquí el trabajo de $\sum$ y de la división juntas: promedia todo lo que puede salir. Se eleva al cuadrado por dos razones. Las distancias sin cuadrado se cancelan siempre. Además, el cuadrado hace que las varianzas se puedan sumar, algo que las distancias en valor absoluto no permiten.
 
 Antes de usar una varianza, responde dos preguntas: **¿varianza de qué?** De hogares o de promedios. **¿Conocida o estimada?** Con mayúscula y sin sombrero, de la población; con minúscula o con sombrero, de tus datos.
-:::nota Una variable y una lista
-$S^2$ y $s^2$ se calculan sobre una lista de números. $V(X)$, sobre un azar. Se tocan en un punto: si sorteas una sola casa, $V(y)=\sigma^2$.
+:::nota Varianza de una lista y de una variable
+$S^2$ y $s^2$ se calculan sobre una lista de números. $V(X)$, sobre una variable aleatoria. Coinciden en un caso: si sorteas una sola casa, $V(y)=\sigma^2$.
 :::
 
 ## Teorema
 Para una variable aleatoria $X$ y constantes $a$ y $b$:
-### a. La forma corta
+### a. Forma corta
 :::anota
 $$V(X)=\n{1}{E(X^2)}-\n{2}{[E(X)]^2}$$
 1 arriba | primero elevas, después promedias
 2 abajo | primero promedias, después elevas
 :::
-### b. Escalar y mover
+### b. Cambio de escala y de posición
 :::anota
 $$V(\n{1}{a}X+\n{2}{b})=\n{3}{a^2}\,V(X)$$
 1 arriba | estirar todos los datos
 2 abajo | correrlos todos lo mismo: no cuenta
 3 arriba | lo que estiras sale al cuadrado
 :::
-### c. Una indicadora con $P(Z=1)=p$
+### c. Indicadora con $P(Z=1)=p$
 :::anota
 $$V(Z)=\n{1}{p}\,\n{2}{(1-p)}$$
 1 arriba | parte de unos
@@ -84,7 +84,7 @@ $$V(Z)=\n{1}{p}\,\n{2}{(1-p)}$$
 
 ## Demostración
 Llama $\mu$ a $E(X)$ para escribir menos. Es una constante.
-### 1. Abrir el cuadrado
+### 1. Desarrollo del cuadrado
 
 :::anota
 $$\begin{aligned}V(X)&=E\bigl[\n{1}{X^2-2\mu X+\mu^2}\bigr]\\[16pt]&=E(X^2)-2\mu\,\n{2}{E(X)}+\mu^2\\[16pt]&=E(X^2)\n{3}{-2\mu^2+\mu^2}\\[16pt]&=E(X^2)-\mu^2\end{aligned}$$
@@ -101,7 +101,7 @@ La esperanza de una suma es la suma de las esperanzas, y la de una constante es 
 Con $X=\bar y$ y los valores 3, 4, 5, 5, 6, 7:
 $$\tfrac{160}6-25=\tfrac53$$
 :::
-### 2. Escalar y mover
+### 2. Cambio de escala y de posición
 El centro de $aX+b$ es $a\mu+b$. Al restar, la $b$ desaparece:
 
 :::anota
@@ -118,7 +118,7 @@ Una constante sale de la esperanza.
 :::casas
 Si cada casa gasta el doble más 3 soles, la varianza pasa de $\tfrac{20}3$ a $\tfrac{80}3$.
 :::
-### 3. Una variable de ceros y unos
+### 3. Variable de ceros y unos
 Como $0^2=0$ y $1^2=1$, $Z^2=Z$. Entonces $E(Z^2)=E(Z)=p$, y por (a):
 
 :::anota
@@ -178,12 +178,12 @@ $$\widehat V(\bar y)=\frac{\n{1}{14.5}}{\n{2}{5}}=2.9\qquad \n{3}{\operatorname{
 :::
 
 Los trabajadores se diferencian en unos 3.81 cientos de soles. El promedio de cinco, en unos 1.70.
-:::nota Las que no puedes calcular
+:::nota Varianzas desconocidas
 $S^2$ y $V(\bar y)$ existen, pero hacen falta los sueldos de toda la empresa.
 :::
 
 ## Problemas
-### De soles a dólares
+### Varianza en dólares
 Los gastos de una muestra tienen varianza 36 en soles al cuadrado. Los pasas a dólares dividiendo entre 4. ¿Cuál es la nueva varianza?
 :::respuesta 2.25
 Correcto: 36/16.
@@ -206,7 +206,7 @@ $$\n{1}{\bigl(\tfrac14\bigr)^2}\cdot\n{2}{36}=2.25$$
 
 La desviación estándar pasa de 6 soles a 1.5 dólares.
 :::
-### Sin las distancias
+### Varianza a partir de dos sumas
 Un cuadro publica que en 50 hogares la suma de gastos es 1000 y la suma de sus cuadrados es 24 900. Calcula $s^2$.
 :::respuesta 100
 Correcto.
@@ -223,10 +223,10 @@ $\sum(y_i-\bar y)^2=\sum y_i^2-n\bar y^2$.
 :::solución
 $\bar y=20$. La suma de cuadrados de las distancias es $24\,900-50\cdot400=4900$, y $s^2=4900/49=100$.
 :::
-### ¿De qué habla?
+### Desviación estándar en un informe
 Un informe dice: "El ingreso promedio es 1850 soles (desviación estándar 920, n = 400)". Un lector concluye que el promedio puede estar mal por unos 920 soles. ¿Qué le dirías?
 :::opciones
-- 920 es la diferencia entre personas; el error del promedio es unas 20 veces menor :: Correcto. 920/√400 = 46 soles.
+- 920 es la diferencia entre personas, y el error del promedio es unas 20 veces menor :: Correcto. 920/√400 = 46 soles.
 - Tiene razón, y por eso la encuesta no sirve :: Confunde a las personas con el promedio de 400 personas.
 - El error es 920/400 = 2.3 soles :: Se divide entre la raíz de n, no entre n.
 :::
@@ -236,7 +236,7 @@ Un informe dice: "El ingreso promedio es 1850 soles (desviación estándar 920, 
 :::solución
 920 es $s$. El error estándar es $920/\sqrt{400}=46$ soles.
 :::
-### La mejor constante
+### Constante que minimiza el error
 Demuestra que $E[(X-c)^2]$ es mínima cuando $c=E(X)$, sin derivar.
 :::pista
 Suma y resta $\mu$ dentro del paréntesis: $X-c=(X-\mu)+(\mu-c)$.
@@ -245,7 +245,7 @@ Suma y resta $\mu$ dentro del paréntesis: $X-c=(X-\mu)+(\mu-c)$.
 $$\begin{aligned}E\bigl[(X-c)^2\bigr]&=E\bigl[(X-\mu)^2\bigr]\\[4pt]&\quad+2(\mu-c)E(X-\mu)+(\mu-c)^2\\[6pt]&=V(X)+(\mu-c)^2\end{aligned}$$
 El término del medio es cero porque $E(X-\mu)=0$. Lo que queda es más chico cuando $c=\mu$, y ahí vale $V(X)$. La misma cuenta, con $c$ como estimador fijo, es el error cuadrático medio: varianza más sesgo al cuadrado.
 :::
-### La mitad es lo peor
+### Varianza máxima de una proporción
 Con $V(Z)=p(1-p)$, demuestra que ninguna proporción tiene varianza mayor que $\tfrac14$.
 :::pista
 Completa el cuadrado de $p-p^2$.
@@ -257,7 +257,7 @@ La igualdad se da en $p=\tfrac12$. Por eso las encuestas calculan su tamaño con
 
 ## Cuándo no vale
 - **La varianza resume mal una lista con pocos valores enormes.** Un solo ingreso altísimo puede multiplicarla. Mira también los cuartiles.
-- **Los libros no se ponen de acuerdo con las letras.** Algunos escriben $\sigma^2$ donde Lohr escribe $S^2$. Mira siempre si divide entre $N$ o entre $N-1$.
+- **La notación cambia de un libro a otro.** Algunos escriben $\sigma^2$ donde Lohr escribe $S^2$. Mira siempre si divide entre $N$ o entre $N-1$.
 - **Las varianzas no siempre se suman.** Si las dos cosas suben juntas, hay que contar también eso, la [[covarianza|covarianza]].
 
 :::anota

@@ -1,9 +1,9 @@
 ---
 en: population and sample
 simbolos: [N, n, "𝒰", "𝒮", "ȳ"]
-alias: [universo, marco muestral, unidad de observación, parámetro, estimador, muestra]
+alias: [universo, marco muestral, unidad de observación, parámetro, estimador, muestra, estadístico muestral, statistic, sampling frame, unidad de muestreo, sampling unit]
 preguntas: ["¿Qué diferencia hay entre parámetro y estimador?", "¿A quién representa mi encuesta?"]
-respuesta: La población es todo el grupo sobre el que quieres hablar. La muestra es la parte que de verdad observas.
+respuesta: La población es todo el grupo sobre el que quieres hablar. La muestra es la parte que observas.
 figura: poblacion-muestra
 confunde:
   - [sorteado, "La población y sus valores están quietos. Lo que cambia de un sorteo a otro es quién entra en la muestra."]
@@ -11,9 +11,9 @@ confunde:
 ## La idea
 Quieres saber cuánto gastan al día los hogares de una ciudad. La **población** son todos esos hogares, y su promedio es un número que existe aunque nadie lo haya calculado. A un número así, que describe a la población entera, se le llama **parámetro**.
 
-Entrevistar a todos casi nunca se puede. Eliges una **muestra**, calculas su promedio y lo usas para hablar del otro. La regla de cálculo, "suma y divide entre n", es un **estimador**. El número que te da con tus datos es una **estimación**.
+Entrevistar a todos casi nunca se puede. Eliges una **muestra**, calculas su promedio y lo usas para hablar del otro. La regla de cálculo, "suma y divide entre n", es un **estimador**, también llamado **estadístico muestral** (*sample statistic*). El número que te da con tus datos es una **estimación**.
 
-Entre las dos hay una lista de la que sorteas: el **marco**. Si el marco es un padrón viejo, los hogares nuevos no pueden salir. Tu muestra habla entonces del padrón, no de la ciudad.
+Entre las dos hay una lista de la que sorteas: el **marco muestral** (*sampling frame*). Cada elemento que se puede sortear es una **unidad de muestreo** (*sampling unit*). Si el marco es un padrón viejo, los hogares nuevos no pueden salir. Tu muestra habla entonces del padrón, no de la ciudad.
 
 ## Notación
 Casi todas las fórmulas de la app se escriben con estas piezas. Una letra puede llevar tres cosas pegadas:
@@ -30,7 +30,7 @@ $$\n{1}{\bar{\phantom{y}}}\mathllap{y}\,\n{2}{{}_{\mathcal U}}=5\qquad \n{3}{\ba
 - $\bar y$ | **La media de la muestra.** Es el estimador. | con $\{A,D\}$: $5$; con $\{A,B\}$: $3$
 
 ## Problemas
-### ¿Parámetro o estimación?
+### Porcentaje de estudiantes que trabaja
 Una universidad tiene 12 000 estudiantes. Encuestas a 300 sorteados y el 41 % dice que trabaja. ¿Qué es ese 41 %?
 :::opciones
 - Una estimación :: Correcto. Sale de los 300 y cambiaría con otra muestra.
@@ -43,7 +43,7 @@ Una universidad tiene 12 000 estudiantes. Encuestas a 300 sorteados y el 41 % di
 :::solución
 Es una estimación. El parámetro es la proporción entre los 12 000, y el estimador es la regla de cálculo.
 :::
-### El marco que falta
+### Encuesta con teléfonos fijos
 Sorteas 500 números de una lista de teléfonos fijos para saber cuánta gente de la ciudad usa internet. Todos contestan. ¿Cuál es el problema principal?
 :::opciones
 - La lista deja fuera a quien no tiene teléfono fijo :: Correcto. Esa gente no podía salir, por más grande que sea la muestra.
@@ -54,7 +54,7 @@ Sorteas 500 números de una lista de teléfonos fijos para saber cuánta gente d
 Compara dos grupos: a quién quieres describir y quién podía salir sorteado.
 :::
 :::solución
-La población son las personas de la ciudad y el marco solo cubre hogares con teléfono fijo. A eso se le llama falta de cobertura. El tamaño no lo arregla.
+La población son las personas de la ciudad y el marco solo cubre hogares con teléfono fijo. A eso se le llama falta de cobertura. Aumentar la muestra no lo corrige.
 :::
 
 ## Cuándo no vale

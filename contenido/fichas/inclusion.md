@@ -15,7 +15,7 @@ apuesta:
   o: ["No necesariamente", "Sí, eso la define", "Solo si salen más de 30"]
   x: "Falta saber qué grupos pueden salir juntos. Cuatro manzanas enteras también dan 1/9 a cada hogar, y son una muestra muy distinta."
 confunde:
-  - [peso-idea, "El peso es su inverso: si sales 1 de cada 9 veces, hablas por 9."]
+  - [peso-idea, "El peso es su inverso: si sales 1 de cada 9 veces, representas a 9."]
   - [sorteado, "El sorteo simple es un diseño entre muchos. Este concepto sirve para todos."]
 ---
 ## Notación
@@ -53,30 +53,30 @@ El diseño es **probabilístico** si:
 No se pide que sean iguales. Tampoco que la muestra sea una copia pequeña de la población.
 
 ## Teorema
-### a. Una casa
+### a. Media y varianza de una indicadora
 :::anota
 $$\n{1}{E(Z_i)}=\pi_i,\quad V(Z_i)=\n{2}{\pi_i}\,\n{3}{(1-\pi_i)}$$
 1 arriba | qué parte de los sorteos la incluye
 2 abajo | parte de veces que sale
 3 arriba | parte de veces que se queda fuera
 :::
-### b. Dos casas
+### b. Covarianza de dos indicadoras
 :::anota
 $$\operatorname{Cov}(Z_i,Z_j)=\n{1}{\pi_{ij}}-\n{2}{\pi_i\pi_j}$$
 1 arriba | qué tan seguido salen juntas
-2 abajo | qué tan seguido saldrían juntas sin tener nada que ver
+2 abajo | qué tan seguido saldrían juntas si fueran independientes
 :::
-### c. Suman el tamaño
+### c. Suma de las probabilidades
 :::anota
 $$\n{1}{\sum_{i=1}^N\pi_i}=\n{2}{E(\text{tamaño de la muestra})}$$
 1 abajo | la probabilidad de cada casa, sumadas todas
 2 arriba | cuántas casas salen, en promedio
 :::
-### d. No definen el diseño
+### d. Diseños con las mismas probabilidades
 Dos diseños pueden tener las mismas $\pi_i$ y distintas $\pi_{ij}$. Entonces sus errores pueden ser distintos.
 
 ## Demostración
-### 1. Una variable que vale 0 o 1
+### 1. Variable que vale 0 o 1
 $Z_i$ vale 1 en las muestras que contienen a $i$ y 0 en las demás. Su promedio sobre todos los sorteos es la suma de las probabilidades de las primeras:
 :::anota
 $$E(Z_i)=\n{1}{\sum_{s\ni i}1\cdot p(s)}+\n{2}{\sum_{s\not\ni i}0\cdot p(s)}=\pi_i$$
@@ -97,7 +97,7 @@ El promedio de una variable de 0 y 1 es una probabilidad.
 :::cuenta En las cuatro casas
 A sale en dos de las cuatro muestras: $\pi_A=\tfrac24$. Su varianza es $\tfrac14$.
 :::
-### 2. El producto también es 0 o 1
+### 2. Producto de dos indicadoras
 $Z_iZ_j$ vale 1 solo cuando salen las dos. Por el mismo argumento, $E(Z_iZ_j)=\pi_{ij}$. Y la covarianza es el promedio del producto menos el producto de los promedios:
 :::anota
 $$\operatorname{Cov}(Z_i,Z_j)=\n{1}{E(Z_iZ_j)}-\n{2}{E(Z_i)E(Z_j)}=\pi_{ij}-\pi_i\pi_j$$
@@ -111,7 +111,7 @@ $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$.
 :::cuenta En las cuatro casas
 A y B: $0-\tfrac14=-\tfrac14$. Si sale una, la otra no. A y C: $\tfrac14-\tfrac14=0$. Son dos sorteos aparte.
 :::
-### 3. Contar a los que salieron
+### 3. Tamaño como suma de indicadoras
 Cada casa que salió aporta un 1, así que contar la muestra es sumar las $Z_i$:
 :::anota
 $$E\Bigl(\n{1}{\sum_iZ_i}\Bigr)=\sum_i\n{2}{E(Z_i)}=\sum_i\pi_i$$
@@ -122,16 +122,16 @@ $$E\Bigl(\n{1}{\sum_iZ_i}\Bigr)=\sum_i\n{2}{E(Z_i)}=\sum_i\pi_i$$
 :::cuenta En las cuatro casas
 $\tfrac12+\tfrac12+\tfrac12+\tfrac12=2$.
 :::
-### 4. Un ejemplo basta
+### 4. Ejemplo con dos diseños
 Para probar (d) alcanza con mostrar dos diseños. Con cualquier pareja posible, $\pi_i=\tfrac12$ y $\pi_{AB}=\tfrac16$. Con una casa de cada calle, $\pi_i=\tfrac12$ y $\pi_{AB}=0$. **Queda probado (d).**
 
-Si las casas gastan 2, 4, 6 y 8, el promedio se mueve distinto con cada uno:
+Si las casas gastan 2, 4, 6 y 8, la varianza del promedio es distinta con cada uno:
 :::anota
 $$V_{\text{cualquier pareja}}=\n{1}{\tfrac53}\qquad V_{\text{una por calle}}=\n{2}{\tfrac12}$$
 1 arriba | puede salir la pareja 2 y 4, o la 6 y 8
 2 abajo | esas parejas ya no pueden salir
 :::
-:::nota Dónde entra en el error
+:::nota Relación con el error estándar
 Al calcular la varianza de una suma aparecen las covarianzas de (b), y en ellas está $\pi_{ij}$. Por eso para estimar bastan las $\pi_i$, y para el error no.
 :::
 
@@ -155,13 +155,13 @@ $$\pi_{ij}=\n{1}{0.2}\cdot\n{2}{\frac{10}{25}}\cdot\n{3}{\frac{9}{24}}=0.03$$
 3 arriba | quedan 9 lugares para 24 compañeros
 :::
 
-Si fueran sorteos independientes sería $0.08^2=0.0064$. Los compañeros llegan juntos casi cinco veces más seguido.
+Si fueran sorteos independientes sería $0.08^2=0.0064$. Los compañeros salen juntos casi cinco veces más seguido.
 :::usa condicional
 La probabilidad de las dos etapas es la de la primera por la de la segunda, si ya salió el aula.
 :::
 
 ## Problemas
-### Lee la lista
+### Probabilidades a partir de la lista
 Tres muestras posibles: {A, D}, {B, D} y {C, D}, con probabilidades 0.5, 0.3 y 0.2. ¿Cuánto vale $\pi_B+\pi_D$?
 :::respuesta 1.3
 Correcto. Las probabilidades de inclusión no suman 1, sino el tamaño de la muestra.
@@ -178,7 +178,7 @@ Esa es solo la de B.
 :::solución
 $\pi_B=0.3$ y $\pi_D=0.5+0.3+0.2=1$.
 :::
-### Dos etapas
+### Vivienda en dos etapas
 Sorteas 30 manzanas de 600 y, en cada una, 8 viviendas. ¿Qué probabilidad tiene una vivienda de una manzana con 40?
 :::respuesta 0.01
 Correcto: 0.05 × 0.2.
@@ -199,12 +199,12 @@ $$\n{1}{\frac{30}{600}}\cdot\n{2}{\frac8{40}}=0.05\cdot0.2=0.01$$
 2 abajo | que salga ella dentro de su manzana
 :::
 :::
-### ¿Quién queda fuera?
+### Personas sin celular
 En una encuesta telefónica se sortean números de celular. ¿Qué pasa con quien no tiene celular?
 :::opciones
 - Su probabilidad es cero y ningún cálculo posterior lo recupera :: Correcto. Puedes suponer que se parece a los demás, pero eso ya no sale del diseño.
 - Tiene la misma probabilidad que los demás, porque el sorteo es al azar :: El azar solo actúa entre los números que están en la lista.
-- Se arregla dándole un peso más grande :: No hay a quién darle el peso: no puede aparecer en ninguna muestra.
+- Se corrige dándole un peso más grande :: No hay a quién darle el peso: no puede aparecer en ninguna muestra.
 :::
 :::pista
 ¿En cuántas de las muestras posibles aparece?
@@ -212,7 +212,7 @@ En una encuesta telefónica se sortean números de celular. ¿Qué pasa con quie
 :::solución
 En ninguna. $\pi_i=0$ y el diseño deja de ser probabilístico para la población completa.
 :::
-### Muestra simple
+### Probabilidad conjunta en una muestra simple
 En una muestra simple de 5 personas entre 20, ¿cuánto vale $\pi_{ij}$ para dos personas distintas?
 :::respuesta 0.0526 0.0006
 Correcto. Es un poco menos que 0.25 al cuadrado.
@@ -233,7 +233,7 @@ $$\n{1}{\frac5{20}}\cdot\n{2}{\frac4{19}}=\frac{20}{380}\approx0.0526$$
 2 abajo | la segunda: queda un lugar menos y una persona menos
 :::
 :::
-### El tamaño que cambia
+### Muestreo de Bernoulli
 Lanzas una moneda por cada una de las cuatro casas y entra si sale cara. Muestra que $\pi_i=\tfrac12$, que las indicadoras no tienen covarianza y que el tamaño de la muestra puede ir de 0 a 4.
 :::pista
 ¿Cuánto vale $\pi_{ij}$ si las monedas son independientes?
@@ -245,7 +245,7 @@ Cada casa entra con probabilidad $\tfrac12$. Dos entran juntas con $\tfrac12\cdo
 ## Cuándo no vale
 - **Con cuotas,** el encuestador elige a quién acercarse. No hay una probabilidad conocida, y ponerle una es un supuesto.
 - **Si la lista está incompleta,** quienes faltan tienen probabilidad cero.
-- **Si no todos responden,** la probabilidad de tener su dato es menor que $\pi_i$, y no la conoces. Se estima: [[no-responde|quién no responde]].
+- **Si no todos responden,** la probabilidad de tener su dato es menor que $\pi_i$, y no la conoces. Se estima: [[no-responde|sesgo por falta de respuesta]].
 
 :::anota
 $$P(\text{tener su dato})=\n{1}{\pi_i}\cdot\n{2}{P(\text{responde})}$$
@@ -276,4 +276,4 @@ sapply(1:4, function(i) mean(colSums(una == i))) # 0.5 0.5 0.5 0.5
 1. Qué es un diseño, sin usar la palabra "azar".
 1. Por qué las probabilidades de inclusión suman $n$ y no 1.
 1. Dos diseños con las mismas probabilidades y distinto error.
-1. Por qué una lista incompleta no se arregla con pesos.
+1. Por qué una lista incompleta no se corrige con pesos.

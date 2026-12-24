@@ -49,7 +49,7 @@ $$\frac{{\n{1}{\binom{N-2}{n-2}}}}{\binom Nn}=\n{2}{\frac nN}\cdot\n{3}{\frac{n-
 :::
 
 ## Problemas
-### Tres de seis
+### Muestras de 3 entre 6
 ¿Cuántas muestras de 3 casas hay en un pueblo de 6?
 :::respuesta 20
 Correcto.
@@ -70,7 +70,7 @@ $$\binom63=\frac{{\n{1}{6\cdot5\cdot4}}}{\n{2}{3\cdot2\cdot1}}=\frac{120}{6}=20$
 2 abajo | cada grupo de 3 aparece en 6 órdenes
 :::
 :::
-### Las dos juntas
+### Probabilidad de una pareja
 En ese pueblo de 6, sorteas 3. ¿Con qué probabilidad salen A y B a la vez?
 :::respuesta 0.2
 Correcto: 1/5.
@@ -87,8 +87,8 @@ Con A y B adentro, ¿cuántas casas faltan elegir y entre cuántas?
 :::solución
 Falta 1 entre las 4 restantes: 4 muestras de 20. Es $\tfrac{4}{20}=\tfrac15$, igual que $\tfrac36\cdot\tfrac25$.
 :::
-### Elegir a los que se quedan
-Demuestra que $\binom Nn=\binom N{N-n}$ sin hacer cuentas.
+### Simetría de las combinaciones
+Demuestra que $\binom Nn=\binom N{N-n}$ con un argumento, sin operar.
 :::pista
 Cada vez que eliges a quién visitar, ¿qué otra cosa estás eligiendo?
 :::

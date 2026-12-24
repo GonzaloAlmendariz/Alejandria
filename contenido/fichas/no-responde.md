@@ -6,14 +6,14 @@ preguntas: ["¿Cuándo sesga que la gente no conteste?", "¿Qué tasa de respues
 respuesta: "La falta de respuesta sesga cuando contestar está relacionado con lo que preguntas. Si no hay relación, solo pierdes casos."
 formula: |
   $$\text{sesgo}\approx\frac{\n{1}{\operatorname{Cov}(\varphi,y)}}{\n{2}{\bar\varphi}}$$
-  1 arriba | si contestar va de la mano con lo que preguntas
+  1 arriba | si contestar está relacionado con lo que preguntas
   2 abajo | qué parte de la gente contesta, en promedio
   lee | cuánto te equivocas, en promedio, por quedarte con quienes contestaron.
 figura: no-responde
 apuesta:
   p: "La encuesta A logra que conteste el 80 %. La B, el 30 %. ¿Cuál tiene más sesgo?"
   o: [No se puede saber solo con eso, La B, La A]
-  x: "Depende de cuánto se diferencian quienes contestan y quienes no. Una tasa alta pone un límite al daño, pero no lo mide."
+  x: "Depende de cuánto se diferencian quienes contestan y quienes no. Una tasa alta pone un límite al sesgo, pero no lo mide."
 confunde:
   - [peso, "El peso del diseño corrige las probabilidades que tú pusiste. Aquí quien decide es la persona."]
   - [sesgo-seleccion, "Es el mismo mecanismo: quién queda en tu tabla no es casualidad."]
@@ -23,7 +23,7 @@ Las cuatro casas gastan 2, 4, 6 y 8. Mientras más gastan, menos abren la puerta
 - $\varphi_i$ | **La probabilidad de que la persona $i$ conteste** si le toca. Se lee "fi". | $0.9,\,0.7,\,0.5,\,0.3$
 - $\bar\varphi$ | **La tasa de respuesta esperada.** | $0.6$
 - $\bar y_{\mathcal U}$ | **El promedio real,** de todos. | $5$
-- $\bar y_\varphi$ | **Hacia dónde va el promedio de quienes contestan.** | $4.17$
+- $\bar y_\varphi$ | **El valor al que se acerca el promedio de quienes contestan.** | $4.17$
 - $\operatorname{Cov}(\varphi,y)$ | **La covarianza en la población,** dividida entre $N$. | $-0.5$
 - $h,\;W_h$ | **Celda de ajuste,** un grupo que conoces, y su parte de la población. |
 :::boceto puertas 2 0.9 4 0.7 6 0.5 8 0.3
@@ -53,14 +53,14 @@ Se supone que:
 **Ajustar por celdas** es hacer que cada celda pese su parte real $W_h$, y no la que quedó entre quienes contestaron.
 
 ## Teorema
-### a. El sesgo es una covarianza
+### a. Sesgo como covarianza
 :::anota
 $$\n{1}{\bar y_\varphi-\bar y_{\mathcal U}}=\frac{\n{2}{\operatorname{Cov}(\varphi,y)}}{\n{3}{\bar\varphi}}$$
 1 abajo | lo que te sale menos lo real
 2 arriba | cero si contestar no tiene que ver
-3 abajo | si contestan pocos, el daño crece
+3 abajo | si contestan pocos, el sesgo crece
 :::
-### b. Si cada quien contesta siempre o nunca
+### b. Sesgo con dos grupos fijos
 :::anota
 $$\text{sesgo}=\n{1}{(1-\bar\varphi)}\,(\n{2}{\bar y_{\text{sí}}}-\n{3}{\bar y_{\text{no}}})$$
 1 abajo | la parte que no contesta
@@ -68,7 +68,7 @@ $$\text{sesgo}=\n{1}{(1-\bar\varphi)}\,(\n{2}{\bar y_{\text{sí}}}-\n{3}{\bar y_
 3 abajo | el que nunca ves
 :::
 Los promedios son los de quienes contestan y quienes no.
-### c. Lo que queda después de ajustar
+### c. Sesgo después de ajustar
 :::anota
 $$\text{sesgo}=\n{1}{\sum_hW_h}\,\frac{\n{2}{\operatorname{Cov}_h(\varphi,y)}}{\bar\varphi_h}$$
 1 abajo | cada celda, según su tamaño real
@@ -76,13 +76,13 @@ $$\text{sesgo}=\n{1}{\sum_hW_h}\,\frac{\n{2}{\operatorname{Cov}_h(\varphi,y)}}{\
 :::
 
 ## Demostración
-### 1. Dividir entre $N$
+### 1. División entre $N$
 :::anota
 $$\bar y_\varphi=\frac{\n{1}{\frac1N}\sum\varphi_iy_i}{\frac1N\sum\varphi_i}=\frac{\frac1N\sum\varphi_iy_i}{\n{2}{\bar\varphi}}$$
 1 arriba | lo mismo arriba y abajo: no cambia nada
 2 abajo | y lo de abajo ya es un promedio
 :::
-### 2. Reconocer la covarianza
+### 2. Aparición de la covarianza
 :::anota
 $$\frac1N\sum\varphi_iy_i=\n{1}{\bar\varphi\,\bar y_{\mathcal U}}+\n{2}{\operatorname{Cov}(\varphi,y)}$$
 1 abajo | lo que saldría si no tuvieran nada que ver
@@ -101,7 +101,7 @@ $$\frac{\n{1}{2.5}-\n{2}{0.6\cdot5}}{0.6}=\frac{-0.5}{0.6}=\n{3}{-0.83}$$
 3 abajo | dirías 4.17 y el gasto real es 5
 :::
 :::
-### 3. Dos clases de personas
+### 3. Quienes contestan y quienes no
 Si $\varphi_i$ es 1 o 0, solo ves $\bar y_{\text{sí}}$. Réstale el promedio de todos:
 :::anota
 $$\bar y_{\text{sí}}-\bigl[\n{1}{\bar\varphi\,\bar y_{\text{sí}}}+\n{2}{(1-\bar\varphi)\,\bar y_{\text{no}}}\bigr]=(1-\bar\varphi)(\bar y_{\text{sí}}-\bar y_{\text{no}})$$
@@ -112,7 +112,7 @@ $$\bar y_{\text{sí}}-\bigl[\n{1}{\bar\varphi\,\bar y_{\text{sí}}}+\n{2}{(1-\ba
 :::usa promedio-grupo
 El total es el promedio de los grupos con sus pesos.
 :::
-### 4. Celda por celda
+### 4. Sesgo por celda
 :::anota
 $$\sum_hW_h\,\n{1}{\bar y_{\varphi h}}-\sum_hW_h\,\n{2}{\bar y_{\mathcal Uh}}=\sum_hW_h(\n{3}{\bar y_{\varphi h}-\bar y_{\mathcal Uh}})$$
 1 arriba | adonde va tu promedio en la celda
@@ -120,7 +120,7 @@ $$\sum_hW_h\,\n{1}{\bar y_{\varphi h}}-\sum_hW_h\,\n{2}{\bar y_{\mathcal Uh}}=\s
 3 arriba | el sesgo de la celda: aplica (a)
 :::
 **Queda probado (c).**
-:::nota Cuándo desaparece
+:::nota Condición para que desaparezca
 Basta con que en cada celda todos tengan la misma $\varphi$, o la misma $y$. Por eso sirven las celdas que explican quién contesta **y** lo que preguntas.
 :::
 
@@ -145,12 +145,12 @@ $$\frac{0.0192}{0.64}=0.03$$
 
 **Ajustando por tipo de vivienda** vuelve a 42, si dentro de cada tipo contestar no depende de la opinión. Eso no se puede comprobar con tu propia encuesta.
 
-:::nota Más casos no ayudan
+:::nota Sesgo y tamaño de muestra
 El sesgo no tiene $n$. Con más encuestas, el intervalo se angosta alrededor de 45.
 :::
 
 ## Problemas
-### Las que sí contestaron
+### Sesgo de quedarse con quienes contestaron
 Contesta el 70 % de una muestra, y de ellos usa el servicio el 40 %. Una visita especial muestra que, entre quienes no contestaron, lo usa el 20 %. ¿De cuántos puntos es el sesgo de quedarse con los primeros?
 :::respuesta 6
 Correcto: 40 contra 34.
@@ -172,7 +172,7 @@ $$\n{1}{0.3}\cdot(\n{2}{40-20})=6$$
 :::
 El valor real es $0.7\cdot40+0.3\cdot20=34$.
 :::
-### El peor caso
+### Porcentaje mínimo posible
 Contesta el 80 % y el 50 % de ellos dice que sí. Sin suponer nada de los demás, ¿cuál es el porcentaje más bajo que podría tener toda la población?
 :::respuesta 40
 Correcto. El más alto es 60. Con los que faltan se puede mover 10 puntos hacia cada lado.
@@ -191,10 +191,10 @@ $$\n{1}{0.8\cdot50}+0.2\cdot\n{2}{0}=40$$
 :::
 Con un 100 en vez de ese 0 sale 60. Entre 40 y 60 no tuviste que suponer nada, y con más encuestas el rango no se achica.
 :::
-### ¿Qué celda elegirías?
+### Variables para las celdas de ajuste
 Encuesta sobre horas de trabajo. Contestan menos quienes pasan el día fuera. ¿Qué celdas de ajuste ayudan más?
 :::opciones
-- Situación laboral registrada en el censo :: Correcto. Va con contestar y con lo que preguntas.
+- Situación laboral registrada en el censo :: Correcto. Se relaciona con contestar y con lo que preguntas.
 - La inicial del apellido :: No tiene que ver con ninguna de las dos cosas.
 - El día en que se hizo la visita :: Puede explicar quién contesta, y no lo que trabaja la gente.
 :::
@@ -204,12 +204,12 @@ En (c), la covarianza dentro de la celda tiene que ser casi cero.
 :::solución
 La primera.
 :::
-### Reemplazar
+### Reemplazo por la casa de al lado
 Cuando nadie abre, el encuestador pasa a la casa de al lado hasta completar la cuota. ¿Qué se logra?
 :::opciones
 - Recuperar el tamaño de la muestra, con el mismo sesgo :: Correcto. Entran más personas de las que sí abren.
 - Quitar el sesgo, porque se llega a la muestra planeada :: La persona que falta sigue faltando.
-- Aumentar la tasa de respuesta :: Se ve mejor en el papel. La tasa se calcula con todos los sorteados al inicio.
+- Aumentar la tasa de respuesta :: La tasa se calcula con todos los sorteados al inicio, y no cambia.
 :::
 :::pista
 ¿Quién reemplaza a quien trabaja hasta tarde?
@@ -217,17 +217,17 @@ Cuando nadie abre, el encuestador pasa a la casa de al lado hasta completar la c
 :::solución
 La primera. Si el reemplazo también estaba en casa, se parece más a quienes contestan que al ausente.
 :::
-### ¿Puede empeorar?
+### Ajuste que aumenta el sesgo
 Da un ejemplo en que ajustar por celdas aumente el sesgo.
 :::pista
 Busca dos sesgos dentro de las celdas que antes se cancelaban con la diferencia entre celdas.
 :::
 :::solución
-Dos celdas iguales. En A contesta el 50 % y su promedio es 10; en B contesta el 100 % y su promedio es 0. El real es 5. En A, quienes contestan promedian 15.
+Dos celdas iguales. En A contesta el 50 % y su promedio es 10. En B contesta el 100 % y su promedio es 0. El real es 5. En A, quienes contestan promedian 15.
 :::anota
 $$\frac{0.5\cdot\n{1}{15}+1\cdot\n{2}{0}}{1.5}=5\qquad\frac{15+0}2=\n{3}{7.5}$$
 1 arriba | A sale 5 de más
-2 abajo | B pesa de más y tira hacia abajo
+2 abajo | B pesa de más y baja el promedio
 3 arriba | con el ajuste solo queda el error de A
 :::
 Los dos errores se compensaban y corregiste uno. Es raro, y por eso conviene comparar tu resultado con algún dato externo.
@@ -235,8 +235,8 @@ Los dos errores se compensaban y corregiste uno. Es raro, y por eso conviene com
 
 ## Cuándo no vale
 - **La fórmula es para muestras grandes.** Con pocas respuestas el promedio también cambia por azar.
-- **No existe un porcentaje mágico de respuesta.** Una tasa de 80 % pone un tope al daño, y nada más.
-- **Un supuesto que no se puede ver.** "Dentro de la celda da igual quién contesta" se defiende con argumentos, no con una prueba.
+- **Ninguna tasa de respuesta garantiza que no haya sesgo.** Una de 80 % solo limita cuánto puede ser.
+- **Un supuesto que no se puede comprobar.** "Dentro de la celda da igual quién contesta" se defiende con argumentos, no con una prueba.
 
 ## En R
 ```r
@@ -266,6 +266,6 @@ base <- dplyr::filter(base, contesto == 1)
 
 ## Explícalo sin mirar
 1. Por qué una tasa de respuesta baja no siempre sesga.
-1. Por qué duplicar la muestra no arregla nada.
+1. Por qué duplicar la muestra no reduce el sesgo.
 1. Qué dos cosas debe explicar una buena celda de ajuste.
 1. Qué parte del ajuste es un supuesto que no puedes comprobar.

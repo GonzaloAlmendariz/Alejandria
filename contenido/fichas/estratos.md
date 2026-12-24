@@ -50,28 +50,28 @@ Se supone que:
 1. Todos los estratos tienen muestra: $n_h\ge1$. Para estimar el error hace falta $n_h\ge2$.
 
 ## Teorema
-### a. Insesgado
+### a. Promedio insesgado
 :::anota
 $$E(\n{1}{\bar y_{\text{str}}})=\n{2}{\bar y_{\mathcal U}}$$
 1 arriba | el promedio que armas con tus estratos
 2 abajo | el de toda la población
 :::
-### b. Su varianza
+### b. Varianza del promedio
 :::anota
 $$V(\bar y_{\text{str}})=\sum_h\n{1}{W_h^2}\Bigl(1-\frac{n_h}{N_h}\Bigr)\n{2}{\frac{S_h^2}{n_h}}$$
 1 arriba | un estrato con la mitad de la gente cuenta un cuarto
 2 abajo | solo la variación de dentro; la de entre estratos no aparece
-lee | en cada estrato, qué tan distintas son sus casas entre cuántas visitaste, por su tamaño al cuadrado; y sumas todo.
+lee | en cada estrato, qué tan distintas son sus casas entre cuántas visitaste, por su tamaño al cuadrado. Luego sumas todo.
 :::
 Solo aparece la variación de dentro.
-### c. Cuánto se gana
+### c. Ganancia frente a la muestra simple
 Con reparto proporcional, $n_h=nW_h$, y $f=n/N$,
 :::anota
 $$\begin{aligned}&V_{\text{simple}}-V_{\text{prop}}\\&\quad=\frac{1-f}n\Bigl(\n{1}{S^2}-\n{2}{\sum_hW_hS_h^2}\Bigr)\end{aligned}$$
 1 arriba | qué tan distintas son todas las casas
 2 abajo | qué tan distintas son dentro de su estrato, en promedio
 :::
-### d. De dónde sale la ganancia
+### d. Origen de la ganancia
 El paréntesis de (c) es
 :::anota
 $$\begin{aligned}&\frac1{N-1}\Bigl[\n{1}{\sum_hN_h(\bar y_{\mathcal Uh}-\bar y_{\mathcal U})^2}\\&\qquad\quad-\n{2}{\sum_h(1-W_h)S_h^2}\Bigr]\end{aligned}$$
@@ -81,7 +81,7 @@ $$\begin{aligned}&\frac1{N-1}\Bigl[\n{1}{\sum_hN_h(\bar y_{\mathcal Uh}-\bar y_{
 Crece con la distancia entre estratos.
 
 ## Demostración
-### 1. El promedio de cada estrato
+### 1. Promedio de cada estrato
 Dentro de un estrato tienes una muestra simple, así que $E(\bar y_h)=\bar y_{\mathcal Uh}$. Al sumar con los pesos $W_h$, que son fijos,
 :::anota
 $$E(\bar y_{\text{str}})=\sum_h\n{1}{W_h}\,\n{2}{\bar y_{\mathcal Uh}}=\bar y_{\mathcal U}$$
@@ -95,7 +95,7 @@ El promedio total es la suma de los promedios de grupo por su parte de la poblac
 :::cuenta En las cuatro casas
 $\tfrac12\cdot3+\tfrac12\cdot7=5$.
 :::
-### 2. Sumar varianzas
+### 2. Suma de varianzas
 Los sorteos de cada estrato son independientes. La varianza de la suma es la suma de las varianzas, cada una con su constante al cuadrado:
 :::anota
 $$V\Bigl(\sum_h\n{1}{W_h}\bar y_h\Bigr)=\sum_h\n{2}{W_h^2}\,V(\bar y_h)$$
@@ -104,12 +104,12 @@ $$V\Bigl(\sum_h\n{1}{W_h}\bar y_h\Bigr)=\sum_h\n{2}{W_h^2}\,V(\bar y_h)$$
 :::
 Y $V(\bar y_h)$ es la de una muestra simple de $n_h$ entre $N_h$. **Queda probado (b).**
 :::usa error-estandar
-La varianza del promedio en una población con final, aplicada a cada estrato.
+La varianza del promedio en una población finita, aplicada a cada estrato.
 :::
 :::cuenta En las cuatro casas
 $\tfrac14\cdot\tfrac12\cdot2+\tfrac14\cdot\tfrac12\cdot2=\tfrac12$. Con una muestra simple de dos casas era $\tfrac53$.
 :::
-### 3. Con reparto proporcional
+### 3. Reparto proporcional
 Si $n_h=nW_h$, la fracción $n_h/N_h$ es $f$ en todos los estratos, y $W_h^2/n_h=W_h/n$. La fórmula (b) queda
 :::anota
 $$V_{\text{prop}}=\sum_h\n{1}{\frac{W_h^2}{n_h}}(1-f)S_h^2=\frac{1-f}{\n{2}{n}}\sum_h\n{3}{W_h}S_h^2$$
@@ -118,10 +118,10 @@ $$V_{\text{prop}}=\sum_h\n{1}{\frac{W_h^2}{n_h}}(1-f)S_h^2=\frac{1-f}{\n{2}{n}}\
 3 arriba | y queda una sola
 :::
 La simple es $\tfrac{1-f}nS^2$. Resta. **Queda probado (c).**
-:::nota Comparación limpia
+:::nota Comparación con igual tamaño
 Es la misma cantidad de gente. Solo cambia $S^2$ por el promedio de las varianzas de dentro.
 :::
-### 4. Partir la suma de cuadrados
+### 4. Separación de la suma de cuadrados
 La suma de cuadrados total es la de dentro más la de entre:
 :::anota
 $$\n{1}{(N-1)S^2}=\n{2}{\sum_h(N_h-1)S_h^2}+\n{3}{\sum_hN_h(\bar y_{\mathcal Uh}-\bar y_{\mathcal U})^2}$$
@@ -156,12 +156,12 @@ $$\sqrt{\tfrac89\cdot\frac{\n{1}{81.4}}{100}}\approx\n{2}{0.85}\qquad\sqrt{\n{3}
 :::
 
 Para llegar a 0.48 con una muestra simple harían falta unos 250 hogares.
-:::nota Se puede perder
-Si los estratos no se distinguen, el paréntesis de (d) sale un poco negativo y estratificar empeora el error. La pérdida es tan chica que casi nunca preocupa.
+:::nota Pérdida de precisión
+Si los estratos no se distinguen, el paréntesis de (d) sale un poco negativo y estratificar empeora el error. La pérdida suele ser muy chica.
 :::
 
 ## Problemas
-### El error de un informe
+### Error estándar con dos estratos
 Dos estratos con la mitad de la población cada uno. En los dos entrevistas a 50 y la población es enorme. Las varianzas son 100 y 300. ¿Cuál es el error estándar del promedio total?
 :::respuesta 1.414 0.01
 Correcto.
@@ -183,7 +183,7 @@ $$\n{1}{\tfrac14}\cdot\frac{100}{50}+\tfrac14\cdot\n{2}{\frac{300}{50}}=0.5+1.5=
 3 arriba | de varianza a error estándar
 :::
 :::
-### ¿Qué conviene usar para estratificar?
+### Variable para estratificar
 Quieres medir el gasto en salud. ¿Qué característica usarías para formar los estratos?
 :::opciones
 - El nivel socioeconómico de la zona :: Correcto. Va con el gasto, así que los estratos quedan distintos entre sí y parejos por dentro.
@@ -196,8 +196,8 @@ Hace falta que lo sepas antes y que vaya con lo que mides.
 :::solución
 La primera.
 :::
-### Cuánto se gana
-La varianza de toda la población es 50. Con estratos proporcionales, el promedio de las varianzas de dentro es 30. ¿Cuántas entrevistas de una muestra simple valen 600 estratificadas?
+### Muestra simple equivalente
+La varianza de toda la población es 50. Con estratos proporcionales, el promedio de las varianzas de dentro es 30. ¿A cuántas entrevistas de una muestra simple equivalen 600 estratificadas?
 :::respuesta 1000
 Correcto: 600 × 50/30.
 :::
@@ -214,7 +214,7 @@ $$\n{1}{\frac{30}{600}}=\n{2}{\frac{50}{n}}\;\Rightarrow\;n=1000$$
 2 abajo | muestra simple: más variación, así que pide más gente
 :::
 :::
-### Una de cada uno
+### Una entrevista por estrato
 En un diseño con 200 estratos y una sola entrevista en cada uno, ¿qué no puedes hacer?
 :::opciones
 - Estimar el error sin supuestos adicionales :: Correcto. Con un dato no hay variación que medir dentro del estrato. Se suelen juntar estratos vecinos de dos en dos.
@@ -225,9 +225,9 @@ En un diseño con 200 estratos y una sola entrevista en cada uno, ¿qué no pued
 ¿Cuánto vale $n_h-1$?
 :::
 :::solución
-La primera. Juntar estratos parecidos suele dar un error algo más grande que el real, lo que es prudente.
+La primera. Juntar estratos parecidos suele dar un error algo más grande que el real, lo que da un resultado conservador.
 :::
-### Sin ganancia
+### Estratos con promedios iguales
 Demuestra con (d) que, si todos los promedios de estrato son iguales y hay más de un estrato con variación, el reparto proporcional da más varianza que la muestra simple.
 :::pista
 ¿Qué queda en el numerador?
@@ -238,7 +238,7 @@ La primera suma es cero. Queda $-\sum_h(1-W_h)S_h^2/(N-1)$, que es negativo si a
 
 ## Cuándo no vale
 - **Si formas los grupos después de encuestar,** es [[calibracion|posestratificación]]. Se parece, pero los $n_h$ ya no son fijos.
-- **Si analizas la base sin decir cuáles eran los estratos,** el error te sale más grande que el real y desperdicias lo que ganaste.
+- **Si analizas la base sin decir cuáles eran los estratos,** el error te sale más grande que el real y pierdes la ganancia de precisión.
 - **Si el reparto no es proporcional,** el promedio simple tiene sesgo. Usa los pesos.
 
 :::anota

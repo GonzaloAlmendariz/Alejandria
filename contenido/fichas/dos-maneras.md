@@ -36,7 +36,7 @@ $$\n{1}{\mathbf x}=(1,2,3)\qquad\n{2}{\lVert\mathbf x\rVert}$$
 
 ## Definición y supuestos
 Una base con $n$ personas y dos variables se puede dibujar de dos maneras.
-- **Por filas:** cada persona es un punto y cada variable es un eje. Es el gráfico de puntos de siempre.
+- **Por filas:** cada persona es un punto y cada variable es un eje. Es el gráfico de puntos habitual.
 - **Por columnas:** cada variable es una flecha y cada persona es un eje. La flecha sale del origen y avanza $x_1$ por el eje de la primera persona, $x_2$ por el de la segunda, y así.
 
 Las dos dicen lo mismo. La segunda sirve para ver la regresión como geometría.
@@ -49,22 +49,22 @@ $$\mathbf x+\mathbf y=(\n{1}{x_1+y_1},\dots,\n{2}{x_n+y_n})$$
 :::
 $$a\,\mathbf x=(ax_1,\dots,ax_n)$$
 
-Con mil personas hay mil ejes. No se puede dibujar, pero las cuentas son las mismas.
+Con mil personas hay mil ejes. No se puede dibujar, pero los cálculos son los mismos.
 
 ## Teorema
-### a. El largo
+### a. Largo de una flecha
 :::anota
 $$\lVert\mathbf x\rVert^2=\n{1}{x_1^2}+x_2^2+\dots+\n{2}{x_n^2}$$
 1 arriba | la primera persona
 2 abajo | y así, hasta la última
 :::
-### b. Sin el promedio, el largo es la varianza
+### b. Largo sin el promedio y varianza
 :::anota
 $$\lVert\mathbf x-\bar x\mathbf 1\rVert^2=\n{1}{(n-1)}\n{2}{S^2}$$
 1 abajo | las personas menos una
 2 arriba | la varianza
 :::
-### c. Las dos partes de una columna
+### c. Promedio y variación de una columna
 :::anota
 $$\lVert\mathbf x\rVert^2=\n{1}{n\bar x^2}+\n{2}{(n-1)S^2}$$
 1 arriba | la parte del promedio
@@ -72,11 +72,11 @@ $$\lVert\mathbf x\rVert^2=\n{1}{n\bar x^2}+\n{2}{(n-1)S^2}$$
 :::
 
 ## Demostración
-### 1. Dos personas
+### 1. Largo con dos personas
 :::boceto pitagoras 4 3
 
 La flecha $(x_1,x_2)$ avanza $x_1$ a la derecha y $x_2$ hacia arriba. Por Pitágoras, su largo al cuadrado es $x_1^2+x_2^2$.
-### 2. Una persona más
+### 2. Largo con más personas
 Sobre ese piso, sube $x_3$. El piso y la subida forman otro ángulo recto:
 :::anota
 $$\lVert\mathbf x\rVert^2=(\n{1}{x_1^2+x_2^2})+\n{2}{x_3^2}$$
@@ -87,7 +87,7 @@ Cada persona agrega un eje perpendicular a todos los anteriores, y se repite el 
 :::cuenta En la figura
 $(1,2,6)$: $1+4+36=41$. El largo es $\sqrt{41}=6.40$.
 :::
-### 3. Restar el promedio
+### 3. Resta del promedio
 Restar $\bar x\mathbf 1$ quita el mismo número a todos. Queda la flecha $(x_1-\bar x,\dots,x_n-\bar x)$. Por (a), su largo al cuadrado es
 :::anota
 $$\sum_{i=1}^n(\n{1}{x_i-\bar x})^2=\n{2}{(n-1)S^2}$$
@@ -98,7 +98,7 @@ por la definición de $S^2$. **Queda probado (b).**
 :::usa n-1
 Se divide entre $n-1$ porque a esa flecha le falta una dirección.
 :::
-### 4. Volver a juntar
+### 4. Suma de las dos partes
 Escribe $x_i=\bar x+(x_i-\bar x)$, eleva al cuadrado y suma:
 :::anota
 $$\sum x_i^2=\n{1}{n\bar x^2}+2\bar x\n{2}{\sum(x_i-\bar x)}+\n{3}{\sum(x_i-\bar x)^2}$$
@@ -110,7 +110,7 @@ $$\sum x_i^2=\n{1}{n\bar x^2}+2\bar x\n{2}{\sum(x_i-\bar x)}+\n{3}{\sum(x_i-\bar
 :::usa sumatorias
 Los desvíos respecto del promedio siempre suman cero.
 :::
-:::nota Es Pitágoras otra vez
+:::nota Relación con Pitágoras
 El promedio y lo que varía son dos flechas en ángulo recto. La columna original es el lado largo.
 :::
 
@@ -132,13 +132,13 @@ Tres personas tienen 1, 2 y 3 hijos, y dedican 1, 2 y 6 horas al día a cuidarlo
 $$\n{1}{27}+\n{2}{14}=\n{3}{41}$$
 1 arriba | la parte del promedio
 2 abajo | lo que varía
-3 arriba | el largo al cuadrado: calza
+3 arriba | el largo al cuadrado: coincide
 :::
 
 Casi toda la flecha de horas es promedio. Por eso, para estudiar por qué unas personas dedican más horas que otras, primero se resta.
 
 ## Problemas
-### Medir una flecha
+### Largo de una flecha
 ¿Cuánto mide $(3,4,12)$?
 :::respuesta 13
 Correcto.
@@ -158,7 +158,7 @@ $$\sqrt{\n{1}{9}+16+144}=\sqrt{169}=13$$
 1 abajo | 3 al cuadrado, y así con los otros
 :::
 :::
-### De la flecha a la varianza
+### Varianza a partir de una columna
 La columna es $(2,4,9)$. ¿Cuánto vale $S^2$?
 :::respuesta 13
 Correcto.
@@ -175,7 +175,7 @@ El promedio es 5. Los desvíos son $-3$, $-1$ y $4$.
 :::solución
 $(9+1+16)/2=13$.
 :::
-### Sin ver los datos
+### Varianza a partir de tres datos
 De una columna sabes tres cosas: son 5 personas, el promedio es 8 y la suma de los cuadrados es 500. ¿Cuánto vale $S^2$?
 :::respuesta 45
 Correcto. No hizo falta ver los datos.
@@ -197,7 +197,7 @@ $$\frac{\n{1}{500}-\n{2}{320}}{\n{3}{4}}=45$$
 3 abajo | cinco personas menos una
 :::
 :::
-### Todos iguales
+### Variable sin variación
 Las 200 personas respondieron lo mismo. Quitas el promedio. ¿Qué flecha queda?
 :::opciones
 - Una sin largo, toda en cero :: Correcto. Una variable que no varía no puede explicar nada.
@@ -210,7 +210,7 @@ Las 200 personas respondieron lo mismo. Quitas el promedio. ¿Qué flecha queda?
 :::solución
 La flecha cero.
 :::
-### Tu última encuesta
+### Puntos y ejes de una encuesta
 Encuestaste a 1200 personas con 40 preguntas. ¿Cuántos puntos y ejes hay en la vista por filas? ¿Y cuántas flechas y ejes en la vista por columnas?
 :::pista
 En una, las personas son puntos. En la otra, son ejes.
