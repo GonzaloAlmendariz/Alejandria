@@ -154,6 +154,22 @@ try {
     await p.keyboard.press("Escape");
     if (!tel) { await p.locator(".pasos button").nth(5).click(); await p.waitForTimeout(200); if ((await p.locator(".pasos [aria-current]").innerText()).trim()[0] !== "6") falla(p.donde, "los pasos del margen no marcan el actual"); }
   });
+  // La barra marca la parte tocada, el teclado sigue desde ahí y el botón de volver regresa al mismo renglón.
+  if (!solo) trabajos.push(async (p) => {
+    await abre(p, "/ficha/deff", "[data-ficha=deff] .salta"); await p.evaluate(() => document.querySelector("#s-notacion").scrollIntoView({ behavior: "instant" })); await p.waitForTimeout(300);
+    const salta = (t) => p.evaluate((t) => [...document.querySelectorAll(".salta button")].find((x) => x.textContent === t).click(), t), ve = () => p.evaluate(() => ({ y: scrollY, en: document.querySelector(".salta [aria-current]")?.textContent, foco: document.activeElement.textContent }));
+    const antes = await ve(); if (antes.en !== "Notación") falla(p.donde, `la barra marca ${antes.en} al leer Notación`);
+    for (const t of ["Problemas", "En R", "Para el informe"]) { await salta(t); await p.waitForTimeout(500); const v = await ve(); if (v.en !== t || v.foco !== t) falla(p.donde, `al saltar a ${t} la barra marca ${v.en} y el teclado queda en ${v.foco.slice(0, 30)}`); }
+    await mide(p); await p.getByRole("button", { name: "Volver a Notación" }).click(); await p.waitForTimeout(300);
+    const v = await ve(); if (Math.abs(v.y - antes.y) > 3 || v.en !== "Notación") falla(p.donde, `volver del salto dejó la página en ${v.y} y estaba en ${antes.y}; marca ${v.en}`);
+  });
+  // Al final de la demostración, los pasos del margen suben junto con el título y no quedan encima.
+  if (!solo) trabajos.push(async (p, tel) => {
+    if (tel) return;
+    await abre(p, "/ficha/error-estandar", "[data-ficha=error-estandar] .pasos");
+    const junto = await p.evaluate(async () => { const s = document.querySelector("#s-demostracion"), y = s.getBoundingClientRect().bottom + scrollY; let m = Infinity; for (let d = 900; d > 0; d -= 60) { scrollTo({ top: y - d, behavior: "instant" }); await new Promise((r) => requestAnimationFrame(r)); m = Math.min(m, s.querySelector(".pasos").getBoundingClientRect().top - s.querySelector("h2").getBoundingClientRect().bottom); } return m; });
+    if (junto < 8) falla(p.donde, `los pasos del margen quedan a ${junto} px del título`);
+  });
   // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
   if (!solo) trabajos.push(async (p) => {
     await abre(p, "/indice", "main h1"); await p.waitForSelector("#lista-indice li"); await p.getByRole("button", { name: "Capítulos", exact: true }).click(); await p.waitForTimeout(300); await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(100);
