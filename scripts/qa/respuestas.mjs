@@ -213,7 +213,7 @@ try {
   });
   await paso("laboratorio: al ir a la ficha y volver, el resultado y la explicación siguen ahí", async () => {
     await apuesta("a-quien", "-4"); await revela(); const antes = await p.locator(".tras").innerText(); await p.locator("#frase").fill("Reciben quienes tienen menos");
-    await p.evaluate(() => { location.hash = "/ficha/sorteo"; }); await p.locator("main .fic h1").waitFor(); await p.goBack(); await p.locator("#despues").waitFor();
+    await p.evaluate(() => { location.hash = "/ficha/sorteo"; }); await p.locator("main .fic h1").waitFor(); await p.goBack(); await p.locator("#despues").waitFor(); await p.locator(".tras b").first().waitFor(); // la figura vuelve un instante después que la explicación
     assert.match(antes, /Resultado: −12/); assert.equal(await p.locator(".tras").innerText(), antes); assert.equal(await p.locator("#frase").inputValue(), "Reciben quienes tienen menos");
     const n = lineas().filter((e) => e.tipo === "dinamica" && e.dinamica === "a-quien").length; await p.locator("#mesa .figura > .fila button:visible").last().click(); await p.waitForTimeout(1500); assert.equal(lineas().filter((e) => e.tipo === "dinamica" && e.dinamica === "a-quien").length, n);
   });

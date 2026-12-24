@@ -47,6 +47,7 @@ import { Diseno } from "./pantallas/Diseno";
 import { Ficha } from "./pantallas/Ficha";
 import { Guia } from "./pantallas/Guia";
 import { Historia } from "./pantallas/Historias";
+import { Historial } from "./pantallas/Historial";
 import { Indice } from "./pantallas/Indice";
 import { Laboratorio, UnaDinamica } from "./pantallas/Laboratorio";
 import { AvisoGuardado, sacaCopia } from "./pantallas/Ipad";
@@ -99,7 +100,7 @@ function App() {
       <nav className="nav" aria-label="Pantallas">{MENU.map(([k, t]) => <a key={k} href={`#/${k}`} aria-current={p === k ? "page" : undefined}>{t}</a>)}</nav>
       <button type="button" className="buscar-b" onClick={() => ponBusca(true)}>Buscar <kbd>{/Mac/.test(navigator.userAgent) ? "Cmd K" : "Ctrl K"}</kbd></button>
     </div></header>
-    <main><Red key={r.join("/")}>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso guia={x} key={x} /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? <Ajustes /> : <Portada abreBuscador={abreBuscador} />}</Red></main>
+    <main><Red key={r.join("/")}>{p === "ficha" ? <Ficha id={x} key={x} /> : p === "capitulo" ? <Capitulo n={Number(x)} key={x} /> : p === "indice" ? <Indice /> : p === "repaso" ? <Repaso guia={x} key={x} /> : p === "guia" ? <Guia id={x} key={x} /> : p === "historia" ? <Historia id={x} key={x} /> : p === "laboratorio" ? (x ? <UnaDinamica id={x} key={x} /> : <Laboratorio />) : p === "diseno" ? <Diseno /> : p === "ajustes" ? (x === "historial" ? <Historial /> : <Ajustes />) : <Portada abreBuscador={abreBuscador} />}</Red></main>
     <AvisoGuardado enAjustes={p === "ajustes"} />
     <Buscador abierto={busca} cierra={() => ponBusca(false)} /><VistaBreve />
   </>;

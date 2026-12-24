@@ -13,6 +13,7 @@ export const Renglon = ({ rotulo, dice, children }: { rotulo: ReactNode; dice?: 
 export function AvisoGuardado({ enAjustes }: { enAjustes?: boolean }) {
   const a = useAvance(), app = useSinInternet();
   if (enAjustes && app !== "nueva") return null;
+  if (a.equipoNuevo && a.listo && !a.sinLeer) return <p className="aviso-guardado" role="status">No se encontraron registros en esta Mac. Si ya usabas Alejandría, trae tu avance antes de seguir. <Boton onClick={() => { location.hash = "/ajustes"; }}>Ver opciones</Boton></p>;
   if (a.enRiesgo) return <p className="aviso-guardado" role="status">{enIpad ? "Este iPad" : "Este navegador"} no pudo guardar {registros(a.enRiesgo)}. No cierres la app hasta que se copien a la carpeta.</p>;
   if (a.sinLeer && a.listo) return <p className="aviso-guardado" role="status">No se pudo leer el avance. {a.problema} <Boton onClick={() => void alDia()}>Reintentar</Boton></p>;
   if (!enIpad) return a.problema ? <p className="aviso-guardado" role="status">{a.enCarpeta ? "El avance está guardado, con un problema en una de sus copias." : "El avance está guardado en este equipo, pero no se pudo copiar a la carpeta."} {a.problema}</p> : null;

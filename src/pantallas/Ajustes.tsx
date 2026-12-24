@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from "react";
-import { alDia, anota, elige as eligeCarpeta, enIpad, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
-import { asignadas, FUERA, quitadas, SIN_ABRIR, sinAbrir } from "../avance/eventos";
+import { alDia, anota, deshaceCarga, elige as eligeCarpeta, enIpad, muestra, puedeElegir, resuelveEquipoNuevo, trae, useAvance } from "../avance/almacen";
+import { asignadas, FUERA, quitadas, SIN_ABRIR, sinAbrir, type Evento } from "../avance/eventos";
 import { cuando, estadoDe, registros, type Estado } from "../avance/estado";
+import { resumen } from "../avance/historial";
 import { notasEnTexto, tablaDeRespuestas } from "../avance/salidas";
 import { llano } from "../buscador/buscar";
 import { sinResultado } from "../buscador/filas";
@@ -25,27 +26,36 @@ const SIGNO = { bien: <path d="M14 25l7 7 14-15" />, espera: <><circle cx="24" c
 const Octagono = ({ clase }: { clase: Estado["clase"] }) => <svg className={`octagono ${clase}`} viewBox="0 0 48 48" aria-hidden="true"><polygon points="14,1 34,1 47,14 47,34 34,47 14,47 1,34 1,14" />{SIGNO[clase]}</svg>;
 
 function Avance({ visto }: { visto?: number }) {
-  const a = useAvance(), [dicho, pon] = useState(""), [va, ponVa] = useState(false), [saca3, ponSaca3] = useState(false);
+  const a = useAvance(), [dicho, pon] = useState(""), [ultima, ponUltima] = useState<string[]>([]), [va, ponVa] = useState(false), [saca3, ponSaca3] = useState(false);
   const lugar = enIpad ? "ipad" : a.enCarpeta || a.carpeta || puedeElegir ? "mac" : "navegador", e = estadoDe(a, lugar);
   if (!a.listo) return <section><h2>Avance</h2><p className="leer espera" role="status" /></section>;
-  const carga = async (f: File) => { const n = await trae(await f.text()); pon(!n.leidos ? "El archivo está vacío o no es una copia del avance." : [n.agregados ? `Registros agregados: ${n.agregados}.` : "Los registros de esta copia ya estaban.", n.sinReconocer ? `Líneas que no se reconocen: ${n.sinReconocer}. Esas no se agregaron.` : ""].join(" ").trim()); };
+  const llego = (v: Evento[], mas = "") => { ponUltima(v.map((x) => x.id)); pon([v.length ? resumen(v) : "Los registros de esta copia ya estaban.", mas].join(" ").trim()); if (v.length) resuelveEquipoNuevo(); };
+  const carga = async (f: File) => { const n = await trae(await f.text()); if (!n.leidos) { ponUltima([]); pon("El archivo está vacío o no es una copia del avance."); } else llego(n.agregados, n.sinReconocer ? `Líneas que no se reconocen: ${n.sinReconocer}. Esas no se agregaron.` : ""); };
+  const otra = async () => { const v = await eligeCarpeta(); if (v.length) llego(v); };
+  const abre = <label className="b dos" tabIndex={0} role="button" onKeyDown={(x) => { if (x.key === "Enter" || x.key === " ") { x.preventDefault(); x.currentTarget.querySelector("input")!.click(); } }}>Cargar una copia<input type="file" hidden accept=".jsonl" onChange={async (x) => { const f = x.target.files?.[0]; if (f) await carga(f); x.target.value = ""; }} /></label>;
   return <section><h2>Avance</h2>
     <div className="estado-avance"><Octagono clase={e.clase} /><div role="status"><h3>{e.titulo}</h3><p className="leer">{e.dice}</p></div></div>
     {e.accion && <div className="fila">{e.accion === "descargar" ? <Boton principal onClick={() => void sacaCopia()}>Descargar una copia</Boton> : <Boton principal disabled={va} onClick={() => { ponVa(true); void alDia().finally(() => ponVa(false)); }}>{va ? "Copiando" : "Copiar ahora"}</Boton>}</div>}
+    {a.equipoNuevo && <div className="descargas" role="group" aria-label="Avance de otra Mac">
+      <Renglon rotulo="Avance en otra carpeta" dice="Si guardabas el avance fuera de la carpeta habitual, elígela aquí."><Boton onClick={() => void otra()}>Elegir la carpeta</Boton></Renglon>
+      <Renglon rotulo="Copia descargada" dice="Un archivo que descargaste desde Ajustes en otro equipo.">{abre}</Renglon>
+      <Renglon rotulo="Avance en iCloud Drive" dice="En una Mac nueva, iCloud puede tardar en traer la carpeta."><Boton disabled={va} onClick={() => { ponVa(true); void alDia().finally(() => ponVa(false)); }}>{va ? "Buscando" : "Volver a buscar"}</Boton></Renglon>
+      <Renglon rotulo="Primera vez en Alejandría" dice="El avance se puede cargar después: se suma y no reemplaza nada."><Boton onClick={resuelveEquipoNuevo}>Empezar sin registros</Boton></Renglon>
+    </div>}
     <details className="detalles"><summary>Detalles</summary>
-      {a.carpeta && !enIpad && <Renglon rotulo="Carpeta" dice={<code>{a.carpeta}</code>}>{puedeElegir && <><Boton onClick={() => void muestra()}>Abrir</Boton><Boton onClick={() => void eligeCarpeta()}>Elegir otra</Boton></>}</Renglon>}
+      {a.carpeta && !enIpad && <Renglon rotulo="Carpeta" dice={<code>{a.carpeta}</code>}>{puedeElegir && <><Boton onClick={() => void muestra()}>Abrir</Boton><Boton onClick={() => void otra()}>Elegir otra</Boton></>}</Renglon>}
       {a.carpeta.includes("com~apple~CloudDocs") && <Renglon rotulo="Carpeta siempre en esta Mac" dice={'iCloud puede quitar archivos de la Mac para liberar espacio. Para evitarlo, abre la carpeta que contiene "Alejandría" en el Finder, haz clic en ella con la tecla Control presionada y elige "Conservar la descarga".'} />}
       {visto && <Renglon rotulo="Última conexión del iPad" dice={cuando(visto)} />}
       <Renglon rotulo="Contenido" dice={[`${registros(a.eventos.length + a.futuros)}.`, a.futuros ? `${registros(a.futuros)} con una fecha futura, que no cuentan hasta ese día.` : "", a.danadas ? `${a.danadas === 1 ? "Una línea dañada" : `${a.danadas} líneas dañadas`} en los archivos.` : ""].filter(Boolean).join(" ")} />
     </details>
     <div className="fila"><Boton aria-expanded={saca3} aria-controls="descargas" onClick={() => ponSaca3(!saca3)}>Descargar</Boton>
-      <label className="b dos" tabIndex={0} role="button" onKeyDown={(x) => { if (x.key === "Enter" || x.key === " ") { x.preventDefault(); x.currentTarget.querySelector("input")!.click(); } }}>Cargar una copia<input type="file" hidden accept=".jsonl" onChange={async (x) => { const f = x.target.files?.[0]; if (f) await carga(f); x.target.value = ""; }} /></label></div>
+      {!a.equipoNuevo && abre}<Boton onClick={() => ve("/ajustes/historial")}>Ver el historial</Boton></div>
     {saca3 && <div id="descargas" className="descargas">
       <Renglon rotulo="Copia del avance" dice="Todos los registros, para cargarlos en otro equipo."><Boton onClick={() => void sacaCopia()}>Descargar la copia</Boton></Renglon>
       <Renglon rotulo="Notas" dice="Un texto ordenado por capítulo y ficha."><Boton disabled={!a.eventos.some((x) => x.tipo === "nota")} onClick={() => void saca("notas-alejandria", "md", notasEnTexto(a.eventos, fichas))}>Descargar las notas</Boton></Renglon>
       <Renglon rotulo="Respuestas" dice="Una tabla para R o Excel, con una fila por respuesta."><Boton disabled={!a.eventos.some((x) => x.tipo === "respuesta")} onClick={() => void saca("respuestas-alejandria", "csv", tablaDeRespuestas(a.eventos, fichas))}>Descargar las respuestas</Boton></Renglon>
     </div>}
-    <p className="aviso" aria-live="polite">{dicho}</p>
+    <div aria-live="polite">{dicho && <p className="aviso">{dicho}</p>}{ultima.length > 0 && <div className="fila"><Boton onClick={() => { deshaceCarga(ultima); ponUltima([]); pon("Se quitaron los registros agregados. Si vuelves a cargar la copia, regresan."); }}>Deshacer</Boton></div>}</div>
   </section>;
 }
 
