@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { BANCO } from "../src/ejercicios/banco.mjs";
 import { seMuestra, variante } from "../src/ejercicios/variantes";
 import { contextoDe } from "../src/avance/repaso";
-import { CUENTAS } from "../src/pantallas/Calculadora";
+import { CUENTAS } from "../src/comun/cuentas";
 // @ts-expect-error módulo de construcción sin tipos
 import { todo } from "../scripts/contenido.mjs";
 import parecidos from "../contenido/parecidos.json";
