@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { complementoAvance } from "./scripts/avance-local.mjs";
 import { complementoContenido } from "./scripts/contenido.mjs";
+import { letra } from "./scripts/letra.mjs";
 import { complementoSinInternet } from "./scripts/sin-internet.mjs";
 
 const port = Number(process.env.PORT) || 5310;
@@ -15,6 +16,7 @@ function version() {
 export default defineConfig({
   base: "./",
   define: { VERSION_APP: JSON.stringify(version()) },
+  css: { postcss: { plugins: [letra()] } },
   plugins: [react(), complementoContenido(import.meta.dirname), complementoAvance(), complementoSinInternet()],
   server: { host: "127.0.0.1", port, strictPort: true, watch: { ignored: ["**/.ipad/**"] } },
   preview: { host: "127.0.0.1", port, strictPort: true },
