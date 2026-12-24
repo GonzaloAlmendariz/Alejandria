@@ -26,6 +26,13 @@ confunde:
 - $\int$ | **Una S alargada, de suma.** |
 - $dx$ | **El ancho,** cuando los tramos se hacen muy finos. |
 - $F$ | **Una función cuya derivada es $f$.** Se llama antiderivada. | $6x^2-x^3$
+- $S_n$ | **La suma con $n$ tramos.** Al crecer $n$ se acerca a la integral. |
+- $x_{i-1},\;x_i$ | **Dónde empieza y dónde termina el tramo $i$.** |
+- $u,\;v$ | **Dos números fijos** que multiplican a dos funciones. |
+- $g(x)$ | **Otra función,** para la suma de dos. |
+
+### Símbolos de fichas anteriores
+- $M$ | **Un número que la pendiente de $f$ no pasa.** |
 
 ## Definición y supuestos
 Corta la jornada en $n$ tramos iguales. Toma el ritmo al comienzo de cada uno, multiplica por lo que dura y suma:

@@ -25,6 +25,10 @@ confunde:
 - $h$ | **Un paso chico** desde $x$. |
 - $f'(x)$ | **La derivada** en $x$. También se escribe $\tfrac{dy}{dx}$. | $-0.0061$ puntos por entrevista
 - $\lim_{h\to0}$ | **A qué número se acerca** algo cuando el paso se achica. |
+- $r(h)$ | **Lo que falla la recta tangente** a distancia $h$. |
+
+### Símbolos de fichas anteriores
+- $n$ | **Cuántas entrevistas hay.** Es la $x$ del ejemplo del margen. | 400
 
 La otra forma de escribirla recuerda de dónde sale:
 :::anota
