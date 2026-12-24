@@ -1,5 +1,5 @@
 ---
-orden: 4
+orden: 5
 titulo: Reparto de un programa
 capitulo: 3
 fichas: [sesgo-seleccion, sorteo]
