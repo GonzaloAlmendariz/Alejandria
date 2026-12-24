@@ -35,10 +35,13 @@ export function VistaBreve() {
       <h3>{f.titulo}</h3>
       {f.escrita ? <Html html={f.respuesta} /> : <p className="leer">Esta ficha todavía no está escrita.</p>}
       {formula && <Html html={formula} clase="ec" />}
-      <div className="fila" style={{ marginTop: 16 }}><Boton principal onClick={() => { ref.current?.close(); ve(`/ficha/${f.id}`); }}>Abrir la ficha</Boton><Boton onClick={() => ref.current?.close()}>Seguir leyendo</Boton></div>
+      <div className="fila" style={{ marginTop: 16 }}><Boton principal onClick={() => { ref.current?.close(); ve(`/ficha/${f.id}`); }}>Abrir la ficha</Boton><EnOtraVentana id={f.id} alAbrir={() => ref.current?.close()} /><Boton onClick={() => ref.current?.close()}>Seguir leyendo</Boton></div>
     </div>}
   </dialog>;
 }
+
+/** Solo en la app de escritorio: la ficha se abre en otra ventana, para leer dos a la vez. */
+export const EnOtraVentana = ({ id, alAbrir }: { id: string; alAbrir?: () => void }) => { const abre = window.alejandriaEscritorio?.abreOtra; return abre ? <Boton aria-label={`Abrir ${porId.get(id)?.titulo} en otra ventana`} onClick={() => { void abre(id); alAbrir?.(); }}>Abrir en otra ventana</Boton> : null; };
 
 export function Copiable({ texto, rotulo }: { texto: string; rotulo: string }) {
   const [dicho, pon] = useState("");

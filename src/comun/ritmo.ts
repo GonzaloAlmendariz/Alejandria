@@ -15,8 +15,8 @@ export const enUnRato = (f: (queda: () => number) => void): (() => void) => {
 /* ---- Volver a donde ibas ---- */
 type Recuerdo = { y?: number } & Record<string, unknown>;
 const LUGAR = "alejandria-lugares";
-/** La ventana de consulta desde otra app no cambia dónde se reabre la app. */
-const aparte = location.search === "?consulta";
+/** La consulta desde otra app y una ficha en otra ventana no cambian dónde se reabre la app. */
+const aparte = ["?consulta", "?otra"].includes(location.search);
 const ULTIMO = "alejandria-ultimo";
 let recuerdos: Record<string, Recuerdo> = {}, vuelta: ReturnType<typeof reabre> = null;
 try {

@@ -10,7 +10,7 @@ const { creaDoble } = require("./doble.cjs");
 const ipad = require("./ipad.cjs");
 const { creaConsulta } = require("./consulta.cjs");
 const { creaInicio } = require("./inicio.cjs");
-const { MINIMO, lugarDeVentana } = require("./ventana.cjs");
+const { MINIMO, lugarDeVentana, mitadDerecha } = require("./ventana.cjs");
 
 const { ESQUEMA, ANFITRION } = politica;
 const DEV = politica.servidorDev(process.env, app.isPackaged);
@@ -25,6 +25,10 @@ protocol.registerSchemesAsPrivileged([{ scheme: ESQUEMA, privileges: { standard:
 
 const { TIPOS } = ipad;
 let ventana = null;
+/** Fichas abiertas en otra ventana. La principal manda en el menú, salvo que una de estas esté al frente. */
+const otras = new Map();
+const alFrente = () => [...otras.values()].find((w) => w.isFocused()) ?? ventana;
+const avisaCambio = (menos) => { for (const w of [ventana, ...otras.values()]) if (w && w.webContents !== menos) w.webContents.send("avance:cambio"); };
 let almacen = null;
 const inicio = creaInicio({ casa: app.getPath("home") });
 const confiable = (url) => politica.esConfiable(url, DEV);
@@ -67,7 +71,7 @@ function abreAlmacen() {
       p.on("exit", () => { if (vivo) alMorir(); });
       return { manda: (x) => p.postMessage(x), mata: () => { vivo = false; p.kill(); } };
     },
-    alCambiar: () => ventana?.webContents.send("avance:cambio"),
+    alCambiar: () => avisaCambio(),
   });
   app.on("will-quit", () => almacen.cierra());
 }
@@ -105,7 +109,7 @@ function construyeParaIpad() {
 async function enciendeIpad() {
   if (servidor) return;
   const raiz = await construyeParaIpad();
-  const s = ipad.creaServidor({ raiz, almacen: () => almacen, acceso: () => ajustes().ipad, alGuardar: () => ventana?.webContents.send("avance:cambio"), alEntrar: anotaIpad });
+  const s = ipad.creaServidor({ raiz, almacen: () => almacen, acceso: () => ajustes().ipad, alGuardar: () => avisaCambio(), alEntrar: anotaIpad });
   await new Promise((listo, falla) => {
     s.once("error", (e) => falla(e.code === "EADDRINUSE" ? new Error(`Otro programa usa el puerto ${ipad.PUERTO} de esta Mac.`) : e));
     s.listen(ipad.PUERTO, "127.0.0.1", listo);
@@ -139,9 +143,10 @@ function instalaPuentes() {
   puente("avance:leer", () => almacen.leer());
   puente("avance:guardar", async (eventos, evento) => {
     const r = await almacen.guardar(eventos);
-    if (consulta.es(evento.sender)) ventana?.webContents.send("avance:cambio");
+    avisaCambio(evento.sender);
     return r;
   });
+  puente("ventana:otra", async (id) => { await abreOtra(String(id ?? "")); return {}; });
   puente("consulta:estado", () => consulta.estado());
   puente("consulta:pon", (atajo) => { consulta.pon(String(atajo ?? "")); return consulta.estado(); });
   puente("consulta:cierra", () => { consulta.oculta(); return {}; });
@@ -229,15 +234,15 @@ async function muestraVentana() {
 }
 
 /** Los menús hacen lo mismo que los botones de la pantalla: la acción la cumple la ventana. */
-const pide = (accion) => async () => { await muestraVentana(); ventana?.webContents.send("menu", accion); };
+const pide = (accion) => async () => { if (alFrente() === ventana) await muestraVentana(); alFrente()?.webContents.send("menu", accion); };
 const va = (label, ruta, n) => ({ label, accelerator: `CmdOrCtrl+${n}`, click: pide(`ir:${ruta}`) });
 
 function actualizaMenu() {
-  const m = Menu.getApplicationMenu(), h = ventana?.webContents.navigationHistory;
+  const m = Menu.getApplicationMenu(), h = alFrente()?.webContents.navigationHistory;
   if (!m) return;
   m.getMenuItemById("atras").enabled = Boolean(h?.canGoBack());
   m.getMenuItemById("adelante").enabled = Boolean(h?.canGoForward());
-  m.getMenuItemById("imprimir").enabled = Boolean(ventana);
+  m.getMenuItemById("imprimir").enabled = Boolean(alFrente());
 }
 
 function menu() {
@@ -248,8 +253,8 @@ function menu() {
     { label: "Editar", submenu: [{ role: "undo", label: "Deshacer" }, { role: "redo", label: "Rehacer" }, { type: "separator" }, { role: "cut", label: "Cortar" }, { role: "copy", label: "Copiar" }, { role: "paste", label: "Pegar" }, { role: "selectAll", label: "Seleccionar todo" }, { type: "separator" }, { label: "Buscar en Alejandría", accelerator: "CmdOrCtrl+K", click: pide("buscar") }, { label: "Consulta en una ventana aparte", click: () => void consulta.muestra() }] },
     { label: "Ver", submenu: [{ role: "reload", label: "Volver a cargar" }, { type: "separator" }, { role: "resetZoom", label: "Tamaño normal" }, { role: "zoomIn", label: "Acercar" }, { role: "zoomOut", label: "Alejar" }, { type: "separator" }, { role: "togglefullscreen", label: "Pantalla completa" }] },
     { label: "Ir", submenu: [
-      { id: "atras", label: "Atrás", accelerator: "CmdOrCtrl+[", click: () => ventana?.webContents.navigationHistory.goBack() },
-      { id: "adelante", label: "Adelante", accelerator: "CmdOrCtrl+]", click: () => ventana?.webContents.navigationHistory.goForward() },
+      { id: "atras", label: "Atrás", accelerator: "CmdOrCtrl+[", click: () => alFrente()?.webContents.navigationHistory.goBack() },
+      { id: "adelante", label: "Adelante", accelerator: "CmdOrCtrl+]", click: () => alFrente()?.webContents.navigationHistory.goForward() },
       { type: "separator" }, va("Portada", "/", 1), va("Índice", "/indice", 2), va("Laboratorio", "/laboratorio", 3), va("Repaso", "/repaso", 4),
     ] },
     { label: "Ventana", submenu: [{ role: "minimize", label: "Minimizar" }, ...(mac ? [{ role: "front", label: "Traer al frente" }] : [])] },
@@ -273,6 +278,26 @@ async function pruebaDeHumo(win) {
   terminaHumo(r, bien ? 0 : 1);
 }
 
+/** Una ficha en su propia ventana, en la mitad derecha de la pantalla. Si ya está abierta, pasa al frente. */
+async function abreOtra(id) {
+  if (!/^[a-z0-9-]{1,80}$/.test(id)) throw new Error("Ninguna ficha tiene esa dirección.");
+  const abierta = otras.get(id);
+  if (abierta) { if (abierta.isMinimized()) abierta.restore(); abierta.focus(); return; }
+  const win = new BrowserWindow({ title: "Alejandría", ...mitadDerecha(screen.getDisplayMatching((ventana ?? BrowserWindow.getAllWindows()[0]).getBounds()).workArea, otras.size), minWidth: MINIMO.ancho, minHeight: MINIMO.alto, show: false, backgroundColor: "#ffffff", webPreferences: SEGURA });
+  otras.set(id, win);
+  win.once("ready-to-show", () => win.show());
+  for (const cambio of ["focus", "blur"]) win.on(cambio, actualizaMenu);
+  for (const cambio of ["did-navigate", "did-navigate-in-page"]) win.webContents.on(cambio, () => {
+    actualizaMenu();
+    // En esa ventana se puede pasar a otra ficha: la clave sigue a la que muestra.
+    const va = /#\/ficha\/([a-z0-9-]+)/.exec(win.webContents.getURL())?.[1] ?? `ventana-${win.id}`;
+    for (const [k, w] of otras) if (w === win && k !== va) { otras.delete(k); otras.set(otras.has(va) ? `ventana-${win.id}` : va, win); break; }
+  });
+  win.on("closed", () => { for (const [k, w] of otras) if (w === win) otras.delete(k); actualizaMenu(); });
+  cuida(win);
+  await win.loadURL(`${DEV ? `${DEV}/` : `${ESQUEMA}://${ANFITRION}/index.html`}?otra#/ficha/${id}`);
+}
+
 async function abreVentana() {
   const win = new BrowserWindow({
     title: "Alejandría", ...lugarDeVentana(ajustes().ventana, screen.getAllDisplays().map((p) => p.workArea)), minWidth: MINIMO.ancho, minHeight: MINIMO.alto, show: false, backgroundColor: "#ffffff",
@@ -283,6 +308,7 @@ async function abreVentana() {
   win.once("ready-to-show", () => { if (!HUMO) win.show(); });
   win.on("close", () => { try { ajusta({ ventana: { ...win.getNormalBounds(), maxima: win.isMaximized() } }); } catch { /* la próxima vez abre con el tamaño de siempre */ } });
   for (const cambio of ["did-navigate", "did-navigate-in-page"]) win.webContents.on(cambio, actualizaMenu);
+  win.on("focus", actualizaMenu);
   win.on("closed", () => { if (ventana === win) ventana = null; actualizaMenu(); if (process.platform !== "darwin") app.quit(); });
   cuida(win);
   if (HUMO) {

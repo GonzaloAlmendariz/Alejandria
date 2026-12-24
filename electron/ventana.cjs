@@ -14,4 +14,10 @@ function lugarDeVentana(guardado, pantallas) {
   return p ? { x, y, ...tamano } : tamano;
 }
 
-module.exports = { MINIMO, lugarDeVentana };
+/** La mitad derecha de la pantalla. Cada ventana de más baja un poco, para que se vea la de atrás. */
+function mitadDerecha({ x, y, width, height }, van = 0) {
+  const ancho = Math.min(width, Math.max(720, Math.round(width / 2))), baja = (van % 5) * 28;
+  return { x: x + width - ancho, y: y + baja, width: ancho, height: Math.max(MINIMO.alto, height - baja) };
+}
+
+module.exports = { MINIMO, lugarDeVentana, mitadDerecha };
