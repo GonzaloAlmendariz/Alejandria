@@ -22,6 +22,13 @@ confunde:
 - $\dfrac{\partial f}{\partial x}$ | **Derivada parcial:** la pendiente al mover $x$ con $z$ quieta. Se lee "de efe, de equis". | 80
 - $\dfrac{df}{dx}$ | **Derivada total:** la pendiente si $z$ se mueve junto con $x$. |
 - $\dfrac{\partial^2f}{\partial z\,\partial x}$ | **Derivada cruzada:** cuánto cambia la pendiente en $x$ al mover $z$. |
+- $x,\;z$ | **Las dos variables que se pueden mover.** | estudios y edad
+- $\Delta x,\;\Delta z,\;\Delta f$ | **Cuánto se mueve cada variable** y cuánto cambia la altura. |
+- $\beta_1$ | **El efecto de $x$ cuando $z$ es cero.** |
+- $\beta_3$ | **Cuánto cambia ese efecto cuando $z$ sube en 1.** |
+
+### Símbolos de fichas anteriores
+- $h$ | **Un paso muy pequeño** en $x$. |
 
 :::anota
 $$\frac{\n{1}{\partial}f}{\partial x}\qquad\frac{\n{2}{d}f}{dx}$$

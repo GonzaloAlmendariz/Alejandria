@@ -29,6 +29,15 @@ Con las cuatro casas de [[residuos|la ficha anterior]].
 - $b_{\text{corta}}$ | **Corta.** El coeficiente de $x$ cuando $z$ falta. | $2$
 - $\hat\delta$ | **Cuánto cambia $z$ cuando $x$ sube en 1.** Es la pendiente de $z$ sobre $x$. | $0.125$
 - $\hat\gamma\hat\delta$ | **El sesgo por omitir $z$.** | $1$
+- $x,\;y,\;z$ | **Estudios, gasto y zona.** $z$ es la variable que falta en la corta. | $z$: 0 periferia, 1 centro
+- $\beta,\;\gamma$ | **Los valores del modelo,** los que se quieren saber. Con sombrero son los calculados con los datos. |
+- $\varepsilon$ | **Lo que el modelo no explica.** En promedio es cero. |
+- $P(w)$ | **La pendiente de una columna $w$ sobre $x$.** En esta ficha $P$ no es una probabilidad. | $P(z)=0.125$
+
+### Símbolos de fichas anteriores
+- $u_i=x_i-\bar x$ | **La distancia de $x_i$ a su promedio.** | $-4,0,0,4$
+- $e,\;e'$ | **Los residuos** de la larga y de la corta. |
+- $\hat\alpha,\;a$ | **El punto de partida** de la larga y de la corta. |
 
 ## Definición y supuestos
 :::boceto caminos 1

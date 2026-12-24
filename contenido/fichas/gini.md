@@ -25,6 +25,13 @@ confunde:
 - $\mu$ | **El ingreso promedio.** | 5
 - $q(p)$ | **El percentil $p$** del ingreso. |
 - $\alpha$ | En la ley de Pareto, **qué tan rápido escasean los ricos.** Más bajo, más desigual. | 1.5
+- $x_i,\;x_j$ | **Los ingresos de dos personas.** | $2,4,6,8$
+- $T$ | **El ingreso total.** | $20$
+- $c$ | **Lo que se le da a cada persona,** en soles. |
+
+### Símbolos de fichas anteriores
+- $n$ | **Cuántas personas hay.** | $4$
+- $\bar x$ | **El ingreso promedio,** calculado con los $n$ ingresos. | $5$
 
 :::anota
 $$L(\n{1}{0.5})=\n{2}{0.3}$$

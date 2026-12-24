@@ -38,6 +38,14 @@ $$\n{1}{e_i}=\n{2}{y_i}-\n{3}{\hat y_i}$$
 - $\hat y_i=a+bx_i$ | **El valor ajustado.** | $3,5,7$
 - $e_i=y_i-\hat y_i$ | **El residuo.** Lo que la recta no alcanza. | $1,-2,1$
 - $R^2$ | **Qué parte de la variación de $y$ recoge la recta.** | $0.57$
+- $v_i=y_i-\bar y$ | **La distancia de $y$ a su promedio.** Suma cero. | $-1,-2,3$
+- $c$ | **Cuánto se aparta una recta del centro.** En la mejor recta vale cero. | $0$
+- $r$ | **La correlación** entre $x$ e $y$. | $0.76$
+- $g,\;n_g,\;\bar y_g$ | **Un grupo de casos con el mismo $x$,** cuántos son y el promedio de sus $y$. |
+
+### Símbolos de fichas anteriores
+- $n$ | **Cuántos casos hay.** | $3$
+- $S_{xy},\;S_x^2$ | **La covarianza de $x$ con $y$ y la varianza de $x$.** | $2$ y $1$
 
 ## Definición y supuestos
 :::boceto residuos 4 3 8

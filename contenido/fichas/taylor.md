@@ -25,6 +25,13 @@ confunde:
 - $f'(x)$ | **La pendiente** ahí. | $-0.0005$
 - $f''(x)$ | **Cuánto dobla.** Positiva si se abre hacia arriba. | $0.0000075$
 - $R$ | **El resto:** el error de la aproximación. |
+- $T_1,\;T_2$ | **La recta y la parábola de Taylor.** |
+- $M$ | **Lo más que dobla la curva en el tramo:** $\lvert f''\rvert$ no pasa de $M$. | $0.0000075$
+- $t$ | **Un punto cualquiera del camino,** entre 0 y $h$. |
+- $A,\;B,\;C$ | **Los tres coeficientes** de una parábola. Solo aparecen en el paso 1. |
+
+### Símbolos de fichas anteriores
+- $n$ | **El tamaño de la muestra,** en el ejemplo. | 100
 
 ## Definición y supuestos
 Conoces la curva en un punto y quieres aproximarla cerca. La **recta de Taylor** sigue derecho:

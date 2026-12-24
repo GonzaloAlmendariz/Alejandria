@@ -1,6 +1,8 @@
 /* Ajustes y aviso de guardado. */
 .aviso-guardado{border-top:var(--filete) solid var(--tinta);padding:12px var(--margen-lateral);font:var(--t-control)}
 .ajustes{display:grid;gap:48px;max-width:760px}.ajustes h2{font:var(--t-h3);margin-bottom:8px}.ajustes .fila{margin-top:16px}
+.descarga{display:grid;gap:8px;max-width:420px;margin-top:12px}
+.descarga progress{appearance:none;width:100%;height:4px;border:0;background:var(--linea)}.descarga progress::-webkit-progress-bar{background:var(--linea)}.descarga progress::-webkit-progress-value{background:var(--tinta)}
 
 @media screen{
 /* Listas: la última columna termina en el borde. */

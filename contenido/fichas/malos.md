@@ -32,6 +32,15 @@ $$p_{\n{1}{1}\;\n{2}{0}}$$
 - **Consecuencia común** | $x$ y $y$ la mueven a ella. También **colisionador**. | contestar la encuesta
 - $p_{jk}$ | **Probabilidad de quedar en la muestra** con $x=j$, $y=k$. | $p_{11}=0.8$
 - $\text{RM}$ | **Razón de momios** entre $x$ e $y$. Vale 1 si no hay relación. $$\frac{N_{11}\,N_{00}}{N_{10}\,N_{01}}$$ | $1$
+- $m$ | **Una variable en el camino.** | ocupación
+- $w$ | **Una variable que mueve a $y$** y no guarda relación con $x$. |
+- $b_{\text{total}}$ | **Lo que cambia $y$ cuando $x$ sube en 1,** sin controlar $m$. |
+- $\hat\delta$ | **Lo que cambia $m$ cuando $x$ sube en 1.** |
+- $N_{jk}$ | **Cuántas personas hay** con $x=j$, $y=k$. |
+
+### Símbolos de fichas anteriores
+- $x,\;y$ | **La causa que estudias y el resultado.** | estudios y salario
+- $\hat\beta,\;\hat\gamma$ | **Lo que cambia $y$** cuando sube en 1 $x$, y cuando sube en 1 $m$, con la otra igual. |
 
 ## Definición y supuestos
 :::boceto caminos 1 2 3

@@ -23,6 +23,12 @@ confunde:
 - $f(x)$ | **La densidad:** probabilidad por unidad de $x$. | $0.05$ por minuto
 - $P(a\le X\le b)$ | **La probabilidad de un tramo.** | $0.25$ entre 25 y 30
 - $c$ | **Un factor para cambiar de unidad.** | $\tfrac1{60}$, de minutos a horas
+- $h$ | **El ancho de un tramo corto.** |
+- $Y=cX$ | **El mismo número en otra unidad.** $y$ es uno de sus valores. | horas
+- $f_Y$ | **La densidad de $Y$.** | $3$ por hora
+
+### Símbolos de fichas anteriores
+- $M$ | **Un número que la densidad no pasa** en el tramo. |
 
 :::anota
 $$\n{1}{P}(\n{2}{25}\le\n{3}{X}\le30)=\n{4}{0.25}$$

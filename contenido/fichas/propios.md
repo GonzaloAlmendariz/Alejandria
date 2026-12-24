@@ -24,6 +24,15 @@ confunde:
 - $\lambda$ | **Su valor propio.** Se lee "lambda". | 8
 - $I$ | **La identidad:** unos en la diagonal, ceros afuera. |
 - $\operatorname{tr}A$ | **La traza:** la suma de la diagonal. | $5+5=10$
+- $S$ | **La matriz de varianzas y covarianzas** del ejemplo. Es simétrica. |
+- $a,\;b,\;c,\;d$ | **Las cuatro casillas** de una matriz cualquiera de 2 por 2. |
+- $\mathbf u$ | **Una dirección cualquiera,** de largo 1. |
+- $\mathbf v_1,\;\mathbf v_2$ | **Los dos vectores propios.** El primero lleva el valor propio más grande. |
+- $c_1,\;c_2$ | **Cuánto de cada vector propio** tiene $\mathbf u$. Sus cuadrados suman 1. | $0.854$ y $0.146$, al cuadrado
+
+### Símbolos de fichas anteriores
+- $\det$ | **El determinante:** cuántas veces crece el área. | $16$
+- $\mathbf u'$ | **La columna $\mathbf u$ puesta en fila.** |
 
 La matriz de varianzas y covarianzas, casilla por casilla:
 :::anota
