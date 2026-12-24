@@ -4,6 +4,8 @@
 .mapa>div>div{display:flex;flex-wrap:wrap;gap:4px}
 .bloque{width:24px;height:28px;border:var(--filete) solid var(--linea-control);background:var(--papel)!important}
 .bloque.abierta{border-color:var(--tinta)}
-.bloque:is(.en-marcha,.por-afirmar){border-color:var(--tinta);box-shadow:inset 0 -12px 0 var(--tinta)}
+.bloque.en-marcha{border-color:var(--tinta);box-shadow:inset 0 -12px 0 var(--tinta)}
+/* Por consolidar lleva una diagonal, para no confundirse con en curso. */
+.bloque.por-afirmar{display:block;border-color:var(--tinta)}.bloque.por-afirmar::before{content:"";display:block;width:100%;height:100%;background:var(--tinta);clip-path:polygon(100% 0,100% 100%,0 100%)}
 .bloque.dominada{border-color:var(--tinta);background:var(--tinta)!important}
 @media screen and (min-width:761px){.mapa{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:32px}}

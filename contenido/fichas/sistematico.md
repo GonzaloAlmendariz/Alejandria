@@ -107,4 +107,4 @@ sqrt(mean((m - mean(y))^2))      # 2.94
 :::
 
 ## Dónde leerlo
-@lohr(2.8) lo presenta junto a la muestra simple.
+@lohr(2.8) lo presenta junto a la muestra simple y @lohr(5.5), junto a los conglomerados.
