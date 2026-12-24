@@ -1,7 +1,7 @@
 ---
 en: Neyman-Pearson lemma, most powerful test
 simbolos: ["L(θ₁)/L(θ₀)"]
-alias: [lema de neyman-pearson, neyman pearson, prueba más potente, most powerful test, región de rechazo, mejor prueba]
+alias: [lema de neyman-pearson, neyman pearson, prueba más potente, most powerful test, región de rechazo, mejor prueba, región crítica]
 preguntas: ["¿Cuál es la mejor prueba posible?", "¿Por qué se rechaza en las colas?"]
 respuesta: "Entre las pruebas con las mismas falsas alarmas, detecta más la que rechaza cuando la otra hipótesis explica mucho mejor los datos."
 formula: |

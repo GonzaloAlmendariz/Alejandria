@@ -1,7 +1,7 @@
 ---
 en: linear regression, conditional expectation function, least squares
 simbolos: ["E(Y|X)", b, "R²"]
-alias: [regresión lineal, regresión, mínimos cuadrados, mco, ols, least squares, recta de regresión, pendiente, intercepto, coeficiente de regresión, r cuadrado, residuo, promedio condicional, valor ajustado]
+alias: [regresión lineal, regresión, mínimos cuadrados, mco, ols, least squares, recta de regresión, pendiente, intercepto, coeficiente de regresión, r cuadrado, residuo, promedio condicional, valor ajustado, r2, regresión simple]
 preguntas: ["¿Qué calcula en realidad una regresión?", "¿De dónde sale la pendiente?"]
 respuesta: "Para cada valor de x hay un promedio de y. La regresión es la recta que pasa lo más cerca posible de esos promedios."
 formula: |
