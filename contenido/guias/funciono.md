@@ -22,3 +22,14 @@ Al cambio de quienes participaron se le resta el cambio de quienes no. [[paralel
 
 ## Límites del resultado
 El informe indica para quiénes vale el resultado, qué supuestos necesita y qué ocurre si no se cumplen. La tabla completa está en [[metodos|supuestos de cada método]].
+
+## En R
+Diferencias en diferencias con la base. La columna `con` vale 1 si el distrito tuvo el programa y `despues` vale 1 en la segunda medición. El conglomerado es la unidad donde se aplicó el programa.
+```r
+library(survey)
+d <- svydesign(ids = ~distrito, weights = ~peso, data = base)
+m <- svyglm(nota ~ con * despues, design = d)
+coef(m)["con:despues"]            # el efecto
+confint(m)["con:despues", ]       # su intervalo de 95 %
+length(unique(base$distrito))     # con menos de 30, el intervalo es poco confiable
+```

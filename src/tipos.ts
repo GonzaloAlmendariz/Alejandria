@@ -21,8 +21,8 @@ export type Capitulo = {
 };
 /** Una palabra que nombra varias cosas, con la ficha de cada una. */
 export type Sentidos = { palabras: string[]; sentidos: { ficha: string; dice: string }[] };
-export type Guia = { id: string; titulo: string; preguntas: string[]; html: string; pasos: { titulo: string; html: string; calculadora?: { cual: string; datos: Record<string, string> }; copia?: string; /** Los campos de la guía que se llenan en este paso. */ campos?: string[] }[] };
-export type Historia = { id: string; titulo: string; anio: number; cuando: string; lugar: string; capitulos: number[]; fichas: string[]; linea: string; html: string; queda: string; duda: { titulo: string; html: string }; fuentes: string };
+export type Guia = { id: string; titulo: string; preguntas: string[]; html: string; pasos: { titulo: string; html: string; calculadora?: { cual: string; datos: Record<string, string> }; copia?: string; /** Los campos de la guía que se llenan en este paso. */ campos?: string[] }[]; /** El código de R de la tarea completa. */ codigo?: string };
+export type Historia = { id: string; titulo: string; anio: number; cuando: string; lugar: string; capitulos: number[]; fichas: string[]; linea: string; html: string; /** Figura que va después del relato. */ figura?: "tazas" | "snow"; /** Lo que se lee después de comparar en la figura. */ resultado?: string; queda: string; duda: { titulo: string; html: string }; fuentes: string };
 export type Dinamica = {
   id: string; titulo: string; capitulo: number; fichas: string[]; linea: string; html: string; despues: string; senal: string; gemelo: Problema;
   /** Con `o`, se elige una opción y la primera es la correcta. Sin `o`, se escribe un número. */

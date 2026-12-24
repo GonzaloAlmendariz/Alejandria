@@ -36,6 +36,8 @@ Cabecera: `orden`, `titulo` y `preguntas` (como las buscaría). El cuerpo son en
 
 Una guía que se llena con datos propios tiene un modelo en `src/guias/`, anotado por su id en `src/guias/index.ts`. Sus pasos dicen qué campos llevan con `:::campos clave clave`, y todos alimentan un solo resultado, con su texto para copiar. En ese texto, lo que falta completar va entre corchetes. Cada modelo se rehace por otro camino en `verificacion/guias_datos.py`.
 
+Una última sección `## En R`, que no cuenta como paso, lleva en un solo bloque el código de la tarea completa. Se corre en R con una base inventada antes de subirlo.
+
 ## Historias, `contenido/historias/<id>.md`
 Cabecera: `titulo`, `anio` (negativo si es antes de Cristo), `cuando` si no basta el año, `lugar`, `capitulos` que cierra, `fichas` y `linea`. Después del relato van tres secciones: `## Idea principal`, `## Información sin confirmar` (o `## Puntos en disputa`) y `## Fuentes`. Sin alguna de ellas no compila.
 
