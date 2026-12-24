@@ -8,6 +8,7 @@ import "./estilos/variables.css";
 import "./estilos/app.css";
 import "./estilos/maqueta.css";
 import "./estilos/ficha.css";
+import "./estilos/significado.css";
 import "./estilos/problemas.css";
 import "./estilos/parecidos.css";
 import "./estilos/guias.css";
