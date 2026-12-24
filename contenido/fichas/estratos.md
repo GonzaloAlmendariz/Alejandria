@@ -185,6 +185,8 @@ Falta sacar la raíz, o los pesos van sin elevar al cuadrado. Los dos caminos da
 :::pista
 $\tfrac14\cdot\tfrac{100}{50}+\tfrac14\cdot\tfrac{300}{50}$.
 :::
+:::gemelo gemelo-estratos
+:::
 :::solución
 :::anota
 $$\n{1}{\tfrac14}\cdot\frac{100}{50}+\tfrac14\cdot\n{2}{\frac{300}{50}}=0.5+1.5=2\qquad\n{3}{\sqrt2}\approx1.414$$
