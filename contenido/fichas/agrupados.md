@@ -247,9 +247,29 @@ Por la ficha de la recta, bastan los promedios de cada valor de $x$, con peso ig
 ## En R
 ```r
 library(estimatr)
-lm_robust(nota ~ programa, data = base, clusters = aula)     # CR2
+# datos inventados: seis aulas de cuatro alumnos; usa tu base
+base <- data.frame(aula = rep(1:6, each = 4), programa = rep(c(1, 0), each = 12),
+  nota = c(14, 15, 13, 16,  12, 11, 13, 12,  16, 17, 15, 14,
+           11, 12, 10, 13,  13, 14, 12, 13,  10, 11, 9, 12))
+m <- lm_robust(nota ~ programa, data = base, clusters = aula)     # CR2
+round(summary(m)$coefficients["programa", ], 2)
+```
 
-library(survey)                                              # con pesos y estratos
+:::salida R 4.3.3 y estimatr 1.0.2
+  Estimate {2:Std. Error}    t value   {3:Pr(>|t|)}   CI Lower   CI Upper   {4:DF}
+      {1:2.33}       {2:1.27}       1.84       {3:0.14}      -1.19       5.86 {4:4.00}
+1 abajo | la diferencia de notas con el programa
+2 arriba | el error estándar, agrupado por aula
+3 abajo | valor p: con estas aulas no se descarta el azar
+4 arriba | grados de libertad: cuentan las aulas
+:::
+
+Sin `clusters = aula`, R contaría 24 alumnos sueltos y el error estándar bajaría a 0.69. El valor p pasaría a 0.003 con los mismos datos.
+
+Con pesos y estratos, el mismo cuidado se le pide a `survey`:
+
+```r
+library(survey)
 # nest = TRUE si la numeración se repite entre estratos
 d <- svydesign(ids = ~manzana, strata = ~estrato, weights = ~w,
                nest = TRUE, data = base)

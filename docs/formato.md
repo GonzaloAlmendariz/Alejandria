@@ -109,6 +109,17 @@ lee | la fórmula completa, dicha en voz alta.
 :::
 ```
 
+### Una salida de R
+```
+:::salida R 4.3.3 y survey 4.2.1
+  {1:mean}     {2:SE}
+y   {1:14} {2:1.8128}
+1 arriba | el promedio de los cinco
+2 abajo | el error estándar
+:::
+```
+Va debajo del código que la produce, con las versiones con que se obtuvo. Se copia de R tal cual y se marcan sus partes; las notas van `arriba` o `abajo`. La flecha de arriba llega al primer lugar marcado y la de abajo, al último. Sus números se rehacen en `verificacion/salidas.py`, que lee la base del código de la ficha.
+
 ### Un boceto
 `:::boceto cuadrados 2 4 6 8`, en una sola línea y sin cierre. El primer dato es el nombre del dibujo en `src/figuras/bocetos.ts` y el resto, sus números. Un boceto nuevo recibe el ancho y los números, y devuelve el SVG. No se mueve.
 

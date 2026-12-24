@@ -107,10 +107,10 @@ class Anotada extends HTMLElement {
     this.classList.remove("flechas"); this.classList.add("numerada");
     const ec = this.querySelector<HTMLElement>(".anota-ec")!, o = ec.getBoundingClientRect();
     for (const n of notas) n.li.removeAttribute("style");
-    for (const n of notas) for (const e of this.partes(n)) {
+    for (const n of notas) for (const e of this.partes(n).filter((x, i, l) => !x.closest("pre") || i === (n.lado === "abajo" ? l.length - 1 : 0))) {
       const s = document.createElement("span");
       s.className = "anota-num"; s.textContent = n.li.dataset.nota!; s.setAttribute("aria-hidden", "true");
-      if (!e.closest(".katex")) { s.classList.add("seguido"); e.after(s); continue; } // en una frase, el número va detrás de sus palabras
+      if (!e.closest(".katex,pre")) { s.classList.add("seguido"); e.after(s); continue; } // en una frase, el número va detrás de sus palabras
       const c = this.trozo(e, o);
       s.style.left = `${(c.x + c.r) / 2 + ec.scrollLeft}px`; s.style.top = `${n.lado === "abajo" ? c.b + 11 : c.y - 11}px`;
       ec.append(s);

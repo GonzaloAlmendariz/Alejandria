@@ -44,9 +44,19 @@ function anotada(dentro) {
   const tramos = partes(t), dicha = (n) => { const v = tramos[n] && voz(tramos[n]); return v ? `<span class="oculto">${escapa(v)}: </span>` : ""; };
   return `<nota-formula><div class="anota-ec">${ec}</div><ol class="anota-notas">${notas.map((n) => `<li data-nota="${n.n}" data-lado="${n.lado}">${dicha(n.n)}${n.html}</li>`).join("")}</ol>${lee ? `<p class="anota-lee"><span>Se lee:</span> ${lee}</p>` : ""}</nota-formula>`;
 }
+/** Lo que devuelve R, tal cual, con las mismas notas a mano. La primera línea dice con qué versiones se obtuvo. */
+function salida(dentro) {
+  const [con, ...lineas] = dentro.replace(/\s+$/, "").split("\n"), notas = [], sale = [];
+  for (const l of lineas) { const m = l.match(/^(\d) (arriba|abajo) \| (.+)$/); if (m) notas.push({ n: m[1], lado: m[2], html: texto(m[3], true) }); else sale.push(l); }
+  const t = sale.join("\n"), dicho = {}, pre = escapa(t).replace(/\{(\d):([^}]+)\}/g, (_, n, x) => { dicho[n] = x; return `<span data-n="${n}">${x}</span>`; });
+  const hay = Object.keys(dicho).sort().join(), piden = notas.map((n) => n.n).sort().join();
+  if (!con.trim() || hay !== piden || !hay) throw new Error(`:::salida: las partes marcadas son ${hay || "ninguna"} y las notas ${piden || "ninguna"}`);
+  return `<div class="salida-r"><p class="rotulo">Salida, con ${escapa(con.trim())}</p><nota-formula><div class="anota-ec"><pre>${pre}</pre></div><ol class="anota-notas">${notas.map((n) => `<li data-nota="${n.n}" data-lado="${n.lado}"><span class="oculto">${dicho[n.n]}: </span>${n.html}</li>`).join("")}</ol></nota-formula></div>`;
+}
 /** Las fórmulas anotadas y los bocetos viajan en una sola línea, para poder ir dentro de cualquier otro bloque. */
 const recoge = (cuerpo) => cuerpo
   .replace(/^:::anota[ ]*\n([\s\S]*?)^:::[ ]*$/gm, (_, d) => `{{anota ${Buffer.from(d).toString("base64")}}}`)
+  .replace(/^:::salida ([\s\S]*?)^:::[ ]*$/gm, (_, d) => `{{salida ${Buffer.from(d).toString("base64")}}}`)
   .replace(/^:::boceto (\S+) ?(.*)$/gm, (_, c, d) => `{{boceto ${Buffer.from(`${c}|${d.trim()}`).toString("base64")}}}`);
 
 /** Markdown con $…$, $$…$$ y [[ficha|texto]]. */
@@ -54,7 +64,7 @@ export function texto(fuente, enLinea = false) {
   const guardado = [];
   const guarda = (html) => `@@${guardado.push(html) - 1}@@`;
   let t = fuente
-    .replace(/\{\{(anota|boceto) (\S+?)\}\}/g, (_, k, b) => { const d = Buffer.from(b, "base64").toString("utf8"); if (k === "anota") return `\n\n${guarda(anotada(d))}\n\n`; const [c, con] = d.split("|"); return `\n\n${guarda(`<nota-boceto data-cual="${c}" data-con="${con}"></nota-boceto>`)}\n\n`; })
+    .replace(/\{\{(anota|boceto|salida) (\S+?)\}\}/g, (_, k, b) => { const d = Buffer.from(b, "base64").toString("utf8"); if (k === "salida") return `\n\n${guarda(salida(d))}\n\n`; if (k === "anota") return `\n\n${guarda(anotada(d))}\n\n`; const [c, con] = d.split("|"); return `\n\n${guarda(`<nota-boceto data-cual="${c}" data-con="${con}"></nota-boceto>`)}\n\n`; })
     .replace(/@lohr\(([^)]+)\)/g, (_, c) => cita(c))
     .replace(/```(\w*)\n([\s\S]*?)```/g, (_, l, c) => `\n\n${guarda(`<pre class="codigo" data-lenguaje="${l}"><code>${escapa(c.trimEnd()).replace(/#(?![0-9]+;) .*$/gm, (x) => `<i>${x}</i>`)}</code></pre>`)}\n\n`)
     .replace(/`([^`]+)`/g, (_, c) => guarda(`<code>${escapa(c)}</code>`))
