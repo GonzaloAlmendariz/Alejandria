@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CUENTAS } from "../src/pantallas/Calculadora";
+import { CUENTAS } from "../src/comun/cuentas";
 import { combina, cuantil, lecturas, lee, leeLista, mezcla, num, Phi, S2, Sxy } from "../src/comun/numeros";
 
 it("lee lo que escribe una persona", () => {

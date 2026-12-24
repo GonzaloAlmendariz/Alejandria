@@ -6,16 +6,18 @@ preguntas: ["¿Cuántos alumnos entrevisto por aula?", "¿Conviene encuestar al 
 El número depende de dos datos: cuánto se parecen los alumnos de un mismo salón y cuánto cuesta entrar a uno más.
 
 ## Correlación intraclase
-Mide cuánto se parecen los alumnos de un aula. Busca una encuesta anterior con la misma pregunta y calcula su [[icc|correlación intraclase]]. Las notas y las opiniones sobre un docente se parecen mucho dentro del aula. La edad y el sexo se parecen menos.
+Mide cuánto se parecen los alumnos de un aula. Busca una encuesta anterior con la misma pregunta y calcula su [[icc|correlación intraclase]]. Las notas y las opiniones sobre un docente se parecen mucho dentro del aula. La edad y el sexo se parecen menos. El 0.15 del ejemplo es posible en una encuesta de opinión. En logro escolar es más alta: en primaria, en el Perú, va de [[icc|0.35 a 0.45]].
+:::campos r
+:::
 
-## Comparación de dos repartos
-Con una correlación de 0.15, posible en una encuesta de opinión, 600 alumnos en 60 aulas valen como 255 elegidos al azar. Los mismos 600 en 30 aulas valen como 156. El total es igual y la precisión es menor. En logro escolar la correlación es más alta: en primaria, en el Perú, va de [[icc|0.35 a 0.45]]. Con 0.40, los 600 alumnos en 60 aulas valen como 130.
-:::calculadora deff n=600 b=10 r=0.15
+## Alumnos y aulas
+Con una correlación de 0.15, 600 alumnos en 60 aulas valen como 255 elegidos al azar. Los mismos 600 en 30 aulas valen como 156. El total es igual y la precisión es menor. Con 0.40, los 600 alumnos en 60 aulas valen como 130.
+:::campos n b
 :::
 
 ## Costo por aula y por encuesta
 Si entrar a un aula cuesta 60 soles y cada encuesta 5, el número óptimo está cerca de 8 alumnos por aula. Entre 6 y 12 la precisión cambia poco. La explicación está en [[cuantos-manzana|encuestas por manzana]].
-:::calculadora optimo-manzana a=60 b=5 r=0.15 m=10
+:::campos a q
 :::
 
 ## Aula completa
