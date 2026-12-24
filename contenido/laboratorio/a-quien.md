@@ -3,6 +3,7 @@ orden: 5
 titulo: Reparto de un programa
 capitulo: 3
 fichas: [sesgo-seleccion, sorteo]
+antes: sesgo-seleccion
 linea: "Un programa aumenta el gasto de cada hogar en 3 soles. La diferencia medida depende de quién lo recibe."
 apuesta:
   p: "¿Qué diferencia habrá entre quienes lo recibieron y quienes no? Si crees que gastarán menos, escribe un número negativo."
