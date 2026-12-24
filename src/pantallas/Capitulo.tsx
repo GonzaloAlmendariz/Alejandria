@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { avanceDe } from "../avance/eventos";
 import { puntoDePartida } from "../avance/siguiente";
 import { mezcla } from "../comun/numeros";
-import { useFoco, useHoy, useRecuerdo } from "../comun/ritmo";
+import { ponParte, useFoco, useHoy, useRecuerdo } from "../comun/ritmo";
 import { CAPITULOS, enLista, fichas, parteDe, porId, usadoPor, usaDe } from "../catalogo";
 import { NoEncontrada } from "../comun/Aviso";
 import { VerCamino } from "../comun/Camino";
@@ -19,6 +19,8 @@ const DICE = { "sin ver": "", vista: "Vista", "en marcha": "En curso", "por afir
 
 export function Capitulo({ n }: { n: number }) {
   const c = CAPITULOS[n - 1], { eventos } = useAvance();
+  // #/capitulo/2/mezcla abre el capítulo en esa parte.
+  useEffect(() => ponParte(location.hash.split("/")[3] ?? ""), [n]);
   if (!c) return <NoEncontrada titulo="Capítulo no encontrado" causa="Los capítulos van del 1 al 20." />;
   const parte = parteDe(n), g = c.pagina, sin = c.fichas.filter((f) => !f.escrita).length;
   return <article data-capitulo={n}>

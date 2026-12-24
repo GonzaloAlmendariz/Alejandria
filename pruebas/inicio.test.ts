@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { avanceDe, dia, type Datos, type Evento } from "../src/avance/eventos";
-import { avances, consultas, estudio, pasoDe } from "../src/avance/inicio";
+import { avances, consultas, estudio, luzDe, pasoDe } from "../src/avance/inicio";
+import { deFuera, delObjetivo, objetivoElegido, OBJETIVOS } from "../src/avance/objetivo";
+import { siguientes } from "../src/avance/siguiente";
 import type { Resumen } from "../src/tipos";
 
 const D = 86_400_000, cero = Date.UTC(2026, 0, 5, 17);
@@ -61,4 +63,26 @@ it("repartir los registros por ficha da lo mismo que recorrerlos todos", () => {
   const l = [...todos(0, "uno"), responde(2, "uno", 1), ...todos(3, "dos"), responde(9, "uno", 2), e(10, { tipo: "ajuste", clave: "conocida:tres", valor: "si" })], a = avances(l, fichas);
   expect(a.get("tres")!.debe).not.toBeNull();
   for (const f of fichas) expect(a.get(f.id)).toEqual(avanceDe(f.id, l, f.clases));
+});
+
+describe("objetivo de estudio", () => {
+  const elige = (valor: string) => e(20, { tipo: "ajuste", clave: "objetivo", valor });
+  it("vale la última elección y una clave desconocida es el temario completo", () => {
+    expect(objetivoElegido([elige("impacto"), elige("maestria")]).clave).toBe("maestria");
+    expect([[], [elige("otra")]].map((l) => objetivoElegido(l).clave)).toEqual(["todo", "todo"]);
+    expect(delObjetivo([elige("todo")], fichas)).toBeUndefined();
+  });
+  it("suma las previas de otros capítulos, también las indirectas", () => {
+    const l = [ficha("a", 4), ficha("b", 4, ["a"]), ficha("c", 7, ["b"]), ficha("d", 5, ["c"]), ficha("e", 12)];
+    expect(deFuera(OBJETIVOS[2], l).map((f) => f.id)).toEqual(["a", "b", "c"]); expect([...delObjetivo([elige("encuestas")], l)!].sort()).toEqual(["a", "b", "c", "d"]);
+  });
+  it("la ficha siguiente sale del objetivo y pasa antes por la previa que falta", () => {
+    const l = [ficha("a", 4), ficha("z", 12), ficha("d", 5, ["a"])], prefiere = delObjetivo([elige("encuestas")], l);
+    expect(siguientes(l, [], { prefiere })[0].id).toBe("a"); expect(siguientes(l, [responde(0, "a", 1)], { prefiere })[0].id).toBe("d");
+  });
+});
+
+it("luces: apagada, a medias con respuestas y entera con la mitad de las fichas dominada", () => {
+  const de = (...l: string[]) => luzDe(l as Parameters<typeof luzDe>[0]);
+  expect([de("sin ver", "vista"), de("en marcha", "sin ver"), de("dominada", "sin ver", "vista"), de("dominada", "por afirmar"), de()]).toEqual([0, 1, 1, 2, 0]);
 });
