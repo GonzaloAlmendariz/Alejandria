@@ -10,8 +10,11 @@ type Suelto = { e: HTMLElement; clave: string };
 type Abierto = { clave: string; margen: HTMLElement | null };
 const FORMULA = ".anota-ec,.ec,.katex", AJENO = "button,a,input,summary,.termino,.escena,.nota dt,.significado", CERCA = 22;
 
-/** El margen empieza debajo del título de la sección, que queda fijo al bajar. */
-const mideTitulo = (ancho: HTMLElement, h2: HTMLElement) => ancho.style.setProperty("--alto-titulo", `${h2.offsetHeight + 16}px`);
+/** El margen empieza debajo del título de la sección, que queda fijo al bajar. El título reserva el alto del margen para que al final los dos suban juntos. */
+const mideTitulo = (ancho: HTMLElement, h2: HTMLElement) => {
+  ancho.style.setProperty("--alto-titulo", `${h2.offsetHeight + 16}px`);
+  ancho.style.setProperty("--alto-margen", `${Math.max(0, ...[...ancho.querySelectorAll<HTMLElement>(":scope>.al-margen")].map((x) => x.offsetHeight))}px`);
+};
 
 /** Un símbolo se explica donde se está leyendo: en el margen del título, o en una hoja abajo si no hay margen.
  *  Vale con el dedo, con el puntero y con el teclado: cada fórmula es una parada y las flechas recorren sus símbolos. */
@@ -77,9 +80,13 @@ export function Significado({ f, modo }: { f: Ficha; modo: string }) {
     if (!abierto) return;
     const e = tocado.current!, otros = formulas().flatMap(de).filter((s) => s.clave === abierto.clave && s.e !== e).map((s) => s.e);
     e.classList.add("tocado"); otros.forEach((o) => o.classList.add("tambien"));
+    const alto = abierto.margen; if (alto) mideTitulo(alto, alto.querySelector<HTMLElement>(":scope>h2")!);
     if (!abierto.margen) { const b = e.getBoundingClientRect(), y = hoja.current!.getBoundingClientRect().top; if (b.bottom > y - 12) scrollBy({ top: b.bottom - y + 40, behavior: quieto() ? "auto" : "smooth" }); }
     return () => { e.classList.remove("tocado"); otros.forEach((o) => o.classList.remove("tambien")); };
   }, [abierto]);
+  // Al cerrarlo, el título vuelve a reservar solo lo que ocupan los pasos.
+  const margen = abierto?.margen;
+  useEffect(() => (margen ? () => mideTitulo(margen, margen.querySelector<HTMLElement>(":scope>h2")!) : undefined), [margen]);
 
   const r = abierto && T.get(abierto.clave);
   if (!abierto || !r) return null;
@@ -97,7 +104,7 @@ export function Pasos({ titulos }: { titulos: string[] }) {
   useEffect(() => {
     let n = 0;
     const ancho = ref.current!.closest<HTMLElement>(".ancho")!, h2 = ancho.querySelector<HTMLElement>(":scope>h2")!, titulo = new ResizeObserver(() => mideTitulo(ancho, h2));
-    titulo.observe(h2);
+    titulo.observe(h2); titulo.observe(ref.current!);
     const mira = () => { n = 0; if (ref.current?.offsetParent) pon(Math.max(0, pasos().findLastIndex((x) => x.getBoundingClientRect().top < innerHeight * 0.4))); }, f = () => { n ||= requestAnimationFrame(mira); };
     f(); addEventListener("scroll", f, { passive: true }); addEventListener("resize", f);
     return () => { titulo.disconnect(); cancelAnimationFrame(n); removeEventListener("scroll", f); removeEventListener("resize", f); };

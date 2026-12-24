@@ -159,6 +159,13 @@ try {
     await mide(p); await p.getByRole("button", { name: "Volver a Notación" }).click(); await p.waitForTimeout(300);
     const v = await ve(); if (Math.abs(v.y - antes.y) > 3 || v.en !== "Notación") falla(p.donde, `volver del salto dejó la página en ${v.y} y estaba en ${antes.y}; marca ${v.en}`);
   });
+  // Al final de la demostración, los pasos del margen suben junto con el título y no quedan encima.
+  if (!solo) trabajos.push(async (p, tel) => {
+    if (tel) return;
+    await abre(p, "/ficha/error-estandar", ".pasos");
+    const junto = await p.evaluate(async () => { const s = document.querySelector("#s-demostracion"), y = s.getBoundingClientRect().bottom + scrollY; let m = Infinity; for (let d = 900; d > 0; d -= 60) { scrollTo({ top: y - d, behavior: "instant" }); await new Promise((r) => requestAnimationFrame(r)); m = Math.min(m, s.querySelector(".pasos").getBoundingClientRect().top - s.querySelector("h2").getBoundingClientRect().bottom); } return m; });
+    if (junto < 8) falla(p.donde, `los pasos del margen quedan a ${junto} px del título`);
+  });
   // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
   if (!solo) trabajos.push(async (p) => {
     await abre(p, "/indice", "main h1"); await p.waitForSelector("#lista-indice li"); await p.getByRole("button", { name: "Capítulos", exact: true }).click(); await p.waitForTimeout(300); await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(100);
