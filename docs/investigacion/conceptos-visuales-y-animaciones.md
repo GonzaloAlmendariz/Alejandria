@@ -1,6 +1,6 @@
 # Conceptos visuales y animaciones
 
-Investigación del 23 de diciembre de 2026. Los tres prototipos se mueven aquí: https://claude.ai/artifact/My9idbkYzcLfybhFpdxfSC (privado). El código está en `docs/investigacion/prototipos/`.
+Investigación del 23 de diciembre de 2026. Los tres prototipos se mueven aquí: https://claude.ai/artifact/My9idbkYzcLfybhFpdxfSC (privado). Con el visto bueno de Gonzalo pasaron a la app, y ahora viven en `src/figuras/recorridos/`.
 
 **En una frase:** las figuras de Alejandría ya eligen bien qué dibujar; lo que falta es que se vea cómo ese dibujo se convierte en la fórmula, paso a paso y con vuelta atrás.
 
@@ -94,17 +94,11 @@ Una por capítulo. Es criterio mío, salvo las filas 1, 2 y 11, que se apoyan en
 - **La covarianza con rectángulos (cap. 1).** Los rectángulos viajan a una columna sin cambiar de área, los blancos tapan a los azules y lo que queda se parte en cuatro: 25 entre 4 es 6.25. Los puntos se pueden mover en cualquier paso.
 - **Lo que se repite entre vecinos (cap. 6).** Una tabla de doce por doce. Al empujar cada fila, su largo es 1 + (b − 1)ρ. Es la demostración del paso 3 de la ficha, dibujada.
 
-**Probado:** todos los números, con cuentas aparte en `comprobar.py`. Cada paso y cada mando, en Chromium, en tres anchos (1360, 820 y 390 píxeles), de día y de noche: sin letras cortadas ni encimadas y sin valores rotos. Teclado, arrastre con mouse y "reducir movimiento".
+**Probado:** todos los números, con cuentas aparte. Cada paso y cada mando, en Chromium, en tres anchos (1360, 820 y 390 píxeles), de día y de noche: sin letras cortadas ni encimadas y sin valores rotos. Teclado, arrastre con mouse y "reducir movimiento".
 
 **No probado:** Safari, un iPad o un teléfono de verdad, y un lector de pantalla. Tampoco si a Gonzalo le enseñan algo, que es lo que importa.
 
-```
-npx vite build -c docs/investigacion/prototipos/vite.config.mjs   # queda en out/prototipos/index.html
-python3 docs/investigacion/prototipos/comprobar.py
-node docs/investigacion/prototipos/revisar.cjs                    # necesita Playwright aparte
-```
-
-Pasar uno a la app es mover su archivo a `src/figuras/capNN.ts` y `recorrido.ts` junto a `kit.ts`. No agregan dependencias.
+En la app son seis: se sumaron cuatro varianzas, estratos y proyección. La pieza común es `src/figuras/recorrido.ts`, y sus números se rehacen en `verificacion/recorridos.py`. No agregan dependencias.
 
 ## 7. Qué tan firme es la evidencia
 

@@ -33,7 +33,7 @@ Quien lee no conoce la notación matemática. Cada sección de una ficha con una
 - `contenido/fichas/<id>.md`, `contenido/capitulos/NN.md`, `contenido/guias/<id>.md`, `contenido/historias/<id>.md`, `contenido/laboratorio/<id>.md`. El formato está en `docs/formato.md`.
 - `contenido/lohr.yml`: todas las citas. Gonzalo no recuerda qué edición tiene, así que se cita la 3.ª. Para otra, se cambia solo ese archivo.
 - `src/estilos/app.css` dice cómo se ve cada pieza y `src/estilos/maqueta.css`, dónde va: borde común, tres zonas y cortes por ancho. `src/pantallas/reparto.ts` decide qué sube junto a una figura alta.
-- `src/figuras/capNN.ts`: las figuras de cada capítulo, con las piezas de `kit.ts`.
+- `src/figuras/capNN.ts`: las figuras de cada capítulo, con las piezas de `kit.ts`. `src/figuras/recorridos/` tiene las figuras por pasos, con `recorrido.ts`; sus cuentas están en `verificacion/recorridos.py`.
 - `src/laboratorio/`: las dinámicas. `cuentas.ts` tiene las simulaciones sin pantalla, `banco.ts` la figura común y `juegos.ts` cada dinámica. El valor real no se dibuja antes de la apuesta.
 - `electron/ipad.cjs`: el acceso desde el iPad por Tailscale. Escucha solo en 127.0.0.1 y atiende solo a la cuenta dueña; nunca se usa Funnel. `scripts/sw.js` guarda la app para abrirla sin internet.
 - `src/avance/` y `electron/avance.cjs`: el avance. `src/buscador/`: la búsqueda.

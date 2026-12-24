@@ -1,14 +1,11 @@
-import { azar, fijo, media, num, sortea } from "../../../src/comun/numeros";
-import { EE, GASTO, MU, N, SC, TODOS } from "../../../src/figuras/ciudad3d";
-import { apunta, C, elige, filete, lin, pol, quebrada, real, rec, svg, txt, boton, fila, el, type Caja, type P2 } from "../../../src/figuras/kit";
-import { entre, fase, recorrido, suave, turno } from "./recorrido";
+import { azar, fijo, media, num, sortea } from "../../comun/numeros";
+import { EE, GASTO, MU, N, SC, TODOS } from "../ciudad3d";
+import { apunta, C, elige, lin, quebrada, real, rec, svg, txt, boton, fila, el, type Figura, type P2 } from "../kit";
+import { casita, entre, fase, octagono, recorrido, suave, turno } from "../recorrido";
 
 const CUANTOS = 200, LETRA: Record<number, string> = { 4: "cuatro", 9: "nueve", 25: "veinticinco" };
-/** Una casa es siempre un hogar; un octágono, siempre un promedio. No comparten forma ni color. */
-const casita = (x: number, y: number, a: number, f: string, e = filete) => pol([[x - a, y + a], [x - a, y - a * 0.2], [x, y - a * 1.1], [x + a, y - a * 0.2], [x + a, y + a]], f, e);
-const octagono = (x: number, y: number, r: number, f: string, e = "") => pol([...Array(8).keys()].map((k): P2 => { const g = Math.PI / 8 + (k * Math.PI) / 4; return [x + (r / Math.cos(Math.PI / 8)) * Math.cos(g), y + (r / Math.cos(Math.PI / 8)) * Math.sin(g)]; }), f, e);
 
-export function promedio(c: Caja) {
+export const figura: Figura = (c) => {
   let n = 9, semilla = 15, x: number[] = [], otros: number[] = [], fantasma: { n: number; v: number[] } | null = null;
   const r = azar(77), promedios = (k: number) => [...Array(CUANTOS - 1)].map(() => media(sortea(TODOS, k, r).map((i) => GASTO[i])));
   const saca = () => { x = sortea(TODOS, n, azar(semilla * 97 + n)).map((k) => GASTO[k]); };
@@ -16,16 +13,15 @@ export function promedio(c: Caja) {
   saca(); otros = promedios(n);
 
   const R = recorrido(c.raiz, {
-    donde: "Capítulo 1: Error estándar", titulo: "Del hogar al promedio",
-    entrada: "Por qué un promedio se mueve menos que un hogar, y por qué se divide entre la raíz de n.",
-    formula: [String.raw`\parte{ee}{\operatorname{SE}(\bar y)}=\sqrt{\parte{fpc}{1-\frac nN}}\;\;\frac{\parte{S}{S}}{\parte{n}{\sqrt n}}`],
+    nombre: "Del hogar al promedio",
+    formula: [String.raw`\parte{ee}{\operatorname{SE}(\bar y)}=\sqrt{\parte{fpc}{1-\frac nN}}\;\;\parte{todo}{\frac{\parte{S}{S}}{\parte{n}{\sqrt n}}}`],
     lee: "cuánto se alejan los hogares, repartido entre la raíz de cuántos sorteas.",
     pasos: [
-      { titulo: "La ciudad", parte: "S", dice: () => `Arriba están los ${N} hogares, cada uno en lo que gasta. En lo típico, un hogar se aleja ${fijo(SC, 1)} soles del centro. Eso es S.` },
-      { titulo: `Sorteas unos cuantos`, parte: "n", ms: 1500, dice: () => `Salen ${LETRA[n]} casas. Cada una cae en su gasto: de ${num(Math.min(...x), 1)} a ${num(Math.max(...x), 1)} soles.` },
-      { titulo: "Se juntan en su promedio", parte: "n", ms: 1700, dice: () => `Las que gastan poco y las que gastan mucho se compensan. Las ${LETRA[n]} terminan en un solo punto: ${fijo(media(x), 1)} soles.` },
-      { titulo: "Bajas solo el promedio", parte: "ee", ms: 1100, dice: () => "El octágono azul pasa a otra recta, con la misma escala. En esa recta ya no hay hogares: cada punto es una encuesta entera." },
-      { titulo: "Repites la encuesta", parte: "ee S n fpc", ms: 3200, dice: () => `Son ${CUANTOS} encuestas de ${n} hogares. Sus promedios se alejan ${fijo(tipico(), 2)} soles en lo típico; la fórmula da ${fijo(EE(n), 2)}. Es ${fijo(SC, 1)} entre ${num(Math.sqrt(n))}, y apenas menos porque ya visitaste a ${n} de ${N}.` },
+      { titulo: "Gasto de los hogares", parte: "S", dice: () => `Arriba están los ${N} hogares, cada uno en lo que gasta. En lo típico, un hogar se aleja ${fijo(SC, 1)} soles del centro. Eso es S.` },
+      { titulo: "Muestra al azar", parte: "n", ms: 1500, dice: () => `Salen ${LETRA[n]} casas. Cada una cae en su gasto: de ${num(Math.min(...x), 1)} a ${num(Math.max(...x), 1)} soles.` },
+      { titulo: "Promedio de la muestra", parte: "n", ms: 1700, dice: () => `Las que gastan poco y las que gastan mucho se compensan. Las ${LETRA[n]} terminan en un solo punto: ${fijo(media(x), 1)} soles.` },
+      { titulo: "Recta de los promedios", parte: "ee", ms: 1100, dice: () => "El octágono azul pasa a otra recta, con la misma escala. En esa recta ya no hay hogares: cada punto es una encuesta entera." },
+      { titulo: "Promedios de 200 encuestas", parte: "ee todo fpc", ms: 3200, dice: () => `Son ${CUANTOS} encuestas de ${n} hogares. Sus promedios se alejan ${fijo(tipico(), 2)} soles en lo típico; la fórmula da ${fijo(EE(n), 2)}. Es ${fijo(SC, 1)} entre ${num(Math.sqrt(n))}, y apenas menos porque ya visitaste a ${n} de ${N}.` },
     ],
     dibuja: (t) => pinta(t),
   });
@@ -43,7 +39,7 @@ export function promedio(c: Caja) {
     const g = hist(GASTO, paso), alto = 84 / Math.max(...g.values());
     for (const [k, c2] of g) q += rec(X(k * paso) + 0.5, y1 - c2 * alto, X(paso) - X(0) - 1, c2 * alto, C.poblacion);
     q += lin([0, y1], [W, y1]) + txt(0, 18, "Los hogares", { w: 600 }) + txt(0, y3 - 150, "Los promedios", { w: 600 }) + lin([0, y3], [W, y3]);
-    for (const v of [0, 10, 20, 30, 40]) q += txt(X(v), y3 + 22, v, { a: v ? "middle" : "start" });
+    for (const v of W < 330 ? [0, 10, 20, 30] : [0, 10, 20, 30, 40]) q += txt(X(v), y3 + 22, v, { a: v ? "middle" : "start" });
     q += txt(W, y3 + 22, "soles", { a: "end" });
     q += real([X(MU), 26], [X(MU), y3], 3);
     // Los sorteados caen, se juntan y dejan su huella
@@ -65,9 +61,9 @@ export function promedio(c: Caja) {
     if (t > 3.9) q += cota(y3 - 150, EE(n), `SE = ${fijo(EE(n), 1)}`);
     if (t < 0.1) q += apunta([X(MU) + (corta ? 34 : 90), corta ? 206 : 192], [X(MU) + 5, corta ? 176 : 166], [corta ? `centro: ${fijo(MU, 1)}` : `el centro real, ${fijo(MU, 1)}`], { a: "start", debajo: true, curva: 0.2 });
     if (t >= 1 && t < 1.3) q += apunta([corta ? 4 : 10, 290], [X(Math.min(...x)), carril + 44], corta ? ["cada una en su gasto"] : ["cada casa cae en lo que gasta"], { a: "start", debajo: true, curva: 0.15 });
-    if (t >= 1.95 && t < 2.3) q += apunta([corta ? W * 0.6 : W * 0.7, 288], [X(m) + 14, carril + 22], corta ? ["un solo número:", `${fijo(m, 1)} soles`] : [`${LETRA[n]} casas, un solo`, `número: ${fijo(m, 1)} soles`], { a: "start", debajo: true, curva: 0.2 });
+    if (t >= 1.95 && t < 2.3) q += apunta([W - 4, 288], [X(m) + 14, carril + 22], corta ? ["un solo número:", `${fijo(m, 1)} soles`] : [`${LETRA[n]} casas, un solo`, `número: ${fijo(m, 1)} soles`], { a: "end", debajo: true, curva: 0.2 });
     if (t >= 2.95 && t < 3.2) q += apunta([corta ? W * 0.62 : W * 0.66, y3 - 74], [mio[0] + 12, mio[1] - 6], ["una encuesta"], { a: "start", curva: 0.2 });
     s.pon(W, H, q);
   };
   c.dibuja(() => R.refresca());
-}
+};
