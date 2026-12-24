@@ -35,6 +35,13 @@ $$\n{1}{\hat\tau}=\bar y_{\n{2}{1}}-\bar y_{\n{3}{0}}$$
 - $S_1^2,\;S_0^2$ | **Las varianzas de $Y(1)$ y de $Y(0)$** entre todas las unidades, con $N-1$ abajo. | $\tfrac53$ y $\tfrac{20}3$
 - $S_\tau^2$ | **La varianza de los efectos.** No se puede estimar. | $\tfrac53$
 - $s_1^2,\;s_0^2$ | **Las varianzas que ves** dentro de cada grupo. | con A y D: $4.5$ y $2$
+- $u_i=Y_i(1)+\tfrac{n_1}{n_0}Y_i(0)$ | **Los dos resultados de una unidad en un solo número.** Sirve para el paso 2. | $7,10,13,16$
+- $S_u^2$ | **La varianza de los $u_i$.** | $15$
+- $S_{10}$ | **La covarianza entre $Y(1)$ y $Y(0)$.** No se puede estimar. | $\tfrac{10}3$
+
+### Símbolos de fichas anteriores
+- $Y_i(1),\;Y_i(0)$ | **Lo que tendría $i$ con el programa y sin él.** | $5,6,7,8$ y $2,4,6,8$
+- $\bar Y(1),\;\bar Y(0)$ | **Sus promedios en todas las unidades.** | $6.5$ y $5$
 
 ## Definición y supuestos
 **Asignación aleatoria completa.** De las $N$ unidades del estudio se eligen $n_1$ por sorteo, de modo que cada conjunto de $n_1$ tenga la misma probabilidad. Es una muestra aleatoria simple. Lo que se sortea es quién muestra su $Y(1)$, y los demás muestran su $Y(0)$.

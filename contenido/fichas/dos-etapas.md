@@ -34,8 +34,13 @@ $$\n{1}{p}_{\n{2}{g}}=\frac{\n{3}{M_g}}{\n{4}{M}}$$
 - $p_g=M_g/M$ | **La probabilidad del grupo en cada extracción.** | $0.4,\,0.3,\,0.2,\,0.1$
 - $\bar y_{\mathcal Ug}$ | **El promedio real del grupo.** |
 - $S_g^2$ | **La varianza dentro del grupo.** |
-- $\bar y_g$ | **El promedio de tus $b$ encuestas** en ese grupo. |
-- $\bar y$ | **El promedio de todas tus encuestas.** |
+- $\bar y_g$ | **El promedio de tus $b$ entrevistas** en ese grupo. |
+- $\bar y$ | **El promedio de todas tus entrevistas.** |
+- $G,\;\bar y_G$ | **El grupo que salga** y el promedio de tu muestra en él. Con mayúscula, todavía no se sabe cuál es. |
+- $V_1,\;V_2$ | **Las dos partes de la varianza:** por los grupos que salen y por las personas que salen. |
+
+### Símbolos de fichas anteriores
+- $\bar y_{\mathcal U}$ | **El promedio real de todos.** |
 
 ## Definición y supuestos
 Pon a los 100 alumnos en fila, aula por aula, y señala un punto al azar. El aula donde cae es la que sale:
@@ -60,7 +65,7 @@ $$\pi_i=\frac{c\,\n{1}{M_g}}M\cdot\frac b{\n{2}{M_g}}=\frac{cb}M$$
 ### b. Promedio simple insesgado
 :::anota
 $$E(\n{1}{\bar y})=\n{2}{\bar y_{\mathcal U}}$$
-1 arriba | el promedio de tus encuestas, sin pesos
+1 arriba | el promedio de tus entrevistas, sin pesos
 2 abajo | el de todos los alumnos
 :::
 ### c. Dos fuentes de error
@@ -86,7 +91,9 @@ $$\n{1}{\frac{40}{100}\cdot\frac5{40}}=0.05=\n{2}{\frac{10}{100}\cdot\frac5{10}}
 :::usa inclusion
 Dos etapas: se multiplican las probabilidades.
 :::
-
+:::cuenta 5 alumnos de 100
+En las cuatro aulas sale $\tfrac5{100}=0.05$. En la de 30: $\tfrac{30}{100}\cdot\tfrac5{30}$.
+:::
 ### 2. Esperanza de una extracción
 Sea $G$ el grupo que sale. Dentro de él tienes una muestra simple, así que $E(\bar y_G\mid G=g)=\bar y_{\mathcal Ug}$. Promedia sobre los grupos con sus probabilidades:
 :::anota
@@ -99,6 +106,9 @@ $\bar y$ es el promedio de $c$ extracciones con esa misma esperanza. **Queda pro
 :::usa promedio-grupo
 El promedio de los promedios condicionales, con sus pesos, es el promedio total.
 :::
+:::cuenta Con promedios inventados
+Si las aulas promedian 12, 13, 14 y 15: $0.4\cdot12+0.3\cdot13+0.2\cdot14+0.1\cdot15=13$. Es el promedio de los 100 alumnos.
+:::
 ### 3. Separación de la varianza
 La varianza de $\bar y_G$ es la de los promedios condicionales más el promedio de las varianzas condicionales:
 :::anota
@@ -109,8 +119,14 @@ $$V(\bar y_G)=\n{1}{\sum_gp_g(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2}+\n{2}
 :::usa entre-dentro
 $V(Y)=V[E(Y\mid G)]+E[V(Y\mid G)]$.
 :::
+:::cuenta Con los mismos promedios
+La primera parte es $0.4\cdot1+0.3\cdot0+0.2\cdot1+0.1\cdot4=1$. Si $S_g^2=10$ en todas, la segunda es $2\cdot(1-5\cdot4/100)=1.6$.
+:::
 ### 4. Promedio de las extracciones
 Las $c$ extracciones son independientes y tienen la misma varianza. La de su promedio es esa entre $c$. **Queda probado (c).**
+:::cuenta De una a cuatro extracciones
+Con una, la varianza es $1+1.6=2.6$. Con cuatro, $2.6/4=0.65$.
+:::
 :::nota Cómo reducir el error
 Encuestar a más personas por grupo no toca el primer sumando. Para bajar todo hacen falta más grupos.
 :::
@@ -212,7 +228,7 @@ $$\n{1}{\frac{40+60}{20}}=5\qquad\n{2}{\frac{40+60/2}{10}}=7$$
 1 arriba | el doble de aulas: baja todo
 2 abajo | el doble de alumnos: solo baja el 60
 :::
-Duplicar alumnos en vez de aulas cuesta las mismas encuestas y deja la varianza cerca de 7.
+Duplicar alumnos en vez de aulas cuesta las mismas entrevistas y deja la varianza cerca de 7.
 :::
 ### Media ponderada y promedio de aulas
 Demuestra que, con aulas sorteadas según tamaño y encuestadas completas, la media ponderada con pesos proporcionales a $1/M_g$ es el promedio simple de los promedios de aula.

@@ -28,6 +28,8 @@ Las cuatro casas gastan 2, 4, 6 y 8. Mientras más gastan, menos abren la puerta
 - $h,\;W_h$ | **Celda de ajuste,** un grupo que conoces, y su parte de la población. |
 :::boceto puertas 2 0.9 4 0.7 6 0.5 8 0.3
 - $\bar\varphi_h,\;\operatorname{Cov}_h$ | **Lo mismo, dentro de la celda.** |
+- $\bar y_{\text{sí}},\;\bar y_{\text{no}}$ | **El promedio de quienes contestan** y el de quienes no. |
+- $N$ | **Cuántas personas hay.** | $4$
 
 :::anota
 $$\operatorname{Cov}=\frac{\n{1}{(0.9-0.6)}\n{2}{(2-5)}+\dots+(0.3-0.6)(8-5)}{4}=\n{3}{-0.5}$$
@@ -84,6 +86,9 @@ $$\bar y_\varphi=\frac{\n{1}{\frac1N}\sum\varphi_iy_i}{\frac1N\sum\varphi_i}=\fr
 1 arriba | lo mismo arriba y abajo: no cambia nada
 2 abajo | y lo de abajo ya es un promedio
 :::
+:::cuenta En las cuatro casas
+$\tfrac{10}4=2.5$ y $\tfrac{2.4}4=0.6$. El cociente es $4.17$.
+:::
 ### 2. Aparición de la covarianza
 :::anota
 $$\frac1N\sum\varphi_iy_i=\n{1}{\bar\varphi\,\bar y_{\mathcal U}}+\n{2}{\operatorname{Cov}(\varphi,y)}$$
@@ -114,6 +119,9 @@ $$\bar y_{\text{sí}}-\bigl[\n{1}{\bar\varphi\,\bar y_{\text{sí}}}+\n{2}{(1-\ba
 :::usa promedio-grupo
 El total es el promedio de los grupos con sus pesos.
 :::
+:::cuenta Si solo contestan 2 y 4
+$\bar\varphi=0.5$, $\bar y_{\text{sí}}=3$ y $\bar y_{\text{no}}=7$. El sesgo es $0.5\,(3-7)=-2$: ves 3 y el promedio real es 5.
+:::
 ### 4. Sesgo por celda
 :::anota
 $$\sum_hW_h\,\n{1}{\bar y_{\varphi h}}-\sum_hW_h\,\n{2}{\bar y_{\mathcal Uh}}=\sum_hW_h(\n{3}{\bar y_{\varphi h}-\bar y_{\mathcal Uh}})$$
@@ -122,6 +130,9 @@ $$\sum_hW_h\,\n{1}{\bar y_{\varphi h}}-\sum_hW_h\,\n{2}{\bar y_{\mathcal Uh}}=\s
 3 arriba | el sesgo de la celda: aplica (a)
 :::
 **Queda probado (c).**
+:::cuenta Una celda por manzana
+En la de 2 y 4 ves $2.875$ en vez de $3$. En la de 6 y 8, $6.75$ en vez de $7$. El sesgo es $\tfrac12(-0.125)+\tfrac12(-0.25)=-0.19$. Sin ajustar era $-0.83$.
+:::
 :::nota Condición para que desaparezca
 Basta con que en cada celda todos tengan la misma $\varphi$, o la misma $y$. Por eso sirven las celdas que explican quién contesta **y** lo que preguntas.
 :::
@@ -148,7 +159,7 @@ $$\frac{0.0192}{0.64}=0.03$$
 **Ajustando por tipo de vivienda** vuelve a 42, si dentro de cada tipo contestar no depende de la opinión. Eso no se puede comprobar con tu propia encuesta.
 
 :::nota Sesgo y tamaño de muestra
-El sesgo no tiene $n$. Con más encuestas, el intervalo se angosta alrededor de 45.
+El sesgo no tiene $n$. Con más entrevistas, el intervalo se angosta alrededor de 45.
 :::
 
 ## Problemas
@@ -194,7 +205,7 @@ $$\n{1}{0.8\cdot50}+0.2\cdot\n{2}{0}=40$$
 1 arriba | lo que sí sabes
 2 abajo | nadie de los que faltan dice que sí
 :::
-Con un 100 en vez de ese 0 sale 60. Entre 40 y 60 no tuviste que suponer nada, y con más encuestas el rango no se achica.
+Con un 100 en vez de ese 0 sale 60. Entre 40 y 60 no tuviste que suponer nada, y con más entrevistas el rango no se achica.
 :::
 ### Variables para las celdas de ajuste
 Encuesta sobre horas de trabajo. Contestan menos quienes pasan el día fuera. ¿Qué celdas de ajuste ayudan más?
@@ -275,7 +286,7 @@ base <- dplyr::filter(base, contesto == 1)
 1. Qué dos cosas debe explicar una buena celda de ajuste.
 1. Qué parte del ajuste es un supuesto que no puedes comprobar.
 :::modelo Por qué duplicar la muestra no arregla nada.
-El sesgo depende de quién contesta y de cuánto se diferencia de quien no contesta. Con más encuestas llegan más personas del mismo tipo. Si el resultado apunta a 45 % y el real es 42 %, con el doble de gente sigue apuntando a 45 %, con un margen más angosto.
+El sesgo depende de quién contesta y de cuánto se diferencia de quien no contesta. Con más entrevistas llegan más personas del mismo tipo. Si el resultado apunta a 45 % y el real es 42 %, con el doble de gente sigue apuntando a 45 %, con un margen más angosto.
 - El sesgo no tiene $n$ en su fórmula.
 - Más encuestas traen más de quienes sí contestan.
 - El margen se achica alrededor del valor equivocado.

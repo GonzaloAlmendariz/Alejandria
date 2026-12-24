@@ -101,6 +101,19 @@ $50-30$.
 :::solución
 La recta pasa por los dos promedios: $a=50-3\cdot10=20$.
 :::
+### Dirección que reduce el error
+En una recta de prueba, la derivada de la suma de errores al cuadrado respecto de la pendiente es −40, y respecto del intercepto es 0. ¿Qué cambio pequeño reduce la suma?
+:::opciones
+- Subir la pendiente :: Correcto. Una derivada negativa indica que la suma baja cuando la pendiente sube.
+- Bajar la pendiente :: Al bajarla, la suma aumenta: la derivada es negativa.
+- Ninguno, porque una derivada ya es 0 :: En el mínimo las dos derivadas valen 0. Aquí solo una lo cumple.
+:::
+:::pista
+La derivada dice cuánto cambia la suma cuando la pendiente sube un poco.
+:::
+:::solución
+Si la pendiente sube 0.01, la suma cambia en cerca de $-40\cdot0.01=-0.4$.
+:::
 
 ## Cuándo no vale
 - **Si $x$ no varía,** el valle no tiene un fondo: es un canal. Infinitas rectas dan la misma suma.

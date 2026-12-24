@@ -116,6 +116,16 @@ const nombraLaCorrecta = (solucion, opciones) => {
   return solucion.replace(/^La primera\.(?=\s|$)/, () => `La opción correcta es: ${bien}${/[.?!]"?$/.test(bien) ? "" : "."}${porque}`);
 };
 
+/** Un cálculo ajeno con un error: cada línea es una opción, en su orden. Las de antes están bien y las de después lo arrastran. */
+function calculo(arg, dentro) {
+  const malo = Number(arg) - 1, filas = dentro.split("\n"), lineas = filas.filter((l) => l.startsWith("- ")).map((l) => l.slice(2).split(" | ")), corrige = filas.find((l) => l.startsWith("corrige | "))?.split(" | ");
+  if (!lineas[malo] || corrige?.length !== 3 || lineas.some((l) => l.length !== 2)) throw new Error(`:::calculo ${arg} necesita líneas "- paso | cuenta" y "corrige | cuenta | por qué"`);
+  const dice = (i) => (i === malo ? `${texto(corrige[2])}${texto(`Línea corregida: ${corrige[1]}.`)}` : texto(i < malo ? "Esta línea está bien. El error empieza después." : "La operación está bien hecha con el número que recibió. El error empieza antes."));
+  const opciones = lineas.map(([paso, cuenta], i) => ({ html: `<span class="linea"><span class="cual">${i + 1}</span><span>${texto(paso, true)}</span><span>${texto(cuenta, true)}</span></span>`, dice: dice(i) }));
+  // La correcta va primera, como en toda elección; "orden" dice cómo se muestran.
+  return { opciones: [opciones[malo], ...opciones.filter((_, i) => i !== malo)], orden: opciones.map((_, i) => (i === malo ? 0 : i < malo ? i + 1 : i)) };
+}
+
 function problema([titulo, cuerpo], donde) {
   const [enunciado, extra] = bloques(cuerpo);
   const p = { titulo, html: texto(enunciado), errores: [], pistas: [], solucion: "" };
@@ -136,7 +146,8 @@ function problema([titulo, cuerpo], donde) {
         const [o, r = ""] = l.replace(/^- /, "").split(" :: ");
         return { html: texto(o, true), dice: texto(r, true) };
       });
-    } else if (tipo === "pista") p.pistas.push(texto(dentro));
+    } else if (tipo === "calculo") Object.assign(p, calculo(arg, dentro));
+    else if (tipo === "pista") p.pistas.push(texto(dentro));
     else if (tipo === "solución") p.solucion = texto(nombraLaCorrecta(dentro, extra.find((x) => x.tipo === "opciones")?.dentro));
     else throw new Error(`${donde}: bloque desconocido ":::${tipo}" en un problema`);
   }
@@ -246,8 +257,9 @@ export function compilaFicha(archivo, temario) {
 /** Lo que necesitan el índice, el buscador y las vistas breves. La teoría y la fórmula viajan con cada ficha. */
 export function resumen(f) {
   const { secciones, apuesta, confunde, formula: _, ...r } = f;
+  const cita = [...new Set(secciones.flatMap((s) => [...(s.lados ?? []), ...(s.partes ?? []).flatMap((p) => p.lados ?? [])]).filter((l) => l.tipo === "usa" && l.ficha && l.ficha !== f.id).map((l) => l.ficha))];
   const familias = Object.fromEntries(secciones.flatMap((s) => (s.problemas ?? []).flatMap((p, k) => p.errores.filter((e) => e.familia).map((e) => [`${f.id}-p${k + 1}:${e.valor}`, e.familia]))));
-  return { ...r, ...(Object.keys(familias).length && { familias }), cotidianas: COTIDIANAS[f.id] ?? [], formas: FORMAS[f.id] ?? [], funciones: deR(secciones.find((s) => s.tipo === "r")?.html ?? ""), escrita: true, clases: clases(f), partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
+  return { ...r, cita, ...(Object.keys(familias).length && { familias }), cotidianas: COTIDIANAS[f.id] ?? [], formas: FORMAS[f.id] ?? [], funciones: deR(secciones.find((s) => s.tipo === "r")?.html ?? ""), escrita: true, clases: clases(f), partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
 }
 
 export function compilaCapitulo(archivo) {
@@ -282,16 +294,17 @@ export function compilaGuia(archivo) {
   };
 }
 
-/** Una historia: media página, idea principal, información sin confirmar y fuentes. */
+/** Una historia: media página, resultado (si una figura pide estimarlo antes), idea principal, información sin confirmar y fuentes. */
 export function compilaHistoria(archivo) {
   const [c, crudo] = cabecera(archivo), cuerpo = crudo.replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0"); // 2 037 615 no se parte en dos líneas
   const [relato, partes] = corta(cuerpo, "##");
   const p = Object.fromEntries(partes), duda = ["Información sin confirmar", "Puntos en disputa"].find((x) => p[x]);
   for (const x of ["Idea principal", "Fuentes"]) if (!p[x]) throw new Error(`${archivo}: falta "${x}"`);
+  if (c.figura && !["tazas", "snow"].includes(c.figura)) throw new Error(`${archivo}: no existe la figura "${c.figura}"`);
   if (!duda) throw new Error(`${archivo}: falta "Información sin confirmar" o "Puntos en disputa"`);
   return {
     id: path.basename(archivo, ".md"), titulo: c.titulo, anio: c.anio, cuando: String(c.cuando ?? c.anio), lugar: c.lugar, capitulos: c.capitulos ?? [], fichas: c.fichas ?? [], linea: c.linea,
-    html: texto(relato), queda: texto(p["Idea principal"]), duda: { titulo: duda, html: texto(p[duda]) }, fuentes: texto(p.Fuentes),
+    html: texto(relato), figura: c.figura, resultado: p.Resultado && texto(p.Resultado), queda: texto(p["Idea principal"]), duda: { titulo: duda, html: texto(p[duda]) }, fuentes: texto(p.Fuentes),
   };
 }
 
@@ -301,7 +314,7 @@ export function compilaDinamica(archivo) {
   for (const x of ["Después", "Señal de aprendizaje", "Gemelo"]) if (!p[x]) throw new Error(`${id}: falta "${x}"`);
   const { p: pregunta, unidad = "", o, min = 0, max, rangos = [] } = c.apuesta;
   return {
-    id, orden: c.orden, titulo: c.titulo, capitulo: c.capitulo, fichas: c.fichas, linea: c.linea, html: texto(encargo), despues: texto(p["Después"]), senal: texto(p["Señal de aprendizaje"]),
+    id, orden: c.orden, titulo: c.titulo, capitulo: c.capitulo, fichas: c.fichas, antes: c.antes, linea: c.linea, html: texto(encargo), despues: texto(p["Después"]), senal: texto(p["Señal de aprendizaje"]),
     apuesta: { p: texto(pregunta, true), unidad, o, min, max, rangos: rangos.map(([de, a, dice, solo]) => ({ de, a, dice: texto(dice, true), solo: solo && [solo].flat() })) }, segunda: (c.segunda ?? []).map(([mandos, dice]) => ({ mandos, dice: texto(dice, true) })), gemelo: problema(corta(p.Gemelo, "###")[1][0], id),
   };
 }
@@ -336,7 +349,7 @@ export function complementoContenido(raiz) {
     load(id) {
       if (id === CAT) {
         const t = todo(raiz), hechas = new Map(t.fichas.map((f) => [f.id, f]));
-        const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, en: "", simbolos: [], alias: [], cotidianas: [], formas: [], funciones: [], preguntas: [], respuesta: "", respuestaLlana: "", clases: 0, partes: [], problemas: [], ejercicios: [] }));
+        const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, cita: [], en: "", simbolos: [], alias: [], cotidianas: [], formas: [], funciones: [], preguntas: [], respuesta: "", respuestaLlana: "", clases: 0, partes: [], problemas: [], ejercicios: [] }));
         const cargas = t.fichas.map((f) => `${JSON.stringify(f.id)}:()=>import(${JSON.stringify("virtual:ficha/" + f.id)})`).join(",");
         return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const dinamicas=${JSON.stringify(t.dinamicas)};export const diseno=${JSON.stringify(t.diseno)};export const sentidos=${JSON.stringify(SENTIDOS)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
       }

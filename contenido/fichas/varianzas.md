@@ -33,6 +33,14 @@ $$\n{1}{\widehat V}(\n{2}{\bar y})$$
 - $\widehat V(\bar y)$ | **4. La varianza estimada del promedio.** El sombrero dice que la calculaste con tus datos. | con $\{A,D\}$: $4.5$
 - $\sigma^2$ | **La misma idea que $S^2$, dividiendo entre $N$.** Muchos libros la usan. $$\sigma^2=\frac1N\sum_{i=1}^{N}(y_i-\bar y_{\mathcal U})^2=\frac{N-1}N\,S^2$$ | $5$
 - $S,\;s$ | **Las raíces, o desviaciones estándar.** Vuelven a las unidades de los datos. | $S=2.58$
+- $\mu$ | **La esperanza de $X$,** escrita corta. Se lee "mu". | $5$
+- $Z,\;p$ | **Una variable que solo vale 0 o 1** y la probabilidad de que valga 1. | $Z_A$ y $\tfrac12$
+
+### Símbolos de fichas anteriores
+- $X,\;E(X)$ | **Una variable aleatoria y su esperanza.** | $\bar y$ y $5$
+- $a,\;b$ | **Constantes.** No dependen del azar. |
+- $y_i,\;N$ | **El gasto de la casa $i$** y cuántas casas hay. | $2,4,6,8$ y $4$
+- $\bar y_{\mathcal U}$ | **El promedio de todas las casas.** | $5$
 
 ## Figura recorrido-varianzas | De la distancia a la varianza
 El mismo cálculo se aplica a tres listas: las cuatro casas, tu muestra y los promedios posibles.

@@ -150,6 +150,19 @@ $1/(0.2\cdot0.8)$.
 :::solución
 $1/0.16=6.25$.
 :::
+### Producto y cadena
+¿Cuál es la derivada de $x\,e^{2x}$?
+:::opciones
+- $e^{2x}+2x\,e^{2x}$ :: Correcto. Es la regla del producto, y la exponencial aporta un 2 por la regla de la cadena.
+- $2\,e^{2x}$ :: Eso es multiplicar las dos derivadas. La derivada de un producto tiene dos sumandos.
+- $e^{2x}+x\,e^{2x}$ :: Falta el 2 que resulta de derivar $2x$ dentro de la exponencial.
+:::
+:::pista
+Aplica $(uv)'=u'v+uv'$ con $u=x$ y $v=e^{2x}$.
+:::
+:::solución
+$u'=1$ y $v'=2e^{2x}$. Entonces $u'v+uv'=e^{2x}+2x\,e^{2x}$. En $x=0$ vale 1.
+:::
 
 ## Cuándo no vale
 - **La derivada de un producto no es el producto de las derivadas.** Con $x\cdot x$, eso daría 1, y es $2x$.

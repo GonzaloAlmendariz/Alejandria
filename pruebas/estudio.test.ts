@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { apuestaGuardada, comoVa, escribePaso, pasoGuardado, repetidos } from "../src/avance/estudio";
-import type { Evento } from "../src/avance/eventos";
+import { apuestaGuardada, comoVa, escribePaso, pasoGuardado, previaDe, repetidos } from "../src/avance/estudio";
+import { dia, type Evento } from "../src/avance/eventos";
 import { fichas } from "../src/catalogo";
 
 let n = 0;
@@ -37,6 +37,19 @@ test("un error se repite por su familia o por su número, y quitarlo reinicia la
   expect(repetidos("fpc", [mal("fpc-p1"), mal("fpc-p2")], familiaDe)).toEqual([]);
   expect(repetidos("fpc", [mal("fpc-p1"), mal("fpc-p1")], familiaDe)).toMatchObject([{ clave: "fpc-p1:3", familia: undefined }]);
   expect(repetidos("deff", [...dos, ev({ tipo: "ajuste", clave: "error-visto:f", valor: "si" }), mal("deff-p1")], familiaDe)).toEqual([]);
+});
+
+test("la ficha previa se ofrece con dos problemas incorrectos", () => {
+  const f = (id: string, necesita: string[] = []) => ({ id, necesita, mejor: [], escrita: true }), T = [f("a"), f("b"), f("c", ["a", "b"])], v = (l: Evento[]) => previaDe("c", T, l, dia(1)) && previaDe("c", T, l, dia(1))!.id;
+  expect(v([resp("c-p1", false)])).toBeNull();
+  expect(v([resp("c-p1", false), resp("c-p1", false)])).toBeNull();
+  const dos = [resp("c-p1", false), resp("c-p2", false)];
+  expect(previaDe("c", T, dos, dia(1))).toEqual({ id: "b", errores: false, en: "c-p2" });
+  expect(previaDe("c", T, dos, dia(1) + 3)).toBeNull();
+  expect(v([resp("a-p1", false), ...dos])).toBe("a");
+  expect(v([resp("b-p1", true), ...dos])).toBe("a");
+  expect(v([resp("a-p1", true), resp("b-p1", true), ...dos])).toBeNull();
+  expect(v([...dos, resp("c-p1", true)])).toBeNull();
 });
 
 test("el catálogo trae la familia de los errores previstos", () => {

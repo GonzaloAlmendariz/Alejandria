@@ -122,6 +122,19 @@ $2\cdot3\cdot0.5$.
 :::solución
 El volumen se multiplica por los tres estiramientos: $2\cdot3\cdot0.5=3$.
 :::
+### Puntos sobre una recta
+Una matriz de 2 por 2 lleva todos los puntos del plano a la recta $y=x/2$. ¿Cuánto vale su determinante?
+:::opciones
+- 0 :: Correcto. Cualquier cuadrado termina sobre una recta, y una recta no tiene área.
+- 0.5 :: Ese número es la pendiente de la recta. El determinante mide cuánto cambia el área.
+- No se puede saber sin las cuatro casillas :: No hacen falta. Basta con saber que el área final es cero.
+:::
+:::pista
+¿Qué área tiene un cuadrado después de aplicar la matriz?
+:::
+:::solución
+El determinante es el área final dividida entre la inicial. Un ejemplo es $\begin{pmatrix}2&4\\1&2\end{pmatrix}$, con $2\cdot2-4\cdot1=0$.
+:::
 
 ## Cuándo no vale
 - **Solo existe en matrices cuadradas.** Tu base, con más filas que columnas, no tiene determinante. $X'X$ sí.

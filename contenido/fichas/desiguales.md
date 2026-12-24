@@ -2,7 +2,7 @@
 en: effect of unequal weights
 simbolos: ["1 + cv²"]
 alias: [n_ef, deff_w, kish, efecto de los pesos, efecto de ponderación, tamaño efectivo, muestra efectiva, effective sample size, unequal weighting effect, design effect due to weighting, pérdida por ponderar, UWE]
-preguntas: ["¿Cuánto pierdo por tener pesos muy distintos?", "¿A cuántas encuestas equivalen las mías después de ponderar?"]
+preguntas: ["¿Cuánto pierdo por tener pesos muy distintos?", "¿A cuántas entrevistas equivalen las mías después de ponderar?"]
 respuesta: "Cuando unos pesan mucho más que otros, pocas entrevistas deciden el resultado, y la muestra equivale a una más chica."
 formula: |
   $$\n{1}{n_{\text{ef}}}=\frac{\n{2}{\bigl(\sum w_i\bigr)^2}}{\n{3}{\sum w_i^2}}$$
@@ -13,7 +13,7 @@ formula: |
 figura: desiguales
 calculadora: desiguales
 confunde:
-  - [deff, "**\"Mil entrevistas con pesos valen por mil.\"** Es falso si los pesos son desiguales. Valen por menos, porque unas pocas deciden el resultado. El efecto de diseño junta pesos, estratos y conglomerados. Este es solo el de los pesos."]
+  - [deff, "**\"Mil entrevistas con pesos equivalen a mil.\"** Es falso si los pesos son desiguales. Equivalen a menos, porque unas pocas deciden el resultado. El efecto de diseño junta pesos, estratos y conglomerados. Este es solo el de los pesos."]
   - [recorte, "Recortar los pesos grandes baja este costo y agrega un poco de sesgo."]
 ---
 ## La idea
@@ -85,7 +85,7 @@ $$\frac{\n{1}{(1+1+1+5)^2}}{\n{2}{1+1+1+25}}=\frac{64}{28}\approx2.29$$
 :::
 :::
 ### Margen con pesos desiguales
-Haces 1000 encuestas y el efecto de los pesos es 1.6. ¿Cuál es el margen, en puntos, para un porcentaje cercano al 50 %?
+Haces 1000 entrevistas y el efecto de los pesos es 1.6. ¿Cuál es el margen, en puntos, para un porcentaje cercano al 50 %?
 :::respuesta 3.92 0.03 puntos
 Correcto. Sin contar los pesos habrías publicado 3.1.
 :::
@@ -105,6 +105,19 @@ $$\frac{1000}{\n{1}{1.6}}=625\qquad\frac{\n{2}{98}}{\sqrt{\n{3}{625}}}=3.92$$
 2 arriba | 1.96 por 50: el margen, en puntos, de una sola persona
 3 abajo | la muestra efectiva, en vez de 1000
 :::
+:::
+### Comparación de dos diseños
+Dos encuestas tienen 100 entrevistas cada una y sus pesos suman 500. En la encuesta A, todos los pesos valen 5. En la B, la mitad vale 1 y la otra mitad, 9. Si los pesos no tienen relación con la respuesta, ¿cuál tiene menor error?
+:::opciones
+- La encuesta A :: Correcto. Con pesos iguales, las 100 entrevistas cuentan como 100. Las de B equivalen a 61.
+- La encuesta B :: Los pesos de 9 no agregan información. Concentran el resultado en 50 personas.
+- Las dos tienen el mismo :: Coinciden en el número de entrevistas y en la suma de los pesos, pero no en la suma de sus cuadrados.
+:::
+:::pista
+Compara $\left(\sum w\right)^2/\sum w^2$ en cada encuesta.
+:::
+:::solución
+En A es $500^2/2500=100$. En B, $\sum w^2=50\cdot1+50\cdot81=4100$ y $500^2/4100=61$.
 :::
 
 ## Cuándo no vale

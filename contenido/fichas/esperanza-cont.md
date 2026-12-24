@@ -115,6 +115,19 @@ $$\frac{\n{1}{15}}{\n{2}{\sqrt{12}}}=4.33$$
 2 abajo | la raíz del 12 de la uniforme
 :::
 :::
+### Punto de equilibrio de una densidad
+Una variable toma valores entre 0 y 1 y su densidad es $f(x)=2x$, que sube en línea recta. ¿Dónde está su esperanza?
+:::opciones
+- Entre 0.5 y 1 :: Correcto. Hay más probabilidad a la derecha y el equilibrio se corre hacia allá, hasta 0.67.
+- En 0.5 :: Ese es el centro del intervalo. Sería la esperanza si la densidad fuera plana.
+- En 1 :: Ahí la densidad es más alta. La esperanza toma en cuenta todos los valores.
+:::
+:::pista
+¿Hay más probabilidad a la izquierda o a la derecha de 0.5?
+:::
+:::solución
+$E(X)=\int_0^1 x\cdot2x\,dx=\tfrac23\approx0.67$.
+:::
 
 ## Cuándo no vale
 - **Hay densidades sin promedio.** Con Pareto y $\alpha\le1$, la integral crece sin parar. Con $\alpha\le2$ no hay varianza, y el error estándar de una muestra no es confiable.

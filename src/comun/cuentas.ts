@@ -21,6 +21,18 @@ const PORGRUPOS = " Si se sortearon grupos y son pocos, el poder real es menor, 
 const ajuste = (v: number) => { const t = critico(v); return v >= 500 ? { t, a: 1 } : { t: t * (1 - 1 / (4 * v)), a: Math.sqrt(1 + (t * t) / (2 * v)) }; };
 const poderDe = (k: number, v: number) => { const { t, a } = ajuste(v); return Phi((k - t) / a) + Phi((-k - t) / a); };
 
+/** Lo que alcanza con un presupuesto T, si llegar a una manzana cuesta M y cada entrevista E: el margen al 95 % de un porcentaje cercano a 50 para cada
+ *  número de entrevistas por manzana, el mejor y la franja alrededor donde sube menos de 5 %. Null si no alcanza para dos manzanas. */
+export function presupuesto({ T, M, E, r }: Record<string, number>) {
+  const l = Array.from({ length: 200 }, (_, i) => i + 1).flatMap((b) => { const m = Math.floor(T / (M + b * E) + 1e-9); return m >= 2 ? [{ b, m, margen: 100 * Z * Math.sqrt((0.25 * (1 + (b - 1) * r)) / (m * b)) }] : []; });
+  if (!l.length) return null;
+  const k = l.reduce((a, x, i) => (x.margen < l[a].margen - 1e-9 ? i : a), 0), cabe = (i: number) => l[i] && l[i].margen <= 1.05 * l[k].margen;
+  let a = k, z = k;
+  while (cabe(a - 1)) a--;
+  while (cabe(z + 1)) z++;
+  return { l, mejor: l[k], de: l[a].b, hasta: l[z].b };
+}
+
 /** Calculadoras para usar con tus números. Un campo vacío de N quiere decir población enorme. */
 export const CUENTAS: Record<string, Cuenta> = {
   "error-estandar": { campos: [["s", "Desviación, s", "9"], ["n", "Muestra, n", "100"], ["N", "Población, N", "900"], ["m", "Media", "21.6"]], opcionales: ["N", "m"], hace: ({ s, n, N, m }) => {
@@ -55,6 +67,14 @@ export const CUENTAS: Record<string, Cuenta> = {
     const d = 1 + (b - 1) * r;
     return { valor: fijo(d, 2), dice: `Es el efecto de diseño, cociente de varianzas. El de errores estándar es ${fijo(Math.sqrt(d), 2)}. Las ${n} entrevistas equivalen a ${Math.round(n / d)} de una muestra simple, y un porcentaje cercano a 50 tiene un margen de ±${fijo(100 * Z * Math.sqrt((0.25 * d) / n), 1)} puntos.` };
   } },
+  "cuantos-manzana": { campos: [["T", "Presupuesto de campo", "60000"], ["M", "Costo de llegar a una manzana", "150"], ["E", "Costo de cada entrevista", "25"], ["r", "Correlación intraclase", "0.05"]], hace: ({ T, M, E, r }) => {
+    if (!(T > 0) || !(E > 0) || M < 0) return "El presupuesto y el costo de cada entrevista deben ser mayores que cero.";
+    if (!(r >= 0 && r <= 1)) return "La correlación intraclase va entre 0 y 1.";
+    const p = presupuesto({ T, M, E, r });
+    if (!p) return "El presupuesto no alcanza para dos manzanas.";
+    const { mejor: { b, m, margen }, de, hasta } = p, f = Math.sqrt(((M / E) * (1 - r)) / r);
+    return { valor: `${m} manzanas de ${b}`, dice: `Son ${m * b} entrevistas, con un margen de ${fijo(margen, 1)} puntos para un porcentaje cercano a 50, al 95 % de confianza.${r > 0 ? ` La fórmula da ${fijo(f, 1)} por manzana.` : ""}${hasta > de ? ` Entre ${de} y ${hasta} por manzana el margen sube menos de 5 %, así que ahí se puede elegir lo más práctico para el campo.` : ""} No incluye estratos, falta de respuesta ni pesos. La correlación es un supuesto: conviene probar dos valores.` };
+  } },
   "dos-etapas": { campos: [["c", "Grupos elegidos", "10"], ["m", "Tamaño del grupo, según la lista", "40"], ["t", "Total de personas, según la lista", "2000"], ["r", "Personas encontradas en el grupo", "32"], ["b", "Personas elegidas en el grupo", "8"]], hace: ({ c, m, t, r, b }) => {
     if (!(c > 0 && m > 0 && t >= m && r > 0 && b > 0)) return "Todo debe ser mayor que cero, y el total no puede ser menor que el grupo.";
     if (b > r) return "No puedes elegir más personas de las que hay en el grupo.";
@@ -78,7 +98,7 @@ export const CUENTAS: Record<string, Cuenta> = {
     }
     return { valor: w.map((v) => fijo(v, 0)).join(", "), dice: `Son los cuatro grupos después del raking: mujeres en A, mujeres en B, hombres en A y hombres en B. Multiplica los pesos por ${[a, b, c, d].map((v, i) => fijo(w[i] / v, 3)).join(", ")}.` };
   } },
-  "sesgo-varianza": { campos: [["n", "Encuestas", "600"], ["p", "Porcentaje", "50"], ["f", "Efecto de diseño", "1"], ["b", "Sesgo, en puntos", "5"]], hace: ({ n, p, f, b }) => {
+  "sesgo-varianza": { campos: [["n", "Entrevistas", "600"], ["p", "Porcentaje", "50"], ["f", "Efecto de diseño", "1"], ["b", "Sesgo, en puntos", "5"]], hace: ({ n, p, f, b }) => {
     if (!(n > 0 && f > 0 && p > 0 && p < 100)) return "El porcentaje va entre 0 y 100, y lo demás debe ser mayor que cero.";
     const e = Math.sqrt((f * p * (100 - p)) / n), t = Math.hypot(e, b), k = b / e;
     return { valor: fijo(t, 2), dice: `Es la raíz del error cuadrático medio, en puntos. El error estándar es ${fijo(e, 2)}. El ${fijo((100 * b * b) / (t * t), 0)} % del error cuadrático medio viene del sesgo, y el intervalo del 95 % contiene el valor real el ${fijo(100 * (Phi(1.96 - k) - Phi(-1.96 - k)), 1)} % de las veces.${pocos(n / f, p)}` };
@@ -208,10 +228,10 @@ export const CUENTAS: Record<string, Cuenta> = {
     return { valor: num(V), dice: `Es la varianza. El error estándar es ${num(Math.sqrt(V))}. Sin la covarianza daría ${num(a * a * v + b * b * w)}.` };
   } },
   altura: { campos: [["a", "Altura inicial", "60"], ["b", "Altura final", "42"], ["t", "Avance", "6"]], hace: ({ a, b, t }) => (!t ? "El avance no puede ser cero." : { valor: num((b - a) / t), dice: `Es la pendiente, por cada unidad de avance.${a !== b ? ` Con la misma pendiente, ${num(Math.abs(t))} unidades después la altura será ${num(b + (b - a))}.` : ""}` }) },
-  derivada: { campos: [["n", "Encuestas", "400"], ["p", "Proporción, en %", "50"]], hace: ({ n, p }) => {
-    if (!(n > 0 && p > 0 && p < 100)) return "Las encuestas deben ser más de cero y la proporción, entre 0 y 100.";
+  derivada: { campos: [["n", "Entrevistas", "400"], ["p", "Proporción, en %", "50"]], hace: ({ n, p }) => {
+    if (!(n > 0 && p > 0 && p < 100)) return "Las entrevistas deben ser más de cero y la proporción, entre 0 y 100.";
     const k = Z * Math.sqrt(p * (100 - p));
-    return { valor: num((-50 * k) / n ** 1.5), dice: `Es el cambio del margen, en puntos, por cada 100 encuestas más, según la pendiente en ${cant(n)}. El margen ahí es de ${num(k / Math.sqrt(n))} puntos.` };
+    return { valor: num((-50 * k) / n ** 1.5), dice: `Es el cambio del margen, en puntos, por cada 100 entrevistas más, según la pendiente en ${cant(n)}. El margen ahí es de ${num(k / Math.sqrt(n))} puntos.` };
   } },
   siguiente: { campos: [["s", "Desviación", "9"], ["n", "Entrevistas actuales", "400"], ["m", "Entrevistas adicionales", "100"], ["c", "Costo por entrevista", "50"]], hace: ({ s, n, m, c }) => {
     if (!(s > 0 && n > 0 && m > 0)) return "La desviación y las entrevistas deben ser mayores que cero.";
@@ -223,10 +243,10 @@ export const CUENTAS: Record<string, Cuenta> = {
     const m = media(x), S = (k: number) => x.reduce((a, v) => a + (v - k) ** 2, 0), d = -2 * x.reduce((a, v) => a + v - c, 0);
     return { valor: num(S(c)), dice: `Es la suma de cuadrados, con pendiente ${num(d)}. La menor suma posible es ${num(S(m))} y se obtiene en el promedio, ${num(m)}.` };
   } },
-  "optimo-manzana": { campos: [["a", "Costo por manzana", "90"], ["b", "Costo por encuesta", "10"], ["r", "Correlación, ρ", "0.10"], ["m", "Encuestas por manzana", "15"]], hace: ({ a, b, r, m }) => {
-    if (!(a > 0 && b > 0 && r > 0 && r < 1 && m >= 1)) return "Los costos deben ser mayores que cero, la correlación entre 0 y 1, y al menos una encuesta.";
+  "optimo-manzana": { campos: [["a", "Costo por manzana", "90"], ["b", "Costo por entrevista", "10"], ["r", "Correlación, ρ", "0.10"], ["m", "Entrevistas por manzana", "15"]], hace: ({ a, b, r, m }) => {
+    if (!(a > 0 && b > 0 && r > 0 && r < 1 && m >= 1)) return "Los costos deben ser mayores que cero, la correlación entre 0 y 1, y al menos una entrevista.";
     const g = (x: number) => ((a + b * x) * (1 + (x - 1) * r)) / x, o = Math.max(1, Math.sqrt((a / b) * ((1 - r) / r)));
-    return { valor: num(o), dice: `Es el número óptimo por manzana, con un costo de ${num(g(o))} por encuesta efectiva. Con ${cant(m)} el costo es ${num(g(m))}, un ${fijo(100 * (g(m) / g(o) - 1), 1)} % más.` };
+    return { valor: num(o), dice: `Es el número óptimo por manzana, con un costo de ${num(g(o))} por entrevista efectiva. Con ${cant(m)} el costo es ${num(g(m))}, un ${fijo(100 * (g(m) / g(o) - 1), 1)} % más.` };
   } },
   parcial: { campos: [["b", "Coeficiente de x", "80"], ["k", "Interacción", "1.5"], ["z", "Valor de la otra variable", "40"]], hace: ({ b, k, z }) => ({ valor: num(b + k * z), dice: `Es el efecto de una unidad más de x cuando la otra vale ${num(z)}.${k && -b / k > 0 ? ` Sería cero en ${num(-b / k)}, si los datos llegan a ese valor.` : ""}` }) },
   lagrange: { campos: [["a", "Hogares, zona 1", "600"], ["s", "Desviación, zona 1", "4"], ["c", "Costo por entrevista, zona 1", "10"], ["b", "Hogares, zona 2", "300"], ["t", "Desviación, zona 2", "16"], ["d", "Costo por entrevista, zona 2", "40"], ["p", "Presupuesto", "3000"]], hace: ({ a, s, c, b, t, d, p }) => {
@@ -273,13 +293,13 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (l[2] < -1e-9) return "Esas tres correlaciones no pueden darse a la vez.";
     return { valor: `${fijo((100 * l[0]) / 3, 0)} %`, dice: `Es la parte de la varianza que recoge el primer componente. Valores propios: ${l.map((x) => num(x)).join(", ")}. Pesos del índice: ${v[0].map((x) => fijo(x, 2)).join(", ")}.` };
   } },
-  "maximo-curva": { campos: [["k", "Respuestas afirmativas", "7"], ["n", "Encuestas", "10"], ["p", "Otro valor, en %", "50"]], hace: ({ k, n, p }) => {
-    if (!(n > 0 && k >= 0 && k <= n && p > 0 && p < 100)) return "Las respuestas afirmativas van de 0 al número de encuestas, y el otro valor, entre 0 y 100.";
+  "maximo-curva": { campos: [["k", "Respuestas afirmativas", "7"], ["n", "Entrevistas", "10"], ["p", "Otro valor, en %", "50"]], hace: ({ k, n, p }) => {
+    if (!(n > 0 && k >= 0 && k <= n && p > 0 && p < 100)) return "Las respuestas afirmativas van de 0 al número de entrevistas, y el otro valor, entre 0 y 100.";
     const q = p / 100, h = k / n, l = (x: number) => (k ? k * Math.log(x) : 0) + (n - k ? (n - k) * Math.log(1 - x) : 0), r = l(h) - l(q);
     return { valor: `${num(100 * h)} %`, dice: `Es el máximo${k === 0 || k === n ? ", y está en el borde: en la escala del logit no existe" : ""}. Explica los datos ${r > 13 ? "más de 400 000" : num(Math.exp(r))} veces mejor que ${num(p)} %. Ahí la pendiente vale ${num(k / q - (n - k) / (1 - q))}.` };
   } },
-  curvatura: { campos: [["k", "Respuestas afirmativas", "60"], ["n", "Encuestas", "100"]], hace: ({ k, n }) => {
-    if (!(n > 0 && k >= 0 && k <= n)) return "Las respuestas afirmativas van de 0 al número de encuestas.";
+  curvatura: { campos: [["k", "Respuestas afirmativas", "60"], ["n", "Entrevistas", "100"]], hace: ({ k, n }) => {
+    if (!(n > 0 && k >= 0 && k <= n)) return "Las respuestas afirmativas van de 0 al número de entrevistas.";
     if (k === 0 || k === n) return "El máximo está en el borde y la parábola no sirve. Conviene usar el intervalo de Wilson o el de razón de verosimilitud.";
     const p = k / n, J = n / (p * (1 - p)), l = (x: number) => k * Math.log(x / p) + (n - k) * Math.log((1 - x) / (1 - p)), busca = (a: number, b: number) => { for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (l(m) < -Z * Z / 2) a = m; else b = m; } return (a + b) / 2; };
     return { valor: fijo(1 / Math.sqrt(J), 4), dice: `Es el error estándar: uno entre la raíz de ${num(J)}. Por razón de verosimilitud, el intervalo al 95 % va de ${fijo(100 * busca(0, p), 1)} a ${fijo(100 * busca(1, p), 1)} %. Con la parábola, de ${fijo(100 * (p - Z / Math.sqrt(J)), 1)} a ${fijo(100 * (p + Z / Math.sqrt(J)), 1)} %.${Math.min(p, 1 - p) < Z / Math.sqrt(J) ? " Este último incluye valores imposibles y no es válido." : ""}` };

@@ -100,6 +100,19 @@ $$\n{1}{1.1}^{\n{2}{0.6}}=1.0589$$
 
 Sube 5.9 %.
 :::
+### Lectura directa del coeficiente
+En dos modelos de $\ln(\text{ingreso})$, el coeficiente de un programa es 0.05 y el de otro, 0.70. Leer el coeficiente como porcentaje daría 5 % y 70 %. ¿Dónde es adecuada esa lectura?
+:::opciones
+- Solo con el 0.05 :: Correcto. El cambio exacto es 5.1 %. Con 0.70, el exacto es 101.4 %, muy lejos de 70 %.
+- En los dos :: La lectura directa es una aproximación para coeficientes cercanos a cero.
+- Solo con el 0.70 :: Cuanto mayor es el coeficiente, más se aleja la lectura directa.
+:::
+:::pista
+Compara $100\,(e^{b}-1)$ con $100\,b$.
+:::
+:::solución
+$100(e^{0.05}-1)=5.1$ y $100(e^{0.70}-1)=101.4$.
+:::
 
 ## Cuándo no vale
 - **No hay logaritmo de cero.** Si sumas 1 antes de tomarlo, el coeficiente pasa a depender de si mides en soles o en miles.

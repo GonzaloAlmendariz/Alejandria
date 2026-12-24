@@ -38,7 +38,8 @@ lee | cuánto se diferencian los hogares, repartido entre la raíz de cuántos v
 - **Con cosas, no con definiciones.** "Lo que gasta la casa número $i$", y no "el valor de la variable para la unidad $i$".
 - **Arriba y abajo por turnos,** para que las flechas no se crucen. En una demostración, a la derecha de su renglón.
 - **"Se lee"** dice la fórmula completa en una frase que se pueda decir en voz alta. Va en la fórmula principal de la ficha.
-- En el teléfono, si no caben, las flechas pasan a ser números.
+- En el teléfono, la fórmula se achica hasta 18 px para verse entera. Si las flechas no caben, pasan a ser números.
+- **Tocar un símbolo muestra su significado,** tomado de los renglones de Notación. Sale en el margen, o abajo si no hay margen. Un símbolo sin renglón no responde.
 
 ## Bocetos
 Cuando una fórmula sale de un dibujo, el dibujo va primero. Aquí, la varianza: cada distancia al promedio es el lado de un cuadrado.
@@ -67,6 +68,7 @@ Lo que hace lo mismo se mueve igual en toda la app. Hay cuatro tiempos, y ningun
 
 - **Una curva para lo que llega** y otra para lo que cambia de lugar.
 - **Tocar otra vez lleva al final,** para no esperar cuando se repite una acción.
+- **El título de una ficha viaja** desde el renglón que se tocó hasta su lugar, y regresa al volver. El resto de la página aparece sin moverse.
 - Con "reducir movimiento" se ve el resultado, sin recorrido.
 
 ## Vacío, espera y error

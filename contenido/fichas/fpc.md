@@ -2,7 +2,7 @@
 en: finite population correction
 simbolos: [fpc, "1 − n/N", f]
 alias: [corrección por población finita, factor de corrección, cpf, población finita, fracción de muestreo, sin reemplazo, sampling fraction, sorteo sin reposición, sampling without replacement, hipergeométrica, sin reposición]
-preguntas: ["¿Importa si encuesté a casi todos?", "Mi población es chica, ¿la fórmula cambia?", "Mi población es de unos cientos de docentes, ¿qué hago?", "¿Necesito más encuestas si la ciudad es más grande?"]
+preguntas: ["¿Importa si encuesté a casi todos?", "Mi población es chica, ¿la fórmula cambia?", "Mi población es de unos cientos de docentes, ¿qué hago?", "¿Necesito más entrevistas si la ciudad es más grande?"]
 respuesta: "Achica la varianza cuando entrevistas a buena parte de la población: queda menos gente cuyo dato no conoces."
 formula: |
   $$\n{1}{V(\bar y)}=\Bigl(\n{2}{1-\frac nN}\Bigr)\frac{{\n{3}{S^2}}}{\n{4}{n}}$$
@@ -34,6 +34,11 @@ $$\n{1}{Y_k}\qquad\qquad\n{2}{y_i}$$
 - $S^2$ | **La misma, dividiendo entre $N-1$.** $$S^2=\frac N{N-1}\,\sigma^2$$ | $\tfrac{20}3$
 - $Y_k$ | **El dato que sale en el sorteo número $k$.** Es aleatorio, a diferencia de $y_i$, que es de una casa fija. | $Y_1$ puede ser 2, 4, 6 u 8
 - $n_0$ | **La muestra que haría falta** si la población fuera enorme. | se usa al final
+- $\gamma$ | **La covarianza entre dos extracciones.** Se lee "gamma". | $-\tfrac53$
+- $k$ | **El número de la extracción.** | $1$ o $2$
+
+### Símbolos de fichas anteriores
+- $\bar y,\;\bar y_{\mathcal U}$ | **El promedio de la muestra y el de la población.** |
 
 ## Definición y supuestos
 Compara dos maneras de sacar $n$ papeles de una bolsa con $N$. **Con reemplazo,** devuelves cada papel antes de sacar el siguiente. **Sin reemplazo** (*without replacement*), también dicho sin reposición, no lo devuelves. Las encuestas casi siempre son de la segunda clase: nadie responde dos veces.
@@ -176,7 +181,7 @@ Calcula 1 − n/N y piensa si hablas de varianza o de su raíz.
 $\sqrt{1-180/500}=\sqrt{0.64}=0.8$.
 :::
 ### Ajuste del tamaño de muestra
-Una calculadora te pide 385 encuestas, suponiendo una población enorme. Tu universidad tiene 1000 estudiantes. ¿Cuántas bastan?
+Una calculadora te pide 385 entrevistas, suponiendo una población enorme. Tu universidad tiene 1000 estudiantes. ¿Cuántas bastan?
 :::respuesta 278 0.5
 Correcto. Se redondea hacia arriba.
 :::
@@ -227,6 +232,21 @@ $$0=f(\bar y-\bar y_{\mathcal U})+(1-f)(\bar y_r-\bar y_{\mathcal U})$$
 y despeja. Entonces:
 $$\begin{aligned}V(\bar y_r)&=\frac{f^2}{(1-f)^2}\,(1-f)\frac{S^2}n\\[6pt]&=\frac f{1-f}\cdot\frac{S^2}N=\frac nN\cdot\frac{S^2}{N-n}\end{aligned}$$
 Es (b) con $N-n$ en el lugar de $n$. Si el promedio de la muestra sale alto, el del resto sale bajo, en la proporción $n/(N-n)$.
+:::
+### Cálculo ajeno con descuento
+Un colegio tiene 400 estudiantes y se seleccionan 100 al azar. La varianza de la muestra es 36. Una línea del cálculo tiene un error y las siguientes arrastran su resultado. ¿En cuál empieza?
+:::calculo 3
+- Parte no encuestada | $1-100/400=0.75$
+- Error estándar sin descuento | $\sqrt{36/100}=0.60$
+- Error estándar con descuento | $0.60\times0.75=0.45$
+- Margen al 95 % | $1.96\times0.45=0.88$
+corrige | $0.60\times\sqrt{0.75}=0.52$ | El 0.75 multiplica la varianza. En el error estándar entra su raíz. El margen es 1.02, no 0.88.
+:::
+:::pista
+¿El factor $1-n/N$ multiplica la varianza o el error estándar?
+:::
+:::solución
+El error está en el error estándar con descuento. Al sacar la raíz de la varianza, el factor también queda dentro: $\sqrt{0.75}=0.866$. Queda $0.60\times0.866=0.52$, con margen de $1.02$.
 :::
 
 ## Cuándo no vale

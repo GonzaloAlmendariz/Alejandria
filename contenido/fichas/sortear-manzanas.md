@@ -75,11 +75,11 @@ $$2.8\sqrt{\frac{\n{1}{100}\cdot\n{2}{3.4}}{\n{3}{0.25}\cdot\n{4}{1000}}}=2.8\sq
 :::
 :::
 ### Colegios o alumnos adicionales
-Tienes 10 colegios por lado, con 30 alumnos en cada uno, y una ICC de 0.30. Hay dinero para 600 encuestas más. ¿Qué conviene?
+Tienes 10 colegios por lado, con 30 alumnos en cada uno, y una ICC de 0.30. Hay dinero para 600 entrevistas más. ¿Qué conviene?
 :::opciones
 - 20 colegios más con 30 alumnos cada uno :: Correcto. Duplicas los datos casi independientes, y la varianza baja a la mitad.
 - 30 alumnos más en cada uno de los 20 colegios :: El efecto de diseño pasa de 9.7 a 18.7. La varianza casi no se mueve.
-- Da igual :: Son las mismas encuestas, pero no la misma información.
+- Da igual :: Son las mismas entrevistas, pero no la misma información.
 :::
 :::pista
 Compara $[1+(b-1)\rho]/n$ en los dos casos.

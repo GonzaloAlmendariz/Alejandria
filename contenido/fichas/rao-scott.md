@@ -37,6 +37,11 @@ $$\n{1}{d}=\n{2}{p_1}-\n{3}{p_2}=0.60-0.40=0.20$$
 - $V_{\text{diseño}}$ | **La varianza de $d$ con tu diseño,** desde las aulas. | $0.0125$ o $0.0040$
 - $\delta$ | **El divisor.** | $2.60$ o $0.83$
 - $b,\;\rho$ | **Alumnos por aula y correlación entre compañeros.** |
+- $D$ | **Lo que se aparta una casilla de lo esperado.** Es igual en las cuatro. | $10$
+- $Z$ | **Una variable normal** con centro en 0 y desviación 1. En esta ficha no es una indicadora. |
+
+### Símbolos de fichas anteriores
+- $\sigma^2$ | **La varianza de cada alumno.** Solo aparece en el paso 5. |
 
 ## Definición y supuestos
 Un aula muy favorable sube a las mujeres y a los varones a la vez. Si comparas aulas, eso aumenta el error. Si comparas dentro del aula, no:
@@ -101,6 +106,9 @@ $$\begin{aligned}X^2&=\n{1}{D^2}\Bigl[\frac1{n_1p}+\frac1{n_1(1-p)}+\frac1{n_2p}
 2 abajo | sale de juntar $\tfrac1p$ con $\tfrac1{1-p}$
 :::
 Y $D=d\big/\bigl(\tfrac1{n_1}+\tfrac1{n_2}\bigr)$. Reemplaza y se cancela una vez el paréntesis. **Queda probado (a).**
+:::cuenta En el ejemplo
+Esperas 50 en cada casilla: $10^2\cdot\tfrac4{50}=8$. Por (a), $\dfrac{0.2^2}{0.25\cdot0.02}=8$.
+:::
 ### 3. Separación en dos cocientes
 Si no hay relación, los dos porcentajes reales son iguales, y con muestras grandes el denominador de (a) y $V_{\text{suelta}}$ casi coinciden. Entonces
 :::anota
@@ -112,6 +120,9 @@ La prueba común da significativo cuando $\delta Z^2>1.96^2$, o sea $|Z|>1.96/\s
 :::usa valor-p
 $d$ entre su error estándar correcto es normal estándar si no hay relación.
 :::
+:::cuenta Aulas enteras
+Con $\delta=2.60$ el corte baja a $1.96/1.61=1.22$. La falsa alarma pasa de 5 a 22 %.
+:::
 ### 4. Comparación entre aulas
 Cada grupo es un conjunto de aulas completas:
 :::anota
@@ -121,6 +132,9 @@ $$V(d)=\n{1}{[1+(b-1)\rho]}\cdot\n{2}{\bigl[V_{\text{suelta}}(p_1)+V_{\text{suel
 :::
 :::usa deff
 El efecto de diseño de un promedio.
+:::
+:::cuenta Aulas de 20
+Con $\rho=0.10$, $1+19\cdot0.10=2.9$: la varianza de la diferencia es casi el triple.
 :::
 ### 5. Comparación dentro del aula
 Con varianza $\sigma^2$ por alumno, en un aula hay $\tfrac b2$ de cada grupo. Los dos promedios tienen varianza $\tfrac{2\sigma^2}b[1+(\tfrac b2-1)\rho]$ y covarianza $\rho\sigma^2$, porque cualquier par es de compañeros:
@@ -133,6 +147,9 @@ $$V(d_{\text{aula}})=\frac{4\sigma^2}b\Bigl[1+\n{1}{\Bigl(\frac b2-1\Bigr)\rho}-
 Con alumnos independientes sería $\tfrac{4\sigma^2}b$. **Queda probado (c).**
 :::usa covarianza
 $V(A-B)=V(A)+V(B)-2\operatorname{Cov}(A,B)$.
+:::
+:::cuenta Aulas de 20
+Con $\rho=0.10$, $1+9\cdot0.10-10\cdot0.10=0.90$. La varianza es menor que con alumnos independientes.
 :::
 :::nota Término que se cancela
 El efecto común del aula está en los dos lados de la resta.

@@ -71,6 +71,13 @@ try {
     await hasta("Cierre"); await p.locator(".cierre").waitFor(); assert.match(await p.locator(".cierre").innerText(), /Problemas resueltos sin ayuda/); await foto(p.locator("article"), "cierre"); await p.getByText(/^Error repetido/).waitFor(); await p.getByRole("button", { name: "Quitar de la lista" }).click(); await p.getByText(/^Error repetido/).waitFor({ state: "detached" });
     await p.getByRole("button", { name: "Problema pendiente" }).click(); await p.getByRole("heading", { name: /: Problemas$/ }).waitFor();
   });
+  await paso("un cálculo ajeno se revisa por líneas y dos errores ofrecen una ficha previa", async () => {
+    await va("/ficha/estratos"); const ajeno = p.locator("#s-problemas .pro > li").filter({ hasText: "Cálculo ajeno" }), linea = (k) => ajeno.locator(".opciones button").nth(k - 1);
+    await linea(1).getByText("Peso de cada zona").waitFor(); await linea(5).click(); await ajeno.getByText("El error empieza antes.").waitFor();
+    assert.equal(await p.locator(".sugerencia").count(), 0);
+    await problema(2).locator(".opciones button").filter({ hasNotText: "El nivel socioeconómico" }).first().click(); await problema(2).locator(".sugerencia").getByText(/^Ficha previa: /).waitFor(); await foto(problema(2), "previa");
+    await linea(3).click(); await ajeno.getByText("Línea corregida:").waitFor(); await foto(ajeno, "calculo");
+  });
   await paso("5. un acierto después de abrir y ocultar la solución cuenta como hecho con ayuda", async () => {
     await va("/ficha/fpc"); await problema(1).getByText("Ver la solución").click(); await problema(1).getByText("Ocultar la solución").click();
     await problema(1).locator("input").fill("0.8"); await problema(1).getByRole("button", { name: "Comprobar" }).click();
@@ -118,13 +125,23 @@ try {
     assert.equal(await p.evaluate(() => document.activeElement.textContent), "Ver el resumen"); await p.keyboard.press("Enter");
     await p.getByText("Correctas: 1 de 1").waitFor(); await foto(p.locator("main .ancho").first(), "repaso-resumen");
   });
+  await paso("13. una ficha se quita del repaso y vuelve, y una guía pregunta solo lo que se abrió", async () => {
+    const boton = (n) => p.getByRole("button", { name: n, exact: true });
+    await va("/ficha/icc"); await boton("Agregar al repaso").or(boton("Quitar del repaso")).waitFor(); if (await boton("Agregar al repaso").count()) await boton("Agregar al repaso").click();
+    await p.getByText("Próximo repaso:").waitFor(); await boton("Quitar del repaso").click(); await p.getByText("Fuera del repaso").waitFor(); await foto(p.locator(".en-repaso"), "en-repaso");
+    await espera(() => lineas().some((e) => e.tipo === "ajuste" && e.clave === "repaso:icc" && e.valor === "fuera"), "no guardó la marca");
+    await va("/guia/alumnos-aula"); await boton("Repasar las fichas de esta guía").click(); await p.getByText("Problema 1 de 1").waitFor();
+    await boton("No lo sé").or(boton("Ver la solución")).click(); if (await boton("Por revisar").count()) await boton("Por revisar").click();
+    await p.getByText("La ficha está fuera del repaso").waitFor(); await boton("Ver el resumen").click(); await p.getByText("Fichas sin abrir").waitFor(); await foto(p.locator("main .ancho").first(), "repaso-guia");
+    await va("/repaso"); await p.locator("summary", { hasText: "Fuera del repaso" }).click(); await boton("Agregar Correlación intraclase").or(p.getByRole("button", { name: /^Agregar / })).first().click(); await p.locator("summary", { hasText: "Fuera del repaso" }).waitFor({ state: "detached" });
+  });
   const apuesta = async (id, t, antes = async () => {}) => { await va(`/laboratorio/${id}`); await p.locator("#mesa .decision").waitFor({ state: "attached" }); await antes(); await p.locator(".cifra input").fill(t); await p.locator("[data-seguridad=seguro]").click(); };
   const revela = async () => { for (let i = 0; i < 6 && !(await p.locator("#despues").count()); i += 1) await p.locator("#mesa .figura > .fila button:visible").last().click(); await p.locator("#despues").waitFor(); };
   await paso("laboratorio: la apuesta y los mandos siguen ahí al salir y volver", async () => {
     await apuesta("encargo", "1.5", async () => { const r = p.locator("#mesa .decision input"); await r.nth(0).fill("10"); await r.nth(1).fill("5"); });
     await espera(() => lineas().some((e) => e.tipo === "apuesta" && e.dinamica === "encargo"), "no llegó a la carpeta");
     await va("/laboratorio"); await p.getByText("sin resultado todavía").waitFor();
-    await va("/laboratorio/encargo"); await p.getByText("Apuesta: 1.5 soles").waitFor(); await p.getByText("10 manzanas y 50 encuestas").waitFor(); await revela();
+    await va("/laboratorio/encargo"); await p.getByText("Apuesta: 1.5 soles").waitFor(); await p.getByText("10 manzanas y 50 entrevistas").waitFor(); await revela();
     await espera(() => lineas().some((e) => e.tipo === "dinamica" && e.dinamica === "encargo" && /10x5/.test(e.decision)), "no guardó el resultado");
     await va("/laboratorio/encargo"); await p.locator(".cifra input").waitFor();
   });
@@ -188,6 +205,20 @@ try {
     await p.locator(".tras").getByText("el ancho se duplica").waitFor(); await p.locator(".tras").getByText("Primer caso").waitFor(); await foto(p.locator("#mesa"), "segunda-apuesta");
     await espera(() => lineas().some((e) => e.tipo === "dinamica" && e.dinamica === "montana" && e.decision === "n=25"), "no guardó la segunda"); await va("/laboratorio"); await p.getByRole("button", { name: /La montaña de promedios/ }).click(); await p.getByText("Última: apuesta 13.3, resultado 7.").waitFor(); await foto(p.locator(".historial"), "historial");
   });
+  await paso("laboratorio: las parcelas elegidas a ojo vuelven con la apuesta", async () => {
+    await va("/laboratorio/ojo"); await p.getByText("Elige cinco parcelas en el mapa.").waitFor(); assert(await p.locator("[data-seguridad=creo]").isDisabled());
+    for (const i of [2, 6, 8, 4, 12]) await p.locator(`[data-i="${i}"]`).click();
+    await p.locator(".cifra input").fill("4"); await p.locator("[data-seguridad=creo]").click(); await va("/laboratorio"); await va("/laboratorio/ojo"); await p.getByText("5 de 5 parcelas elegidas").waitFor(); await revela();
+    await espera(() => lineas().some((e) => e.tipo === "dinamica" && e.dinamica === "ojo" && e.decision === "a ojo 7.4"), "no guardó la muestra a ojo"); await foto(p.locator("#mesa"), "parcelas");
+  });
+  await paso("laboratorio: la montaña dibujada da el ancho y vuelve con la apuesta", async () => {
+    await va("/laboratorio/montana"); await p.locator(".forma button").nth(1).click(); const c = p.locator("[data-columna]"); await c.focus(); await p.keyboard.press("ArrowUp"); assert.equal(await p.locator(".cifra input").inputValue(), "1.9"); await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowUp"); assert.equal(await p.locator(".cifra input").inputValue(), "3.8");
+    await p.locator("[data-seguridad=creo]").click(); await va("/laboratorio"); await va("/laboratorio/montana"); await revela(); await p.getByText("La línea punteada es el dibujo, con centro en 22.0").waitFor(); await foto(p.locator("#mesa"), "montana-dibujada");
+  });
+  await paso("la dinámica antes de leer y el presupuesto con otros precios", async () => {
+    await va("/ficha/cuantos-manzana/estudiar"); await p.locator(".antes-de-leer").getByText("Apuesta: 1.5. Resultado:").waitFor(); await foto(p.locator(".antes-de-leer"), "antes-de-leer");
+    await va("/ficha/cuantos-manzana"); const c = p.locator(".calc"); assert.equal(await c.locator(".dato").innerText(), "150 manzanas de 10"); await c.locator("input").nth(3).fill("0.2"); await c.getByText("218 manzanas de 5").waitFor(); assert(await c.locator("svg polyline").count()); await foto(c, "presupuesto");
+  });
   await paso("un problema de la ficha conserva su respuesta y cuenta un solo intento al día", async () => {
     assert.equal(await responde("icc", 1, "998"), "Incorrecto"); const cuantas = () => lineas().filter((e) => e.tipo === "respuesta" && e.ejercicio === "icc-p1").length;
     await espera(() => cuantas() === 1, "no llegó"); await p.evaluate(() => { location.hash = "/ficha/deff"; }); await p.getByRole("heading", { level: 1, name: /Efecto de diseño/ }).waitFor();
@@ -218,6 +249,21 @@ try {
     await p.evaluate(() => { location.hash = "/ficha/ultimo"; }); await p.locator("main .fic h1").waitFor(); await p.evaluate(() => { location.hash = "/capitulo/7"; }); await p.locator("#entrada .dicho").waitFor();
     for (let i = 0; i < 5; i += 1) { if (i) await p.locator("#entrada .opciones button").first().click(); await p.locator("#entrada").getByRole("button", { name: /^(Siguiente|Ver el resultado)$/ }).click(); }
     await p.getByText("La prueba no incluye estas fichas").waitFor(); await foto(p.locator("#entrada"), "entrada");
+  });
+  await paso("el camino hasta una ficha nombra todas sus previas y la primera se abre", async () => {
+    await va("/ficha/horvitz"); await p.getByRole("button", { name: "Camino hasta esta ficha" }).last().click();
+    const d = p.locator(".camino"); await d.getByText("Peso muestral", { exact: true }).waitFor(); await d.getByRole("button", { name: /^Empezar por / }).click();
+    await p.waitForFunction(() => !location.hash.endsWith("/horvitz") && !document.querySelector("dialog[open]"));
+  });
+  await paso("el título viaja del capítulo a la ficha y vuelve, y dos cambios seguidos terminan bien", async () => {
+    await va("/capitulo/2"); await p.evaluate(() => { window.viajes = 0; const o = document.startViewTransition.bind(document); document.startViewTransition = (f) => { const t = o(f); t.ready.then(() => { if (document.getAnimations().some((x) => x.effect.pseudoElement?.includes("(titulo)"))) window.viajes += 1; }, () => {}); return t; }; });
+    await p.locator('.lista a[href="#/ficha/promedio-grupo"]').click(); await p.waitForFunction(() => window.viajes === 1); await p.goBack(); await p.waitForFunction(() => window.viajes === 2);
+    await p.evaluate(() => { document.querySelector('.lista a[href="#/ficha/promedio-grupo"]').click(); setTimeout(() => history.back(), 60); setTimeout(() => history.forward(), 110); });
+    await p.waitForTimeout(900); assert.equal(await p.locator("main h1").innerText().then((t) => t.replace(/\s+/g, " ")), "Promedio por grupo"); assert.equal(await p.locator("[data-viaja],[data-paso]").count(), 0);
+  });
+  await paso("tocar Índice en el Índice no hace perder el lugar al volver de una ficha", async () => {
+    await va("/indice"); await p.locator("#lista-indice li").first().waitFor(); await p.getByRole("link", { name: "Índice", exact: true }).click(); await p.evaluate(() => { scrollTo(0, 3000); location.hash = "/ficha/varianzas"; });
+    await p.locator("[data-ficha=varianzas]").waitFor(); await p.goBack(); await p.locator("#lista-indice li").first().waitFor(); await p.waitForTimeout(300); assert.equal(await p.evaluate(() => Math.round(scrollY)), 3000);
   });
   await paso("el Índice avisa cuando una lista no tiene resultados", async () => { await va("/indice"); await p.getByRole("button", { name: "Capítulos" }).click(); for (const [t, k] of [["Mahalanobis", "historias"], ["zzz", ""]]) { await p.locator("input[type=search]").fill(t); await p.getByText("No hay resultados para").waitFor(); if (k) await foto(p.locator("main .ancho").first(), "indice-vacio"); } });
   await paso("lo que no se encuentra dice por qué y ofrece Buscar", async () => { for (const r of ["ficha/zzz", "capitulo/99", "guia/zzz", "historia/zzz", "laboratorio/zzz"]) { await va(`/${r}`); await p.locator("main h1", { hasText: /no encontrad/ }).waitFor(); await p.locator("main .sin-nada p").waitFor(); await p.locator("main").getByRole("button", { name: "Buscar" }).click(); await p.locator(".buscador input").waitFor(); await p.keyboard.press("Escape"); } });

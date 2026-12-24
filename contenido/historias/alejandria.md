@@ -20,6 +20,6 @@ Un catálogo sirve cuando indica de dónde sale cada texto y cómo encontrarlo. 
 Cuántos rollos hubo y cómo terminó. Las fuentes antiguas se citan aquí a través de estudios modernos.
 
 ## Fuentes
-- [Bagnall, *Library of Dreams*](https://www.open.edu/openlearn/pluginfile.php/437863/mod_resource/content/2/Bagnall%20article.pdf)
-- [Open University](https://www.open.edu/openlearn/history-the-arts/library-alexandria/content-section-3)
-- [Witty, 1958, sobre las listas de Calímaco](https://www.gwern.net/doc/cs/linkrot/archiving/1958-witty.pdf)
+- [Bagnall, *Library of Dreams*](https://www.open.edu/openlearn/pluginfile.php/437863/mod_resource/content/2/Bagnall%20article.pdf): duración de los rollos, número y fundación
+- [Open University](https://www.open.edu/openlearn/history-the-arts/library-alexandria/content-section-3): relatos del incendio
+- [Witty, 1958, sobre las listas de Calímaco](https://www.gwern.net/doc/cs/linkrot/archiving/1958-witty.pdf): contenido del catálogo de Calímaco

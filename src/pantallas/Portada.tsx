@@ -1,9 +1,10 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { alDia, useAvance } from "../avance/almacen";
-import { conocidas, dia, guardadas, paraHoy } from "../avance/eventos";
+import { conocidas, dia, guardadas } from "../avance/eventos";
 import { avances, consultas, DE_GUIA, estudio } from "../avance/inicio";
+import { sesionDe } from "../avance/repaso";
 import { siguientes } from "../avance/siguiente";
-import { CAPITULOS, fichas, guias, lista, PARTES, porId } from "../catalogo";
+import { CAPITULOS, dinamicas, fichas, guias, lista, PARTES, porId } from "../catalogo";
 import { Aviso, Espera } from "../comun/Aviso";
 import { Faro } from "../comun/faro";
 import { useHoy } from "../comun/ritmo";
@@ -30,7 +31,7 @@ const fecha = (d: number) => new Date((d + 0.5) * 86_400_000).toLocaleDateString
 export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
   const { eventos, listo, sinLeer } = useAvance(), hoy = useHoy();
   const guardo = guardadas(eventos).filter((x) => porId.has(x)), dudas = eventos.filter((e) => e.tipo === "nota" && e.clase === "duda" && porId.has(e.ficha)).reverse();
-  const estados = useMemo(() => avances(eventos, fichas), [eventos]), repaso = useMemo(() => paraHoy(leidas, eventos, hoy), [eventos, hoy]);
+  const estados = useMemo(() => avances(eventos, fichas), [eventos]), repaso = useMemo(() => sesionDe(leidas, dinamicas, eventos, hoy), [eventos, hoy]);
   const encendido = useMemo(() => Object.fromEntries(PARTES.map((p) => { const suyas = fichas.filter((x) => p.caps.includes(x.cap)); return [p.clave, suyas.filter((x) => estados.get(x.id)!.estado === "dominada").length / suyas.length]; })) as Record<"matematica" | "estadistica" | "muestreo" | "impacto", number>, [estados]);
   const m = useMemo(() => {
     const { curso, otra, visitas } = estudio(eventos, porId), va = curso && !curso.terminada && !conocidas(eventos).has(curso.f.id) ? curso : null;

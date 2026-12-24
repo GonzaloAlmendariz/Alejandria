@@ -1,5 +1,5 @@
 ---
-orden: 1
+orden: 2
 titulo: La montaña de promedios
 capitulo: 1
 fichas: [error-estandar, intervalo]
@@ -15,7 +15,7 @@ segunda:
 ---
 Se sortean 100 hogares de los 900 de La Ciudad y se anota su gasto promedio. Se repite mil veces, cada vez con otros hogares. Los promedios varían de una muestra a otra y se acumulan alrededor de un valor.
 
-Escribe cuántos soles mide el tramo donde caen 95 de cada 100. Los límites aparecen sobre la recta al escribirlo.
+Escribe cuántos soles mide el tramo donde caen 95 de cada 100. También puedes dibujar la montaña que esperas, y el ancho sale del dibujo.
 
 ## Después
 El tramo mide unas cuatro veces el [[error-estandar|error estándar]], dos hacia cada lado. Con 100 hogares son 3.3 soles. Con 25 son 7.0, algo más del doble. Con 400 son 1.3, porque ya se entrevistó a casi media ciudad.

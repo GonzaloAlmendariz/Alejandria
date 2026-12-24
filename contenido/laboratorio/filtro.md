@@ -1,5 +1,5 @@
 ---
-orden: 3
+orden: 4
 titulo: La pregunta filtro
 capitulo: 2
 fichas: [condicional]
@@ -28,7 +28,7 @@ Antes de confiar en un sí, averiguas cuántos hogares reciben el programa en to
 
 ## Gemelo
 ### Otro filtro
-Lo tienen 5 de cada 100 hogares. La pregunta lo detecta en 90 de cada 100, y da falsa alarma en 10 de cada 100. De cada 100 que dicen que sí, ¿cuántos lo tienen? Imagina mil hogares.
+Un problema lo tienen 5 de cada 100 hogares. Una pregunta lo detecta en 90 de cada 100 que lo tienen, y da falsa alarma en 10 de cada 100 que no. De cada 100 que dicen que sí, ¿cuántos lo tienen? Imagina mil hogares.
 :::respuesta 32.14 0.6
 Sí: 45 verdaderos entre 140 síes.
 :::

@@ -22,6 +22,8 @@ Se abren con `:::` y se cierran con `:::`.
 
 - Al lado de un paso: `:::usa id-de-ficha`, `:::casas`, `:::nota Título`, `:::cuenta Título`.
 - En `## Explica`, `:::modelo Pregunta` da un texto con el que comparar la explicación propia: el párrafo, una línea `- idea` por cada idea que lleva y `falta | ` con la omisión más frecuente. Aparece después de escribir y la app no califica.
+- `:::calculo 3` en un problema es un cálculo ajeno con un solo error, aquí en la línea 3: una línea `- paso | cuenta` por paso y `corrige | cuenta corregida | por qué`. Se toca la línea donde empieza el error. Las cuentas se rehacen en `verificacion/calculos.py`.
+- Cada `:::si` lleva su cuenta equivocada en `verificacion/errores.txt`; si el número no sale de ella, `npm run cuentas` se detiene.
 - En un problema: `:::respuesta valor [tolerancia] [unidad]` (la unidad, como `%`, `soles` o `puntos`, se ve dentro del campo), `:::si valor [familia]` para un error previsible (las familias están en `src/ejercicios/familias.mjs` y permiten reconocer el mismo error en fichas distintas), `:::opciones` (la primera es la correcta, `texto :: explicación`), `:::pista` y `:::solución`. En pantalla las opciones cambian de orden: la solución no dice "la primera" ni "la segunda". Si empieza con "La primera.", la app pone en su lugar el texto de la opción correcta.
 - Un problema que se apoya en el ejemplo o en un problema anterior ("con esos números") se anota en `contenido/contexto.yml`, con un texto corto que da solo los datos que faltan o con el lugar de la ficha que se muestra. El Repaso y los problemas mezclados los muestran junto a él.
 - En un capítulo: `:::margen Título`.
@@ -41,12 +43,17 @@ Una última sección `## En R`, que no cuenta como paso, lleva en un solo bloque
 ## Historias, `contenido/historias/<id>.md`
 Cabecera: `titulo`, `anio` (negativo si es antes de Cristo), `cuando` si no basta el año, `lugar`, `capitulos` que cierra, `fichas` y `linea`. Después del relato van tres secciones: `## Idea principal`, `## Información sin confirmar` (o `## Puntos en disputa`) y `## Fuentes`. Sin alguna de ellas no compila.
 
+- Un término se enlaza a mano con `[[id|texto]]`. Al tocarlo, la respuesta de la ficha se abre debajo del párrafo.
+- Cada fuente lleva después de dos puntos qué dato respalda. Si no se leyó o se leyó solo una parte, se dice.
+- `figura` pone una figura de `src/figuras/historias.ts` después del relato. Si pide estimar un dato, el relato no lo cuenta y el dato va en `## Resultado`, que se lee después de comparar.
+
 ## Laboratorio, `contenido/laboratorio/<id>.md`
 ```
 orden: 1
 titulo: La montaña de promedios
 capitulo: 1
 fichas: [error-estandar]    # la primera recibe la explicación escrita y el gemelo
+antes: varianzas            # opcional: la ficha que se entiende mejor después de esta dinámica; Estudiar la ofrece en su primer paso
 linea: "Una frase para la lista."
 apuesta:
   p: "La pregunta de la apuesta."

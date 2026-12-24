@@ -68,13 +68,30 @@ Tu encuesta sorteó 120 manzanas y eligió a las personas con cuotas de sexo y e
 :::opciones
 - "Muestra de manzanas sorteadas con selección final por cuotas" :: Correcto. Dice exactamente qué hubo.
 - "Muestra probabilística en dos etapas" :: La segunda etapa no fue un sorteo.
-- "Muestra representativa por sexo y edad, con ±2.8 puntos" :: Calza en sexo y edad. Ese margen supone un sorteo simple de personas.
+- "Muestra representativa por sexo y edad, con ±2.8 puntos" :: Coincide en sexo y edad. Ese margen supone un sorteo simple de personas.
 :::
 :::pista
 ¿Quién eligió a la persona dentro de la vivienda?
 :::
 :::solución
 La primera.
+:::
+### Trabajadores en una encuesta diurna
+En una ciudad trabaja la mitad de los adultos. De día se encuentra en casa al 20 % de quienes trabajan y al 60 % de quienes no. La encuesta fija cuotas de sexo y no toma en cuenta el trabajo. Si se entrevista a quienes están en casa, ¿qué porcentaje de trabajadores tendrá la muestra?
+:::respuesta 25 %
+Correcto. La mitad del porcentaje real, aunque el sexo coincida.
+:::
+:::si 50
+Ese es el porcentaje real. En casa hay menos trabajadores.
+:::
+:::si 20
+Ese es el porcentaje de trabajadores que está en casa. Falta compararlo con quienes no trabajan.
+:::
+:::pista
+De cada 100 adultos, ¿cuántos trabajadores y cuántos no trabajadores están en casa?
+:::
+:::solución
+De 100 adultos están en casa 10 que trabajan y 30 que no. $10/40=0.25$.
 :::
 
 ## Cuándo no vale

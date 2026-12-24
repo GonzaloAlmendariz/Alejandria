@@ -100,6 +100,19 @@ $$\n{1}{4.8}-\n{2}{1.96}\cdot\n{3}{1.9}=1.08$$
 3 arriba | el número entre paréntesis
 :::
 :::
+### Tamaño y asteriscos
+Una regresión explica una nota de 0 a 100. El programa A tiene un coeficiente de 0.2 con error estándar de 0.05 y tres asteriscos. El programa B, de 6 con error estándar de 3.5 y sin asteriscos. ¿Cuál tiene el mayor efecto estimado?
+:::opciones
+- El programa B, con más incertidumbre :: Correcto. Se estiman 6 puntos y el intervalo va de −0.9 a 12.9.
+- El programa A, porque tiene asteriscos :: Los asteriscos indican que el efecto se distingue de cero. El tamaño es de 0.2 puntos sobre 100.
+- El programa A, porque el efecto de B es cero :: Que B no tenga asteriscos no significa que su efecto sea cero.
+:::
+:::pista
+Mira primero el coeficiente y después su error.
+:::
+:::solución
+A: $0.2\pm1.96\cdot0.05$, de 0.1 a 0.3. B: $6\pm1.96\cdot3.5$, de −0.9 a 12.9.
+:::
 
 ## Cuándo no vale
 - **Sin asteriscos no quiere decir "no hay efecto".** Mira el intervalo: puede caber un efecto grande.

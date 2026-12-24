@@ -82,6 +82,19 @@ $n/\text{deff}$.
 :::solución
 $300/6=50$.
 :::
+### Peso según los contactos
+En una muestra por referidos, Rosa tiene 2 contactos en el grupo y Mario, 10. ¿Quién recibe más peso?
+:::opciones
+- Rosa, cinco veces más :: Correcto. Era más difícil llegar a ella, y el peso lo compensa.
+- Mario, cinco veces más :: Con 10 contactos ya aparece de más en la muestra. Darle más peso aumenta el sesgo.
+- Los dos por igual :: Así quedarían de más quienes conocen a mucha gente.
+:::
+:::pista
+El peso es el inverso del número de contactos.
+:::
+:::solución
+$\dfrac{1/2}{1/10}=5$.
+:::
 
 ## Cuándo no vale
 - **Si la población no forma una red,** no hay cadena que seguir.

@@ -49,7 +49,7 @@ razon|5|B|Estimador de razón|covarianza,error-estandar|
 conglomerados|6|B|Conglomerados|error-estandar,peso|
 icc|6|C|Correlación intraclase|conglomerados,entre-dentro|
 deff|6|C|Efecto de diseño|icc|
-cuantos-manzana|6|B|Encuestas por manzana|deff|optimo-manzana
+cuantos-manzana|6|B|Entrevistas por manzana|deff|optimo-manzana
 dos-etapas|6|C|Dos etapas y tamaño proporcional|conglomerados,inclusion,horvitz|
 cubo|6|C|Método del cubo|horvitz,estratos|nucleo
 sortear-manzanas|6|B|Asignación por manzanas|emd,deff|

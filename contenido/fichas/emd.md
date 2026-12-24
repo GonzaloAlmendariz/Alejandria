@@ -97,6 +97,34 @@ El doble de error y la mitad de efecto: hay que ganar un factor 4 en el error es
 :::solución
 Cada sexo tiene la mitad de la gente, así que la varianza del efecto en cada uno es el doble. Al restar se suman: cuatro veces la varianza, el doble del error. Y el efecto es la mitad. En total falta un factor 4 en el error, o sea $4^2=16$ en la muestra.
 :::
+### Resultado menor que el efecto detectable
+Un estudio podía detectar efectos de 5 puntos o más con una potencia de 80 %. Estimó un efecto de 3 puntos, no significativo. ¿Qué conclusión corresponde?
+:::opciones
+- Un efecto de 3 puntos no se distingue de cero :: Correcto. El estudio era pequeño para un efecto de ese tamaño.
+- El programa no tuvo efecto :: Un resultado no significativo no demuestra que el efecto sea cero. La estimación fue de 3 puntos.
+- El efecto real es menor de 5 puntos :: Con 80 % de potencia, un efecto de 5 puntos deja de detectarse en una de cada cinco muestras.
+:::
+:::pista
+El error estándar es cerca de $5/2.8$. ¿Qué valores abarca el intervalo?
+:::
+:::solución
+El error estándar es $5/2.8=1.79$. El intervalo de 95 % va de $3-3.5=-0.5$ a $3+3.5=6.5$ puntos. Incluye el cero y también el 5.
+:::
+### Cálculo ajeno de un efecto mínimo
+Se seleccionan 600 personas al azar y la mitad recibe el programa. La desviación estándar es 15. Se busca una potencia de 80 % con 95 % de confianza. Una línea del cálculo tiene un error y las siguientes arrastran su resultado. ¿En cuál empieza?
+:::calculo 3
+- Varianza | $15^2=225$
+- Factor | $1.96+0.84=2.80$
+- Error estándar de la diferencia | $\sqrt{225/600}=0.61$
+- Efecto mínimo detectable | $2.80\times0.61=1.71$
+corrige | $\sqrt{225/300+225/300}=1.22$ | Esa cuenta es la de un solo promedio con 600 personas. Aquí se restan dos, de 300 cada uno. El efecto mínimo es 3.43, el doble.
+:::
+:::pista
+¿Cuántas personas hay en cada grupo?
+:::
+:::solución
+El error está en el error estándar de la diferencia. Las varianzas de los dos promedios se suman: $225/300+225/300=1.5$, y su raíz es $1.22$. El efecto mínimo detectable queda en $2.80\times1.2247=3.43$.
+:::
 
 ## Cuándo no vale
 - **No es el efecto que tendrá el programa.** Es una propiedad del estudio.

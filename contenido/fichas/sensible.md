@@ -97,6 +97,19 @@ $$\sqrt{\n{1}{\tfrac1{500}}+\n{2}{\tfrac1{500}}}=0.0632$$
 
 Son 6.3 puntos. Las listas necesitan muestras grandes.
 :::
+### Lectura de un sí
+Cada persona lanza un dado en secreto. Si sale 1, dice que sí. Si sale 2, dice que no. Con otro número, contesta la verdad. Una persona dijo que sí. ¿Qué se sabe de ella?
+:::opciones
+- Que pudo decirlo por el dado o porque es verdad :: Correcto. Esa duda protege a la persona. El porcentaje del grupo sí se puede estimar.
+- Que tiene la conducta por la que se pregunta :: Pudo salirle 1. En ese caso dice que sí aunque no sea verdad.
+- Que tiene la conducta con probabilidad de 1/6 :: La probabilidad de 1/6 corresponde al dado. La de la persona depende además de lo frecuente que sea la conducta.
+:::
+:::pista
+¿De cuántas maneras se puede llegar a un sí?
+:::
+:::solución
+Si la conducta la tiene el 20 %, los que dicen que sí son $\tfrac16+\tfrac46\cdot0.20=0.30$. De ellos, la tienen $\tfrac56\cdot0.20/0.30=56$ %.
+:::
 
 ## Cuándo no vale
 - **Si la gente no entiende o no confía en la moneda,** muchos dirán que no igual, y el resultado sale bajo o hasta negativo.

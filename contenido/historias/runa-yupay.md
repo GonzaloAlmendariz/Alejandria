@@ -17,6 +17,6 @@ Un censo también tiene falta de respuesta, y las personas no contadas no son un
 El tiraje. Una fuente dice 30 000 ejemplares y otra más de cien mil en tres ediciones.
 
 ## Fuentes
-- [Antonio Melis, 2017](https://dialnet.unirioja.es/descarga/articulo/8081894.pdf)
-- [LP Derecho](https://lpderecho.pe/runa-yupay-cuento-arguedas-censo/)
+- [Antonio Melis, 2017](https://dialnet.unirioja.es/descarga/articulo/8081894.pdf): más de cien mil ejemplares, Huanipaca y Antero
+- [LP Derecho](https://lpderecho.pe/runa-yupay-cuento-arguedas-censo/): encargo de Arca Parró, frase del maestro y 30 000 ejemplares
 - [INEI, resultados del censo de 2025](https://sistemas.inei.gob.pe/dir-segmentacion-ci/postcensal/prod/adjuntos/publicaciones/Presentacion_resultados.pdf), con los totales de los censos anteriores

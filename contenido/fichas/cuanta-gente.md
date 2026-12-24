@@ -2,7 +2,7 @@
 en: sample size
 simbolos: [n, "n₀", MOE, e]
 alias: [tamaño de muestra, margen de error, número de encuestas, cantidad de casos, error máximo, precisión, margin of error, "385"]
-preguntas: ["¿Cuánta gente tengo que encuestar?", "¿A cuántas personas tengo que entrevistar?", "¿Cuántas encuestas necesito para un margen de 5 puntos?", "¿Qué margen de error pongo en la ficha técnica?"]
+preguntas: ["¿Cuánta gente tengo que encuestar?", "¿A cuántas personas tengo que entrevistar?", "¿Cuántas entrevistas necesito para un margen de 5 puntos?", "¿Qué margen de error pongo en la ficha técnica?"]
 respuesta: "Es la muestra con la que unas dos veces el error estándar iguala el margen que aceptas. Para la mitad del margen, hace falta el cuádruple."
 formula: |
   $$\n{1}{n_0}=\frac{{\n{2}{z^2\,}}{\n{3}{p(1-p)}}}{\n{4}{e^2}}$$
@@ -93,7 +93,7 @@ $n_0=(zS/e)^2$.
 $(1.96\cdot12/2)^2=11.76^2=138.3$, que se redondea a 139.
 :::
 ### Ajuste por no respuesta
-Necesitas 400 encuestas completas y esperas que responda el 80 %. ¿A cuántas personas tienes que sortear?
+Necesitas 400 entrevistas completas y esperas que responda el 80 %. ¿A cuántas personas tienes que sortear?
 :::respuesta 500
 Correcto: 400/0.8.
 :::
@@ -108,6 +108,19 @@ Eso es lo que obtendrías si sortearas 400.
 :::
 :::solución
 $400/0.8=500$. Esto repone la cantidad, pero no corrige el sesgo si quienes no responden son distintos.
+:::
+### Tamaño de muestra y tamaño de la ciudad
+Con 400 personas sorteadas entre los 100 000 habitantes de una ciudad, el margen de un porcentaje cercano a 50 % es de 4.9 puntos. ¿Cuántas personas hacen falta para el mismo margen en una ciudad de 10 millones?
+:::opciones
+- Casi las mismas, unas 400 :: Correcto. El margen depende de cuántas personas se entrevistan. El tamaño de la ciudad casi no cuenta cuando es mucho mayor que la muestra.
+- Unas 4000 :: La raíz de 100 es 10, pero esa raíz va con el tamaño de la muestra, no con el de la ciudad.
+- Unas 40 000 :: La ciudad es cien veces mayor. La muestra no tiene que crecer en la misma proporción.
+:::
+:::pista
+¿Aparece el tamaño de la ciudad en $z\sqrt{p(1-p)/n}$?
+:::
+:::solución
+El margen es $1.96\sqrt{0.25/400}=0.049$ en las dos ciudades. La corrección por población finita cambia la cuenta en menos de dos personas.
 :::
 
 ## Cuándo no vale

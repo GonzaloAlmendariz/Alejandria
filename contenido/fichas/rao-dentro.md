@@ -102,6 +102,19 @@ La suma de los $\delta_j$.
 :::solución
 $3+1.5+1.5=6$.
 :::
+### Tablas con el mismo promedio
+En una tabla, los tres efectos de diseño son 2, 2 y 2. En otra, son 4, 1 y 1. En las dos se divide $X^2$ entre 2, el promedio. ¿En cuál el resultado sigue mejor una ji cuadrado con 3 grados de libertad?
+:::opciones
+- En la de 2, 2 y 2 :: Correcto. Al dividir entre 2, los tres sumandos quedan con peso 1, como en una ji cuadrado.
+- En la de 4, 1 y 1 :: Al dividir quedan pesos 2, 0.5 y 0.5. El promedio coincide, pero el resultado varía más.
+- En las dos por igual :: Coinciden en el promedio. En la variación, no.
+:::
+:::pista
+Divide cada efecto de diseño entre 2 y compara los pesos que quedan.
+:::
+:::solución
+La varianza de la suma es $2\sum\delta_i^2$ dividida entre $2^2$. En la primera es $24/4=6$, igual a la de una ji cuadrado con 3 grados de libertad. En la segunda es $36/4=9$.
+:::
 
 ## Cuándo no vale
 - **Los $\delta_j$ se estiman,** y con pocas manzanas se estiman mal.

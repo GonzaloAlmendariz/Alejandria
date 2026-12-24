@@ -89,6 +89,23 @@ $$\n{1}{2}+\n{2}{(-0.1\cdot20)^2}=6$$
 :::
 Donde los grupos se distinguen mucho, los pesos hacen falta.
 :::
+### Error total con un tope
+Sin tope en los pesos, una estimación no tiene sesgo y su varianza es 9. Con tope, la varianza baja a 4 y el sesgo es 2. ¿Cuánto vale el error cuadrático medio con tope?
+:::respuesta 8
+Correcto. Es menor que 9: en este caso conviene el tope.
+:::
+:::si 4
+Esa es solo la varianza. Falta el sesgo.
+:::
+:::si 6
+El sesgo se suma elevado al cuadrado.
+:::
+:::pista
+Es la varianza más el sesgo al cuadrado.
+:::
+:::solución
+$4+2^2=8$, menor que $9+0^2=9$.
+:::
 
 ## Cuándo no vale
 - **No elijas el tope mirando qué resultado sale.** Fija la regla antes, por ejemplo la mediana más seis veces la distancia entre cuartiles.

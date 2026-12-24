@@ -6,7 +6,7 @@ capitulos: [14]
 fichas: [iv]
 linea: 'Las variables instrumentales aparecieron en el apéndice de un libro sobre aranceles al aceite.'
 ---
-En 1928 Philip Wright publicó un libro sobre aranceles a los aceites. El apéndice B, muy distinto del resto, resolvía un problema pendiente de la economía. Precio y cantidad cambian a la vez por la oferta y por la demanda, y con esos dos datos no se puede separar una de otra. La solución era buscar un factor externo que influyera solo en una de las dos.
+En 1928 Philip Wright publicó un libro sobre aranceles a los aceites. El apéndice B, muy distinto del resto, resolvía un problema pendiente de la economía. Precio y cantidad cambian a la vez por la oferta y por la demanda, y con esos dos datos no se puede separar una de otra. La solución era buscar un [[iv|factor externo]] que influyera solo en una de las dos.
 
 El apéndice pasó inadvertido, y los econometristas reinventaron la idea dos décadas después. Cuando se redescubrió el apéndice, muchos dudaron de que fuera de Philip: su hijo Sewall era un genetista famoso, inventor de un método muy parecido.
 

@@ -2,7 +2,7 @@
 en: sample size determination
 simbolos: ["n₀", e, d]
 alias: [tamaño muestral, cálculo de muestra, muestra para comparar, cuántos por grupo, muestra por región, muestra efectiva, effective sample size, sample size determination, dominios]
-preguntas: ["¿Cuántas encuestas necesito para comparar hombres y mujeres?", "¿Cuántas encuestas por región?", "¿Cuántos casos por grupo?", "¿Cuántas casas tengo que visitar?"]
+preguntas: ["¿Cuántas entrevistas necesito para comparar hombres y mujeres?", "¿Cuántas entrevistas por región?", "¿Cuántos casos por grupo?", "¿Cuántas casas tengo que visitar?"]
 respuesta: "Primero se fija el margen de error aceptable o la diferencia que importa. De ahí sale cuánta gente entrevistar."
 formula: |
   $$n=\frac{{\n{1}{z^2}}\,\n{2}{p(1-p)}}{\n{3}{e^2}}\times\n{4}{\text{deff}}$$
@@ -14,7 +14,7 @@ figura: tamano
 calculadora: tamano
 ejercicios: [c03-muestra-10]
 apuesta:
-  p: "Con 1200 encuestas tienes ±2.8 puntos. Quieres que la diferencia entre hombres y mujeres tenga ese mismo margen. ¿Cuántas necesitas?"
+  p: "Con 1200 entrevistas tienes ±2.8 puntos. Quieres que la diferencia entre hombres y mujeres tenga ese mismo margen. ¿Cuántas necesitas?"
   o: ["4800", "2400", "1200"]
   x: "Cada mitad tiene la mitad de la gente y, al restar, se suman las dos varianzas. El margen se duplica, y reducirlo a la mitad pide el cuádruple."
 confunde:
@@ -36,6 +36,13 @@ $$\n{1}{0.40}\pm\n{2}{0.03}$$
 - $S^2$ | **La varianza** de lo que mides. En un sí o no, casi $p(1-p)$. | $\tfrac{20}3$
 - $n_0$ | **La muestra que haría falta** si la población fuera infinita. |
 - $\text{deff}$ | **El efecto de diseño:** por cuánto crece la varianza al no ser un sorteo simple. Se demuestra en el capítulo 6. | $1$
+- $p_1,\;p_2$ | **Los porcentajes de los dos grupos.** |
+- $V_1,\;V_2$ | **Sus varianzas,** $p_1(1-p_1)$ y $p_2(1-p_2)$. |
+- $h$ | **Cuánto se aparta el reparto de la mitad.** Solo aparece en el paso 3. |
+
+### Símbolos de fichas anteriores
+- $p$ | **Un porcentaje,** escrito como proporción. | $0.40$
+- $N$ | **Cuántas personas hay en la población.** |
 
 ## Definición y supuestos
 El tamaño de la muestra es el menor $n$ que cumple lo que pides:
@@ -109,6 +116,9 @@ Eleva $d$ al cuadrado, reemplaza y despeja $n$. **Queda probado (b).**
 :::usa poder
 El 2.8 de esa ficha es $z+z_\beta$.
 :::
+:::cuenta De 40 a 50 %
+$V_1+V_2=0.24+0.25=0.49$ y $d=0.10$. Con $(1.96+0.84)^2=7.84$, $n=7.84\cdot0.49/0.01=384$ por grupo.
+:::
 :::nota Aproximación rápida
 $2.802^2\approx7.85$ y la suma de varianzas no pasa de 0.5. Sale $n\approx4/d^2$ por grupo: 400 para ver 10 puntos y 1600 para ver 5.
 :::
@@ -135,6 +145,9 @@ Cuatro veces la varianza es el doble del error estándar, y del margen. **Queda 
 :::usa covarianza
 Las varianzas se suman, también al restar.
 :::
+:::cuenta 600 entrevistas
+El margen del total es $98/\sqrt{600}=4.0$ puntos. Con mitades de 300, el de la diferencia es 8.0.
+:::
 
 ## Un ejemplo resuelto
 Quieres saber si el apoyo a una obra es distinto entre hombres y mujeres. Una diferencia menor a 5 puntos no cambiaría nada. Esperas 40 y 45 %, con 95 % de confianza y 80 % de poder.
@@ -157,7 +170,7 @@ Las 4592 entrevistas equivalen a $4592/1.5\approx3061$ de un sorteo simple.
 
 ## Problemas
 ### Muestra para un porcentaje de 20
-Esperas un 20 % y aceptas ±4 puntos con 95 % de confianza. ¿Cuántas encuestas en un sorteo simple?
+Esperas un 20 % y aceptas ±4 puntos con 95 % de confianza. ¿Cuántas entrevistas en un sorteo simple?
 :::respuesta 385 1
 Correcto: 384.2, y se redondea hacia arriba.
 :::
@@ -203,7 +216,7 @@ $$\frac{\n{1}{98}}{\sqrt{\n{2}{828}}}\approx3.41$$
 :::
 :::
 ### Margen por región
-Repartes 1200 encuestas por igual en cuatro regiones, con sorteo simple. ¿Qué margen, en puntos, tiene cada región?
+Repartes 1200 entrevistas por igual en cuatro regiones, con sorteo simple. ¿Qué margen, en puntos, tiene cada región?
 :::respuesta 5.66 0.05 puntos
 Correcto: el doble que el total.
 :::
@@ -214,7 +227,7 @@ Ese es el del total.
 El margen no se multiplica por 4, sino por la raíz de 4.
 :::
 :::pista
-¿Cuántas encuestas tiene cada región?
+¿Cuántas entrevistas tiene cada región?
 :::
 :::solución
 :::anota
@@ -275,6 +288,6 @@ R da 1534 y la fórmula, 1531. R usa una proporción conjunta para poner el cort
 
 ## Explícalo sin mirar
 1. Por qué se empieza por el margen que aceptas.
-1. Por qué comparar dos mitades pide cuatro veces más encuestas.
+1. Por qué comparar dos mitades pide cuatro veces más entrevistas.
 1. Qué quiere decir que 1200 entrevistas equivalgan a 600.
 1. Por qué dividir entre la tasa de respuesta no corrige el sesgo.
