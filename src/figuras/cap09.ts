@@ -1,5 +1,5 @@
 import { azar, fijo, media, normal, num, Phi, S2, suma, Sxy } from "../comun/numeros";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, NOMBRE, pol, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { apunta, boton, C, circ, cuenta, dato, dice, el, elige, fila, filete, lin, mando, NOMBRE, pol, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 
 /** Deja sitio arriba para las notas a mano. */
 const baja = (alto: number, d: string) => `<g transform="translate(0 ${alto})">${d}</g>`;
@@ -71,13 +71,14 @@ export const validez: Figura = (c) => {
 export const modo: Figura = (c) => {
   let rho = 0.03, m = 40;
   const q = azar(71), U = [...Array(12)].map(() => normal(q)), E = [...Array(12)].map(() => normal(q)), s = svg(c.raiz, "Promedio de lo que recogió cada encuestador"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: NOMBRE.icc("entrevistas de un encuestador"), min: 0, max: 0.15, paso: 0.005, valor: rho, formato: (v) => fijo(v, 3), alMover: (v) => { rho = v; pinta(); } });
-  mando(g, { rotulo: "Entrevistas por encuestador", min: 5, max: 150, paso: 5, valor: m, alMover: (v) => { m = v; pinta(); } });
+  const m1 = mando(g, { rotulo: NOMBRE.icc("entrevistas de un encuestador"), letra: "ρ_e", min: 0, max: 0.15, paso: 0.005, valor: rho, formato: (v) => fijo(v, 3), alMover: (v) => { rho = v; pinta(); } });
+  const m2 = mando(g, { rotulo: "Entrevistas por encuestador", letra: "m", min: 5, max: 150, paso: 5, valor: m, alMover: (v) => { m = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), H = 220, w = W / 12, y = (v: number) => H / 2 - 6 - v * 20, val = U.map((u, i) => 50 + 10 * (u * Math.sqrt(rho) + E[i] * Math.sqrt((1 - rho) / m))), d = 1 + (m - 1) * rho, azarSolo = 10 * Math.sqrt(1 / m);
     const peor = val.reduce((a, v, i) => (Math.abs(v - 50) > Math.abs(val[a] - 50) ? i : a), 0), dif = val[peor] - 50, sale = Math.abs(dif) > 1.96 * azarSolo, punta = y(Math.max(-4.6, Math.min(4.6, dif))) + 40;
     s.pon(W, H + 94, baja(40, rec(0, y(1.96 * azarSolo), W, y(-1.96 * azarSolo) - y(1.96 * azarSolo), "rgba(255,255,255,.55)") + lin([0, y(0)], [W, y(0)]) + val.map((v, i) => lin([(i + 0.5) * w, y(0)], [(i + 0.5) * w, y(Math.max(-4.6, Math.min(4.6, v - 50)))], C.muestra, Math.min(16, w * 0.5))).join("") + U.map((_, i) => txt((i + 0.5) * w, H + 50, i + 1, { a: "middle", t: 14 })).join(""))
       + (y(1.96 * azarSolo) > 6 ? apunta([2, 16], [w, y(1.96 * azarSolo) + 38], ["hasta aquí llega el azar"], { a: "start" }) : "") + (sale ? (dif < 0 ? apunta([Math.max(80, Math.min(W - 80, (peor + 0.5) * w - 60)), H + 62], [(peor + 0.5) * w, punta + 6], ["este se pasa de largo"], { debajo: true }) : apunta([W - 2, 16], [(peor + 0.5) * w + 4, punta - 6], ["este se pasa"], { a: "end" })) : ""));
+    cuenta(c.raiz, `= 1 + (${dato(m2, m)} − 1) × ${dato(m1, fijo(rho, 3))} = <b>${fijo(d, 2)}</b>`);
     nota.textContent = `Cada barra es cuánto se aparta un encuestador del promedio real. La banda blanca es lo que se esperaría solo por azar, 95 de cada 100 veces. ${val.filter((v) => Math.abs(v - 50) > 1.96 * azarSolo).length} se salen. Efecto de diseño: ${fijo(d, 2)}. Las ${12 * m} entrevistas equivalen a ${Math.round((12 * m) / d)}.`;
   };
   c.dibuja(pinta);

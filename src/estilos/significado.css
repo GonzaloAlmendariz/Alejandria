@@ -33,3 +33,15 @@
 .pasos button:hover{background:var(--papel-2)}
 .pasos button[aria-current]{color:var(--tinta);font-weight:600;box-shadow:inset 0 3px 0 var(--tinta)}
 }
+/* La fórmula principal con los números de la figura (src/pantallas/Cuenta.tsx). El amarillo marca lo que se está moviendo. */
+.con-numeros{font:400 18px/32px var(--lectura);color:var(--tinta);font-variant-numeric:tabular-nums lining-nums;text-align:center;margin-top:12px;text-wrap:balance}
+.con-numeros sup{line-height:0;font-size:.7em}
+.con-numeros .dato{position:relative;font:inherit;font-weight:600;line-height:24px;color:inherit;background:none;border:0;padding:0 2px;margin:0;min-height:0;min-width:24px;border-radius:2px;cursor:pointer}
+.con-numeros .dato::after{content:"";position:absolute;inset:-4px 0}
+.significado>.b{margin-top:12px}
+@media screen{
+.con-numeros .dato{box-shadow:inset 0 -1px 0 var(--tinta-2)}
+.formula .movido,.con-numeros .dato.movido{background:var(--escena);color:var(--escena-tinta);border-radius:2px}
+.formula .movido{box-shadow:0 0 0 2px var(--escena)}
+}
+@media (hover:hover){.con-numeros .dato:not(.movido):hover{background:var(--papel-2)}}

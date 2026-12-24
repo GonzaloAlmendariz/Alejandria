@@ -25,6 +25,7 @@ import { Partes } from "./Partes";
 import { useReparto } from "./reparto";
 import { grupoDe, MismoCaso } from "./MismoCaso";
 import { nombre, UnaSeccion } from "./Secciones";
+import { Cuenta } from "./Cuenta";
 import { Significado } from "./Significado";
 
 /** El texto para el informe, sin las notas a mano. */
@@ -62,7 +63,7 @@ export function Ficha({ id }: { id: string }) {
         {f.borrador && <div className="borrador"><b>Borrador</b><p className="aviso">{f.falta || "Falta terminarla y comprobarla."}</p></div>}
         {modos}<h1>{f.titulo}</h1><p className="nombres"><span lang="en">{f.en}</span>{f.simbolos.length > 0 && `, se escribe ${f.simbolos.slice(0, 3).join(", ")}`}</p>
         <Html html={f.respuesta} como="p" clase="entrada" />
-        {f.formula && <Html html={f.formula} clase="ec formula" />}
+        {f.formula && <Html html={f.formula} clase="ec formula" />}{f.formula && f.figura && <Cuenta />}
         <div className="fila acciones">{teoria.length > 0 && <Boton principal onClick={() => baja(`s-${teoria[0].tipo}`)}>Ver la teoría</Boton>}{s("problemas") && <Boton onClick={() => baja("s-problemas")}>Ir a los problemas</Boton>}<Boton aria-pressed={guardadas(eventos).includes(id)} onClick={() => anota({ tipo: "ajuste", clave: `guardada:${id}`, valor: guardadas(eventos).includes(id) ? "" : "si" })}>{guardadas(eventos).includes(id) ? "Guardada para estudiar" : "Guardar para estudiar"}</Boton><Boton onClick={() => print()}>Imprimir</Boton></div>
         {(f.necesita.length > 0 || despues.length > 0) && <nav className="vecinas" aria-label="Fichas relacionadas"><Vecinas rotulo="Fichas previas" ids={f.necesita}><VerCamino id={id} rotulo="Camino hasta esta ficha" /></Vecinas><Vecinas rotulo="Fichas siguientes" ids={despues.map((x) => x.id)} /></nav>}
         {f.calculadora && CUENTAS[f.calculadora] && <Calculadora key={f.calculadora} cual={f.calculadora} />}

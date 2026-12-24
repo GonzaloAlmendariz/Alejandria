@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, S2, sortea, suma, tCuantil, tFuera, type Azar } from "../comun/numeros";
 import { MANZANAS, MU, PARADAS } from "./ciudad3d";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, NOMBRE, real, rec, recuerda, svg, txt, type Figura } from "./kit";
+import { apunta, boton, C, circ, cuenta, dato, dice, el, elige, fila, filete, lin, mando, NOMBRE, real, rec, recuerda, svg, txt, type Figura } from "./kit";
 
 const punteado = 'stroke-dasharray="7 6"', borde = `stroke="${C.tinta}" stroke-width="1.5"`;
 
@@ -103,12 +103,13 @@ export const subgrupos: Figura = (c) => {
 export const publicable: Figura = (c) => {
   let p = 8, n = 400;
   const s = svg(c.raiz, "Intervalo y coeficiente de variación de quienes sí y de quienes no"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Porcentaje que dice que sí", min: 1, max: 50, paso: 1, valor: p, formato: (v) => `${v} %`, alMover: (v) => { p = v; pinta(); } });
-  mando(g, { rotulo: "Entrevistas", min: 50, max: 2000, paso: 50, valor: n, alMover: (v) => { n = v; pinta(); } });
+  const m1 = mando(g, { rotulo: "Porcentaje que dice que sí", letra: "hat(θ)", min: 1, max: 50, paso: 1, valor: p, formato: (v) => `${v} %`, alMover: (v) => { p = v; pinta(); } });
+  const m2 = mando(g, { rotulo: "Entrevistas", letra: "hat(SE)", min: 50, max: 2000, paso: 50, valor: n, alMover: (v) => { n = v; pinta(); } });
   const juicio = (cv: number) => (cv < 5 ? "muy buena" : cv < 10 ? "buena" : cv < 15 ? "aceptable" : "referencial");
   const pinta = () => {
     const e = Math.sqrt((p * (100 - p)) / n), W = s.ancho(), X = (v: number) => 14 + (Math.max(0, Math.min(100, v)) / 100) * (W - 28), una = (v: number, y: number, t: string) => { const cv = (100 * e) / v; return txt(0, y, `${t}: ${v} %`, { w: 600 }) + rec(14, y + 14, W - 28, 16, C.poblacion) + rec(X(v - 1.96 * e), y + 14, X(v + 1.96 * e) - X(v - 1.96 * e), 16, C.estimacion) + lin([X(v), y + 8], [X(v), y + 36], C.tinta, 3) + txt(W, y, `CV ${num(cv, 1)} %, ${juicio(cv)}`, { a: "end", w: 600 }); };
     s.pon(W, 208, una(p, 20, "Sí") + una(100 - p, 136, "No") + apunta([Math.min(X(p) + (W < 560 ? 20 : 60), W * (W < 560 ? 0.42 : 0.38)), 96], [X(p) + 4, 52], W < 560 ? ["el error es casi el dato"].map((l) => (100 * e / p > 15 ? l : "poco error para el dato")) : [100 * e / p > 15 ? "el azul es ancho comparado con el dato" : "el azul es angosto comparado con el dato"], { a: "start", debajo: true, curva: 0.06 }) + [0, 25, 50, 75, 100].map((v) => txt(X(v), 200, v, { a: v === 0 ? "start" : v === 100 ? "end" : "middle" })).join(""));
+    cuenta(c.raiz, `= ${dato(m2, fijo(e, 3))} / ${dato(m1, p)} = <b>${fijo((100 * e) / p, 1)} %</b>`);
     nota.textContent = `Los dos tienen el mismo error estándar, ${fijo(e, 1)} puntos. El coeficiente de variación lo divide entre el dato, y por eso castiga al más chico. Las palabras son las de la ENDES 2022. La cuenta supone muestra simple.`;
   };
   c.dibuja(pinta);
