@@ -27,6 +27,10 @@ it("marcada como leída no vuelve, y deshacer la recupera sin borrar nada", () =
   expect(corregidas([...l, leida, e("2026-12-26T10:01", { tipo: "ajuste", clave: claveDe(C[0], "deff"), valor: "" })], Infinity, C).size).toBe(1);
 });
 
+it("los pasos de una sección tienen títulos distintos: con el título se ubican las notas", () => {
+  for (const f of todo(`${import.meta.dirname}/..`).fichas) for (const s of f.secciones) { const t = (s.partes ?? []).map((p: { titulo: string }) => p.titulo); expect(new Set(t).size, `${f.id}, ${s.tipo}`).toBe(t.length); }
+});
+
 it("cada corrección tiene su clave, su fecha y fichas que existen", () => {
   const ids = new Set(todo(`${import.meta.dirname}/..`).fichas.map((f: { id: string }) => f.id));
   expect(new Set(datos.map((c) => c.id)).size).toBe(datos.length);

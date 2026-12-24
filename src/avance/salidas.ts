@@ -25,7 +25,7 @@ export function notasEnTexto(eventos: Evento[], fichas: Fichas) {
   const notas = new Map<string, Nota[]>(), sale = ["# Notas de Alejandría"];
   for (const e of eventos) if (e.tipo === "nota") notas.set(e.ficha, [...(notas.get(e.ficha) ?? []), e]);
   let cap = 0;
-  const pone = (titulo: string, l: Nota[]) => sale.push(`### ${titulo}`, ...l.map((e) => `**${CLASE[e.clase]}, ${new Date(e.t).toLocaleDateString("es-PE", { timeZone: LIMA, dateStyle: "long" })}.** ${e.texto.trim()}`));
+  const pone = (titulo: string, l: Nota[]) => sale.push(`### ${titulo}`, ...l.map((e) => `**${CLASE[e.clase]}${e.paso ? ` sobre "${e.paso.titulo}"` : ""}, ${new Date(e.t).toLocaleDateString("es-PE", { timeZone: LIMA, dateStyle: "long" })}.** ${e.texto.trim()}`));
   for (const f of fichas) {
     const l = notas.get(f.id);
     if (!l) continue;

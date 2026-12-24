@@ -14,7 +14,7 @@ function dice(e: Evento, n: Nombres): [string, string] | null {
     const p = /-p(\d+)/.exec(e.ejercicio)?.[1], donde = e.ejercicio.startsWith("laboratorio-") ? "Problema del Laboratorio" : p ? `Problema ${p}` : "Problema";
     return [`${e.bien ? "Respuesta correcta" : "Respuesta por corregir"} en ${n.ficha(e.ficha)}`, `${donde}, ${e.ayuda ? "con ayuda" : "sin ayuda"}`];
   }
-  if (e.tipo === "nota") return [`Nota en ${n.ficha(e.ficha)}`, `${CLASE[e.clase]}: "${corta(e.texto)}"`];
+  if (e.tipo === "nota") return [`Nota en ${n.ficha(e.ficha)}`, `${CLASE[e.clase]}${e.paso ? `, ${e.paso.titulo}` : ""}: "${corta(e.texto)}"`];
   if (e.tipo === "abrio") return [`Lectura de ${n.ficha(e.ficha)}`, ""];
   if (e.tipo === "busqueda") return [`Búsqueda de "${corta(e.texto)}"`, ""];
   if (e.tipo === "dinamica") return [`Laboratorio: ${n.dinamica(e.dinamica)}`, ""];

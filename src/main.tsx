@@ -10,6 +10,7 @@ import "./estilos/maqueta.css";
 import "./estilos/ficha.css";
 import "./estilos/significado.css";
 import "./estilos/problemas.css";
+import "./estilos/nota-paso.css";
 import "./estilos/repite.css";
 import "./estilos/parecidos.css";
 import "./estilos/guias.css";

@@ -288,6 +288,15 @@ try {
     await va("/ficha/deff"); await p.locator(".notas textarea").fill("Nota que vuelve"); await p.getByText("Guardar la nota").click(); const nota = p.locator(".notas li", { hasText: "Nota que vuelve" });
     await nota.getByText("Quitar").click(); await nota.waitFor({ state: "detached" }); await p.getByText("Deshacer").click(); await nota.waitFor();
   });
+  await paso("la nota de un paso queda junto a él y en la lista, y se corrige sin borrar la anterior", async () => {
+    await va("/ficha/covarianza"); const s = p.locator("#s-demostracion .paso").nth(1), l = p.locator(".notas li");
+    await s.getByText("Anotar este paso").click(); await s.locator("textarea").fill("El 2 cuenta los dos órdenes"); await p.reload(); await p.locator("[data-ficha=covarianza]").waitFor();
+    assert.equal(await s.locator("textarea").inputValue(), "El 2 cuenta los dos órdenes", "se perdió el borrador"); await s.getByText("Guardar la nota").click(); await s.locator(".dice").waitFor();
+    assert.equal(await p.locator("#s-demostracion .nota-paso .dice").count(), 1); await l.getByText("Cuadrado de una suma").waitFor();
+    await s.getByText("Editar").click(); await s.locator("textarea").fill("Cada pareja cuenta dos veces"); await s.getByText("Guardar la nota").click(); await s.getByText("Cada pareja cuenta dos veces").waitFor(); assert.equal(await l.count(), 1);
+    await s.getByText("Quitar").click(); await s.locator(".dice").waitFor({ state: "detached" }); await s.getByText("Deshacer").click(); await s.locator(".dice").waitFor();
+    await l.getByText("Ver el paso").click(); await p.waitForTimeout(900); const y = (await s.boundingBox()).y; assert(y > 0 && y < 500, `el paso quedó en ${y}`);
+  });
   await paso("la prueba de entrada se conserva, dice su alcance y el teclado sigue en la pregunta", async () => {
     await va("/capitulo/7"); await p.locator("#entrada .opciones button").first().focus(); await p.keyboard.press("Enter"); await p.locator("#entrada .dicho").waitFor();
     assert(await p.evaluate(() => document.activeElement.className === "dicho"), "el foco no pasó a la explicación");

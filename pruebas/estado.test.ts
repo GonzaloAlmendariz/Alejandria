@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Guardado } from "../src/avance/almacen";
 import { cuando, estadoDe } from "../src/avance/estado";
-import { quitadas, type Evento } from "../src/avance/eventos";
+import { quitadas, reconoce, type Evento } from "../src/avance/eventos";
 import { notasEnTexto, tablaDeRespuestas } from "../src/avance/salidas";
 
 const t = (x: string) => Date.parse(`${x}-05:00`), ahora = t("2026-12-24T00:30");
@@ -38,6 +38,12 @@ describe("las descargas para leer fuera de la app", () => {
     const x = notasEnTexto([n(1, "estratos", "b"), n(2, "vieja", "c"), n(3, "varianzas", "a")], fichas);
     expect(x.match(/^(#+ .*|\*\*.*)$/gm)).toEqual(["# Notas de Alejandría", "## Capítulo 1", "### Cuatro varianzas", "**Duda, 24 de diciembre de 2026.** a", "## Capítulo 5", '### Estratos, "h"', "**Duda, 24 de diciembre de 2026.** b", "## Otras fichas", "### vieja", "**Duda, 24 de diciembre de 2026.** c"]);
   });
+});
+
+it("una nota escrita junto a un paso dice cuál es, y la carpeta la acepta", () => {
+  const e = ev(1, { tipo: "nota", ficha: "varianzas", clase: "duda", texto: "a", paso: { en: "demostracion", titulo: "2. Cuadrado" } });
+  expect(reconoce(e)).toBe(true);
+  expect(notasEnTexto([e], fichas)).toContain('**Duda sobre "2. Cuadrado", 24 de diciembre de 2026.** a');
 });
 
 it("quitar una búsqueda de la lista se puede deshacer", () => {
