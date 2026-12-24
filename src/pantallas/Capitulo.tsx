@@ -6,7 +6,7 @@ import { mezcla } from "../comun/numeros";
 import { ponParte, useFoco, useHoy, useRecuerdo } from "../comun/ritmo";
 import { CAPITULOS, enLista, fichas, parteDe, porId, usadoPor, usaDe } from "../catalogo";
 import { NoEncontrada } from "../comun/Aviso";
-import { VerCamino } from "../comun/Camino";
+import { VerCamino } from "../comun/VerCamino";
 import { Boton, Html, Marca, Portada, ve } from "../comun/piezas";
 import { baja } from "../comun/salto";
 import { Figura } from "../figuras";
