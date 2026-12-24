@@ -9,6 +9,7 @@ import "./estilos/app.css";
 import "./estilos/maqueta.css";
 import "./estilos/ficha.css";
 import "./estilos/problemas.css";
+import "./estilos/parecidos.css";
 import "./estilos/guias.css";
 import "./estilos/portada.css";
 import "./estilos/indice.css";
