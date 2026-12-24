@@ -9,6 +9,7 @@ formula: |
   1 arriba | cuánto puede fallar tu estimación
   2 abajo | en una cumbre dobla hacia abajo: esto lo vuelve positivo
   3 abajo | cuánto dobla el cerro en la cumbre
+  lee | el error estándar es uno dividido entre la raíz de lo que dobla el cerro en la cumbre.
 figura: curvatura
 calculadora: curvatura
 apuesta:

@@ -9,6 +9,7 @@ formula: |
   1 arriba | los que recibieron menos los que no
   2 abajo | el efecto en quienes recibieron
   3 arriba | lo distintos que ya eran
+  lee | la diferencia que ves es el efecto en quienes recibieron más lo distintos que ya eran.
 figura: metodos
 ejercicios: [c10-metodo-21]
 apuesta:

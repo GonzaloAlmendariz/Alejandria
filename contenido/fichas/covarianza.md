@@ -9,6 +9,7 @@ formula: |
   1 abajo | el promedio de los productos
   2 arriba | cuánto se aleja $X$ de su centro
   3 abajo | cuánto se aleja $Y$ del suyo
+  lee | multiplica lo que se aleja $X$ de su centro por lo que se aleja $Y$ del suyo, y promedia.
 figura: nube
 calculadora: covarianza
 apuesta:

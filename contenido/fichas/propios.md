@@ -9,6 +9,7 @@ formula: |
   1 abajo | la matriz: mueve todas las flechas
   2 arriba | una flecha que sale por la misma recta
   3 abajo | cuánto se estiró; se lee "lambda"
+  lee | al aplicar la matriz, la flecha sigue en su recta y solo cambia de largo.
 figura: propios
 calculadora: propios
 apuesta:

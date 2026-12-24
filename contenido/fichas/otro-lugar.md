@@ -8,6 +8,7 @@ formula: |
   $$\tau_{\text{nuevo}}=\sum_g\n{1}{P_{\text{nuevo}}(G=g)}\,\n{2}{\tau_g}$$
   1 arriba | cuánta gente de ese grupo hay allá
   2 abajo | el efecto que mediste en ese grupo
+  lee | el efecto en cada grupo, multiplicado por su parte en el lugar nuevo, y todo sumado.
 figura: otro-lugar
 confunde:
   - [dos-sorteos, "**\"Si el experimento está bien hecho, el efecto será igual en otro lugar.\"** Es falso. Un buen experimento mide el efecto donde se hizo. La otra ficha dice qué garantiza cada sorteo. Esta, qué revisar cuando no hay ninguna garantía."]

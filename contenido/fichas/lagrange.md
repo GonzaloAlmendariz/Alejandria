@@ -10,6 +10,7 @@ formula: |
   2 abajo | se lee "en proporción a"
   3 arriba | más si es grande o si su gente es muy distinta
   4 abajo | menos si ir hasta allá es caro
+  lee | las entrevistas de cada zona crecen con su tamaño y su variación, y bajan con la raíz del costo.
 figura: lagrange
 calculadora: lagrange
 apuesta:

@@ -10,6 +10,7 @@ formula: |
   2 abajo | suma sobre las otras regiones
   3 arriba | cuánto pesa cada una
   4 abajo | lo que le pasó a esa
+  lee | el efecto es tu región menos una mezcla de las otras, cada una con su peso.
 figura: sintetico
 apuesta:
   p: "Una política se aplicó en una sola región. Hay 14 regiones para comparar. ¿Cuál es el valor p más chico que puedes obtener repitiendo el cálculo con cada una?"

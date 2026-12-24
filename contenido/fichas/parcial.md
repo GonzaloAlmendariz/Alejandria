@@ -8,6 +8,7 @@ formula: |
   $$\frac{\n{1}{\partial f}}{\n{2}{\partial x}}$$
   1 arriba | cuánto cambia la altura
   2 abajo | cuando mueves solo $x$; la d curva avisa que hay otras quietas
+  lee | cuánto cambia $f$ cuando se mueve solo $x$ y lo demás queda quieto.
 figura: parcial
 calculadora: parcial
 apuesta:

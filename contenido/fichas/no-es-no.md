@@ -9,6 +9,7 @@ formula: |
   1 abajo | lo que te importaría, hacia abajo
   2 arriba | el intervalo del 90 %
   3 abajo | y hacia arriba
+  lee | todo el intervalo del 90 % queda entre menos y más la diferencia que te importaría.
 figura: no-es-no
 confunde:
   - [poder, "**\"No es estadísticamente significativo, así que el programa no sirve.\"** Es falso. Puede servir y que falten datos para verlo. El intervalo dice qué efectos siguen siendo posibles. El poder avisa antes si el estudio puede ver algo."]

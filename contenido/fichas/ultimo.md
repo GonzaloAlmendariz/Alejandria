@@ -10,6 +10,7 @@ formula: |
   2 abajo | $c$ es cuántas manzanas sorteaste, no cuánta gente
   3 arriba | recorre las manzanas
   4 abajo | un solo número por manzana
+  lee | suma las distancias de cada manzana al promedio, al cuadrado, y divide entre $c$ por $c$ menos uno.
 figura: ultimo
 calculadora: ultimo
 apuesta:

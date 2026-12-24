@@ -10,6 +10,7 @@ formula: |
   2 arriba | todas las formas de ordenar a los $N$
   3 abajo | el orden entre los elegidos no cuenta
   4 abajo | ni el orden de los que se quedan
+  lee | las formas de ordenar a todos, divididas entre las de ordenar a los elegidos multiplicadas por las de ordenar al resto.
 figura: contar
 confunde:
   - [sorteado, "**\"La muestra de A y B es distinta de la de B y A.\"** Es falso en esta cuenta. Importa quiénes salen, y el orden no cambia el promedio. La otra ficha sigue a una sola persona y dice si entró."]

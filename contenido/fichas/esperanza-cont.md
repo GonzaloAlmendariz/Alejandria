@@ -10,6 +10,7 @@ formula: |
   2 abajo | suma de todas las partes
   3 arriba | el valor
   4 abajo | la probabilidad de caer en esa parte
+  lee | suma cada valor multiplicado por la probabilidad de caer en su parte.
 figura: esperanza-cont
 confunde:
   - [esperanza, "**\"El promedio divide a la gente en dos mitades.\"** Es falso. Eso lo hace la mediana. El promedio es el punto de equilibrio, y unos pocos ingresos muy altos lo corren. En la otra ficha los valores se pueden contar. Aquí llenan un tramo."]

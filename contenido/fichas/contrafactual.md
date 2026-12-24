@@ -9,6 +9,7 @@ formula: |
   1 arriba | el efecto en la persona $i$
   2 abajo | lo que le pasa con el programa
   3 arriba | lo que le habría pasado sin él
+  lee | el efecto en una persona es su resultado con el programa menos el que tendría sin él.
 figura: contrafactual
 apuesta:
   p: "Un programa se entrega a las dos casas más pobres y las ayuda a las dos. Comparas su gasto con el de las otras dos. ¿Qué es más probable que veas?"

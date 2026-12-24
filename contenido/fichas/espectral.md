@@ -9,6 +9,7 @@ formula: |
   1 arriba | cuánto pesa la primera dirección
   2 abajo | una capa hecha con una sola flecha
   3 arriba | la última capa, en ángulo recto con las demás
+  lee | la matriz es una suma de capas, cada una con su dirección y su peso.
 figura: espectral
 confunde:
   - [svd, "**\"Cualquier matriz tiene ejes en ángulo recto.\"** Es falso. Tiene que ser simétrica. Con las demás se usa la SVD, que da unos ejes para las filas y otros para las columnas."]

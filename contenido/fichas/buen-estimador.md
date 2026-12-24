@@ -9,6 +9,7 @@ formula: |
   1 arriba | cuánto fallas, hacia cualquier lado
   2 abajo | lo que estás dispuesto a tolerar; se lee "épsilon"
   3 arriba | cuánto falla en promedio, al cuadrado
+  lee | la probabilidad de fallar por más de épsilon no pasa del error cuadrático medio dividido entre épsilon al cuadrado.
 figura: buen-estimador
 confunde:
   - [sesgo-varianza, "**\"Si es insesgado, es el mejor.\"** Es falso. Puede variar tanto que falle más que otro con un poco de sesgo. En la otra ficha la muestra es fija. Aquí también se mira qué pasa cuando crece."]

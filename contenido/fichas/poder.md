@@ -10,6 +10,7 @@ formula: |
   2 abajo | qué parte de la campana queda a la izquierda
   3 arriba | el efecto, en errores estándar
   4 abajo | el corte que hay que pasar
+  lee | resta 1.96 al efecto contado en errores estándar: el poder es la parte de la campana a la izquierda de ese punto.
 figura: poder
 calculadora: poder
 apuesta:

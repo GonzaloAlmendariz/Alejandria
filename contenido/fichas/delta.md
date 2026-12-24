@@ -9,6 +9,7 @@ formula: |
   1 arriba | el error del número transformado
   2 abajo | cuánto estira o encoge la transformación
   3 arriba | el error que ya conocías
+  lee | el error nuevo es el error de antes multiplicado por la pendiente de la transformación, sin signo.
 figura: delta
 calculadora: delta
 apuesta:

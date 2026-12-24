@@ -10,6 +10,7 @@ formula: |
   2 abajo | hacia los dos lados
   3 arriba | cuánta confianza quieres: 1.96 para 95 %
   4 abajo | cuánto suele fallar un promedio
+  lee | el promedio, más y menos $z$ veces su error estándar.
 figura: redes
 calculadora: intervalo
 confunde:

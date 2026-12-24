@@ -9,6 +9,7 @@ formula: |
   1 arriba | tus variables contra ellas mismas
   2 abajo | lo que buscas: los coeficientes
   3 arriba | tus variables contra lo que explicas
+  lee | busca los coeficientes que dejan el error perpendicular a cada columna de $X$.
 figura: proyeccion
 calculadora: proyeccion
 ejercicios: [c06-proy-17]

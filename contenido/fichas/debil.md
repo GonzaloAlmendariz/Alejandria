@@ -8,6 +8,7 @@ formula: |
   $$F=\Bigl(\frac{\n{1}{\hat\pi}}{\n{2}{\text{EE}(\hat\pi)}}\Bigr)^2$$
   1 arriba | cuánto cambia la participación
   2 abajo | el error de esa medida
+  lee | divide el cambio en la participación entre su error estándar y eleva al cuadrado.
 figura: debil
 calculadora: debil
 confunde:

@@ -10,6 +10,7 @@ formula: |
   2 abajo | la parte que no entrevistaste
   3 arriba | qué tan distintos son los hogares
   4 abajo | a cuántos entrevistaste
+  lee | divide la varianza de la muestra entre los entrevistados, multiplica por la parte que faltó entrevistar y saca la raíz.
 figura: ciudad-error
 calculadora: error-estandar
 ejercicios: [c01-esperanza-01, c01-ee-03]

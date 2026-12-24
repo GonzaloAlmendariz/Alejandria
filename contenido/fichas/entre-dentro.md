@@ -8,6 +8,7 @@ formula: |
   $$V(Y)=\underbrace{E\bigl[\n{1}{V(Y\mid G)}\bigr]}_{\text{dentro}}+\underbrace{V\bigl[\n{2}{E(Y\mid G)}\bigr]}_{\text{entre}}$$
   1 arriba | cuánto difieren las personas de un mismo grupo
   2 arriba | el promedio de cada grupo
+  lee | la varianza total es la que hay dentro de los grupos, en promedio, más la que hay entre sus promedios.
 figura: entre-dentro
 apuesta:
   p: "Vas a sortear unas pocas aulas completas. ¿Cuándo te conviene más?"

@@ -8,6 +8,7 @@ formula: |
   $$\operatorname{SE}_{\text{boot}}=\n{1}{\sqrt{\frac{n-1}n}}\cdot\n{2}{\frac s{\sqrt n}}$$
   1 arriba | siempre menor que 1: encoge el error
   2 abajo | el error estándar usual
+  lee | el error estándar usual, multiplicado por un número un poco menor que 1.
 figura: boot-no
 confunde:
   - [replicas, "**\"Con 1000 remuestreos, 8 datos equivalen a muchos más.\"** Es falso. Todos los remuestreos salen de los mismos 8 datos, y repetir más solo hace más estable la cuenta. En la otra ficha el bootstrap está adaptado al diseño de la encuesta, con pesos."]

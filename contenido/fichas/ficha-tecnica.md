@@ -10,6 +10,7 @@ formula: |
   2 arriba | el efecto de diseño, que muchas fichas omiten
   3 arriba | un medio por un medio: el porcentaje más difícil, 50
   4 abajo | cuántas entrevistas
+  lee | multiplica el efecto de diseño por 0.25, divide entre las entrevistas, saca la raíz y multiplica por 1.96.
 figura: ficha-tecnica
 calculadora: deff
 confunde:

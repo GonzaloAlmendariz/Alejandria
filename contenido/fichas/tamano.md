@@ -10,6 +10,7 @@ formula: |
   2 arriba | qué tan repartidas están las respuestas
   3 abajo | el margen que aceptas
   4 abajo | el recargo por ir por manzanas
+  lee | la muestra para un sorteo simple, multiplicada por el efecto de diseño.
 figura: tamano
 calculadora: tamano
 ejercicios: [c03-muestra-10]

@@ -9,6 +9,7 @@ formula: |
   1 abajo | cómo se reparte $y$ entre quienes tienen ese $x$
   2 arriba | el corte del cerro en ese $x$
   3 abajo | el área del corte, para que quede en 1
+  lee | el corte en ese $x$, dividido entre su área.
 figura: conjunta
 confunde:
   - [parcial, "**\"Si se conoce cada variable por separado, se conocen las dos juntas.\"** Es falso. Falta saber cómo se combinan: con las mismas marginales puede haber una correlación positiva, negativa o ninguna. La otra ficha corta una superficie para ver una pendiente. Esta, para ver una distribución."]

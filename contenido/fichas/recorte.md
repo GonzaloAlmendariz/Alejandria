@@ -9,6 +9,7 @@ formula: |
   1 abajo | error cuadrático medio: todo lo que puedes fallar
   2 arriba | lo que varía tu resultado de una muestra a otra
   3 abajo | el sesgo, al cuadrado
+  lee | el error cuadrático medio es la varianza más el sesgo al cuadrado.
 figura: recorte
 confunde:
   - [desiguales, "**\"Recortar pesos siempre empeora el resultado, porque agrega sesgo.\"** Es falso si la varianza baja más de lo que sube el sesgo al cuadrado. En la otra ficha se mide cuánto aumentan la varianza los pesos desiguales. Aquí se decide si aceptar un sesgo para reducirla."]

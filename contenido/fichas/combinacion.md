@@ -10,6 +10,7 @@ formula: |
   2 abajo | la primera flecha
   3 arriba | cuánto de la segunda
   4 abajo | la segunda flecha
+  lee | tantas veces la primera flecha más tantas veces la segunda.
 figura: combinacion
 calculadora: combinacion
 apuesta:

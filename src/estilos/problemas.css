@@ -4,7 +4,7 @@
 .pro{margin-top:24px}.pro .num{font:500 64px/64px var(--lectura);color:var(--azul-texto);font-variant-numeric:lining-nums}
 .pro h3{margin-bottom:12px}
 .resp{display:flex;gap:8px;margin-top:20px;align-items:flex-end;flex-wrap:wrap}.resp label{font:var(--t-nota);width:232px}
-.con-unidad{position:relative;display:block}.con-unidad:has(.unidad) input{padding-right:84px}.unidad{position:absolute;right:12px;bottom:0;font:var(--t-nota);line-height:52px;color:var(--tinta-2);pointer-events:none}
+.con-unidad{position:relative;display:block}.con-unidad:has(.unidad) input{padding-right:84px}.con-unidad .unidad{position:absolute;right:12px;bottom:0;font:var(--t-nota);line-height:52px;color:var(--tinta-2);pointer-events:none}
 .leido{font:var(--t-nota);color:var(--tinta-2);align-self:flex-end;padding:14px 8px}.leido:empty{display:none}
 .teclas{display:none;gap:8px;flex-basis:100%}.teclas .b{width:52px;padding:0}
 @media (pointer:coarse){.teclas{display:flex}}

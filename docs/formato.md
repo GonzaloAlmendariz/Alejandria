@@ -96,7 +96,8 @@ lee | la fórmula completa, dicha en voz alta.
 ```
 - `\n{1}{...}` marca una parte. Cada número marcado tiene su nota, y al revés; si no, no compila. El mismo número puede marcar dos partes: la flecha va a la primera.
 - El lugar es `arriba`, `abajo` o `derecha`. `derecha` es para demostraciones con `aligned`: ahí separa los renglones con `\\[16pt]` para que quepan las flechas.
-- `lee` es opcional.
+- `lee` es obligatorio en la fórmula principal de una ficha y opcional en las demás. Dice la fórmula entera, en su orden, sin explicar de más.
+- Cada nota lleva escondida su parte, para quien escucha la ficha: "V de X: qué tanto varía X". La arma `scripts/voz.mjs`, y si la parte es larga o no la reconoce, se escucha solo la nota.
 - Como mucho cinco notas, de doce palabras o menos. Entre notas del mismo lado hace falta sitio: unos 120 píxeles cada una. Si no caben, salen números en vez de flechas.
 - En la cabecera, `formula: |` acepta lo mismo, sin `:::anota`: primero la línea `$$...$$` y debajo las notas.
 

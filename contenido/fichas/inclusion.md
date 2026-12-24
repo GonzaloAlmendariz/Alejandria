@@ -9,6 +9,7 @@ formula: |
   1 arriba | qué tan seguido sale la casa $i$; no es 3.14
   2 abajo | recorre solo las muestras donde está esa casa
   3 arriba | qué tan seguido sale esa muestra
+  lee | la probabilidad de que salga una casa es la suma de las probabilidades de las muestras donde está.
 figura: inclusion
 apuesta:
   p: "En un diseño, todos los hogares tienen 1 de cada 9 posibilidades de salir. ¿Es una muestra aleatoria simple?"

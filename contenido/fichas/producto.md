@@ -9,6 +9,7 @@ formula: |
   1 abajo | suma las parejas
   2 arriba | uno de la fila $i$ de $A$
   3 abajo | uno de la columna $j$ de $B$
+  lee | recorre la fila de $A$ y la columna de $B$, multiplica por parejas y suma.
 figura: producto
 confunde:
   - [matriz, "**\"En AB actúa primero A, porque se escribe primero.\"** Es falso. Actúa primero B, que es la que queda junto al punto. En la otra ficha una matriz mueve un punto. Aquí se juntan dos movimientos en uno."]

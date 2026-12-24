@@ -9,6 +9,7 @@ formula: |
   1 arriba | la probabilidad de caer entre $a$ y $b$
   2 abajo | suma todas las partes de ese tramo
   3 arriba | altura por ancho: un área
+  lee | la probabilidad de caer entre $a$ y $b$ es el área bajo la curva en ese tramo.
 figura: altura-prob
 calculadora: altura-prob
 apuesta:

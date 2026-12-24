@@ -10,6 +10,7 @@ formula: |
   2 arriba | la altura que ya conoces
   3 abajo | sigues derecho, con la pendiente de aquí
   4 arriba | corriges por lo que dobla la curva
+  lee | la altura de aquí, más la pendiente por el paso, más la mitad de la segunda derivada por el paso al cuadrado.
 figura: taylor
 calculadora: taylor
 apuesta:

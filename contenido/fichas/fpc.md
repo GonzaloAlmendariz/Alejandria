@@ -10,6 +10,7 @@ formula: |
   2 abajo | la parte que no entrevistaste
   3 arriba | cuánto se diferencian los hogares
   4 abajo | a cuántos entrevistaste
+  lee | la varianza entre hogares, dividida entre los entrevistados y multiplicada por la parte que faltó entrevistar.
 figura: correccion
 calculadora: fpc
 apuesta:

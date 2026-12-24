@@ -9,6 +9,7 @@ formula: |
   1 arriba | la pendiente del cerro
   2 abajo | tu estimación: el punto donde está la cumbre
   3 arriba | en la cumbre ya no se sube
+  lee | en la estimación, la pendiente del cerro es cero.
 figura: maximo-curva
 calculadora: maximo-curva
 apuesta:

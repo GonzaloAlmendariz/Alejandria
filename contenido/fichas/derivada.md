@@ -10,6 +10,7 @@ formula: |
   2 abajo | a qué número se acerca cuando $h$ se achica
   3 arriba | cuánto cambió la curva en un paso corto
   4 abajo | el tamaño del paso
+  lee | el cambio de la curva dividido entre el tamaño del paso, cuando el paso se acerca a cero.
 figura: derivada
 calculadora: derivada
 apuesta:

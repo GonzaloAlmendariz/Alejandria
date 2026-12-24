@@ -10,6 +10,7 @@ formula: |
   2 abajo | lo que le pasó a todos ese año
   3 arriba | lo que buscas
   4 abajo | lo que falta explicar
+  lee | el resultado es lo fijo de la persona, más lo común del año, más el efecto de $x$, más lo que falta explicar.
 figura: panel
 confunde:
   - [residuos, "**\"Con efectos fijos ya está controlado todo.\"** Es falso. Se borra lo que en cada persona no cambia, y lo que cambia con el tiempo sigue ahí. Es controlar por la persona: a cada dato se le resta su propio promedio."]

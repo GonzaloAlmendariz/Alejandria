@@ -9,6 +9,7 @@ formula: |
   1 abajo | una S estirada: suma, desde $a$ hasta $b$
   2 arriba | la altura de cada tramo
   3 abajo | su ancho, finísimo
+  lee | suma, desde $a$ hasta $b$, la altura de cada tramo por su ancho.
 figura: pedacitos
 calculadora: pedacitos
 apuesta:

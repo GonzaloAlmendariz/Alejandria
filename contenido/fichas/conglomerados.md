@@ -10,6 +10,7 @@ formula: |
   2 arriba | se achica si visitas casi todas las manzanas
   3 arriba | qué tan distintas son las manzanas entre sí
   4 abajo | cuántas manzanas visitas, no cuántos hogares
+  lee | la varianza entre manzanas, dividida entre las visitadas y multiplicada por la parte que faltó visitar.
 figura: conglomerados
 confunde:
   - [estratos, "**\"Cien hogares de cuatro manzanas son cien datos independientes.\"** Es falso. Los vecinos se parecen, y lo que más cuenta es qué manzanas tocaron. En los estratos visitas todos los grupos. Aquí, algunos."]

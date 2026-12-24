@@ -9,6 +9,7 @@ formula: |
   1 arriba | qué tan lejos queda un valor de lo que viste
   2 abajo | hasta aquí no lo descartas
   3 arriba | la misma lista, escrita como intervalo
+  lee | los valores que están a 1.96 errores estándar o menos de lo que viste forman el intervalo.
 figura: lista-valores
 apuesta:
   p: "En tu encuesta, 52 % dice que sí, y el intervalo va de 48 a 56. ¿Qué dicen los datos sobre 50 % y sobre 54 %?"

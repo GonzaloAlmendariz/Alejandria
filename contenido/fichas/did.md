@@ -8,6 +8,7 @@ formula: |
   $$(\n{1}{\bar Y_{1,\text{desp}}-\bar Y_{1,\text{antes}}})-(\n{2}{\bar Y_{0,\text{desp}}-\bar Y_{0,\text{antes}}})$$
   1 arriba | cuánto cambiaron los que recibieron
   2 abajo | cuánto cambiaron los demás, sin programa
+  lee | lo que cambió el grupo con programa menos lo que cambió el otro.
 figura: did
 calculadora: did
 ejercicios: [c09-did-20]

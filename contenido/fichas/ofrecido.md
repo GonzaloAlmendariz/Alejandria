@@ -9,6 +9,7 @@ formula: |
   1 abajo | lo que ayuda recibirlo
   2 arriba | lo que ayuda ofrecerlo
   3 abajo | la parte de la gente a la que la oferta movió
+  lee | el efecto de ofrecer, dividido entre la parte de la gente que participó gracias a la oferta.
 figura: ofrecido
 apuesta:
   p: "En un sorteo de becas, el 40 % de los ganadores no la usa. Alguien propone sacarlos del análisis porque no recibieron nada. ¿Qué pasa?"

@@ -9,6 +9,7 @@ formula: |
   1 abajo | prueba todos los pesos, con largo 1
   2 arriba | cuánto diferencia a la gente el índice con esos pesos
   3 abajo | lo más que se puede: el primer valor propio
+  lee | la mayor varianza que logra un índice con pesos de largo 1 es el primer valor propio.
 figura: componentes
 calculadora: componentes
 apuesta:

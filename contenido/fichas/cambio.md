@@ -9,6 +9,7 @@ formula: |
   1 arriba | la altura en la escala nueva
   2 abajo | la altura en la escala vieja, en el mismo punto
   3 arriba | cuánto de la vieja cabe en un paso de la nueva
+  lee | la altura nueva es la altura vieja por el ancho viejo que cabe en un paso nuevo.
 figura: cambio
 confunde:
   - [delta, "**\"Basta con reemplazar x en la fórmula de la densidad.\"** Es falso, salvo que solo se sume una constante. Falta corregir la altura con cuánto se estiró cada tramo. El método delta transforma el error de un estimador con una recta. Aquí se transforma toda la densidad, exacta."]

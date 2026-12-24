@@ -9,6 +9,7 @@ formula: |
   1 arriba | que salga su aula: la grande sale más
   2 abajo | que salga él: en la grande hay más competencia
   3 arriba | $M_g$ se cancela: todos igual
+  lee | la probabilidad del aula por la del alumno dentro de ella da lo mismo para todos.
 figura: dos-etapas
 calculadora: dos-etapas
 apuesta:

@@ -10,6 +10,7 @@ formula: |
   2 arriba | cuánta confianza quieres
   3 arriba | qué tan dividida está la gente
   4 abajo | el margen que aceptas
+  lee | multiplica $z$ al cuadrado por $p$ y por uno menos $p$, y divide entre el margen al cuadrado.
 figura: margen
 calculadora: cuanta-gente
 confunde:

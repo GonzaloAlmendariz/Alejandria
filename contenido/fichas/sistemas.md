@@ -9,6 +9,7 @@ formula: |
   1 arriba | los números que ya sabes
   2 abajo | lo que buscas
   3 arriba | lo que tiene que dar
+  lee | busca los valores que, combinados con los números de $A$, dan $b$.
 figura: sistemas
 calculadora: sistemas
 apuesta:

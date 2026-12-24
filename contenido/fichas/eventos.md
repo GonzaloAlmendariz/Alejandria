@@ -8,6 +8,7 @@ formula: |
   $$\theta_k=(\n{1}{\bar Y_{1,k}-\bar Y_{1,-1}})-(\n{2}{\bar Y_{0,k}-\bar Y_{0,-1}})$$
   1 arriba | con programa, desde justo antes de empezar
   2 abajo | sin programa, en ese mismo tiempo
+  lee | lo que cambió un grupo desde el periodo anterior al programa menos lo que cambió el otro en ese tiempo.
 figura: eventos
 apuesta:
   p: "En el gráfico, los tres puntos previos están un poco por encima de cero, todos. ¿Es señal de una tendencia?"

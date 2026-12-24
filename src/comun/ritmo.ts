@@ -133,15 +133,16 @@ export function ponRenglon({ e, y }: Lugar) { if (e.isConnected && e.getClientRe
 let leido: Lugar | null = null, ancho = innerWidth, espera = 0, puesto = -9;
 const apunta = () => { if (innerWidth === ancho && Math.abs(scrollY - puesto) > 3) { leido = scrollY > innerHeight / 3 ? renglon() : null; puesto = -9; } };
 addEventListener("scroll", () => { clearTimeout(espera); espera = window.setTimeout(apunta, 150); }, { passive: true });
-let cuadro = 0;
+let cuadro = 0, sueltaRenglon = () => {};
 addEventListener("resize", () => {
   if (innerWidth === ancho || !leido) { ancho = innerWidth; return; }
-  const l = leido, w = innerWidth;
-  acabaPartes(); ponRenglon(l);
+  const l = leido, w = innerWidth, pone = () => { ponRenglon(l); if (innerWidth === w && ancho === w) puesto = scrollY; };
+  sueltaRenglon(); acabaPartes(); pone();
   cancelAnimationFrame(cuadro);
-  // Las fórmulas con notas se acomodan en los dos cuadros que siguen.
+  // Las fórmulas con notas se acomodan en los dos cuadros que siguen. En un aparato lento tardan más: se sostiene hasta el primer gesto o un segundo y medio.
+  sueltaRenglon = sostiene(pone);
   let n = 3;
-  const otra = () => { ponRenglon(l); if (n--) cuadro = requestAnimationFrame(otra); else if (innerWidth === w) { ancho = w; puesto = scrollY; } };
+  const otra = () => { pone(); if (n--) cuadro = requestAnimationFrame(otra); else if (innerWidth === w) { ancho = w; puesto = scrollY; } };
   cuadro = requestAnimationFrame(otra);
 });
 

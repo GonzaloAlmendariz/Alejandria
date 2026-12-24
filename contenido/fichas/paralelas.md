@@ -9,6 +9,7 @@ formula: |
   1 abajo | cuánto se equivoca la doble resta
   2 arriba | lo que habría cambiado el grupo con programa
   3 abajo | lo que cambió el otro
+  lee | el sesgo es lo que habría cambiado el grupo sin el programa menos lo que cambió el otro.
 figura: paralelas
 apuesta:
   p: "Cinco años antes del programa, los dos grupos subían igual. ¿Queda probado que habrían seguido igual después?"

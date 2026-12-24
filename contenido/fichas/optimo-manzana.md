@@ -9,6 +9,7 @@ formula: |
   1 arriba | cuántas entrevistas hacer en cada manzana
   2 abajo | viaje caro: aprovecha y haz más
   3 arriba | vecinos parecidos: haz menos, repiten lo mismo
+  lee | divide el costo de llegar entre el de entrevistar, multiplica por uno menos $\rho$, divide entre $\rho$ y saca la raíz.
 figura: optimo-manzana
 calculadora: optimo-manzana
 apuesta:

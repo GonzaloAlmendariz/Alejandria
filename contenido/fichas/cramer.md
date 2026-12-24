@@ -9,6 +9,7 @@ formula: |
   1 arriba | lo que varía tu estimación
   2 abajo | nunca baja de aquí
   3 abajo | todo lo que los datos informan sobre $\theta$
+  lee | la varianza de un estimador sin sesgo nunca baja de uno dividido entre la información.
 figura: cramer
 confunde:
   - [curvatura, "**\"Con un método mejor, la varianza se puede bajar cuanto se quiera.\"** Es falso para un estimador insesgado: la información de los datos pone un piso. En la otra ficha ese valor aproxima el error del máximo verosímil. Aquí es un límite exacto."]

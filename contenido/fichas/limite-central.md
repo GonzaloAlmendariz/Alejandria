@@ -9,6 +9,7 @@ formula: |
   1 arriba | tu promedio falla por mucho
   2 arriba | cuánto varía la gente
   3 abajo | con más casos, menos fallas grandes
+  lee | la probabilidad de alejarse de la media en épsilon o más no pasa de la varianza dividida entre $n$ por épsilon al cuadrado.
 figura: grandes
 confunde:
   - [error-estandar, "**\"Después de varios resultados altos vienen otros bajos que los compensan.\"** Es falso si los casos son independientes. El promedio se acerca al valor real porque los primeros casos pesan cada vez menos. El error estándar dice qué tan ancha es la montaña. El límite central dice qué forma tiene."]

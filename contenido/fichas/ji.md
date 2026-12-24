@@ -8,6 +8,7 @@ formula: |
   $$\chi^2=\n{1}{\sum}\frac{{\n{2}{(O-E)^2}}}E$$
   1 abajo | suma todas las casillas
   2 arriba | lo que contaste menos lo que esperabas, al cuadrado
+  lee | en cada casilla, eleva al cuadrado lo contado menos lo esperado y divide entre lo esperado. Después suma todo.
 figura: ji
 calculadora: ji
 confunde:
