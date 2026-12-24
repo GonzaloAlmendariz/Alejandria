@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { anota, useAvance } from "../avance/almacen";
 import { apuestaGuardada, claveDeApuesta, claveDelPaso, escribePaso, pasoGuardado } from "../avance/estudio";
 import { DinamicaAntes } from "../comun/DinamicaAntes";
@@ -25,10 +25,17 @@ const SEMANAS = 14 * 86_400_000;
 
 /** El mismo contenido, de a un paso: apuesta, figura, teoría, problemas, contarlo con tus palabras y cierre. */
 export function Estudiar({ f, modos, migas }: { f: F; modos: React.ReactNode; migas: React.ReactNode }) {
-  const { eventos } = useAvance(), pasos = useMemo(() => pasosDe(f), [f]);
+  const { eventos, listo } = useAvance(), pasos = useMemo(() => pasosDe(f), [f]);
   // Se retoma donde quedó, por el nombre del paso: si la ficha cambia, el número llevaría a otro lugar.
-  const [quedo] = useState(() => { const g = pasoGuardado(f.id, eventos), i = g ? pasos.findIndex((p) => p.k === g.nombre) : -1; return i > 0 ? { i, t: g!.t } : null; });
+  const halla = () => { const g = pasoGuardado(f.id, eventos), i = g ? pasos.findIndex((p) => p.k === g.nombre) : -1; return i > 0 ? { i, t: g!.t } : null; }, [quedo, ponQuedo] = useState(halla), leyendo = useRef(!listo);
   const [suyo, pon] = useRecuerdo("paso", -1), [voto, ponVoto] = useRecuerdo("voto", quedo ? apuestaGuardada(f.id, eventos) : -1), i = Math.min(suyo < 0 ? (quedo?.i ?? 0) : suyo, pasos.length - 1), p = pasos[i];
+  // La pantalla puede abrirse antes de terminar de leer el avance: se busca otra vez mientras llega, si todavía no se tocó nada.
+  useEffect(() => {
+    if (!leyendo.current) return;
+    leyendo.current = !listo;
+    const q = !quedo && suyo < 0 && voto < 0 ? halla() : null;
+    if (q) { ponQuedo(q); ponVoto(apuestaGuardada(f.id, eventos)); }
+  }, [eventos, listo]);
   const [problema, ponProblema] = useState(-1), foco = useFoco<HTMLHeadingElement>(p.k);
   const pasa = (n: number) => {
     pon(n); window.scrollTo({ top: 0 });

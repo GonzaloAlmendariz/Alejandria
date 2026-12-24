@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { avanceActual } from "../avance/almacen";
 import { cargas, fichas, porId } from "../catalogo";
+import { Atajos } from "../comun/Atajos";
 import { azar, sortea } from "../comun/numeros";
 import { useFoco } from "../comun/ritmo";
 import { Boton, ve } from "../comun/piezas";
@@ -30,12 +31,13 @@ export function Mezcla({ cap }: { cap: number }) {
     return () => { vale = false; };
   }, [vuelta, cap, antes]);
   const foco = useFoco<HTMLParagraphElement>(cola.length ? `${vuelta}-${i}` : "");
+  const sigue = () => { ponI(i + 1); ponHecho(false); };
   const x = cola[i], alResponder = (r: { bien: boolean; ayuda: boolean }) => { ponHecho(true); ponSolas((y) => (x.ficha in y ? y : { ...y, [x.ficha]: r.bien && !r.ayuda })); }; // cuenta la primera respuesta
   return <section className="prob" id="mezcla"><div className="banda"><div className="ancho"><h2>Problemas mezclados</h2>
     <p className="leer" style={{ marginTop: 12 }}>Hasta seis problemas del capítulo{antes.length ? " y de capítulos anteriores" : ""}. La ficha de origen aparece al responder, para practicar también cómo reconocer el tema.</p>
     {!cola.length ? <Boton principal style={{ marginTop: 20 }} onClick={() => pon(1)}>Empezar los problemas</Boton>
-      : x ? <><p ref={foco} className="menor" style={{ marginTop: 24 }}>Problema {i + 1} de {cola.length}.{sinAbrir ? " Incluye fichas sin abrir." : ""}</p><ol className="pro">{x.e ? <ConVariantes key={`${vuelta}-${i}`} id={x.e} ficha={x.ficha} n={i + 1} semilla={vuelta * 10 + i + 3} alResponder={alResponder} /> : <UnProblema key={`${vuelta}-${i}`} de={x.f} p={x.p!} n={i + 1} ficha={x.ficha} clave={`${x.ficha}-p${x.k + 1}`} alResponder={alResponder} />}</ol>
-        {hecho && <div className="fila"><Boton principal onClick={() => { ponI(i + 1); ponHecho(false); }}>{i + 1 < cola.length ? "Siguiente problema" : "Terminar"}</Boton><Boton onClick={() => ve(`/ficha/${x.ficha}`)}>Ficha: {porId.get(x.ficha)!.titulo}</Boton></div>}</>
+      : x ? <Atajos sigue={hecho ? sigue : undefined}><p ref={foco} className="menor" style={{ marginTop: 24 }}>Problema {i + 1} de {cola.length}.{sinAbrir ? " Incluye fichas sin abrir." : ""}</p><ol className="pro">{x.e ? <ConVariantes key={`${vuelta}-${i}`} id={x.e} ficha={x.ficha} n={i + 1} semilla={vuelta * 10 + i + 3} alResponder={alResponder} /> : <UnProblema key={`${vuelta}-${i}`} de={x.f} p={x.p!} n={i + 1} ficha={x.ficha} clave={`${x.ficha}-p${x.k + 1}`} alResponder={alResponder} />}</ol>
+        {hecho && <div className="fila"><Boton principal onClick={sigue}>{i + 1 < cola.length ? "Siguiente problema" : "Terminar"}</Boton><Boton onClick={() => ve(`/ficha/${x.ficha}`)}>Ficha: {porId.get(x.ficha)!.titulo}</Boton></div>}</Atajos>
         : <div style={{ marginTop: 24 }}><p ref={foco} className="leer">Resueltos sin ayuda: {cola.filter((y) => solas[y.ficha]).length} de {cola.length}.</p>
           {([[false, "Fichas para estudiar con más detalle"], [true, "Fichas resueltas"]] as const).map(([v, t]) => { const l = cola.filter((y) => solas[y.ficha] === v); return l.length > 0 && <div key={t} style={{ marginTop: 20 }}><p className="rotulo">{t}</p><div className="fila" style={{ marginTop: 8 }}>{l.map((y) => <Boton key={y.ficha} principal={!v} onClick={() => ve(`/ficha/${y.ficha}`)}>{porId.get(y.ficha)!.titulo}</Boton>)}</div></div>; })}
           <div className="fila" style={{ marginTop: 24 }}><Boton onClick={() => { ponCola([]); pon(vuelta + 1); }}>Mezclar de nuevo</Boton></div></div>}

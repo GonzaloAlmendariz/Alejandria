@@ -65,6 +65,13 @@ try {
     await p.getByRole("button", { name: "Empezar de nuevo" }).click(); await p.getByRole("heading", { name: /^Paso 1 de/ }).waitFor();
     assert.equal(await p.locator(".opciones button[disabled]").count(), 0);
   });
+  await paso("Estudiar se retoma aunque el avance tarde en leerse", async () => {
+    await va("/ficha/icc/estudiar"); await p.locator(".opciones button").first().click(); await hasta("Problemas");
+    await espera(() => lineas().some((e) => e.clave === "paso:icc" && /problemas$/.test(e.valor)), "no se guardó el paso");
+    const c = await p.context().browser().newContext(), q = await c.newPage(); // Sin nada en el navegador: el avance llega de la carpeta, un segundo después.
+    await q.route("**/api/avance", async (r) => { await new Promise((s) => setTimeout(s, 1000)); await r.continue(); });
+    await q.goto(`${url}#/ficha/icc/estudiar`); await q.locator(".paso-actual", { hasText: "Apuesta" }).waitFor(); await q.locator(".paso-actual", { hasText: "Problemas" }).waitFor({ timeout: 8000 }); await q.getByText("Retomada donde quedó.").waitFor({ timeout: 8000 }); await c.close();
+  });
   await paso("el cierre cuenta los problemas, lleva al pendiente y muestra un error repetido", async () => {
     await responde("boot-no", 1, "80"); await responde("ficha-tecnica", 1, "5.33"); // El mismo error, falta la raíz, en dos fichas.
     await va("/ficha/ficha-tecnica/estudiar"); if (await p.locator(".opciones button:not([disabled])").count()) await p.locator(".opciones button").first().click();
@@ -94,11 +101,27 @@ try {
   });
   await paso("la hoja escribe con el ratón, deshace, limpia y se conserva al salir y volver", async () => {
     await va("/ficha/estratos"); const s = p.locator("#s-problemas .pro > li").filter({ has: p.locator(".hoja") }).first(), k = s.locator("canvas"), tinta = () => k.evaluate((c) => { const d = c.getContext("2d").getImageData(0, 0, c.width, 30).data; let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i] > 0; return n; });
-    await s.getByRole("button", { name: "Hoja para resolver" }).click(); await k.scrollIntoViewIfNeeded(); const r = await k.boundingBox(); assert.equal(await tinta(), 0);
+    await s.getByRole("button", { name: "Hoja para resolver" }).click(); await k.scrollIntoViewIfNeeded();
+    let r = await k.boundingBox(); for (let igual = 0; igual < 3;) { await p.waitForTimeout(100); const y = await k.boundingBox(); igual = y.y === r.y ? igual + 1 : 0; r = y; } // La página termina de acomodarse después del salto.
+    assert.equal(await tinta(), 0);
     await p.mouse.move(r.x + 40, r.y + 10); await p.mouse.down(); await p.mouse.move(r.x + 200, r.y + 25, { steps: 8 }); await p.mouse.up(); const n = await tinta(); assert.ok(n > 50, "no escribió");
     await s.getByRole("button", { name: "Limpiar" }).click(); assert.equal(await tinta(), 0); await s.getByRole("button", { name: "Deshacer" }).click(); assert.equal(await tinta(), n); await foto(s, "hoja");
     await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.locator("[data-ficha=varianzas]").waitFor(); await p.evaluate(() => { location.hash = "/ficha/estratos"; }); await p.locator("[data-ficha=estratos]").waitFor(); await k.scrollIntoViewIfNeeded(); assert.ok((await tinta()) > 50, "no se conservó");
     await s.getByRole("button", { name: "Deshacer" }).click(); assert.equal(await tinta(), 0);
+  });
+  await paso("los problemas mezclados se responden con el teclado, y los atajos se apagan en Ajustes", async () => {
+    await va("/capitulo/17"); await p.getByRole("button", { name: "Empezar los problemas" }).click(); await p.getByText(/^Problema 1 de/).waitFor();
+    await p.keyboard.press("?"); assert.equal(await p.locator(".atajos").getAttribute("open"), ""); await foto(p.locator("#mezcla"), "atajos"); await p.keyboard.press("?"); assert.equal(await p.locator(".atajos").getAttribute("open"), null);
+    let letras = 0, numeros = 0;
+    for (let k = 1; k < 7; k++) {
+      const este = p.getByText(new RegExp(`^Problema ${k} de`)); if (!(await este.count())) break;
+      if (await p.locator("#mezcla .opciones").count()) { letras++; await p.keyboard.press("b"); assert.equal(await p.locator("#mezcla .dicho").count(), 0); assert.ok(await p.evaluate(() => document.activeElement === document.querySelectorAll("#mezcla .opciones .b")[1])); }
+      else { numeros++; await p.keyboard.type("7"); assert.equal(await p.locator("#mezcla .resp input").inputValue(), "7"); }
+      await p.keyboard.press("Enter"); await p.locator("#mezcla .dicho").first().waitFor(); await p.keyboard.press("Enter"); await este.waitFor({ state: "detached" });
+    }
+    assert.ok(letras + numeros > 2); await p.getByText(/^Resueltos sin ayuda/).waitFor();
+    await va("/ajustes"); await p.getByRole("button", { name: "Apagados" }).click(); await va("/capitulo/17"); await p.getByRole("button", { name: "Empezar los problemas" }).click(); await p.getByText(/^Problema 1 de/).waitFor(); await p.keyboard.press("?"); assert.equal(await p.locator(".atajos").count(), 0);
+    await va("/ajustes"); await p.getByRole("button", { name: "Encendidos" }).click();
   });
   await paso("5. un acierto después de abrir y ocultar la solución cuenta como hecho con ayuda", async () => {
     await va("/ficha/fpc"); await problema(1).getByText("Ver la solución").click(); await problema(1).getByText("Ocultar la solución").click();
