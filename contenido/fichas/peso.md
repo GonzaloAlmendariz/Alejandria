@@ -255,6 +255,21 @@ Usa el teorema (b) para explicar en qué dos situaciones ponderar no cambia lo q
 :::solución
 Cuando $\pi$ no varía, porque todos tenían la misma probabilidad. Y cuando varía sin relación con $y$: por ejemplo, si sobremuestreas un distrito cuyo gasto es igual al de los demás. En el segundo caso ponderar resta precisión sin corregir nada, pero solo lo sabes para las variables que ya mediste.
 :::
+### Cálculo ajeno de un total regional
+En el Norte vive el 70 % de los hogares y en el Sur el 30 %. Se encuestó a 200 en el Norte, donde 50 usan un servicio, y a 300 en el Sur, donde lo usan 180. La región tiene 80 000 hogares. Una línea del cálculo tiene un error y las siguientes arrastran su resultado. ¿En cuál empieza?
+:::calculo 3
+- Porcentaje de uso en cada zona | $50/200=25$ % y $180/300=60$ %
+- Hogares encuestados que lo usan | $50+180=230$ de $500$
+- Porcentaje de la región | $230/500=46$ %
+- Hogares de la región que lo usan | $0.46\times80\,000=36\,800$
+corrige | $0.70\times25+0.30\times60=35.5$ % | El Sur reúne el 60 % de las encuestas y el 30 % de los hogares. Cada zona cuenta según su parte de la población. Son 28 400 hogares, no 36 800.
+:::
+:::pista
+Compara la parte de las encuestas que tiene el Sur con su parte de los hogares.
+:::
+:::solución
+El error está en el porcentaje de la región. Contar las encuestas juntas le da al Sur un peso de $300/500=60$ %, y le toca 30 %. Con los pesos de la población sale $35.5$ %, y $0.355\times80\,000=28\,400$ hogares.
+:::
 
 ## Cuándo no vale
 - **Con cuotas en la última etapa** no hay probabilidades conocidas. El peso depende de suponer que quienes aceptaron se parecen a los demás.

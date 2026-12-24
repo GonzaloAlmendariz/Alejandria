@@ -165,7 +165,7 @@ Una aprobación empieza en 50. Baja 4 puntos por mes durante 3 meses y luego sub
 :::respuesta 48
 Correcto.
 :::
-:::si 68
+:::si 72
 La primera pendiente es negativa.
 :::
 :::pista

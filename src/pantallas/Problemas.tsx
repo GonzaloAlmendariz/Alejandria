@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { anota, useAvance } from "../avance/almacen";
 import { contextoDe } from "../avance/repaso";
+import { previaDe } from "../avance/estudio";
 import { dia } from "../avance/eventos";
-import { abiertas } from "../catalogo";
+import { abiertas, fichas, porId } from "../catalogo";
 import { fijo, mezcla, num } from "../comun/numeros";
 import { Notacion } from "../comun/Notacion";
-import { Boton, Html } from "../comun/piezas";
+import { Boton, Html, ve } from "../comun/piezas";
+import { Sugerencia } from "../comun/Sugerencia";
 import { abreAyuda, ayudaDe, useMarcha } from "../ejercicios/hoy";
 import { decimalesDe, juzga, leeRespuesta, type Clave, type Juicio } from "../ejercicios/juzga";
 import { variante } from "../ejercicios/variantes";
@@ -32,6 +34,12 @@ export function respondeA(p: Problema, j: Juicio<Previsto>, clave: Clave, distin
     case "unidad": return `<p>La respuesta se pide en ${clave.unidad === "%" ? "porcentaje" : clave.unidad}. No cuenta como error.</p>`;
     default: return (j.error?.dice ?? `<p>${cifra(j.valor!)} no es el resultado${j.signo ? ": el número coincide y el signo es el contrario" : ""}.${distintos < 2 ? " Revisa el cálculo." : ""}</p>`) + (distintos > 1 && !abierta ? `<p>Debajo ${quedan ? "hay una pista y la solución" : "está la solución"}.</p>` : "");
   }
+}
+
+/** La ficha previa que conviene repasar, debajo del segundo problema incorrecto. */
+function Previa({ ficha, clave }: { ficha: string; clave: string }) {
+  const { eventos } = useAvance(), x = previaDe(ficha, fichas, eventos, dia(Date.now())), t = x && porId.get(x.id)!.titulo;
+  return <Sugerencia oferta={x && x.en === clave.split("@")[0] ? { clave: `previa:${ficha}:${x.id}`, propone: `Ficha previa: ${t}`, motivo: `Hay dos problemas incorrectos en esta ficha, que usa la previa.${x.errores ? " Ahí también quedó una respuesta incorrecta." : " Todavía no tiene respuestas."}`, boton: "Abrir la ficha", acepta: () => ve(`/ficha/${x.id}`) } : null} />;
 }
 
 /** Las partes del teorema que un texto cita por su letra, como "Usa (a)". En Estudiar y en Repaso el teorema no está a la vista. */
@@ -74,7 +82,7 @@ export const Marca = ({ bien }: { bien: boolean }) => <span className="juicio"><
 export function UnProblema({ p, n, ficha, clave, alResponder, de }: { de?: Ficha; p: Problema; n: number; ficha: string; clave: string; alResponder?: (r: Anota) => void }) {
   // Dentro de la ficha, lo de hoy sigue ahí al salir y volver. En el Repaso y en los mezclados cada pregunta empieza vacía.
   const { eventos } = useAvance(), hoy = dia(Date.now()), guarda = !alResponder, [m, marca] = useMarcha(clave, guarda), [contado, ponContado] = useState(-1);
-  const orden = useMemo(() => mezcla(p.opciones?.length ?? 0), [p]), abierta = !p.respuesta && !p.opciones, pide = useMemo(() => (p.respuesta ? claveDe(p) : null), [p]);
+  const orden = useMemo(() => p.orden ?? mezcla(p.opciones?.length ?? 0), [p]), abierta = !p.respuesta && !p.opciones, pide = useMemo(() => (p.respuesta ? claveDe(p) : null), [p]);
   const juicio = pide && m.comprobado ? juzga(m.texto, pide, p.errores) : null, elegida = p.opciones?.[m.toca];
   const bien = juicio ? juicio.que === "bien" : m.toca === 0, dicho = juicio ? respondeA(p, juicio, pide!, m.malos.length, p.pistas.length - m.pistas, m.ve) : elegida ? sinTitulo(elegida.dice) : "";
   const cuenta = (b: boolean, clase: "calcular" | "elegir" | "demostrar", error?: string) => {
@@ -100,6 +108,7 @@ export function UnProblema({ p, n, ficha, clave, alResponder, de }: { de?: Ficha
     {pide && <Campo id={`${clave}-r`} clave={pide} texto={m.texto} pon={(texto) => marca({ texto, comprobado: false })} comprueba={comprueba} />}
     {p.opciones && <div className="opciones">{orden.map((i) => { const buena = i === 0 && (bien || m.ve), suya = i === m.toca && i > 0; return <button key={i} type="button" className={`b dos ${buena ? "buena" : ""}`} aria-pressed={m.toca === i} onClick={() => { if (bien) return; marca({ toca: i }); cuenta(i === 0, "elegir"); }}><span className="o" dangerouslySetInnerHTML={{ __html: p.opciones![i].html }} />{(buena || suya) && <Marca bien={buena} />}</button>; })}</div>}
     <div aria-live="polite">{(juicio || elegida) && <div className="dicho" key={juicio ? `${juicio.que}${juicio.valor}` : m.toca}><b>{juicio ? TITULOS[juicio.que] : bien ? "Correcto" : "Incorrecto"}</b>{dicho && <Html html={dicho} clase="aviso" />}</div>}{antes && <p className="menor" style={{ marginTop: 16 }}>Respondido hoy.</p>}</div>
+    {guarda && <Previa ficha={ficha} clave={clave} />}
     <div className="ayudas"><div className="fila">
       {m.pistas < p.pistas.length && <Boton onClick={() => { abreAyuda(clave, "pista"); marca({ pistas: m.pistas + 1 }); }}>{m.pistas ? "Otra pista" : "Ver una pista"}</Boton>}
       <Boton aria-expanded={m.ve} onClick={() => { abreAyuda(clave, "solucion"); marca({ ve: !m.ve }); }}>{m.ve ? "Ocultar la solución" : "Ver la solución"}</Boton>
