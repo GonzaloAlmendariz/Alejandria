@@ -1,7 +1,7 @@
-import { capitulos, cargas, dinamicas, diseno, edicionLohr, fichas, guias, historias, lohr } from "virtual:catalogo";
+import { capitulos, cargas, dinamicas, diseno, edicionLohr, fichas, guias, historias, lohr, sentidos } from "virtual:catalogo";
 import type { Ficha } from "./tipos";
 
-export { capitulos, cargas, dinamicas, diseno, edicionLohr, fichas, guias, historias, lohr };
+export { capitulos, cargas, dinamicas, diseno, edicionLohr, fichas, guias, historias, lohr, sentidos };
 /** Las fichas que ya se cargaron, para pintarlas sin espera. */
 export const abiertas = new Map<string, Ficha>();
 export const traeFicha = async (id: string) => { const f = (await cargas[id]?.())?.default ?? null; if (f) abiertas.set(id, f); return f; };
