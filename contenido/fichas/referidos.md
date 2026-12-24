@@ -25,7 +25,7 @@ Si la cadena camina al azar por la red durante mucho tiempo, la probabilidad de 
 1. Que la gente sabe cuántos contactos tiene.
 1. Que las cadenas son bastante largas para que ya no importe quiénes fueron las semillas.
 
-**Y la varianza es grande.** Quienes se refieren entre sí se parecen, como los vecinos de una manzana. En dos redes reales, el efecto de diseño típico fue 5.9 y 11, y los intervalos del 95 % atraparon el valor real entre 42 y 72 % de las veces.
+**Y la varianza es grande.** Quienes se refieren entre sí se parecen, como los vecinos de una manzana. En dos redes reales, el efecto de diseño típico fue 5.9 y 11, y los intervalos del 95 % contuvieron el valor real entre 42 y 72 % de las veces.
 
 ## Un ejemplo resuelto
 Cinco personas tienen 2, 5, 10, 20 y 3 contactos. Dicen que sí la primera, la segunda y la quinta.

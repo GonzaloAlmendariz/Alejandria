@@ -36,6 +36,8 @@ Una palabra para cada cosa. La primera columna es la que usa la app. La tercera 
 |:--|:--|:--|:--|
 | probabilidad de inclusión | inclusion probability | probabilidad de selección [INEI] | La de que una unidad salga en la muestra |
 | peso | sampling weight | factor de expansión [INEI], ponderador | A cuántos representa cada entrevistado |
+| encuesta | survey | estudio | El estudio completo. "Cien encuestas" son cien estudios repetidos |
+| entrevista | interview | caso, cuestionario | Lo que responde una persona. Para contar respuestas, "400 entrevistas" |
 | estrato | stratum | | Grupo del que siempre sacas gente |
 | conglomerado | cluster | | Grupo que se sortea entero o por partes |
 | unidad primaria de muestreo | primary sampling unit | UPM [INEI], PSU | Lo primero que se sorteó |

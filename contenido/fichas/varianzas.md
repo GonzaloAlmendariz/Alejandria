@@ -1,7 +1,7 @@
 ---
 en: population, sample and sampling variance
 simbolos: ["S²", "s²", "σ²", "V(ȳ)", "V̂(ȳ)", S, s]
-alias: [varianza, variancia, desviación estándar, desviación típica, desvío estándar, dispersión, standard deviation, variance]
+alias: [varianza, variancia, desviación estándar, desviación típica, desvío estándar, dispersión, standard deviation, variance, varianza de una proporción]
 preguntas: ["¿Qué tan distintas son las personas entre sí?", "¿Cuál es la diferencia entre S y s?", "¿Cuál varianza uso?"]
 respuesta: "La varianza es el promedio de los cuadrados de las distancias al centro. Hay cuatro: de la población, de tu muestra, del promedio y la estimada del promedio."
 formula: |

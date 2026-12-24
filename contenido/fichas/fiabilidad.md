@@ -194,7 +194,7 @@ Alfa sale 0.15 en una escala de cinco preguntas. Cuatro están escritas en posit
 :::opciones
 - Invertir la pregunta negativa :: Correcto. Con el código al revés, su covarianza con las demás es negativa y baja el alfa.
 - Borrar las preguntas hasta que suba :: Puede quedarte una escala que mide otra cosa.
-- Agregar más encuestas :: Alfa no depende del número de personas, salvo por su propio error.
+- Agregar más entrevistas :: Alfa no depende del número de personas, salvo por su propio error.
 :::
 :::pista
 ¿Qué signo tienen las covarianzas de esa pregunta?
