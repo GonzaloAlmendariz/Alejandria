@@ -2,8 +2,8 @@
 en: bias-variance decomposition, mean squared error
 simbolos: [ECM, MSE, RMSE]
 alias: [error cuadrático medio, accuracy, exactitud, sesgo y varianza, exactitud y precisión, MSE, RMSE, bias variance tradeoff, estimador sesgado, encoger, shrinkage]
-preguntas: ["¿Es mejor un estimador insesgado o uno preciso?", "¿Por qué más encuestas no arreglan una pregunta mala?"]
-respuesta: "Un estimador se equivoca por sesgo y por varianza. El error total suma los dos, y solo la varianza baja con más encuestas."
+preguntas: ["¿Es mejor un estimador insesgado o uno preciso?", "¿Por qué más entrevistas no arreglan una pregunta mala?"]
+respuesta: "Un estimador se equivoca por sesgo y por varianza. El error total suma los dos, y solo la varianza baja con más entrevistas."
 formula: |
   $$\n{1}{\text{ECM}(\hat\theta)}=\n{2}{V(\hat\theta)}+\n{3}{\operatorname{sesgo}(\hat\theta)}^2$$
   1 arriba | qué tan lejos cae del valor real, al cuadrado
@@ -13,11 +13,11 @@ formula: |
 figura: triangulo-ecm
 calculadora: sesgo-varianza
 apuesta:
-  p: "Una pregunta mal redactada infla el resultado en 5 puntos. Pasas de 600 a 2400 encuestas. ¿Cuánto mejora tu error total?"
+  p: "Una pregunta mal redactada infla el resultado en 5 puntos. Pasas de 600 a 2400 entrevistas. ¿Cuánto mejora tu error total?"
   o: [Unas 3 décimas de punto, Se reduce a la mitad, Se reduce a la cuarta parte]
   x: "El error estándar sí baja a la mitad, de 2.04 a 1.02. Pero casi todo es sesgo: el total pasa de 5.40 a 5.10."
 confunde:
-  - [error-estandar, "**\"Con más encuestas, el error desaparece.\"** Es falso si hay sesgo. Más encuestas reducen el error estándar, que solo mide la varianza. El sesgo queda igual."]
+  - [error-estandar, "**\"Con más entrevistas, el error desaparece.\"** Es falso si hay sesgo. Más entrevistas reducen el error estándar, que solo mide la varianza. El sesgo queda igual."]
 ---
 ## Notación
 En las cuatro casas quieres el promedio real, que es 5. Pero sorteas dos casas y te quedas con la que gasta más.
@@ -54,12 +54,12 @@ La parte (a) no supone nada, salvo que la varianza exista. La (b) supone que el 
 ### a. Varianza más sesgo al cuadrado
 :::anota
 $$\text{ECM}(\hat\theta)=\n{1}{V(\hat\theta)}+\,\n{2}{\operatorname{sesgo}(\hat\theta)^2}$$
-1 arriba | baja con más encuestas
-2 abajo | se queda igual, por más encuestas que hagas
+1 arriba | baja con más entrevistas
+2 abajo | se queda igual, por más entrevistas que hagas
 :::
 
 ### b. Cobertura del intervalo con sesgo
-Con un sesgo de $b$ errores estándar, el intervalo atrapa el valor real con probabilidad
+Con un sesgo de $b$ errores estándar, el intervalo contiene el valor real con probabilidad
 
 :::anota
 $$\n{1}{\Phi}(\n{2}{1.96-b})-\Phi(\n{3}{-1.96-b})$$
@@ -96,7 +96,7 @@ Una constante sale de la esperanza.
 Distancias a 5, al cuadrado: 1, 1, 9, 1, 9 y 9. Su promedio es 5, igual que $2.22+1.67^2$.
 :::
 ### 3. Posición del intervalo
-El intervalo atrapa $\theta$ si $|\hat\theta-\theta|\le1.96\,\operatorname{SE}$. Divide entre el error estándar:
+El intervalo contiene a $\theta$ si $|\hat\theta-\theta|\le1.96\,\operatorname{SE}$. Divide entre el error estándar:
 :::anota
 $$\n{1}{\frac{\hat\theta-\theta}{\operatorname{SE}}}=\n{2}{\frac{\hat\theta-E(\hat\theta)}{\operatorname{SE}}}+\n{3}{b}$$
 1 arriba | tiene que caer entre −1.96 y 1.96
@@ -132,13 +132,13 @@ Ese $k$ depende de $\theta$, que no conoces. La idea sí se usa: las [[areas|ár
 ## Un ejemplo resuelto
 Un porcentaje real de 50 y una pregunta que infla 5 puntos.
 
-| Encuestas | Error estándar | Raíz del ECM | El intervalo atrapa |
+| Entrevistas | Error estándar | Raíz del ECM | El intervalo contiene el valor real |
 |---|---|---|---|
 | 600 | 2.04 | 5.40 | 31 % |
 | 1200 | 1.44 | 5.20 | 7 % |
 | 2400 | 1.02 | 5.10 | 0.2 % |
 
-El error total se lee en puntos con la raíz del ECM. Con 600 encuestas:
+El error total se lee en puntos con la raíz del ECM. Con 600 entrevistas:
 :::anota
 $$\sqrt{\n{1}{2.04^2}+\n{2}{5^2}}=\n{3}{5.40}$$
 1 arriba | el azar: 4.2
@@ -146,7 +146,7 @@ $$\sqrt{\n{1}{2.04^2}+\n{2}{5^2}}=\n{3}{5.40}$$
 3 arriba | casi todo es sesgo
 :::
 
-**Más encuestas dan un intervalo que falla casi siempre:** es más angosto y sigue en el lugar equivocado.
+**Más entrevistas dan un intervalo que falla casi siempre:** es más angosto y sigue en el lugar equivocado.
 
 ## Problemas
 ### Comparación de dos encuestas

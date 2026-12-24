@@ -19,7 +19,7 @@ apuesta:
   o: [Menor, Igual, Mayor]
   x: "Baja a 1.1. El resto venía del distrito, que sube el gasto en la misma dirección."
 confunde:
-  - [malos, "**\"Con más encuestas se corrige.\"** Es falso. El intervalo se angosta alrededor de un valor equivocado, porque falta una variable que mueve a $x$ y a $y$. Con un mal control pasa otra cosa: sobra una consecuencia."]
+  - [malos, "**\"Con más entrevistas se corrige.\"** Es falso. El intervalo se angosta alrededor de un valor equivocado, porque falta una variable que mueve a $x$ y a $y$. Con un mal control pasa otra cosa: sobra una consecuencia."]
   - [sesgo-seleccion, "Es el mismo problema. Allá se cuenta con grupos, y aquí, con coeficientes."]
 ---
 ## Notación
@@ -111,7 +111,7 @@ Con $x$ y $z$ dados, $P(\varepsilon)$ es una suma con pesos fijos de cosas con p
 Las constantes salen y la esperanza de una suma es la suma.
 :::
 :::nota Efecto del tamaño de la muestra
-$\gamma\hat\delta$ no se achica con $n$. Con más encuestas, el intervalo se angosta alrededor de un valor equivocado.
+$\gamma\hat\delta$ no se achica con $n$. Con más entrevistas, el intervalo se angosta alrededor de un valor equivocado.
 :::
 
 ## Un ejemplo resuelto

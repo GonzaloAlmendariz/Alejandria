@@ -8,7 +8,7 @@ formula: |
   $$\n{1}{m}=\frac{\n{2}{f(b)-f(a)}}{\n{3}{b-a}}$$
   1 arriba | la pendiente: cuánto cambia por cada paso
   2 arriba | cuánto subió o bajó, del comienzo al final
-  3 abajo | cuánto avanzaste: meses, años, encuestas
+  3 abajo | cuánto avanzaste: meses, años, entrevistas
 figura: altura
 calculadora: altura
 apuesta:
@@ -19,7 +19,7 @@ confunde:
   - [derivada, "**\"Quien está más arriba es quien va mejor.\"** Es falso. Se puede tener 60 % de aprobación y perder 3 puntos al mes. La altura y la pendiente se leen por separado. Aquí la pendiente es de un tramo, y en la otra ficha, de un solo punto."]
 ---
 ## Notación
-- $x$ | **Lo que avanza:** meses, encuestas, años de estudio. |
+- $x$ | **Lo que avanza:** meses, entrevistas, años de estudio. |
 - $f(x)$ | **La altura:** cuánto hay en $x$. | 60 % en el mes 0
 - $\Delta x$ | **Un avance.** Se lee "delta equis". | 1 mes
 - $\Delta y$ | **Lo que cambió la altura** en ese avance. | $-3$ puntos
@@ -123,14 +123,14 @@ $$\n{1}{30}=\n{2}{5}\,t\qquad t=\n{3}{6}$$
 :::
 - En el mes 3, A todavía está más alto (51 contra 36) pero sigue bajando.
 
-**El margen de error.** Con 400 encuestas es de 4.9 puntos y con 900, de 3.3.
+**El margen de error.** Con 400 entrevistas es de 4.9 puntos y con 900, de 3.3.
 :::anota
 $$\frac{\n{1}{3.3-4.9}}{\n{2}{900-400}}=\n{3}{-0.0032}$$
 1 arriba | el margen bajó 1.6 puntos
-2 abajo | con 500 encuestas más
-3 arriba | puntos por cada encuesta; baja, por eso el menos
+2 abajo | con 500 entrevistas más
+3 arriba | puntos por cada entrevista; baja, por eso el menos
 :::
-Son 0.32 puntos menos por cada 100 encuestas, **en promedio**. Las primeras cien de ese tramo ayudaron más que las últimas.
+Son 0.32 puntos menos por cada 100 entrevistas, **en promedio**. Las primeras cien de ese tramo ayudaron más que las últimas.
 
 ## Problemas
 ### Pendiente de la anemia infantil
@@ -199,7 +199,7 @@ Un informe dice: "La pendiente es 0.04". ¿Qué le preguntarías?
 ¿De qué, y por cada cuánto?
 :::
 :::solución
-Las dos unidades. 0.04 puntos por encuesta, 0.04 soles por año y 0.04 de proporción por año de estudio son cosas muy distintas. Al pasar de meses a años, además, se multiplica por 12.
+Las dos unidades. 0.04 puntos por entrevista, 0.04 soles por año y 0.04 de proporción por año de estudio son cosas muy distintas. Al pasar de meses a años, además, se multiplica por 12.
 :::
 
 ## Cuándo no vale
