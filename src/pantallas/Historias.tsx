@@ -19,7 +19,7 @@ export function Historia({ id }: { id: string }) {
   if (!h) return <div className="banda"><div className="ancho"><h1>Historia no encontrada</h1></div></div>;
   const i = historias.indexOf(h), sigue = historias[(i + 1) % historias.length];
   return <article>
-    <div className={`lamina ${h.capitulos.length ? parteDe(h.capitulos[0]).clave : "estadistica"}`}><div className="banda"><div className="ancho"><p className="anio" aria-hidden="true">{h.anio < 0 ? "a. C." : h.anio}</p><div><p className="de">{h.lugar}, {h.cuando.toLowerCase()}</p><h1>{h.titulo}</h1></div></div></div></div>
+    <div className={`lamina ${h.capitulos.length ? parteDe(h.capitulos[0]).clave : "estadistica"}`}><div className="banda"><div className="ancho"><p className="anio" aria-hidden="true">{h.anio < 0 ? "a. C." : h.anio}</p><div><p className="de">{h.lugar}, {h.cuando[0].toLowerCase() + h.cuando.slice(1)}</p><h1>{h.titulo}</h1></div></div></div></div>
     <div className="banda"><div className="ancho"><div className="sec"><Html html={h.html} /><div style={{ display: "grid", gap: 24, alignContent: "start" }}>
       <aside className="margen"><h4>Idea principal</h4><Html html={h.queda} clase="" /></aside>
       <aside className="margen"><h4>{h.duda.titulo}</h4><Html html={h.duda.html} clase="" /></aside>

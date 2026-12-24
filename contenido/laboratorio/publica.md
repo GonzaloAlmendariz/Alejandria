@@ -31,6 +31,9 @@ Sí, cerca de 392 por grupo.
 :::si 196
 Falta el 2: son dos grupos, y cada uno aporta su error.
 :::
+:::si 400
+Esa es la regla rápida, 16 por la varianza entre el cuadrado de la diferencia. Con 1.96 y 0.84 sale un número algo menor.
+:::
 :::si 784
 Ese es el total de los dos grupos.
 :::

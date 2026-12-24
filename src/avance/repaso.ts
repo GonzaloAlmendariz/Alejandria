@@ -1,9 +1,16 @@
+import type { Evento } from "./eventos";
 import type { Ficha, Problema, Seccion } from "../tipos";
 
 export type Pregunta = { e: string; semilla: number } | { p: Problema; k: number };
 
-/** Qué preguntar en el repaso de una ficha. Da la vuelta a todos sus problemas, también a los de demostrar. */
-export function preguntaDe(variantes: string[], problemas: Problema[], veces: number): Pregunta | null {
+/** Qué preguntar en el repaso de una ficha. Si lo último falló, vuelve ese problema, con otros números si los tiene. Si no, da la vuelta a todos. */
+export function preguntaDe(ficha: string, variantes: string[], problemas: Problema[], eventos: Evento[]): Pregunta | null {
+  const r = eventos.flatMap((e) => (e.tipo === "respuesta" && e.ficha === ficha ? [e] : [])), veces = r.length, u = r.at(-1);
+  if (u && (!u.bien || u.ayuda)) {
+    const k = problemas.findIndex((_, i) => u.ejercicio === `${ficha}-p${i + 1}`), e = variantes.find((x) => u.ejercicio.startsWith(`${x}@`));
+    if (k >= 0) return { p: problemas[k], k };
+    if (e) return { e, semilla: veces + 2 };
+  }
   const t: Pregunta[] = [...variantes.map((e) => ({ e, semilla: veces + 2 })), ...problemas.map((p, k) => ({ p, k }))];
   return t.length ? t[veces % t.length] : null;
 }

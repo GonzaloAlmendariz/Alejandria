@@ -121,7 +121,7 @@ Se divide entre el ancho total, que es 20, no 40.
 $4\cdot0.05$.
 :::
 :::solución
-0.2.
+El tramo de 20 a 40 mide 20 minutos y su altura es $1/20=0.05$. De 36 a 40 hay 4 minutos: $4\cdot0.05=0.2$.
 :::
 ### Altura de una densidad constante
 Una variable va de 0 a 5 con densidad constante. ¿Cuál es la altura?

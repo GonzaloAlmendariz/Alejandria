@@ -3,13 +3,14 @@ import { alDia, copia, enIpad, instalada, ipad, useAvance, type EstadoIpad } fro
 import { pasaALaNueva, useSinInternet } from "../avance/sinInternet";
 import { Boton, Copiable } from "../comun/piezas";
 
-const registros = (n: number) => (n === 1 ? "1 registro" : `${n} registros`);
+export const registros = (n: number) => (n === 1 ? "1 registro" : `${n} registros`);
 
 /** Al pie de todas las pantallas, solo cuando hay algo sin copiar o una versión nueva. */
 export function AvisoGuardado() {
   const a = useAvance(), app = useSinInternet();
   if (a.enRiesgo) return <p className="aviso-guardado" role="status">{enIpad ? "Este iPad" : "Este navegador"} no pudo guardar {registros(a.enRiesgo)}. No cierres la app hasta que se copien a la carpeta.</p>;
-  if (!enIpad) return a.problema ? <p className="aviso-guardado" role="status">El avance está guardado en este navegador, pero no se pudo copiar a la carpeta. {a.problema}</p> : null;
+  if (a.sinLeer && a.listo) return <p className="aviso-guardado" role="status">No se pudo leer el avance. {a.problema} <Boton onClick={() => void alDia()}>Reintentar</Boton></p>;
+  if (!enIpad) return a.problema ? <p className="aviso-guardado" role="status">{a.enCarpeta ? "El avance está guardado, con un problema en una de sus copias." : "El avance está guardado en este equipo, pero no se pudo copiar a la carpeta."} {a.problema}</p> : null;
   if (app === "nueva") return <p className="aviso-guardado" role="status">Hay una versión nueva de Alejandría. <Boton onClick={pasaALaNueva}>Actualizar</Boton></p>;
   if (a.problema && a.pendientes) return <p className="aviso-guardado" role="status">{registros(a.pendientes)} {instalada ? "en este iPad" : "en Safari"}, por copiar a la Mac. {a.problema}{instalada ? "" : " Hasta entonces no aparecerán en el ícono de la pantalla de inicio."}</p>;
   return instalada || !a.listo ? null : <p className="aviso-guardado" role="status">Antes de estudiar en el iPad, agrega Alejandría a la pantalla de inicio desde el menú Compartir y ábrela desde ese ícono. Safari y el ícono guardan el avance por separado.</p>;
@@ -17,7 +18,7 @@ export function AvisoGuardado() {
 
 /** En el iPad, un archivo se saca con el menú de compartir; en los demás, se descarga. */
 export async function sacaCopia() {
-  const nombre = `avance-alejandria-${new Date().toISOString().slice(0, 10)}.jsonl`, archivo = new File([copia()], nombre, { type: "text/plain" });
+  const nombre = `avance-alejandria-${new Date().toLocaleString("sv-SE", { timeZone: "America/Lima" }).slice(0, 16).replace(" ", "-").replace(":", "")}.jsonl`, archivo = new File([copia()], nombre, { type: "text/plain" });
   if (enIpad && navigator.canShare?.({ files: [archivo] })) {
     try { await navigator.share({ files: [archivo] }); return; } catch (e) { if (e instanceof DOMException && e.name === "AbortError") return; }
   }
@@ -43,7 +44,8 @@ function DesdeElIpad() {
 function DesdeLaMac({ de }: { de: NonNullable<typeof ipad> }) {
   const [e, pon] = useState<EstadoIpad | null>(null), [fallo, ponFallo] = useState(""), [va, ponVa] = useState(false);
   useEffect(() => { void de.estado().then(pon); }, [de]);
-  useEffect(() => { if (!va) return; const r = setInterval(() => void de.estado().then(pon), 1000); return () => clearInterval(r); }, [va, de]);
+  const sigue = va || Boolean(e?.activando); // la activación continúa aunque se salga de Ajustes
+  useEffect(() => { if (!sigue) return; const r = setInterval(() => void de.estado().then(pon), 1000); return () => clearInterval(r); }, [sigue, de]);
   const haz = async (f: () => Promise<EstadoIpad>) => { ponVa(true); ponFallo(""); const r = await f(); if (!r.ok) ponFallo(r.mensaje ?? "No se pudo."); pon(await de.estado()); ponVa(false); };
   if (!e) return null;
   return <section><h2>Acceso desde el iPad</h2>
@@ -55,7 +57,7 @@ function DesdeLaMac({ de }: { de: NonNullable<typeof ipad> }) {
       <p className="menor" style={{ marginTop: 12 }}>Solo entra la cuenta {e.dueno}. Alejandría tiene que estar abierta en la Mac para que el avance se sincronice.</p>
     </> : <p className="leer">Permite usar Alejandría en el iPad con el mismo avance, por una red privada entre los dos equipos. La app no se publica en internet. Hace falta instalar Tailscale, que es gratuito, en la Mac y en el iPad.</p>}
     {!e.hay && !e.activo && <p className="leer" style={{ marginTop: 12 }}>Falta Tailscale en esta Mac. <a href="https://tailscale.com/download" target="_blank" rel="noreferrer">Descargarlo</a></p>}
-    <div className="fila">{(!e.activo || e.problema) && <Boton disabled={va || !e.hay} onClick={() => void haz(de.activar)}>{va ? "Activando" : e.activo ? "Volver a activar" : "Activar"}</Boton>}{e.activo && <Boton disabled={va} onClick={() => void haz(de.apagar)}>Desactivar</Boton>}</div>
-    <p className="aviso" aria-live="polite">{va && e.activando === "permiso" ? "Se abrió una página de Tailscale en tu navegador. Da el permiso ahí y vuelve aquí." : fallo || e.problema}</p>
+    <div className="fila">{(!e.activo || e.problema) && <Boton disabled={sigue || !e.hay} onClick={() => void haz(de.activar)}>{sigue ? "Activando" : e.activo ? "Volver a activar" : "Activar"}</Boton>}{e.activo && <Boton disabled={sigue} onClick={() => void haz(de.apagar)}>Desactivar</Boton>}</div>
+    <p className="aviso" aria-live="polite">{e.activando === "permiso" ? "Se abrió una página de Tailscale en tu navegador. Da el permiso ahí y vuelve aquí." : fallo || e.problema}</p>
   </section>;
 }

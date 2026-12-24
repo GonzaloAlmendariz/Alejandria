@@ -14,6 +14,8 @@ export type Clase = "calcular" | "elegir" | "explicar" | "demostrar";
 export type Evento = Datos & { v: 1; id: string; t: number; aparato: string };
 
 export const ESCALERA = [2, 7, 21, 60, 120];
+/** Parte del plazo que debe haber pasado para que un acierto lo alargue. */
+const CASI = 0.6;
 export type Estado = "sin ver" | "vista" | "en marcha" | "por afirmar" | "dominada";
 export type Avance = { estado: Estado; escalon: number; debe: number | null; ultimo: number | null };
 
@@ -28,15 +30,25 @@ export function reconoce(x: unknown): x is Evento {
     && JSON.stringify(e).length <= (e!.tipo === "nota" ? 2_000_000 : 20_000);
 }
 
-export const vigentes = (eventos: Evento[]) => {
+/** Con el reloj de un equipo adelantado, un registro llega con una fecha que todavía no existe. Se conserva, pero no mueve el repaso hasta ese día. */
+export const deOtroDia = (e: Evento, ahora = Date.now()) => dia(e.t) > dia(ahora) && ["respuesta", "abrio", "ajuste"].includes(e.tipo);
+
+export const vigentes = (eventos: Evento[], ahora = Date.now()) => {
   const fuera = new Set(eventos.flatMap((e) => (e.tipo === "anula" ? [e.de] : [])));
-  return eventos.filter((e) => e.tipo !== "anula" && !fuera.has(e.id)).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
+  return eventos.filter((e) => e.tipo !== "anula" && !fuera.has(e.id) && !deOtroDia(e, ahora)).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
 };
 
-/** Una respuesta solo alarga el plazo cuando ya tocaba repasar: practicar antes no mueve la fecha.
+/** Una respuesta alarga el plazo si ya pasó el 60 % de él. Practicar antes se guarda, pero no mueve la fecha.
  *  `clasesQueTiene` es cuántas clases de pregunta hay en la ficha. Para dominarla se piden dos, o una si no hay más. */
 export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): Avance {
-  const suyos = eventos.filter((e) => "ficha" in e && e.ficha === ficha);
+  // El problema gemelo del Laboratorio cuenta solo si la ficha ya se había abierto o respondido: no manda a Repaso lo que no se ha leído.
+  let leida = false;
+  const suyos = eventos.filter((e) => {
+    if (!("ficha" in e) || e.ficha !== ficha) return false;
+    const gemelo = e.tipo === "respuesta" && e.ejercicio.startsWith("laboratorio-");
+    if (e.tipo === "abrio" || (e.tipo === "respuesta" && !gemelo)) leida = true;
+    return !gemelo || leida;
+  });
   const r = suyos.filter((e) => e.tipo === "respuesta");
   if (!r.length) return { estado: suyos.length ? "vista" : "sin ver", escalon: 0, debe: null, ultimo: null };
   let escalon = 0, recaida = false, ultimo: number | null = null, desde = 0, lejos = false;
@@ -46,8 +58,9 @@ export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): 
     if (paso === null) { recaida = !sola; desde = hoy; }
     else if (!sola) { if (!recaida && paso >= 1) escalon = Math.max(0, escalon - 1); recaida = true; desde = hoy; }
     else if (recaida) { if (paso >= 1) { recaida = false; desde = hoy; } }
-    else if (hoy - desde >= ESCALERA[escalon]) {
+    else if (hoy - desde >= CASI * ESCALERA[escalon]) {
       const van = hoy - desde;
+      if (escalon < ESCALERA.length - 1) escalon++;
       while (escalon < ESCALERA.length - 1 && van >= ESCALERA[escalon]) escalon++; // si llegó tarde y salió, ese tiempo cuenta
       desde = hoy;
     }
@@ -58,8 +71,11 @@ export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): 
   return { estado: recaida ? "por afirmar" : dominada ? "dominada" : "en marcha", escalon, ultimo, debe: desde + (recaida ? 2 : ESCALERA[escalon]) };
 }
 
-/** Hasta tres fichas que ya tocan: las más atrasadas, de capítulos distintos mientras se pueda. */
-export function paraHoy(fichas: { id: string; cap: number }[], eventos: Evento[], hoy: number, cupo = 3) {
+/** Las preguntas de repaso que faltan hoy, tres como máximo contando las ya respondidas: las más atrasadas, de capítulos distintos mientras se pueda. */
+export function paraHoy(fichas: { id: string; cap: number }[], eventos: Evento[], hoy: number, tope = 3) {
+  const antes = eventos.filter((e) => dia(e.t) < hoy), respondidas = new Set(eventos.flatMap((e) => (e.tipo === "respuesta" && dia(e.t) === hoy ? [e.ficha] : [])));
+  const tocaba = (id: string) => { const d = avanceDe(id, antes).debe; return d !== null && d <= hoy; };
+  const cupo = tope - fichas.filter((f) => respondidas.has(f.id) && tocaba(f.id)).length;
   const v = fichas.map((f) => ({ ...f, debe: avanceDe(f.id, eventos).debe })).filter((f) => f.debe !== null && f.debe <= hoy).sort((a, b) => a.debe! - b.debe! || a.id.localeCompare(b.id));
   const r: typeof v = [];
   for (const f of v) if (r.length < cupo && !r.some((x) => x.cap === f.cap)) r.push(f);
@@ -79,3 +95,6 @@ export function guardadas(eventos: Evento[]) {
   for (const e of eventos) if (e.tipo === "ajuste" && e.clave.startsWith("guardada:")) { const k = e.clave.slice(9); m.delete(k); m.set(k, Boolean(e.valor)); }
   return [...m].filter(([, v]) => v).map(([k]) => k);
 }
+
+/** La ficha asignada a cada búsqueda sin resultado. Vale la última elección. */
+export const asignadas = (eventos: Evento[]) => new Map(eventos.flatMap((e) => (e.tipo === "ajuste" && e.clave.startsWith("alias:") ? [[e.clave.slice(6), e.valor] as const] : [])));

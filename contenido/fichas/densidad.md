@@ -149,7 +149,7 @@ Eso es $F(0.81)$. Aquí conoces la altura de $F$ y buscas el valor.
 $x^2=0.81$.
 :::
 :::solución
-0.9.
+El percentil 81 es el valor que deja debajo el 81 %. De $x^2=0.81$ sale $x=0.9$.
 :::
 ### Espera de más de 20 minutos
 En las llamadas, ¿qué probabilidad hay de esperar más de 20 minutos?

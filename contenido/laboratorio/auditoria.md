@@ -32,6 +32,9 @@ Sí: el efecto de diseño es 2.1, y el margen crece con su raíz.
 :::si 8.4
 Multiplicaste por el efecto de diseño. El margen crece con la raíz.
 :::
+:::si 5.93
+Usaste 12. La primera persona de la manzana no repite a nadie, así que va $12-1$.
+:::
 :::si 4.4
 Contaste mal el efecto de diseño: es $1+(12-1)\times0.10$.
 :::

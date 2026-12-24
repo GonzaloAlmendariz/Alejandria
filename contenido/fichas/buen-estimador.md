@@ -3,7 +3,7 @@ en: consistency, efficiency, properties of estimators
 simbolos: ["ECM(θ̂)"]
 alias: [consistencia, consistente, eficiencia, eficiente, estimador consistente, estimador eficiente, propiedades de los estimadores, consistency, efficiency, media o mediana, desigualdad de chebyshev]
 preguntas: ["¿Qué hace bueno a un estimador?", "¿Es mejor la media o la mediana?"]
-respuesta: "Que no tenga sesgo, que varíe poco entre muestras y que se acerque al valor real con más datos."
+respuesta: "Un buen estimador no tiene sesgo, varía poco entre muestras y se acerca al valor real con más datos."
 formula: |
   $$P\bigl(\n{1}{|\hat\theta-\theta|}>\n{2}{\varepsilon}\bigr)\le\frac{\n{3}{\text{ECM}(\hat\theta)}}{\varepsilon^2}$$
   1 arriba | cuánto fallas, hacia cualquier lado
@@ -86,7 +86,7 @@ Varía más: necesita más.
 $400\cdot1.571$.
 :::
 :::solución
-628.
+La varianza se divide entre $n$. Para compensar una varianza 1.571 veces mayor, $n$ crece igual: $400\cdot1.571=628.4$, unas 628.
 :::
 ### Cota de Chebyshev
 Un estimador insesgado tiene error estándar de 2. ¿Cuál es la cota de la probabilidad de fallar por más de 10?

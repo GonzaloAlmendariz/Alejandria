@@ -41,6 +41,11 @@ it("las soluciones nombran la opción correcta, no su lugar en el archivo", () =
   for (const f of fichas) for (const p of f.secciones.flatMap((s) => s.problemas ?? [])) if (p.opciones) expect(llano(p.solucion).trim(), `${f.id}: ${p.titulo}`).not.toMatch(/^(El|La) (primer|segund|tercer|cuart|últim)[oa]\b|\b[Ee]n el (segundo|tercero)\b/);
 });
 
+it("ninguna solución, pista ni explicación empieza como lista numerada", () => {
+  // "480." al comienzo se convierte en una lista y en pantalla se lee "1."
+  for (const f of fichas) for (const p of f.secciones.flatMap((s) => s.problemas ?? [])) for (const t of [p.solucion, ...p.pistas, p.respuesta?.dice ?? "", ...p.errores.map((e) => e.dice), ...(p.opciones ?? []).map((o) => o.dice)]) expect(t.trim(), `${f.id}: ${p.titulo}`).not.toMatch(/^<ol/);
+});
+
 it("lo que un problema da por sabido se puede mostrar fuera de su ficha", () => {
   const apoyo = /\b(del?|en el) (mismo )?ejemplo\b|^(con|en) (esos?|esa|ese) mism|^mismo caso|\bcon esos números\b|^con (la|los|las) mism[ao]s? |\bteorema \([a-e]\)|\b(con|usa|en) \([a-e]\)/i, faltan: string[] = [], dan: string[] = [];
   for (const f of fichas) for (const [k, p] of (f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? []).entries()) {

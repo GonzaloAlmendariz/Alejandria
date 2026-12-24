@@ -9,7 +9,7 @@ El número depende de dos datos: cuánto se parecen los alumnos de un mismo sal�
 Mide cuánto se parecen los alumnos de un aula. Busca una encuesta anterior con la misma pregunta y calcula su [[icc|correlación intraclase]]. Las notas y las opiniones sobre un docente se parecen mucho dentro del aula. La edad y el sexo se parecen menos.
 
 ## Comparación de dos repartos
-Con una correlación de 0.15, 600 alumnos en 60 aulas valen como 255 elegidos al azar. Los mismos 600 en 30 aulas valen como 156. El total es igual y la precisión es menor.
+Con una correlación de 0.15, posible en una encuesta de opinión, 600 alumnos en 60 aulas valen como 255 elegidos al azar. Los mismos 600 en 30 aulas valen como 156. El total es igual y la precisión es menor. En logro escolar la correlación es más alta: en primaria, en el Perú, va de [[icc|0.35 a 0.45]]. Con 0.40, los 600 alumnos en 60 aulas valen como 130.
 :::calculadora deff n=600 b=10 r=0.15
 :::
 

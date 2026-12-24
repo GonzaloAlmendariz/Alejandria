@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { dia } from "../avance/eventos";
 
 /* Lo que hace que leer no se corte: volver a donde ibas y no acomodar una ficha larga de un solo golpe. */
 
@@ -46,10 +47,37 @@ export function ponLugar() {
   return quita;
 }
 
-/** Como useState, pero al volver atrás a esta pantalla sigue como la dejaste. */
-export function useRecuerdo<T>(nombre: string, inicial: T) {
-  const [k] = useState(aqui), [v, pon] = useState(() => (nombre in de(k) ? (de(k)[nombre] as T) : inicial));
+/** Como useState, pero al volver atrás a esta pantalla sigue como la dejaste. Con `siempre`, también al llegar por otro camino, mientras la app no se cierre. */
+export function useRecuerdo<T>(nombre: string, inicial: T, siempre = false) {
+  const [k] = useState(siempre ? "siempre" : aqui), [v, pon] = useState(() => (nombre in de(k) ? (de(k)[nombre] as T) : inicial));
   return [v, (x: T) => { de(k)[nombre] = x; pon(x); }] as const;
+}
+
+/** El día de hoy. Cambia solo si la app queda abierta de un día para otro. */
+export function useHoy() {
+  const [hoy, pon] = useState(() => dia(Date.now()));
+  useEffect(() => {
+    const f = () => pon(dia(Date.now())), r = setInterval(f, 60_000);
+    addEventListener("focus", f); document.addEventListener("visibilitychange", f);
+    return () => { clearInterval(r); removeEventListener("focus", f); document.removeEventListener("visibilitychange", f); };
+  }, []);
+  return hoy;
+}
+
+/** Lleva el foco a la pieza cuando cambia `paso`, para que el teclado y el lector de pantalla sigan ahí. Al abrir la pantalla no lo mueve. */
+export function useFoco<T extends HTMLElement>(paso: unknown) {
+  const ref = useRef<T>(null), antes = useRef(paso);
+  useEffect(() => {
+    if (antes.current === paso) return;
+    antes.current = paso;
+    const n = ref.current;
+    if (!n) return;
+    if (!n.matches("button,a,input")) n.tabIndex = -1;
+    n.focus({ preventScroll: true });
+    const r = n.getBoundingClientRect();
+    if (r.top < 0 || r.top > innerHeight * 0.7) n.scrollIntoView({ block: "start" });
+  }, [paso]);
+  return ref;
 }
 
 /* ---- Lo escrito y sin guardar ---- */

@@ -22,7 +22,7 @@ Entre dos pueblos, reconoces el de mayor varianza aunque sus extremos estén má
 
 ## Gemelo
 ### Dos pueblos más
-En uno gastan 4, 4, 10 y 10. En otro, 3, 7, 7 y 11. Los dos promedian 7. La muestra es de dos casas. ¿Cuál es el error estándar en el pueblo donde es mayor?
+En uno gastan 4, 4, 10 y 10. En otro, 3, 7, 7 y 11. Los dos promedian 7. La muestra es de dos casas. ¿Cuál es el error estándar en el pueblo donde es mayor? Escríbelo con dos decimales.
 :::respuesta 1.732 0.01
 Sí: es el primero, aunque sus extremos estén más cerca. En el segundo el error es 1.63.
 :::

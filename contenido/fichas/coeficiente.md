@@ -3,7 +3,7 @@ en: Table 2 fallacy
 simbolos: []
 alias: [falacia de la tabla 2, table 2 fallacy, interpretar coeficientes, leer coeficientes, factores asociados, determinantes, regresión con muchas variables, coeficientes de los controles]
 preguntas: ["¿Puedo interpretar todos los coeficientes de la regresión?", "¿Cómo leo los coeficientes de los controles?"]
-respuesta: "Solo el de la pregunta para la que elegiste los controles. Los demás responden otras preguntas, casi siempre a medias."
+respuesta: "En una regresión se interpreta el coeficiente de la pregunta para la que elegiste los controles. Los demás responden otras preguntas, casi siempre a medias."
 figura: tabla-dos
 confunde:
   - [malos, "**\"Cada fila de la tabla es el efecto de esa variable.\"** Es falso. Los controles se eligieron para una sola fila, y las demás responden otras preguntas. Un mal control daña la fila que importa. Aquí esa fila está bien."]
@@ -78,6 +78,9 @@ La primera.
 
 ## En R
 ```r
+# las mismas personas en las dos regresiones
+base <- na.omit(base[c("ingreso", "estudios", "formal")])
+
 # una pregunta, una regresión
 total <- lm(ingreso ~ estudios, base)             # estudiar, por cualquier vía
 formal <- lm(ingreso ~ formal + estudios, base)   # empleo formal, limpio de estudios

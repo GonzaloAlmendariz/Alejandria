@@ -149,7 +149,7 @@ Falta el un medio.
 $1+0.4+0.08$.
 :::
 :::solución
-1.48.
+Con $h=0.4$: $1+0.4+0.4^2/2=1+0.4+0.08=1.48$.
 :::
 ### Cota del error
 Entre 0 y 0.2, la segunda derivada de una función no pasa de 3. ¿Cuánto puede fallar la recta, como máximo, en 0.2?

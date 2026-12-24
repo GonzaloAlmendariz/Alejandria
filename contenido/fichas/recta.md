@@ -145,7 +145,7 @@ $$\frac{\n{1}{\sum e_i^2}}{\sum v_i^2}=1-\n{2}{\frac{(\sum u_iv_i)^2}{\sum u_i^2
 
 **Queda probado (d).**
 :::usa covarianza
-$r$ es la covarianza entre las dos desviaciones.
+$r$ es la covarianza dividida entre el producto de las dos desviaciones estándar.
 :::
 
 ## Un ejemplo resuelto
@@ -178,7 +178,7 @@ $$b=\frac{\n{1}{2010}}{\n{2}{1225}}=\n{3}{1.64}$$
 3 arriba | soles más por cada año
 :::
 
-Y $a=21.8-1.64\cdot11.5=2.93$.
+Y $a=21.8-1.641\cdot11.5=2.93$.
 
 **Pendiente por tramo.** De 6 a 11 años sube 1.2 por año, y de 11 a 16 sube 2. La recta da un número intermedio. Antes de reportarla, mira la tabla.
 
@@ -237,7 +237,7 @@ Esa predice $y$ con $x$.
 Cambian los papeles: divide entre la variación de $y$.
 :::
 :::solución
-$4/14=0.286$. Y $2\cdot0.286=0.571=R^2$.
+$4/14=0.286$. Y $2\cdot0.2857=0.571=R^2$.
 :::
 ### Relación en forma de U
 Los promedios forman una U simétrica y los grupos pesan igual. ¿Qué sale?

@@ -50,7 +50,7 @@ dice("berkeley", "8 442", "4 321", "44 %", "35 %", "52 %", "28 %")
 simple = round(1.96**2 * 0.25 / 0.1**2)
 assert simple == 96 and 2 * simple == 192 and 192 / 30 == 6.4 and 30 * 7 == 210
 cerca(F(2 - 1, 7 - 1), 0.17, 0.005)
-dice("treinta-por-siete", "bastan 96", "192", "6.4", "210", "0.17")
+dice("treinta-por-siete", "96.04", "192", "6.4", "210", "0.17")
 
 # Dos mitades: el error estándar de su promedio es la mitad de la diferencia.
 assert media([F(42), F(46)]) == 44 and S2([F(42), F(46)]) / 2 == F(46 - 42, 2) ** 2 == 4

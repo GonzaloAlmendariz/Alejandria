@@ -61,7 +61,7 @@ Una simétrica solo estira, en direcciones perpendiculares.
 1. **Después de dividir,** la probabilidad baja a 5.5 %.
 
 :::anota
-$$\n{1}{5.99}\cdot\n{2}{1.73}=\n{3}{10.3}$$
+$$\n{1}{5.99}\cdot\n{2}{1.725}=\n{3}{10.3}$$
 1 arriba | el corte de una muestra simple
 2 abajo | el efecto de diseño promedio
 3 arriba | el corte corregido

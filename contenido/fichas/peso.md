@@ -229,7 +229,7 @@ Tu base tiene 1200 encuestas y los pesos suman 1 000 000. ¿Qué tamaño tiene t
 ¿A cuánta gente entrevistaste?
 :::
 :::solución
-1200. En R, `svydesign()` lo sabe. `lm()` con `weights` no calcula bien los errores de una encuesta.
+Son 1200. En R, `svydesign()` lo sabe. `lm()` con `weights` no calcula bien los errores de una encuesta.
 :::
 ### Cuándo da lo mismo
 Usa el teorema (b) para explicar en qué dos situaciones ponderar no cambia lo que esperas del promedio.
@@ -262,7 +262,9 @@ weighted.mean(zona$p, zona$n)            # 0.50
 weighted.mean(zona$p, zona$n * zona$w)   # 0.44
 
 library(survey)      # con una base real, el peso va junto con el diseño
-d <- svydesign(ids = ~manzana, strata = ~estrato, weights = ~peso, data = base)
+# nest = TRUE si la numeración se repite entre estratos
+d <- svydesign(ids = ~manzana, strata = ~estrato, weights = ~peso,
+               nest = TRUE, data = base)
 svymean(~aprueba, d)
 ```
 
