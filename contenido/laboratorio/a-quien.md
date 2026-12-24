@@ -8,7 +8,9 @@ apuesta:
   p: "¿Qué diferencia habrá entre quienes lo recibieron y quienes no? Si crees que gastarán menos, escribe un número negativo."
   unidad: soles
   min: -100
-  rangos: []
+  rangos:
+    - [3, 3, "Coincide con el efecto del programa. La diferencia observada también incluye la que ya había entre los dos grupos.", [pobres, distritos, anotan]]
+    - [-15, -15, "Coincide con la diferencia que ya había. Falta sumar los 3 soles del programa.", pobres]
 ---
 Hay cupo para 450 de los 900 hogares. El programa aumenta el gasto de cada hogar que entra en 3 soles exactos. Quien lo evalúa no conoce ese dato.
 
@@ -19,7 +21,7 @@ La diferencia observada es el efecto más la diferencia que ya había. El progra
 
 Entrevistar a más hogares no lo corrige: aquí se midieron los 900. Lo corrige el sorteo, que hace que la diferencia de partida sea cero en promedio, aunque en un sorteo concreto los grupos no sean iguales. Está en [[sesgo-seleccion|sesgo de selección]] y en [[sorteo|asignación por sorteo]].
 
-Sortear manzanas también es justo, pero cuesta más de cuatro veces en precisión, porque los vecinos se parecen.
+Sortear manzanas también es justo, pero el error es casi tres veces mayor, porque los vecinos se parecen. Si se parecen mucho, pasa de cuatro veces.
 
 ## Señal de aprendizaje
 Ante la frase "los beneficiarios están peor", preguntas primero cómo entraron al programa.
