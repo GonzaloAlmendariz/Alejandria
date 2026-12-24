@@ -27,6 +27,7 @@ import "./estilos/buscador.css";
 import "./estilos/impresion.css";
 import "./estilos/recorrido.css";
 import "./estilos/fluidez.css";
+import "./estilos/consulta.css";
 import "./estilos/letra.css";
 import { Component, StrictMode, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -43,6 +44,8 @@ import { pasa } from "./comun/paso";
 import { cambia, enUnRato, ponLugar } from "./comun/ritmo";
 import { Ajustes } from "./pantallas/Ajustes";
 import { Capitulo } from "./pantallas/Capitulo";
+import { llenaCalculadora } from "./pantallas/Calculadora";
+import { Consulta, enConsulta } from "./pantallas/Consulta";
 import { Diseno } from "./pantallas/Diseno";
 import { Ficha } from "./pantallas/Ficha";
 import { Guia } from "./pantallas/Guia";
@@ -112,9 +115,9 @@ class Red extends Component<{ children: ReactNode }, { error?: Error }> {
   override render() { return this.state.error ? <Aviso pagina titulo="Error al mostrar la página" causa={<>Las demás pantallas siguen disponibles. Detalle del error: {this.state.error.message}</>}><Boton principal onClick={() => { location.hash = "#/"; location.reload(); }}>Ir a la Portada</Boton><Boton onClick={() => void sacaCopia()}>Descargar una copia del avance</Boton></Aviso> : this.props.children; }
 }
 
-window.alejandriaEscritorio?.alMenu?.((a) => { if (a === "buscar") abreBuscador(); else if (a === "imprimir") print(); else if (a.startsWith("ir:")) location.hash = a.slice(3); });
+window.alejandriaEscritorio?.alMenu?.((a) => { if (a === "buscar") abreBuscador(); else if (a === "imprimir") print(); else if (a.startsWith("llena:")) { const { cual, x } = JSON.parse(a.slice(6)) as { cual: string; x: Record<string, string> }; llenaCalculadora(cual, x); } else if (a.startsWith("ir:")) location.hash = a.slice(3); });
 void inicia();
 void preparaSinInternet();
 // Las letras de las fórmulas y de las notas se piden desde el principio: si llegan con la ficha ya a la vista, la mueven.
 enUnRato(() => { for (const [f, t] of [["Architects Daughter", "a"], ["Numeros a Mano", "1"], ["KaTeX_Main", "a"], ["KaTeX_Math", "a"], ["KaTeX_Size1", "("], ["KaTeX_Size2", "("]]) void document.fonts.load(`${f === "KaTeX_Math" ? "italic " : ""}18px "${f}"`, t); });
-createRoot(document.getElementById("raiz")!).render(<StrictMode><Red><App /></Red></StrictMode>);
+createRoot(document.getElementById("raiz")!).render(<StrictMode><Red>{enConsulta ? <Consulta /> : <App />}</Red></StrictMode>);

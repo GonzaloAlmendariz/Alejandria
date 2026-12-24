@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { alDia, anota, deshaceCarga, elige as eligeCarpeta, enIpad, muestra, puedeElegir, resuelveEquipoNuevo, trae, useAvance } from "../avance/almacen";
 import { asignadas, FUERA, quitadas, SIN_ABRIR, sinAbrir, type Evento } from "../avance/eventos";
 import { cuando, estadoDe, registros, type Estado } from "../avance/estado";
@@ -17,6 +17,7 @@ export function Ajustes() {
     <Avance visto={estado.e?.visto?.t} />
     {enIpad ? <SinInternet /> : estado.e && <EnLaMac {...estado} e={estado.e} />}
     <Apariencia />
+    <DesdeOtraApp />
     <Busquedas />
     <Acerca iPad={estado.e?.activo ? estado.e.visto?.version : undefined} />
   </div></div>;
@@ -66,6 +67,16 @@ function Apariencia() {
   return <section><h2>Apariencia</h2><div className="renglon"><p id="r-tema">Tema</p><div className="fila" role="group" aria-labelledby="r-tema">{([["sistema", "Automático"], ["light", "Claro"], ["dark", "Oscuro"]] as const).map(([k, t]) => <Boton key={k} aria-pressed={tema === k} onClick={() => cambia(k)}>{t}</Boton>)}</div></div>
     <div className="renglon"><p id="r-letra">Tamaño de letra</p><div className="fila" role="group" aria-labelledby="r-letra">{LETRAS.map(([k, t]) => <Boton key={k} aria-pressed={tamano === k} onClick={() => { ponTamano(k); elige(k); }}>{t}</Boton>)}</div></div>
     <p className="leer muestra-letra">El error estándar mide cuánto varía una estimación de una muestra a otra.</p></section>;
+}
+
+const ATAJOS = [["", "Desactivado"], ["Control+Alt+A", "Control Opción A"], ["Control+Shift+Space", "Control Mayúsculas Espacio"]] as const;
+function DesdeOtraApp() {
+  const puente = window.alejandriaEscritorio?.consulta, [atajo, pon] = useState<string | null>(null), [fallo, ponFallo] = useState("");
+  useEffect(() => { void puente?.estado().then((r) => pon(r.atajo ?? "")); }, [puente]);
+  if (!puente || atajo === null) return null;
+  const cambia = async (a: string) => { const r = await puente.pon(a); ponFallo(r.ok ? "" : r.mensaje ?? "No se pudo cambiar el atajo."); if (r.ok) pon(r.atajo ?? ""); };
+  return <section><h2>Consulta desde otra app</h2><div><p className="leer">Un atajo abre el buscador encima del programa que estés usando. Con Escape se cierra.</p>
+    <div className="renglon"><p id="r-atajo">Atajo</p><div className="fila" role="group" aria-labelledby="r-atajo">{ATAJOS.map(([k, t]) => <Boton key={k} aria-pressed={atajo === k} onClick={() => void cambia(k)}>{t}</Boton>)}</div></div><p className="aviso" aria-live="polite">{fallo}</p></div></section>;
 }
 
 function Acerca({ iPad }: { iPad?: string }) {
