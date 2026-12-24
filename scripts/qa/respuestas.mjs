@@ -118,13 +118,23 @@ try {
     assert.equal(await p.evaluate(() => document.activeElement.textContent), "Ver el resumen"); await p.keyboard.press("Enter");
     await p.getByText("Correctas: 1 de 1").waitFor(); await foto(p.locator("main .ancho").first(), "repaso-resumen");
   });
+  await paso("13. una ficha se quita del repaso y vuelve, y una guía pregunta solo lo que se abrió", async () => {
+    const boton = (n) => p.getByRole("button", { name: n, exact: true });
+    await va("/ficha/icc"); await boton("Agregar al repaso").or(boton("Quitar del repaso")).waitFor(); if (await boton("Agregar al repaso").count()) await boton("Agregar al repaso").click();
+    await p.getByText("Próximo repaso:").waitFor(); await boton("Quitar del repaso").click(); await p.getByText("Fuera del repaso").waitFor(); await foto(p.locator(".en-repaso"), "en-repaso");
+    await espera(() => lineas().some((e) => e.tipo === "ajuste" && e.clave === "repaso:icc" && e.valor === "fuera"), "no guardó la marca");
+    await va("/guia/alumnos-aula"); await boton("Repasar las fichas de esta guía").click(); await p.getByText("Problema 1 de 1").waitFor();
+    await boton("No lo sé").or(boton("Ver la solución")).click(); if (await boton("Por revisar").count()) await boton("Por revisar").click();
+    await p.getByText("La ficha está fuera del repaso").waitFor(); await boton("Ver el resumen").click(); await p.getByText("Fichas sin abrir").waitFor(); await foto(p.locator("main .ancho").first(), "repaso-guia");
+    await va("/repaso"); await p.locator("summary", { hasText: "Fuera del repaso" }).click(); await boton("Agregar Correlación intraclase").or(p.getByRole("button", { name: /^Agregar / })).first().click(); await p.locator("summary", { hasText: "Fuera del repaso" }).waitFor({ state: "detached" });
+  });
   const apuesta = async (id, t, antes = async () => {}) => { await va(`/laboratorio/${id}`); await p.locator("#mesa .decision").waitFor({ state: "attached" }); await antes(); await p.locator(".cifra input").fill(t); await p.locator("[data-seguridad=seguro]").click(); };
   const revela = async () => { for (let i = 0; i < 6 && !(await p.locator("#despues").count()); i += 1) await p.locator("#mesa .figura > .fila button:visible").last().click(); await p.locator("#despues").waitFor(); };
   await paso("laboratorio: la apuesta y los mandos siguen ahí al salir y volver", async () => {
     await apuesta("encargo", "1.5", async () => { const r = p.locator("#mesa .decision input"); await r.nth(0).fill("10"); await r.nth(1).fill("5"); });
     await espera(() => lineas().some((e) => e.tipo === "apuesta" && e.dinamica === "encargo"), "no llegó a la carpeta");
     await va("/laboratorio"); await p.getByText("sin resultado todavía").waitFor();
-    await va("/laboratorio/encargo"); await p.getByText("Apuesta: 1.5 soles").waitFor(); await p.getByText("10 manzanas y 50 encuestas").waitFor(); await revela();
+    await va("/laboratorio/encargo"); await p.getByText("Apuesta: 1.5 soles").waitFor(); await p.getByText("10 manzanas y 50 entrevistas").waitFor(); await revela();
     await espera(() => lineas().some((e) => e.tipo === "dinamica" && e.dinamica === "encargo" && /10x5/.test(e.decision)), "no guardó el resultado");
     await va("/laboratorio/encargo"); await p.locator(".cifra input").waitFor();
   });

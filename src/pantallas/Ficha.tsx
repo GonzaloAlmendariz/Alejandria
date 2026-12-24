@@ -1,3 +1,4 @@
+import { EnRepaso } from "../comun/EnRepaso";
 import { useEffect, useRef, useState } from "react";
 import { anota, avanceActual, useAvance } from "../avance/almacen";
 import { abiertas, CAPITULOS, dinamicas, fichas, historias, porId, traeFicha } from "../catalogo";
@@ -67,6 +68,7 @@ export function Ficha({ id }: { id: string }) {
     {teoria.map((x, i) => <UnaSeccion key={i} s={x} f={f} />)}
     {f.calculadora && FRASES[f.calculadora] && <FraseViva key={id} cual={f.calculadora} />}
     {s("problemas") && <UnaSeccion s={s("problemas")!} f={f} />}
+    {s("problemas") && <EnRepaso key={`repaso-${id}`} id={id} />}
     {grupo && <MismoCaso key={grupo.id} g={grupo} id={id} />}
     {veces > 0 && <SeccionSiguiente key={id} id={id} />}
     <div className="banda" id="s-uso"><div className="ancho cuatro">
