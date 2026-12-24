@@ -22,6 +22,10 @@ Se abren con `:::` y se cierran con `:::`.
 
 - Al lado de un paso: `:::usa id-de-ficha`, `:::casas`, `:::nota Título`, `:::cuenta Título`.
 - En `## Explica`, `:::modelo Pregunta` da un texto con el que comparar la explicación propia: el párrafo, una línea `- idea` por cada idea que lleva y `falta | ` con la omisión más frecuente. Aparece después de escribir y la app no califica.
+- `:::calculo 3` en un problema es un cálculo ajeno con un solo error, aquí en la línea 3: una línea `- paso | cuenta` por paso y `corrige | cuenta corregida | por qué`. Se toca la línea donde empieza el error. Las cuentas se rehacen en `verificacion/calculos.py`.
+- Cada `:::si` lleva su cuenta equivocada en `verificacion/errores.txt`; si el número no sale de ella, `npm run cuentas` se detiene.
+- En `## Demostración`, antes del primer paso, `:::completa` hace que Estudiar muestre los pasos de a uno y pida completar algo antes del último: la pregunta y las opciones `- texto :: explicación`, la primera correcta. Hay una de prueba, en `error-estandar`.
+- `:::gemelo gemelo-fpc` en un problema ofrece "Repetir con otros números" después de ver la solución. Los gemelos están en `src/ejercicios/gemelos.mjs` y `verificacion/gemelos.py` los rehace por otro camino.
 - En un problema: `:::respuesta valor [tolerancia] [unidad]` (la unidad, como `%`, `soles` o `puntos`, se ve dentro del campo), `:::si valor [familia]` para un error previsible (las familias están en `src/ejercicios/familias.mjs` y permiten reconocer el mismo error en fichas distintas), `:::opciones` (la primera es la correcta, `texto :: explicación`), `:::pista` y `:::solución`. En pantalla las opciones cambian de orden: la solución no dice "la primera" ni "la segunda". Si empieza con "La primera.", la app pone en su lugar el texto de la opción correcta.
 - Un problema que se apoya en el ejemplo o en un problema anterior ("con esos números") se anota en `contenido/contexto.yml`, con un texto corto que da solo los datos que faltan o con el lugar de la ficha que se muestra. El Repaso y los problemas mezclados los muestran junto a él.
 - En un capítulo: `:::margen Título`.

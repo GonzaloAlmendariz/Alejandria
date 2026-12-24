@@ -177,6 +177,8 @@ Esa es la fracción de muestreo.
 :::pista
 Calcula 1 − n/N y piensa si hablas de varianza o de su raíz.
 :::
+:::gemelo gemelo-fpc
+:::
 :::solución
 $\sqrt{1-180/500}=\sqrt{0.64}=0.8$.
 :::
@@ -232,6 +234,21 @@ $$0=f(\bar y-\bar y_{\mathcal U})+(1-f)(\bar y_r-\bar y_{\mathcal U})$$
 y despeja. Entonces:
 $$\begin{aligned}V(\bar y_r)&=\frac{f^2}{(1-f)^2}\,(1-f)\frac{S^2}n\\[6pt]&=\frac f{1-f}\cdot\frac{S^2}N=\frac nN\cdot\frac{S^2}{N-n}\end{aligned}$$
 Es (b) con $N-n$ en el lugar de $n$. Si el promedio de la muestra sale alto, el del resto sale bajo, en la proporción $n/(N-n)$.
+:::
+### Cálculo ajeno con descuento
+Un colegio tiene 400 estudiantes y se seleccionan 100 al azar. La varianza de la muestra es 36. Una línea del cálculo tiene un error y las siguientes arrastran su resultado. ¿En cuál empieza?
+:::calculo 3
+- Parte no encuestada | $1-100/400=0.75$
+- Error estándar sin descuento | $\sqrt{36/100}=0.60$
+- Error estándar con descuento | $0.60\times0.75=0.45$
+- Margen al 95 % | $1.96\times0.45=0.88$
+corrige | $0.60\times\sqrt{0.75}=0.52$ | El 0.75 multiplica la varianza. En el error estándar entra su raíz. El margen es 1.02, no 0.88.
+:::
+:::pista
+¿El factor $1-n/N$ multiplica la varianza o el error estándar?
+:::
+:::solución
+El error está en el error estándar con descuento. Al sacar la raíz de la varianza, el factor también queda dentro: $\sqrt{0.75}=0.866$. Queda $0.60\times0.866=0.52$, con margen de $1.02$.
 :::
 
 ## Cuándo no vale

@@ -56,6 +56,26 @@ Compara dos grupos: a quién quieres describir y quién podía salir sorteado.
 :::solución
 La población son las personas de la ciudad y el marco solo cubre hogares con teléfono fijo. A eso se le llama falta de cobertura. Aumentar la muestra no lo corrige.
 :::
+### Cobertura de la lista
+Una universidad tiene 10 000 estudiantes. La lista de correos incluye a 8000. Se sortean 500 de la lista y responden 350. ¿Qué porcentaje de la población podía ser elegido?
+:::respuesta 80 %
+Correcto. Son los que están en la lista. A los otros 2000 la encuesta no podía llegar.
+:::
+:::si 5
+Son los elegidos entre toda la población. Se pide quiénes podían serlo.
+:::
+:::si 70
+Es la proporción que respondió entre los sorteados.
+:::
+:::si 6.25
+Es la proporción sorteada de la lista.
+:::
+:::pista
+Solo puede ser elegido quien está en la lista.
+:::
+:::solución
+$8000/10\,000=0.80$. El 80 % es la cobertura, $500/8000$ es la fracción de muestreo y $350/500$, la tasa de respuesta.
+:::
 
 ## Cuándo no vale
 - Si no puedes decir quién forma la población, no puedes decir a quién representa la muestra. "Los jóvenes" no alcanza: di qué edades, dónde y en qué fecha.

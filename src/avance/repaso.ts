@@ -1,17 +1,18 @@
-import { dia, ESCALERA, type Avance, type Evento, type Seguridad } from "./eventos";
+import { avanceDe, dia, ESCALERA, paraHoy, POR_DIA, type Avance, type Evento, type Seguridad } from "./eventos";
+import { claveGemelo } from "../laboratorio/apuestas";
 import type { Ficha, Problema, Seccion } from "../tipos";
 
 export type Pregunta = { e: string; semilla: number } | { p: Problema; k: number };
 
-/** Qué preguntar en el repaso de una ficha. Si lo último falló, vuelve ese problema, con otros números si los tiene. Si no, da la vuelta a todos. */
-export function preguntaDe(ficha: string, variantes: string[], problemas: Problema[], eventos: Evento[]): Pregunta | null {
-  const r = eventos.flatMap((e) => (e.tipo === "respuesta" && e.ficha === ficha ? [e] : [])), veces = r.length, u = r.at(-1);
+/** Qué preguntar en el repaso de una ficha. Si lo último falló, vuelve ese problema, con otros números si los tiene. Si no, da la vuelta a todos.
+ *  `cambia` dice si un problema de la ficha, "deff-p2", tiene versiones con otros números. Se anota como "deff-p2@7" y cuenta como ese problema. */
+export function preguntaDe(ficha: string, variantes: string[], problemas: Problema[], eventos: Evento[], cambia: (id: string) => boolean = () => false): Pregunta | null {
+  const r = eventos.flatMap((e) => (e.tipo === "respuesta" && e.ficha === ficha ? [e] : [])), veces = r.length, u = r.at(-1), semilla = veces + 2;
+  const t: Pregunta[] = [...variantes.map((e) => ({ e, semilla })), ...problemas.map((p, k) => { const e = `${ficha}-p${k + 1}`; return cambia(e) ? { e, semilla } : { p, k }; })];
   if (u && (!u.bien || u.ayuda)) {
-    const k = problemas.findIndex((_, i) => u.ejercicio === `${ficha}-p${i + 1}`), e = variantes.find((x) => u.ejercicio.startsWith(`${x}@`));
-    if (k >= 0) return { p: problemas[k], k };
-    if (e) return { e, semilla: veces + 2 };
+    const cual = u.ejercicio.split("@")[0], q = t.find((x) => cual === ("e" in x ? x.e : `${ficha}-p${x.k + 1}`));
+    if (q) return q;
   }
-  const t: Pregunta[] = [...variantes.map((e) => ({ e, semilla: veces + 2 })), ...problemas.map((p, k) => ({ p, k }))];
   return t.length ? t[veces % t.length] : null;
 }
 
@@ -52,3 +53,32 @@ export const diasAbierta = (ficha: string, eventos: Evento[]) => new Set(eventos
 
 /** Las fichas que una guía enlaza, sin repetir y en su orden. */
 export const fichasDe = (g: { html: string; pasos: { html: string }[] }) => [...new Set([...[g.html, ...g.pasos.map((p) => p.html)].join(" ").matchAll(/data-termino="([a-z0-9-]+)/g)].map((m) => m[1]))];
+
+type ConGemelo = { id: string; fichas: string[] };
+/** El problema gemelo del Laboratorio que toca hoy: el de la apuesta más antigua, desde el segundo día y si no se ha respondido. Uno por día, y solo de fichas ya abiertas que siguen en el repaso. */
+export function gemeloDe<D extends ConGemelo>(dinamicas: D[], eventos: Evento[], hoy: number): D | null {
+  const cuando = new Map<string, number>(), hechos = new Map<string, number>(), leidas = new Set<string>(), hoyVan = new Set<string>(), fuera = new Set(quitadas(eventos));
+  for (const e of eventos) {
+    if (e.tipo === "dinamica" && !cuando.has(e.dinamica)) cuando.set(e.dinamica, dia(e.t));
+    if (e.tipo === "abrio") leidas.add(e.ficha);
+    if (e.tipo !== "respuesta") continue;
+    if (e.ejercicio.startsWith("laboratorio-")) hechos.set(e.ejercicio, dia(e.t)); else leidas.add(e.ficha);
+    if (dia(e.t) === hoy) hoyVan.add(e.ficha);
+  }
+  if ([...hechos.values()].includes(hoy)) return null;
+  const espera = dinamicas.filter((d) => { const t = cuando.get(d.id), f = d.fichas[0]; return t !== undefined && hoy - t >= ESCALERA[0] && !hechos.has(claveGemelo(d.id)) && leidas.has(f) && !fuera.has(f) && !hoyVan.has(f); });
+  return espera.sort((a, b) => cuando.get(a.id)! - cuando.get(b.id)!)[0] ?? null;
+}
+
+/** Las fichas de la sesión de hoy, que la Portada y el Repaso cuentan igual. El gemelo ocupa uno de los lugares y no agrega otro. */
+export function sesionDe<F extends { id: string; cap: number }>(fichas: F[], dinamicas: ConGemelo[], eventos: Evento[], hoy: number): F[] {
+  // Un gemelo respondido hoy usa un lugar aunque su ficha todavía no tocara.
+  const antes = eventos.filter((e) => dia(e.t) < hoy), tocaba = (id: string) => { const d = avanceDe(id, antes).debe; return d !== null && d <= hoy; };
+  const suyo = eventos.find((e) => e.tipo === "respuesta" && dia(e.t) === hoy && e.ejercicio.startsWith("laboratorio-")), usado = suyo?.tipo === "respuesta" && !tocaba(suyo.ficha) ? 1 : 0;
+  const ids = paraHoy(fichas, eventos, hoy, POR_DIA - usado).map((x) => x.id), g = gemeloDe(dinamicas, eventos, hoy)?.fichas[0];
+  if (g && !ids.includes(g)) {
+    const libres = POR_DIA - new Set(eventos.flatMap((e) => (e.tipo === "respuesta" && dia(e.t) === hoy && tocaba(e.ficha) ? [e.ficha] : []))).size;
+    if (libres > 0) { if (ids.length >= libres) ids.length = libres - 1; ids.push(g); }
+  }
+  return ids.flatMap((x) => fichas.find((f) => f.id === x) ?? []);
+}

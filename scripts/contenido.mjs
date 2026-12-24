@@ -6,6 +6,7 @@ import katex from "katex";
 import MarkdownIt from "markdown-it";
 import { load as yaml } from "js-yaml";
 import { BANCO } from "../src/ejercicios/banco.mjs";
+import { GEMELOS } from "../src/ejercicios/gemelos.mjs";
 import { FAMILIAS } from "../src/ejercicios/familias.mjs";
 import { simbolos } from "./indice-simbolos.mjs";
 
@@ -116,6 +117,16 @@ const nombraLaCorrecta = (solucion, opciones) => {
   return solucion.replace(/^La primera\.(?=\s|$)/, () => `La opción correcta es: ${bien}${/[.?!]"?$/.test(bien) ? "" : "."}${porque}`);
 };
 
+/** Un cálculo ajeno con un error: cada línea es una opción, en su orden. Las de antes están bien y las de después lo arrastran. */
+function calculo(arg, dentro) {
+  const malo = Number(arg) - 1, filas = dentro.split("\n"), lineas = filas.filter((l) => l.startsWith("- ")).map((l) => l.slice(2).split(" | ")), corrige = filas.find((l) => l.startsWith("corrige | "))?.split(" | ");
+  if (!lineas[malo] || corrige?.length !== 3 || lineas.some((l) => l.length !== 2)) throw new Error(`:::calculo ${arg} necesita líneas "- paso | cuenta" y "corrige | cuenta | por qué"`);
+  const dice = (i) => (i === malo ? `${texto(corrige[2])}${texto(`Línea corregida: ${corrige[1]}.`)}` : texto(i < malo ? "Esta línea está bien. El error empieza después." : "La operación está bien hecha con el número que recibió. El error empieza antes."));
+  const opciones = lineas.map(([paso, cuenta], i) => ({ html: `<span class="linea"><span class="cual">${i + 1}</span><span>${texto(paso, true)}</span><span>${texto(cuenta, true)}</span></span>`, dice: dice(i) }));
+  // La correcta va primera, como en toda elección; "orden" dice cómo se muestran.
+  return { opciones: [opciones[malo], ...opciones.filter((_, i) => i !== malo)], orden: opciones.map((_, i) => (i === malo ? 0 : i < malo ? i + 1 : i)) };
+}
+
 function problema([titulo, cuerpo], donde) {
   const [enunciado, extra] = bloques(cuerpo);
   const p = { titulo, html: texto(enunciado), errores: [], pistas: [], solucion: "" };
@@ -136,12 +147,23 @@ function problema([titulo, cuerpo], donde) {
         const [o, r = ""] = l.replace(/^- /, "").split(" :: ");
         return { html: texto(o, true), dice: texto(r, true) };
       });
+    } else if (tipo === "calculo") Object.assign(p, calculo(arg, dentro));
+    else if (tipo === "gemelo") {
+      if (!GEMELOS.some((g) => g.id === arg)) throw new Error(`${donde}: no existe el problema gemelo "${arg}"`);
+      p.gemelo = arg;
     } else if (tipo === "pista") p.pistas.push(texto(dentro));
     else if (tipo === "solución") p.solucion = texto(nombraLaCorrecta(dentro, extra.find((x) => x.tipo === "opciones")?.dentro));
     else throw new Error(`${donde}: bloque desconocido ":::${tipo}" en un problema`);
   }
   if (!p.solucion) throw new Error(`${donde}: el problema "${titulo}" no tiene solución`);
   return p;
+}
+
+/** Lo que se completa antes del último paso de una demostración: la pregunta y sus opciones, la primera correcta. */
+function compilaCompleta(dentro) {
+  const lineas = dentro.split("\n"), opciones = lineas.filter((l) => l.startsWith("- ")).map((l) => l.slice(2).split(" :: "));
+  if (opciones.length < 2 || opciones.some((o) => o.length !== 2)) throw new Error(':::completa necesita la pregunta y opciones "- texto :: explicación"');
+  return { html: texto(lineas.filter((l) => !l.startsWith("- ")).join("\n")), opciones: opciones.map(([o, d]) => ({ html: texto(o, true), dice: texto(d, true) })) };
 }
 
 /** Una respuesta modelo: la pregunta, el texto, las ideas que lleva y la que más se suele omitir. */
@@ -229,8 +251,9 @@ export function compilaFicha(archivo, temario) {
         s.html = texto(intro); s.problemas = ps.map((p) => problema(p, id));
       } else {
         const [intro, ps] = corta(dentro, "###");
-        const [t, todos] = bloques(intro), l = todos.filter((x) => x.tipo !== "modelo"), modelo = todos.find((x) => x.tipo === "modelo");
+        const [t, todos] = bloques(intro), l = todos.filter((x) => !["modelo", "completa"].includes(x.tipo)), completa = todos.find((x) => x.tipo === "completa"), modelo = todos.find((x) => x.tipo === "modelo");
         s.html = texto(t); s.lados = lados(l, id);
+        if (completa) s.completa = compilaCompleta(completa.dentro);
         if (modelo) s.modelo = compilaModelo(modelo);
         s.partes = ps.map(([pt, pc]) => { const [a, b] = bloques(pc); return { titulo: texto(pt, true), html: texto(a), lados: lados(b, id) }; });
       }

@@ -73,7 +73,7 @@ comprueba("filtraciones", 40 / .5)
 comprueba("iv", 45 / .3, 5 / .25, 20 / .4)
 comprueba("debil", (.12 / .03) ** 2, 1000 * (6 / 3) ** 2)
 comprueba("emparejar", 1 / (1 - .4), .3 * 5 + .7 * 1)
-comprueba("mita", s * sqrt(1.9))
+comprueba("mita", s * sqrt(1.9), .6 * sqrt(1 + 4 * .2))
 # Los números que aparecen en las notas a mano.
 cerca(200 - 1.96 * 60, 82, .5), cerca(200 + 1.96 * 60, 318, .5)
 cerca(150 - 1.75 * 1.96 * 62.5, -64, .5), cerca(150 + 1.75 * 1.96 * 62.5, 364, .5)

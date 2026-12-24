@@ -131,6 +131,13 @@ Que $\widehat V$ sea insesgado no hace insesgada a su raíz. El SE queda un poco
 
 Al lado de cada paso está la regla que usa, la ficha que la explica y la misma cuenta con las cuatro casas.
 
+:::completa
+Queda (c), sobre $s^2$. Falta el último cálculo: en promedio, ¿cuánto vale $\sum_{i\in\mathcal S}(y_i-\bar y)^2$?
+- $(n-1)S^2$ :: Las distancias se miden desde el promedio de la propia muestra, y eso acorta la suma en un $S^2$. El paso 9 lo demuestra.
+- $nS^2$ :: Es casi lo que sale al medir desde el promedio de la población. Desde el de la muestra, la suma es menor. El paso 9 dice cuánto.
+- $(N-1)S^2$ :: Esa es la suma de toda la población, por la definición de $S^2$. Aquí solo entran las casas sorteadas. El paso 9 lo calcula.
+:::
+
 ### 1. Media con indicadoras
 :::anota
 $$\bar y=\frac1n\n{1}{\sum_{i\in\mathcal S}}y_i=\frac1n\n{2}{\sum_{i=1}^{N}}{\n{3}{Z_i}}\,y_i$$
@@ -555,6 +562,8 @@ Esa es la desviación de los alquileres, no la de su promedio.
 Lo único que depende de $N$ es la corrección.
 :::
 
+:::gemelo gemelo-error-estandar
+:::
 :::solución
 :::anota
 $$\widehat V(\bar y)=\Bigl(1-\n{1}{\frac{50}{800}}\Bigr)\n{2}{\frac{180}{50}}=3.375$$

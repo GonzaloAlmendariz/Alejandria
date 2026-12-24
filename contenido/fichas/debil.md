@@ -86,6 +86,19 @@ El t pasa de 3 a 6. El error baja con $\sqrt n$.
 :::solución
 $1000\cdot4=4000$.
 :::
+### Intervalo con un instrumento débil
+En la primera etapa, F vale 3. Con el método habitual se calcula un intervalo de 95 % para el efecto. ¿Qué se puede decir de ese intervalo?
+:::opciones
+- Contiene el efecto real menos del 95 % de las veces :: Correcto. Con F tan bajo, la estimación no sigue la distribución normal que supone el método habitual.
+- Contiene el efecto real el 95 % de las veces, aunque sea ancho :: El ancho tampoco avisa. El 95 % vale cuando el instrumento es fuerte.
+- Está centrado en el efecto real :: Con un instrumento débil, la estimación tiende hacia la de mínimos cuadrados, que tiene sesgo.
+:::
+:::pista
+Se divide entre un número cercano a cero que cambia de una muestra a otra.
+:::
+:::solución
+Con F bajo se usa un intervalo que no dependa de la fuerza del instrumento, como el de Anderson y Rubin.
+:::
 
 ## Cuándo no vale
 - **Probar muchos instrumentos y quedarse con el de mayor F** da una fuerza aparente, por azar.
