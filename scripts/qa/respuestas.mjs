@@ -124,7 +124,7 @@ try {
     await apuesta("encargo", "1.5", async () => { const r = p.locator("#mesa .decision input"); await r.nth(0).fill("10"); await r.nth(1).fill("5"); });
     await espera(() => lineas().some((e) => e.tipo === "apuesta" && e.dinamica === "encargo"), "no llegó a la carpeta");
     await va("/laboratorio"); await p.getByText("sin resultado todavía").waitFor();
-    await va("/laboratorio/encargo"); await p.getByText("Apuesta: 1.5 soles").waitFor(); await p.getByText("10 manzanas y 50 encuestas").waitFor(); await revela();
+    await va("/laboratorio/encargo"); await p.getByText("Apuesta: 1.5 soles").waitFor(); await p.getByText("10 manzanas y 50 entrevistas").waitFor(); await revela();
     await espera(() => lineas().some((e) => e.tipo === "dinamica" && e.dinamica === "encargo" && /10x5/.test(e.decision)), "no guardó el resultado");
     await va("/laboratorio/encargo"); await p.locator(".cifra input").waitFor();
   });
