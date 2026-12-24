@@ -35,7 +35,7 @@ $$\n{1}{0.40}\pm\n{2}{0.03}$$
 - $z_\beta$ | **El valor del poder.** 0.84 para 80 %. |
 - $S^2$ | **La varianza** de lo que mides. En un sí o no, casi $p(1-p)$. | $\tfrac{20}3$
 - $n_0$ | **La muestra que haría falta** si la población fuera infinita. |
-- $\text{deff}$ | **El efecto de diseño:** por cuánto crece la varianza al no ser un sorteo simple. Se demuestra en el capítulo 6. | $1$
+- $\text{deff}$ | **El efecto de diseño:** por cuánto crece la varianza al no ser un sorteo simple. Se demuestra en [[deff|Efecto de diseño]]. | $1$
 - $p_1,\;p_2$ | **Los porcentajes de los dos grupos.** |
 - $V_1,\;V_2$ | **Sus varianzas,** $p_1(1-p_1)$ y $p_2(1-p_2)$. |
 - $h$ | **Cuánto se aparta el reparto de la mitad.** Solo aparece en el paso 3. |

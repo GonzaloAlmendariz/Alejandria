@@ -118,7 +118,7 @@ $$\frac{f(x_K)-f(x_0)}{\sum\Delta x_k}=\frac{\n{1}{\sum m_k\Delta x_k}}{\n{2}{\s
 Sube de 40 a 49 en seis meses: 1.5 por mes. Por tramos: $\dfrac{2\cdot5+1\cdot(-4)+3\cdot1}6=\dfrac96$.
 :::
 :::nota Relación con la integral
-Sumar pendiente por ancho es la idea de la integral, en el capítulo 18.
+Sumar pendiente por ancho es la idea de la [[pedacitos|integral como suma]].
 :::
 
 ## Un ejemplo resuelto

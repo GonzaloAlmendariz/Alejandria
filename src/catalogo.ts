@@ -30,3 +30,5 @@ export function soloDemostracion(id: string) {
 export const enLista = (l: number[]) => (l.length > 1 ? `los capítulos ${l.slice(0, -1).join(", ")} y ${l.at(-1)}` : `el capítulo ${l[0]}`);
 /** Los símbolos pesan casi tanto como el resto del catálogo y solo los usa el Índice: llegan cuando se piden. */
 export const cargaSimbolos = () => import("virtual:simbolos");
+/** Las guías que mencionan una ficha, con el primer paso que la usa. */
+export const guiasDe = (id: string) => guias.flatMap((g) => { const usa = (h: string) => h.includes(`data-termino="${id}"`), n = g.pasos.findIndex((p) => usa(p.html)) + 1; return n || usa(g.html) ? [{ id: g.id, titulo: g.titulo, paso: n }] : []; });

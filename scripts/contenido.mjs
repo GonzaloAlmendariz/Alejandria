@@ -186,6 +186,8 @@ const SECCIONES = {
   "Comprobarlo a mano": "amano", "Un ejemplo resuelto": "ejemplo", Problemas: "problemas", "Cuándo no vale": "novale",
   "En R": "r", "Para el informe": "informe", "De vuelta a Lohr": "lecturas", "Dónde leerlo": "lecturas", "Explícalo sin mirar": "explica",
 };
+/** En pantalla, una sección se llama por su nombre. En los archivos sigue el título con el que se escribieron. */
+const EN_PANTALLA = { "Cuándo no vale": "Límites", "En R": "Código en R", "Para el informe": "Texto para el informe", "De vuelta a Lohr": "Relación con Lohr", "Dónde leerlo": "Lecturas", "Explícalo sin mirar": "Puntos para explicar" };
 
 /** Palabras de todos los días que llevan a cada ficha. Solo las usa el buscador. */
 export const COTIDIANAS = yaml(fs.readFileSync(path.join(import.meta.dirname, "../contenido/cotidianas.yml"), "utf8"));
@@ -236,7 +238,7 @@ export function compilaFicha(archivo, temario) {
       if (fig) { f.secciones.push({ tipo: "figura", titulo: fig[2], figura: fig[1], html: texto(dentro) }); continue; }
       const tipo = SECCIONES[titulo];
       if (!tipo) throw new Error(`sección desconocida "${titulo}"`);
-      const s = { tipo, titulo };
+      const s = { tipo, titulo: EN_PANTALLA[titulo] ?? titulo };
       if (tipo === "notacion") {
         const [propios, previos = ""] = dentro.split("### Símbolos de fichas anteriores\n");
         s.html = texto(propios.split("\n").filter((l) => !l.startsWith("- ")).join("\n"));
@@ -348,9 +350,20 @@ export function todo(raiz) {
   return { temario, fichas, capitulos: lista(raiz, "capitulos").map(compilaCapitulo), guias: lista(raiz, "guias").map(compilaGuia).sort((a, b) => a.orden - b.orden), historias: lista(raiz, "historias").map(compilaHistoria).sort((a, b) => a.anio - b.anio), dinamicas: lista(raiz, "laboratorio").map(compilaDinamica).sort((a, b) => a.orden - b.orden), diseno: compilaDiseno(path.join(raiz, "contenido/diseno.md")) };
 }
 
+/** Las comparaciones que otras fichas hacen con cada una y que ella no hace. Las frases que nombran "la otra ficha" o "aquí" van al final, porque fuera de su lugar cuestan más. */
+const DE_SU_LUGAR = /\b(?:esta|la otra|esa) ficha\b|(?:^|[^\p{L}])(?:aquí|allí|ahí|esto|eso)(?![\p{L}])/iu;
+export function comparadas(raiz) {
+  const van = new Map(), suyas = new Map(leeTemario(raiz).map((b) => [b.id, []]));
+  for (const a of lista(raiz, "fichas")) suyas.set(path.basename(a, ".md"), cabecera(a)[0].confunde ?? []);
+  for (const [de, l] of suyas) for (const [con, dice] of l) if (!suyas.get(con)?.some(([x]) => x === de)) van.set(con, [...(van.get(con) ?? []), { de, dice }]);
+  for (const [k, l] of van) van.set(k, l.sort((a, b) => DE_SU_LUGAR.test(a.dice) - DE_SU_LUGAR.test(b.dice)).map(({ de, dice }) => ({ de, dice: texto(dice, true) })));
+  return van;
+}
+
 /** Complemento de Vite: "virtual:catalogo", los símbolos del Índice y cada ficha por separado, para que la app abra rápido. */
 export function complementoContenido(raiz) {
   const CAT = "\0virtual:catalogo", FI = "\0virtual:ficha/", SIM = "\0virtual:simbolos";
+  let otras = null;
   return {
     name: "alejandria-contenido",
     resolveId(id) {
@@ -366,11 +379,12 @@ export function complementoContenido(raiz) {
         return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const dinamicas=${JSON.stringify(t.dinamicas)};export const diseno=${JSON.stringify(t.diseno)};export const sentidos=${JSON.stringify(SENTIDOS)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
       }
       if (id === SIM) return `export default ${JSON.stringify(simbolos(todo(raiz).fichas))}`;
-      if (id.startsWith(FI)) return `export default ${JSON.stringify(compilaFicha(path.join(raiz, "contenido/fichas", id.slice(FI.length) + ".md"), leeTemario(raiz)))}`;
+      if (id.startsWith(FI)) { const x = id.slice(FI.length); otras ??= comparadas(raiz); return `export default ${JSON.stringify({ ...compilaFicha(path.join(raiz, "contenido/fichas", x + ".md"), leeTemario(raiz)), comparada: otras.get(x) ?? [] })}`; }
     },
     configureServer(s) { s.watcher.add(path.join(raiz, "contenido")); },
     handleHotUpdate({ file, server }) {
       if (!file.includes(`${path.sep}contenido${path.sep}`)) return;
+      otras = null;
       server.moduleGraph.invalidateAll();
       server.ws.send({ type: "full-reload" });
       return [];

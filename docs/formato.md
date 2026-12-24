@@ -14,6 +14,10 @@ El primer par de `confunde` nombra el error más común: la lectura equivocada e
 ## Secciones
 La idea, Notación, Definición y supuestos, Teorema, Demostración, Comprobarlo a mano, Un ejemplo resuelto, Problemas, Cuándo no vale, En R, Para el informe, De vuelta a Lohr (o Dónde leerlo) y Explícalo sin mirar. Una figura extra es `## Figura nombre | Título`. Si el nombre empieza con `recorrido-`, es una figura por pasos con su propia fórmula: vive en `src/figuras/recorridos/`, se arma con `recorrido.ts` y sus números se rehacen en `verificacion/recorridos.py`.
 
+En pantalla, seis secciones llevan otro nombre: Límites, Código en R, Texto para el informe, Relación con Lohr, Lecturas y Puntos para explicar. El cambio está en `EN_PANTALLA`, en `scripts/contenido.mjs`, y los archivos conservan el título de esta lista.
+
+Una comparación escrita en `confunde` también se ve en la otra ficha, si ella no tiene la suya. Por eso conviene que la frase se entienda sola.
+
 - **Notación:** una fila por símbolo, `- símbolo | qué es | en las cuatro casas`. Todo símbolo que se repite en la ficha lleva su fila. Los que ya se explicaron en una ficha anterior van al final, bajo `### Símbolos de fichas anteriores`, y la app los muestra cerrados. `node scripts/simbolos.mjs <id>` dice cuáles faltan; solo avisa, porque una misma letra puede cambiar de sentido entre fichas.
 - **Teorema:** cada `### a. …` va en la banda azul. **Demostración:** abre con `**El plan.**` y un `###` por paso. El plan dice qué dificultad hay, qué idea la resuelve y dónde termina, en tres o cuatro frases y sin repetir los pasos.
 

@@ -49,7 +49,7 @@ y descarta $\theta_0$ si $|z(\theta_0)|>z_{\alpha/2}$. El valor p es $2\,\Phi(-|
 **Intervalo.** Es el conjunto de los $\theta_0$ que no descartas.
 
 Se supone que:
-1. $\hat\theta$ es insesgado, y su distribución muestral, la montaña del capítulo 1, tiene forma de campana.
+1. $\hat\theta$ es insesgado, y su distribución muestral, la montaña del [[error-estandar|error estándar]], tiene forma de campana.
 1. $\operatorname{SE}$ se conoce, o se estima bien, y no cambia según el $\theta_0$ que pruebes.
 
 ## Teorema

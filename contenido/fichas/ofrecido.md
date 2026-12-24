@@ -27,7 +27,7 @@ $$D_{\n{1}{A}}(\n{2}{1})=\n{3}{1}$$
 :::
 
 Las cuatro casas reciben o no una oferta. A y B aceptan si se la ofrecen; C y D, nunca.
-- $Z_i$ | **La oferta,** que se sortea. Vale 1 si a $i$ le tocó. | aquí $Z$ no es la muestra del capítulo 1
+- $Z_i$ | **La oferta,** que se sortea. Vale 1 si a $i$ le tocó. | aquí $Z$ no es la [[inclusion|indicadora de inclusión]]
 - $D_i(1),\;D_i(0)$ | **Si participa** cuando le ofrecen y cuando no. | A: 1 y 0. C: 0 y 0
 - cumplidor | **Participa solo si le ofrecen:** $D(1)=1$, $D(0)=0$. | A y B
 - $\pi_c$ | **La parte de cumplidores.** | $\tfrac12$
