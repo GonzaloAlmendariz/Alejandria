@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Boton, Html } from "../comun/piezas";
 import { juzga } from "../ejercicios/juzga";
-import type { Celda, Completa as C } from "../tipos";
+import type { Celda, Repite as C } from "../tipos";
 import { dedo, respondeA, TITULOS } from "./Problemas";
 
 /** `textos` guarda lo escrito, `listos` los pasos resueltos y `vistos` los que se pidió ver. La clave es "caso-fila". */
@@ -12,7 +12,7 @@ const marchas = new Map<string, Marcha>();
 const CUANTOS = ["", "uno", "dos", "tres", "cuatro"];
 
 /** El cálculo del ejemplo, con otros datos y cada vez más pasos por hacer. En el último caso tampoco se dice cómo sale cada paso, hasta resolverlo o equivocarse. */
-export function Completa({ c, ficha }: { c: C; ficha: string }) {
+export function Repite({ c, ficha }: { c: C; ficha: string }) {
   const [m, ponM] = useState(marchas.get(ficha) ?? EMPIEZA), marca = (x: Partial<Marcha>) => { const y = { ...m, ...x }; marchas.set(ficha, y); ponM(y); };
   const { caso } = m, casos = c.filas[0].celdas.length, tabla = useRef<HTMLTableElement>(null), mueve = useRef(false), clave = (k: number, i = caso) => `${i}-${k}`;
   const juicio = (x: Celda, k: number) => juzga(m.textos[clave(k)] ?? "", { valor: x.valor!, tol: x.tol!, proporcion: Math.abs(x.valor!) < 1 }, x.errores);
@@ -23,7 +23,7 @@ export function Completa({ c, ficha }: { c: C; ficha: string }) {
   const comprueba = () => marca({ comprobado: true, listos: [...m.listos, ...faltan.filter(({ x, k }) => juicio(x, k).que === "bien").map(({ k }) => clave(k))] });
   const muestra = () => { const k = clave(primera.k); marca({ comprobado: false, textos: { ...m.textos, [k]: primera.x.ve }, listos: [...m.listos, k], vistos: [...m.vistos, k] }); };
   const titulo = (i: number) => { if (!i) return "Ejemplo"; const n = c.filas.filter((f) => f.celdas[i].valor !== undefined).length; return n === c.filas.filter((f) => f.como).length ? "Cálculo completo" : `${n > 1 ? "Faltan" : "Falta"} ${CUANTOS[n]}`; };
-  return <form className="completa" onSubmit={(e) => { e.preventDefault(); if (!acabo) comprueba(); }}>
+  return <form className="repite" onSubmit={(e) => { e.preventDefault(); if (!acabo) comprueba(); }}>
     <h3>El mismo cálculo con otros datos</h3>
     <table ref={tabla}>
       <thead><tr><td />{Array.from({ length: caso + 1 }, (_, i) => <th key={i} scope="col" className={i < caso - 1 ? "previo" : undefined}>{titulo(i)}</th>)}</tr></thead>

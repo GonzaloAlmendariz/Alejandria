@@ -39,7 +39,7 @@ $$\chi^2=\frac{{\n{1}{10^2}}}{\n{2}{110}}+\frac{10^2}{90}+\frac{10^2}{110}+\frac
 :::
 El valor p es 0.044. Por el otro camino, $z=0.10/\sqrt{0.55\cdot0.45\,(2/200)}=2.01$, y $2.01^2=4.04$.
 
-:::completa
+:::repite
 - Personas en cada grupo | 200 | 100 | 150 | 300
 - Dicen que sí en el grupo A | 120 | 60 | 90 | 160
 - Dicen que sí en el grupo B | 100 | 40 | 70 | 120

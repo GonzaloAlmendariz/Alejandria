@@ -51,7 +51,7 @@ $$\n{1}{52}\pm\n{2}{1.96\cdot1.5}=52\pm2.94\;\Rightarrow\;\n{3}{(49.1,\;54.9)}$$
 :::
 Con 99 % el margen sube a $2.576\cdot1.5=3.86$ y el intervalo va de 48.1 a 55.9.
 
-:::completa
+:::repite
 - Promedio | 52 | 30 | 18 | 75
 - Error estándar | 1.5 | 2 | 0.8 | 2.5
 - Margen al 95 % :: 1.96 por el error estándar | 2.94 | 3.92 | 1.57 | [4.9]

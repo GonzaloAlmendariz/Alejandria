@@ -49,7 +49,7 @@ Vale para cualquier población, y por eso da un límite tan alto.
 
 **La campana** dice que 3 soles son $3/0.9=3.33$ errores estándar: cerca de 0.1 %.
 
-:::completa
+:::repite
 - Varianza de los hogares | 81 | 64 | 100 | 36
 - Hogares | 100 | 64 | 400 | 144
 - Falla que preocupa, en soles | 3 | 2.5 | 2 | 1.5

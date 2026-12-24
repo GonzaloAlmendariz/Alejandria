@@ -50,7 +50,7 @@ $$\n{1}{1.7}\cdot\sqrt{1+\n{2}{24}\cdot\n{3}{0.77}}\approx7.5$$
 
 Con 18 y 18 manzanas, un programa de 3 soles no se detecta. Con el mismo presupuesto y el sorteo hecho por distritos, sí.
 
-:::completa
+:::repite
 - Efecto mínimo con hogares, en soles | 1.7 | 2 | 3 | 4
 - Hogares por manzana | 25 | 20 | 15 | 10
 - Correlación intraclase | 0.77 | 0.05 | 0.10 | 0.20

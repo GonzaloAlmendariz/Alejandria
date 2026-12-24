@@ -115,10 +115,10 @@ try {
     await mide(p);
     if (fotos) await p.screenshot({ path: path.join(fotos, `${f.id}-${tel ? "tel" : "esc"}.png`), fullPage: true });
     if (tel) return;
-    const c = f.secciones.find((s) => s.completa)?.completa;
+    const c = f.secciones.find((s) => s.repite)?.repite;
     if (c) for (let i = 1; i < c.filas[0].celdas.length; i++) {
       // Primero un error previsto, después lo correcto. En cada caso se mide la tabla: es cuando más ancha está.
-      const t = p.locator(".completa"), pide = c.filas.map((x) => x.celdas[i]).filter((x) => x.valor !== undefined), mal = pide[0].errores[0];
+      const t = p.locator(".repite"), pide = c.filas.map((x) => x.celdas[i]).filter((x) => x.valor !== undefined), mal = pide[0].errores[0];
       if ((await t.locator("input").count()) !== pide.length) falla(p.donde, `el caso ${i} no pide ${pide.length} pasos`);
       if (mal) { await t.locator("input").first().fill(String(mal.valor)); await t.getByText("Comprobar", { exact: true }).click(); if (!(await t.locator(".dicho .aviso").innerText())) falla(p.donde, `el caso ${i} no explica el error previsto`); }
       for (const [k, x] of pide.entries()) await t.locator("input").nth(k).fill(x.ve);

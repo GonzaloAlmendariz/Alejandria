@@ -192,7 +192,7 @@ Los trabajadores se diferencian en unos 3.81 cientos de soles. El promedio de ci
 $S^2$ y $V(\bar y)$ existen, pero hacen falta los sueldos de toda la empresa.
 :::
 
-:::completa
+:::repite
 - Personas | 5 | 4 | 6 | 9
 - Suma de las distancias al cuadrado | 58 | 36 | 70 | 144
 - Divisor :: las personas menos una | 4 | 3 | 5 | [8]

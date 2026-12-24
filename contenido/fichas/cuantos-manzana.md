@@ -55,7 +55,7 @@ $$\sqrt{\n{1}{10}\cdot\frac{\n{2}{0.92}}{\n{3}{0.08}}}=10.7$$
 
 Con las mismas 500 entrevistas en aulas, 20 de 25 equivalen a 171 y 50 de 10 equivalen a 291. La diferencia viene del número de aulas.
 
-:::completa
+:::repite
 - Costo de llegar, en entrevistas | 10 | 20 | 15 | 40
 - Correlación intraclase | 0.08 | 0.05 | 0.10 | 0.04
 - Lo distinto entre lo parecido :: 1 menos la correlación, entre la correlación | 11.5 | 19 | 9 | [24]

@@ -163,7 +163,7 @@ $$E(X)=\n{1}{300\cdot0.05}+\n{2}{50\cdot0.2}+\n{3}{0\cdot0.75}=\n{4}{25}$$
 Nadie recibe 25 soles. La esperanza no es el resultado más probable, que aquí es 0. Es el promedio de todos los resultados.
 :::
 
-:::completa
+:::repite
 - Inscritos | 200 | 200 | 100 | 500
 - Vales grandes | 10 | 5 | 4 | 10
 - Soles de cada uno | 300 | 200 | 100 | 500

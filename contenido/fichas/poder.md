@@ -146,7 +146,7 @@ El corte era 0.05 en los dos casos. Cambió el poder.
 Es la condicional al revés: de los anunciados, cuántos sirven.
 :::
 
-:::completa
+:::repite
 - Programas evaluados | 1000 | 1000 | 1000 | 2000
 - Los que funcionan | 100 | 200 | 100 | 400
 - Poder, en % | 80 | 80 | 50 | 60

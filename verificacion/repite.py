@@ -1,4 +1,4 @@
-"""Rehace los ejemplos con pasos en blanco (:::completa) desde sus datos, y también sus errores previstos."""
+"""Rehace los ejemplos con pasos en blanco (:::repite) desde sus datos, y también sus errores previstos."""
 import re
 from math import ceil, sqrt
 
@@ -52,7 +52,7 @@ decimales = lambda t: len(re.sub(r"[\[\]%\s]", "", t).partition(".")[2])
 
 
 def lee(ficha):
-    b = re.search(r"^:::completa\n(.*?)^:::$", (RAIZ / "contenido" / "fichas" / f"{ficha}.md").read_text(encoding="utf8"), re.S | re.M)[1]
+    b = re.search(r"^:::repite\n(.*?)^:::$", (RAIZ / "contenido" / "fichas" / f"{ficha}.md").read_text(encoding="utf8"), re.S | re.M)[1]
     filas = [[x.strip() for x in l[2:].split(" | ")] for l in b.splitlines() if l.startswith("- ")]
     errores = [[x.strip() for x in l[3:].split(" | ")] for l in b.splitlines() if l.startswith("si ")]
     holgura = {l[4:].split(" | ")[0].strip(): float(l.split(" | ")[1]) for l in b.splitlines() if l.startswith("tol ")}
@@ -84,7 +84,7 @@ def revisa(ficha):
 
 
 if __name__ == "__main__":
-    hay = {a.stem for a in (RAIZ / "contenido" / "fichas").glob("*.md") if ":::completa" in a.read_text(encoding="utf8")}
+    hay = {a.stem for a in (RAIZ / "contenido" / "fichas").glob("*.md") if ":::repite" in a.read_text(encoding="utf8")}
     assert hay == set(CUENTAS), f"sin cuentas o sin tabla: {hay ^ set(CUENTAS)}"
     for f in CUENTAS:
         revisa(f)

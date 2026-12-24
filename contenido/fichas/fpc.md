@@ -159,7 +159,7 @@ $$\n{1}{\sqrt{1-\tfrac{120}{300}}}\cdot\n{2}{\frac{15}{\sqrt{120}}}=\n{3}{1.06}$
 Tus 120 docentes equivalen a $120/0.6=200$ de una red enorme.
 :::
 
-:::completa
+:::repite
 - Población | 300 | 400 | 5000 | 1000
 - Muestra | 120 | 100 | 500 | 200
 - Desviación estándar | 15 | 20 | 12 | 24

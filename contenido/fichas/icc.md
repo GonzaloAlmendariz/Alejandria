@@ -160,7 +160,7 @@ Es enorme. Está así para que el efecto se vea. En la realidad:
 En el control de la figura, 0.28 se parece a un colegio y 0.05, a un barrio. Desde el capítulo 7, la Ciudad usa 0.28.
 :::
 
-:::completa
+:::repite
 - Hogares por manzana | 25 | 20 | 10 | 5
 - Parte dentro de las manzanas, en % | 22.4 | 90 | 80 | 60
 - Corrección por tamaño :: los hogares entre los hogares menos uno | 1.042 | 1.053 | 1.111 | [1.25]

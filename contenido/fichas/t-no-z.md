@@ -43,7 +43,7 @@ $$\n{1}{2.26}\cdot\n{2}{1.90}=4.29$$
 :::
 Con 1.96 habrías dicho 3.72.
 
-:::completa
+:::repite
 - Casos | 10 | 5 | 30
 - Desviación estándar | 6 | 4 | 11
 - Multiplicador de la t | 2.26 | 2.78 | 2.05

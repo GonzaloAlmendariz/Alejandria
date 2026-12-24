@@ -170,7 +170,7 @@ Una ficha técnica que informa ±2.8 en ese caso declara un margen menor que el 
 La ENDES publica un "efecto del diseño (EDIS)" que es un cociente de **errores estándar**, o sea el deft. Para la muestra efectiva hay que elevarlo al cuadrado. En la zona urbana de 2016, anemia en niños tiene 13 664 casos y EDIS de 1.399. Equivalen a $13\,664/1.399^2\approx6981$. Sin elevarlo al cuadrado saldría 9767.
 :::
 
-:::completa
+:::repite
 - Correlación intraclase | 0.10 | 0.05 | 0.15 | 0.08
 - Puntos | 60 | 80 | 50 | 100
 - Entrevistas por punto | 20 | 15 | 12 | 11

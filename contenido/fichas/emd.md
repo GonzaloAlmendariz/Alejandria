@@ -40,7 +40,7 @@ $$2.8\cdot\n{1}{9.02}\,\sqrt{\frac1{\n{2}{0.25}\cdot\n{3}{900}}}\approx1.7$$
 
 La razón de esa diferencia está en el capítulo 6.
 
-:::completa
+:::repite
 - Desviación estándar, en soles | 9.02 | 12 | 20 | 15
 - Hogares | 900 | 600 | 400 | 1000
 - Parte con programa | 0.5 | 0.5 | 0.5 | 0.3

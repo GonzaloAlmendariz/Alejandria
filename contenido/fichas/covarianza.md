@@ -159,7 +159,7 @@ Se comprueba directo: sobran $-1,1,-1$ y $1$, con varianza $\tfrac43$.
 Ingreso y gasto varían mucho, y lo que sobra varía poco. Por eso comparar a cada persona consigo misma, antes y después, suele ser más preciso que comparar dos grupos.
 :::
 
-:::completa
+:::repite
 - Casos | 4 | 5 | 6 | 9
 - Suma de los productos | 16 | 12 | −18 | 36
 - Varianza de $x$ | 6.67 | 10 | 9 | 9

@@ -52,7 +52,7 @@ $$\frac{\n{1}{459}}{\n{2}{0.75}}=\n{3}{612}$$
 3 arriba | a los que hay que ir a buscar
 :::
 
-:::completa
+:::repite
 - Porcentaje esperado | 70 | 50 | 20 | 35
 - Margen, en puntos | 4 | 5 | 3 | 4
 - Población | 5000 | 2000 | 10000 | 3000

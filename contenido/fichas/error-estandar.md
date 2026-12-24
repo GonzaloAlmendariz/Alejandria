@@ -435,7 +435,7 @@ La varianza estimada viene de (b) y (c). El 1.96 no: supone que la montaña de p
 El SE saldría 0.49 en vez de 0.46. Con 150 de 1200 se nota poco. Con 600 de 1200 saldría 1.4 veces más grande de lo debido.
 :::
 
-:::completa
+:::repite
 - Población | 1200 | 1000 | 2000 | 1500
 - Muestra | 150 | 100 | 400 | 300
 - Varianza de la muestra | 36 | 25 | 64 | 81

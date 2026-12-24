@@ -168,7 +168,7 @@ Para estimar un solo porcentaje con ±3 puntos, con el mismo diseño, bastaban 1
 Las 4592 entrevistas equivalen a $4592/1.5\approx3061$ de un sorteo simple.
 :::
 
-:::completa
+:::repite
 - Porcentaje en un grupo | 40 | 30 | 50 | 20
 - Porcentaje en el otro | 45 | 40 | 60 | 30
 - Efecto de diseño | 1.5 | 1.2 | 1.6 | 1.4

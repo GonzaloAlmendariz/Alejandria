@@ -133,7 +133,7 @@ Su valor p es 0.33. No lo descartas.
 En una proporción, el error estándar depende del valor que supones: $\sqrt{p_0(1-p_0)/n}$. Si pruebas cada $p_0$ con su propio error, la lista ya no es simétrica. Se llama **intervalo de Wilson** y es el que da `prop.test`. Con 600 casos no se nota. Con 2 de 50, la cuenta a mano llega a $-1.4$ %, que no existe, y Wilson da de 1.1 a 13.5 %.
 :::
 
-:::completa
+:::repite
 - Personas | 600 | 400 | 1000 | 500
 - Proporción que dice que sí | 0.52 | 0.55 | 0.47 | 0.54
 - Valor que se prueba | 0.5 | 0.5 | 0.5 | 0.5

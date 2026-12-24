@@ -5,7 +5,7 @@ import { Boton, Html, ve } from "../comun/piezas";
 import { seMuestra } from "../ejercicios/variantes";
 import { esRecorrido, Figura } from "../figuras";
 import type { Ficha as F, Lado, Parte, Seccion } from "../tipos";
-import { Completa } from "./Completa";
+import { Repite } from "./Repite";
 import { ConVariantes, UnProblema } from "./Problemas";
 import { Pasos } from "./Significado";
 
@@ -63,5 +63,5 @@ export function UnaSeccion({ s, f }: { s: Seccion; f: F }) {
     {s.tipo === "notacion" ? <><div style={{ marginTop: 16 }}><Html html={s.html} /></div><Notacion s={s} /><p className="menor" style={{ marginTop: 16 }}>Al tocar un símbolo en cualquier fórmula se ve su significado.</p></>
       : s.lados?.length ? <Libre s={s} /> : <div style={{ marginTop: 16 }}><Html html={s.html} /></div>}
     {s.partes?.map((p, i) => <Paso key={i} p={p} />)}{s.tipo === "demostracion" && (s.partes?.length ?? 0) > 1 && <Pasos titulos={s.partes!.map((p) => p.titulo)} />}
-    {s.completa && <Completa key={f.id} c={s.completa} ficha={f.id} />}</div></section>;
+    {s.repite && <Repite key={f.id} c={s.repite} ficha={f.id} />}</div></section>;
 }
