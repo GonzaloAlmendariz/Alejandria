@@ -26,6 +26,13 @@ confunde:
 - $n_h$ | **Entrevistas:** lo que se decide. | 60 y 60
 - $B$ | **Presupuesto.** | 3000
 - $\lambda$ | **El multiplicador:** cuánto baja la varianza con un sol más. | 0.0002
+- $h$ | **La zona.** | Centro o Periferia
+- $K$ | **Un nombre corto** para $\sum_hW_hS_h\sqrt{c_h}$. | 42.16
+- $V$ | **La varianza del promedio,** lo que se quiere achicar. |
+- $L$ | **El lagrangiano:** la varianza más el multiplicador por lo que te pasas del presupuesto. |
+
+### Símbolos de fichas anteriores
+- $N_h,\;N$ | **Cuántas personas hay** en la zona y en total. |
 
 La letra chica de abajo dice de qué zona hablas:
 :::anota

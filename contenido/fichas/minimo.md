@@ -26,6 +26,10 @@ confunde:
 - $f''(x)$ | **La segunda derivada:** cómo cambia la pendiente. | 8
 - $c$ | En el ejemplo: **el número con que resumes** los datos. |
 
+### Símbolos de fichas anteriores
+- $x_i,\;n$ | **Los datos y cuántos son.** |
+- $\bar x$ | **El promedio.** | 5
+
 Dos rayitas quieren decir que derivaste dos veces:
 :::anota
 $$\n{1}{f''(x)}=\n{2}{8}$$

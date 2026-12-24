@@ -25,6 +25,15 @@ confunde:
 - $U(\theta)=\ell'(\theta)$ | **El puntaje:** la pendiente de $\ell$. | 
 - $\hat\theta$ | **El estimador de máxima verosimilitud,** la cumbre. | $0.7$
 - $\theta_0$ | **El valor real.** |
+- $y_i$ | **La respuesta de la persona $i$.** | 1 si dice sí, 0 si no
+- $n,\;k$ | **Cuántas respondieron y cuántas dijeron que sí.** | $10$ y $7$
+- $p$ | **La proporción que buscas,** en el modelo de sí o no. |
+- $f(y\mid\theta)$ | **La probabilidad de una respuesta,** o su densidad, si el valor fuera $\theta$. |
+- $f'$ | **Su derivada respecto de $\theta$.** |
+
+### Símbolos de fichas anteriores
+- $h$ | **Cuánto te alejas** de $\theta$. |
+- $\mu,\;\sigma^2$ | **El centro y la varianza** del modelo normal. |
 
 :::anota
 $$\ell(p)=\n{1}{7}\,\n{2}{\ln p}+\n{3}{3}\,\n{4}{\ln(1-p)}$$
