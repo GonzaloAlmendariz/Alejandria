@@ -22,6 +22,8 @@ const paso = async (que, f) => { try { await f(); console.log(`bien: ${que}`); }
 const problema = (n) => p.locator("#s-problemas .pro > li").nth(n - 1);
 const responde = async (ficha, n, t) => { await va(`/ficha/${ficha}`); await problema(n).locator("input").fill(t); await problema(n).getByRole("button", { name: "Comprobar" }).click(); return problema(n).locator(".dicho b").first().innerText(); };
 const foto = async (l, n) => { if (fotos) await l.screenshot({ path: path.join(fotos, `${n}.png`) }); };
+/** En Estudiar, avanza hasta el paso con ese nombre. */
+const hasta = async (t) => { for (let k = 0; k < 12 && !(await p.locator(".paso-actual").innerText()).endsWith(`: ${t}`); k++) await p.getByRole("button", { name: /^Seguir: / }).click(); assert.match(await p.locator(".paso-actual").innerText(), new RegExp(`: ${t}$`)); };
 const campo = (t) => p.locator(".calc label", { hasText: t }).locator("input").first();
 
 try {
@@ -40,13 +42,34 @@ try {
   await paso("4. una nota sin guardar sigue ahí al cambiar de paso y de ficha", async () => {
     await va("/ficha/error-estandar"); await p.locator(".notas textarea").fill("Nota a medias");
     await p.getByRole("button", { name: "Estudiar", exact: true }).click(); await p.locator(".opciones button").first().click();
-    for (;;) { const x = p.getByRole("button", { name: /^Seguir: / }); if (!(await x.count())) break; await x.click(); }
-    await p.locator(".notas textarea").fill("Explicación a medias"); await p.getByRole("button", { name: "Paso anterior" }).click();
+    await hasta("Explicación propia"); const suya = p.getByRole("textbox", { name: "Explicación propia" });
+    await suya.fill("Explicación a medias"); await p.getByText("Borrador guardado").waitFor(); await p.getByRole("button", { name: "Paso anterior" }).click();
     await p.getByRole("button", { name: /^Seguir: / }).click();
-    assert.equal(await p.locator(".notas textarea").inputValue(), "Explicación a medias");
+    assert.equal(await suya.inputValue(), "Explicación a medias");
     await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.locator("[data-ficha=varianzas]").waitFor();
     await va("/ficha/error-estandar"); assert.equal(await p.locator(".notas textarea").inputValue(), "Nota a medias");
     await p.getByText("Guardar la nota").click(); assert.equal(await p.locator(".notas textarea").inputValue(), "");
+  });
+  await paso("la explicación propia se compara con el modelo y se guarda", async () => {
+    await va("/ficha/error-estandar/estudiar"); await p.getByRole("heading", { name: /Explicación propia$/ }).waitFor(); // Se retoma donde quedó.
+    assert.equal(await p.locator(".explicacion h4", { hasText: "Modelo" }).count(), 0);
+    await p.getByRole("button", { name: "Comparar con el modelo" }).click(); await p.locator(".explicacion h4", { hasText: "Modelo" }).waitFor(); await foto(p.locator(".explicacion"), "modelo");
+    await p.getByRole("button", { name: "Guardar la explicación" }).click(); await p.getByText("Explicación guardada.").waitFor();
+    await espera(() => lineas().some((e) => e.tipo === "nota" && e.clase === "explicacion" && e.texto === "Explicación a medias"), "no llegó a la carpeta");
+  });
+  await paso("Estudiar se retoma en el paso donde quedó y puede empezar de nuevo", async () => {
+    await va("/ficha/agrupados/estudiar"); await p.locator(".opciones button").first().click(); await hasta("Problemas");
+    await espera(() => lineas().some((e) => e.clave === "paso:agrupados" && /^\d\/\d\/problemas$/.test(e.valor)), "no se guardó el paso");
+    await p.evaluate(() => sessionStorage.clear()); await va("/ficha/agrupados"); await p.getByRole("button", { name: "Seguir en Problemas" }).click();
+    await p.getByText("Retomada donde quedó.").waitFor(); await p.getByRole("heading", { name: /: Problemas$/ }).waitFor(); await foto(p.locator("article"), "retomada");
+    await p.getByRole("button", { name: "Empezar de nuevo" }).click(); await p.getByRole("heading", { name: /^Paso 1 de/ }).waitFor();
+    assert.equal(await p.locator(".opciones button[disabled]").count(), 0);
+  });
+  await paso("el cierre cuenta los problemas, lleva al pendiente y muestra un error repetido", async () => {
+    await responde("boot-no", 1, "80"); await responde("ficha-tecnica", 1, "5.33"); // El mismo error, falta la raíz, en dos fichas.
+    await va("/ficha/ficha-tecnica/estudiar"); if (await p.locator(".opciones button:not([disabled])").count()) await p.locator(".opciones button").first().click();
+    await hasta("Cierre"); await p.locator(".cierre").waitFor(); assert.match(await p.locator(".cierre").innerText(), /Problemas resueltos sin ayuda/); await foto(p.locator("article"), "cierre"); await p.getByText(/^Error repetido/).waitFor(); await p.getByRole("button", { name: "Quitar de la lista" }).click(); await p.getByText(/^Error repetido/).waitFor({ state: "detached" });
+    await p.getByRole("button", { name: "Problema pendiente" }).click(); await p.getByRole("heading", { name: /: Problemas$/ }).waitFor();
   });
   await paso("5. un acierto después de abrir y ocultar la solución cuenta como hecho con ayuda", async () => {
     await va("/ficha/fpc"); await problema(1).getByText("Ver la solución").click(); await problema(1).getByText("Ocultar la solución").click();

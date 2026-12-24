@@ -153,7 +153,7 @@ Tres manzanas de dos hogares gastan (10, 12), (14, 16) y (18, 20). El promedio e
 :::respuesta 0.8286 0.005
 Correcto: los vecinos se parecen mucho.
 :::
-:::si 0.9143
+:::si 0.9143 n-menos-1
 Olvidaste el factor $B/(B-1)$, que aquí es 2.
 :::
 :::si 0.1714
@@ -209,6 +209,9 @@ Correcto. Aunque la ICC fuera cero, sería 10 %: los promedios de grupos armados
 La ICC no es directamente esa proporción. Usa la parte (c).
 :::
 :::pista
+Usa la parte (c): la parte entre grupos depende del tamaño del grupo y de la ICC.
+:::
+:::pista
 $(1+9\cdot0.2)/10$.
 :::
 :::solución
@@ -262,3 +265,10 @@ icc(c(2, 4, 6, 8), c(1, 1, 2, 2))  # 0.6
 1. Por qué puede ser negativa.
 1. Por qué los promedios de grupos armados al azar también son distintos.
 1. Una variable con ICC alta y otra con ICC casi cero, de tus encuestas.
+:::modelo Por qué la ICC puede ser negativa.
+La ICC compara a dos personas del mismo grupo con dos personas cualesquiera. Es negativa si las del mismo grupo se parecen menos que dos al azar. Con los valores 2 y 8 en un grupo, y 4 y 6 en el otro, los dos promedios son 5. Toda la variación está dentro y la ICC es −1.
+- Es una correlación entre parejas del mismo grupo.
+- Negativa quiere decir más distintas que dos cualesquiera.
+- Tiene un límite: $-1/(B - 1)$.
+falta | Leerla como un porcentaje de la varianza, que nunca sería negativo.
+:::

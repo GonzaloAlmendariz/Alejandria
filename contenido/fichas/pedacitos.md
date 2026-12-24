@@ -156,6 +156,9 @@ Correcto.
 Falta dividir entre 3.
 :::
 :::pista
+¿Qué función tiene como derivada $x^2$?
+:::
+:::pista
 $3^3/3$.
 :::
 :::solución
@@ -174,6 +177,9 @@ Correcto. Se queda corta porque la función sube.
 Usaste la altura al final de cada tramo.
 :::
 :::pista
+Los tramos empiezan en 0, 1 y 2. ¿Qué altura tiene la curva en cada uno?
+:::
+:::pista
 $0+1+4$.
 :::
 :::solución
@@ -186,6 +192,9 @@ Correcto. La mitad: el ritmo es simétrico.
 :::
 :::si 24
 Eso sería a 12 por hora desde el comienzo.
+:::
+:::pista
+Halla la función que acumula las encuestas y evalúala en dos horas.
 :::
 :::pista
 $F(2)=6\cdot4-8$.

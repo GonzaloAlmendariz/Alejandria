@@ -55,6 +55,9 @@ Correcto.
 Falta la raíz.
 :::
 :::pista
+El límite es la raíz de la fiabilidad.
+:::
+:::pista
 $\sqrt{0.49}$.
 :::
 :::solución

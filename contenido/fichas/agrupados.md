@@ -170,11 +170,14 @@ Aulas de 25, programa por aula, correlación de 0.05. ¿Por cuánto se multiplic
 :::respuesta 2.2
 Correcto. Con 0.05 ya anuncias el 19 % de las veces algo que no existe.
 :::
-:::si 1.05
+:::si 1.05 vecinos
 Falta multiplicar por los otros 24 compañeros.
 :::
-:::si 1.48
+:::si 1.48 sin-raiz
 Esa es la raíz: lo que crece el error estándar.
+:::
+:::pista
+Cada alumno se parece a los otros de su aula. ¿Cuántos son esos otros?
 :::
 :::pista
 $1+24\cdot0.05$.

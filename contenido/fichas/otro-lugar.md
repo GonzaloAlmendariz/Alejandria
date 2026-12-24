@@ -36,11 +36,14 @@ En el estudio, el efecto fue de 6 puntos en zonas rurales y de 2 en urbanas. En 
 :::respuesta 3 puntos
 Correcto.
 :::
-:::si 4
+:::si 4 sin-pesos
 Ese es el promedio simple. Usa los pesos de la región nueva.
 :::
 :::si 5
 Pusiste el 25 % en la zona urbana.
+:::
+:::pista
+El efecto de cada zona se conserva. Lo que cambia es cuánto pesa cada una.
 :::
 :::pista
 $0.25\cdot6+0.75\cdot2$.
@@ -51,7 +54,7 @@ $1.5+1.5=3$ puntos.
 ### Extensión de un piloto
 Un piloto de tutorías, con tutores muy bien preparados, subió las notas. El ministerio quiere llevarlo a todo el país con tutores contratados en dos meses. ¿Qué revisas primero?
 :::opciones
-- Si el programa seguirá siendo el mismo con esos tutores :: Correcto. Es el cambio más grande entre el piloto y el plan.
+- Si el programa seguirá siendo el mismo :: Correcto. Es el cambio más grande entre el piloto y el plan.
 - Si la muestra del piloto era grande :: Una muestra grande da precisión sobre el piloto, y no sobre un programa distinto.
 - Si el valor p era menor que 0.01 :: Dice que el piloto no fue casualidad. No dice nada del cambio de tutores.
 :::

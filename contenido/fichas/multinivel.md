@@ -181,8 +181,11 @@ $\sigma^2/n_g=16$ y $\lambda=0.6$. ¿Cuál es la raíz del ECM de la estimación
 :::respuesta 3.098 0.01 puntos
 Correcto. El del promedio crudo era 4.
 :::
-:::si 9.6
+:::si 9.6 sin-raiz
 Falta la raíz.
+:::
+:::pista
+El ECM de la estimación encogida es solo una parte del que tendría el promedio crudo.
 :::
 :::pista
 $\sqrt{0.6\cdot16}$.

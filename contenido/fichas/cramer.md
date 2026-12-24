@@ -66,7 +66,7 @@ Datos normales con desviación de 6 y 144 casos. ¿Cuál es la menor varianza de
 :::respuesta 0.25
 Correcto.
 :::
-:::si 0.5
+:::si 0.5 sin-raiz
 Ese es el error estándar.
 :::
 :::pista
@@ -86,6 +86,9 @@ Correcto.
 :::
 :::si 125
 Es el piso entre la varianza.
+:::
+:::pista
+Compara la varianza más chica posible con la que tienes. La parte aprovechada no puede pasar de 100 %.
 :::
 :::pista
 $2/2.5$.

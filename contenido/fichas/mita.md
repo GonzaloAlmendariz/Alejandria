@@ -55,7 +55,7 @@ En el mismo caso, la correlación entre vecinos es 0.1. ¿Cuánto vale el error 
 :::respuesta 0.195 0.003
 Correcto. El cociente queda en 1.5.
 :::
-:::si 0.141
+:::si 0.141 vecinos
 Ese es sin tomar en cuenta a los vecinos.
 :::
 :::pista

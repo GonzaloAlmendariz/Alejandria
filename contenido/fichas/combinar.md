@@ -199,8 +199,11 @@ La desviación de $y$ es 50 y la de los errores de predicción, 30. ¿Por cuánt
 :::respuesta 2.78 0.02
 Correcto.
 :::
-:::si 1.67
+:::si 1.67 raiz-del-tamano
 Esa es la razón de desviaciones. El tamaño va con su cuadrado.
+:::
+:::pista
+El tamaño que hace falta va con la varianza, no con la desviación.
 :::
 :::pista
 $(50/30)^2$.
@@ -224,7 +227,7 @@ $0+\tfrac1n\sum(y_i-0)=\bar y$. Es el estimador que tendrías sin el panel.
 ### Muestra sorteada sin la respuesta
 Tu muestra sorteada mide $x$ pero no preguntó $y$. Solo el panel la tiene. Entonces la estimación es el promedio de $m(x_i)$ en la muestra sorteada. ¿Qué cambió?
 :::opciones
-- Ahora todo depende de que la regla del panel valga para los demás :: Correcto. Ya no hay con qué corregir.
+- Depende de que la regla del panel valga para todos :: Correcto. Ya no hay con qué corregir.
 - Nada, es insesgado igual :: La demostración usó $y_i$ de la muestra sorteada.
 - Queda mejor, porque hay más datos :: Hay más datos de quienes se ofrecieron.
 :::

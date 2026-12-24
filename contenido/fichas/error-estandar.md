@@ -482,11 +482,11 @@ Cinco hogares tienen 1, 3, 3, 5 y 8 personas. Vas a sortear dos. Calcula $S^2$ y
 Sí, 2.1. Ahora haz las diez muestras.
 :::
 
-:::si 3.5
+:::si 3.5 finita
 Te falta la corrección 1 − 2/5.
 :::
 
-:::si 1.68
+:::si 1.68 n-menos-1
 Dividiste entre N al calcular S². Aquí va N − 1.
 :::
 
@@ -498,7 +498,7 @@ Falta la corrección, y S² se divide entre N − 1.
 Eso es S². Falta pasar a la varianza de la media.
 :::
 
-:::si 1.45
+:::si 1.45 sin-raiz
 Esa es la raíz. Se pedía la varianza.
 :::
 
@@ -529,11 +529,11 @@ En un distrito de 800 viviendas sorteas 50. El alquiler promedio, en cientos de 
 Sí, 1.84, en cientos de soles.
 :::
 
-:::si 1.9
+:::si 1.9 finita
 Olvidaste la corrección. En este distrito cambia poco, pero cambia.
 :::
 
-:::si 3.375
+:::si 3.375 sin-raiz
 Esa es la varianza estimada. Falta la raíz.
 :::
 
@@ -683,3 +683,10 @@ Si algo del paso 2 o del 5 no te salió, pasa antes por @lohr(A.1) y @lohr(A.2).
 1. De dónde sale el factor $1-n/N$ y cuándo se puede olvidar.
 1. Por qué $s^2$ divide entre $n-1$.
 1. La diferencia entre $V(\bar y)$, $\widehat V(\bar y)$ y $\operatorname{SE}(\bar y)$.
+:::modelo De dónde sale el factor $1 - n/N$ y cuándo se puede olvidar.
+Sale de sumar las covarianzas negativas entre las casas sorteadas. Si se entrevista a todas, $n = N$, el factor vale cero y no queda error de muestreo. Si la muestra es una parte pequeña de la población, casi no cambia nada: con el 5 %, el error estándar baja 2.5 %.
+- Viene de sortear sin reemplazo.
+- Con $n = N$ vale cero.
+- Importa la parte entrevistada, no el tamaño de la población.
+falta | Aplicarlo a un registro completo que se usa para hablar de otros años o de otros lugares.
+:::

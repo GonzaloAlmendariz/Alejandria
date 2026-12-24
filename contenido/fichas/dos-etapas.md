@@ -141,6 +141,9 @@ Esa es con una sola aula.
 Esa es la de salir dentro de su aula, 5/20. Falta la probabilidad del aula.
 :::
 :::pista
+Tienen que pasar dos cosas: que salga su aula y, dentro de ella, que salga el alumno.
+:::
+:::pista
 $2\cdot\tfrac{20}{100}\cdot\tfrac5{20}$.
 :::
 :::solución
@@ -194,6 +197,9 @@ Eso es lo que sale si duplicas los alumnos por aula, con aulas grandes: solo baj
 :::
 :::si 10
 Ese es el valor con 10 aulas.
+:::
+:::pista
+Las dos partes de la varianza se dividen entre el número de aulas.
 :::
 :::pista
 $(40+60)/20$.
@@ -253,3 +259,10 @@ d <- svydesign(ids = ~aula, strata = ~facultad, weights = ~peso,
 1. Qué pasa si sorteas según tamaño y encuestas a todos.
 1. Las dos fuentes de error, y cuál no baja con más alumnos por aula.
 1. Qué haces si el registro de matrícula estaba desactualizado.
+:::modelo Por qué el tamaño del aula se cancela.
+Un aula grande tiene más probabilidad de salir, en proporción a su tamaño. Pero dentro de ella cada alumno tiene menos probabilidad, porque se elige el mismo número entre más alumnos. Lo que gana en la primera etapa lo pierde en la segunda. En una escuela de 100, con dos aulas y 5 alumnos en cada una: $2 \times \frac{40}{100} \times \frac{5}{40} = 0.10$, y $2 \times \frac{20}{100} \times \frac{5}{20} = 0.10$.
+- La primera etapa favorece al aula grande.
+- La segunda favorece al alumno del aula chica.
+- Se cancela solo si se elige el mismo número en cada aula.
+falta | Creer que también se cancela al encuestar a toda el aula. Ahí el aula grande cuenta dos veces.
+:::

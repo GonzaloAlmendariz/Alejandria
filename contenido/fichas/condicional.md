@@ -154,10 +154,10 @@ En La Ciudad, 262 hogares gastan menos de 16 soles: 158 viven en el distrito 1, 
 :::respuesta 37.4 0.2 %
 Correcto: 98 de 262.
 :::
-:::si 43.6
+:::si 43.6 denominador
 Dividiste entre los 225 del distrito. Eso responde "de los del distrito 2, cuántos gastan poco".
 :::
-:::si 10.9
+:::si 10.9 denominador
 Dividiste entre los 900. Eso es la parte que cumple las dos cosas.
 :::
 :::pista
@@ -178,10 +178,10 @@ Correcto. Son el 40 % de la población y apenas el 21 % de tus datos. Por eso se
 :::si 40
 Esa es su parte de la población, no la de tus respuestas.
 :::
-:::si 8
+:::si 8 denominador
 Ese es el porcentaje de la población que es joven y contestó. Divide entre todos los que contestaron.
 :::
-:::si 28.6
+:::si 28.6 sin-pesos
 Trataste a los dos grupos como si fueran del mismo tamaño.
 :::
 :::pista
@@ -203,7 +203,7 @@ Correcto, siempre que no dependan una de la otra. Si las dos miran la duración,
 :::si 27.3
 Esa es la de una sola alerta. Vuelve a aplicar las tasas a las 132 marcadas.
 :::
-:::si 90
+:::si 90 denominador
 Esa es la parte de las malas que detecta, no la parte de las marcadas que son malas.
 :::
 :::pista
