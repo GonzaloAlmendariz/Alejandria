@@ -69,6 +69,8 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
   return {
     previo(v: number) { apuesta = Number.isFinite(v) ? v : null; pinta(); },
     alApostar(v: number) { apuesta = v; f.hidden = false; pinta(); },
+    /** El diseño de los mandos no se puede simular: la figura sigue con el anterior y lo dice. */
+    noSimula(porque: string) { if (visto) habla.innerHTML = `${porque} La figura muestra el diseño anterior.`; },
     /** Cambió una decisión: después de revelar se ve al momento. */
     rehace() { if (visto) mil(); else pinta(); },
   };

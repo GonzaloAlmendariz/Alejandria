@@ -16,7 +16,12 @@ export const frenteAlTercero = (a: number) => (a >= 0.1 && a <= 2.1 ? "La apuest
 export const cerca = (apuesta: number, real: number) => (real === 0 ? apuesta === 0 : apuesta / real >= 0.8 && apuesta / real <= 1.25);
 export const claveGemelo = (id: string) => `laboratorio-${id}`;
 /** Cuántas veces quedaste cerca según lo seguro que estabas. */
-export const calibra = (l: Apuesta[]) => SEGURIDAD.map(([k, dice]) => { const s = l.filter((e) => e.seguridad === k && seCalifica(e.dinamica)); return { k, dice, n: s.length, bien: s.filter((e) => e.cerca).length }; });
+/** La primera apuesta de cada pregunta. Al repetirla con los mismos datos la respuesta ya se conoce, así que no suma. */
+const primeras = (l: Apuesta[]) => {
+  const v = new Set<string>();
+  return l.filter((e) => { const k = ["sube-baja", "inventa"].includes(e.dinamica) ? e.dinamica : `${e.dinamica} ${e.decision}`; return !v.has(k) && v.add(k); }); // en esas dos, la decisión es lo que se respondió
+};
+export const calibra = (l: Apuesta[]) => SEGURIDAD.map(([k, dice]) => { const s = primeras(l).filter((e) => e.seguridad === k && seCalifica(e.dinamica)); return { k, dice, n: s.length, bien: s.filter((e) => e.cerca).length }; });
 /** Una frase que compara la apuesta con lo que salió. */
 export function compara(a: number, r: number) {
   if (cerca(a, r)) return "Quedaste cerca.";

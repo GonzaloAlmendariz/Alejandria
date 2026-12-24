@@ -26,7 +26,7 @@ export const CUENTAS: Record<string, Cuenta> = {
   "cuanta-gente": { campos: [["e", "Margen, en puntos", "5"], ["p", "Proporción, en %", "50"], ["N", "Población, N", ""], ["c", "Confianza, en %", "95"]], hace: ({ e, p, N, c }) => {
     if (!(e > 0) || !(p > 0 && p < 100) || !(c > 0 && c < 100)) return "El margen debe ser mayor que cero; la proporción y la confianza, entre 0 y 100.";
     const z = cuantil(0.5 + c / 200), n0 = (z * z * p * (100 - p)) / (e * e), n = N > 0 ? n0 / (1 + (n0 - 1) / N) : n0;
-    return { valor: String(Math.ceil(n - 1e-9)), dice: `personas que respondan, con muestra aleatoria simple.${N > 0 ? ` En una población enorme serían ${Math.ceil(n0 - 1e-9)}.` : ""} Con una muestra por manzanas o aulas hacen falta más.` };
+    return { valor: String(Math.ceil(n - 1e-9)), dice: `personas que respondan, con muestra aleatoria simple.${N > 0 ? ` En una población enorme serían ${Math.ceil(n0 - 1e-9)}.` : ""} Con una muestra por manzanas o aulas hacen falta más.${e >= Math.min(p, 100 - p) ? ` Con ese margen, el intervalo incluye valores imposibles. Para una proporción de ${p} % conviene un margen de ${num(Math.min(p, 100 - p) / 3)} puntos o menos.` : ""}` };
   } },
   fpc: { campos: [["n", "Muestra, n", "150"], ["N", "Población, N", "1200"]], hace: ({ n, N }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(1 - n / N), dice: `La varianza se multiplica por ese número y el error estándar por su raíz, ${num(Math.sqrt(1 - n / N))}.` }) },
   peso: { campos: [["n", "Muestra, n", "8"], ["N", "Población, N", "40"], ["t", "Suma en la muestra", "55"]], hace: ({ n, N, t }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(N / n), dice: `Cada entrevistado representa a ${num(N / n)} personas.${Number.isFinite(t) ? ` El total estimado es ${num((N / n) * t)}.` : ""}` }) },
@@ -135,8 +135,9 @@ export const CUENTAS: Record<string, Cuenta> = {
     const d = a - b, s = Math.sqrt(e * e + f * f);
     return { valor: num(d), dice: `Es el efecto en el corte. Intervalo de 95 %: de ${num(d - 1.96 * s)} a ${num(d + 1.96 * s)}.` };
   } },
-  filtraciones: { campos: [["y", "Salto en el resultado", "40"], ["a", "Participación bajo el corte, en %", "15"], ["b", "Participación sobre el corte, en %", "65"]], hace: ({ y, a, b }) => a === b ? "La participación no cambia en el corte, y el efecto no se puede calcular." : { valor: num((100 * y) / (b - a)), dice: `Es el efecto de participar en quienes entraron por pasar el corte, que son ${num(Math.abs(b - a))} de cada 100.` } },
+  filtraciones: { campos: [["y", "Salto en el resultado", "40"], ["a", "Participación bajo el corte, en %", "15"], ["b", "Participación sobre el corte, en %", "65"]], hace: ({ y, a, b }) => [a, b].some((v) => !(v >= 0 && v <= 100)) ? "La participación va entre 0 y 100." : a === b ? "La participación no cambia en el corte, y el efecto no se puede calcular." : { valor: num((100 * y) / (b - a)), dice: `Es el efecto de participar en quienes entraron por pasar el corte, que son ${num(Math.abs(b - a))} de cada 100.` } },
   iv: { campos: [["y", "Resultado con oferta", "1060"], ["x", "Resultado sin oferta", "1000"], ["d", "Participación con oferta, en %", "60"], ["c", "Participación sin oferta, en %", "20"]], hace: ({ y, x, d, c }) => {
+    if ([d, c].some((v) => !(v >= 0 && v <= 100))) return "La participación va entre 0 y 100.";
     const p = (d - c) / 100;
     return p === 0 ? "La oferta no cambia la participación, así que no sirve como instrumento." : { valor: num((y - x) / p), dice: `La oferta cambia el resultado en ${num(y - x)} y la participación en ${num(p)}. Si además sumara 1 al resultado por otra vía, el sesgo sería de ${num(1 / Math.abs(p))}.` };
   } },

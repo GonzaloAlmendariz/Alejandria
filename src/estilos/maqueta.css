@@ -167,6 +167,6 @@ main .ancho>h1+:is(.entrada,.leer,.intro){grid-column:7/-1;margin-top:8px!import
 .recorridos>.ancho>.partes{grid-area:1/4/3/-1!important;margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:0}
 .recorridos .partes h3{font-size:22px;line-height:28px}
 }
-@media screen and (min-width:900px){.recorridos .partes{row-gap:0}.recorridos .partes article{display:grid;grid-row:span 3;grid-template-rows:subgrid}}
+@media screen and (min-width:900px){.recorridos .partes{row-gap:0}.recorridos .partes article{display:grid;grid-row:span 4;grid-template-rows:subgrid}}
 @media screen and (max-width:1199px){.recorridos .partes{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}}
 @media screen and (min-width:761px){.mapa{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:32px}}

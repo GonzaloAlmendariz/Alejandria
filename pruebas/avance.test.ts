@@ -3,7 +3,9 @@ import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { avanceDe, dia, paraHoy, une, vigentes, type Evento } from "../src/avance/eventos";
+import { asignadas, avanceDe, dia, paraHoy, reconoce, une, vigentes, type Evento } from "../src/avance/eventos";
+import { preguntaDe } from "../src/avance/repaso";
+import type { Problema } from "../src/tipos";
 
 const { creaAlmacen, eventoValido } = createRequire(import.meta.url)("../electron/avance.cjs");
 const politica = createRequire(import.meta.url)("../electron/politica.cjs");
@@ -120,4 +122,34 @@ it("la app instalada ignora las variables de prueba y solo confía en sí misma"
   expect(politica.esConfiable("alejandria://app/index.html")).toBe(true);
   expect(politica.esConfiable("https://app/index.html")).toBe(false);
   expect(politica.esConfiable("file:///etc/passwd")).toBe(false);
+});
+
+describe("fechas, copias y límite del día", () => {
+  const f = ["a", "b", "c", "d", "e"].map((id, i) => ({ id, cap: i + 1 })), hoy = dia(cero) + 10;
+  it("un registro con fecha futura se conserva y no mueve el repaso", () => {
+    const a = responde(0), futuro = responde(400), nota: Evento = { v: 1, id: "nota-futura-1", t: futuro.t, aparato: "eq-prueba", tipo: "nota", ficha: "a", clase: "duda", texto: "x" };
+    const v = vigentes([a, futuro, nota], cero + 5 * D);
+    expect(v.map((e) => e.id)).toEqual([a.id, nota.id]); expect(vigentes([a, futuro], cero + 401 * D)).toHaveLength(2);
+  });
+  it("tres preguntas al día, contando las ya respondidas", () => {
+    const e = f.map((x) => responde(0, true, { ficha: x.id }));
+    expect(paraHoy(f, e, hoy)).toHaveLength(3);
+    const uno = [...e, responde(10, true, { ficha: "a" })]; expect(paraHoy(f, uno, hoy).map((x) => x.id)).toEqual(["b", "c"]);
+    expect(paraHoy(f, [...uno, responde(10, true, { ficha: "b" }), responde(10, false, { ficha: "c" })], hoy)).toEqual([]);
+    expect(paraHoy(f, [...e, responde(10, true, { ficha: "otra" })], hoy), "lo que no tocaba repasar no cuenta").toHaveLength(3);
+  });
+  it("la app y la carpeta reconocen los mismos registros", () => {
+    const a = responde(0);
+    for (const x of [a, { ...a, tipo: "del-futuro" }, { ...a, id: "x" }, { ...a, aparato: "../a" }, { ...a, v: 2 }, { ...a, t: "hoy" }, null, [], { ...a, tipo: "nota", texto: "n".repeat(30_000) }, { ...a, tipo: "busqueda", texto: "n".repeat(30_000) }]) expect(reconoce(x), JSON.stringify(x)?.slice(0, 80)).toBe(eventoValido(x));
+  });
+  it("vale la última ficha asignada a una búsqueda", () => {
+    const aj = (valor: string, t: number): Evento => ({ v: 1, id: `ajuste-${valor}-0001`, t, aparato: "eq-prueba", tipo: "ajuste", clave: "alias:zzq", valor });
+    expect(asignadas(vigentes([aj("poblacion", 1), aj("esperanza", 2)])).get("zzq")).toBe("esperanza");
+  });
+  it("si lo último falló, vuelve ese problema", () => {
+    const ps = [1, 2, 3].map((k) => ({ titulo: String(k) })) as Problema[], r = (ejercicio: string, bien: boolean) => responde(0, bien, { ejercicio });
+    expect(preguntaDe("error-estandar", [], ps, [r("error-estandar-p2", false)])).toMatchObject({ k: 1 });
+    expect(preguntaDe("error-estandar", ["var"], ps, [r("var@3", false)])).toMatchObject({ e: "var", semilla: 3 });
+    expect(preguntaDe("error-estandar", [], ps, [r("error-estandar-p2", false), r("error-estandar-p2", true)])).toMatchObject({ k: 2 });
+  });
 });

@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
 import { useAvance } from "../avance/almacen";
+import { useState } from "react";
 import { avanceDe } from "../avance/eventos";
 import { mezcla } from "../comun/numeros";
+import { useFoco, useRecuerdo } from "../comun/ritmo";
 import { CAPITULOS, parteDe, porId } from "../catalogo";
 import { baja, Boton, Html, Portada, ve } from "../comun/piezas";
 import { Figura } from "../figuras";
@@ -33,12 +34,15 @@ export function Capitulo({ n }: { n: number }) {
 
 /** Cinco preguntas que dicen dónde detenerse. No cuentan como avance. */
 function Entrada({ g }: { g: Pagina }) {
-  const [i, pon] = useState(0), [voto, ponVoto] = useState(-1), [fallas, ponFallas] = useState<string[]>([]), [vuelta, ponVuelta] = useState(0);
-  const ordenes = useMemo(() => g.entrada.map((x) => mezcla(x.o.length)), [g, vuelta]); // otro orden en cada intento
+  const otroOrden = () => g.entrada.map((x) => mezcla(x.o.length));
+  const [i, pon] = useRecuerdo("entrada", 0), [voto, ponVoto] = useRecuerdo("entrada-voto", -1), [fallas, ponFallas] = useRecuerdo<string[]>("entrada-fallas", []), [primero] = useState(otroOrden), [ordenes, ponOrdenes] = useRecuerdo("entrada-orden", primero);
+  const pregunta = useFoco<HTMLDivElement>(i), dicho = useFoco<HTMLDivElement>(voto >= 0 ? i : -1);
+  // La prueba no cubre todo el capítulo en la mayoría de los casos: se dice qué quedó fuera.
+  const cubre = new Set(g.entrada.map((x) => x.ficha)), delCap = CAPITULOS[g.n - 1].fichas, fuera = delCap.filter((f) => !cubre.has(f.id)), dentro = delCap.length - fuera.length;
   const q = g.entrada[i], orden = ordenes[i] ?? [], van = [...new Set(fallas)];
   return <section className="prob" id="entrada"><div className="banda"><div className="ancho"><h2>Prueba de entrada</h2><p className="leer" style={{ marginTop: 12 }}>Son {g.entrada.length} preguntas cortas. El resultado señala las fichas que conviene estudiar con más detalle.</p>
-    {q ? <div style={{ marginTop: 24, maxWidth: 592 }}><p className="menor">Pregunta {i + 1} de {g.entrada.length}</p><Html html={q.p} clase="leer" /><div className="opciones">{orden.map((k) => <button type="button" key={k} className="b dos" disabled={voto >= 0} aria-pressed={voto === k} onClick={() => { ponVoto(k); if (k) ponFallas([...fallas, q.ficha]); }} dangerouslySetInnerHTML={{ __html: q.o[k] }} />)}</div>
-      <div aria-live="polite">{voto >= 0 && <div className="dicho"><b>{voto === 0 ? "Bien" : "No es esa"}</b><Html html={`${voto === 0 ? "" : `La respuesta es: ${q.o[0]}. `}${q.x}`} clase="aviso" /></div>}</div>{voto >= 0 && <Boton principal style={{ marginTop: 16 }} onClick={() => { pon(i + 1); ponVoto(-1); }}>{i + 1 < g.entrada.length ? "Siguiente" : "Ver el resultado"}</Boton>}</div>
-      : <div style={{ marginTop: 24 }}><p className="leer">{van.length ? "Fichas para estudiar con más detalle. El resto sirve de repaso." : "Todas las respuestas son correctas. El capítulo puede servir de repaso."}</p><div className="fila" style={{ marginTop: 16 }}>{van.map((x) => <Boton principal key={x} onClick={() => ve(`/ficha/${x}`)}>{porId.get(x)?.titulo}</Boton>)}<Boton onClick={() => { pon(0); ponFallas([]); ponVuelta(vuelta + 1); baja("entrada"); }}>Volver a empezar</Boton></div></div>}
+    {q ? <div ref={pregunta} style={{ marginTop: 24, maxWidth: 592 }}><p className="menor">Pregunta {i + 1} de {g.entrada.length}</p><Html html={q.p} clase="leer" /><div className="opciones">{orden.map((k) => <button type="button" key={k} className="b dos" disabled={voto >= 0} aria-pressed={voto === k} onClick={() => { ponOrdenes(ordenes); ponVoto(k); if (k) ponFallas([...fallas, q.ficha]); }} dangerouslySetInnerHTML={{ __html: q.o[k] }} />)}</div>
+      <div aria-live="polite">{voto >= 0 && <div ref={dicho} className="dicho"><b>{voto === 0 ? "Bien" : "No es esa"}</b><Html html={`${voto === 0 ? "" : `La respuesta es: ${q.o[0]}. `}${q.x}`} clase="aviso" /></div>}</div>{voto >= 0 && <Boton principal style={{ marginTop: 16 }} onClick={() => { pon(i + 1); ponVoto(-1); }}>{i + 1 < g.entrada.length ? "Siguiente" : "Ver el resultado"}</Boton>}</div>
+      : <div ref={pregunta} style={{ marginTop: 24 }}><p className="leer">{van.length ? "Fichas para estudiar con más detalle:" : "Todas las respuestas son correctas."} {!van.length && (fuera.length ? `La prueba cubre ${dentro} de las ${delCap.length} fichas, que pueden servir de repaso.` : "El capítulo puede servir de repaso.")}</p><div className="fila" style={{ marginTop: 16 }}>{van.map((x) => <Boton principal key={x} onClick={() => ve(`/ficha/${x}`)}>{porId.get(x)?.titulo}</Boton>)}<Boton onClick={() => { pon(0); ponFallas([]); ponVoto(-1); ponOrdenes(otroOrden()); baja("entrada"); }}>Volver a empezar</Boton></div>{fuera.length > 0 && <><p className="leer" style={{ marginTop: 24 }}>La prueba no incluye estas fichas del capítulo:</p><div className="fila" style={{ marginTop: 12 }}>{fuera.map((x) => <Boton key={x.id} onClick={() => ve(`/ficha/${x.id}`)}>{x.titulo}</Boton>)}</div></>}</div>}
   </div></div></section>;
 }
