@@ -103,6 +103,7 @@ class Red extends Component<{ children: ReactNode }, { error?: Error }> {
   override render() { return this.state.error ? <Aviso pagina titulo="Error al mostrar la página" causa={<>Las demás pantallas siguen disponibles. Detalle del error: {this.state.error.message}</>}><Boton principal onClick={() => { location.hash = "#/"; location.reload(); }}>Ir a la Portada</Boton><Boton onClick={() => void sacaCopia()}>Descargar una copia del avance</Boton></Aviso> : this.props.children; }
 }
 
+window.alejandriaEscritorio?.alMenu?.((a) => { if (a === "buscar") abreBuscador(); else if (a === "imprimir") print(); else if (a.startsWith("ir:")) location.hash = a.slice(3); });
 void inicia();
 void preparaSinInternet();
 // Las letras de las fórmulas y de las notas se piden desde el principio: si llegan con la ficha ya a la vista, la mueven.
