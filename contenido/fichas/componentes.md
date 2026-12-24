@@ -26,6 +26,11 @@ confunde:
 - $\mathbf a$ | **Los pesos** de cada pregunta en el índice, con largo 1. | $(0.63,\ 0.63,\ 0.46)$
 - $\mathbf v_j,\ \lambda_j$ | **Direcciones y valores propios** de $S$, de mayor a menor. | $\lambda_1=1.82$
 - $c_1=\mathbf v_1'\mathbf z$ | **El primer componente:** el puntaje de un hogar. | $0.91$
+- $\mathbf z$ | **Las respuestas estandarizadas de un hogar,** en una columna. |
+- $m$ | **Cuántos componentes conservas.** |
+
+### Símbolos de fichas anteriores
+- $\lVert\mathbf a\rVert$ | **El largo** de $\mathbf a$. | $1$
 
 :::anota
 $$\n{1}{z}_{\n{2}{j}}=\frac{\n{3}{x_j-\bar x_j}}{\n{4}{s_j}}$$
@@ -76,6 +81,9 @@ con igualdad en $\mathbf a=\mathbf v_1$. Si pides que sea perpendicular a $\math
 :::usa espectral
 Ahí se demuestra que esas direcciones existen siempre.
 :::
+:::cuenta Los pesos de un índice simple
+Con los tres pesos iguales, la varianza es 1.80. Con los del primer componente llega a 1.82.
+:::
 ### 2. Varianzas y covarianzas
 :::anota
 $$\operatorname{Cov}(c_i,c_j)=\mathbf v_i'\n{1}{S\mathbf v_j}=\n{1}{\lambda_j}\,\n{2}{\mathbf v_i'\mathbf v_j}$$
@@ -88,10 +96,16 @@ La misma cuenta vale para la covarianza de dos combinaciones.
 :::
 ### 3. Varianza total
 El largo al cuadrado de $\mathbf z$ es $\sum z_j^2$ y también $\sum c_j^2$, porque girar los ejes no cambia los largos. En promedio, el primero da la suma de las varianzas y el segundo, $\sum\lambda_j$.
+:::cuenta Tres bienes
+Cada pregunta estandarizada tiene varianza 1. En total son 3, y $1.82+0.78+0.40=3$.
+:::
 ### 4. Varianza que se pierde
 Al quedarte con $m$ componentes, reemplazas cada hogar por su sombra en ese plano. Lo que falta es $c_{m+1}^2+\dots+c_k^2$, y en promedio, la suma de esos $\lambda$. **Queda probado (c).**
 :::usa proyeccion
 La sombra es el punto del plano más cercano.
+:::
+:::cuenta Un solo componente
+Si te quedas con el primero, se pierden $0.78+0.40=1.18$ de 3: el 39 %.
 :::
 
 ## Un ejemplo resuelto

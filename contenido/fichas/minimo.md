@@ -26,6 +26,10 @@ confunde:
 - $f''(x)$ | **La segunda derivada:** cómo cambia la pendiente. | 8
 - $c$ | En el ejemplo: **el número con que resumes** los datos. |
 
+### Símbolos de fichas anteriores
+- $x_i,\;n$ | **Los datos y cuántos son.** |
+- $\bar x$ | **El promedio.** | 5
+
 Dos rayitas quieren decir que derivaste dos veces:
 :::anota
 $$\n{1}{f''(x)}=\n{2}{8}$$
@@ -63,8 +67,14 @@ Supón $f'(x^*)>0$. Cerca de $x^*$ la curva se parece a una recta que sube, así
 :::usa derivada
 Lo que sobra respecto de la recta es mucho menor que el paso.
 :::
+:::cuenta Un paso a la izquierda
+En $c=6$ la pendiente es 8 y la suma, 24. Un paso de 0.1 a la izquierda la baja a 23.24.
+:::
 ### 2. Pendiente que nunca baja
 Con $f''\ge0$, la pendiente $f'$ nunca baja. Vale 0 en $x^*$, así que es negativa o cero antes, y positiva o cero después. La función baja hasta $x^*$ y luego sube. **Queda probado (b).**
+:::cuenta Las cuatro casas
+La pendiente vale $-8$ en $c=4$, 0 en 5 y 8 en 6. La suma baja hasta 5 y después sube.
+:::
 :::nota Funciones convexas
 Una función así se llama convexa. Tiene un solo fondo, aunque puede ser plano.
 :::

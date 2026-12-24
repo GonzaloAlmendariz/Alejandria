@@ -33,6 +33,13 @@ $$\n{1}{\sigma}_{\n{2}{i}}^2$$
 - $n_1,\;n_0$ | **Tamaños de dos grupos,** cuando $x$ vale 1 o 0. | $40$ y $360$
 - $\sigma_1^2,\;\sigma_0^2$ | **La varianza dentro de cada grupo.** | $9$ y $1$
 - $\bar\sigma^2$ | **El promedio de las $\sigma_i^2$.** | $1.8$
+- $p$ | **La parte de los casos que está en el grupo 1,** $n_1/n$. | $0.10$
+- $s_1^2,\;s_0^2$ | **La varianza de cada grupo en tu muestra.** |
+
+### Símbolos de fichas anteriores
+- $\varepsilon_i$ | **El error del caso $i$:** lo que el modelo no explica. |
+- $b$ | **La pendiente calculada** con tus datos. Estima $\beta$. |
+- $x_i,\;n$ | **El valor de $x$ en cada caso y cuántos casos hay.** | $n=400$
 
 ## Definición y supuestos
 1. $E(\varepsilon_i)=0$ para cada caso, con las $x$ dadas.
@@ -83,10 +90,16 @@ porque $\sum u_i=0$ y $\sum u_ix_i=\sum u_i^2$.
 :::usa recta
 La fórmula de $b$.
 :::
+:::cuenta Tres casos
+Con $u=-1,0,1$ y errores 1, $-2$ y 3, la pendiente sale $\tfrac{-1+0+3}2=1$ por encima de $\beta$.
+:::
 ### 2. Varianza de la suma
 Los $\varepsilon_i$ no se correlacionan. La varianza de una suma con pesos fijos es la suma de pesos al cuadrado por varianzas. **Queda probado (a).**
 :::usa varianzas
 Constantes al cuadrado, y sin covarianzas.
+:::
+:::cuenta Tres casos
+Si sus desviaciones son 1, 1 y 3, la varianza de $b$ es $\dfrac{1\cdot1+0\cdot1+1\cdot9}{2^2}=2.5$.
 :::
 :::nota Casos con más influencia
 $u_i^2$ es grande en los extremos de $x$. Si los más dispersos están ahí, el error común subestima. Si están en el centro, sobrestima.
@@ -103,6 +116,9 @@ $$\sum u_i^2=\n{1}{n_1\frac{n_0^2}{n^2}}+\n{2}{n_0\frac{n_1^2}{n^2}}=\n{3}{\frac
 
 $$\sum u_i^2\sigma_i^2=\frac{n_1n_0^2\sigma_1^2+n_0n_1^2\sigma_0^2}{n^2}$$
 Divide lo segundo entre el cuadrado de lo primero: $\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_0^2}{n_0}$.
+:::cuenta 40 y 360
+$\sum u_i^2=40\cdot0.9^2+360\cdot0.1^2=32.4+3.6=36$. Es lo mismo que $40\cdot360/400$.
+:::
 ### 4. Tamaños intercambiados
 La fórmula común usa la varianza promedio, $\bar\sigma^2=\tfrac{n_1\sigma_1^2+n_0\sigma_0^2}n$, por $\tfrac n{n_1n_0}$:
 
@@ -118,6 +134,9 @@ Verdadera: $\tfrac9{40}+\tfrac1{360}=0.228$, error 0.48. Común: $\tfrac9{360}+\
 :::
 ### 5. Error robusto con dos grupos
 Los residuos son $Y_i$ menos el promedio de su grupo, y sus cuadrados suman $(n_g-1)s_g^2$ en cada uno. Repite el paso 3 con esas sumas en lugar de $n_g\sigma_g^2$. **Queda probado (c).**
+:::cuenta 40 casos
+Con $s_1=3$, el robusto usa $\tfrac{39\cdot9}{40^2}=0.219$. Sin el factor sería $\tfrac9{40}=0.225$.
+:::
 :::nota Corrección para muestras chicas
 El factor $\tfrac{n_g-1}{n_g}$ hace que el robusto subestime un poco. Las versiones HC1, HC2 y HC3 lo corrigen. Con dos grupos, HC2 da exactamente $s_1^2/n_1+s_0^2/n_0$.
 :::

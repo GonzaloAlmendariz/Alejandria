@@ -35,6 +35,9 @@ $$\n{1}{X}=\n{2}{T}+\n{3}{E}$$
 - $X,\;X'$ | **Dos mediciones de lo mismo,** con ruidos distintos. |
 - $k$ | **Cuántas preguntas** promedias. | $4$
 - $\alpha$ | **Alfa de Cronbach,** calculada con las respuestas. | $0.73$
+- $X,\;Y$ | **Dos variables medidas,** cada una con su ruido. | dos índices
+- $T_x,\;T_y$ | **Sus valores verdaderos.** |
+- $r_x,\;r_y$ | **La fiabilidad de cada una.** |
 
 ## Definición y supuestos
 **Modelo clásico de medición.** $X=T+E$, donde:
@@ -81,6 +84,9 @@ Queda $V(T)$. Divide entre $V(X)$, que es la varianza de las dos. **Queda probad
 :::usa covarianza
 La covarianza se reparte entre los sumandos.
 :::
+:::cuenta Varianzas de 6 y 4
+Si la parte verdadera tiene varianza 6 y el ruido 4, $V(X)=10$. La covarianza entre las dos mediciones es 6, y la correlación, $6/10=0.60$.
+:::
 :::nota Estimación de la fiabilidad
 $T$ no se ve, pero la correlación entre dos mediciones sí.
 :::
@@ -108,6 +114,9 @@ $$r_k=\frac{\n{1}{r}}{r+\n{2}{\frac{1-r}k}}=\n{3}{\frac{kr}{1+(k-1)r}}$$
 **Queda probado (c).**
 :::usa error-estandar
 Promediar $k$ ruidos independientes divide la varianza entre $k$.
+:::
+:::cuenta De una pregunta a dos
+Con $r=0.40$ y $k=2$: $\dfrac{2\cdot0.40}{1+1\cdot0.40}=\dfrac{0.8}{1.4}=0.57$.
 :::
 :::nota Relación con el efecto de diseño
 $1+(k-1)r$ es el efecto de diseño. Allá el parecido reducía la información, porque querías gente distinta. Aquí ayuda, porque quieres preguntas que midan lo mismo.

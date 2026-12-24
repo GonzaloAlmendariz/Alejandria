@@ -34,6 +34,11 @@ $$\text{ICC}=\frac{\n{1}{\tau^2}}{\n{2}{\tau^2+\sigma^2}}$$
 - $\bar y_g,\;n_g$ | **El promedio observado y cuántos alumnos.** | $80$ y $5$
 - $\lambda_g$ | **Cuánto se confía en los datos propios.** Entre 0 y 1. | $0.36$
 - $\text{ICC}=\dfrac{\tau^2}{\tau^2+\sigma^2}$ | **La correlación intraclase** en este modelo. | $0.10$
+- $\varepsilon_{ig},\;\bar\varepsilon_g$ | **Lo propio de cada alumno** y su promedio en el aula. |
+- $v,\;q$ | **Dos nombres cortos para la demostración:** $v=\tau^2$ y $q=\sigma^2/n_g$. |
+
+### Símbolos de fichas anteriores
+- $\text{ECM}$ | **Error cuadrático medio:** la varianza más el sesgo al cuadrado. |
 
 ## Definición y supuestos
 :::anota
@@ -85,10 +90,16 @@ $$\text{ECM}=\n{1}{\lambda^2\frac{\sigma^2}{n_g}}+\n{2}{(1-\lambda)^2\tau^2}$$
 :::usa sesgo-varianza
 Al encoger, baja la varianza y aparece un sesgo hacia el centro.
 :::
+:::cuenta Cinco alumnos, mitad y mitad
+Con $\tau^2=1$ y $\sigma^2=9$, el ruido del promedio es $9/5=1.8$. Con $\lambda=0.5$: $0.25\cdot1.8+0.25\cdot1=0.70$.
+:::
 ### 2. Peso óptimo
 Es la misma cuenta de dos fuentes con errores $v=\tau^2$ y $q=\sigma^2/n_g$. Completar el cuadrado da el mínimo en $\lambda=\tfrac v{v+q}$, con valor $\tfrac{vq}{v+q}=\lambda q$. **Quedan probados el primer signo igual de (a) y (b).**
 :::usa combinar
 $(1-\lambda)^2v+\lambda^2q$ es mínimo en $\lambda=v/(v+q)$.
+:::
+:::cuenta El mismo salón
+$\lambda=\tfrac1{1+1.8}=0.357$, y el ECM es $0.357\cdot1.8=0.643$. Con solo el promedio del aula sería 1.8, y con solo el general, 1.
 :::
 ### 3. Expresión con la correlación intraclase
 Divide arriba y abajo entre $\tau^2+\sigma^2$, y usa $\tfrac{\sigma^2}{\tau^2+\sigma^2}=1-\text{ICC}$:
