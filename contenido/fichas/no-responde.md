@@ -15,7 +15,7 @@ apuesta:
   o: [No se puede saber solo con eso, La B, La A]
   x: "Depende de cuánto se diferencian quienes contestan y quienes no. Una tasa alta pone un límite al sesgo, pero no lo mide."
 confunde:
-  - [peso, "El peso del diseño corrige las probabilidades que tú pusiste. Aquí quien decide es la persona."]
+  - [peso, "**\"Si contesta poca gente, basta con entrevistar a más.\"** Es falso si contestar se relaciona con lo que preguntas, porque los nuevos casos traen el mismo sesgo. El peso del diseño corrige las probabilidades que tú pusiste. Aquí quien decide es la persona."]
   - [sesgo-seleccion, "Es el mismo mecanismo: quién queda en tu tabla no es casualidad."]
 ---
 ## Notación
@@ -76,6 +76,8 @@ $$\text{sesgo}=\n{1}{\sum_hW_h}\,\frac{\n{2}{\operatorname{Cov}_h(\varphi,y)}}{\
 :::
 
 ## Demostración
+**El plan.** Cada persona contesta con su propia probabilidad, y eso está mezclado con su respuesta. El promedio de ese producto se separa en dos: el producto de los promedios y una covarianza. La covarianza es el sesgo. (b) es el caso de quienes contestan siempre o nunca, y (c) repite la cuenta dentro de cada celda.
+
 ### 1. División entre $N$
 :::anota
 $$\bar y_\varphi=\frac{\n{1}{\frac1N}\sum\varphi_iy_i}{\frac1N\sum\varphi_i}=\frac{\frac1N\sum\varphi_iy_i}{\n{2}{\bar\varphi}}$$
@@ -160,6 +162,9 @@ Esa es la diferencia entre los dos grupos. Falta multiplicarla por la parte que 
 :::
 :::si 14
 Usaste el 70 %. Va la parte que falta.
+:::
+:::pista
+El sesgo depende de cuánta gente falta y de qué tan distinta es.
 :::
 :::pista
 $(1-0.7)\cdot(40-20)$.
@@ -269,3 +274,10 @@ base <- dplyr::filter(base, contesto == 1)
 1. Por qué duplicar la muestra no reduce el sesgo.
 1. Qué dos cosas debe explicar una buena celda de ajuste.
 1. Qué parte del ajuste es un supuesto que no puedes comprobar.
+:::modelo Por qué duplicar la muestra no arregla nada.
+El sesgo depende de quién contesta y de cuánto se diferencia de quien no contesta. Con más encuestas llegan más personas del mismo tipo. Si el resultado apunta a 45 % y el real es 42 %, con el doble de gente sigue apuntando a 45 %, con un margen más angosto.
+- El sesgo no tiene $n$ en su fórmula.
+- Más encuestas traen más de quienes sí contestan.
+- El margen se achica alrededor del valor equivocado.
+falta | Decir que mejora un poco. Mejora el azar, no el sesgo.
+:::

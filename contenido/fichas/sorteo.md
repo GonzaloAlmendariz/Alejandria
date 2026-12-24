@@ -16,8 +16,8 @@ apuesta:
   o: [Nada raro. Puede pasar en un sorteo correcto, El sorteo falló y hay que repetirlo, El resultado ya no sirve]
   x: "El sorteo no garantiza grupos iguales. Garantiza que ninguna diferencia previa favorezca siempre a un lado. Repetirlo hasta obtener el resultado que prefieres anula esa garantía, salvo que lo planifiques y lo tomes en cuenta."
 confunde:
+  - [error-estandar, "**\"Un buen sorteo deja los dos grupos iguales.\"** Es falso. Los deja iguales en promedio, contando todos los sorteos posibles. Uno solo puede salir desparejo, y el error estándar mide cuánto afecta eso. Es la misma teoría, con la resta de dos promedios."]
   - [dos-sorteos, "Este sorteo decide quién recibe el programa. El otro decide a quién encuestas. Sirven para cosas distintas."]
-  - [error-estandar, "Es la misma teoría: una parte de la población, sacada al azar. Ahora se restan dos promedios."]
 ---
 ## Notación
 El numerito de abajo dice de qué grupo hablas:
@@ -67,6 +67,8 @@ $$E\Bigl[\n{1}{\frac{s_1^2}{n_1}+\frac{s_0^2}{n_0}}\Bigr]=V(\hat\tau)+\n{2}{\fra
 :::
 
 ## Demostración
+**El plan.** Los dos promedios salen del mismo sorteo: quien cae en un grupo falta en el otro. No son independientes, y sus varianzas no se pueden sumar sin más. Por eso la resta se escribe como un solo promedio, el de una muestra simple, y se usa la varianza del capítulo 1. Queda un término que no se puede ver, y el paso 5 dice qué pasa al dejarlo fuera.
+
 ### 1. Dos muestras de una población
 El grupo con programa es una muestra aleatoria simple de los $Y_i(1)$. El de control lo es de los $Y_i(0)$. Por el capítulo 1, cada promedio es insesgado:
 :::anota
@@ -171,13 +173,13 @@ Con programa: 100 personas y varianza 25. Sin él: 400 personas y varianza 36. �
 :::respuesta 0.583
 Correcto: √(0.25 + 0.09).
 :::
-:::si 0.34
+:::si 0.34 sin-raiz
 Falta la raíz.
 :::
-:::si 0.8
+:::si 0.8 resta
 Sumaste los dos errores estándar. Lo que se suma son las varianzas.
 :::
-:::si 0.4
+:::si 0.4 resta
 Restaste las varianzas. Al restar dos promedios la incertidumbre se acumula.
 :::
 :::pista

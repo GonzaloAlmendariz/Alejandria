@@ -10,8 +10,8 @@ apuesta:
   o: [Que los de mejores notas son peores en deporte, Que no hay relación, Que los de mejores notas son mejores en deporte]
   x: "Quien entró con malas notas entró por el deporte. Mirar solo a los admitidos es controlar un efecto común, y eso fabrica una relación."
 confunde:
+  - [malos, "**\"Conviene controlar todo lo que se relaciona con las dos variables.\"** Es falso. Conviene con las causas comunes. Con un paso intermedio se borra parte del efecto, y con un efecto común se crea una relación. La otra ficha lo muestra en una regresión."]
   - [omitida, "Esa ficha calcula el sesgo de una regresión que deja fuera una causa común."]
-  - [malos, "Esa ficha muestra en una regresión lo que pasa al agregar un mediador o un efecto común."]
 ---
 ## Notación
 Una flecha se lee "influye en". Los diagramas usan tres letras:
@@ -62,6 +62,8 @@ $$\operatorname{Cov}\bigl(\n{1}{T-\tfrac12X},\,Y-\tfrac12X\bigr)=\n{2}{-\frac{\s
 :::
 
 ## Demostración
+**El plan.** Un diagrama no se puede calcular, así que cada flecha se escribe como un coeficiente. Con esas ecuaciones se ve cómo se mueven juntas $T$ e $Y$ sin controlar $X$ y con $X$ controlada. Son tres casos, y en cada uno controlar hace algo distinto: quita un sesgo, borra parte del efecto o crea una relación.
+
 ### 1. Demostración para la causa común
 La covarianza se reparte, y $T$ no tiene relación con $V$:
 :::anota

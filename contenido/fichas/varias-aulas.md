@@ -17,7 +17,7 @@ apuesta:
   o: [Hacia arriba, Hacia abajo, "Queda bien, porque las aulas se sortearon"]
   x: "Las aulas se sortearon por igual, los alumnos no. Quien lleva seis cursos tiene seis maneras de aparecer."
 confunde:
-  - [dos-etapas, "Allí cada alumno está en una sola aula."]
+  - [dos-etapas, "**\"Si las aulas se sortearon por igual, los alumnos también.\"** Es falso si unos llevan más cursos que otros. Quien está en seis aulas tiene más opciones de salir que quien está en una. En la otra ficha, cada alumno está en una sola aula."]
   - [referidos, "Es la misma corrección, con contactos en vez de cursos."]
 ---
 ## Notación
@@ -66,6 +66,8 @@ $$\frac{\sum_i\n{1}{L_i}y_i}{\sum_iL_i}=\n{2}{\bar y_{\mathcal U}}+\n{3}{\frac{\
 :::
 
 ## Demostración
+**El plan.** Un alumno puede entrar por varias aulas, y calcular su probabilidad es difícil. En vez de eso, su dato se reparte en partes iguales entre sus aulas. Así, al sumar todas las aulas cada alumno cuenta una vez, y basta usar Horvitz-Thompson con las aulas. (b) muestra qué pasa si no se reparte.
+
 ### 1. Suma por aulas y suma por personas
 Suma $z_g$ sobre **todas** las aulas del marco. La persona $i$ aparece en $L_i$ de ellas, y en cada una aporta $y_i/L_i$. En total aporta $y_i$:
 :::anota
@@ -159,6 +161,9 @@ Eso sería con el mismo número de cursos para todos.
 Pesaste al revés: aparece más quien lleva más cursos.
 :::
 :::pista
+Quien lleva más cursos aparece más veces. Pesa a cada grupo por esas veces.
+:::
+:::pista
 $\dfrac{2\cdot30+6\cdot10}{2+6}$.
 :::
 :::solución
@@ -172,7 +177,7 @@ $$\frac{\n{1}{2\cdot30}+\n{2}{6\cdot10}}{\n{3}{2+6}}=15$$
 ### Alumno en dos aulas sorteadas
 Un alumno está en dos de las aulas sorteadas y contesta el mismo cuestionario en la primera. En la segunda ya no lo llena. ¿Qué haces?
 :::opciones
-- Lo cuentas en las dos, copiando sus respuestas :: Correcto. La demostración necesita que aporte en cada aula sorteada donde está.
+- Lo cuentas en las dos :: Correcto. La demostración necesita que aporte en cada aula sorteada donde está.
 - Lo cuentas una vez y nada más :: El estimador se queda corto: faltaría su aporte en la segunda aula.
 - Lo borras de las dos :: Pierdes justamente a quienes más cursos llevan.
 :::
@@ -240,3 +245,10 @@ Deville y Lavallée desarrollan el muestreo indirecto. Hay una explicación cort
 1. Por qué el reparto suma exactamente 1 por persona.
 1. Qué le preguntarías a cada alumno para poder ponderar.
 1. Qué problema no resuelve esta corrección.
+:::modelo Por qué el reparto suma exactamente 1 por persona.
+Un alumno con cuatro cursos puede aparecer por cuatro aulas. Si en cada una lleva un cuarto de su peso, las cuatro partes suman uno. Así cuenta como una persona, igual que quien lleva un solo curso. El sorteo de aulas ya se corrige aparte, con el peso del aula.
+- Hay una parte por cada curso.
+- Las partes de una persona suman 1.
+- El peso del aula se multiplica aparte.
+falta | Dividir entre las aulas que salieron sorteadas. Se divide entre todos los cursos que lleva.
+:::

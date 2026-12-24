@@ -11,8 +11,8 @@ formula: |
 figura: filtraciones
 calculadora: filtraciones
 confunde:
+  - [rd, "**\"Si no todos los que pasan el corte entran, el método no sirve.\"** Es falso. Basta con que cruzarlo suba la probabilidad de entrar, y se divide entre ese salto. Si todos cumplen, el salto en participación vale 1 y los dos cálculos coinciden."]
   - [ofrecido, "Es la misma división. Allá la oferta se sortea, y aquí la da el puntaje."]
-  - [rd, "Si todos cumplen, el salto en participación vale 1 y los dos cálculos coinciden."]
 ---
 ## La idea
 En la práctica los cortes casi nunca se cumplen del todo. Hay hogares elegibles que no se inscriben y otros que entran por otra vía. En el corte, la participación no pasa de 0 a 100 %. Pasa, por ejemplo, de 15 a 65 %:

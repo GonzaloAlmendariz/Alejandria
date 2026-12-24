@@ -24,3 +24,24 @@ Se calcula con la base, entre la respuesta de la primera medición y la de la se
 - Si solo una parte de las personas se repite, este cálculo no corresponde. Hace falta la base con las dos mediciones.
 - La pregunta, el modo de entrevista y la población deben ser los mismos. Un cambio en cualquiera de ellos puede parecer un cambio en el resultado.
 - Un cambio entre dos fechas no muestra su causa. Para eso está la guía de evaluación de un programa.
+
+## En R
+La respuesta es 1 para el sí y 0 para el no. En la primera parte, las dos bases están unidas y la columna `ola` dice de cuál viene cada fila.
+```r
+library(survey)
+# Con otras personas. Cada ola lleva sus propias manzanas y estratos.
+base$manzana <- paste(base$ola, base$manzana)
+base$estrato <- paste(base$ola, base$estrato)
+d <- svydesign(ids = ~manzana, strata = ~estrato, weights = ~peso,
+               nest = TRUE, data = base)
+p <- svyttest(apoya ~ ola, d)
+100 * c(p$estimate, confint(p))          # cambio e intervalo, en puntos
+
+# Con las mismas personas. Una fila por persona y una columna por ola.
+panel$cambio <- panel$apoya_2 - panel$apoya_1
+cor(panel$apoya_1, panel$apoya_2, use = "complete.obs")   # la correlación de la guía
+d <- svydesign(ids = ~manzana, strata = ~estrato, weights = ~peso,
+               nest = TRUE, data = panel)
+e <- svymean(~cambio, d, na.rm = TRUE)
+100 * c(coef(e), confint(e, df = degf(d)))
+```

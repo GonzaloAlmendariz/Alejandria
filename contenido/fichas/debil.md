@@ -11,7 +11,7 @@ formula: |
 figura: debil
 calculadora: debil
 confunde:
-  - [iv, "Allá la duda es si hay otra vía. Aquí, si el instrumento es bastante fuerte."]
+  - [iv, "**\"Un instrumento débil solo agranda el error estándar.\"** Es falso. El resultado también puede acercarse al de la regresión común, con su sesgo, y el intervalo habitual no lo muestra. En la otra ficha la duda es si hay otra vía. Aquí, si el instrumento es bastante fuerte."]
 ---
 ## La idea
 El estimador es un cociente, $\hat\rho/\hat\pi$. Si $\hat\pi$ está cerca de cero, un poco de azar abajo cambia todo:
@@ -60,6 +60,9 @@ Correcto. Más de 10, y lejos de 104.7.
 Ese es el cociente t. Falta elevarlo al cuadrado.
 :::
 :::pista
+Con un solo instrumento, $F$ sale del cociente entre el coeficiente y su error.
+:::
+:::pista
 $(0.12/0.03)^2$.
 :::
 :::solución
@@ -74,7 +77,7 @@ Tienes $F=9$ con 1000 personas. ¿Con cuántas llegarías a $F=36$, si la primer
 :::respuesta 4000
 Correcto. El cociente t crece con la raíz de la muestra, y F, en proporción a ella.
 :::
-:::si 2000
+:::si 2000 raiz-del-tamano
 El cociente t debe duplicarse, y crece con la raíz.
 :::
 :::pista

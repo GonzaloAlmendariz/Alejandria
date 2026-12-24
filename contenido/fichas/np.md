@@ -87,6 +87,9 @@ Correcto. Las falsas alarmas bajan a 1.1 %.
 Esas son las falsas alarmas.
 :::
 :::pista
+El poder se calcula con la segunda explicación, la de 70 %. Suma los resultados que caen en la zona de rechazo.
+:::
+:::pista
 $0.121+0.028$.
 :::
 :::solución

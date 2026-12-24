@@ -14,7 +14,7 @@ apuesta:
   o: ["No, con seis hogares es imposible", "Sí, es el resultado más extremo que hay", "Depende de cuántos soles gasten de más"]
   x: "Hay 20 maneras de repartir seis hogares en dos grupos de tres, y dos de ellas son igual de extremas. Lo más chico que puede salir es 2/20 = 0.10."
 confunde:
-  - [condicional, "El valor p es P(datos | sin efecto). No es P(sin efecto | datos), aunque se lea así muy a menudo."]
+  - [condicional, "**\"Con un p de 0.03, hay 3 % de probabilidad de que el programa no funcione.\"** Es falso. El valor p se calcula suponiendo que no funciona, así que no mide qué tan probable es eso. Dice qué tan seguido saldría, en ese caso, una diferencia como la tuya o mayor."]
   - [lista-valores, "El valor p prueba un solo valor, el cero. El intervalo los prueba todos."]
 ---
 ## Notación
@@ -65,6 +65,8 @@ $$p\ge\frac{{\n{1}{2}}}{\n{2}{\binom{2m}m}}$$
 :::
 
 ## Demostración
+**El plan.** Quieres saber qué tan seguido sale un p chico cuando el programa no hizo nada. En ese caso cada casa habría gastado lo mismo con cualquier reparto, y todos los repartos eran igual de probables. Entonces basta contar cuántos tienen un p chico. (c) cuenta los que nunca faltan: el tuyo y su espejo.
+
 ### 1. Tabla completa bajo $H_0$
 Del capítulo 3: cada casa tiene dos gastos posibles y solo ves uno. $H_0$ dice que los dos son iguales. Entonces el que no viste es igual al que viste, y la tabla queda completa.
 
@@ -163,7 +165,7 @@ $$\frac{\n{1}{1}+560}{\n{2}{1}+10\,000}\approx0.0561$$
 ### Interpretación de un valor p de 0.03
 La diferencia entre dos grupos sale con p = 0.03. ¿Qué puedes afirmar?
 :::opciones
-- Si no hubiera diferencia real, algo así o más extremo saldría 3 de cada 100 veces :: Correcto. Es una frase sobre los datos, suponiendo que no hay diferencia.
+- Si no hubiera diferencia, algo así o más extremo saldría 3 de cada 100 veces :: Correcto. Es una frase sobre los datos, suponiendo que no hay diferencia.
 - Hay 3 % de probabilidad de que no haya diferencia :: Eso es la condicional al revés. Para decirlo necesitas también qué tan creíble era antes.
 - La diferencia es grande :: El valor p mezcla tamaño y cantidad de casos. Con mucha gente, una diferencia minúscula da un p muy chico.
 :::

@@ -22,6 +22,8 @@ const paso = async (que, f) => { try { await f(); console.log(`bien: ${que}`); }
 const problema = (n) => p.locator("#s-problemas .pro > li").nth(n - 1);
 const responde = async (ficha, n, t) => { await va(`/ficha/${ficha}`); await problema(n).locator("input").fill(t); await problema(n).getByRole("button", { name: "Comprobar" }).click(); return problema(n).locator(".dicho b").first().innerText(); };
 const foto = async (l, n) => { if (fotos) await l.screenshot({ path: path.join(fotos, `${n}.png`) }); };
+/** En Estudiar, avanza hasta el paso con ese nombre. */
+const hasta = async (t) => { for (let k = 0; k < 12 && !(await p.locator(".paso-actual").innerText()).endsWith(`: ${t}`); k++) await p.getByRole("button", { name: /^Seguir: / }).click(); assert.match(await p.locator(".paso-actual").innerText(), new RegExp(`: ${t}$`)); };
 const campo = (t) => p.locator(".calc label", { hasText: t }).locator("input").first();
 
 try {
@@ -40,13 +42,34 @@ try {
   await paso("4. una nota sin guardar sigue ahí al cambiar de paso y de ficha", async () => {
     await va("/ficha/error-estandar"); await p.locator(".notas textarea").fill("Nota a medias");
     await p.getByRole("button", { name: "Estudiar", exact: true }).click(); await p.locator(".opciones button").first().click();
-    for (;;) { const x = p.getByRole("button", { name: /^Seguir: / }); if (!(await x.count())) break; await x.click(); }
-    await p.locator(".notas textarea").fill("Explicación a medias"); await p.getByRole("button", { name: "Paso anterior" }).click();
+    await hasta("Explicación propia"); const suya = p.getByRole("textbox", { name: "Explicación propia" });
+    await suya.fill("Explicación a medias"); await p.getByText("Borrador guardado").waitFor(); await p.getByRole("button", { name: "Paso anterior" }).click();
     await p.getByRole("button", { name: /^Seguir: / }).click();
-    assert.equal(await p.locator(".notas textarea").inputValue(), "Explicación a medias");
+    assert.equal(await suya.inputValue(), "Explicación a medias");
     await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.locator("[data-ficha=varianzas]").waitFor();
     await va("/ficha/error-estandar"); assert.equal(await p.locator(".notas textarea").inputValue(), "Nota a medias");
     await p.getByText("Guardar la nota").click(); assert.equal(await p.locator(".notas textarea").inputValue(), "");
+  });
+  await paso("la explicación propia se compara con el modelo y se guarda", async () => {
+    await va("/ficha/error-estandar/estudiar"); await p.getByRole("heading", { name: /Explicación propia$/ }).waitFor(); // Se retoma donde quedó.
+    assert.equal(await p.locator(".explicacion h4", { hasText: "Modelo" }).count(), 0);
+    await p.getByRole("button", { name: "Comparar con el modelo" }).click(); await p.locator(".explicacion h4", { hasText: "Modelo" }).waitFor(); await foto(p.locator(".explicacion"), "modelo");
+    await p.getByRole("button", { name: "Guardar la explicación" }).click(); await p.getByText("Explicación guardada.").waitFor();
+    await espera(() => lineas().some((e) => e.tipo === "nota" && e.clase === "explicacion" && e.texto === "Explicación a medias"), "no llegó a la carpeta");
+  });
+  await paso("Estudiar se retoma en el paso donde quedó y puede empezar de nuevo", async () => {
+    await va("/ficha/agrupados/estudiar"); await p.locator(".opciones button").first().click(); await hasta("Problemas");
+    await espera(() => lineas().some((e) => e.clave === "paso:agrupados" && /^\d\/\d\/problemas$/.test(e.valor)), "no se guardó el paso");
+    await p.evaluate(() => sessionStorage.clear()); await va("/ficha/agrupados"); await p.getByRole("button", { name: "Seguir en Problemas" }).click();
+    await p.getByText("Retomada donde quedó.").waitFor(); await p.getByRole("heading", { name: /: Problemas$/ }).waitFor(); await foto(p.locator("article"), "retomada");
+    await p.getByRole("button", { name: "Empezar de nuevo" }).click(); await p.getByRole("heading", { name: /^Paso 1 de/ }).waitFor();
+    assert.equal(await p.locator(".opciones button[disabled]").count(), 0);
+  });
+  await paso("el cierre cuenta los problemas, lleva al pendiente y muestra un error repetido", async () => {
+    await responde("boot-no", 1, "80"); await responde("ficha-tecnica", 1, "5.33"); // El mismo error, falta la raíz, en dos fichas.
+    await va("/ficha/ficha-tecnica/estudiar"); if (await p.locator(".opciones button:not([disabled])").count()) await p.locator(".opciones button").first().click();
+    await hasta("Cierre"); await p.locator(".cierre").waitFor(); assert.match(await p.locator(".cierre").innerText(), /Problemas resueltos sin ayuda/); await foto(p.locator("article"), "cierre"); await p.getByText(/^Error repetido/).waitFor(); await p.getByRole("button", { name: "Quitar de la lista" }).click(); await p.getByText(/^Error repetido/).waitFor({ state: "detached" });
+    await p.getByRole("button", { name: "Problema pendiente" }).click(); await p.getByRole("heading", { name: /: Problemas$/ }).waitFor();
   });
   await paso("5. un acierto después de abrir y ocultar la solución cuenta como hecho con ayuda", async () => {
     await va("/ficha/fpc"); await problema(1).getByText("Ver la solución").click(); await problema(1).getByText("Ocultar la solución").click();
@@ -77,12 +100,23 @@ try {
     const vistos = new Set(); for (let i = 0; i < 6; i += 1) { await va("/capitulo/1"); vistos.add(await p.locator("#entrada .opciones").innerText()); }
     assert(vistos.size > 1, "seis veces el mismo orden");
   });
-  await paso("11. en el repaso, un problema trae el dato del que depende", async () => {
-    // Densidad 2 ("Con la misma acumulada") es la segunda pregunta de la ficha: sale con una respuesta previa.
+  await paso("11. en el repaso, un problema trae el dato del que depende y no delata su ficha", async () => {
+    // Densidad 2 ("Percentil 81") es el segundo problema de la ficha: sale con una respuesta previa.
     const e = { v: 1, id: "prueba-repaso-1", t: Date.now() - 5 * 86_400_000, aparato: "eq-prueba", tipo: "respuesta", ficha: "densidad", ejercicio: "densidad-p1", bien: true, ayuda: false, clase: "calcular" };
     assert.equal(await p.evaluate(async (x) => (await fetch("/api/avance", { method: "POST", headers: { "X-Alejandria": "1" }, body: JSON.stringify([x]) })).status, e), 200);
-    await va("/repaso"); await p.getByText("Con la misma acumulada").waitFor();
+    await va("/repaso"); await p.locator(".rep-problema .contexto").waitFor(); assert.equal(await p.getByText("Percentil 81", { exact: true }).count(), 0);
     assert.match(await p.locator(".contexto").innerText(), /Datos del problema/); await foto(p.locator("main .ancho").first(), "repaso");
+  });
+  await paso("12. en el repaso, la seguridad comprueba, la respuesta se deshace y el resumen dice cuándo vuelve", async () => {
+    const boton = (n) => p.getByRole("button", { name: n, exact: true }), dichas = () => lineas().filter((e) => e.tipo === "respuesta" && e.ejercicio === "densidad-p2");
+    await boton("Seguro").click(); await p.getByText("Falta un número").waitFor(); assert.equal(dichas().length, 0, "un campo vacío no cuenta como intento");
+    await p.locator(".resp input").fill("99999"); await boton("Seguro").click(); await p.getByText("Incorrecto", { exact: true }).waitFor(); await p.locator(".rep-origen", { hasText: "Percentil 81" }).waitFor();
+    await espera(() => dichas().at(-1)?.seguridad === "seguro", "no guardó la seguridad");
+    await boton("Deshacer la respuesta").click(); await espera(() => lineas().some((e) => e.tipo === "anula" && e.de === dichas()[0].id), "no anuló la respuesta");
+    await p.locator(".resp input").fill("0.9"); await p.keyboard.press("Enter"); await p.getByText("Correcto", { exact: true }).waitFor(); await p.getByText("El plazo era de 2 días").waitFor();
+    await espera(() => dichas().length === 2 && dichas().some((e) => e.bien && e.seguridad === "creo"), "Enter no guardó la respuesta con seguridad media");
+    assert.equal(await p.evaluate(() => document.activeElement.textContent), "Ver el resumen"); await p.keyboard.press("Enter");
+    await p.getByText("Correctas: 1 de 1").waitFor(); await foto(p.locator("main .ancho").first(), "repaso-resumen");
   });
   const apuesta = async (id, t, antes = async () => {}) => { await va(`/laboratorio/${id}`); await p.locator("#mesa .decision").waitFor({ state: "attached" }); await antes(); await p.locator(".cifra input").fill(t); await p.locator("[data-seguridad=seguro]").click(); };
   const revela = async () => { for (let i = 0; i < 6 && !(await p.locator("#despues").count()); i += 1) await p.locator("#mesa .figura > .fila button:visible").last().click(); await p.locator("#despues").waitFor(); };
@@ -120,6 +154,19 @@ try {
     await busca("machine learning"); await p.getByText("Ninguna ficha coincide con toda la búsqueda").waitFor(); await foto(p.locator(".buscador"), "busca-cercanos"); await p.keyboard.press("Escape");
     await espera(() => lineas().some((e) => e.clave === "sin-abrir:machine learning" && e.valor === "1"), "no se anotó");
     await busca("varianza"); await p.keyboard.press("Escape"); await p.waitForTimeout(400); assert(!lineas().some((e) => e.clave === "sin-abrir:varianza"), "se anotó el nombre de una ficha");
+  });
+  await paso("buscador: calcula, pregunta lo que falta y lleva los números a la ficha", async () => {
+    const escribe = async (q) => { await p.locator(".buscador input").first().fill(q); await p.waitForTimeout(700); };
+    await va("/"); await p.keyboard.press("Control+k"); await escribe("margen con 1200"); await p.getByText("Falta indicar a qué dato corresponde 1200").waitFor(); assert.equal(await p.locator(".calculada .dato").count(), 0);
+    await escribe("deff 1200 20 0.10"); assert.equal(await p.locator(".calculada .dato").innerText(), "2.90"); await foto(p.locator(".buscador"), "busca-cuenta");
+    await p.locator(".calculada input").nth(1).fill("10"); assert.equal(await p.locator(".calculada .dato").innerText(), "1.90"); await p.getByRole("button", { name: "Abrir la ficha con estos datos" }).click();
+    await p.waitForURL(/ficha\/deff/); await p.locator("main .calc").waitFor(); assert.deepEqual(await p.locator("main .calc input").evaluateAll((l) => l.map((x) => x.value)), ["1200", "10", "0.10"]);
+    await p.keyboard.press("Control+k"); await escribe("deff 600 5 0.2"); await p.keyboard.press("Enter"); await espera(async () => (await p.locator("main .calc input").first().inputValue()) === "600", "la ficha abierta no cambió");
+  });
+  await paso("buscador: al cerrarlo, el foco vuelve al campo de la Portada", async () => {
+    await va("/"); await p.locator("button.campo").first().click(); await p.locator(".buscador input").first().waitFor(); await p.keyboard.press("Escape"); await espera(() => p.evaluate(() => document.activeElement?.matches("button.campo")), "el foco se perdió");
+    const c = await p.locator("button.campo").first().boundingBox(), alto = await p.evaluate(() => innerHeight);
+    if (c.y + 420 <= alto) { await p.locator("button.campo").first().click(); await p.waitForTimeout(300); const d = await p.locator(".buscador").boundingBox(); assert(Math.abs(d.y - c.y) < 3 && Math.abs(d.x - c.x) < 3 && Math.abs(d.width - c.width) < 3, JSON.stringify([c, d])); await p.keyboard.press("Escape"); }
   });
   await paso("laboratorio: un diseño fuera del presupuesto no se simula", async () => {
     await apuesta("encargo", "1.5"); await revela(); const r = p.locator("#mesa .decision input"); await r.nth(0).fill(String(await r.nth(0).getAttribute("max"))); await r.nth(1).fill(String(await r.nth(1).getAttribute("max")));

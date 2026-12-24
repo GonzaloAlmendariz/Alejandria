@@ -18,7 +18,7 @@ apuesta:
   o: [Baja a menos de la mitad, Baja justo a la mitad, Baja a un cuarto]
   x: "Va de 0.85 a 0.34. El cuádruple de encuestas ya lo reduce a la mitad y, además, entrevistaste a casi la mitad de la ciudad, así que queda menos al azar. En una ciudad enorme bajaría justo a la mitad."
 confunde:
-  - [varianzas, "La desviación estándar mide cuánto se diferencian los hogares entre sí. El error estándar mide cuánto se diferencian los promedios de distintas muestras."]
+  - [varianzas, "**\"Con un error estándar de 0.85, los hogares se diferencian en unos 0.85 soles.\"** Es falso. Eso lo mide la desviación estándar, que en La Ciudad es de 9.02. El error estándar mide cuánto se diferencian los promedios de distintas muestras."]
   - [cuanta-gente, "El margen de error es unas dos veces el error estándar, con 95 % de confianza."]
 ---
 ## Notación
@@ -123,7 +123,9 @@ Que $\widehat V$ sea insesgado no hace insesgada a su raíz. El SE queda un poco
 :::
 
 ## Demostración
-La demostración escribe $\bar y$ con las indicadoras. Así toda la dificultad pasa a unas variables que solo valen 0 o 1. Al lado de cada paso está la regla que usa, la ficha que la explica y la misma cuenta con las cuatro casas.
+**El plan.** El promedio cambia de una muestra a otra porque cambia quién entra. Por eso $\bar y$ se escribe con las indicadoras: la dificultad pasa a unas variables que solo valen 0 o 1, y los gastos quedan fijos. Se calculan la esperanza, la varianza y la covarianza de esas variables, y con ellas las de $\bar y$.
+
+Al lado de cada paso está la regla que usa, la ficha que la explica y la misma cuenta con las cuatro casas.
 
 ### 1. Media con indicadoras
 :::anota
@@ -482,11 +484,11 @@ Cinco hogares tienen 1, 3, 3, 5 y 8 personas. Vas a sortear dos. Calcula $S^2$ y
 Sí, 2.1. Ahora haz las diez muestras.
 :::
 
-:::si 3.5
+:::si 3.5 finita
 Te falta la corrección 1 − 2/5.
 :::
 
-:::si 1.68
+:::si 1.68 n-menos-1
 Dividiste entre N al calcular S². Aquí va N − 1.
 :::
 
@@ -498,7 +500,7 @@ Falta la corrección, y S² se divide entre N − 1.
 Eso es S². Falta pasar a la varianza de la media.
 :::
 
-:::si 1.45
+:::si 1.45 sin-raiz
 Esa es la raíz. Se pedía la varianza.
 :::
 
@@ -529,11 +531,11 @@ En un distrito de 800 viviendas sorteas 50. El alquiler promedio, en cientos de 
 Sí, 1.84, en cientos de soles.
 :::
 
-:::si 1.9
+:::si 1.9 finita
 Olvidaste la corrección. En este distrito cambia poco, pero cambia.
 :::
 
-:::si 3.375
+:::si 3.375 sin-raiz
 Esa es la varianza estimada. Falta la raíz.
 :::
 
@@ -683,3 +685,10 @@ Si algo del paso 2 o del 5 no te salió, pasa antes por @lohr(A.1) y @lohr(A.2).
 1. De dónde sale el factor $1-n/N$ y cuándo se puede olvidar.
 1. Por qué $s^2$ divide entre $n-1$.
 1. La diferencia entre $V(\bar y)$, $\widehat V(\bar y)$ y $\operatorname{SE}(\bar y)$.
+:::modelo De dónde sale el factor $1 - n/N$ y cuándo se puede olvidar.
+Sale de sumar las covarianzas negativas entre las casas sorteadas. Si se entrevista a todas, $n = N$, el factor vale cero y no queda error de muestreo. Si la muestra es una parte pequeña de la población, casi no cambia nada: con el 5 %, el error estándar baja 2.5 %.
+- Viene de sortear sin reemplazo.
+- Con $n = N$ vale cero.
+- Importa la parte entrevistada, no el tamaño de la población.
+falta | Aplicarlo a un registro completo que se usa para hablar de otros años o de otros lugares.
+:::

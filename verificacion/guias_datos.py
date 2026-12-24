@@ -210,5 +210,22 @@ for titulo, camino in CAMINOS.items():
         caso("funciono", [], **{**resto, **camino})
         CASOS["funciono"][-1]["titulo"] = titulo
 
+
+# Revisión de la base: se arma la lista de casos y se cuentan los que quedan.
+for datos in (dict(), dict(repetidas=0, fuera=0, incompletas=0, recibidas=1000), dict(recibidas="1,250", plan=1200, fuera=1)):
+    n, a, b, c, plan = (int(str(datos.get(k, v)).replace(",", "")) for k, v in dict(recibidas=1024, repetidas=12, fuera=8, incompletas=14, plan=1000).items())
+    base = ["repetido"] * a + ["fuera"] * b + ["incompleto"] * c + ["bien"] * (n - a - b - c)
+    quedan, quita = base.count("bien"), sum(x != "bien" for x in base)
+    caso("revisar-base", [quedan, f"{quita} ({limpio(100 * quita / n)} %)", f"{limpio(100 * quedan / plan)} %"], [f"tiene {quedan} casos", "No se excluyó" if quita == 0 else f"{b} por no pertenecer"], avisos=int(quedan < plan), **datos)
+assert CASOS["revisar-base"][0]["cifras"][0] == 990
+
+# Muestra sin selección aleatoria: se prueban todas las opiniones posibles del resto, de décima en décima.
+for datos in (dict(), dict(p=8, cubre=30, dif=25), dict(p=70, cubre="85", dif=10)):
+    p, cubre, dif = (float(datos.get(k, v)) for k, v in dict(p=55, cubre=60, dif=20).items())
+    valores = [cubre / 100 * p + (1 - cubre / 100) * r / 10 for r in range(1001) if abs(r / 10 - p) <= dif + 1e-9]
+    lo, hi = min(valores), max(valores)
+    caso("sin-sorteo", [f"{limpio(lo)} a {limpio(hi)}", limpio(max(p - lo, hi - p))], ["no lleva margen de error", f"entre {limpio(lo)} % y {limpio(hi)} %"], avisos=int(lo < 50 < hi), **datos)
+assert CASOS["sin-sorteo"][0]["cifras"][0] == "47.0 a 63.0"
+
 if __name__ == "__main__":
     print(json.dumps(CASOS, ensure_ascii=False))

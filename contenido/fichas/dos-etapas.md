@@ -16,7 +16,7 @@ apuesta:
   o: ["Sí", "No, el sorteo según tamaño ya equilibra todo", "Solo si alguien no respondió"]
   x: "El aula grande sale más seguido y además trae más alumnos: cuenta dos veces. Se cancela solo si eliges el mismo número en cada aula."
 confunde:
-  - [conglomerados, "Allí encuestas a todos los del grupo. Aquí haces un segundo sorteo adentro."]
+  - [conglomerados, "**\"Si las aulas se sortean según su tamaño, ya no hacen falta pesos.\"** Es falso si encuestas a todos los de cada aula. Los pesos se igualan cuando eliges el mismo número en cada una. En la otra ficha encuestas a todos los del grupo. Aquí haces un segundo sorteo adentro."]
   - [horvitz, "El sorteo según tamaño es un caso de probabilidades desiguales."]
 ---
 ## Notación
@@ -73,6 +73,8 @@ $$V(\bar y)=\n{1}{\frac1c}\Bigl[\n{2}{V_1}+\n{3}{V_2}\Bigr]$$
 $V_1=\sum_gp_g(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2$ viene de qué grupos salen, y $V_2=\sum_gp_g\bigl(1-\tfrac b{M_g}\bigr)\tfrac{S_g^2}b$, de qué personas.
 
 ## Demostración
+**El plan.** Un grupo grande sale más seguido, pero cada uno de sus miembros tiene menos opciones adentro. Al multiplicar las dos probabilidades el tamaño se cancela, y eso da (a). Para lo demás se mira una sola extracción y se separa qué grupo salió de a quién se eligió. Al final se promedian las $c$ extracciones.
+
 ### 1. Cancelación del tamaño
 En $c$ extracciones, el número esperado de veces que sale el grupo es $cM_g/M$. Si sale, cada persona entra con $b/M_g$. Al multiplicar, $M_g$ se cancela:
 :::anota
@@ -141,6 +143,9 @@ Esa es con una sola aula.
 Esa es la de salir dentro de su aula, 5/20. Falta la probabilidad del aula.
 :::
 :::pista
+Tienen que pasar dos cosas: que salga su aula y, dentro de ella, que salga el alumno.
+:::
+:::pista
 $2\cdot\tfrac{20}{100}\cdot\tfrac5{20}$.
 :::
 :::solución
@@ -194,6 +199,9 @@ Eso es lo que sale si duplicas los alumnos por aula, con aulas grandes: solo baj
 :::
 :::si 10
 Ese es el valor con 10 aulas.
+:::
+:::pista
+Las dos partes de la varianza se dividen entre el número de aulas.
 :::
 :::pista
 $(40+60)/20$.
@@ -253,3 +261,10 @@ d <- svydesign(ids = ~aula, strata = ~facultad, weights = ~peso,
 1. Qué pasa si sorteas según tamaño y encuestas a todos.
 1. Las dos fuentes de error, y cuál no baja con más alumnos por aula.
 1. Qué haces si el registro de matrícula estaba desactualizado.
+:::modelo Por qué el tamaño del aula se cancela.
+Un aula grande tiene más probabilidad de salir, en proporción a su tamaño. Pero dentro de ella cada alumno tiene menos probabilidad, porque se elige el mismo número entre más alumnos. Lo que gana en la primera etapa lo pierde en la segunda. En una escuela de 100, con dos aulas y 5 alumnos en cada una: $2 \times \frac{40}{100} \times \frac{5}{40} = 0.10$, y $2 \times \frac{20}{100} \times \frac{5}{20} = 0.10$.
+- La primera etapa favorece al aula grande.
+- La segunda favorece al alumno del aula chica.
+- Se cancela solo si se elige el mismo número en cada aula.
+falta | Creer que también se cancela al encuestar a toda el aula. Ahí el aula grande cuenta dos veces.
+:::

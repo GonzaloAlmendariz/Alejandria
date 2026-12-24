@@ -6,7 +6,7 @@ preguntas: ["Perdí a parte de la gente en la segunda encuesta, ¿qué hago?", "
 respuesta: "Son quienes estaban al inicio y no al final. También se llama desgaste. Importa quiénes se fueron de cada grupo, además de cuántos."
 figura: perdidos
 confunde:
-  - [no-responde, "Allí faltan desde el principio. Aquí entraron al sorteo y se fueron después."]
+  - [no-responde, "**\"Si se pierde la misma cantidad en cada grupo, no hay sesgo.\"** Es falso. De cada lado pudieron irse personas distintas. En la otra ficha faltan desde el principio. Aquí entraron al sorteo y se fueron después."]
 ---
 ## La idea
 Un sorteo forma dos grupos comparables. Si después se va gente, los que quedan pueden ya no serlo. Si del grupo con programa se van los que peor iban, su promedio sube solo, sin que el programa haya hecho nada.

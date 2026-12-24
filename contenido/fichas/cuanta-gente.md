@@ -13,7 +13,7 @@ formula: |
 figura: margen
 calculadora: cuanta-gente
 confunde:
-  - [intervalo, "El margen de error es la mitad del ancho del intervalo."]
+  - [intervalo, "**\"Con el doble de entrevistas, el margen baja a la mitad.\"** Es falso. Baja 29 %. Para la mitad hace falta el cuádruple de entrevistas. El margen de error es la mitad del ancho del intervalo."]
   - [fpc, "La fórmula supone una población enorme. Si es chica, ajusta con la corrección."]
 ---
 ## La idea

@@ -11,7 +11,7 @@ formula: |
   3 abajo | los arranques posibles, que son el tamaño del salto
 figura: sistematico
 confunde:
-  - [conglomerados, "Visto de cerca, es sortear un solo conglomerado: el de las casas que comparten arranque."]
+  - [conglomerados, "**\"Tomar uno de cada diez es lo mismo que una muestra aleatoria simple.\"** Es falso. Solo hay diez muestras posibles, y dos vecinos de la lista nunca salen juntos. Visto de cerca, es sortear un solo conglomerado: el de las casas que comparten arranque."]
   - [estratos, "Si la lista está ordenada, el salto toma gente de cada tramo, casi como si fueran estratos."]
 ---
 ## La idea
@@ -51,7 +51,7 @@ Una lista tiene seis casas que gastan, en orden, 3, 5, 10, 5, 7, 12. Tomas una d
 :::respuesta 2.944 0.02
 Correcto.
 :::
-:::si 8.667
+:::si 8.667 sin-raiz
 Esa es la varianza. Falta la raíz.
 :::
 :::si 3.606

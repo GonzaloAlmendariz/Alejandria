@@ -18,7 +18,7 @@ apuesta:
   o: [A unas 410, "A unas 1080", "A casi 1200"]
   x: "El parecido es chico, pero se repite con las 19 personas que acompañan a cada una: $1+19\\cdot0.10=2.9$, y $1200/2.9\\approx414$."
 confunde:
-  - [icc, "La ICC es una propiedad de la población. El efecto de diseño también depende de cuántos entrevistas en cada grupo."]
+  - [icc, "**\"La precisión se recupera entrevistando a más gente en cada punto.\"** Es falso. Con 60 puntos y una correlación de 0.10, la muestra efectiva no pasa de 600, por más que alargues cada punto. La ICC es de la población. El efecto de diseño también depende de cuántos entrevistas en cada grupo."]
   - [desiguales, "Es solo la parte que viene de los pesos."]
 ---
 ## Notación
@@ -77,6 +77,8 @@ $$\n{1}{n_{\text{ef}}}=\frac{cb}{1+(b-1)\rho}<\n{2}{\frac c\rho}$$
 La desigualdad vale si $0<\rho<1$. Por más que alargues cada punto, no pasas de $c/\rho$.
 
 ## Demostración
+**El plan.** Se comparan dos varianzas con la misma cantidad de entrevistas: la de las manzanas y la de la muestra simple. Al dividirlas casi todo se cancela y queda la variación entre manzanas, que ya se sabe escribir con $\rho$. (b) cuenta las parejas de vecinos, y (c) alarga cada punto para ver hasta dónde se llega.
+
 ### 1. Las dos varianzas con manzanas completas
 Con $c$ manzanas de $C$, la fracción que visitas es la misma que con $cB$ hogares de $CB$: $f=c/C$. Entonces
 :::anota
@@ -165,7 +167,7 @@ Correcto: 1 + 9 × 0.20.
 :::si 3
 Contaste a los 10. Cada persona se parece a los otros 9, no a sí misma.
 :::
-:::si 2
+:::si 2 vecinos
 Eso es $10\cdot0.20$. Son 9 compañeros, y falta sumar el 1 de la propia varianza.
 :::
 :::pista
@@ -204,7 +206,7 @@ En rendimiento escolar, la ICC es 0.40. Encuestas a 50 colegios. ¿Cuántos alum
 :::respuesta 7.58 0.3
 Correcto: 500 encuestas más para ganar menos de 8.
 :::
-:::si 500
+:::si 500 vecinos
 Esas son las encuestas nuevas. Falta calcular a cuántas equivalen.
 :::
 :::pista
@@ -277,3 +279,10 @@ c(deff = deff(r), deft = sqrt(deff(r)))
 1. Por qué va $b-1$ y no $b$.
 1. Qué hay que hacer con el EDIS antes de usarlo.
 1. Por qué hacer más entrevistas por punto tiene un límite.
+:::modelo Por qué va $b - 1$ y no $b$.
+Cada persona se parece a las otras de su punto, no a sí misma. Si hay $b$ personas en el punto, las otras son $b - 1$. El 1 del comienzo es la propia persona. Con 20 por punto y correlación de 0.10, el efecto es $1 + 19 \times 0.10 = 2.9$.
+- El 1 es la varianza propia.
+- Cada compañero agrega una covarianza.
+- Los compañeros son $b - 1$.
+falta | Olvidar que con una sola persona por punto el efecto es 1: no hay compañeros.
+:::

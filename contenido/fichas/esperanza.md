@@ -16,7 +16,7 @@ apuesta:
   o: [El promedio verdadero exacto, Algo cercano al verdadero, Depende de cuánto gaste cada casa]
   x: "Sale exacto, gasten lo que gasten las casas. Una muestra suelta puede fallar, pero las fallas hacia arriba y hacia abajo se compensan."
 confunde:
-  - [varianzas, "La esperanza dice dónde está el centro de los resultados. La varianza, cuánto se separan de él."]
+  - [varianzas, "**\"Insesgado quiere decir que el resultado está cerca del real.\"** Es falso. Los resultados de todas las muestras posibles promedian el valor real, y uno solo puede quedar lejos. Cuánto se alejan lo dice la varianza."]
   - [limite-central, "Insesgado habla de todas las muestras posibles del mismo tamaño. Los grandes números hablan de una sola muestra que crece."]
 ---
 ## Notación
@@ -85,7 +85,8 @@ $$\n{1}{E(\bar y)}=\n{2}{\bar y_{\mathcal U}}$$
 :::
 
 ## Demostración
-La idea es volver al sorteo. Cada muestra posible $\mathcal S$ tiene una probabilidad $P(\mathcal S)$, y una vez que sale, $X$ e $Y$ toman valores concretos, $X(\mathcal S)$ e $Y(\mathcal S)$.
+**El plan.** Cuesta calcular la esperanza de una suma sin saber si $X$ e $Y$ se influyen. La salida es volver al sorteo. Cada muestra posible $\mathcal S$ tiene una probabilidad $P(\mathcal S)$, y una vez que sale, $X$ e $Y$ toman valores concretos, $X(\mathcal S)$ e $Y(\mathcal S)$. Al sumar muestra por muestra, las dos partes se separan solas. (c) aplica esa regla al promedio.
+
 ### 1. Suma sobre las muestras
 :::anota
 $$E(X)=\n{1}{\sum_{\mathcal S}}{\n{2}{X(\mathcal S)}}\,\n{3}{P(\mathcal S)}$$
@@ -199,7 +200,7 @@ $3\cdot\tfrac{30}{120}=0.75$. La linealidad no pide independencia.
 ### Error de una muestra y sesgo
 Entrevistas a 100 hogares sorteados y su promedio sale 3 soles por encima del de la ciudad. ¿Qué puedes decir del método?
 :::opciones
-- Nada todavía: el sesgo se mide sobre todas las muestras posibles :: Correcto. Una muestra puede fallar aunque el método sea insesgado.
+- Nada todavía, es una sola muestra :: Correcto. Una muestra puede fallar aunque el método sea insesgado.
 - Está sesgado hacia arriba :: Ese es el error de una muestra. El sesgo es el error promedio de todas.
 - Es insesgado, porque 3 soles es poco :: El tamaño de una falla no dice si el método es insesgado.
 :::
@@ -267,3 +268,10 @@ mean(medias) == mean(y)       # TRUE
 1. Por qué la linealidad no necesita independencia.
 1. Qué diferencia hay entre el error de una muestra y el sesgo de un método.
 1. Qué parte del sorteo usa la demostración de que la media es insesgada.
+:::modelo Por qué la esperanza de una indicadora es una probabilidad.
+Una indicadora solo vale 1 o 0. Vale 1 con probabilidad $p$ y 0 con probabilidad $1 - p$. Su esperanza es $1 \times p + 0 \times (1 - p)$, que es $p$.
+- Solo hay dos valores posibles.
+- Cada valor se multiplica por su probabilidad.
+- El término del cero desaparece.
+falta | Decir que la esperanza es el valor más probable. Con $p = 0.3$, la esperanza es 0.3 y la indicadora nunca vale eso.
+:::

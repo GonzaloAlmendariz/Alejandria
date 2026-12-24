@@ -12,7 +12,7 @@ formula: |
   4 abajo | cuántas manzanas visitas, no cuántos hogares
 figura: conglomerados
 confunde:
-  - [estratos, "En los estratos visitas todos los grupos. Aquí visitas algunos, y lo que cuenta es cuáles te tocan."]
+  - [estratos, "**\"Cien hogares de cuatro manzanas son cien datos independientes.\"** Es falso. Los vecinos se parecen, y lo que más cuenta es qué manzanas tocaron. En los estratos visitas todos los grupos. Aquí, algunos."]
 ---
 ## La idea
 Sorteas $c$ manzanas entre las $C$ que hay y encuestas a los $B$ hogares de cada una. Si todas miden lo mismo, el promedio de tu muestra es el promedio de los promedios de manzana.
@@ -58,10 +58,10 @@ De 60 colegios del mismo tamaño sorteas 6 y encuestas a todos sus alumnos. La v
 :::respuesta 3.674 0.02
 Correcto.
 :::
-:::si 3.873
+:::si 3.873 finita
 Falta la corrección por población finita: visitaste 6 de 60.
 :::
-:::si 13.5
+:::si 13.5 sin-raiz
 Falta la raíz.
 :::
 :::pista

@@ -16,7 +16,7 @@ apuesta:
   o: ["No, pueden ser distintos en lo que no mediste", "Sí, si coinciden en todo lo medido", "Sí, si hay muchas variables"]
   x: "Uno se inscribió y el otro no, teniendo la misma edad y los mismos estudios. Alguna diferencia hubo."
 confunde:
-  - [residuos, "Una regresión con controles busca lo mismo y supone la forma de la relación. Emparejar no la supone."]
+  - [residuos, "**\"Emparejar corrige más sesgo que una regresión con los mismos controles.\"** Es falso en general. Las dos suponen que no falta ninguna variable importante. La regresión supone además la forma de la relación, y emparejar no."]
   - [no-responde, "Es el mismo cálculo que se usa para corregir a quienes no contestan."]
 ---
 ## Notación
@@ -63,6 +63,8 @@ $$\n{1}{E\!\left[\frac{D\,g(X)}{e(X)}\right]}=\n{2}{E[g(X)]}$$
 :::
 
 ## Demostración
+**El plan.** Quienes participaron son distintos de los demás, pero se supone que, a igual $x$, participar no se relaciona con lo que habría pasado. Entonces se compara dentro de cada $x$ y se promedia. (b) llega a lo mismo con pesos, porque dividir entre la probabilidad de participar la cancela. (c) usa esa cancelación con la edad o cualquier dato previo.
+
 ### 1. Efecto con un mismo $x$
 Por (1), $E[Y\mid D=1,x]=E[Y(1)\mid x]$, y lo mismo con 0. La diferencia es el efecto promedio con ese $x$. Promédialo con los pesos de la población, o con los de quienes participaron. **Queda probado (a).**
 :::usa metodos
@@ -133,7 +135,7 @@ En el grupo joven participaron 30 y el efecto es 5. En el mayor, 70 y el efecto 
 :::respuesta 2.2
 Correcto.
 :::
-:::si 3
+:::si 3 sin-pesos
 Ese es el promedio simple de los dos.
 :::
 :::pista
@@ -149,7 +151,7 @@ $$\n{1}{0.3}\cdot5+\n{2}{0.7}\cdot1=2.2$$
 ### Falta de traslape
 Ningún hombre mayor de 60 participó, y tu fórmula les asigna $e=0.001$. ¿Qué haces?
 :::opciones
-- Los saco y digo que el resultado no habla de ellos :: Correcto. No hay traslape.
+- Los saco y aviso que quedan fuera :: Correcto. No hay traslape.
 - Los dejo, el peso los corrige :: No hay ningún participante que pesar por ellos.
 - Uso una regresión, que sí los cubre :: La regresión extrapolaría esa parte de la recta.
 :::
