@@ -9,6 +9,7 @@ import { CUENTAS } from "../src/comun/cuentas";
 import { todo } from "../scripts/contenido.mjs";
 import parecidos from "../contenido/parecidos.json";
 import casos from "../contenido/casos.json";
+import { METODOS } from "../src/guias/programa";
 import type { Capitulo, Ficha } from "../src/tipos";
 
 const raiz = path.resolve(import.meta.dirname, "..");
@@ -92,6 +93,11 @@ it("cada caso para elegir el método tiene un dato que decide, tres métodos y u
     // Un caso no se adelanta a la ficha que enseña su método, salvo la varianza de una diferencia, que se usa antes de demostrarse.
     if (c.ficha !== "var-combinacion") expect(Math.min(...c.caps), c.id).toBeGreaterThanOrEqual(f.cap);
   }
+});
+
+it("un método se llama igual en los casos y en la guía", () => {
+  const nombres = Object.values(METODOS).map(([titulo]) => titulo);
+  for (const ficha of ["rd", "did", "emparejar", "ofrecido"]) expect(nombres).toContain(casos.find((c) => c.ficha === ficha)!.metodo);
 });
 
 describe.each(fichas.map((f) => [f.id, f] as const))("%s", (_, f) => {
