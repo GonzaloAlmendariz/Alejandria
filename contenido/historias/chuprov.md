@@ -4,9 +4,9 @@ anio: 1923
 lugar: Rusia
 capitulos: [17]
 fichas: [lagrange]
-linea: 'Alexander Chuprov trabajó el muestreo estratificado en 1923, once años antes que Neyman.'
+linea: 'Alexander Chuprov llegó al reparto óptimo en 1923, once años antes que Neyman.'
 ---
-Para repartir 90 entrevistas entre dos estratos, conviene hacer más en el que tiene respuestas más desiguales. Neyman publicó la regla en 1934 y lleva su nombre. Pero Alexander Chuprov había trabajado el muestreo estratificado en 1923. No volvió a Rusia después de 1917 y murió en 1926. Los historiadores Stephen Fienberg y Judith Tanur encuentran "curioso" que el artículo de 1934 no lo cite. Por un trabajo anterior, dos colegas ya habían acusado a Neyman de deshonestidad.
+Para repartir 90 entrevistas entre dos estratos, conviene hacer más en el que tiene respuestas más desiguales. Neyman publicó la regla en 1934 y lleva su nombre. Pero Alexander Chuprov ya había llegado a la idea del reparto óptimo en 1923. No volvió a Rusia después de 1917 y murió en 1926. Los historiadores Stephen Fienberg y Judith Tanur encuentran "curioso" que el artículo de 1934 no lo cite. Por un trabajo anterior, dos colegas ya habían acusado a Neyman de deshonestidad.
 
 ## Idea principal
 Los multiplicadores de Lagrange resuelven este tipo de reparto, en el que el total está fijo.

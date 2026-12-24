@@ -62,6 +62,7 @@
 }
 /* Figura en 7 columnas e idea en 5, del mismo alto. Las filas: ubicación, aviso, título, nombres, idea, fórmula, calculadora, fichas vecinas, botones y la franja de abajo. */
 @media screen and (min-width:961px){
+.fic .txt>h1{font-size:min(56px,4.7vw)} /* "Perpendicularidad" entra en su columna en el iPad horizontal */
 .fic:not(.sola){--lado:calc((100vw - 2*var(--borde))*7/12);grid-template-columns:calc(var(--lado) + var(--borde)) minmax(0,1fr) auto;grid-template-rows:repeat(8,auto) 1fr auto}
 [data-ficha] .fic:not(.sola)>.txt{display:contents}
 .fic:not(.sola)>.txt>*{grid-column:2/-1;margin:0 var(--borde) 0 32px}

@@ -3,7 +3,7 @@ en: nonresponse bias
 simbolos: ["φ", NR]
 alias: [no respuesta, falta de respuesta, tasa de respuesta, sesgo por no respuesta, rechazo, ausentes, no contesta, missing at random, MAR, propensión a responder, ajuste por no respuesta, nonresponse]
 preguntas: ["¿Cuándo sesga que la gente no conteste?", "¿Qué tasa de respuesta es aceptable?", "¿Puedo reemplazar a quien no quiso contestar?"]
-respuesta: "Sesga cuando contestar va de la mano con lo que preguntas. Si no hay relación, solo pierdes casos."
+respuesta: "La falta de respuesta sesga cuando contestar está relacionado con lo que preguntas. Si no hay relación, solo pierdes casos."
 formula: |
   $$\text{sesgo}\approx\frac{\n{1}{\operatorname{Cov}(\varphi,y)}}{\n{2}{\bar\varphi}}$$
   1 arriba | si contestar va de la mano con lo que preguntas

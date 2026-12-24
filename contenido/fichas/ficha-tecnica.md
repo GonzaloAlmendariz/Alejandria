@@ -67,7 +67,7 @@ Son 10 por manzana. El efecto de diseño es $1+9\cdot0.08$.
 :::
 :::solución
 :::anota
-$$\text{deff}=1+\n{1}{9}\cdot0.08=1.72\qquad3.1\cdot\n{2}{\sqrt{1.72}}\approx4.06$$
+$$\text{deff}=1+\n{1}{9}\cdot0.08=1.72\qquad3.099\cdot\n{2}{\sqrt{1.72}}\approx4.06$$
 1 arriba | los otros nueve de su manzana
 2 abajo | el margen va con la raíz
 :::

@@ -47,9 +47,9 @@ export function ponLugar() {
   return quita;
 }
 
-/** Como useState, pero al volver atrás a esta pantalla sigue como la dejaste. */
-export function useRecuerdo<T>(nombre: string, inicial: T) {
-  const [k] = useState(aqui), [v, pon] = useState(() => (nombre in de(k) ? (de(k)[nombre] as T) : inicial));
+/** Como useState, pero al volver atrás a esta pantalla sigue como la dejaste. Con `siempre`, también al llegar por otro camino, mientras la app no se cierre. */
+export function useRecuerdo<T>(nombre: string, inicial: T, siempre = false) {
+  const [k] = useState(siempre ? "siempre" : aqui), [v, pon] = useState(() => (nombre in de(k) ? (de(k)[nombre] as T) : inicial));
   return [v, (x: T) => { de(k)[nombre] = x; pon(x); }] as const;
 }
 

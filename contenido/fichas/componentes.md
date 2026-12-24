@@ -115,7 +115,7 @@ $$S=\begin{pmatrix}1&\n{1}{0.6}&0.3\\0.6&1&0.3\\0.3&\n{2}{0.3}&\n{3}{1}\end{pmat
 
 El puntaje del hogar 2, sumando:
 :::anota
-$$\n{1}{0.63\cdot0.82}+\n{2}{0.63\cdot1}+\n{3}{0.46\cdot(-0.5)}=0.91$$
+$$\n{1}{0.628\cdot0.816}+\n{2}{0.628\cdot1}+\n{3}{0.460\cdot(-0.5)}=0.91$$
 1 arriba | tiene refrigeradora
 2 abajo | tiene internet
 3 arriba | no tiene auto: resta

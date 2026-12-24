@@ -14,6 +14,7 @@ const critico = (v: number) => (v >= 500 ? Z : tCuantil(0.975, v));
 const grados = (v: number) => `${num(v).replace(/\.0+$/, "")} ${v === 1 ? "grado" : "grados"} de libertad`;
 /** Con pocos casos esperados, el intervalo habitual de un porcentaje no llega a la confianza que declara. */
 const pocos = (n: number, p: number) => { const k = (n * Math.min(p, 100 - p)) / 100; return k < 10 ? ` En la categoría menos frecuente se esperan ${fijo(k, 1)} casos. Con menos de 10, el intervalo habitual contiene el valor real menos veces de lo que declara. Conviene usar el de Wilson.` : ""; };
+const SINPOBLACION = "La población debe ser de 1 o más. Si es muy grande, el campo puede quedar vacío.";
 const PORGRUPOS = " Si se sortearon grupos y son pocos, el poder real es menor, porque depende de la cantidad de grupos.";
 /** Poder de una comparación con v grados de libertad, si el efecto mide k errores estándar. Con pocos casos la desviación también varía, y se usa la aproximación normal a la t no central. */
 const ajuste = (v: number) => { const t = critico(v); return v >= 500 ? { t, a: 1 } : { t: t * (1 - 1 / (4 * v)), a: Math.sqrt(1 + (t * t) / (2 * v)) }; };
@@ -23,6 +24,7 @@ const poderDe = (k: number, v: number) => { const { t, a } = ajuste(v); return P
 export const CUENTAS: Record<string, Cuenta> = {
   "error-estandar": { campos: [["s", "Desviación, s", "9"], ["n", "Muestra, n", "100"], ["N", "Población, N", "900"], ["m", "Media", "21.6"]], hace: ({ s, n, N, m }) => {
     if (!(n > 0) || s < 0) return "La muestra debe ser mayor que cero y la desviación no puede ser negativa.";
+    if (N < 1) return SINPOBLACION;
     if (N < n) return "La muestra no puede ser mayor que la población.";
     const e = Math.sqrt((fpc(n, N) * s * s) / n), t = n > 1 ? critico(n - 1) : NaN;
     return { valor: num(e), dice: `Es el error estándar, en las unidades de tu variable.${!Number.isFinite(m) ? "" : n > 1 ? ` El intervalo al 95 % va de ${num(m - t * e)} a ${num(m + t * e)}. Con ${grados(n - 1)}, el error se multiplica por ${fijo(t, 2)}.` : " Con un solo caso no se puede calcular el intervalo."}${N > 0 ? ` Sin corrección sería ${num(s / Math.sqrt(n))}.` : ""}` };
@@ -33,6 +35,7 @@ export const CUENTAS: Record<string, Cuenta> = {
     return { valor: `${num(m - z * e)} a ${num(m + z * e)}`, dice: `Es la estimación más y menos ${fijo(z, 2)} errores estándar: un margen de ${num(z * e)}.` };
   } },
   "cuanta-gente": { campos: [["e", "Margen, en puntos", "5"], ["p", "Proporción, en %", "50"], ["N", "Población, N", ""], ["c", "Confianza, en %", "95"]], hace: ({ e, p, N, c }) => {
+    if (N < 1) return SINPOBLACION;
     if (!(e > 0) || !(p > 0 && p < 100) || !(c > 0 && c < 100)) return "El margen debe ser mayor que cero; la proporción y la confianza, entre 0 y 100.";
     const z = cuantil(0.5 + c / 200), n0 = (z * z * p * (100 - p)) / (e * e), n = N > 0 ? n0 / (1 + (n0 - 1) / N) : n0;
     return { valor: String(Math.ceil(n - 1e-9)), dice: `personas que respondan, con muestra aleatoria simple.${N > 0 ? ` En una población enorme serían ${Math.ceil(n0 - 1e-9)}.` : ""} Con una muestra por manzanas o aulas hacen falta más.${e >= Math.min(p, 100 - p) ? ` Con ese margen, el intervalo incluye valores imposibles. Para una proporción de ${p} % conviene un margen de ${num(Math.min(p, 100 - p) / 3)} puntos o menos.` : ""}${pocos(Math.ceil(n - 1e-9), p)}` };
@@ -306,6 +309,8 @@ export const CUENTAS: Record<string, Cuenta> = {
   } },
 };
 
+/** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
+const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),
@@ -325,7 +330,7 @@ export function Calculadora({ cual, x: dados, alCambiar }: { cual: string; x?: R
   // Con comas, puntos de miles, fracciones o % se dice qué número se usó.
   const dudosos = malo ? [] : c.campos.filter(([k]) => (es(k) ? /\d[,'’]\d|\.\d{3}(?!\d)|[/%]/ : /[,'’/%]|\d \d|^\s*[1-9]\d{0,2}\.\d{3}\s*$/).test(x[k]) || (!es(k) && x[k].trim() && v[k] !== lee(x[k])));
   return <section className="calc" aria-label="Calculadora"><h3>Calculadora</h3>
-    <div className="campos">{c.campos.map(([k, r]) => <label key={k}>{r}<input value={x[k]} inputMode={es(k) ? "text" : "decimal"} autoComplete="off" placeholder={k === "N" ? "enorme" : ""} onChange={(e) => { const y = { ...x, [k]: e.target.value }; if (alCambiar) alCambiar(y, k); else pon(y); }} /></label>)}</div>
+    <div className="campos">{c.campos.map(([k, r]) => <label key={k}>{r}<input value={x[k]} inputMode={es(k) || NEGATIVOS.test(cual) ? "text" : "decimal"} autoComplete="off" placeholder={k === "N" ? "enorme" : ""} onChange={(e) => { const y = { ...x, [k]: e.target.value }; if (alCambiar) alCambiar(y, k); else pon(y); }} /></label>)}</div>
     <div aria-live="polite">{typeof r === "string" ? <p className="aviso" style={{ marginTop: 16 }}>{r}</p> : <><div className="dato">{r.valor}</div><p className="aviso">{r.dice}</p></>}
       {dudosos.length > 0 && <p className="menor" style={{ marginTop: 8 }}>{dudosos.map(([k, r]) => `${r}: se usa ${(es(k) ? listas[k] : [v[k]]).map((n) => String(Number(n.toPrecision(6))).replace("-", "−")).join("; ")}.`).join(" ")}</p>}</div>
   </section>;

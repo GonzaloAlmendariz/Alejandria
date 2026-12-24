@@ -12,19 +12,19 @@ export function sinResultado(id: string, eventos: Evento[]) {
 export const seCalifica = (id: string) => id !== "multa";
 /** Dónde queda la apuesta frente al intervalo del tercer estudio. */
 export const frenteAlTercero = (a: number) => (a >= 0.1 && a <= 2.1 ? "La apuesta está dentro del intervalo del tercer estudio, que va de 0.1 a 2.1." : `La apuesta está por ${a < 0.1 ? "debajo" : "encima"} del intervalo del tercer estudio, que va de 0.1 a 2.1.`);
-/** Cerca es quedar a menos de una cuarta parte del valor, con el mismo signo. */
-export const cerca = (apuesta: number, real: number) => (real === 0 ? apuesta === 0 : apuesta / real >= 0.8 && apuesta / real <= 1.25);
+/** Cerca es quedar a menos de una cuarta parte del valor, con el mismo signo. En los porcentajes altos eso sería demasiado: ahí es a 5 puntos o menos. */
+export const cerca = (apuesta: number, real: number, deCien = false) => deCien ? Math.abs(apuesta - real) <= 5 : (real === 0 ? apuesta === 0 : apuesta / real >= 0.8 && apuesta / real <= 1.25);
 export const claveGemelo = (id: string) => `laboratorio-${id}`;
-/** Cuántas veces quedaste cerca según lo seguro que estabas. */
 /** La primera apuesta de cada pregunta. Al repetirla con los mismos datos la respuesta ya se conoce, así que no suma. */
 const primeras = (l: Apuesta[]) => {
   const v = new Set<string>();
   return l.filter((e) => { const k = ["sube-baja", "inventa"].includes(e.dinamica) ? e.dinamica : `${e.dinamica} ${e.decision}`; return !v.has(k) && v.add(k); }); // en esas dos, la decisión es lo que se respondió
 };
+/** Cuántas veces quedaste cerca según lo seguro que estabas. */
 export const calibra = (l: Apuesta[]) => SEGURIDAD.map(([k, dice]) => { const s = primeras(l).filter((e) => e.seguridad === k && seCalifica(e.dinamica)); return { k, dice, n: s.length, bien: s.filter((e) => e.cerca).length }; });
 /** Una frase que compara la apuesta con lo que salió. */
-export function compara(a: number, r: number) {
-  if (cerca(a, r)) return "Quedaste cerca.";
+export function compara(a: number, r: number, deCien = false) {
+  if (cerca(a, r, deCien)) return "Quedaste cerca.";
   if (a * r < 0) return "Salió con el signo contrario.";
   if (r < 0) return a === 0 ? "El resultado está por debajo de cero." : `El signo es correcto. El resultado está más ${a < r ? "cerca" : "lejos"} de cero que la apuesta.`;
   const k = Math.abs(a / r);

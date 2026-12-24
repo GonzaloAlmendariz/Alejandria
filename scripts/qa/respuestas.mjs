@@ -107,5 +107,33 @@ try {
     for (const [q, hay] of [["bootstrap", true], ["zzzzqq", false]]) { await va("/"); await p.keyboard.press("Control+k"); await p.locator(".buscador input").fill(q); if (hay) { await p.locator("#hall button").first().waitFor(); await p.keyboard.press("Enter"); } else { await p.getByText("No hay resultados").waitFor(); await p.keyboard.press("Escape"); } await p.waitForTimeout(400); }
     assert.deepEqual(lineas().filter((e) => e.tipo === "busqueda").map((e) => e.texto), ["zzzzqq"]);
   });
+  await paso("un problema de la ficha conserva su respuesta y cuenta un solo intento al día", async () => {
+    assert.equal(await responde("deff", 1, "998"), "Todavía no"); const cuantas = () => lineas().filter((e) => e.tipo === "respuesta" && e.ejercicio === "deff-p1").length;
+    await espera(() => cuantas() === 1, "no llegó"); await p.evaluate(() => { location.hash = "/ficha/icc"; }); await p.getByRole("heading", { level: 1, name: /intraclase/ }).waitFor();
+    await p.evaluate(() => { location.hash = "/ficha/deff"; }); await p.getByRole("heading", { level: 1, name: /Efecto de diseño/ }).waitFor(); await espera(async () => (await problema(1).locator("input").inputValue()) === "998", "perdió la respuesta");
+    await problema(1).locator("input").fill("997"); assert.equal(await problema(1).locator(".dicho").count(), 0, "el mensaje anterior sigue"); await problema(1).getByRole("button", { name: "Comprobar" }).click(); await problema(1).getByText("997 no es el resultado").waitFor(); await p.waitForTimeout(500); assert.equal(cuantas(), 1);
+  });
+  await paso("una nota quitada se recupera", async () => {
+    await va("/ficha/deff"); await p.locator(".notas textarea").fill("Nota que vuelve"); await p.getByText("Guardar la nota").click(); const nota = p.locator(".notas li", { hasText: "Nota que vuelve" });
+    await nota.getByText("Quitar").click(); await nota.waitFor({ state: "detached" }); await p.getByText("Deshacer").click(); await nota.waitFor();
+  });
+  await paso("la prueba de entrada se conserva, dice su alcance y el teclado sigue en la pregunta", async () => {
+    await va("/capitulo/7"); await p.locator("#entrada .opciones button").first().focus(); await p.keyboard.press("Enter"); await p.locator("#entrada .dicho").waitFor();
+    assert(await p.evaluate(() => document.activeElement.className === "dicho"), "el foco no pasó a la explicación");
+    await p.evaluate(() => { location.hash = "/ficha/ultimo"; }); await p.locator("main .fic h1").waitFor(); await p.evaluate(() => { location.hash = "/capitulo/7"; }); await p.locator("#entrada .dicho").waitFor();
+    for (let i = 0; i < 5; i += 1) { if (i) await p.locator("#entrada .opciones button").first().click(); await p.locator("#entrada").getByRole("button", { name: /^(Siguiente|Ver el resultado)$/ }).click(); }
+    await p.getByText("La prueba no incluye estas fichas").waitFor(); await foto(p.locator("#entrada"), "entrada");
+  });
+  await paso("el Índice avisa cuando una lista no tiene resultados", async () => { await va("/indice"); await p.getByRole("button", { name: "Capítulos" }).click(); for (const [t, k] of [["Mahalanobis", "historias"], ["zzz", ""]]) { await p.locator("input[type=search]").fill(t); await p.getByText("No hay resultados para").waitFor(); if (k) await foto(p.locator("main .ancho").first(), "indice-vacio"); } });
+  await paso("una dirección mal escrita no deja la app en blanco", async () => { await va("/ficha/%E0%A4%A"); await p.locator("header, nav").first().waitFor(); });
+  await paso("con las flechas, el resultado elegido se ve", async () => {
+    await p.setViewportSize({ width: 1280, height: 560 }); await va("/"); await p.keyboard.press("Control+k"); await p.locator(".buscador input").fill("varianza"); await p.locator("#hall button").nth(6).waitFor(); for (let i = 0; i < 6; i += 1) await p.keyboard.press("ArrowDown");
+    const [h, campo2, d] = await p.evaluate(() => ["[aria-selected=true]", ".buscador input", ".buscador"].map((x) => document.querySelector(x).getBoundingClientRect().toJSON())); await foto(p.locator(".buscador"), "buscador"); await p.setViewportSize({ width: 1280, height: 900 });
+    assert(h.bottom <= d.bottom + 1 && campo2.top >= d.top - 1 && h.top >= campo2.top, JSON.stringify([h.top, h.bottom, d.bottom]));
+  });
+  await paso("los títulos largos caben en el iPad horizontal", async () => {
+    for (const w of [980, 1024, 1080, 1133]) { await p.setViewportSize({ width: w, height: 768 }); for (const f of ["perpendicular", "emparejar", "svd"]) { await va(`/ficha/${f}`); const x = await p.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector("main h1")); return Math.max(document.documentElement.scrollWidth, r.getBoundingClientRect().right) - innerWidth; }); assert(x <= 0, `${f} a ${w}: ${x}`); } }
+    await p.setViewportSize({ width: 1280, height: 900 });
+  });
 } finally { await b.close(); s.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
 process.exitCode = fallas ? 1 : 0;

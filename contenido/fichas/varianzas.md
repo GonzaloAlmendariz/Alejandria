@@ -3,7 +3,7 @@ en: population, sample and sampling variance
 simbolos: ["S²", "s²", "σ²", "V(ȳ)", "V̂(ȳ)", S, s]
 alias: [varianza, variancia, desviación estándar, desviación típica, desvío estándar, dispersión, standard deviation, variance]
 preguntas: ["¿Qué tan distintas son las personas entre sí?", "¿Cuál es la diferencia entre S y s?", "¿Cuál varianza uso?"]
-respuesta: "La varianza es el promedio de las distancias al centro, al cuadrado. Hay cuatro: de la población, de tu muestra, del promedio y la estimada del promedio."
+respuesta: "La varianza es el promedio de los cuadrados de las distancias al centro. Hay cuatro: de la población, de tu muestra, del promedio y la estimada del promedio."
 formula: |
   $$\n{1}{V(X)}=\n{2}{E}\bigl[(\n{3}{X-E(X)})^{\n{4}{2}}\bigr]$$
   1 arriba | qué tanto varía $X$

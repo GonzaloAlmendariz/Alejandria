@@ -42,12 +42,14 @@ const Bloque = ({ s, codigo }: { s: Seccion; codigo?: boolean }) => <section id=
 const CLASES = { duda: "Duda", ejemplo: "Ejemplo propio", correccion: "Corrección", explicacion: "Explicación propia" } as const;
 export function Notas({ ficha, clase }: { ficha: string; clase?: keyof typeof CLASES }) {
   const { eventos } = useAvance(), [texto, pon] = useBorrador(`${ficha}:${clase ?? "nota"}`), [k, ponK] = useState<keyof typeof CLASES>(clase ?? "duda");
+  const [quitada, ponQuitada] = useState<{ clase: keyof typeof CLASES; texto: string } | null>(null);
   const suyas = eventos.filter((e) => e.tipo === "nota" && e.ficha === ficha && (!clase || e.clase === clase));
   return <div className="notas">
     {!clase && <div className="fila" role="group" aria-label="Clase de nota">{(Object.keys(CLASES) as (keyof typeof CLASES)[]).map((c) => <Boton key={c} aria-pressed={k === c} onClick={() => ponK(c)}>{CLASES[c]}</Boton>)}</div>}
     <textarea style={{ marginTop: 12 }} aria-label="Texto de la nota" value={texto} onChange={(e) => pon(e.target.value)} />
     <Boton principal style={{ marginTop: 8 }} onClick={() => { if (texto.trim()) { anota({ tipo: "nota", ficha, clase: k, texto: texto.trim() }); pon(""); } }}>Guardar la nota</Boton>
-    <ul style={{ marginTop: 16 }}>{suyas.map((e) => e.tipo === "nota" && <li key={e.id}><span className="menor">{CLASES[e.clase]}<br />{new Date(e.t).toLocaleDateString("es-PE", { timeZone: "America/Lima" })}</span><p>{e.texto}</p><Boton onClick={() => anota({ tipo: "anula", de: e.id })}>Quitar</Boton></li>)}</ul>
+    <ul style={{ marginTop: 16 }}>{suyas.map((e) => e.tipo === "nota" && <li key={e.id}><span className="menor">{CLASES[e.clase]}<br />{new Date(e.t).toLocaleDateString("es-PE", { timeZone: "America/Lima" })}</span><p>{e.texto}</p><Boton onClick={() => { anota({ tipo: "anula", de: e.id }); ponQuitada({ clase: e.clase, texto: e.texto }); }}>Quitar</Boton></li>)}</ul>
+    <div aria-live="polite">{quitada && <div className="fila" style={{ marginTop: 16, alignItems: "center" }}><p className="menor">Nota quitada.</p><Boton onClick={() => { anota({ tipo: "nota", ficha, ...quitada }); ponQuitada(null); }}>Deshacer</Boton></div>}</div>
   </div>;
 }
 

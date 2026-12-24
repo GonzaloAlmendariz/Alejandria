@@ -35,7 +35,7 @@ export function Capitulo({ n }: { n: number }) {
 /** Cinco preguntas que dicen dónde detenerse. No cuentan como avance. */
 function Entrada({ g }: { g: Pagina }) {
   const otroOrden = () => g.entrada.map((x) => mezcla(x.o.length));
-  const [i, pon] = useRecuerdo("entrada", 0), [voto, ponVoto] = useRecuerdo("entrada-voto", -1), [fallas, ponFallas] = useRecuerdo<string[]>("entrada-fallas", []), [primero] = useState(otroOrden), [ordenes, ponOrdenes] = useRecuerdo("entrada-orden", primero);
+  const [i, pon] = useRecuerdo(`entrada-${g.n}`, 0, true), [voto, ponVoto] = useRecuerdo(`entrada-voto-${g.n}`, -1, true), [fallas, ponFallas] = useRecuerdo<string[]>(`entrada-fallas-${g.n}`, [], true), [primero] = useState(otroOrden), [ordenes, ponOrdenes] = useRecuerdo(`entrada-orden-${g.n}`, primero, true);
   const pregunta = useFoco<HTMLDivElement>(i), dicho = useFoco<HTMLDivElement>(voto >= 0 ? i : -1);
   // La prueba no cubre todo el capítulo en la mayoría de los casos: se dice qué quedó fuera.
   const cubre = new Set(g.entrada.map((x) => x.ficha)), delCap = CAPITULOS[g.n - 1].fichas, fuera = delCap.filter((f) => !cubre.has(f.id)), dentro = delCap.length - fuera.length;

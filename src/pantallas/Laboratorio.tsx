@@ -64,7 +64,7 @@ function Mesa({ d, vuelta, otra }: { d: Dinamica; vuelta: number; otra: () => vo
           apostado.current = null; // solo cuenta la primera vez
           f.disabled = false; f.hidden = f.childElementCount === 0;
           ponReal(r);
-          anota({ tipo: "dinamica", dinamica: d.id, apuesta: a.apuesta, seguridad: a.seguridad, real: r, cerca: !seCalifica(d.id) ? undefined : o ? a.apuesta === r : d.id === "sube-baja" ? Math.abs(a.apuesta - r) <= 1 : cerca(a.apuesta, r), decision, semilla });
+          anota({ tipo: "dinamica", dinamica: d.id, apuesta: a.apuesta, seguridad: a.seguridad, real: r, cerca: !seCalifica(d.id) ? undefined : o ? a.apuesta === r : d.id === "sube-baja" ? Math.abs(a.apuesta - r) <= 1 : cerca(a.apuesta, r, deCien(d)), decision, semilla });
         } });
         if (queda) { ponMandos(f, queda.mandos); f.disabled = true; juego.current.alApostar(queda.apuesta); }
       });
@@ -82,7 +82,7 @@ function Mesa({ d, vuelta, otra }: { d: Dinamica; vuelta: number; otra: () => vo
     ref.current?.querySelector<HTMLElement>(":scope > .fila button, :scope > .caso button")?.focus({ preventScroll: true }); // el botón de la seguridad ya no está
     ref.current?.querySelector(":scope > .fila, :scope > .caso")?.scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "center" });
   };
-  const multa = !seCalifica(d.id), bien = fase && real !== null && (o ? fase.apuesta === real : d.id === "sube-baja" ? Math.abs(fase.apuesta - real) <= 1 : cerca(fase.apuesta, real));
+  const multa = !seCalifica(d.id), bien = fase && real !== null && (o ? fase.apuesta === real : d.id === "sube-baja" ? Math.abs(fase.apuesta - real) <= 1 : cerca(fase.apuesta, real, deCien(d)));
   const mensaje = fase && real !== null && !bien ? d.apuesta.rangos.find((x) => fase.apuesta >= x.de && fase.apuesta <= x.a)?.dice : undefined;
   return <article data-dinamica={d.id}>
     <div className="banda" style={{ paddingBottom: 40 }}><div className="ancho"><p className="migas"><a href="#/laboratorio">Laboratorio</a><a href={`#/capitulo/${d.capitulo}`}>Capítulo {d.capitulo}: {CAPITULOS[d.capitulo - 1].titulo}</a></p><h1>{d.titulo}</h1><div className="intro" style={{ marginTop: 20 }}><Html html={d.html} /></div></div></div>
@@ -99,7 +99,7 @@ function Mesa({ d, vuelta, otra }: { d: Dinamica; vuelta: number; otra: () => vo
     </div></div></section>
     {fase && real !== null && <div className="banda" id="despues"><div className="ancho">
       <section aria-live="polite"><h2>{multa ? `Apuesta: ${valor(d, fase.apuesta)}. Tercer estudio: 1.2 puntos` : d.id === "sube-baja" ? `Apuesta: ${num(fase.apuesta)}. Aciertos: ${real}` : o ? `Apuesta: ${o[fase.apuesta].split(":")[0]}. Resultado: ${o[real].split(":")[0]}` : `Apuesta: ${num(fase.apuesta, 2)}. Resultado: ${num(real, Math.abs(real) < 5 ? 2 : 1)}`}</h2>
-        <p className="leer" style={{ marginTop: 12 }}>{multa ? frenteAlTercero(fase.apuesta) : o || d.id === "sube-baja" ? "" : compara(fase.apuesta, real)} {!multa && !bien && fase.seguridad === "seguro" ? "La marcaste con mucha seguridad: conviene leer la explicación con detalle." : ""}</p>{mensaje && <Html html={mensaje} como="p" />}</section>
+        <p className="leer" style={{ marginTop: 12 }}>{multa ? frenteAlTercero(fase.apuesta) : o || d.id === "sube-baja" ? "" : compara(fase.apuesta, real, deCien(d))} {!multa && !bien && fase.seguridad === "seguro" ? "La marcaste con mucha seguridad: conviene leer la explicación con detalle." : ""}</p>{mensaje && <Html html={mensaje} como="p" />}</section>
       {!leyo ? <section style={{ marginTop: 40, maxWidth: 720 }}><h3>¿Por qué salió así?</h3><label className="aviso" htmlFor="frase" style={{ display: "block", margin: "8px 0 12px" }}>Escribe tu explicación antes de leer la de la app. Se guarda en la ficha.</label><textarea id="frase" value={frase} onChange={(e) => ponFrase(e.target.value)} />
         <div className="fila" style={{ marginTop: 12 }}><Boton principal onClick={() => { if (frase.trim()) anota({ tipo: "nota", ficha: d.fichas[0], clase: "explicacion", texto: frase.trim() }); ponLeyo(true); }}>{frase.trim() ? "Guardar y comparar" : "Leer sin escribir"}</Boton></div></section>
         : <section style={{ marginTop: 40 }}><h2>Explicación</h2><div className="sec"><Html html={d.despues} /><div style={{ display: "grid", gap: 24, alignContent: "start" }}>{frase.trim() && <aside className="margen"><h4>Explicación propia</h4><p style={{ whiteSpace: "pre-wrap" }}>{frase}</p></aside>}<aside className="margen"><h4>Señal de aprendizaje</h4><Html html={d.senal} clase="" /></aside></div></div>
@@ -108,6 +108,8 @@ function Mesa({ d, vuelta, otra }: { d: Dinamica; vuelta: number; otra: () => vo
     {(leyo || (!fase && vuelta === 0)) && <Gemelo d={d} abierto={gemelo} abre={() => ponGemelo(true)} leyo={leyo} />}
   </article>;
 }
+
+const deCien = (d: Dinamica) => d.apuesta.unidad === "de cada 100";
 
 /** El mismo problema con otros números y sin figura. Vale más otro día. */
 function Gemelo({ d, abierto, abre, leyo }: { d: Dinamica; abierto: boolean; abre: () => void; leyo: boolean }) {

@@ -3,7 +3,7 @@ en: Neyman-Pearson lemma, most powerful test
 simbolos: ["L(θ₁)/L(θ₀)"]
 alias: [lema de neyman-pearson, neyman pearson, prueba más potente, most powerful test, región de rechazo, mejor prueba]
 preguntas: ["¿Cuál es la mejor prueba posible?", "¿Por qué se rechaza en las colas?"]
-respuesta: "La que rechaza cuando la otra hipótesis explica mucho mejor los datos. Con las mismas falsas alarmas, ninguna detecta más."
+respuesta: "Entre las pruebas con las mismas falsas alarmas, detecta más la que rechaza cuando la otra hipótesis explica mucho mejor los datos."
 formula: |
   $$\frac{\n{1}{L(\theta_1)}}{\n{2}{L(\theta_0)}}\ge\n{3}{k}$$
   1 arriba | qué tan bien explica los datos la otra hipótesis
@@ -22,7 +22,7 @@ Tienes un presupuesto de falsas alarmas, por ejemplo 5 %. Conviene empezar por l
 
 Con 9 síes de 10, si la primera hipótesis es 50 % y la otra, 70 %:
 :::anota
-$$\frac{\n{1}{0.121}}{\n{2}{0.010}}\approx\n{3}{12.4}$$
+$$\frac{\n{1}{0.1211}}{\n{2}{0.00977}}\approx\n{3}{12.4}$$
 1 arriba | cada cuánto sale con 70 %: lo que rinde
 2 abajo | cada cuánto sale con 50 %: lo que cuesta
 3 arriba | veces más creíble con 70 %

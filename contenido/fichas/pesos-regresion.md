@@ -221,7 +221,9 @@ $\sum w_ie_i^2$ es la suma de $e_i^2$ con cada persona repetida: la misma funciÃ
 ## En R
 ```r
 library(survey)
-d <- svydesign(ids = ~manzana, strata = ~zona, weights = ~w, data = base)
+# nest = TRUE si la numeraciÃ³n se repite entre estratos
+d <- svydesign(ids = ~manzana, strata = ~zona, weights = ~w,
+               nest = TRUE, data = base)
 m <- svyglm(y ~ x + zona, design = d)            # la recta del censo
 
 s <- svyglm(y ~ x * zona, design = d)            # un efecto por zona

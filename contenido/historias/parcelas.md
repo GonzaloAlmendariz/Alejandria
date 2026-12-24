@@ -10,7 +10,7 @@ Neyman llegó a Polonia en 1921, a los 27 años, después de haber estado preso 
 
 Se le ocurrió escribir, para cada parcela, el rendimiento que tendría con cada variedad. Una parcela recibe una sola, así que las demás cifras nunca se ven. Es el contrafactual, expresado en símbolos.
 
-Luego imaginó una urna por variedad, con una bola por parcela. Sembrar al azar equivale a sacar bolas sin devolverlas. Es decir, un experimento es un muestreo. El promedio observado estima el de todo el campo, y su varianza lleva la misma corrección por población finita del capítulo 1.
+Luego imaginó una urna por variedad, con una bola por parcela. Supuso que sembrar equivale a sacar bolas sin devolverlas. Es decir, trató el experimento como un muestreo, aunque no propuso sortear las parcelas. El promedio observado estima el de todo el campo, y su varianza lleva la misma corrección por población finita del capítulo 1.
 
 El texto salió en polaco y se tradujo al inglés en 1990.
 

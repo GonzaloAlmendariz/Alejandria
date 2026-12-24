@@ -216,7 +216,7 @@ Creías que la desviación de Periferia era 12 y repartiste 36 y 54 con costos i
 Calcula $7.11/36+28.44/54$ y compáralo con 0.711.
 :::
 :::solución
-$0.198+0.527=0.724$, menos de 2 % más. Como en todo mínimo suave, un error chico casi no aumenta la varianza. En una población muy desigual, un error de 5 veces sí la aumenta mucho.
+$0.1975+0.5267=0.724$, menos de 2 % más. Como en todo mínimo suave, un error chico casi no aumenta la varianza. En una población muy desigual, un error de 5 veces sí la aumenta mucho.
 :::
 
 ## Cuándo no vale
