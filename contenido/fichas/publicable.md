@@ -113,6 +113,11 @@ library(survey)
 r <- svyby(~pobre, ~region, d, svymean, vartype = c("se", "ci", "cv"))
 r$aviso <- cut(r$cv, c(0, .15, .30, Inf),
                c("", "referencial", "no fiable"), right = FALSE)
+# si todos responden lo mismo, el error sale cero: se marca, y también los grupos chicos
+r$casos <- c(table(base$region)[as.character(r$region)])
+r$aviso <- as.character(r$aviso)
+r$aviso[r$se == 0] <- "sin variación"
+r$aviso[r$casos < 60] <- "no fiable"      # el mínimo de Chile
 ```
 
 ## Para el informe

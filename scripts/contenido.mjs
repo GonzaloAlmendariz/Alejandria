@@ -56,6 +56,8 @@ export function texto(fuente, enLinea = false) {
     .replace(/\$([^$]+?)\$/g, (_, x) => guarda(formula(x, false)))
     .replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_, id, n) => guarda(`<span role="button" tabindex="0" class="termino" data-termino="${id}">${escapa(n ?? id)}</span>`));
   t = enLinea ? md.renderInline(t.trim()) : md.render(t);
+  // En una tabla los textos pueden ocupar dos renglones, pero una cifra no se parte: "80 000", "5 %".
+  t = t.replace(/<t[dh][^>]*>.*?<\/t[dh]>/gs, (c) => c.replace(/(\d) (?=\d{3}\b|%)/g, "$1\u00a0"));
   t = t.replace(/<p>@@(\d+)@@<\/p>/g, (_, i) => (/^<(div|pre|nota)/.test(guardado[i]) ? guardado[i] : `<p>${guardado[i]}</p>`));
   // El porcentaje y el "− 1" no se separan de su número al partir la línea.
   t = t.replace(/(\d) %/g, "$1\u00a0%").replace(/ − (?=\d)/g, "\u00a0−\u00a0");

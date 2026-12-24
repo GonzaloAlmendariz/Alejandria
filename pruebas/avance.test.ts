@@ -142,6 +142,10 @@ describe("fechas, copias y límite del día", () => {
     const a = responde(0);
     for (const x of [a, { ...a, tipo: "del-futuro" }, { ...a, id: "x" }, { ...a, aparato: "../a" }, { ...a, v: 2 }, { ...a, t: "hoy" }, null, [], { ...a, tipo: "nota", texto: "n".repeat(30_000) }, { ...a, tipo: "busqueda", texto: "n".repeat(30_000) }]) expect(reconoce(x), JSON.stringify(x)?.slice(0, 80)).toBe(eventoValido(x));
   });
+  it("un problema gemelo no manda a Repaso una ficha sin abrir", () => {
+    const g = responde(0, false, { ficha: "a", ejercicio: "laboratorio-filtro" }), abrio: Evento = { v: 1, id: "abrio-prueba-1", t: g.t - 1000, aparato: "eq-prueba", tipo: "abrio", ficha: "a" };
+    expect(paraHoy(f, [g], hoy)).toEqual([]); expect(avanceDe("a", [g]).estado).toBe("sin ver"); expect(paraHoy(f, [abrio, g], hoy).map((x) => x.id)).toEqual(["a"]);
+  });
   it("vale la última ficha asignada a una búsqueda", () => {
     const aj = (valor: string, t: number): Evento => ({ v: 1, id: `ajuste-${valor}-0001`, t, aparato: "eq-prueba", tipo: "ajuste", clave: "alias:zzq", valor });
     expect(asignadas(vigentes([aj("poblacion", 1), aj("esperanza", 2)])).get("zzq")).toBe("esperanza");

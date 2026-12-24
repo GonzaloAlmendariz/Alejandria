@@ -6,6 +6,8 @@ type Campo = [clave: string, rotulo: string, inicial: string];
 /** En los campos de `listas` se escriben varios números; llegan en el segundo argumento. */
 type Cuenta = { campos: Campo[]; listas?: string[]; hace: (x: Record<string, number>, listas: Record<string, number[]>) => { valor: string; dice: string } | string };
 const num = (x: number) => (Math.abs(x) >= 100 ? fijo(x, 1) : Math.abs(x) < 0.1 && x !== 0 ? fijo(x, 4) : fijo(x, 2));
+/** Una cantidad que la persona escribió: entera se repite igual, sin decimales. */
+const cant = (x: number) => (Number.isInteger(x) ? String(x).replace("-", "−") : num(x));
 const fpc = (n: number, N: number) => (Number.isFinite(N) && N > 0 ? 1 - n / N : 1);
 
 const Z = cuantil(0.975), Z80 = cuantil(0.8);
@@ -75,7 +77,7 @@ export const CUENTAS: Record<string, Cuenta> = {
       const [x, y] = [g / (w[0] + w[2]), (p - g) / (w[1] + w[3])];
       w = [w[0] * x, w[1] * y, w[2] * x, w[3] * y];
     }
-    return { valor: w.map((v) => fijo(v, 0)).join(", "), dice: `Son los cuatro grupos después del raking, en el mismo orden. Multiplica los pesos por ${[a, b, c, d].map((v, i) => fijo(w[i] / v, 3)).join(", ")}.` };
+    return { valor: w.map((v) => fijo(v, 0)).join(", "), dice: `Son los cuatro grupos después del raking: mujeres en A, mujeres en B, hombres en A y hombres en B. Multiplica los pesos por ${[a, b, c, d].map((v, i) => fijo(w[i] / v, 3)).join(", ")}.` };
   } },
   "sesgo-varianza": { campos: [["n", "Encuestas", "600"], ["p", "Porcentaje", "50"], ["f", "Efecto de diseño", "1"], ["b", "Sesgo, en puntos", "5"]], hace: ({ n, p, f, b }) => {
     if (!(n > 0 && f > 0 && p > 0 && p < 100)) return "El porcentaje va entre 0 y 100, y lo demás debe ser mayor que cero.";
@@ -206,12 +208,12 @@ export const CUENTAS: Record<string, Cuenta> = {
   derivada: { campos: [["n", "Encuestas", "400"], ["p", "Proporción, en %", "50"]], hace: ({ n, p }) => {
     if (!(n > 0 && p > 0 && p < 100)) return "Las encuestas deben ser más de cero y la proporción, entre 0 y 100.";
     const k = Z * Math.sqrt(p * (100 - p));
-    return { valor: num((-50 * k) / n ** 1.5), dice: `Es el cambio del margen, en puntos, por cada 100 encuestas más, según la pendiente en ${num(n)}. El margen ahí es de ${num(k / Math.sqrt(n))} puntos.` };
+    return { valor: num((-50 * k) / n ** 1.5), dice: `Es el cambio del margen, en puntos, por cada 100 encuestas más, según la pendiente en ${cant(n)}. El margen ahí es de ${num(k / Math.sqrt(n))} puntos.` };
   } },
   siguiente: { campos: [["s", "Desviación", "9"], ["n", "Entrevistas actuales", "400"], ["m", "Entrevistas adicionales", "100"], ["c", "Costo por entrevista", "50"]], hace: ({ s, n, m, c }) => {
     if (!(s > 0 && n > 0 && m > 0)) return "La desviación y las entrevistas deben ser mayores que cero.";
     const a = s / Math.sqrt(n), b = s / Math.sqrt(n + m);
-    return { valor: num(a - b), dice: `Es la reducción del error estándar: de ${num(a)} a ${num(b)}, un ${fijo(100 * (1 - b / a), 1)} % menos.${c > 0 ? ` El costo es ${num(c * m)}.` : ""}` };
+    return { valor: num(a - b), dice: `Es la reducción del error estándar: de ${num(a)} a ${num(b)}, un ${fijo(100 * (1 - b / a), 1)} % menos.${c > 0 ? ` El costo es ${cant(c * m)}.` : ""}` };
   } },
   minimo: { campos: [["x", "Datos", "2, 4, 6, 8"], ["c", "Resumen", "6"]], listas: ["x"], hace: ({ c }, { x }) => {
     if (!x.length || x.some((v) => !Number.isFinite(v)) || !Number.isFinite(c)) return "Escribe los datos separados por comas y con punto decimal, y un resumen.";
@@ -221,7 +223,7 @@ export const CUENTAS: Record<string, Cuenta> = {
   "optimo-manzana": { campos: [["a", "Costo por manzana", "90"], ["b", "Costo por encuesta", "10"], ["r", "Correlación, ρ", "0.10"], ["m", "Encuestas por manzana", "15"]], hace: ({ a, b, r, m }) => {
     if (!(a > 0 && b > 0 && r > 0 && r < 1 && m >= 1)) return "Los costos deben ser mayores que cero, la correlación entre 0 y 1, y al menos una encuesta.";
     const g = (x: number) => ((a + b * x) * (1 + (x - 1) * r)) / x, o = Math.max(1, Math.sqrt((a / b) * ((1 - r) / r)));
-    return { valor: num(o), dice: `Es el número óptimo por manzana, con un costo de ${num(g(o))} por encuesta efectiva. Con ${num(m)} el costo es ${num(g(m))}, un ${fijo(100 * (g(m) / g(o) - 1), 1)} % más.` };
+    return { valor: num(o), dice: `Es el número óptimo por manzana, con un costo de ${num(g(o))} por encuesta efectiva. Con ${cant(m)} el costo es ${num(g(m))}, un ${fijo(100 * (g(m) / g(o) - 1), 1)} % más.` };
   } },
   parcial: { campos: [["b", "Coeficiente de x", "80"], ["k", "Interacción", "1.5"], ["z", "Valor de la otra variable", "40"]], hace: ({ b, k, z }) => ({ valor: num(b + k * z), dice: `Es el efecto de una unidad más de x cuando la otra vale ${num(z)}.${k && -b / k > 0 ? ` Sería cero en ${num(-b / k)}, si los datos llegan a ese valor.` : ""}` }) },
   lagrange: { campos: [["a", "Hogares, zona 1", "600"], ["s", "Desviación, zona 1", "4"], ["c", "Costo por entrevista, zona 1", "10"], ["b", "Hogares, zona 2", "300"], ["t", "Desviación, zona 2", "16"], ["d", "Costo por entrevista, zona 2", "40"], ["p", "Presupuesto", "3000"]], hace: ({ a, s, c, b, t, d, p }) => {
@@ -250,7 +252,7 @@ export const CUENTAS: Record<string, Cuenta> = {
   densidad: { campos: [["m", "Promedio", "20"], ["s", "Desviación", "8"], ["x", "Valor", "28"], ["n", "Muestra", "400"]], hace: ({ m, s, x, n }) => {
     if (!(s > 0) || !Number.isFinite(x) || !Number.isFinite(m)) return "La desviación debe ser mayor que cero.";
     const z = (x - m) / s, F = Phi(z), f = Math.exp((-z * z) / 2) / (s * Math.sqrt(2 * Math.PI));
-    return { valor: fijo(F, 3), dice: `Es la parte que queda por debajo, si la distribución es normal. La densidad ahí es ${fijo(f, 4)}.${n > 0 && F > 0.001 && F < 0.999 ? ` Como percentil, su error estándar con ${num(n)} casos es ${num(Math.sqrt((F * (1 - F)) / n) / f)}.` : ""}` };
+    return { valor: fijo(F, 3), dice: `Es la parte que queda por debajo, si la distribución es normal. La densidad ahí es ${fijo(f, 4)}.${n > 0 && F > 0.001 && F < 0.999 ? ` Como percentil, su error estándar con ${cant(n)} casos es ${num(Math.sqrt((F * (1 - F)) / n) / f)}.` : ""}` };
   } },
   gini: { campos: [["x", "Ingresos, uno por persona", "2, 4, 6, 8"]], listas: ["x"], hace: (_, { x }) => {
     if (x.length < 2 || x.some((v) => !Number.isFinite(v) || v < 0) || !x.some((v) => v > 0)) return "Escribe al menos dos ingresos, sin negativos, separados por comas.";
@@ -331,7 +333,7 @@ export function Calculadora({ cual, x: dados, alCambiar }: { cual: string; x?: R
   const dudosos = malo ? [] : c.campos.filter(([k]) => (es(k) ? /\d[,'’]\d|\.\d{3}(?!\d)|[/%]/ : /[,'’/%]|\d \d|^\s*[1-9]\d{0,2}\.\d{3}\s*$/).test(x[k]) || (!es(k) && x[k].trim() && v[k] !== lee(x[k])));
   return <section className="calc" aria-label="Calculadora"><h3>Calculadora</h3>
     <div className="campos">{c.campos.map(([k, r]) => <label key={k}>{r}<input value={x[k]} inputMode={es(k) || NEGATIVOS.test(cual) ? "text" : "decimal"} autoComplete="off" placeholder={k === "N" ? "enorme" : ""} onChange={(e) => { const y = { ...x, [k]: e.target.value }; if (alCambiar) alCambiar(y, k); else pon(y); }} /></label>)}</div>
-    <div aria-live="polite">{typeof r === "string" ? <p className="aviso" style={{ marginTop: 16 }}>{r}</p> : <><div className="dato">{r.valor}</div><p className="aviso">{r.dice}</p></>}
+    <div aria-live="polite">{typeof r === "string" ? <p className="aviso" style={{ marginTop: 16 }}>{r}</p> : <><div className={`dato${r.valor.length > 13 ? " larga" : ""}`}>{r.valor}</div><p className="aviso">{r.dice}</p></>}
       {dudosos.length > 0 && <p className="menor" style={{ marginTop: 8 }}>{dudosos.map(([k, r]) => `${r}: se usa ${(es(k) ? listas[k] : [v[k]]).map((n) => String(Number(n.toPrecision(6))).replace("-", "−")).join("; ")}.`).join(" ")}</p>}</div>
   </section>;
 }

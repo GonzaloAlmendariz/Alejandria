@@ -111,6 +111,16 @@ try {
     for (const [q, hay] of [["bootstrap", true], ["zzzzqq", false]]) { await va("/"); await p.keyboard.press("Control+k"); await p.locator(".buscador input").fill(q); if (hay) { await p.locator("#hall button").first().waitFor(); await p.keyboard.press("Enter"); } else { await p.getByText("No hay resultados").waitFor(); await p.keyboard.press("Escape"); } await p.waitForTimeout(400); }
     assert.deepEqual(lineas().filter((e) => e.tipo === "busqueda").map((e) => e.texto), ["zzzzqq"]);
   });
+  await paso("laboratorio: un diseño fuera del presupuesto no se simula", async () => {
+    await apuesta("encargo", "1.5"); await revela(); const r = p.locator("#mesa .decision input"); await r.nth(0).fill(String(await r.nth(0).getAttribute("max"))); await r.nth(1).fill(String(await r.nth(1).getAttribute("max")));
+    const b1 = p.getByRole("button", { name: "Repetir la simulación" }); await espera(() => b1.isDisabled(), "el botón sigue activo"); await p.getByText("no se simula").waitFor(); await r.nth(0).fill("2"); await r.nth(1).fill("2"); await espera(() => b1.isEnabled(), "no volvió");
+  });
+  await paso("laboratorio: al ir a la ficha y volver, el resultado y la explicación siguen ahí", async () => {
+    await apuesta("a-quien", "-4"); await revela(); const antes = await p.locator("#despues h2").first().innerText(); await p.locator("#frase").fill("Reciben quienes tienen menos");
+    await p.evaluate(() => { location.hash = "/ficha/sorteo"; }); await p.locator("main .fic h1").waitFor(); await p.goBack(); await p.locator("#despues").waitFor();
+    assert.equal(await p.locator("#despues h2").first().innerText(), antes); assert.equal(await p.locator("#frase").inputValue(), "Reciben quienes tienen menos");
+    const n = lineas().filter((e) => e.tipo === "dinamica" && e.dinamica === "a-quien").length; await p.locator("#mesa .figura > .fila button:visible").last().click(); await p.waitForTimeout(1500); assert.equal(lineas().filter((e) => e.tipo === "dinamica" && e.dinamica === "a-quien").length, n);
+  });
   await paso("un problema de la ficha conserva su respuesta y cuenta un solo intento al día", async () => {
     assert.equal(await responde("icc", 1, "998"), "Todavía no"); const cuantas = () => lineas().filter((e) => e.tipo === "respuesta" && e.ejercicio === "icc-p1").length;
     await espera(() => cuantas() === 1, "no llegó"); await p.evaluate(() => { location.hash = "/ficha/deff"; }); await p.getByRole("heading", { level: 1, name: /Efecto de diseño/ }).waitFor();
@@ -134,6 +144,11 @@ try {
     await p.setViewportSize({ width: 1280, height: 560 }); await va("/"); await p.keyboard.press("Control+k"); await p.locator(".buscador input").fill("varianza"); await p.locator("#hall button").nth(6).waitFor(); for (let i = 0; i < 6; i += 1) await p.keyboard.press("ArrowDown");
     const [h, campo2, d] = await p.evaluate(() => ["[aria-selected=true]", ".buscador input", ".buscador"].map((x) => document.querySelector(x).getBoundingClientRect().toJSON())); await foto(p.locator(".buscador"), "buscador"); await p.setViewportSize({ width: 1280, height: 900 });
     assert(h.bottom <= d.bottom + 1 && campo2.top >= d.top - 1 && h.top >= campo2.top, JSON.stringify([h.top, h.bottom, d.bottom]));
+  });
+  await paso("ninguna fórmula de un teorema se corta en la Mac ni en el iPad", async () => {
+    const ids = fs.readFileSync("contenido/temario.txt", "utf8").split("\n").map((l) => l.split("|")).filter((x) => x[2] === "C").map((x) => x[0]), mal = [];
+    for (const id of ids) { await va(`/ficha/${id}`); await p.waitForSelector(".tres"); for (const w of [820, 1024, 1112, 1180, 1280, 1440]) { await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(120); if (await p.evaluate(() => [...document.querySelectorAll(".tres :is(.ec,.anota-ec)")].some((e) => e.clientWidth && /auto|hidden/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 4))) mal.push(`${id} a ${w}`); } }
+    await p.setViewportSize({ width: 1280, height: 900 }); assert.deepEqual(mal, []);
   });
   await paso("los títulos largos caben en el iPad horizontal", async () => {
     for (const w of [980, 1024, 1080, 1133]) { await p.setViewportSize({ width: w, height: 768 }); for (const f of ["perpendicular", "emparejar", "svd"]) { await va(`/ficha/${f}`); const x = await p.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector("main h1")); return Math.max(document.documentElement.scrollWidth, r.getBoundingClientRect().right) - innerWidth; }); assert(x <= 0, `${f} a ${w}: ${x}`); } }

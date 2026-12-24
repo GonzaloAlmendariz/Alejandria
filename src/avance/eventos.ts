@@ -39,7 +39,14 @@ export const vigentes = (eventos: Evento[], ahora = Date.now()) => {
 /** Una respuesta solo alarga el plazo cuando ya tocaba repasar: practicar antes no mueve la fecha.
  *  `clasesQueTiene` es cuántas clases de pregunta hay en la ficha. Para dominarla se piden dos, o una si no hay más. */
 export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): Avance {
-  const suyos = eventos.filter((e) => "ficha" in e && e.ficha === ficha);
+  // El problema gemelo del Laboratorio cuenta solo si la ficha ya se había abierto o respondido: no manda a Repaso lo que no se ha leído.
+  let leida = false;
+  const suyos = eventos.filter((e) => {
+    if (!("ficha" in e) || e.ficha !== ficha) return false;
+    const gemelo = e.tipo === "respuesta" && e.ejercicio.startsWith("laboratorio-");
+    if (e.tipo === "abrio" || (e.tipo === "respuesta" && !gemelo)) leida = true;
+    return !gemelo || leida;
+  });
   const r = suyos.filter((e) => e.tipo === "respuesta");
   if (!r.length) return { estado: suyos.length ? "vista" : "sin ver", escalon: 0, debe: null, ultimo: null };
   let escalon = 0, recaida = false, ultimo: number | null = null, desde = 0, lejos = false;

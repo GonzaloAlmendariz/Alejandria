@@ -4,6 +4,7 @@ import type { Seguridad } from "../avance/eventos";
 import { CAPITULOS, dinamicas, porId } from "../catalogo";
 import { lee, num } from "../comun/numeros";
 import { Boton, Html, quieto, ve } from "../comun/piezas";
+import { useRecuerdo } from "../comun/ritmo";
 import { monta } from "../figuras";
 import { el } from "../figuras/kit";
 import { apuestas, calibra, cerca, claveGemelo, compara, frenteAlTercero, SEGURIDAD, seCalifica, sinResultado } from "../laboratorio/apuestas";
@@ -37,7 +38,7 @@ export function Laboratorio() {
 type Fase = { apuesta: number; seguridad: Seguridad } | null;
 
 export function UnaDinamica({ id }: { id: string }) {
-  const d = dinamicas.find((x) => x.id === id), [vuelta, pon] = useState(0), { listo } = useAvance();
+  const d = dinamicas.find((x) => x.id === id), [vuelta, pon] = useRecuerdo("vuelta", 0), { listo } = useAvance();
   if (!d) return <div className="banda"><div className="ancho"><h1>Dinámica no encontrada</h1></div></div>;
   if (!listo) return null; // hasta leer el avance no se sabe si quedó una apuesta sin resultado
   return <Mesa key={vuelta} d={d} vuelta={vuelta} otra={() => { pon(vuelta + 1); scrollTo(0, 0); }} />;
@@ -46,9 +47,10 @@ export function UnaDinamica({ id }: { id: string }) {
 function Mesa({ d, vuelta, otra }: { d: Dinamica; vuelta: number; otra: () => void }) {
   const { eventos } = useAvance(), [queda] = useState(() => sinResultado(d.id, eventos)); // se apostó y se salió: sigue donde estaba
   const ref = useRef<HTMLDivElement>(null), juego = useRef<{ alApostar(v: number): void; previo?(v: number): void } | null>(null), mandos = useRef<HTMLFieldSetElement | null>(null), apostado = useRef<Fase>(queda);
-  const [listo, ponListo] = useState(true), [fase, ponFase] = useState<Fase>(queda), [real, ponReal] = useState<number | null>(null), [t, ponT] = useState(""), [op, ponOp] = useState(-1), [falta, ponFalta] = useState("");
-  const [frase, ponFrase] = useState(""), [leyo, ponLeyo] = useState(false), [gemelo, ponGemelo] = useState(false);
-  const semilla = useMemo(() => queda?.semilla ?? 100 + vuelta * 7919 + (Date.now() % 100_000), [queda, vuelta]), { o, unidad, min, max = Infinity } = d.apuesta, leeApuesta = (x: string) => lee(x, { enPorcentaje: /puntos|de cada 100/.test(unidad) }), ap = o ? op : leeApuesta(t);
+  const [listo, ponListo] = useState(true), [fase, ponFase] = useRecuerdo<Fase>(`fase-${vuelta}`, queda), [real, ponReal] = useRecuerdo<number | null>(`real-${vuelta}`, null), [t, ponT] = useState(""), [op, ponOp] = useState(-1), [falta, ponFalta] = useState("");
+  const [frase, ponFrase] = useRecuerdo(`frase-${vuelta}`, ""), [leyo, ponLeyo] = useRecuerdo(`leyo-${vuelta}`, false), [gemelo, ponGemelo] = useRecuerdo(`gemelo-${vuelta}`, false);
+  const [vista, ponVista] = useRecuerdo<{ semilla: number; mandos: ReturnType<typeof leeMandos> } | null>(`mesa-${vuelta}`, null), [volvio] = useState(real !== null ? fase : null); // ya vio el resultado, fue a una ficha y volvió
+  const semilla = useMemo(() => queda?.semilla ?? (volvio ? vista?.semilla : undefined) ?? 100 + vuelta * 7919 + (Date.now() % 100_000), [queda, volvio, vuelta]), { o, unidad, min, max = Infinity } = d.apuesta, leeApuesta = (x: string) => lee(x, { enPorcentaje: /puntos|de cada 100/.test(unidad) }), ap = o ? op : leeApuesta(t);
   const orden = useMemo(() => (o ?? []).map((_, i) => i).sort((a, b) => ((a * 3 + 2) % 5) - ((b * 3 + 2) % 5)), [o]);
   useEffect(() => {
     let quita = () => {}, fuera = false;
@@ -62,11 +64,13 @@ function Mesa({ d, vuelta, otra }: { d: Dinamica; vuelta: number; otra: () => vo
           const a = apostado.current;
           if (!a) return;
           apostado.current = null; // solo cuenta la primera vez
+          ponVista({ semilla, mandos: leeMandos(f) });
           f.disabled = false; f.hidden = f.childElementCount === 0;
           ponReal(r);
           anota({ tipo: "dinamica", dinamica: d.id, apuesta: a.apuesta, seguridad: a.seguridad, real: r, cerca: !seCalifica(d.id) ? undefined : o ? a.apuesta === r : d.id === "sube-baja" ? Math.abs(a.apuesta - r) <= 1 : cerca(a.apuesta, r, deCien(d)), decision, semilla });
         } });
         if (queda) { ponMandos(f, queda.mandos); f.disabled = true; juego.current.alApostar(queda.apuesta); }
+        else if (volvio) { if (vista) ponMandos(f, vista.mandos); f.hidden = f.childElementCount === 0; juego.current.alApostar(volvio.apuesta); }
       });
     });
     return () => { fuera = true; quita(); };

@@ -57,11 +57,23 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
     lienzo.pon(w, h, s);
   };
   const mil = () => {
-    const r = azar(m.semilla + 1000 * ++tanda), primera = !visto, n = o.veces?.() ?? 1000;
-    l = Array.from({ length: n }, () => o.una(r)); visto = true;
+    const r = azar(m.semilla + 1000 * ++tanda), primera = !visto, n = o.veces?.() ?? 1000, van: U[] = [];
+    para();
+    // Por tandas cortas, para que la pantalla responda y la montaña se vea crecer.
+    const sigue = () => {
+      const t = performance.now();
+      while (van.length < n && performance.now() - t < 40) van.push(o.una(r));
+      const seguido = van.length === n && l !== van;
+      l = van;
+      if (van.length < n) { u = 1; pinta(); const k = requestAnimationFrame(sigue); para = () => cancelAnimationFrame(k); } else acaba(primera, seguido);
+    };
+    sigue();
+  };
+  const acaba = (primera: boolean, seguido: boolean) => {
+    visto = true;
     const s = o.cuenta(l);
     habla.innerHTML = s.dice; b1.hidden = true; b2.textContent = "Repetir la simulación"; b2.classList.add("dos");
-    para(); para = anima(primera ? 900 : 300, (x) => { u = x; pinta(); });
+    if (seguido) para = anima(primera ? 900 : 300, (x) => { u = x; pinta(); }); else pinta();
     if (primera) m.revela(s);
   };
   m.alSalir(() => para());
@@ -70,9 +82,9 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
     previo(v: number) { apuesta = Number.isFinite(v) ? v : null; pinta(); },
     alApostar(v: number) { apuesta = v; f.hidden = false; pinta(); },
     /** El diseño de los mandos no se puede simular: la figura sigue con el anterior y lo dice. */
-    noSimula(porque: string) { if (visto) habla.innerHTML = `${porque} La figura muestra el diseño anterior.`; },
+    noSimula(porque: string) { b1.disabled = b2.disabled = true; if (visto) habla.innerHTML = `${porque} La figura muestra el diseño anterior.`; },
     /** Cambió una decisión: después de revelar se ve al momento. */
-    rehace() { if (visto) mil(); else pinta(); },
+    rehace() { b1.disabled = b2.disabled = false; if (visto) mil(); else pinta(); },
   };
 }
 export const soles = (x: number, d = 1) => `${fijo(x, d)} soles`;

@@ -247,9 +247,10 @@ weighted.mean(si, W)          # 0.42, real
 weighted.mean(si, W * phi)    # 0.45, sin ajustar
 
 # con una base: peso por el inverso de la tasa de su celda
-base |> dplyr::mutate(tasa = weighted.mean(contesto, peso),
-                      peso_nr = peso / tasa, .by = celda) |>
-  dplyr::filter(contesto == 1)
+base <- base |> dplyr::mutate(tasa = weighted.mean(contesto, peso),
+                              peso_nr = peso / tasa, .by = celda)
+stopifnot("Hay celdas sin respuestas: júntalas con otra" = all(base$tasa > 0))
+base <- dplyr::filter(base, contesto == 1)
 ```
 
 ## Para el informe

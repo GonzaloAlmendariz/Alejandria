@@ -78,6 +78,9 @@ La primera.
 
 ## En R
 ```r
+# las mismas personas en las dos regresiones
+base <- na.omit(base[c("ingreso", "estudios", "formal")])
+
 # una pregunta, una regresión
 total <- lm(ingreso ~ estudios, base)             # estudiar, por cualquier vía
 formal <- lm(ingreso ~ formal + estudios, base)   # empleo formal, limpio de estudios

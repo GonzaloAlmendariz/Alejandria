@@ -58,7 +58,7 @@ $$E\bigl[\n{1}{E(Y\mid G)}\bigr]=\n{2}{E(Y)}$$
 :::
 ### b. Lo que depende del grupo sale
 :::anota
-$$E\bigl[\n{1}{h(G)}\,Y\mid G\bigr]=\n{2}{h(G)}\,E(Y\mid G)$$
+$$\begin{aligned}&E\bigl[\n{1}{h(G)}\,Y\mid G\bigr]\\[4pt]&\quad=\n{2}{h(G)}\,E(Y\mid G)\end{aligned}$$
 1 arriba | algo que solo depende del grupo
 2 abajo | dentro del grupo no cambia: sale
 :::

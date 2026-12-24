@@ -10,10 +10,12 @@ import path from "node:path";
 import { todo } from "../contenido.mjs";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
-const raiz = path.resolve(import.meta.dirname, "../.."), port = 5390, url = `http://127.0.0.1:${port}/`;
+const raiz = path.resolve(import.meta.dirname, "../.."), port = 5390, url = `http://127.0.0.1:${port}/`, url2 = `http://127.0.0.1:${port + 1}/`;
 const solo = process.argv.find((a) => a.startsWith("--solo="))?.slice(7), fotos = process.argv.find((a) => a.startsWith("--fotos="))?.slice(8);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-qa-"));
-const sirve = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview"], { cwd: raiz, env: { ...process.env, PORT: String(port), ALEJANDRIA_CARPETA: path.join(tmp, "c"), ALEJANDRIA_ESPEJO: path.join(tmp, "e") }, stdio: ["ignore", "ignore", "inherit"] });
+// Cada aparato tiene su servidor y su carpeta de avance: si los comparten, lo que responde uno cambia lo que ve el otro.
+// Los dos solo sirven lo ya compilado, así que pueden convivir: por eso se omite el bloqueo de Vite.
+const sirven = [0, 1].map((k) => spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--bypass-lock"], { cwd: raiz, env: { ...process.env, PORT: String(port + k), ALEJANDRIA_CARPETA: path.join(tmp, `c${k}`), ALEJANDRIA_ESPEJO: path.join(tmp, `e${k}`) }, stdio: ["ignore", "ignore", "inherit"] }));
 const fallas = [], falla = (donde, que) => { fallas.push(`${donde}: ${que}`); console.log(`  FALLA ${donde}: ${que}`); };
 const { fichas, capitulos, guias, historias, dinamicas } = todo(raiz);
 const van = fichas.filter((f) => !solo || f.id === solo || solo === `cap${String(f.cap).padStart(2, "0")}`);
@@ -21,12 +23,12 @@ const van = fichas.filter((f) => !solo || f.id === solo || solo === `cap${String
 async function pagina(b, op) {
   const c = await b.newContext({ reducedMotion: "reduce", ...op }), p = await c.newPage();
   p.setDefaultTimeout(8000);
-  p.donde = "";
+  p.donde = ""; p.url0 = op.hasTouch ? url2 : url;
   p.on("console", (m) => { if (m.type() === "error") falla(p.donde, `consola: ${m.text()}`); });
   p.on("pageerror", (e) => falla(p.donde, `error: ${e.message}`));
   return p;
 }
-const abre = async (p, ruta, espera, state = "visible") => { p.donde = ruta; await p.goto(`${url}#${ruta}`); await p.waitForSelector(espera, { state }); await p.waitForFunction(() => !document.querySelector("[data-por-partes]")); await p.evaluate(() => document.fonts.ready.then(() => new Promise((s) => requestAnimationFrame(() => requestAnimationFrame(s))))); };
+const abre = async (p, ruta, espera, state = "visible") => { p.donde = ruta; await p.goto(`${p.url0}#${ruta}`); await p.waitForSelector(espera, { state }); await p.waitForFunction(() => !document.querySelector("[data-por-partes]")); await p.evaluate(() => document.fonts.ready.then(() => new Promise((s) => requestAnimationFrame(() => requestAnimationFrame(s))))); };
 async function mide(p) {
   const r = await p.evaluate(() => {
     const ancho = document.documentElement.clientWidth, fuera = [];
@@ -76,7 +78,7 @@ async function mueve(p) {
 
 let b;
 try {
-  for (let i = 0; ; i++) { try { await fetch(url); break; } catch { if (i > 80) throw new Error("no abrió el servidor"); await new Promise((s) => setTimeout(s, 100)); } }
+  for (let i = 0; ; i++) { try { await fetch(url); await fetch(url2); break; } catch { if (i > 80) throw new Error("no abrió el servidor"); await new Promise((s) => setTimeout(s, 100)); } }
   b = await chromium.launch();
   const trabajos = van.map((f) => async (p, tel) => {
     await abre(p, `/ficha/${f.id}`, `[data-ficha="${f.id}"]`);
@@ -141,7 +143,7 @@ try {
   console.log(`${van.length} fichas, ${trabajos.length} pantallas por dos aparatos: ${fallas.length ? `${fallas.length} fallas` : "sin fallas"}`);
 } finally {
   await b?.close();
-  sirve.kill();
+  sirven.forEach((x) => x.kill());
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 process.exitCode = fallas.length ? 1 : 0;
