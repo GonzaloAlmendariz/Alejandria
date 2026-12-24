@@ -6,7 +6,7 @@ capitulos: [20]
 fichas: [cramer]
 linea: 'La cota de Cramér-Rao salió de la pregunta de un alumno.'
 ---
-En 1944 C. R. Rao, de unos 24 años, daba clases de estimación en Calcuta. Mencionó un resultado de Fisher: en muestras muy grandes, ningún estimador puede ser más preciso que cierto límite. Un alumno, Vinayak Dandekar, preguntó si también valía para muestras finitas. Rao no supo contestar. Esa noche lo resolvió con una desigualdad que ya conocía y al día siguiente lo llevó a clase. Lo publicó en 1945.
+En 1944 C. R. Rao, de unos 24 años, daba clases de estimación en Calcuta. Mencionó un resultado de Fisher: en muestras muy grandes, ningún [[buen-estimador|estimador]] puede ser más preciso que cierto límite. Un alumno, Vinayak Dandekar, preguntó si también valía para muestras finitas. Rao no supo contestar. Esa noche lo resolvió con una desigualdad que ya conocía y al día siguiente lo llevó a clase. Lo publicó en 1945.
 
 Había llegado al instituto de estadística después de otro intento: buscaba un puesto militar y lo rechazaron por joven.
 

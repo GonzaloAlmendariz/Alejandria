@@ -17,12 +17,15 @@ dice("laplace", "28.35", "2 037 615", "215 599")
 
 assert comb(8, 4) == 70 and comb(12, 6) == 924
 assert sum(comb(4, k) * comb(4, 4 - k) for k in (3, 4)) == 17
+assert [comb(4, k) * comb(4, 4 - k) for k in (4, 3, 2, 1, 0)] == [1, 16, 36, 16, 1]
+assert "FORMAS = [1, 16, 36, 16, 1]" in (RAIZ / "src" / "figuras" / "historias.ts").read_text(encoding="utf8")
 dice("tazas", "17 de 70", "1 en 924")
 
 # Sin cambio de agua, la segunda zona habría crecido como la primera.
 espera = 3905 * 2458 / 2261
 assert round(espera) == 4245
-dice("snow", "2 261", "2 458", "3 905", "2 547", "4 245")
+assert round(100 * (1 - 2547 / espera)) == 40
+dice("snow", "40 %", "2 261", "2 458", "3 905", "2 547", "4 245")
 
 exacta = F(sum(comb(3600, k) for k in range(1770, 1831)), 2**3600)
 cerca(exacta, 0.6907, 5e-5)

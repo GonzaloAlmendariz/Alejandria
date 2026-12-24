@@ -282,16 +282,17 @@ export function compilaGuia(archivo) {
   };
 }
 
-/** Una historia: media página, idea principal, información sin confirmar y fuentes. */
+/** Una historia: media página, resultado (si una figura pide estimarlo antes), idea principal, información sin confirmar y fuentes. */
 export function compilaHistoria(archivo) {
   const [c, crudo] = cabecera(archivo), cuerpo = crudo.replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0"); // 2 037 615 no se parte en dos líneas
   const [relato, partes] = corta(cuerpo, "##");
   const p = Object.fromEntries(partes), duda = ["Información sin confirmar", "Puntos en disputa"].find((x) => p[x]);
   for (const x of ["Idea principal", "Fuentes"]) if (!p[x]) throw new Error(`${archivo}: falta "${x}"`);
+  if (c.figura && !["tazas", "snow"].includes(c.figura)) throw new Error(`${archivo}: no existe la figura "${c.figura}"`);
   if (!duda) throw new Error(`${archivo}: falta "Información sin confirmar" o "Puntos en disputa"`);
   return {
     id: path.basename(archivo, ".md"), titulo: c.titulo, anio: c.anio, cuando: String(c.cuando ?? c.anio), lugar: c.lugar, capitulos: c.capitulos ?? [], fichas: c.fichas ?? [], linea: c.linea,
-    html: texto(relato), queda: texto(p["Idea principal"]), duda: { titulo: duda, html: texto(p[duda]) }, fuentes: texto(p.Fuentes),
+    html: texto(relato), figura: c.figura, resultado: p.Resultado && texto(p.Resultado), queda: texto(p["Idea principal"]), duda: { titulo: duda, html: texto(p[duda]) }, fuentes: texto(p.Fuentes),
   };
 }
 
