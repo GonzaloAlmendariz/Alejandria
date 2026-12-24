@@ -116,6 +116,16 @@ const nombraLaCorrecta = (solucion, opciones) => {
   return solucion.replace(/^La primera\.(?=\s|$)/, () => `La opción correcta es: ${bien}${/[.?!]"?$/.test(bien) ? "" : "."}${porque}`);
 };
 
+/** Un cálculo ajeno con un error: cada línea es una opción, en su orden. Las de antes están bien y las de después lo arrastran. */
+function calculo(arg, dentro) {
+  const malo = Number(arg) - 1, filas = dentro.split("\n"), lineas = filas.filter((l) => l.startsWith("- ")).map((l) => l.slice(2).split(" | ")), corrige = filas.find((l) => l.startsWith("corrige | "))?.split(" | ");
+  if (!lineas[malo] || corrige?.length !== 3 || lineas.some((l) => l.length !== 2)) throw new Error(`:::calculo ${arg} necesita líneas "- paso | cuenta" y "corrige | cuenta | por qué"`);
+  const dice = (i) => (i === malo ? `${texto(corrige[2])}${texto(`Línea corregida: ${corrige[1]}.`)}` : texto(i < malo ? "Esta línea está bien. El error empieza después." : "La operación está bien hecha con el número que recibió. El error empieza antes."));
+  const opciones = lineas.map(([paso, cuenta], i) => ({ html: `<span class="linea"><span class="cual">${i + 1}</span><span>${texto(paso, true)}</span><span>${texto(cuenta, true)}</span></span>`, dice: dice(i) }));
+  // La correcta va primera, como en toda elección; "orden" dice cómo se muestran.
+  return { opciones: [opciones[malo], ...opciones.filter((_, i) => i !== malo)], orden: opciones.map((_, i) => (i === malo ? 0 : i < malo ? i + 1 : i)) };
+}
+
 function problema([titulo, cuerpo], donde) {
   const [enunciado, extra] = bloques(cuerpo);
   const p = { titulo, html: texto(enunciado), errores: [], pistas: [], solucion: "" };
@@ -136,7 +146,8 @@ function problema([titulo, cuerpo], donde) {
         const [o, r = ""] = l.replace(/^- /, "").split(" :: ");
         return { html: texto(o, true), dice: texto(r, true) };
       });
-    } else if (tipo === "pista") p.pistas.push(texto(dentro));
+    } else if (tipo === "calculo") Object.assign(p, calculo(arg, dentro));
+    else if (tipo === "pista") p.pistas.push(texto(dentro));
     else if (tipo === "solución") p.solucion = texto(nombraLaCorrecta(dentro, extra.find((x) => x.tipo === "opciones")?.dentro));
     else throw new Error(`${donde}: bloque desconocido ":::${tipo}" en un problema`);
   }

@@ -217,6 +217,21 @@ Escribe las dos con los cuatro promedios.
 :::solución
 $(\bar Y_{11}-\bar Y_{01})-(\bar Y_{10}-\bar Y_{00})$ tiene los mismos cuatro términos con los mismos signos. Es la diferencia después menos la diferencia antes: "la brecha se movió en 3". La segunda resta mide el sesgo de selección y lo quita, si no cambió.
 :::
+### Cálculo ajeno del efecto de un programa
+El ahorro promedio de quienes recibieron un programa pasó de 30 a 42 soles. En el grupo sin programa pasó de 28 a 35. Una línea del cálculo tiene un error y las siguientes arrastran su resultado. ¿En cuál empieza?
+:::calculo 3
+- Cambio con programa | $42-30=12$
+- Cambio sin programa | $35-28=7$
+- Efecto del programa | $42-35=7$
+- Efecto sobre el valor inicial | $7/30=23$ %
+corrige | $12-7=5$ | Se restaron los niveles finales, y los grupos ya empezaban distintos. Se restan los cambios. El efecto es de 5 soles, 17 % del valor inicial.
+:::
+:::pista
+¿Los dos grupos empezaban en el mismo nivel?
+:::
+:::solución
+El error está en el efecto del programa. La diferencia final, 7, incluye los 2 soles que ya había al inicio. Con los cambios queda $12-7=5$, y $5/30=17$ %.
+:::
 
 ## Cuándo no vale
 - **Si los grupos no iban a cambiar igual.** Es lo que hay que defender. Mira [[paralelas|tendencias paralelas]].

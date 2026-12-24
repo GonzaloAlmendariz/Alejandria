@@ -71,6 +71,13 @@ try {
     await hasta("Cierre"); await p.locator(".cierre").waitFor(); assert.match(await p.locator(".cierre").innerText(), /Problemas resueltos sin ayuda/); await foto(p.locator("article"), "cierre"); await p.getByText(/^Error repetido/).waitFor(); await p.getByRole("button", { name: "Quitar de la lista" }).click(); await p.getByText(/^Error repetido/).waitFor({ state: "detached" });
     await p.getByRole("button", { name: "Problema pendiente" }).click(); await p.getByRole("heading", { name: /: Problemas$/ }).waitFor();
   });
+  await paso("un cálculo ajeno se revisa por líneas y dos errores ofrecen una ficha previa", async () => {
+    await va("/ficha/estratos"); const ajeno = p.locator("#s-problemas .pro > li").filter({ hasText: "Cálculo ajeno" }), linea = (k) => ajeno.locator(".opciones button").nth(k - 1);
+    await linea(1).getByText("Peso de cada zona").waitFor(); await linea(5).click(); await ajeno.getByText("El error empieza antes.").waitFor();
+    assert.equal(await p.locator(".sugerencia").count(), 0);
+    await problema(2).locator(".opciones button").filter({ hasNotText: "El nivel socioeconómico" }).first().click(); await problema(2).locator(".sugerencia").getByText(/^Ficha previa: /).waitFor(); await foto(problema(2), "previa");
+    await linea(3).click(); await ajeno.getByText("Línea corregida:").waitFor(); await foto(ajeno, "calculo");
+  });
   await paso("5. un acierto después de abrir y ocultar la solución cuenta como hecho con ayuda", async () => {
     await va("/ficha/fpc"); await problema(1).getByText("Ver la solución").click(); await problema(1).getByText("Ocultar la solución").click();
     await problema(1).locator("input").fill("0.8"); await problema(1).getByRole("button", { name: "Comprobar" }).click();
