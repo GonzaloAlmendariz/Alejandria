@@ -1,6 +1,6 @@
 import path from "node:path";
 import { expect, it } from "vitest";
-import { CUENTAS, inicio, numeros } from "../src/pantallas/Calculadora";
+import { CUENTAS, inicio, numeros } from "../src/comun/cuentas";
 // @ts-expect-error módulo de construcción sin tipos
 import { todo } from "../scripts/contenido.mjs";
 import type { Ficha, Guia } from "../src/tipos";

@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { expect, it } from "vitest";
-import { comoSeLee, CUENTAS, inicio, numeros } from "../src/pantallas/Calculadora";
+import { comoSeLee, CUENTAS, inicio, numeros } from "../src/comun/cuentas";
 import { leeLista } from "../src/comun/numeros";
 
 /* Cada calculadora se rehace en Python por otro camino. Aquí se busca cada número en lo que muestra la app. */

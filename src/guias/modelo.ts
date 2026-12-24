@@ -1,4 +1,4 @@
-import { comoSeLee } from "../pantallas/Calculadora";
+import { comoSeLee } from "../comun/cuentas";
 import { cuantil, fijo, lee, Phi } from "../comun/numeros";
 
 /* Una guía con datos propios: los campos se reparten entre los pasos con ":::campos" y todos alimentan un solo resultado. */

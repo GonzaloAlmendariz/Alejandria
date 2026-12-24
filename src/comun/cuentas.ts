@@ -1,0 +1,327 @@
+import { propios } from "./algebra";
+import { cuantil, fijo, lee, media, Phi, S2, Sxy, tCuantil } from "./numeros";
+
+type Campo = [clave: string, rotulo: string, inicial: string];
+/** En los campos de `listas` se escriben varios números; llegan en el segundo argumento. Los de `opcionales` pueden quedar vacíos. */
+type Cuenta = { campos: Campo[]; listas?: string[]; opcionales?: string[]; hace: (x: Record<string, number>, listas: Record<string, number[]>) => { valor: string; dice: string } | string };
+const num = (x: number) => (Math.abs(x) >= 100 ? fijo(x, 1) : Math.abs(x) < 0.1 && x !== 0 ? fijo(x, 4) : fijo(x, 2));
+/** Una cantidad que la persona escribió: entera se repite igual, sin decimales. */
+const cant = (x: number) => (Number.isInteger(x) ? String(x).replace("-", "−") : num(x));
+const fpc = (n: number, N: number) => (Number.isFinite(N) && N > 0 ? 1 - n / N : 1);
+
+const Z = cuantil(0.975), Z80 = cuantil(0.8);
+/** El valor crítico al 95 % con v grados de libertad. Desde 500 ya coincide con el de la normal en dos decimales. */
+const critico = (v: number) => (v >= 500 ? Z : tCuantil(0.975, v));
+const grados = (v: number) => `${num(v).replace(/\.0+$/, "")} ${v === 1 ? "grado" : "grados"} de libertad`;
+/** Con pocos casos esperados, el intervalo habitual de un porcentaje no llega a la confianza que declara. */
+const pocos = (n: number, p: number) => { const k = (n * Math.min(p, 100 - p)) / 100; return k < 10 ? ` En la categoría menos frecuente se esperan ${fijo(k, 1)} casos. Con menos de 10, el intervalo habitual contiene el valor real menos veces de lo que declara. Conviene usar el de Wilson.` : ""; };
+const SINPOBLACION = "La población debe ser de 1 o más. Si es muy grande, el campo puede quedar vacío.";
+const PORGRUPOS = " Si se sortearon grupos y son pocos, el poder real es menor, porque depende de la cantidad de grupos.";
+/** Poder de una comparación con v grados de libertad, si el efecto mide k errores estándar. Con pocos casos la desviación también varía, y se usa la aproximación normal a la t no central. */
+const ajuste = (v: number) => { const t = critico(v); return v >= 500 ? { t, a: 1 } : { t: t * (1 - 1 / (4 * v)), a: Math.sqrt(1 + (t * t) / (2 * v)) }; };
+const poderDe = (k: number, v: number) => { const { t, a } = ajuste(v); return Phi((k - t) / a) + Phi((-k - t) / a); };
+
+/** Calculadoras para usar con tus números. Un campo vacío de N quiere decir población enorme. */
+export const CUENTAS: Record<string, Cuenta> = {
+  "error-estandar": { campos: [["s", "Desviación, s", "9"], ["n", "Muestra, n", "100"], ["N", "Población, N", "900"], ["m", "Media", "21.6"]], opcionales: ["N", "m"], hace: ({ s, n, N, m }) => {
+    if (!(n > 0) || s < 0) return "La muestra debe ser mayor que cero y la desviación no puede ser negativa.";
+    if (N < 1) return SINPOBLACION;
+    if (N < n) return "La muestra no puede ser mayor que la población.";
+    const e = Math.sqrt((fpc(n, N) * s * s) / n), t = n > 1 ? critico(n - 1) : NaN;
+    return { valor: num(e), dice: `Es el error estándar, en las unidades de tu variable.${!Number.isFinite(m) ? "" : n > 1 ? ` El intervalo al 95 % va de ${num(m - t * e)} a ${num(m + t * e)}. Con ${grados(n - 1)}, el error se multiplica por ${fijo(t, 2)}.` : " Con un solo caso no se puede calcular el intervalo."}${N > 0 ? ` Sin corrección sería ${num(s / Math.sqrt(n))}.` : ""}` };
+  } },
+  intervalo: { campos: [["m", "Estimación", "14.2"], ["e", "Error estándar", "0.458"], ["c", "Confianza, en %", "95"]], hace: ({ m, e, c }) => {
+    if (!(c > 0 && c < 100) || e < 0) return "La confianza va entre 0 y 100, y el error no puede ser negativo.";
+    const z = cuantil(0.5 + c / 200);
+    return { valor: `${num(m - z * e)} a ${num(m + z * e)}`, dice: `Es la estimación más y menos ${fijo(z, 2)} errores estándar: un margen de ${num(z * e)}.` };
+  } },
+  "cuanta-gente": { campos: [["e", "Margen, en puntos", "5"], ["p", "Proporción, en %", "50"], ["N", "Población, N", ""], ["c", "Confianza, en %", "95"]], opcionales: ["N"], hace: ({ e, p, N, c }) => {
+    if (N < 1) return SINPOBLACION;
+    if (!(e > 0) || !(p > 0 && p < 100) || !(c > 0 && c < 100)) return "El margen debe ser mayor que cero; la proporción y la confianza, entre 0 y 100.";
+    const z = cuantil(0.5 + c / 200), n0 = (z * z * p * (100 - p)) / (e * e), n = N > 0 ? n0 / (1 + (n0 - 1) / N) : n0;
+    return { valor: String(Math.ceil(n - 1e-9)), dice: `personas que respondan, con muestra aleatoria simple.${N > 0 ? ` En una población enorme serían ${Math.ceil(n0 - 1e-9)}.` : ""} Con una muestra por manzanas o aulas hacen falta más.${e >= Math.min(p, 100 - p) ? ` Con ese margen, el intervalo incluye valores imposibles. Para una proporción de ${p} % conviene un margen de ${num(Math.min(p, 100 - p) / 3)} puntos o menos.` : ""}${pocos(Math.ceil(n - 1e-9), p)}` };
+  } },
+  fpc: { campos: [["n", "Muestra, n", "150"], ["N", "Población, N", "1200"]], hace: ({ n, N }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(1 - n / N), dice: `La varianza se multiplica por ese número y el error estándar por su raíz, ${num(Math.sqrt(1 - n / N))}.` }) },
+  peso: { campos: [["n", "Muestra, n", "8"], ["N", "Población, N", "40"], ["t", "Suma en la muestra", "55"]], opcionales: ["t"], hace: ({ n, N, t }) => (!(N > 0) || !(n > 0) || n > N ? "La muestra va de 1 hasta la población." : { valor: num(N / n), dice: `Cada entrevistado representa a ${num(N / n)} personas.${Number.isFinite(t) ? ` El total estimado es ${num((N / n) * t)}.` : ""}` }) },
+  covarianza: { campos: [["a", "Covarianza", "3.5"], ["b", "Desviación de x", "2.1"], ["c", "Desviación de y", "2.5"]], hace: ({ a, b, c }) => { const r = a / b / c; return !(b > 0 && c > 0) ? "Las desviaciones deben ser mayores que cero." : Math.abs(r) > 1.0005 ? "La covarianza no puede ser tan grande con esas desviaciones. Revisa los números." : { valor: num(r), dice: "Es la correlación, que va de −1 a 1 y no depende de las unidades." }; } },
+  estratos: { campos: [["w", "Estrato 1, % de la población", "50"], ["a", "Desviación, estrato 1", "10"], ["n", "Entrevistas, estrato 1", "50"], ["b", "Desviación, estrato 2", "17.3"], ["m", "Entrevistas, estrato 2", "50"]], hace: ({ w, a, n, b, m }) => {
+    if (!(w > 0 && w < 100 && a >= 0 && b >= 0 && n > 0 && m > 0)) return "El porcentaje va entre 0 y 100 y las entrevistas deben ser más de cero.";
+    const p = w / 100, e = Math.sqrt((p * p * a * a) / n + ((1 - p) ** 2 * b * b) / m), k = p * a + (1 - p) * b, t = n + m;
+    return { valor: num(e), dice: `Es el error estándar del promedio de los dos estratos, en una población grande.${k > 0 ? ` Con las mismas ${t} entrevistas, el menor error posible es ${num(k / Math.sqrt(t))}, con ${Math.round((t * p * a) / k)} en el primero.` : ""}` };
+  } },
+  deff: { campos: [["n", "Entrevistas", "1200"], ["b", "Entrevistas por punto", "20"], ["r", "Correlación intraclase", "0.10"]], hace: ({ n, b, r }) => {
+    if (!(n > 0 && b >= 1 && n >= b)) return "Hace falta al menos una entrevista por punto, y no más por punto que en total.";
+    if (!(r <= 1 && 1 + (b - 1) * r > 0)) return "La correlación intraclase no puede pasar de 1 ni bajar de −1/(b − 1).";
+    const d = 1 + (b - 1) * r;
+    return { valor: fijo(d, 2), dice: `Es el efecto de diseño, cociente de varianzas. El de errores estándar es ${fijo(Math.sqrt(d), 2)}. Las ${n} entrevistas equivalen a ${Math.round(n / d)} de una muestra simple, y un porcentaje cercano a 50 tiene un margen de ±${fijo(100 * Z * Math.sqrt((0.25 * d) / n), 1)} puntos.` };
+  } },
+  "dos-etapas": { campos: [["c", "Grupos elegidos", "10"], ["m", "Tamaño del grupo, según la lista", "40"], ["t", "Total de personas, según la lista", "2000"], ["r", "Personas encontradas en el grupo", "32"], ["b", "Personas elegidas en el grupo", "8"]], hace: ({ c, m, t, r, b }) => {
+    if (!(c > 0 && m > 0 && t >= m && r > 0 && b > 0)) return "Todo debe ser mayor que cero, y el total no puede ser menor que el grupo.";
+    if (b > r) return "No puedes elegir más personas de las que hay en el grupo.";
+    const g = (c * m) / t;
+    if (g > 1) return "El grupo es tan grande que su probabilidad pasa de 1. Se incluye siempre y el sorteo se hace entre los demás.";
+    return { valor: num(t * r / (c * m * b)), dice: `Es el peso de cada persona elegida. El grupo sale con probabilidad ${num(g)} y, si sale, la persona con ${num(b / r)}. El producto es ${fijo((g * b) / r, 4)}.` };
+  } },
+  ultimo: { campos: [["z", "Estimación de cada unidad primaria", "18, 25, 21, 30, 26"]], listas: ["z"], hace: (_, { z }) => {
+    if (z.length < 2 || z.some((v) => !Number.isFinite(v))) return "Escribe al menos dos números, separados por comas y con punto decimal.";
+    const e = Math.sqrt(S2(z) / z.length), m = media(z), q = tCuantil(0.975, z.length - 1);
+    return { valor: num(e), dice: `Es el error estándar. La estimación es ${num(m)}. Con ${z.length - 1} grados de libertad el valor crítico es ${fijo(q, 2)}, y el intervalo al 95 % va de ${num(m - q * e)} a ${num(m + q * e)}.` };
+  } },
+  calibracion: { campos: [["a", "Peso total: mujeres en A", "400"], ["b", "Mujeres en B", "200"], ["c", "Hombres en A", "300"], ["d", "Hombres en B", "100"], ["f", "Total real de mujeres", "500"], ["g", "Total real en A", "600"], ["p", "Población", "1000"]], hace: ({ a, b, c, d, f, g, p }) => {
+    if (!(Math.min(a, b, c, d) > 0 && f > 0 && g > 0 && p > f && p > g)) return "Los cuatro grupos necesitan peso, y la población debe ser mayor que cada total.";
+    let w = [a, b, c, d];
+    for (let i = 0; i < 500; i++) {
+      const [m, h] = [f / (w[0] + w[1]), (p - f) / (w[2] + w[3])];
+      w = [w[0] * m, w[1] * m, w[2] * h, w[3] * h];
+      const [x, y] = [g / (w[0] + w[2]), (p - g) / (w[1] + w[3])];
+      w = [w[0] * x, w[1] * y, w[2] * x, w[3] * y];
+    }
+    return { valor: w.map((v) => fijo(v, 0)).join(", "), dice: `Son los cuatro grupos después del raking: mujeres en A, mujeres en B, hombres en A y hombres en B. Multiplica los pesos por ${[a, b, c, d].map((v, i) => fijo(w[i] / v, 3)).join(", ")}.` };
+  } },
+  "sesgo-varianza": { campos: [["n", "Encuestas", "600"], ["p", "Porcentaje", "50"], ["f", "Efecto de diseño", "1"], ["b", "Sesgo, en puntos", "5"]], hace: ({ n, p, f, b }) => {
+    if (!(n > 0 && f > 0 && p > 0 && p < 100)) return "El porcentaje va entre 0 y 100, y lo demás debe ser mayor que cero.";
+    const e = Math.sqrt((f * p * (100 - p)) / n), t = Math.hypot(e, b), k = b / e;
+    return { valor: fijo(t, 2), dice: `Es la raíz del error cuadrático medio, en puntos. El error estándar es ${fijo(e, 2)}. El ${fijo((100 * b * b) / (t * t), 0)} % del error cuadrático medio viene del sesgo, y el intervalo del 95 % contiene el valor real el ${fijo(100 * (Phi(1.96 - k) - Phi(-1.96 - k)), 1)} % de las veces.${pocos(n / f, p)}` };
+  } },
+  fiabilidad: { campos: [["r", "Correlación entre preguntas", "0.40"], ["k", "Número de preguntas", "4"], ["m", "Fiabilidad deseada", "0.80"]], opcionales: ["m"], hace: ({ r, k, m }) => {
+    if (!(r > 0 && r < 1 && k >= 1)) return "La correlación va entre 0 y 1, y hace falta al menos una pregunta.";
+    const a = (k * r) / (1 + (k - 1) * r);
+    return { valor: fijo(a, 2), dice: `Es la fiabilidad del promedio, igual al alfa de Cronbach si las preguntas son paralelas. Su correlación máxima con el concepto es ${fijo(Math.sqrt(a), 2)}.${m > 0 && m < 1 ? ` Para llegar a ${m} hacen falta ${Math.ceil((m * (1 - r)) / (r * (1 - m)) - 1e-9)} preguntas así.` : ""}` };
+  } },
+  "mal-elegidos": { campos: [["n", "Respuestas", "10000"], ["p", "Población", "25000000"], ["r", "Relación entre participar y opinar", "0.005"]], hace: ({ n, p, r }) => {
+    if (!(n > 0 && p > n && Math.abs(r) <= 1)) return "Las respuestas deben ser menos que la población, y la relación va de −1 a 1.";
+    const f = n / p, e = Math.abs(r) * Math.sqrt((1 - f) / f) * 50;
+    return { valor: r ? fijo(f / (1 - f) / (r * r), 0) : fijo(n, 0), dice: `Es el tamaño de una muestra sorteada con un error parecido. En un porcentaje cercano a 50, el error es de ${e > 50 ? "más de 50" : num(e)} puntos. La fórmula del margen daría ±${num(98 / Math.sqrt(n))}.` };
+  } },
+  recta: { campos: [["x", "Valores de x", "1 2 3"], ["y", "Valores de y", "4 3 8"]], listas: ["x", "y"], hace: (_, { x, y }) => {
+    if (x.length < 2 || x.length !== y.length) return "Escribe la misma cantidad de valores en las dos listas.";
+    if (S2(x) === 0) return "Todos los x son iguales: no hay pendiente.";
+    const b = Sxy(x, y) / S2(x), a = media(y) - b * media(x);
+    return { valor: num(b), dice: `Es la pendiente. La recta es ${num(a)} ${b < 0 ? "−" : "+"} ${num(Math.abs(b))}x${S2(y) > 0 ? `, y explica el ${fijo((100 * Sxy(x, y) ** 2) / S2(x) / S2(y), 1)} % de la variación de y` : ""}.` };
+  } },
+  omitida: { campos: [["b", "Coeficiente con todo incluido", "1.1"], ["g", "Efecto de la variable omitida", "4"], ["d", "Cambio de la omitida cuando x sube en 1", "0.2"]], hace: ({ b, g, d }) => {
+    const s = g * d;
+    return { valor: num(b + s), dice: `Es el coeficiente sin esa variable. El sesgo es ${num(s)}${s === 0 ? "." : `: el coeficiente sale ${s > 0 ? "más alto" : "más bajo"} que el de la regresión completa.`}` };
+  } },
+  robusto: { campos: [["n", "Casos, grupo 1", "50"], ["s", "Desviación, grupo 1", "200"], ["m", "Casos, grupo 2", "450"], ["t", "Desviación, grupo 2", "80"]], hace: ({ n, s, m, t }) => {
+    if (!(n > 1 && m > 1 && s >= 0 && t >= 0 && s + t > 0)) return "Cada grupo necesita al menos dos casos y alguna dispersión.";
+    const r = Math.sqrt(s ** 2 / n + t ** 2 / m), c = Math.sqrt((((n - 1) * s ** 2 + (m - 1) * t ** 2) / (n + m - 2)) * (1 / n + 1 / m));
+    return { valor: num(r), dice: `Es el error robusto de la diferencia (HC2). El error común es ${num(c)}, ${Math.abs(c / r - 1) < 0.02 ? "casi igual." : c < r ? "menor de lo debido." : "mayor de lo debido."}` };
+  } },
+  log: { campos: [["b", "Coeficiente sobre ln(y)", "0.40"]], hace: ({ b }) => Math.abs(b) > 20 ? "Ese coeficiente es demasiado grande para leerlo así." : { valor: `${fijo(100 * (Math.exp(b) - 1), 1)} %`, dice: `Es el cambio en y cuando x sube en 1. La lectura aproximada da ${fijo(100 * b, 1)} %.` } },
+  agrupados: { campos: [["b", "Casos por grupo", "25"], ["g", "Grupos", "40"], ["r", "Correlación intraclase de y", "0.20"], ["x", "Correlación intraclase de x (1 si no varía en el grupo)", "1"]], hace: ({ b, g, r, x }) => {
+    const f = 1 + (b - 1) * r * x;
+    if (!(b >= 1 && g > 1 && r >= 0 && r <= 1 && x <= 1 && f > 0)) return "Revisa los números: las correlaciones van de 0 a 1.";
+    return { valor: num(f), dice: `La varianza se multiplica por ese número y el error estándar, por ${num(Math.sqrt(f))}. Los ${fijo(b * g, 0)} casos equivalen a ${fijo((b * g) / f, 0)}.${g < 30 ? " Con tan pocos grupos, el error agrupado también resulta menor de lo debido. Conviene usar CR2." : ""}` };
+  } },
+  "pesos-regresion": { campos: [["n", "Hogares, zona 1", "800"], ["v", "Varianza de x, zona 1", "1"], ["b", "Efecto, zona 1", "1"], ["m", "Hogares, zona 2", "200"], ["w", "Varianza de x, zona 2", "4"], ["c", "Efecto, zona 2", "3"]], hace: ({ n, v, b, m, w, c }) => n > 0 && m > 0 && v >= 0 && w >= 0 && v + w > 0 ? { valor: num((n * v * b + m * w * c) / (n * v + m * w)), dice: `Es el coeficiente de la regresión con pesos, controlando la zona. El efecto promedio de los hogares es ${num((n * b + m * c) / (n + m))}.` } : "Los hogares deben ser más que cero, y x tiene que variar en alguna zona." },
+  "si-no": { campos: [["p", "Probabilidad de partida, en %", "23.1"], ["b", "Coeficiente logístico", "0.7"]], hace: ({ p, b }) => {
+    if (!(p > 0 && p < 100) || Math.abs(b) > 20) return "La probabilidad debe ser mayor que 0 y menor que 100.";
+    const r = Math.exp(b), q = (100 * r * p) / (100 - p + r * p);
+    return { valor: `${fijo(q, 1)} %`, dice: `Es la nueva probabilidad: ${fijo(Math.abs(q - p), 1)} puntos ${q >= p ? "más" : "menos"}. La razón de momios es ${num(r)}.` };
+  } },
+  likert: { campos: [["p", "Porcentajes, de la opción 1 a la última", "10 20 40 20 10"]], listas: ["p"], hace: (_, { p }) => {
+    const t = p.reduce((a, b) => a + b, 0);
+    if (p.length < 2 || p.some((x) => x < 0) || t <= 0) return "Escribe los porcentajes en orden.";
+    const n = p.length;
+    return { valor: `${fijo((100 * (p[n - 1] + p[n - 2])) / t, 0)} %`, dice: `Es la suma de las dos opciones más altas. El promedio es ${num(p.reduce((a, x, i) => a + x * (i + 1), 0) / t)} de ${n}.${Math.abs(t - 100) > 1 ? ` Los porcentajes suman ${num(t)} y se ajustaron a 100.` : ""}` };
+  } },
+  multinivel: { campos: [["y", "Promedio del grupo", "80"], ["n", "Casos del grupo", "5"], ["m", "Promedio general", "60"], ["r", "Correlación intraclase", "0.10"]], hace: ({ y, n, m, r }) => {
+    if (!(n >= 1 && r >= 0 && r <= 1)) return "Hace falta al menos un caso y una correlación entre 0 y 1.";
+    const l = (n * r) / (1 + (n - 1) * r);
+    return { valor: num(m + l * (y - m)), dice: `El grupo pesa ${fijo(100 * l, 0)} % y el promedio general, ${fijo(100 - 100 * l, 0)} %.` };
+  } },
+  areas: { campos: [["y", "Resultado de la encuesta", "50"], ["e", "Error estándar de la encuesta", "8"], ["m", "Predicción del modelo", "38"], ["a", "Desviación del modelo", "4"]], hace: ({ y, e, m, a }) => {
+    if (!(e > 0 && a > 0)) return "Los dos errores deben ser mayores que cero.";
+    const g = a ** 2 / (a ** 2 + e ** 2);
+    return { valor: num(g * y + (1 - g) * m), dice: `La encuesta pesa ${fijo(100 * g, 0)} %. El error baja de ${num(e)} a ${num(Math.sqrt(g) * e)}.` };
+  } },
+  did: { campos: [["a", "Con programa, antes", "46"], ["b", "Con programa, después", "58"], ["c", "Sin programa, antes", "50"], ["d", "Sin programa, después", "55"], ["ea", "Error estándar, con programa, antes", ""], ["eb", "Error estándar, con programa, después", ""], ["ec", "Error estándar, sin programa, antes", ""], ["ed", "Error estándar, sin programa, después", ""]], opcionales: ["ea", "eb", "ec", "ed"], hace: ({ a, b, c, d, ea, eb, ec, ed }) => {
+    const y = b - a - (d - c), s = Math.hypot(ea, eb, ec, ed);
+    if ([ea, eb, ec, ed].some((e) => e < 0)) return "Los errores no pueden ser negativos.";
+    return { valor: num(y), dice: `Es el efecto, si los cambios sin programa habrían sido iguales. ${Number.isNaN(s) ? "Con los cuatro errores estándar se obtiene su intervalo. Sin ellos no se sabe si el efecto se distingue de cero." : `Con muestras separadas, su intervalo de 95 % va de ${num(y - 1.96 * s)} a ${num(y + 1.96 * s)}.`} Un grupo cambió ${num(b - a)} y el otro, ${num(d - c)}.${c > 0 && a > 0 ? ` Suponiendo el mismo cambio en porcentaje, daría ${num(b - (a * d) / c)}.` : ""}` };
+  } },
+  prohibidas: { campos: [["a", "Temprana, primer año", "2"], ["b", "Temprana, segundo año", "6"], ["c", "Tardía, primer año", "2"]], hace: ({ a, b, c }) => ({ valor: num(a + (c - b) / 2), dice: `Es el resultado de la regresión habitual con esos tres efectos. El promedio de los tres es ${num((a + b + c) / 3)}. La comparación permitida da ${num(a)} y la prohibida, ${num(c - (b - a))}.` }) },
+  aguanta: { campos: [["e", "Efecto", "5"], ["s", "Error estándar", "1"], ["d", "Mayor salto previo", "2"]], hace: ({ e, s, d }) => {
+    if (!(s > 0 && d > 0)) return "El error y el salto deben ser mayores que cero.";
+    const q = (Math.abs(e) - 1.96 * s) / d;
+    return q <= 0 ? { valor: "0", dice: "El intervalo contiene el cero incluso con tendencias paralelas." } : { valor: num(q), dice: "Es el valor de quiebre: cuántas veces el mayor salto previo tendría que desviarse la tendencia para que el intervalo llegue al cero." };
+  } },
+  rd: { campos: [["a", "Con programa, en el corte", "19.0"], ["e", "Error estándar, con programa", "0.8"], ["b", "Sin programa, en el corte", "16.5"], ["f", "Error estándar, sin programa", "0.9"]], hace: ({ a, e, b, f }) => {
+    if (!(e >= 0 && f >= 0 && e + f > 0)) return "Los errores no pueden ser negativos.";
+    const d = a - b, s = Math.sqrt(e * e + f * f);
+    return { valor: num(d), dice: `Es el efecto en el corte. Intervalo de 95 %: de ${num(d - 1.96 * s)} a ${num(d + 1.96 * s)}.` };
+  } },
+  filtraciones: { campos: [["y", "Salto en el resultado", "40"], ["a", "Participación bajo el corte, en %", "15"], ["b", "Participación sobre el corte, en %", "65"]], hace: ({ y, a, b }) => [a, b].some((v) => !(v >= 0 && v <= 100)) ? "La participación va entre 0 y 100." : a === b ? "La participación no cambia en el corte, y el efecto no se puede calcular." : { valor: num((100 * y) / (b - a)), dice: `Es el efecto de participar en quienes entraron por pasar el corte, que son ${num(Math.abs(b - a))} de cada 100.` } },
+  iv: { campos: [["y", "Resultado con oferta", "1060"], ["x", "Resultado sin oferta", "1000"], ["d", "Participación con oferta, en %", "60"], ["c", "Participación sin oferta, en %", "20"]], hace: ({ y, x, d, c }) => {
+    if ([d, c].some((v) => !(v >= 0 && v <= 100))) return "La participación va entre 0 y 100.";
+    const p = (d - c) / 100;
+    return p === 0 ? "La oferta no cambia la participación, así que no sirve como instrumento." : { valor: num((y - x) / p), dice: `La oferta cambia el resultado en ${num(y - x)} y la participación en ${num(p)}. Si además sumara 1 al resultado por otra vía, el sesgo sería de ${num(1 / Math.abs(p))}.` };
+  } },
+  debil: { campos: [["p", "Primera etapa", "0.08"], ["e", "Error estándar", "0.025"]], hace: ({ p, e }) => {
+    if (!(e > 0)) return "El error debe ser mayor que cero.";
+    const f = (p / e) ** 2;
+    return { valor: num(f), dice: `Es el F de la primera etapa. ${f < 10 ? "El instrumento es débil. Conviene usar Anderson-Rubin." : f < 104.7 ? "Pasa de 10, pero el intervalo con 1.96 todavía es demasiado angosto. Conviene usar Anderson-Rubin." : "Alcanza para usar el intervalo habitual."}` };
+  } },
+  emparejar: { campos: [["a", "Efecto, grupo 1", "2"], ["n", "Participantes, grupo 1", "80"], ["m", "No participantes, grupo 1", "20"], ["b", "Efecto, grupo 2", "4"], ["k", "Participantes, grupo 2", "20"], ["l", "No participantes, grupo 2", "80"]], hace: ({ a, n, m, b, k, l }) => {
+    if (!(n > 0 && m > 0 && k > 0 && l > 0)) return "En cada grupo hacen falta participantes y no participantes. Si no, no hay traslape.";
+    return { valor: num((a * n + b * k) / (n + k)), dice: `Es el efecto promedio en los participantes. En toda la población es ${num((a * (n + m) + b * (k + l)) / (n + m + k + l))}. Un participante del grupo 1 pesa ${num((n + m) / n)}, y uno del grupo 2, ${num((k + l) / k)}.` };
+  } },
+  "dos-maneras": { campos: [["a", "Persona 1", "1"], ["b", "Persona 2", "2"], ["c", "Persona 3", "6"]], hace: ({ a, b, c }) => {
+    const m = (a + b + c) / 3, t = a * a + b * b + c * c, d = t - 3 * m * m;
+    return { valor: num(Math.sqrt(t)), dice: `Es el largo de la flecha. Al cuadrado, ${num(t)}: ${num(3 * m * m)} del promedio y ${num(d)} de la variación. La varianza es ${num(d / 2)}.` };
+  } },
+  combinacion: { campos: [["a", "u, primera", "2"], ["c", "u, segunda", "1"], ["b", "v, primera", "-1"], ["d", "v, segunda", "1"], ["p", "Punto, primera", "0.5"], ["q", "Punto, segunda", "2.5"]], hace: ({ a, b, c, d, p, q }) => {
+    const D = a * d - b * c;
+    return D === 0 ? "Las dos flechas están en la misma recta y no llegan a todo el plano." : { valor: `${num((p * d - b * q) / D)} y ${num((a * q - p * c) / D)}`, dice: "Son las cantidades de u y de v que llegan al punto. Es la única combinación posible." };
+  } },
+  matriz: { campos: [["a", "Fila 1, columna 1", "2"], ["b", "Fila 1, columna 2", "-1"], ["c", "Fila 2, columna 1", "1"], ["d", "Fila 2, columna 2", "1"], ["x", "Punto, primera", "3"], ["y", "Punto, segunda", "2"]], hace: ({ a, b, c, d, x, y }) => ({ valor: `${num(a * x + b * y)} y ${num(c * x + d * y)}`, dice: "Es la nueva posición del punto." }) },
+  determinante: { campos: [["a", "Fila 1, columna 1", "2"], ["b", "Fila 1, columna 2", "0.5"], ["c", "Fila 2, columna 1", "0.5"], ["d", "Fila 2, columna 2", "1.5"]], hace: ({ a, b, c, d }) => {
+    const D = a * d - b * c;
+    return { valor: num(D), dice: D === 0 ? "El plano se reduce a una recta o a un punto, y la matriz no tiene inversa." : `Cualquier área se multiplica por ${num(Math.abs(D))}.${D < 0 ? " Además, el plano queda invertido, como en un espejo." : ""}` };
+  } },
+  punto: { campos: [["x", "Valores de x", "1 2 3"], ["y", "Valores de y", "1 2 6"]], listas: ["x", "y"], hace: (_, { x, y }) => {
+    if (x.length !== y.length || x.length < 2) return "Las dos listas deben tener el mismo largo.";
+    const p = x.reduce((t, v, i) => t + v * y[i], 0), r = Sxy(x, y) / Math.sqrt(S2(x) * S2(y));
+    return { valor: num(p), dice: isFinite(r) ? `Es el producto punto. Sin sus promedios, el coseno es ${fijo(r, 3)}, que es la correlación, y el ángulo, ${fijo((Math.acos(Math.max(-1, Math.min(1, r))) * 180) / Math.PI, 0)} grados.` : "Es el producto punto. Una de las dos no varía, así que no hay correlación." };
+  } },
+  proyeccion: { campos: [["x", "Valores de x", "1 2 3"], ["y", "Valores de y", "6 6 12"]], listas: ["x", "y"], hace: (_, { x, y }) => {
+    if (x.length !== y.length || x.length < 2) return "Las dos listas deben tener el mismo largo.";
+    if (!S2(x)) return "x no varía: su columna repite a la de unos.";
+    const b = Sxy(x, y) / S2(x), a = media(y) - b * media(x), e = y.map((v, i) => v - a - b * x[i]), q = e.reduce((t, v) => t + v * v, 0), T = S2(y) * (y.length - 1);
+    return { valor: `${num(a)} + ${num(b)}x`, dice: `Residuos: ${e.map((v) => num(v)).join(", ")}. Sus cuadrados suman ${num(q)}.${T ? ` R² = ${num(1 - q / T)}, un ángulo de ${fijo((Math.acos(Math.sqrt(Math.max(0, 1 - q / T))) * 180) / Math.PI, 0)} grados.` : ""}` };
+  } },
+  rango: { campos: [["r", "Correlación entre dos variables", "0.9"]], hace: ({ r }) => Math.abs(r) >= 1 ? "Una variable se obtiene de la otra. R muestra NA en su coeficiente." : { valor: num(1 / (1 - r * r)), dice: `Es el VIF. El error estándar de cada coeficiente se multiplica por ${num(1 / Math.sqrt(1 - r * r))}.` } },
+  sistemas: { campos: [["a", "Ecuación 1: por x", "3"], ["b", "Ecuación 1: por y", "6"], ["e", "Ecuación 1: resultado", "24"], ["c", "Ecuación 2: por x", "6"], ["d", "Ecuación 2: por y", "14"], ["f", "Ecuación 2: resultado", "54"]], hace: ({ a, b, e, c, d, f }) => {
+    const D = a * d - b * c;
+    return D ? { valor: `${num((e * d - b * f) / D)} y ${num((a * f - e * c) / D)}`, dice: "Los valores de x e y. Es la única solución." } : a * f === c * e && b * f === d * e ? "Una ecuación repite a la otra: hay infinitas soluciones." : "Las ecuaciones se contradicen: no hay solución.";
+  } },
+  inversa: { campos: [["a", "Fila 1, columna 1", "3"], ["b", "Fila 1, columna 2", "6"], ["c", "Fila 2, columna 1", "6"], ["d", "Fila 2, columna 2", "14"]], hace: ({ a, b, c, d }) => {
+    const D = a * d - b * c;
+    return D ? { valor: `${num(d / D)}, ${num(-b / D)}`, dice: `Es la primera fila. La segunda: ${num(-c / D)}, ${num(a / D)}. El determinante es ${num(D)}.` } : "El determinante es cero: no tiene inversa.";
+  } },
+  nucleo: { campos: [["m", "Unidades", "20"], ["k", "Condiciones independientes", "2"]], hace: ({ m, k }) => !(m >= 1 && k >= 0) ? "Escribe números positivos." : k >= m ? "Las condiciones fijan todos los valores: no queda ninguna dirección libre." : { valor: String(m - k), dice: "Son las direcciones que mantienen las condiciones." } },
+  "var-combinacion": { campos: [["a", "Coeficiente de la primera", "1"], ["v", "Varianza de la primera", "5"], ["b", "Coeficiente de la segunda", "-1"], ["w", "Varianza de la segunda", "5"], ["c", "Covarianza", "3"]], hace: ({ a, v, b, w, c }) => {
+    if (!(v >= 0 && w >= 0)) return "Las varianzas no pueden ser negativas.";
+    if (c * c > v * w * (1 + 1e-9)) return "Esa covarianza no es posible: la correlación pasaría de 1.";
+    const V = Math.max(0, a * a * v + b * b * w + 2 * a * b * c);
+    return { valor: num(V), dice: `Es la varianza. El error estándar es ${num(Math.sqrt(V))}. Sin la covarianza daría ${num(a * a * v + b * b * w)}.` };
+  } },
+  altura: { campos: [["a", "Altura inicial", "60"], ["b", "Altura final", "42"], ["t", "Avance", "6"]], hace: ({ a, b, t }) => (!t ? "El avance no puede ser cero." : { valor: num((b - a) / t), dice: `Es la pendiente, por cada unidad de avance.${a !== b ? ` Con la misma pendiente, ${num(Math.abs(t))} unidades después la altura será ${num(b + (b - a))}.` : ""}` }) },
+  derivada: { campos: [["n", "Encuestas", "400"], ["p", "Proporción, en %", "50"]], hace: ({ n, p }) => {
+    if (!(n > 0 && p > 0 && p < 100)) return "Las encuestas deben ser más de cero y la proporción, entre 0 y 100.";
+    const k = Z * Math.sqrt(p * (100 - p));
+    return { valor: num((-50 * k) / n ** 1.5), dice: `Es el cambio del margen, en puntos, por cada 100 encuestas más, según la pendiente en ${cant(n)}. El margen ahí es de ${num(k / Math.sqrt(n))} puntos.` };
+  } },
+  siguiente: { campos: [["s", "Desviación", "9"], ["n", "Entrevistas actuales", "400"], ["m", "Entrevistas adicionales", "100"], ["c", "Costo por entrevista", "50"]], hace: ({ s, n, m, c }) => {
+    if (!(s > 0 && n > 0 && m > 0)) return "La desviación y las entrevistas deben ser mayores que cero.";
+    const a = s / Math.sqrt(n), b = s / Math.sqrt(n + m);
+    return { valor: num(a - b), dice: `Es la reducción del error estándar: de ${num(a)} a ${num(b)}, un ${fijo(100 * (1 - b / a), 1)} % menos.${c > 0 ? ` El costo es ${cant(c * m)}.` : ""}` };
+  } },
+  minimo: { campos: [["x", "Datos", "2, 4, 6, 8"], ["c", "Resumen", "6"]], listas: ["x"], hace: ({ c }, { x }) => {
+    if (!x.length || x.some((v) => !Number.isFinite(v)) || !Number.isFinite(c)) return "Escribe los datos separados por comas y con punto decimal, y un resumen.";
+    const m = media(x), S = (k: number) => x.reduce((a, v) => a + (v - k) ** 2, 0), d = -2 * x.reduce((a, v) => a + v - c, 0);
+    return { valor: num(S(c)), dice: `Es la suma de cuadrados, con pendiente ${num(d)}. La menor suma posible es ${num(S(m))} y se obtiene en el promedio, ${num(m)}.` };
+  } },
+  "optimo-manzana": { campos: [["a", "Costo por manzana", "90"], ["b", "Costo por encuesta", "10"], ["r", "Correlación, ρ", "0.10"], ["m", "Encuestas por manzana", "15"]], hace: ({ a, b, r, m }) => {
+    if (!(a > 0 && b > 0 && r > 0 && r < 1 && m >= 1)) return "Los costos deben ser mayores que cero, la correlación entre 0 y 1, y al menos una encuesta.";
+    const g = (x: number) => ((a + b * x) * (1 + (x - 1) * r)) / x, o = Math.max(1, Math.sqrt((a / b) * ((1 - r) / r)));
+    return { valor: num(o), dice: `Es el número óptimo por manzana, con un costo de ${num(g(o))} por encuesta efectiva. Con ${cant(m)} el costo es ${num(g(m))}, un ${fijo(100 * (g(m) / g(o) - 1), 1)} % más.` };
+  } },
+  parcial: { campos: [["b", "Coeficiente de x", "80"], ["k", "Interacción", "1.5"], ["z", "Valor de la otra variable", "40"]], hace: ({ b, k, z }) => ({ valor: num(b + k * z), dice: `Es el efecto de una unidad más de x cuando la otra vale ${num(z)}.${k && -b / k > 0 ? ` Sería cero en ${num(-b / k)}, si los datos llegan a ese valor.` : ""}` }) },
+  lagrange: { campos: [["a", "Hogares, zona 1", "600"], ["s", "Desviación, zona 1", "4"], ["c", "Costo por entrevista, zona 1", "10"], ["b", "Hogares, zona 2", "300"], ["t", "Desviación, zona 2", "16"], ["d", "Costo por entrevista, zona 2", "40"], ["p", "Presupuesto", "3000"]], hace: ({ a, s, c, b, t, d, p }) => {
+    if (!(Math.min(a, s, c, b, t, d, p) > 0)) return "Todo debe ser mayor que cero.";
+    const K = a * s * Math.sqrt(c) + b * t * Math.sqrt(d), n = (p * a * s) / Math.sqrt(c) / K, m = (p * b * t) / Math.sqrt(d) / K;
+    if (n > a || m > b) return `El reparto supera los hogares de la zona ${n > a ? 1 : 2}. Conviene entrevistarlos a todos y usar el resto del presupuesto en la otra.`;
+    return { valor: `${num(n)} y ${num(m)}`, dice: `Antes de redondear. La varianza del promedio sería ${num((K / (a + b)) ** 2 / p)}, sin corrección, y mil más de presupuesto la dejaría en ${num((K / (a + b)) ** 2 / (p + 1000))}.` };
+  } },
+  taylor: { campos: [["f", "Altura en el punto", "0.1"], ["d", "Pendiente", "-0.0005"], ["s", "Segunda derivada", "0.0000075"], ["h", "Distancia al punto", "21"]], hace: ({ f, d, s, h }) => ({ valor: fijo(f + d * h + (s * h * h) / 2, 4), dice: `Es la parábola. La recta sola da ${fijo(f + d * h, 4)}, y la diferencia es ${fijo((s * h * h) / 2, 4)}.` }) },
+  delta: { campos: [["y", "Numerador, un total por grupo", "14, 15, 8, 23"], ["x", "Denominador, un total por grupo", "20, 30, 20, 30"]], listas: ["x", "y"], hace: (_, { x, y }) => {
+    if (x.length !== y.length || x.length < 2 || [...x, ...y].some((v) => !Number.isFinite(v))) return "Escribe la misma cantidad de números en las dos listas, separados por comas.";
+    const m = media(x); if (!m) return "El promedio del denominador no puede ser cero.";
+    const R = media(y) / m, e = Math.sqrt(S2(y.map((v, i) => v - R * x[i])) / x.length) / Math.abs(m);
+    return { valor: num(e), dice: `Es el error estándar de la razón, que vale ${num(R)}. Supone que los grupos se eligieron al azar, con la misma probabilidad y desde una población grande.` };
+  } },
+  pedacitos: { campos: [["x", "Ancho de cada tramo", "1, 1, 1, 1"], ["y", "Altura en cada tramo", "5.25, 11.25, 11.25, 5.25"]], listas: ["x", "y"], hace: (_, { x, y }) => {
+    if (!x.length || x.length !== y.length || [...x, ...y].some((v) => !Number.isFinite(v)) || x.some((v) => v <= 0)) return "Escribe la misma cantidad de anchos y de alturas, separados por comas. Los anchos deben ser mayores que cero.";
+    const T = x.reduce((a, v, i) => a + v * y[i], 0), A = x.reduce((a, v) => a + v, 0);
+    return { valor: num(T), dice: `Es la suma de altura por ancho. La altura promedio es ${num(T / A)}, en un ancho total de ${num(A)}.` };
+  } },
+  "altura-prob": { campos: [["a", "Mínimo de la variable", "20"], ["b", "Máximo de la variable", "40"], ["c", "Inicio del tramo", "25"], ["d", "Fin del tramo", "30"]], hace: ({ a, b, c, d }) => {
+    if (!(b > a) || !(d >= c)) return "Cada tramo debe terminar después de donde empieza.";
+    const p = Math.max(0, Math.min(b, d) - Math.max(a, c)) / (b - a);
+    return { valor: num(p), dice: `Es la probabilidad, si todos los valores tienen la misma densidad. La altura es ${num(1 / (b - a))} por unidad.` };
+  } },
+  densidad: { campos: [["m", "Promedio", "20"], ["s", "Desviación", "8"], ["x", "Valor", "28"], ["n", "Muestra", "400"]], hace: ({ m, s, x, n }) => {
+    if (!(s > 0) || !Number.isFinite(x) || !Number.isFinite(m)) return "La desviación debe ser mayor que cero.";
+    const z = (x - m) / s, F = Phi(z), f = Math.exp((-z * z) / 2) / (s * Math.sqrt(2 * Math.PI));
+    return { valor: fijo(F, 3), dice: `Es la parte que queda por debajo, si la distribución es normal. La densidad ahí es ${fijo(f, 4)}.${n > 0 && F > 0.001 && F < 0.999 ? ` Como percentil, su error estándar con ${cant(n)} casos es ${num(Math.sqrt((F * (1 - F)) / n) / f)}.` : ""}` };
+  } },
+  gini: { campos: [["x", "Ingresos, uno por persona", "2, 4, 6, 8"]], listas: ["x"], hace: (_, { x }) => {
+    if (x.length < 2 || x.some((v) => !Number.isFinite(v) || v < 0) || !x.some((v) => v > 0)) return "Escribe al menos dos ingresos, sin negativos, separados por comas.";
+    const o = [...x].sort((a, b) => a - b), T = o.reduce((a, v) => a + v, 0), n = o.length, G = o.reduce((a, v, i) => a + v * (2 * i + 1 - n), 0) / (n * T), k = Math.floor(n / 2);
+    return { valor: fijo(G, 3), dice: `Los ${k} de menos ingreso, de ${n}, tienen ${fijo((100 * o.slice(0, k).reduce((a, v) => a + v, 0)) / T, 1)} % del total. Con muestras chicas se corrige por n/(n − 1): ${fijo((G * n) / (n - 1), 3)}.` };
+  } },
+  propios: { campos: [["a", "Varianza de la primera", "5"], ["d", "Varianza de la segunda", "5"], ["b", "Covarianza", "3"]], hace: ({ a, d, b }) => {
+    if (![a, d, b].every(Number.isFinite)) return "Escribe los tres números.";
+    const { l, v } = propios([[a, b], [b, d]]), T = l[0] + l[1], g = Math.round((Math.atan2(v[0][1], v[0][0]) * 180) / Math.PI);
+    return { valor: `${num(l[0])} y ${num(l[1])}`, dice: `${Math.abs(l[0] - l[1]) < 1e-9 ? "Son iguales: ninguna dirección concentra más varianza." : `La primera dirección está a ${(g + 180) % 180} grados.`}${l[1] >= -1e-9 && T > 0 ? ` Concentra ${fijo((100 * l[0]) / T, 1)} % de la varianza.` : " Uno es negativo: no puede ser una matriz de covarianzas."}` };
+  } },
+  componentes: { campos: [["a", "Correlación entre 1 y 2", "0.6"], ["b", "Correlación entre 1 y 3", "0.3"], ["c", "Correlación entre 2 y 3", "0.3"]], hace: ({ a, b, c }) => {
+    if (![a, b, c].every((x) => x >= -1 && x <= 1)) return "Las correlaciones van de −1 a 1.";
+    const { l, v } = propios([[1, a, b], [a, 1, c], [b, c, 1]]);
+    if (l[2] < -1e-9) return "Esas tres correlaciones no pueden darse a la vez.";
+    return { valor: `${fijo((100 * l[0]) / 3, 0)} %`, dice: `Es la parte de la varianza que recoge el primer componente. Valores propios: ${l.map((x) => num(x)).join(", ")}. Pesos del índice: ${v[0].map((x) => fijo(x, 2)).join(", ")}.` };
+  } },
+  "maximo-curva": { campos: [["k", "Respuestas afirmativas", "7"], ["n", "Encuestas", "10"], ["p", "Otro valor, en %", "50"]], hace: ({ k, n, p }) => {
+    if (!(n > 0 && k >= 0 && k <= n && p > 0 && p < 100)) return "Las respuestas afirmativas van de 0 al número de encuestas, y el otro valor, entre 0 y 100.";
+    const q = p / 100, h = k / n, l = (x: number) => (k ? k * Math.log(x) : 0) + (n - k ? (n - k) * Math.log(1 - x) : 0), r = l(h) - l(q);
+    return { valor: `${num(100 * h)} %`, dice: `Es el máximo${k === 0 || k === n ? ", y está en el borde: en la escala del logit no existe" : ""}. Explica los datos ${r > 13 ? "más de 400 000" : num(Math.exp(r))} veces mejor que ${num(p)} %. Ahí la pendiente vale ${num(k / q - (n - k) / (1 - q))}.` };
+  } },
+  curvatura: { campos: [["k", "Respuestas afirmativas", "60"], ["n", "Encuestas", "100"]], hace: ({ k, n }) => {
+    if (!(n > 0 && k >= 0 && k <= n)) return "Las respuestas afirmativas van de 0 al número de encuestas.";
+    if (k === 0 || k === n) return "El máximo está en el borde y la parábola no sirve. Conviene usar el intervalo de Wilson o el de razón de verosimilitud.";
+    const p = k / n, J = n / (p * (1 - p)), l = (x: number) => k * Math.log(x / p) + (n - k) * Math.log((1 - x) / (1 - p)), busca = (a: number, b: number) => { for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (l(m) < -Z * Z / 2) a = m; else b = m; } return (a + b) / 2; };
+    return { valor: fijo(1 / Math.sqrt(J), 4), dice: `Es el error estándar: uno entre la raíz de ${num(J)}. Por razón de verosimilitud, el intervalo al 95 % va de ${fijo(100 * busca(0, p), 1)} a ${fijo(100 * busca(1, p), 1)} %. Con la parábola, de ${fijo(100 * (p - Z / Math.sqrt(J)), 1)} a ${fijo(100 * (p + Z / Math.sqrt(J)), 1)} %.${Math.min(p, 1 - p) < Z / Math.sqrt(J) ? " Este último incluye valores imposibles y no es válido." : ""}` };
+  } },
+  desiguales: { campos: [["a", "Entrevistas, grupo 1", "70"], ["v", "Peso, grupo 1", "3.21"], ["b", "Entrevistas, grupo 2", "30"], ["w", "Peso, grupo 2", "22.5"]], hace: ({ a, v, b, w }) => {
+    if (!(a > 0 && b >= 0 && v > 0 && w > 0)) return "Las entrevistas y los pesos deben ser mayores que cero.";
+    const n = a + b, ne = (a * v + b * w) ** 2 / (a * v * v + b * w * w);
+    return { valor: fijo(ne, 0), dice: `Es el tamaño efectivo de una muestra de ${n} entrevistas. La varianza se multiplica por ${num(n / ne)}, si los pesos no tienen relación con la variable.` };
+  } },
+  poder: { campos: [["d", "Efecto por detectar", "3"], ["s", "Desviación, S", "9"], ["n", "Casos por grupo", "40"], ["f", "Efecto de diseño", "1"]], hace: ({ d, s, n, f }) => {
+    if (!(n > 1 && s > 0 && f > 0)) return "Los casos, la desviación y el efecto de diseño deben ser mayores que cero.";
+    const e = s * Math.sqrt((2 * f) / n), t = critico(2 * n - 2);
+    let m = Math.max(2, Math.ceil((2 * f * (Z + Z80) ** 2 * s * s) / (d * d))); // la fórmula para grupos grandes; con pocos casos hacen falta algunos más
+    while (m < 300 && poderDe(Math.abs(d) / (s * Math.sqrt((2 * f) / m)), 2 * m - 2) < 0.8) m++;
+    return { valor: `${fijo(100 * poderDe(Math.abs(d) / e, 2 * n - 2), 0)} %`, dice: `Es el poder, con 5 % de significancia. El error estándar de la diferencia es ${num(e)}, y solo resultan significativas las diferencias mayores que ${num(t * e)}. Para llegar a 80 % harían falta ${d ? m : "infinitos"} casos por grupo.${f > 1 ? PORGRUPOS : ""}` };
+  } },
+  tamano: { campos: [["a", "Grupo 1, en %", "40"], ["b", "Grupo 2, en %", "45"], ["w", "Poder, en %", "80"], ["f", "Efecto de diseño", "1.5"], ["r", "Tasa de respuesta, en %", "70"]], hace: ({ a, b, w, f, r }) => {
+    if (!(a > 0 && a < 100 && b > 0 && b < 100 && w > 0 && w < 100 && r > 0 && r <= 100 && f > 0)) return "Los porcentajes van entre 0 y 100, y el efecto de diseño es mayor que cero.";
+    if (a === b) return "Los dos porcentajes son iguales: no hay diferencia por detectar.";
+    const n = Math.ceil((f * (Z + cuantil(w / 100)) ** 2 * (a * (100 - a) + b * (100 - b))) / (a - b) ** 2 - 1e-9);
+    return { valor: String(n), dice: `entrevistas por grupo, ${2 * n} en total. Con esa tasa de respuesta hay que sortear ${Math.ceil((200 * n) / r - 1e-9)} casas.` };
+  } },
+  emd: { campos: [["s", "Desviación, S", "9.02"], ["n", "Personas en total", "900"], ["p", "Con programa, en %", "50"], ["f", "Efecto de diseño", "1"], ["c", "Participación, en %", "100"]], hace: ({ s, n, p, f, c }) => {
+    if (!(s > 0 && n > 2 && f > 0 && p > 0 && p < 100 && c > 0 && c <= 100)) return "Revisa los valores: los porcentajes van entre 0 y 100 y lo demás debe ser mayor que cero.";
+    const { t, a } = ajuste(n - 2), e = (t + a * Z80) * s * Math.sqrt(f / ((p / 100) * (1 - p / 100) * n));
+    return { valor: num(e), dice: `Es el menor efecto de ofrecer el programa que se detecta con 80 % de poder.${c < 100 ? ` Entre quienes participan equivale a ${num((100 * e) / c)}.` : ""}${f > 1 ? PORGRUPOS : ""}` };
+  } },
+  ji: { campos: [["a", "Grupo 1, sí", "120"], ["b", "Grupo 1, no", "80"], ["c", "Grupo 2, sí", "100"], ["d", "Grupo 2, no", "100"]], hace: ({ a, b, c, d }) => {
+    if (Math.min(a, b, c, d) < 0 || !((a + b) * (c + d) * (a + c) * (b + d) > 0)) return "Cada fila y cada columna necesita al menos un caso.";
+    const n = a + b + c + d, x = (n * (a * d - b * c) ** 2) / ((a + b) * (c + d) * (a + c) * (b + d)), p = 2 * Phi(-Math.sqrt(x)), m = (Math.min(a + b, c + d) * Math.min(a + c, b + d)) / n;
+    return { valor: fijo(x, 2), dice: `Con un grado de libertad, p ${p < 0.001 ? "es menor que 0.001" : `= ${fijo(p, 3)}`}. Respondieron que sí ${fijo((100 * a) / (a + b), 1)} % y ${fijo((100 * c) / (c + d), 1)} %.${m < 5 ? " Alguna casilla tiene menos de 5 casos esperados, y este valor p no es confiable." : ""}` };
+  } },
+};
+
+/** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor)$/;
+/** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
+export const comoSeLee = (rotulo: string) => ({
+  enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),
+  proporcion: /%|^porcentaje$/i.test(rotulo),
+  conteo: /^(muestra|población|entrevistas|encuestas|respuestas|casos|personas|hogares|participantes|no participantes|unidades|grupos|tamaño del grupo|número de|presupuesto|peso total|total|mujeres|hombres|alumnos en total|mínimo por región|grupo \d, (sí|no)$)/i.test(rotulo),
+});
+export const inicio = (cual: string, datos: Record<string, string> = {}): Record<string, string> => Object.fromEntries(CUENTAS[cual].campos.map(([k, , v]) => [k, datos[k] ?? v]));
+/** Los números de los campos. Uno vacío es NaN. */
+export const numeros = (cual: string, x: Record<string, string>): Record<string, number> => Object.fromEntries(CUENTAS[cual].campos.map(([k, r]) => [k, lee(x[k], comoSeLee(r))]));
