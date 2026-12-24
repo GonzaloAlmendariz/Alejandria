@@ -51,7 +51,7 @@ try {
   console.log("2. Lo de la Mac aparece en el iPad, y lo del iPad en la ventana abierta de la Mac");
 
   await p.evaluate(() => { location.hash = "/ajustes"; }); await p.getByText("Lista para usar sin internet").waitFor({ timeout: 60_000 });
-  if (fotos) { await p.screenshot({ path: path.join(fotos, "ipad-ajustes.png") }); await m.evaluate(() => { location.hash = "/ajustes"; }); await m.getByText("Acceso desde el iPad", { exact: true }).waitFor(); await m.screenshot({ path: path.join(fotos, "mac-ajustes.png") }); await ficha(m); }
+  if (fotos) { await p.screenshot({ path: path.join(fotos, "ipad-ajustes.png") }); await m.evaluate(() => { location.hash = "/ajustes"; }); await m.getByRole("heading", { name: "iPad y iPhone" }).waitFor(); await m.screenshot({ path: path.join(fotos, "mac-ajustes.png") }); await ficha(m); }
   await ipad.close(); red = false; ipad = await abreIpad(); p = await ipad.newPage();
   await p.goto(url); await p.waitForSelector("main h1"); await ficha(p); await p.getByText("Escrita en la Mac").waitFor();
   await nota(p, "Sin internet"); await nota(m, "Mientras tanto en la Mac");

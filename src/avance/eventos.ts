@@ -107,3 +107,9 @@ export function conocidas(eventos: Evento[]) {
   for (const e of eventos) if (e.tipo === "ajuste" && e.clave.startsWith("conocida:")) { const k = e.clave.slice(9); if (e.valor) m.set(k, e.t); else m.delete(k); }
   return m;
 }
+/** Prefijo del ajuste que saca una búsqueda de la lista de Ajustes. */
+export const FUERA = "busqueda-fuera:";
+export const quitadas = (eventos: Evento[]) => {
+  const m = new Map(eventos.flatMap((e) => (e.tipo === "ajuste" && e.clave.startsWith(FUERA) ? [[e.clave.slice(FUERA.length), e.valor] as const] : [])));
+  return new Set([...m].filter(([, v]) => v).map(([k]) => k));
+};
