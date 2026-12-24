@@ -1,7 +1,7 @@
 // Recorre la app en Chromium: cada ficha escrita, cada capítulo, en escritorio y teléfono, de día y de noche.
 // Toca todos los botones y mandos de cada figura y responde los problemas. Falla si hay un error en consola,
 // si la página se desborda, si algo se sale del borde común, si queda un hueco grande junto a la figura, si una fórmula se sale o si una respuesta correcta no se acepta.
-// Uso: npm run qa:navegador  |  node scripts/qa/navegador.mjs --solo=cap01 (o el id de una ficha)
+// Uso: npm run qa:navegador  |  node scripts/qa/navegador.mjs --solo=cap01 (o el id de una ficha)  |  --letra=grande o --letra=muy-grande
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -11,7 +11,7 @@ import { todo } from "../contenido.mjs";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const raiz = path.resolve(import.meta.dirname, "../.."), port = 5390, url = `http://127.0.0.1:${port}/`, url2 = `http://127.0.0.1:${port + 1}/`;
-const solo = process.argv.find((a) => a.startsWith("--solo="))?.slice(7), fotos = process.argv.find((a) => a.startsWith("--fotos="))?.slice(8);
+const solo = process.argv.find((a) => a.startsWith("--solo="))?.slice(7), fotos = process.argv.find((a) => a.startsWith("--fotos="))?.slice(8), letra = process.argv.find((a) => a.startsWith("--letra="))?.slice(8);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-qa-"));
 // Cada aparato tiene su servidor y su carpeta de avance: si los comparten, lo que responde uno cambia lo que ve el otro.
 // Los dos solo sirven lo ya compilado, así que pueden convivir: por eso se omite el bloqueo de Vite.
@@ -21,7 +21,9 @@ const { fichas, capitulos, guias, historias, dinamicas } = todo(raiz);
 const van = fichas.filter((f) => !solo || f.id === solo || solo === `cap${String(f.cap).padStart(2, "0")}`);
 
 async function pagina(b, op) {
-  const c = await b.newContext({ reducedMotion: "reduce", ...op }), p = await c.newPage();
+  const c = await b.newContext({ reducedMotion: "reduce", ...op });
+  if (letra) await c.addInitScript((t) => localStorage.setItem("alejandria-letra", t), letra);
+  const p = await c.newPage();
   p.setDefaultTimeout(8000);
   p.donde = ""; p.url0 = op.hasTouch ? url2 : url;
   p.on("console", (m) => { if (m.type() === "error") falla(p.donde, `consola: ${m.text()}`); });

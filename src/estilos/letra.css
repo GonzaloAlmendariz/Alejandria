@@ -1,0 +1,15 @@
+/* Tamaño de letra elegido en Ajustes, por equipo. scripts/letra.mjs multiplica cada tamaño por estos factores al compilar. */
+:root{--letra:1;--letra-titulo:1}
+@media screen{
+:root[data-letra=grande]{--letra:1.25;--letra-titulo:1.1}
+:root[data-letra=muy-grande]{--letra:1.5;--letra-titulo:1.2}
+}
+/* En el teléfono crece solo el texto: una fórmula más grande obligaría a deslizarla. */
+@media screen and (max-width:640px){
+:root[data-letra=grande]{--letra:1.12;--letra-titulo:1.05;--sobra:1.12}
+:root[data-letra=muy-grande]{--letra:1.25;--letra-titulo:1.1;--sobra:1.25}
+:root[data-letra] :is(.cab,.nav,nota-formula,.formula,.rec-ec){--letra:1}
+:root[data-letra] nota-formula:not(.formula *){font-size:calc(1em/var(--sobra))}
+:root[data-letra] :is(.leer,.lado,.tres) .ec:not(nota-formula *){font-size:calc(.9em/var(--sobra))}
+}
+.muestra-letra{padding:16px 0;border-bottom:1px solid var(--linea)}

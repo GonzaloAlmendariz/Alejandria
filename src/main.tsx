@@ -25,6 +25,7 @@ import "./estilos/buscador.css";
 import "./estilos/impresion.css";
 import "./estilos/recorrido.css";
 import "./estilos/fluidez.css";
+import "./estilos/letra.css";
 import { Component, StrictMode, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./comun/anotada";
@@ -35,6 +36,7 @@ import { CAPITULOS, dinamicas, traeFicha, guias, historias, porId } from "./cata
 import { Aviso } from "./comun/Aviso";
 import { abreBuscador, Boton, VistaBreve } from "./comun/piezas";
 import { esRecorrido, traeFiguras, traeRecorrido } from "./figuras";
+import { guardada } from "./comun/letra";
 import { cambia, enUnRato, ponLugar } from "./comun/ritmo";
 import { Ajustes } from "./pantallas/Ajustes";
 import { Capitulo } from "./pantallas/Capitulo";
@@ -58,6 +60,9 @@ function luz() {
 luz();
 oscuro.addEventListener("change", luz);
 addEventListener("tema", luz);
+function letra() { const t = guardada(), d = document.documentElement.dataset; if (t === "normal") delete d.letra; else d.letra = t; }
+letra();
+addEventListener("letra", letra);
 
 const ruta = () => location.hash.replace(/^#\/?/, "").split("/").map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
 const MENU = [["", "Portada"], ["indice", "Índice"], ["laboratorio", "Laboratorio"], ["repaso", "Repaso"], ["ajustes", "Ajustes"]] as const;
