@@ -119,9 +119,10 @@ function problema([titulo, cuerpo], donde) {
   const p = { titulo, html: texto(enunciado), errores: [], pistas: [], solucion: "" };
   for (const { tipo, arg, dentro } of extra) {
     if (tipo === "respuesta") {
-      const [valor, tol] = arg.split(/\s+/).map(Number);
-      if (!Number.isFinite(valor)) throw new Error(`${donde}: respuesta sin número en "${titulo}"`);
-      p.respuesta = { valor, tol: Number.isFinite(tol) ? tol : Math.max(0.0006, Math.abs(valor) * 0.004), dice: texto(dentro) };
+      // ":::respuesta 70.5 0.7 %": el número, la tolerancia si no es la común y la unidad si hace falta.
+      const [, de, unidad] = arg.match(/^([-\d.\s]*)(.*)$/), [valor, tol] = de.trim().split(/\s+/).map(Number);
+      if (!de.trim() || !Number.isFinite(valor)) throw new Error(`${donde}: respuesta sin número en "${titulo}"`);
+      p.respuesta = { valor, tol: Number.isFinite(tol) ? tol : Math.max(0.0006, Math.abs(valor) * 0.004), dice: texto(dentro), ...(unidad && { unidad }) };
     } else if (tipo === "si") p.errores.push({ valor: Number(arg), dice: texto(dentro) });
     else if (tipo === "opciones") {
       // La primera opción es la correcta; la app las mezcla. Después de " :: " va lo que se contesta.

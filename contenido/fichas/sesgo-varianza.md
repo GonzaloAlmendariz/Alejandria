@@ -182,7 +182,7 @@ $$\text{A: }\sqrt{1^2+3^2}=3.16\qquad\text{B: }\sqrt{\n{1}{2^2}+\n{2}{2^2}}=2.83
 :::
 ### Parte del error debida al sesgo
 Un estimador tiene error estándar de 2 y sesgo de 4. ¿Qué porcentaje del ECM viene del sesgo?
-:::respuesta 80
+:::respuesta 80 %
 Correcto: 16 de 20.
 :::
 :::si 66.7

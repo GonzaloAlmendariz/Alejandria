@@ -177,7 +177,7 @@ $$\frac{\n{1}{2\,(1+1+2)}}{\n{2}{2\cdot9}\cdot\n{3}{2}}=\frac8{36}=0.222$$
 :::
 ### Ingreso de la mitad más rica
 Con $L(p)=p^2$, ¿qué porcentaje del ingreso tiene la mitad más rica?
-:::respuesta 75
+:::respuesta 75 %
 Correcto.
 :::
 :::si 25

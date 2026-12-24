@@ -197,7 +197,7 @@ Se redondea hacia arriba: 278.
 :::
 ### Regla del 5 %
 Muchos manuales dicen que la corrección se puede ignorar si entrevistas a menos del 5 % de la población. Si entrevistas justo al 5 % y la ignoras, ¿en qué porcentaje sale más grande el error estándar?
-:::respuesta 2.6 0.06
+:::respuesta 2.6 0.06 %
 Correcto, un 2.6 %. La regla es razonable, y el error va hacia el lado prudente.
 :::
 :::si 5.26
