@@ -54,6 +54,10 @@ try {
     await espera(() => lineas().some((e) => e.ejercicio === "fpc-p1"), "no llegó a la carpeta");
     const e = lineas().find((x) => x.ejercicio === "fpc-p1"); assert.deepEqual([e.bien, e.ayuda], [true, true]);
   });
+  await paso("5. la ayuda abierta sigue contando si la app se recarga", async () => {
+    await va("/ficha/deff"); await problema(1).getByText("Ver la solución").click(); await va("/ficha/deff"); await problema(1).locator("input").fill("2.8"); await problema(1).getByRole("button", { name: "Comprobar" }).click();
+    await espera(() => lineas().some((e) => e.ejercicio === "deff-p1"), "no llegó a la carpeta"); assert.equal(lineas().find((x) => x.ejercicio === "deff-p1").ayuda, true);
+  });
   await paso("6. la solución nombra la opción correcta", async () => { await va("/ficha/estratos"); await problema(2).getByText("Ver la solución").click(); assert.match(await problema(2).locator(".ayuda").innerText(), /La opción correcta es: El nivel socioeconómico/); await foto(problema(2), "solucion"); });
   await paso("7. una nota de 30 000 letras no detiene la copia", async () => {
     await va("/ficha/varianzas"); await p.locator(".notas textarea").fill("larga ".repeat(5000)); await p.getByText("Guardar la nota").click();

@@ -9,10 +9,12 @@ import type { Ficha, Problema } from "../tipos";
 
 type Anota = { bien: boolean; ayuda: boolean };
 
-/** La ayuda que se abrió hoy en cada problema. Sigue contando si se cierra o si se sale y se vuelve. */
-const abiertaHoy = new Map<string, { dia: number; pista: boolean; solucion: boolean }>();
+/** La ayuda que se abrió hoy en cada problema. Sigue contando si se cierra o si se sale y se vuelve, o si la app se recarga. */
+type Ayuda = { dia: number; pista: boolean; solucion: boolean };
+const AYUDAS = "alejandria-ayudas", abiertaHoy = new Map<string, Ayuda>();
+try { for (const [k, v] of Object.entries(JSON.parse(localStorage.getItem(AYUDAS) ?? "{}") as Record<string, Ayuda>)) if (v?.dia === dia(Date.now())) abiertaHoy.set(k, v); } catch { /* sin almacenamiento */ }
 const ayudaDe = (clave: string) => { const a = abiertaHoy.get(clave), hoy = dia(Date.now()); return a?.dia === hoy ? a : { dia: hoy, pista: false, solucion: false }; };
-const abreAyuda = (clave: string, cual: "pista" | "solucion") => { abiertaHoy.set(clave, { ...ayudaDe(clave), [cual]: true }); };
+const abreAyuda = (clave: string, cual: "pista" | "solucion") => { abiertaHoy.set(clave, { ...ayudaDe(clave), [cual]: true }); try { localStorage.setItem(AYUDAS, JSON.stringify(Object.fromEntries(abiertaHoy))); } catch { /* sin almacenamiento */ } };
 
 /** ¿Se pide un porcentaje? Entonces "70.5 %" es 70.5. Si lo pedido es una proporción, sigue siendo 0.705. */
 const pidePorcentaje = (p: Problema) => Math.abs(p.respuesta!.valor) >= 1 && /%|porcentaje|por ciento|puntos|de cada (100|cien)/i.test(p.html);
