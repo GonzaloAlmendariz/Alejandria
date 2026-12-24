@@ -686,6 +686,16 @@ d <- svydesign(ids = ~1, fpc = ~N, data = data.frame(y, N))
 svymean(~y, d)
 ```
 
+:::salida R 4.3.3 y survey 4.2.1
+  {2:mean}     {3:SE}
+{1:y}   {2:14} {3:1.8128}
+1 abajo | la variable que pediste
+2 arriba | el promedio de los cinco
+3 abajo | el error estándar: cuánto cambiaría con otra muestra
+:::
+
+La salida no trae el intervalo. Se pide con `confint(svymean(~y, d), df = degf(d))`, que da de 8.97 a 19.03.
+
 ## Para el informe
 :::anota
 "Los estudiantes dedican al estudio 14.2 horas a la semana en promedio, con un {1:error estándar de 0.46} ({2:muestra aleatoria simple de 150 estudiantes entre 1200})."

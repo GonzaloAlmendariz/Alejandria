@@ -234,12 +234,34 @@ $\sum w_ie_i^2$ es la suma de $e_i^2$ con cada persona repetida: la misma funci�
 ## En R
 ```r
 library(survey)
+# datos inventados: cuatro manzanas en cada zona
+base <- data.frame(zona = rep(c("norte", "sur"), each = 12), manzana = rep(1:8, each = 3),
+  w = rep(c(40, 10), each = 12), x = c(rep(2:4, 4), rep(c(1, 3, 5), 4)),
+  y = c(6, 6, 6,   5, 7, 9,    6, 7, 8,    7, 8, 9,
+        8, 12, 16, 6, 14, 22,  7, 13, 19,  9, 15, 21))
+d <- svydesign(ids = ~manzana, strata = ~zona, weights = ~w, data = base)
+m <- svyglm(y ~ x + zona, design = d)            # la recta del censo
+round(coef(summary(m))["x", ], 3)
+coef(lm(y ~ x + zona, data = base))["x"]         # 2.6: sin pesos
+```
+
+:::salida R 4.3.3 y survey 4.2.1
+  {1:Estimate} {2:Std. Error}    {3:t value}   {4:Pr(>|t|)}
+     {1:2.000}      {2:0.289}      {3:6.928}      {4:0.002}
+1 arriba | lo que cambia $y$ por cada punto de $x$, con pesos
+2 abajo | el error estándar, por manzanas y estratos
+3 arriba | la primera entre la segunda
+4 abajo | el valor p, con 4 grados de libertad
+:::
+
+Con tu base, y un efecto distinto en cada zona:
+
+```r
 # nest = TRUE si la numeración se repite entre estratos
 d <- svydesign(ids = ~manzana, strata = ~zona, weights = ~w,
                nest = TRUE, data = base)
-m <- svyglm(y ~ x + zona, design = d)            # la recta del censo
-
 s <- svyglm(y ~ x * zona, design = d)            # un efecto por zona
+
 sum(c(0.8, 0.2) * c(1, 3))                       # 1.4: promedio de los hogares
 (800 * 1 * 1 + 200 * 4 * 3) / (800 + 800)        # 2.0: lo que da la regresión
 ```
