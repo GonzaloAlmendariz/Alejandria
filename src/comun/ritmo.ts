@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { dia } from "../avance/eventos";
+import { reabre } from "./reapertura";
 
 /* Lo que hace que leer no se corte: volver a donde ibas y no acomodar una ficha larga de un solo golpe. */
 
@@ -13,8 +14,15 @@ export const enUnRato = (f: (queda: () => number) => void): (() => void) => {
 /* ---- Volver a donde ibas ---- */
 type Recuerdo = { y?: number } & Record<string, unknown>;
 const LUGAR = "alejandria-lugares";
-let recuerdos: Record<string, Recuerdo> = {};
-try { recuerdos = JSON.parse(sessionStorage.getItem(LUGAR) ?? "{}") as typeof recuerdos; } catch { /* sin almacenamiento */ }
+const ULTIMO = "alejandria-ultimo";
+let recuerdos: Record<string, Recuerdo> = {}, vuelta: ReturnType<typeof reabre> = null;
+try {
+  const deAntes = sessionStorage.getItem(LUGAR);
+  recuerdos = JSON.parse(deAntes ?? "{}") as typeof recuerdos;
+  // Sin nada de esta visita y sin una dirección pedida, la app se acaba de abrir.
+  if (deAntes === null && /^#?\/?$/.test(location.hash)) vuelta = reabre(localStorage.getItem(ULTIMO), Date.now(), VERSION_APP);
+  if (vuelta) history.replaceState(null, "", vuelta.ruta);
+} catch { /* sin almacenamiento */ }
 
 /** Cada parada del historial tiene su clave: la misma ficha abierta dos veces recuerda dos lugares. */
 function clave() {
@@ -24,9 +32,11 @@ function clave() {
   history.replaceState({ k: nueva }, "");
   return nueva;
 }
-let aqui = clave(), meta = recuerdos[aqui]?.y ?? 0;
+let aqui = clave();
+if (vuelta) recuerdos[aqui] = vuelta.recuerdo;
+let meta = recuerdos[aqui]?.y ?? 0;
 const de = (k: string) => (recuerdos[k] ??= {});
-const guarda = () => { if (!meta) de(aqui).y = scrollY; try { sessionStorage.setItem(LUGAR, JSON.stringify(recuerdos)); } catch { /* sin almacenamiento */ } };
+const guarda = () => { if (!meta) de(aqui).y = scrollY; try { sessionStorage.setItem(LUGAR, JSON.stringify(recuerdos)); localStorage.setItem(ULTIMO, JSON.stringify({ ruta: location.hash, t: Date.now(), version: VERSION_APP, recuerdo: de(aqui) })); } catch { /* sin almacenamiento */ } };
 history.scrollRestoration = "manual";
 addEventListener("pagehide", guarda);
 document.addEventListener("visibilitychange", () => { if (document.hidden) guarda(); });
