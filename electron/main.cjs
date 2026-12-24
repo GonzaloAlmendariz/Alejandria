@@ -1,13 +1,15 @@
 "use strict";
 
 const { spawn } = require("node:child_process");
-const { app, BrowserWindow, Menu, dialog, ipcMain, protocol, session, shell, utilityProcess } = require("electron");
+const { app, BrowserWindow, Menu, dialog, ipcMain, protocol, screen, session, shell, utilityProcess } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 const politica = require("./politica.cjs");
 const { carpetaSugerida } = require("./avance.cjs");
 const { creaDoble } = require("./doble.cjs");
 const ipad = require("./ipad.cjs");
+const { creaInicio } = require("./inicio.cjs");
+const { MINIMO, lugarDeVentana } = require("./ventana.cjs");
 
 const { ESQUEMA, ANFITRION } = politica;
 const DEV = politica.servidorDev(process.env, app.isPackaged);
@@ -23,6 +25,7 @@ protocol.registerSchemesAsPrivileged([{ scheme: ESQUEMA, privileges: { standard:
 const { TIPOS } = ipad;
 let ventana = null;
 let almacen = null;
+const inicio = creaInicio({ casa: app.getPath("home") });
 const confiable = (url) => politica.esConfiable(url, DEV);
 
 function rutaDe(url) {
@@ -84,7 +87,7 @@ function anotaIpad(datos) {
   try { ajusta({ ipadVisto: vistoIpad }); } catch { /* solo se muestra en Ajustes: no detiene la copia */ }
 }
 const direccionAnterior = () => { const { ipad: a, ipadAnterior: b } = ajustes(); return a && b && b !== a.anfitrion ? `https://${b}/` : ""; };
-const estadoIpad = () => ({ hay: Boolean(ipad.buscaPrograma()), activo: Boolean(ajustes().ipad && servidor), activando, direccion: ajustes().ipad ? `https://${ajustes().ipad.anfitrion}/` : "", anterior: direccionAnterior(), dueno: ajustes().ipad?.dueno ?? "", problema: problemaIpad, visto: vistoIpad ?? ajustes().ipadVisto ?? null });
+const estadoIpad = () => ({ hay: Boolean(ipad.buscaPrograma()), activo: Boolean(ajustes().ipad && servidor), activando, direccion: ajustes().ipad ? `https://${ajustes().ipad.anfitrion}/` : "", anterior: direccionAnterior(), dueno: ajustes().ipad?.dueno ?? "", problema: problemaIpad, visto: vistoIpad ?? ajustes().ipadVisto ?? null, inicio: inicio.estado() });
 
 /** En la versión de desarrollo la ventana usa Vite, así que lo que recibe el iPad se construye aparte. */
 function construyeParaIpad() {
@@ -149,6 +152,7 @@ function instalaPuentes() {
     const red = programa ? await ipad.mira(programa).catch((e) => ({ conectado: false, motivo: e.message, ipadEnRed: false })) : {};
     return { ...estadoIpad(), ...red };
   });
+  puente("ipad:inicio", (si) => { inicio.pon(si === true); return estadoIpad(); });
   puente("ipad:tailscale", async () => { const no = await shell.openPath("/Applications/Tailscale.app"); if (no) throw new Error("No se encontró la app de Tailscale en Aplicaciones. Ábrela desde donde la instalaste."); return {}; });
   puente("ipad:activar", async () => {
     if (activando) return estadoIpad();
@@ -181,14 +185,40 @@ function afuera(url) {
   try { if (new URL(url).protocol === "https:") void shell.openExternal(url); } catch { /* dirección inválida */ }
 }
 
+/** La ventana que hay, o una nueva si se cerró. */
+async function muestraVentana() {
+  if (!ventana) return abreVentana();
+  if (ventana.isMinimized()) ventana.restore();
+  ventana.focus();
+}
+
+/** Los menús hacen lo mismo que los botones de la pantalla: la acción la cumple la ventana. */
+const pide = (accion) => async () => { await muestraVentana(); ventana?.webContents.send("menu", accion); };
+const va = (label, ruta, n) => ({ label, accelerator: `CmdOrCtrl+${n}`, click: pide(`ir:${ruta}`) });
+
+function actualizaMenu() {
+  const m = Menu.getApplicationMenu(), h = ventana?.webContents.navigationHistory;
+  if (!m) return;
+  m.getMenuItemById("atras").enabled = Boolean(h?.canGoBack());
+  m.getMenuItemById("adelante").enabled = Boolean(h?.canGoForward());
+  m.getMenuItemById("imprimir").enabled = Boolean(ventana);
+}
+
 function menu() {
-  const mac = process.platform === "darwin";
+  const mac = process.platform === "darwin", ajustesDelMenu = { label: "Ajustes", accelerator: "CmdOrCtrl+,", click: pide("ir:/ajustes") };
   Menu.setApplicationMenu(Menu.buildFromTemplate([
-    ...(mac ? [{ label: app.name, submenu: [{ role: "about", label: "Acerca de Alejandría" }, { type: "separator" }, { role: "hide", label: "Ocultar Alejandría" }, { role: "hideOthers", label: "Ocultar las demás" }, { role: "unhide", label: "Mostrar todo" }, { type: "separator" }, { role: "quit", label: "Salir de Alejandría" }] }] : []),
-    { label: "Editar", submenu: [{ role: "undo", label: "Deshacer" }, { role: "redo", label: "Rehacer" }, { type: "separator" }, { role: "cut", label: "Cortar" }, { role: "copy", label: "Copiar" }, { role: "paste", label: "Pegar" }, { role: "selectAll", label: "Seleccionar todo" }] },
+    ...(mac ? [{ label: app.name, submenu: [{ role: "about", label: "Acerca de Alejandría" }, { type: "separator" }, ajustesDelMenu, { type: "separator" }, { role: "hide", label: "Ocultar Alejandría" }, { role: "hideOthers", label: "Ocultar las demás" }, { role: "unhide", label: "Mostrar todo" }, { type: "separator" }, { role: "quit", label: "Salir de Alejandría" }] }] : []),
+    { label: "Archivo", submenu: [{ id: "imprimir", label: "Imprimir", accelerator: "CmdOrCtrl+P", click: pide("imprimir") }, ...(mac ? [] : [{ type: "separator" }, ajustesDelMenu]), { type: "separator" }, { role: "close", label: "Cerrar la ventana" }] },
+    { label: "Editar", submenu: [{ role: "undo", label: "Deshacer" }, { role: "redo", label: "Rehacer" }, { type: "separator" }, { role: "cut", label: "Cortar" }, { role: "copy", label: "Copiar" }, { role: "paste", label: "Pegar" }, { role: "selectAll", label: "Seleccionar todo" }, { type: "separator" }, { label: "Buscar en Alejandría", accelerator: "CmdOrCtrl+K", click: pide("buscar") }] },
     { label: "Ver", submenu: [{ role: "reload", label: "Volver a cargar" }, { type: "separator" }, { role: "resetZoom", label: "Tamaño normal" }, { role: "zoomIn", label: "Acercar" }, { role: "zoomOut", label: "Alejar" }, { type: "separator" }, { role: "togglefullscreen", label: "Pantalla completa" }] },
-    { label: "Ventana", submenu: [{ role: "minimize", label: "Minimizar" }, mac ? { role: "front", label: "Traer al frente" } : { role: "close", label: "Cerrar" }] },
+    { label: "Ir", submenu: [
+      { id: "atras", label: "Atrás", accelerator: "CmdOrCtrl+[", click: () => ventana?.webContents.navigationHistory.goBack() },
+      { id: "adelante", label: "Adelante", accelerator: "CmdOrCtrl+]", click: () => ventana?.webContents.navigationHistory.goForward() },
+      { type: "separator" }, va("Portada", "/", 1), va("Índice", "/indice", 2), va("Laboratorio", "/laboratorio", 3), va("Repaso", "/repaso", 4),
+    ] },
+    { label: "Ventana", submenu: [{ role: "minimize", label: "Minimizar" }, ...(mac ? [{ role: "front", label: "Traer al frente" }] : [])] },
   ]));
+  actualizaMenu();
 }
 
 function terminaHumo(datos, codigo) {
@@ -209,12 +239,15 @@ async function pruebaDeHumo(win) {
 
 async function abreVentana() {
   const win = new BrowserWindow({
-    title: "Alejandría", width: 1440, height: 932, minWidth: 380, minHeight: 600, show: false, backgroundColor: "#ffffff",
+    title: "Alejandría", ...lugarDeVentana(ajustes().ventana, screen.getAllDisplays().map((p) => p.workArea)), minWidth: MINIMO.ancho, minHeight: MINIMO.alto, show: false, backgroundColor: "#ffffff",
     webPreferences: { preload: path.join(__dirname, "preload.cjs"), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: false },
   });
   ventana = win;
+  if (ajustes().ventana?.maxima) win.maximize();
   win.once("ready-to-show", () => { if (!HUMO) win.show(); });
-  win.on("closed", () => { if (ventana === win) ventana = null; });
+  win.on("close", () => { try { ajusta({ ventana: { ...win.getNormalBounds(), maxima: win.isMaximized() } }); } catch { /* la próxima vez abre con el tamaño de siempre */ } });
+  for (const cambio of ["did-navigate", "did-navigate-in-page"]) win.webContents.on(cambio, actualizaMenu);
+  win.on("closed", () => { if (ventana === win) ventana = null; actualizaMenu(); });
   win.webContents.setWindowOpenHandler(({ url }) => { afuera(url); return { action: "deny" }; });
   win.webContents.on("will-navigate", (evento, url) => { if (!confiable(url)) { evento.preventDefault(); afuera(url); } });
   if (HUMO) {
@@ -226,7 +259,7 @@ async function abreVentana() {
 
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
-  app.on("second-instance", () => { if (ventana) { if (ventana.isMinimized()) ventana.restore(); ventana.focus(); } });
+  app.on("second-instance", () => { void muestraVentana(); });
   app.whenReady().then(async () => {
     if (!app.isPackaged && process.platform === "darwin") app.dock?.setIcon(path.join(__dirname, "assets", "Alejandria-1024.png"));
     session.defaultSession.setPermissionRequestHandler((_w, permiso, responde) => responde(permiso === "clipboard-sanitized-write")); // solo los botones de copiar
@@ -238,9 +271,9 @@ else {
       if (!ruta) return new Response("No existe", { status: 404 });
       try { return new Response(await fs.promises.readFile(ruta), { headers: { "Content-Type": TIPOS[path.extname(ruta)] ?? "application/octet-stream" } }); } catch { return new Response("No existe", { status: 404 }); }
     });
-    await abreVentana();
+    if (!politica.oculta(process.env) || HUMO) await abreVentana();
     void retomaIpad();
-    app.on("activate", () => { if (!BrowserWindow.getAllWindows().length) void abreVentana(); });
+    app.on("activate", () => { if (!ventana) void muestraVentana(); });
   }).catch((e) => { console.error(e); if (HUMO) terminaHumo({ mensaje: String(e) }, 1); else app.quit(); });
   app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });
 }

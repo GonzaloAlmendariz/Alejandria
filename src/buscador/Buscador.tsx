@@ -82,7 +82,7 @@ export function Buscador({ abierto, cierra }: { abierto: boolean; cierra: () => 
         const r = otra ? `/ficha/${otra.ficha}` : (t === consulta ? filas[i] : t.trim() ? vista(t, listo(propio), false).filas[0] : undefined)?.ruta;
         if (r) elige(r);
       } }} /><button type="button" className="cerrar" onClick={cierra}>Cerrar</button></div>
-    {cuenta && (con || !cuenta.dudas.length) && <div className={`cuenta${cuenta.dudas.length > 0 && !suya ? " duda" : ""}`}><p className="rotulo">{porId.get(cuenta.ficha)!.titulo}</p>
+    {cuenta && (con || !cuenta.dudas.length) && <div className={`calculada${cuenta.dudas.length > 0 && !suya ? " duda" : ""}`}><p className="rotulo">{porId.get(cuenta.ficha)!.titulo}</p>
       {cuenta.dudas.length > 0 && typeof da === "string" && <p className="aviso">Falta indicar a qué dato corresponde {cuenta.dudas.join(" y ")}. Escríbelo en su campo.</p>}
       <Llenada cual={cuenta.cual} x={cuenta.x} ejemplos={cuenta.ejemplos} alCambiar={(x, k) => ponMano({ q: consulta, x, van: [...(suya?.van ?? []), k] })} />
       {da && typeof da !== "string" && <div className="fila"><Boton principal onClick={() => elige(`/ficha/${cuenta.ficha}`)}>Abrir la ficha con estos datos</Boton><Copiable texto={`${porId.get(cuenta.ficha)!.titulo}: ${da.valor}. ${da.dice}`} rotulo="Copiar el resultado" /></div>}</div>}

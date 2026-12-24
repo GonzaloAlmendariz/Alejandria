@@ -3,6 +3,7 @@ import { anota, avanceActual, useAvance } from "../avance/almacen";
 import { abiertas, CAPITULOS, dinamicas, fichas, historias, porId, traeFicha } from "../catalogo";
 import { guardadas } from "../avance/eventos";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
+import { ajustaFormulas } from "../comun/cabe";
 import { SeccionSiguiente } from "../comun/FichaSiguiente";
 import { abreBuscador, baja, Boton, Copiable, Html, ve } from "../comun/piezas";
 import { usePorPartes, useRecuerdo } from "../comun/ritmo";
@@ -10,6 +11,9 @@ import { Figura } from "../figuras";
 import type { Ficha as F, Seccion } from "../tipos";
 import { CUENTAS } from "../comun/cuentas";
 import { Calculadora } from "./Calculadora";
+import { CodigoR } from "./CodigoR";
+import { FRASES } from "../comun/frases";
+import { FraseViva } from "./FraseViva";
 import { Estudiar } from "./Estudiar";
 import { Notas } from "./Notas";
 import { useReparto } from "./reparto";
@@ -19,7 +23,7 @@ import { nombre, UnaSeccion } from "./Secciones";
 /** El texto para el informe, sin las notas a mano. */
 const sinNotas = (html: string) => { const b = new DOMParser().parseFromString(html, "text/html").body; b.querySelectorAll(".anota-notas,.anota-lee").forEach((x) => x.remove()); return b.textContent!.trim(); };
 
-const Bloque = ({ s, codigo }: { s: Seccion; codigo?: boolean }) => <section id={`s-${s.tipo}`}><h2>{s.titulo}</h2><Html html={s.html} />{codigo && <Copiable rotulo="Copiar el código" texto={[...new DOMParser().parseFromString(s.html, "text/html").querySelectorAll("pre")].map((p) => p.textContent).join("\n\n")} />}{s.tipo === "informe" && <Copiable rotulo="Copiar el texto" texto={sinNotas(s.html)} />}</section>;
+const Bloque = ({ s }: { s: Seccion }) => <section id={`s-${s.tipo}`}><h2>{s.titulo}</h2><Html html={s.html} />{s.tipo === "informe" && <Copiable rotulo="Copiar el texto" texto={sinNotas(s.html)} />}</section>;
 
 const TEORIA = ["idea", "notacion", "figura", "supuestos", "teorema", "demostracion", "amano", "ejemplo"];
 const ATAJOS: Record<string, string> = { notacion: "Notación", supuestos: "Definición", teorema: "Teorema", demostracion: "Demostración", amano: "A mano", ejemplo: "Ejemplo", problemas: "Problemas", idea: "La idea" };
@@ -33,6 +37,7 @@ export function Ficha({ id }: { id: string }) {
     return () => { vale = false; };
   }, [id, vez]);
   usePorPartes(hoja, modo + Boolean(f));
+  useEffect(() => (hoja.current ? ajustaFormulas(hoja.current) : undefined), [modo, f]);
   if (!base) return <NoEncontrada titulo="Ficha no encontrada" causa="Ninguna ficha tiene esta dirección. Es posible que haya cambiado de nombre." />;
   const cap = CAPITULOS[base.cap - 1], despues = fichas.filter((x) => x.necesita.includes(id));
   const migas = <nav className="migas" aria-label="Ubicación"><a href={`#/capitulo/${cap.n}`}>Capítulo {cap.n}: {cap.titulo}</a></nav>;
@@ -58,13 +63,14 @@ export function Ficha({ id }: { id: string }) {
     </Entrada>
     <nav className="salta" aria-label="Partes de la ficha"><div className="fila">{f.secciones.filter((x) => ATAJOS[x.tipo]).map((x) => <Boton key={x.tipo} className="chico" onClick={() => baja(`s-${x.tipo}`)}>{ATAJOS[x.tipo]}</Boton>)}<Boton className="chico" onClick={() => baja("s-uso")}>Uso</Boton></div></nav>
     {teoria.map((x, i) => <UnaSeccion key={i} s={x} f={f} />)}
+    {f.calculadora && FRASES[f.calculadora] && <FraseViva key={id} cual={f.calculadora} />}
     {s("problemas") && <UnaSeccion s={s("problemas")!} f={f} />}
     {grupo && <MismoCaso key={grupo.id} g={grupo} id={id} />}
     {veces > 0 && <SeccionSiguiente key={id} id={id} />}
     <div className="banda" id="s-uso"><div className="ancho cuatro">
       {s("novale") && <Bloque s={s("novale")!} />}
       {f.confunde.length > 0 && <section><h2>Conceptos parecidos</h2><div className="liga">{f.confunde.map((x) => <div key={x.con}><Html html={x.dice} /><Boton style={{ marginTop: 8 }} onClick={() => ve(`/ficha/${x.con}`)}>{nombre(x.con)}</Boton></div>)}</div></section>}
-      {s("r") && <Bloque s={s("r")!} codigo />}
+      {s("r") && <CodigoR key={id} s={s("r")!} cual={f.calculadora} />}
       {s("informe") && <Bloque s={s("informe")!} />}
       <section><h2>Fichas relacionadas</h2>{f.necesita.length > 0 && <><p className="rotulo">Fichas previas</p><div className="fila" style={{ margin: "8px 0 16px" }}>{f.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div></>}{despues.length > 0 && <><p className="rotulo">Fichas siguientes</p><div className="fila" style={{ marginTop: 8 }}>{despues.map((x) => <Boton key={x.id} onClick={() => ve(`/ficha/${x.id}`)}>{x.titulo}</Boton>)}</div></>}</section>
       {s("lecturas") && <Bloque s={s("lecturas")!} />}

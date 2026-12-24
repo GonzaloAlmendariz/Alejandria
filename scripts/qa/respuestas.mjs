@@ -123,9 +123,9 @@ try {
   });
   await paso("buscador: calcula, pregunta lo que falta y lleva los números a la ficha", async () => {
     const escribe = async (q) => { await p.locator(".buscador input").first().fill(q); await p.waitForTimeout(700); };
-    await va("/"); await p.keyboard.press("Control+k"); await escribe("margen con 1200"); await p.getByText("Falta indicar a qué dato corresponde 1200").waitFor(); assert.equal(await p.locator(".cuenta .dato").count(), 0);
-    await escribe("deff 1200 20 0.10"); assert.equal(await p.locator(".cuenta .dato").innerText(), "2.90"); await foto(p.locator(".buscador"), "busca-cuenta");
-    await p.locator(".cuenta input").nth(1).fill("10"); assert.equal(await p.locator(".cuenta .dato").innerText(), "1.90"); await p.getByRole("button", { name: "Abrir la ficha con estos datos" }).click();
+    await va("/"); await p.keyboard.press("Control+k"); await escribe("margen con 1200"); await p.getByText("Falta indicar a qué dato corresponde 1200").waitFor(); assert.equal(await p.locator(".calculada .dato").count(), 0);
+    await escribe("deff 1200 20 0.10"); assert.equal(await p.locator(".calculada .dato").innerText(), "2.90"); await foto(p.locator(".buscador"), "busca-cuenta");
+    await p.locator(".calculada input").nth(1).fill("10"); assert.equal(await p.locator(".calculada .dato").innerText(), "1.90"); await p.getByRole("button", { name: "Abrir la ficha con estos datos" }).click();
     await p.waitForURL(/ficha\/deff/); await p.locator("main .calc").waitFor(); assert.deepEqual(await p.locator("main .calc input").evaluateAll((l) => l.map((x) => x.value)), ["1200", "10", "0.10"]);
     await p.keyboard.press("Control+k"); await escribe("deff 600 5 0.2"); await p.keyboard.press("Enter"); await espera(async () => (await p.locator("main .calc input").first().inputValue()) === "600", "la ficha abierta no cambió");
   });

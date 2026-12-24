@@ -235,7 +235,7 @@ n <- 1200; m <- 60; n / (1 + (m - 1) * 0.03)   # 433
 :::
 
 ## Dónde leerlo
-@lohr(16.1), @lohr(16.2) y @lohr(16.3) recorren cobertura, falta de respuesta y medición. @lohr(16.5) las junta.
+@lohr(16.1), @lohr(16.2) y @lohr(16.3) recorren cobertura, falta de respuesta y medición. @lohr(16.5) las junta. @lohr(1.4) y @lohr(1.6) presentan la medición y los errores que no son de muestreo.
 
 ## Explícalo sin mirar
 1. Los cinco lugares donde nace el error.
