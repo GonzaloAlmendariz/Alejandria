@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { BANCO } from "../src/ejercicios/banco.mjs";
+import { GEMELOS } from "../src/ejercicios/gemelos.mjs";
 import { seMuestra, variante } from "../src/ejercicios/variantes";
 import { contextoDe } from "../src/avance/repaso";
 import { CUENTAS } from "../src/comun/cuentas";
@@ -151,7 +152,7 @@ describe("escritura", () => {
 });
 
 describe("banco de ejercicios", () => {
-  it.each(BANCO.filter((b) => seMuestra(b.id)).map((b) => b.id))("%s da variantes completas", (id) => {
+  it.each([...BANCO.filter((b) => seMuestra(b.id)), ...GEMELOS].map((b) => b.id))("%s da variantes completas", (id) => {
     for (let s = 1; s < 30; s++) { const v = variante(id, s); expect(Number.isFinite(v.valor)).toBe(true); expect(v.enunciado + v.plantilla.solucion(v.p, v.c).join(" ")).not.toMatch(/undefined|NaN|\[object/); }
   });
 });

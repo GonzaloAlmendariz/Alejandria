@@ -8,6 +8,7 @@ import { useFoco, useRecuerdo } from "../comun/ritmo";
 import { Figura } from "../figuras";
 import type { Ficha as F, Seccion } from "../tipos";
 import { Cierre } from "./Cierre";
+import { DemostracionPorPasos } from "./DemostracionPorPasos";
 import { Explicacion } from "./Explicacion";
 import { Notas } from "./Notas";
 import { Marca } from "./Problemas";
@@ -51,7 +52,7 @@ export function Estudiar({ f, modos, migas }: { f: F; modos: React.ReactNode; mi
     </div></div>
     <div className="entra" key={p.k}>
       {p.k === "figura" && <div className="escena"><div className="banda"><div className="ancho"><Figura nombre={f.figura!} cap={f.cap} /></div></div></div>}
-      {p.s.map((s, k) => <UnaSeccion key={k} s={s} f={f} />)}
+      {p.s.map((s, k) => (s.completa ? <DemostracionPorPasos key={k} s={s} f={f} /> : <UnaSeccion key={k} s={s} f={f} />))}
     </div>
     {p.k === "cierre" && <SeccionSiguiente id={f.id} />}
     <div className="banda" style={{ paddingTop: 16 }}><div className="ancho fila">{i > 0 && <Boton onClick={() => pasa(i - 1)}>Paso anterior</Boton>}{i < pasos.length - 1 && <Boton principal disabled={p.k === "apuesta" && voto < 0} onClick={() => pasa(i + 1)}>{p.k === "apuesta" && voto < 0 ? "Elige una respuesta para seguir" : `Seguir: ${pasos[i + 1].t}`}</Boton>}</div></div>

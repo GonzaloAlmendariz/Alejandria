@@ -78,6 +78,28 @@ try {
     await problema(2).locator(".opciones button").filter({ hasNotText: "El nivel socioeconómico" }).first().click(); await problema(2).locator(".sugerencia").getByText(/^Ficha previa: /).waitFor(); await foto(problema(2), "previa");
     await linea(3).click(); await ajeno.getByText("Línea corregida:").waitFor(); await foto(ajeno, "calculo");
   });
+  await paso("después de la solución, el problema se repite con otros números y cuenta como hecho con ayuda", async () => {
+    await va("/ficha/reparto"); await problema(1).getByText("Ver la solución").click(); await problema(1).getByRole("button", { name: "Repetir con otros números" }).click();
+    const g = problema(1).locator(".gemelo"); await g.getByText("Otro reparto entre dos estratos").waitFor(); await g.locator("input").fill("1"); await g.getByRole("button", { name: "Comprobar" }).click(); await foto(problema(1), "gemelo");
+    await espera(() => lineas().some((e) => /^gemelo-reparto@/.test(e.ejercicio)), "no llegó a la carpeta"); assert.equal(lineas().find((e) => /^gemelo-reparto@/.test(e.ejercicio)).ayuda, true);
+  });
+  await paso("la demostración va de a un paso, pide completar el último y se puede ver entera", async () => {
+    await va("/ficha/error-estandar/estudiar"); if (await p.getByRole("button", { name: "Empezar de nuevo" }).count()) await p.getByRole("button", { name: "Empezar de nuevo" }).click();
+    if (await p.locator(".opciones button:not([disabled])").count()) await p.locator(".opciones button").first().click();
+    await hasta("Demostración"); const pasos = p.locator("#s-demostracion .paso h3"); assert.equal(await pasos.count(), 1);
+    await p.getByRole("button", { name: "Paso 2 de 9" }).click(); assert.equal(await pasos.count(), 2); assert.match(await p.evaluate(() => document.activeElement.textContent), /^2\./); await foto(p.locator(".por-pasos"), "por-pasos");
+    for (let k = 3; k < 9; k++) await p.getByRole("button", { name: `Paso ${k} de 9` }).click();
+    await p.locator(".por-pasos .opciones button").first().click(); assert.equal(await pasos.count(), 9);
+    await va("/ficha/error-estandar"); await p.waitForTimeout(300); if (await p.getByRole("button", { name: "Consultar" }).getAttribute("aria-pressed") !== "true") await p.getByRole("button", { name: "Consultar" }).click(); assert.equal(await pasos.count(), 9);
+  });
+  await paso("la hoja escribe con el ratón, deshace, limpia y se conserva al salir y volver", async () => {
+    await va("/ficha/estratos"); const s = p.locator("#s-problemas .pro > li").filter({ has: p.locator(".hoja") }).first(), k = s.locator("canvas"), tinta = () => k.evaluate((c) => { const d = c.getContext("2d").getImageData(0, 0, c.width, 30).data; let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i] > 0; return n; });
+    await s.getByRole("button", { name: "Hoja para resolver" }).click(); await k.scrollIntoViewIfNeeded(); const r = await k.boundingBox(); assert.equal(await tinta(), 0);
+    await p.mouse.move(r.x + 40, r.y + 10); await p.mouse.down(); await p.mouse.move(r.x + 200, r.y + 25, { steps: 8 }); await p.mouse.up(); const n = await tinta(); assert.ok(n > 50, "no escribió");
+    await s.getByRole("button", { name: "Limpiar" }).click(); assert.equal(await tinta(), 0); await s.getByRole("button", { name: "Deshacer" }).click(); assert.equal(await tinta(), n); await foto(s, "hoja");
+    await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.locator("[data-ficha=varianzas]").waitFor(); await p.evaluate(() => { location.hash = "/ficha/estratos"; }); await p.locator("[data-ficha=estratos]").waitFor(); await k.scrollIntoViewIfNeeded(); assert.ok((await tinta()) > 50, "no se conservó");
+    await s.getByRole("button", { name: "Deshacer" }).click(); assert.equal(await tinta(), 0);
+  });
   await paso("5. un acierto después de abrir y ocultar la solución cuenta como hecho con ayuda", async () => {
     await va("/ficha/fpc"); await problema(1).getByText("Ver la solución").click(); await problema(1).getByText("Ocultar la solución").click();
     await problema(1).locator("input").fill("0.8"); await problema(1).getByRole("button", { name: "Comprobar" }).click();

@@ -6,6 +6,7 @@ import katex from "katex";
 import MarkdownIt from "markdown-it";
 import { load as yaml } from "js-yaml";
 import { BANCO } from "../src/ejercicios/banco.mjs";
+import { GEMELOS } from "../src/ejercicios/gemelos.mjs";
 import { FAMILIAS } from "../src/ejercicios/familias.mjs";
 import { simbolos } from "./indice-simbolos.mjs";
 
@@ -147,12 +148,22 @@ function problema([titulo, cuerpo], donde) {
         return { html: texto(o, true), dice: texto(r, true) };
       });
     } else if (tipo === "calculo") Object.assign(p, calculo(arg, dentro));
-    else if (tipo === "pista") p.pistas.push(texto(dentro));
+    else if (tipo === "gemelo") {
+      if (!GEMELOS.some((g) => g.id === arg)) throw new Error(`${donde}: no existe el problema gemelo "${arg}"`);
+      p.gemelo = arg;
+    } else if (tipo === "pista") p.pistas.push(texto(dentro));
     else if (tipo === "solución") p.solucion = texto(nombraLaCorrecta(dentro, extra.find((x) => x.tipo === "opciones")?.dentro));
     else throw new Error(`${donde}: bloque desconocido ":::${tipo}" en un problema`);
   }
   if (!p.solucion) throw new Error(`${donde}: el problema "${titulo}" no tiene solución`);
   return p;
+}
+
+/** Lo que se completa antes del último paso de una demostración: la pregunta y sus opciones, la primera correcta. */
+function compilaCompleta(dentro) {
+  const lineas = dentro.split("\n"), opciones = lineas.filter((l) => l.startsWith("- ")).map((l) => l.slice(2).split(" :: "));
+  if (opciones.length < 2 || opciones.some((o) => o.length !== 2)) throw new Error(':::completa necesita la pregunta y opciones "- texto :: explicación"');
+  return { html: texto(lineas.filter((l) => !l.startsWith("- ")).join("\n")), opciones: opciones.map(([o, d]) => ({ html: texto(o, true), dice: texto(d, true) })) };
 }
 
 /** Una respuesta modelo: la pregunta, el texto, las ideas que lleva y la que más se suele omitir. */
@@ -240,8 +251,9 @@ export function compilaFicha(archivo, temario) {
         s.html = texto(intro); s.problemas = ps.map((p) => problema(p, id));
       } else {
         const [intro, ps] = corta(dentro, "###");
-        const [t, todos] = bloques(intro), l = todos.filter((x) => x.tipo !== "modelo"), modelo = todos.find((x) => x.tipo === "modelo");
+        const [t, todos] = bloques(intro), l = todos.filter((x) => !["modelo", "completa"].includes(x.tipo)), completa = todos.find((x) => x.tipo === "completa"), modelo = todos.find((x) => x.tipo === "modelo");
         s.html = texto(t); s.lados = lados(l, id);
+        if (completa) s.completa = compilaCompleta(completa.dentro);
         if (modelo) s.modelo = compilaModelo(modelo);
         s.partes = ps.map(([pt, pc]) => { const [a, b] = bloques(pc); return { titulo: texto(pt, true), html: texto(a), lados: lados(b, id) }; });
       }
