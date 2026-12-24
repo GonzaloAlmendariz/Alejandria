@@ -82,6 +82,9 @@ La varianza de esa suma es la suma de varianzas. **Queda probado (a).**
 :::usa robusto
 El paso 1 de allá. Aquí no se puede separar caso por caso, porque dentro del grupo hay covarianzas.
 :::
+:::cuenta Dos aulas de dos alumnos
+En el aula 1, $u=-1$ y los errores son 2 y 1: suman $-3$. En el aula 2, $u=1$ y los errores son 0 y 4: suman 4. El total es 1.
+:::
 ### 2. Varianza de un grupo
 :::anota
 $$\begin{aligned}V\Bigl(\sum_{i\in g}u_i\varepsilon_i\Bigr)&=\n{1}{\sigma^2\sum_{i\in g}u_i^2}\\&\quad+\n{2}{\rho\,\sigma^2\sum_{i\ne j}u_iu_j}\end{aligned}$$
@@ -92,6 +95,9 @@ $$\begin{aligned}V\Bigl(\sum_{i\in g}u_i\varepsilon_i\Bigr)&=\n{1}{\sigma^2\sum_
 :::usa covarianza
 La varianza de una suma lleva una covarianza por cada pareja ordenada.
 :::
+:::cuenta Un aula de dos alumnos
+Con $\sigma^2=1$ y $\rho=0.20$. Si los dos tienen $u=-1$: $2+0.20\cdot2=2.4$. Si uno tiene $-1$ y el otro 1: $2-0.20\cdot2=1.6$.
+:::
 ### 3. Suma de los grupos
 :::anota
 $$\n{1}{\sigma^2\sum u_i^2}+\rho\,\sigma^2\,\n{2}{(B-1)\rho_x\sum u_i^2}$$
@@ -100,6 +106,9 @@ $$\n{1}{\sigma^2\sum u_i^2}+\rho\,\sigma^2\,\n{2}{(B-1)\rho_x\sum u_i^2}$$
 :::
 
 Saca factor común y divide entre $(\sum u_i^2)^2$. **Queda probado (b).**
+:::cuenta Las dos aulas juntas
+Con el mismo $u$ dentro de cada aula, $\rho_x=1$: $4+0.20\cdot1\cdot1\cdot4=4.8$, igual que $2.4+2.4$.
+:::
 ### 4. Mismo valor en todo el grupo
 Si $u_i=u_g$ para todos,
 :::anota
@@ -124,6 +133,9 @@ $$\sum_{i\ne j}u_iu_j=\n{1}{0}-\n{2}{\sum_{i\in g}u_i^2}$$
 y $\rho_x=-\tfrac1{B-1}$. El factor queda en $1-\rho$: **menos que uno**. Esa es la ventaja de sortear dentro de cada aula. **Queda probado (c).**
 :::usa entre-dentro
 Restar el promedio del grupo quita todo lo que el grupo comparte.
+:::
+:::cuenta La mitad de cada aula
+Con dos alumnos, $u=-1$ y $u=1$: la suma de los productos es $-2$ y $\rho_x=-1$. El factor es $1-0.20=0.80$.
 :::
 
 ## Un ejemplo resuelto

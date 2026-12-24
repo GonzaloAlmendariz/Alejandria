@@ -62,6 +62,9 @@ Cerca de $x$, $g$ cambia en $g'(x)h$ más algo mucho menor. Ese cambio entra en 
 :::usa derivada
 La recta que mejor aproxima deja un resto mucho menor que el paso.
 :::
+:::cuenta El cuadrado de $2x+1$, en $x=1$
+Adentro la pendiente es 2, y afuera, $2\cdot3=6$: la cadena da 12. Con un paso de 0.01: $\dfrac{3.02^2-3^2}{0.01}=12.04$.
+:::
 ### Derivada del logaritmo
 Como $e^{\ln x}=x$, deriva los dos lados con la cadena:
 :::anota
@@ -71,8 +74,14 @@ $$\n{1}{e^{\ln x}}\,\n{2}{(\ln x)'}=\n{3}{1}$$
 3 abajo | la derivada de $x$: sube uno por cada uno
 :::
 Entonces $(\ln x)'=1/x$.
+:::cuenta En $x=2$
+Con un paso de 0.01, $\ln2$ pasa de 0.6931 a 0.6981. La pendiente es 0.499, casi $\tfrac12$.
+:::
 ### Cota del logaritmo
 Sea $g(x)=x-1-\ln x$. Su derivada es $1-1/x$: negativa antes de 1 y positiva después. Baja hasta $x=1$ y luego sube, así que lo menor es $g(1)=0$. Entonces $\ln x\le x-1$, con igualdad solo en 1. **Es lo que usó la ficha de [[verosimilitud]].**
+:::cuenta A los dos lados de 1
+$\ln2=0.693$ no pasa de $2-1=1$. $\ln0.5=-0.693$ no pasa de $0.5-1=-0.5$.
+:::
 
 ## Un ejemplo resuelto
 **Valor de $p$ con más margen.** $f(p)=p(1-p)$. Por la regla del producto:

@@ -105,6 +105,9 @@ porque el término cruzado, $-2c\sum(v_i-bu_i)$, es cero. Con $c=0$, la recta pa
 :::usa sumatorias
 Las distancias al promedio suman cero.
 :::
+:::cuenta Una recta corrida
+Con $b=2$ y $c=1$, los errores son 0, $-3$ y 0. Suman 9 al cuadrado: los 6 de la mejor recta más $3\cdot1^2$.
+:::
 ### 2. Pendiente de mínimos cuadrados
 Abre el cuadrado y completa:
 $$\sum(v_i-bu_i)^2=\sum v_i^2-2b\sum u_iv_i+b^2\sum u_i^2$$
@@ -142,6 +145,9 @@ Hacer mínimo el total es hacer mínima la suma de los segundos. **Queda probado
 :::usa entre-dentro
 La misma partición: dentro del grupo y entre grupos.
 :::
+:::cuenta Dos hogares con el mismo $x$
+Gastan 3 y 7, con promedio 5. Frente a una recta que ahí vale 4: $1+9=10$. Separado: $(4+4)+2\cdot(5-4)^2=10$.
+:::
 ### 5. El R cuadrado
 El último renglón del paso 2 dice que $\sum e_i^2=\sum v_i^2-\dfrac{(\sum u_iv_i)^2}{\sum u_i^2}$. Divide entre $\sum v_i^2$:
 
@@ -154,6 +160,9 @@ $$\frac{\n{1}{\sum e_i^2}}{\sum v_i^2}=1-\n{2}{\frac{(\sum u_iv_i)^2}{\sum u_i^2
 **Queda probado (d).**
 :::usa covarianza
 $r$ es la covarianza dividida entre el producto de las dos desviaciones estándar.
+:::
+:::cuenta Tres hogares
+$r^2=\dfrac{4^2}{2\cdot14}=0.571$. Los residuos al cuadrado suman 6, y $6/14=0.429$. Juntos dan 1.
 :::
 
 ## Un ejemplo resuelto

@@ -83,6 +83,9 @@ $$\frac{(\n{1}{c}+mb)-(\n{1}{c}+ma)}{b-a}=\frac{m\,\n{2}{(b-a)}}{\n{2}{b-a}}=\n{
 3 arriba | no quedó ni $a$ ni $b$
 :::
 **Queda probado (a).**
+:::cuenta Del mes 1 al mes 4
+Con $60-3x$, la altura pasa de 57 a 48. $\dfrac{48-57}{4-1}=-3$, igual que en cualquier otro tramo.
+:::
 ### 2. Suma de los cambios
 En cada tramo, $m_k\Delta x_k=f(x_k)-f(x_{k-1})$. Al sumarlos:
 :::anota
@@ -111,6 +114,9 @@ $$\frac{f(x_K)-f(x_0)}{\sum\Delta x_k}=\frac{\n{1}{\sum m_k\Delta x_k}}{\n{2}{\s
 2 abajo | todo el tiempo que pasó
 :::
 **Queda probado (c).**
+:::cuenta El mismo recorrido
+Sube de 40 a 49 en seis meses: 1.5 por mes. Por tramos: $\dfrac{2\cdot5+1\cdot(-4)+3\cdot1}6=\dfrac96$.
+:::
 :::nota Relación con la integral
 Sumar pendiente por ancho es la idea de la integral, en el capítulo 18.
 :::
