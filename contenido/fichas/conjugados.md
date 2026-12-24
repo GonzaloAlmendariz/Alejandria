@@ -3,7 +3,7 @@ en: conjugate priors, beta-binomial model
 simbolos: ["Beta(a, b)"]
 alias: [bayes completo, estimación bayesiana, intervalo creíble, intervalo bayesiano, distribución a priori, a priori, previa, posterior, prior, beta binomial, distribución beta, credible interval, conjugadas]
 preguntas: ["¿Cómo combino una encuesta anterior con una nueva?", "¿Qué es un intervalo creíble?"]
-respuesta: "Lo que creías antes se escribe como si fueran encuestas ya hechas. Se suman a las nuevas, y el resultado es una distribución para el valor real."
+respuesta: "Lo que creías antes se escribe como si fueran entrevistas ya hechas. Se suman a las nuevas, y el resultado es una distribución para el valor real."
 formula: |
   $$\begin{aligned}&\text{Beta}(\n{1}{a},\n{2}{b})\ \to\\[6pt]&\quad\text{Beta}(a+\n{3}{k},\ b+\n{4}{n-k})\end{aligned}$$
   1 arriba | síes que ya contabas
@@ -38,7 +38,7 @@ Se llama **conjugada** porque antes y después tienen la misma forma. Solo cambi
 ## Demostración
 **El plan.** El producto de dos funciones puede no tener una forma conocida. Aquí las dos son potencias de $p$ y de $1-p$, así que los exponentes se suman y queda otra beta. La segunda parte reescribe su promedio para ver cuánto pesa cada fuente.
 
-### Suma de encuestas
+### Suma de entrevistas
 Viste $k$ síes de $n$:
 :::anota
 $$\n{1}{p^k(1-p)^{n-k}}\cdot\n{2}{p^{a-1}(1-p)^{b-1}}=p^{\n{3}{a+k-1}}(1-p)^{b+n-k-1}$$
@@ -53,12 +53,12 @@ La verosimilitud de $k$ síes de $n$ es $p^k(1-p)^{n-k}$.
 ### Promedio de las dos fuentes
 :::anota
 $$\frac{a+k}{a+b+n}=\n{1}{\frac{a+b}{a+b+n}}\cdot\n{2}{\frac a{a+b}}+\n{3}{\frac n{a+b+n}}\cdot\n{4}{\frac kn}$$
-1 arriba | qué parte de las encuestas es vieja
+1 arriba | qué parte de las entrevistas es vieja
 2 abajo | lo que creías
 3 arriba | qué parte es nueva
 4 abajo | lo que viste
 :::
-Es un promedio, y cada parte pesa según sus encuestas. **Queda probado.**
+Es un promedio, y cada parte pesa según sus entrevistas. **Queda probado.**
 
 ## Un ejemplo resuelto
 Una encuesta anterior dio 30 %. Como pasó un año, decides que valga por 50 entrevistas: Beta(15, 35). Ahora haces 150 y 60 dicen que sí, 40 %.
@@ -96,11 +96,11 @@ Beta(16, 14).
 :::anota
 $$\frac{\n{1}{4+12}}{\n{2}{10+20}}=\frac{16}{30}=0.533$$
 1 arriba | síes de antes y de ahora
-2 abajo | todas las encuestas, de antes y de ahora
+2 abajo | todas las entrevistas, de antes y de ahora
 :::
 :::
 ### Peso de la información previa
-Con Beta(10, 10) y 180 encuestas nuevas, ¿qué porcentaje pesa lo que creías antes?
+Con Beta(10, 10) y 180 entrevistas nuevas, ¿qué porcentaje pesa lo que creías antes?
 :::respuesta 10
 Correcto.
 :::
@@ -111,7 +111,7 @@ Es sobre el total, 200.
 $20/200$.
 :::
 :::solución
-Beta(10, 10) equivale a 20 encuestas. Con las 180 nuevas son 200, y $20/200=0.10$, el 10 %.
+Beta(10, 10) equivale a 20 entrevistas. Con las 180 nuevas son 200, y $20/200=0.10$, el 10 %.
 :::
 ### Ningún sí entre 30
 0 de 30 conocen un programa. Empiezas con Beta(1, 1). ¿Qué dice el promedio de después?

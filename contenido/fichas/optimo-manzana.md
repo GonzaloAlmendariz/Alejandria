@@ -1,47 +1,47 @@
 ---
 en: optimal cluster size, cost function
 simbolos: ["b*", "g(b)"]
-alias: [óptimo por manzana, encuestas por manzana con derivadas, costo por encuesta efectiva, función de costo, diseño óptimo, presupuesto de campo]
-preguntas: ["¿De dónde sale la fórmula de encuestas por manzana?", "¿Cuánto cuesta equivocarse en el óptimo?"]
+alias: [entrevistas por manzana con derivadas, óptimo por manzana, encuestas por manzana con derivadas, costo por encuesta efectiva, función de costo, diseño óptimo, presupuesto de campo]
+preguntas: ["¿De dónde sale la fórmula de entrevistas por manzana?", "¿Cuánto cuesta equivocarse en el óptimo?"]
 respuesta: "Con pocas por manzana sube el gasto en viajes, y con muchas se repiten vecinos parecidos. El óptimo iguala los dos costos marginales."
 formula: |
   $$\n{1}{b^*}=\sqrt{\n{2}{\frac{c_1}{c_2}}\cdot\n{3}{\frac{1-\rho}\rho}}$$
-  1 arriba | cuántas encuestas hacer en cada manzana
+  1 arriba | cuántas entrevistas hacer en cada manzana
   2 abajo | viaje caro: aprovecha y haz más
   3 arriba | vecinos parecidos: haz menos, repiten lo mismo
 figura: optimo-manzana
 calculadora: optimo-manzana
 apuesta:
-  p: "Llegar a una manzana cuesta 90 soles y cada encuesta, 10. Con 9000 soles y vecinos algo parecidos, ¿qué da más precisión?"
-  o: ["50 manzanas con 9 encuestas", "31 manzanas con 20 encuestas", "Son iguales, cuestan lo mismo"]
-  x: "Las 450 encuestas del primer plan valen por 250 independientes. Las 620 del segundo, por 214."
+  p: "Llegar a una manzana cuesta 90 soles y cada entrevista, 10. Con 9000 soles y vecinos algo parecidos, ¿qué da más precisión?"
+  o: ["50 manzanas con 9 entrevistas", "31 manzanas con 20 entrevistas", "Son iguales, cuestan lo mismo"]
+  x: "Las 450 entrevistas del primer plan equivalen a 250 independientes. Las 620 del segundo, a 214."
 confunde:
-  - [cuantos-manzana, "**\"Si dos planes cuestan lo mismo, el de más encuestas da más precisión.\"** Es falso si las encuestas de más son de vecinos parecidos: aquí, 450 encuestas valen más que 620. La otra ficha sirve para usarlo en campo. En esta se demuestra."]
+  - [cuantos-manzana, "**\"Si dos planes cuestan lo mismo, el de más entrevistas da más precisión.\"** Es falso si las entrevistas de más son de vecinos parecidos: aquí, 450 entrevistas dan más precisión que 620. La otra ficha sirve para usarlo en campo. En esta se demuestra."]
 ---
 ## Notación
 - $c_1$ | **Llegar a una manzana.** | 90 soles
-- $c_2$ | **Hacer una encuesta** estando ahí. | 10 soles
+- $c_2$ | **Hacer una entrevista** estando ahí. | 10 soles
 - $b$ | **Encuestas por manzana.** | 9
 - $\rho$ | **Cuánto se parecen los vecinos,** la correlación intraclase. | 0.10
 - $\text{deff}$ | **Efecto de diseño,** $1+(b-1)\rho$. | 1.8
-- $g(b)$ | **Soles por encuesta efectiva.** | 36
+- $g(b)$ | **Soles por entrevista efectiva.** | 36
 
 :::anota
 $$\text{deff}=\n{1}{1}+\n{2}{(b-1)}\,\n{3}{\rho}$$
-1 arriba | una encuesta sola no repite a nadie
+1 arriba | una entrevista sola no repite a nadie
 2 abajo | los vecinos que ya visitaste ahí
 3 arriba | cuánto repite cada uno
 :::
 
 ## Definición y supuestos
-Una **encuesta efectiva** vale lo que una de muestra simple. Con $c$ manzanas y $b$ encuestas en cada una hay $cb/\text{deff}$ efectivas, y se gastan $c(c_1+c_2b)$ soles. Dividiendo, la $c$ se cancela:
+Una **entrevista efectiva** aporta lo mismo que una de muestra simple. Con $c$ manzanas y $b$ entrevistas en cada una hay $cb/\text{deff}$ efectivas, y se gastan $c(c_1+c_2b)$ soles. Dividiendo, la $c$ se cancela:
 :::anota
 $$g(b)=\frac{(\n{1}{c_1}+\n{2}{c_2b})\,\n{3}{\bigl[1+(b-1)\rho\bigr]}}{\n{4}{b}}$$
 1 arriba | llegar, una vez
-2 arriba | las encuestas, una por una
+2 arriba | las entrevistas, una por una
 3 arriba | el aumento por preguntar a vecinos parecidos
 4 abajo | repartido entre las que hiciste
-lee | lo que cuesta una manzana, agrandado por lo que se repite, entre las encuestas que trajiste.
+lee | lo que cuesta una manzana, agrandado por lo que se repite, entre las entrevistas que trajiste.
 :::
 Lo que se minimiza es $g$. Con un presupuesto fijo, el $b$ que la hace más chica da la mayor precisión.
 
@@ -77,7 +77,7 @@ $K=9+9=18$, $A=81$ y $B=1$. Queda $g(b)=18+81/b+b$.
 ### 2. Pendiente igual a cero
 :::anota
 $$g'(b)=\n{1}{-\frac A{b^2}}+\n{2}{B}=0\qquad b^*=\n{3}{\sqrt{\frac AB}}$$
-1 arriba | lo que ahorras en viajes con una encuesta más
+1 arriba | lo que ahorras en viajes con una entrevista más
 2 abajo | lo que pierdes por repetir vecinos
 3 arriba | donde las dos cosas son iguales
 :::
@@ -91,7 +91,7 @@ $g''(b)=2A/b^3>0$. La pendiente crece siempre y cruza el cero una sola vez. **Qu
 Con segunda derivada positiva, basta la pendiente cero.
 :::
 ### 4. Costo fuera del óptimo
-En $b^*$ los dos sumandos son iguales: $A/b^*=Bb^*=\sqrt{AB}$. Con $k$ veces más encuestas:
+En $b^*$ los dos sumandos son iguales: $A/b^*=Bb^*=\sqrt{AB}$. Con $k$ veces más entrevistas:
 :::anota
 $$\n{1}{2\sqrt{AB}}\ \to\ \n{2}{\frac{\sqrt{AB}}k}+\n{3}{k\sqrt{AB}}$$
 1 arriba | en el óptimo, los dos pesan igual
@@ -104,24 +104,24 @@ $k=1.67$. El factor es $(1.67+0.6)/2=1.13$. La parte que varía pasa de 18 a 20.
 :::
 
 ## Un ejemplo resuelto
-| Encuestas por manzana | 1 | 5 | **9** | 15 | 20 | 30 |
+| Entrevistas por manzana | 1 | 5 | **9** | 15 | 20 | 30 |
 |---|---|---|---|---|---|---|
-| Soles por encuesta efectiva | 100.0 | 39.2 | **36.0** | 38.4 | 42.1 | 50.7 |
+| Soles por entrevista efectiva | 100.0 | 39.2 | **36.0** | 38.4 | 42.1 | 50.7 |
 | Pendiente | −80 | −2.24 | 0 | 0.64 | 0.80 | 0.91 |
 
 La columna del 9, paso a paso:
 :::anota
 $$g(9)=\frac{\n{1}{(90+90)}\cdot\n{2}{1.8}}{\n{3}{9}}=36$$
-1 arriba | 90 por llegar y 9 encuestas de 10
+1 arriba | 90 por llegar y 9 entrevistas de 10
 2 arriba | lo que se repite entre 9 vecinos
-3 abajo | las encuestas que trajiste
+3 abajo | las entrevistas que trajiste
 :::
 
 **Con 9000 soles:**
-- 50 manzanas de 9: 450 encuestas, deff de 1.8, **250 efectivas**.
-- 31 manzanas de 20: 620 encuestas, deff de 2.9, **214 efectivas**.
+- 50 manzanas de 9: 450 entrevistas, deff de 1.8, **250 efectivas**.
+- 31 manzanas de 20: 620 entrevistas, deff de 2.9, **214 efectivas**.
 
-El primer plan tiene menos encuestas y más precisión. Con 15 por manzana cada efectiva cuesta solo 7 % más que con 9. Cerca del fondo la curva es casi plana, y hay margen para decidir por supervisión, reemplazos o jornada.
+El primer plan tiene menos entrevistas y más precisión. Con 15 por manzana cada efectiva cuesta solo 7 % más que con 9. Cerca del fondo la curva es casi plana, y hay margen para decidir por supervisión, reemplazos o jornada.
 
 ## Problemas
 ### Óptimo con otros costos
@@ -141,7 +141,7 @@ $4\cdot(0.8/0.2)$.
 :::solución
 :::anota
 $$\sqrt{\n{1}{\frac{40}{10}}\cdot\n{2}{\frac{0.8}{0.2}}}=\sqrt{16}=4$$
-1 arriba | llegar cuesta como 4 encuestas
+1 arriba | llegar cuesta como 4 entrevistas
 2 abajo | cuatro partes propias por una compartida
 :::
 :::
@@ -163,7 +163,7 @@ $g'(b)=-81/b^2+1$.
 $-9+1=-8$.
 :::
 ### Doble del óptimo
-Por logística haces el doble de encuestas por manzana que el óptimo. ¿En qué porcentaje sube la parte del costo que depende de $b$?
+Por logística haces el doble de entrevistas por manzana que el óptimo. ¿En qué porcentaje sube la parte del costo que depende de $b$?
 :::respuesta 25
 Correcto. Hacer la mitad cuesta lo mismo.
 :::

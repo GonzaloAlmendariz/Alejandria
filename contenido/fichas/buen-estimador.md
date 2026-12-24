@@ -32,7 +32,7 @@ $$\text{ECM}(\hat\theta)=\n{1}{\text{sesgo}^2}+\n{2}{V(\hat\theta)}$$
 **Son propiedades distintas,** y un estimador puede tener una sin las otras. Para el promedio de una población:
 - **La primera persona que contesta** es insesgada, y no es consistente: entrevistar a mil más no la cambia.
 - **$\dfrac{k+1}{n+2}$** en vez de $\dfrac kn$ tiene sesgo, y es consistente. Con pocos datos suele fallar menos.
-- **La mediana** en datos normales es insesgada y consistente, pero varía más que el promedio: para el mismo error necesita 57 % más encuestas.
+- **La mediana** en datos normales es insesgada y consistente, pero varía más que el promedio: para el mismo error necesita 57 % más entrevistas.
 
 Con datos de colas muy largas pasa al revés: la mediana varía menos.
 
@@ -62,7 +62,7 @@ La normal, que usa más información, dice 0.09 %.
 :::
 
 ## Un ejemplo resuelto
-Estimas una proporción real de 0.10 con 10 encuestas.
+Estimas una proporción real de 0.10 con 10 entrevistas.
 1. **$k/n$:** sesgo 0, varianza $0.09/10=0.009$. ECM de 0.009.
 1. **$(k+1)/(n+2)$:** su promedio es $2/12=0.167$, un sesgo de 0.067. La varianza es $0.9/144=0.00625$.
 
@@ -75,7 +75,7 @@ Aquí gana el primero. Si la proporción real fuera 0.30, sería al revés: 0.02
 
 ## Problemas
 ### Encuestas para la mediana
-En datos normales, la varianza de la mediana es 1.571 veces la del promedio. Tu promedio usó 400 encuestas. ¿Cuántas necesita la mediana para el mismo error?
+En datos normales, la varianza de la mediana es 1.571 veces la del promedio. Tu promedio usó 400 entrevistas. ¿Cuántas necesita la mediana para el mismo error?
 :::respuesta 628 1
 Correcto.
 :::

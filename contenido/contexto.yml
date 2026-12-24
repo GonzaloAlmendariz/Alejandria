@@ -59,10 +59,10 @@ mita:
 np:
   1: "Entrevistas a 10 personas. La hipótesis es que 50 % conoce un programa y la otra, que es 70 %."
 optimo-manzana:
-  2: "Llegar a una manzana cuesta 90 soles y cada encuesta, 10. La correlación intraclase es 0.1. g(b) es el costo por encuesta efectiva con b encuestas por manzana."
-  5: "Llegar a una manzana cuesta 90 soles y cada encuesta, 10. La correlación intraclase es 0.1."
+  2: "Llegar a una manzana cuesta 90 soles y cada entrevista, 10. La correlación intraclase es 0.1. g(b) es el costo por entrevista efectiva con b entrevistas por manzana."
+  5: "Llegar a una manzana cuesta 90 soles y cada entrevista, 10. La correlación intraclase es 0.1."
 pedacitos:
-  3: "Un equipo trabaja 4 horas. Su ritmo es f(x) = 12x − 3x² encuestas por hora."
+  3: "Un equipo trabaja 4 horas. Su ritmo es f(x) = 12x − 3x² entrevistas por hora."
 peso:
   5: teorema
 pesos-regresion:
