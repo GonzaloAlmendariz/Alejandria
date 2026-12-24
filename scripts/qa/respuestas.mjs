@@ -229,6 +229,17 @@ try {
     for (let i = 0; i < 5; i += 1) { if (i) await p.locator("#entrada .opciones button").first().click(); await p.locator("#entrada").getByRole("button", { name: /^(Siguiente|Ver el resultado)$/ }).click(); }
     await p.getByText("La prueba no incluye estas fichas").waitFor(); await foto(p.locator("#entrada"), "entrada");
   });
+  await paso("el camino hasta una ficha nombra todas sus previas y la primera se abre", async () => {
+    await va("/ficha/horvitz"); await p.getByRole("button", { name: "Camino hasta esta ficha" }).last().click();
+    const d = p.locator(".camino"); await d.getByText("Peso muestral", { exact: true }).waitFor(); await d.getByRole("button", { name: /^Empezar por / }).click();
+    await p.waitForFunction(() => !location.hash.endsWith("/horvitz") && !document.querySelector("dialog[open]"));
+  });
+  await paso("el título viaja del capítulo a la ficha y vuelve, y dos cambios seguidos terminan bien", async () => {
+    await va("/capitulo/2"); await p.evaluate(() => { window.viajes = 0; const o = document.startViewTransition.bind(document); document.startViewTransition = (f) => { const t = o(f); t.ready.then(() => { if (document.getAnimations().some((x) => x.effect.pseudoElement?.includes("(titulo)"))) window.viajes += 1; }, () => {}); return t; }; });
+    await p.locator('.lista a[href="#/ficha/promedio-grupo"]').click(); await p.waitForFunction(() => window.viajes === 1); await p.goBack(); await p.waitForFunction(() => window.viajes === 2);
+    await p.evaluate(() => { document.querySelector('.lista a[href="#/ficha/promedio-grupo"]').click(); setTimeout(() => history.back(), 60); setTimeout(() => history.forward(), 110); });
+    await p.waitForTimeout(900); assert.equal(await p.locator("main h1").innerText().then((t) => t.replace(/\s+/g, " ")), "Promedio por grupo"); assert.equal(await p.locator("[data-viaja],[data-paso]").count(), 0);
+  });
   await paso("el Índice avisa cuando una lista no tiene resultados", async () => { await va("/indice"); await p.getByRole("button", { name: "Capítulos" }).click(); for (const [t, k] of [["Mahalanobis", "historias"], ["zzz", ""]]) { await p.locator("input[type=search]").fill(t); await p.getByText("No hay resultados para").waitFor(); if (k) await foto(p.locator("main .ancho").first(), "indice-vacio"); } });
   await paso("lo que no se encuentra dice por qué y ofrece Buscar", async () => { for (const r of ["ficha/zzz", "capitulo/99", "guia/zzz", "historia/zzz", "laboratorio/zzz"]) { await va(`/${r}`); await p.locator("main h1", { hasText: /no encontrad/ }).waitFor(); await p.locator("main .sin-nada p").waitFor(); await p.locator("main").getByRole("button", { name: "Buscar" }).click(); await p.locator(".buscador input").waitFor(); await p.keyboard.press("Escape"); } });
   await paso("una dirección mal escrita no deja la app en blanco", async () => { await va("/ficha/%E0%A4%A"); await p.locator("header, nav").first().waitFor(); });

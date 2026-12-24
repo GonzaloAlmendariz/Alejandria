@@ -6,6 +6,7 @@ import { pasoGuardado } from "../avance/estudio";
 import { guardadas } from "../avance/eventos";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
 import { ajustaFormulas } from "../comun/cabe";
+import { VerCamino } from "../comun/Camino";
 import { SeccionSiguiente } from "../comun/FichaSiguiente";
 import { abreBuscador, baja, Boton, Copiable, Html, ve } from "../comun/piezas";
 import { usePorPartes, useRecuerdo } from "../comun/ritmo";
@@ -60,7 +61,7 @@ export function Ficha({ id }: { id: string }) {
         <Html html={f.respuesta} como="p" clase="entrada" />
         {f.formula && <Html html={f.formula} clase="ec formula" />}
         <div className="fila acciones">{teoria.length > 0 && <Boton principal onClick={() => baja(`s-${teoria[0].tipo}`)}>Ver la teoría</Boton>}{s("problemas") && <Boton onClick={() => baja("s-problemas")}>Ir a los problemas</Boton>}<Boton aria-pressed={guardadas(eventos).includes(id)} onClick={() => anota({ tipo: "ajuste", clave: `guardada:${id}`, valor: guardadas(eventos).includes(id) ? "" : "si" })}>{guardadas(eventos).includes(id) ? "Guardada para estudiar" : "Guardar para estudiar"}</Boton><Boton onClick={() => print()}>Imprimir</Boton></div>
-        {(f.necesita.length > 0 || despues.length > 0) && <nav className="vecinas" aria-label="Fichas relacionadas"><Vecinas rotulo="Fichas previas" ids={f.necesita} /><Vecinas rotulo="Fichas siguientes" ids={despues.map((x) => x.id)} /></nav>}
+        {(f.necesita.length > 0 || despues.length > 0) && <nav className="vecinas" aria-label="Fichas relacionadas"><Vecinas rotulo="Fichas previas" ids={f.necesita}><VerCamino id={id} rotulo="Camino hasta esta ficha" /></Vecinas><Vecinas rotulo="Fichas siguientes" ids={despues.map((x) => x.id)} /></nav>}
         {f.calculadora && CUENTAS[f.calculadora] && <Calculadora key={f.calculadora} cual={f.calculadora} />}
       </div>
     </Entrada>
@@ -76,7 +77,7 @@ export function Ficha({ id }: { id: string }) {
       {f.confunde.length > 0 && <section><h2>Conceptos parecidos</h2><div className="liga">{f.confunde.map((x) => <div key={x.con}><Html html={x.dice} /><Boton style={{ marginTop: 8 }} onClick={() => ve(`/ficha/${x.con}`)}>{nombre(x.con)}</Boton></div>)}</div></section>}
       {s("r") && <CodigoR key={id} s={s("r")!} cual={f.calculadora} />}
       {s("informe") && <Bloque s={s("informe")!} />}
-      <section><h2>Fichas relacionadas</h2>{f.necesita.length > 0 && <><p className="rotulo">Fichas previas</p><div className="fila" style={{ margin: "8px 0 16px" }}>{f.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div></>}{despues.length > 0 && <><p className="rotulo">Fichas siguientes</p><div className="fila" style={{ marginTop: 8 }}>{despues.map((x) => <Boton key={x.id} onClick={() => ve(`/ficha/${x.id}`)}>{x.titulo}</Boton>)}</div></>}</section>
+      <section><h2>Fichas relacionadas</h2>{f.necesita.length > 0 && <><p className="rotulo">Fichas previas</p><div className="fila" style={{ margin: "8px 0 16px" }}>{f.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div><p style={{ marginBottom: 16 }}><VerCamino id={id} rotulo="Camino hasta esta ficha" /></p></>}{despues.length > 0 && <><p className="rotulo">Fichas siguientes</p><div className="fila" style={{ marginTop: 8 }}>{despues.map((x) => <Boton key={x.id} onClick={() => ve(`/ficha/${x.id}`)}>{x.titulo}</Boton>)}</div></>}</section>
       {s("lecturas") && <Bloque s={s("lecturas")!} />}
       {historias.filter((h) => h.fichas.includes(id)).map((h) => <section key={h.id}><h2>Historia, {h.cuando}</h2><p className="aviso">{h.linea}</p><Boton style={{ marginTop: 12 }} onClick={() => ve(`/historia/${h.id}`)}>{h.titulo}</Boton></section>)}
       {dinamicas.filter((d) => d.fichas.includes(id)).map((d) => <section key={d.id}><h2>Laboratorio</h2><p className="aviso">{d.linea}</p><Boton style={{ marginTop: 12 }} onClick={() => ve(`/laboratorio/${d.id}`)}>{d.titulo}</Boton></section>)}
@@ -86,7 +87,7 @@ export function Ficha({ id }: { id: string }) {
   </article>;
 }
 
-const Vecinas = ({ rotulo, ids }: { rotulo: string; ids: string[] }) => (ids.length ? <div><p className="rotulo" style={{ marginBottom: 8 }}>{rotulo}</p>{ids.slice(0, 3).map((x) => <a key={x} href={`#/ficha/${x}`}>{nombre(x)}</a>)}</div> : null);
+const Vecinas = ({ rotulo, ids, children }: { rotulo: string; ids: string[]; children?: React.ReactNode }) => (ids.length ? <div><p className="rotulo" style={{ marginBottom: 8 }}>{rotulo}</p>{ids.slice(0, 3).map((x) => <a key={x} href={`#/ficha/${x}`}>{nombre(x)}</a>)}{children}</div> : null);
 
 /** La figura y la idea lado a lado. */
 function Entrada({ f, children }: { f: F; children: React.ReactNode }) {

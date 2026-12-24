@@ -13,7 +13,7 @@ export type Base = {
   id: string; cap: number; completa: boolean; titulo: string; necesita: string[]; mejor: string[]; en: string; simbolos: string[]; alias: string[]; preguntas: string[];
   borrador?: boolean; falta?: string; respuesta: string; respuestaLlana: string; figura?: string; calculadora?: string; ejercicios: string[]; lohr: string[];
 };
-export type Resumen = Base & { escrita: boolean; /** Palabras para buscarla que no son su nombre. */ cotidianas: string[]; /** Cómo se escribe su fórmula en libros y en R. */ formas: string[]; /** Las funciones de su código de R. */ funciones: string[]; clases: number; /** De qué familia es cada error previsto: "agrupados-p1:1.48". */ familias?: Record<string, string>; partes: TipoSeccion[]; problemas: string[] };
+export type Resumen = Base & { escrita: boolean; /** Las fichas que menciona su demostración. */ cita: string[]; /** Palabras para buscarla que no son su nombre. */ cotidianas: string[]; /** Cómo se escribe su fórmula en libros y en R. */ formas: string[]; /** Las funciones de su código de R. */ funciones: string[]; clases: number; /** De qué familia es cada error previsto: "agrupados-p1:1.48". */ familias?: Record<string, string>; partes: TipoSeccion[]; problemas: string[] };
 export type Ficha = Base & { formula: string; apuesta: { p: string; o: string[]; x: string } | null; confunde: { con: string; dice: string }[]; secciones: Seccion[] };
 export type Capitulo = {
   n: number; pregunta: string; texto: string; entrada: { ficha: string; p: string; o: string[]; x: string }[];
