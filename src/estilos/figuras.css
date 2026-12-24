@@ -11,6 +11,7 @@ input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px
 input[type=range]::-webkit-slider-runnable-track{height:4px;background:currentColor}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:currentColor;margin-top:-12px;border:0}
 input[type=range]::-moz-range-track{height:4px;background:currentColor}input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:currentColor;border:0}
+.toque{position:relative}.toque>i{position:absolute;inset:0;z-index:2;cursor:pointer;touch-action:pan-y}
 .ciudad-marco{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:8px 16px;align-items:end}
 .ciudad{width:100%;aspect-ratio:10/6;cursor:grab}.ciudad:active{cursor:grabbing}.ciudad-plano{width:128px;aspect-ratio:1}
 .vistas{grid-column:1/-1}

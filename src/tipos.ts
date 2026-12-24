@@ -20,7 +20,7 @@ export type Capitulo = {
 };
 /** Una palabra que nombra varias cosas, con la ficha de cada una. */
 export type Sentidos = { palabras: string[]; sentidos: { ficha: string; dice: string }[] };
-export type Guia = { id: string; titulo: string; preguntas: string[]; html: string; pasos: { titulo: string; html: string; calculadora?: { cual: string; datos: Record<string, string> }; copia?: string }[] };
+export type Guia = { id: string; titulo: string; preguntas: string[]; html: string; pasos: { titulo: string; html: string; calculadora?: { cual: string; datos: Record<string, string> }; copia?: string; /** Los campos de la guía que se llenan en este paso. */ campos?: string[] }[] };
 export type Historia = { id: string; titulo: string; anio: number; cuando: string; lugar: string; capitulos: number[]; fichas: string[]; linea: string; html: string; queda: string; duda: { titulo: string; html: string }; fuentes: string };
 export type Dinamica = {
   id: string; titulo: string; capitulo: number; fichas: string[]; linea: string; html: string; despues: string; senal: string; gemelo: Problema;
