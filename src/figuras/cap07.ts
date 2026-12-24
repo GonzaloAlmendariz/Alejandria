@@ -123,7 +123,7 @@ export const fichaTecnica: Figura = (c) => {
     ["Muestra", "1200 entrevistas en 120 manzanas", "Son 10 por manzana. Con una correlación intraclase de 0.08, el efecto de diseño es 1.72 y valen por 698."],
     ["Margen", "±2.8 puntos, 95 % de confianza", "98 entre la raíz de 1200 da 2.83: es el de una muestra simple. Con el efecto de diseño de 1.72 sería ±3.7, y eso sin contar las cuotas."],
     ["Respuesta", "No se informa", "Es lo que más falta. Si tocaron 4000 puertas para lograr 1200 entrevistas, quienes abrieron pueden ser distintos."],
-    ["Ponderación", "Por región, sexo y edad", "Hace calzar esos tres totales. No corrige lo que no está en la lista, como la educación o las ganas de contestar."],
+    ["Ponderación", "Por región, sexo y edad", "Hace coincidir esos tres totales. No corrige lo que no está en la lista, como la educación o las ganas de contestar."],
   ];
   const guia = svg(c.raiz, "Toca cada renglón de la ficha"), caja = fila(c.raiz), nota = dice(c.raiz, "6.5em");
   c.dibuja(() => { const W = guia.ancho(); guia.pon(W, 62, apunta([4, 18], [Math.min(W * 0.35, 190), 60], [W < 560 ? "toca un renglón" : "toca un renglón para ver su detalle"], { a: "start", curva: 0.1 })); });

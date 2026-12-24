@@ -21,7 +21,7 @@ export const agrupados: Figura = (c) => {
     s.pon(W, H + 38, baja(38, q + txt(0, y + 16, "error común", { w: 600 }) + rec(0, y + 22, B(1), 13, C.estimacion) + txt(0, y + 62, "error verdadero", { w: 600 }) + rec(0, y + 68, B(Math.sqrt(f)), 13, C.real, 'stroke="#fff" stroke-width="2"')
       + mano(W - 2, y + 34, [corta ? "lo que dice la fórmula" : "lo que dice la fórmula común"], "end") + flechita([W - (corta ? 190 : 250), y + 29], [B(1) + 7, y + 29], -0.08))
       + apunta([2, 16], [(aula + 0.4) * a, 34], [que === "aula" ? "esta aula entera recibió el programa" : "aquí lo recibió la mitad del aula"], { a: "start" }));
-    nota.textContent = `La varianza verdadera es ${num(f, 2)} veces la común. ${que === "aula" ? `Los 1000 alumnos valen por ${Math.round(1000 / f)}. Si el programa no sirve, el error común dirá que sí el ${Math.round(falsa * 100)} % de las veces.` : icc ? "Al sortear dentro del aula, lo que comparten los compañeros se cancela, y el error verdadero es menor que el común." : "Sin parecido, los dos diseños tienen el mismo error."}`;
+    nota.textContent = `La varianza verdadera es ${num(f, 2)} veces la común. ${que === "aula" ? `Los 1000 alumnos equivalen a ${Math.round(1000 / f)}. Si el programa no sirve, el error común dirá que sí el ${Math.round(falsa * 100)} % de las veces.` : icc ? "Al sortear dentro del aula, lo que comparten los compañeros se cancela, y el error verdadero es menor que el común." : "Sin parecido, los dos diseños tienen el mismo error."}`;
   };
   c.dibuja(pinta);
 };

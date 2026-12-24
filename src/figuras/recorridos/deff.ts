@@ -36,7 +36,7 @@ export const figura: Figura = (c) => {
       q += `<path d="${d}" fill="${C.poblacion}"/><clipPath id="${id}"><rect x="${cx - k}" y="0" width="${2 * k * lleno}" height="100"/></clipPath><path d="${d}" fill="${C.muestra}" clip-path="url(#${id})"/><path d="${d}" fill="none" ${filete}/>`;
     }
     for (let g = 0; g < n / b; g++) q += lin([X(g * b) + 4, 74], [X((g + 1) * b) - 4, 74], C.tinta, 3);
-    q += txt(x0, 22, e === 1 ? `Valen por ${fijo(vale, 1)}` : n / b === 1 ? "Una manzana" : `${n / b} manzanas`, { w: 600 });
+    q += txt(x0, 22, e === 1 ? `Equivalen a ${fijo(vale, 1)}` : n / b === 1 ? "Una manzana" : `${n / b} manzanas`, { w: 600 });
     // La tabla
     const red = 1 - suave(Math.min(1, f * 2));
     if (red > 0) for (let i = 0; i <= n; i++) q += lin([X(0), Y(i)], [X(n), Y(i)], C.tinta, 1, `opacity="${0.35 * red}"`) + lin([X(i), Y(0)], [X(i), Y(n)], C.tinta, 1, `opacity="${0.35 * red}"`);

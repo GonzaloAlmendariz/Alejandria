@@ -33,7 +33,7 @@ export const noResponde: Figura = (c) => {
     s.pon(W, H, `<g transform="translate(0 56)">${montana(v, { w: W, h: H - 56, lo, hi, casillas: cas, minimo: 60 })}</g>` + lin([0, H - 28], [W, H - 28]) + real([X(MU), 52], [X(MU), H - 28], 3) + [15, 20, 25].map((x) => txt(X(x), H - 6, x, { a: "middle" })).join("")
       + apunta([W - 4, 18], [X(MU) + 5, 60], W < 560 ? ["el gasto real"] : ["el gasto real de la ciudad"], { a: "end", curva: -0.08 }) + apunta([4, 18], [X(va) - 6, alto - 6], W < 560 ? ["lo que se obtiene"] : ["lo que se obtiene con quienes abrieron"], { a: "start", curva: 0.08 }));
     const b = va - MU;
-    nota.textContent = `De ${n} hogares sorteados contestaron ${z.length}. Los promedios se juntan alrededor de ${fijo(va, 1)}, y el real es ${fijo(MU, 1)}: un sesgo de ${num(b, 1)} soles. ${Math.abs(b) < 0.05 ? "Falta gente y no hay sesgo, porque contestar no depende del gasto." : aj ? "Ajustar por distrito quita una parte. Dentro de cada distrito, quien más gasta sigue abriendo menos." : n === 400 ? "Con más encuestas la montaña se angosta en el mismo lugar equivocado." : "El azar no lo va a compensar."}`;
+    nota.textContent = `De ${n} hogares sorteados contestaron ${z.length}. Los promedios se juntan alrededor de ${fijo(va, 1)}, y el real es ${fijo(MU, 1)}: un sesgo de ${num(b, 1)} soles. ${Math.abs(b) < 0.05 ? "Falta gente y no hay sesgo, porque contestar no depende del gasto." : aj ? "Ajustar por distrito quita una parte. Dentro de cada distrito, quien más gasta sigue abriendo menos." : n === 400 ? "Con más entrevistas la montaña se angosta en el mismo lugar equivocado." : "El azar no lo va a compensar."}`;
   };
   c.dibuja(pinta);
 };

@@ -19,10 +19,10 @@ export const pedacitos: Figura = (c) => {
   const pinta = () => {
     const W = s.ancho(), H = 320, p = plano(W, H, { x: [0, 4], y: [0, 14], xs: [0, 1, 2, 3, 4], ys: [0, 6, 12], rx: "horas" }), d = 4 / n, A = [...Array(n)].map((_, i) => f((i + (modo === "med" ? 0.5 : 0)) * d));
     const med = modo === "med", falta = n === 1 ? (med ? 2 : 2) : med ? d * 0.85 : (Math.max(1, Math.floor(n / 2) - 1) + 0.7) * d, sobra = med ? (n === 1 ? 0.2 : 0.1 * d) : n - 0.15 > 0 ? (n - 0.2) * d : 4, barra = A[med ? 0 : n - 1];
-    const N = conNotas(W, H, area(p, f, 0, 4, "#fff") + A.map((a, i) => rec(p.X(i * d), p.Y(a), p.X(d) - p.X(0), p.Y(0) - p.Y(a), C.estimacion, `opacity=".82" stroke="#fff" stroke-width="${n > 30 ? 0.4 : 1.2}"`)).join("") + p.curva(f, C.tinta, 5) + p.marco, { ry: "encuestas por hora", arriba: n > 24 ? [{ q: [p.X(2), p.Y(12)], t: "de tan finas, las barras ya son la curva" }] : [!(med && n === 1) && { q: [p.X(falta), p.Y(f(falta) - (n === 1 ? 6 : 0.6))], t: n === 1 ? "sin barra: no cuenta nada" : "en blanco, lo que falta contar" }, !(n === 1 && !med) && { q: [p.X(sobra), p.Y(barra)], t: "aquí la barra cuenta de más" }] });
+    const N = conNotas(W, H, area(p, f, 0, 4, "#fff") + A.map((a, i) => rec(p.X(i * d), p.Y(a), p.X(d) - p.X(0), p.Y(0) - p.Y(a), C.estimacion, `opacity=".82" stroke="#fff" stroke-width="${n > 30 ? 0.4 : 1.2}"`)).join("") + p.curva(f, C.tinta, 5) + p.marco, { ry: "entrevistas por hora", arriba: n > 24 ? [{ q: [p.X(2), p.Y(12)], t: "de tan finas, las barras ya son la curva" }] : [!(med && n === 1) && { q: [p.X(falta), p.Y(f(falta) - (n === 1 ? 6 : 0.6))], t: n === 1 ? "sin barra: no cuenta nada" : "en blanco, lo que falta contar" }, !(n === 1 && !med) && { q: [p.X(sobra), p.Y(barra)], t: "aquí la barra cuenta de más" }] });
     s.pon(W, N.H, N.s);
     const t = suma(A) * d;
-    nota.textContent = `${n} ${n === 1 ? "tramo" : "tramos"} de ${d >= 1 ? `${num(d)} ${d === 1 ? "hora" : "horas"}` : `${num(d * 60)} minutos`}. Las barras suman ${num(t)} encuestas. Fueron 32. ${Math.abs(t - 32) < 0.05 ? "La diferencia ya es mínima." : ""}`;
+    nota.textContent = `${n} ${n === 1 ? "tramo" : "tramos"} de ${d >= 1 ? `${num(d)} ${d === 1 ? "hora" : "horas"}` : `${num(d * 60)} minutos`}. Las barras suman ${num(t)} entrevistas. Fueron 32. ${Math.abs(t - 32) < 0.05 ? "La diferencia ya es mínima." : ""}`;
   };
   c.dibuja(pinta);
 };
@@ -121,7 +121,7 @@ export const cambio: Figura = (c) => {
     const cortes = Q.map(Y), tx = (j: number, col: string) => area(p, fx, Math.min(tope, Math.exp(cortes[j])), Math.min(tope, Math.exp(cortes[j + 1])), col, `stroke="${C.tinta}" stroke-width="1"`), ty = (j: number, col: string) => area(r, fy, Math.max(3.6, cortes[j]), Math.min(10.4, cortes[j + 1]), col, `stroke="${C.tinta}" stroke-width="1"`);
     const E = Math.exp(7 + (sd * sd) / 2), lg = Math.log(E);
     const todos = (t: typeof tx) => Q.slice(1).map((_, j) => t(j, j === i ? C.muestra : C.poblacion)).join(""), my = (cortes[i] + cortes[i + 1]) / 2, mx = i === 9 ? tope * 0.8 : Math.exp(my);
-    const U = conNotas(W, 190, todos(tx) + p.curva(fx, C.tinta, 4) + p.marco + real([p.X(E), p.Y(0)], [p.X(E), p.Y(fx(E))], 3), { ry: "densidad del ingreso", izq: 8, arriba: [{ q: [p.X(mx), p.Y(fx(mx))], t: "en negro, una de cada diez personas" }, i < 9 && { q: [p.X(E), p.Y(fx(E))], t: "el promedio, jalado por la cola" }] });
+    const U = conNotas(W, 190, todos(tx) + p.curva(fx, C.tinta, 4) + p.marco + real([p.X(E), p.Y(0)], [p.X(E), p.Y(fx(E))], 3), { ry: "densidad del ingreso", izq: 8, arriba: [{ q: [p.X(mx), p.Y(fx(mx))], t: "en negro, una de cada diez personas" }, i < 9 && { q: [p.X(E), p.Y(fx(E))], t: "el promedio, desplazado por la cola" }] });
     const V = conNotas(W, 190, todos(ty) + r.curva(fy, C.tinta, 4) + r.marco + real([r.X(lg), r.Y(0)], [r.X(lg), r.Y(fy(lg))], 3), { ry: "densidad de su logaritmo", izq: 8, arriba: [{ q: [r.X(Math.max(4, Math.min(10, my))), r.Y(fy(Math.max(4, Math.min(10, my))))], t: "las mismas personas, con otro ancho" }] });
     s.pon(W, U.H + 10 + V.H, `${U.s}<g transform="translate(0 ${U.H + 10})">${V.s}</g>`);
     const a = Math.exp(cortes[i]), b = Math.exp(cortes[i + 1]);
