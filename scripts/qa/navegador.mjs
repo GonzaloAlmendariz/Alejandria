@@ -117,7 +117,7 @@ try {
       if (!/^Aciertos: \d de \d$/.test(await p.locator("#metodo p.leer").innerText())) falla(p.donde, "los casos no terminan"); await mide(p);
     }
   });
-  if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .fila button")) { await t.click(); await mide(p); } });
+  if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .listas button")) { await t.click(); await p.waitForSelector("#lista-indice li"); await mide(p); for (const c of await p.$$("#lista-indice .chico")) { await c.click(); await mide(p); await c.click(); } } });
   // Un símbolo tocado muestra su significado, también con el teclado, y Escape lo cierra.
   if (!solo) trabajos.push(async (p, tel) => {
     await abre(p, "/ficha/error-estandar", "[data-ficha=error-estandar]"); await p.waitForSelector("#s-demostracion .definido", { state: "attached" });
@@ -135,7 +135,7 @@ try {
     await abre(p, "/indice", "main h1"); await p.getByRole("button", { name: "Capítulos", exact: true }).click(); await p.evaluate(() => scrollTo(0, 3000));
     await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.waitForSelector("[data-ficha=varianzas]"); await p.getByText("Ir a los problemas").click(); await p.waitForTimeout(800);
     const y = await p.evaluate(() => Math.round(document.querySelector("#s-problemas").getBoundingClientRect().top)); if (y < 60 || y > 170) falla(p.donde, `el salto a los problemas cayó a ${y} px`);
-    await p.goBack(); await p.waitForSelector(".letra, .lista"); await p.waitForTimeout(300);
+    await p.goBack(); await p.waitForSelector("#lista-indice li"); await p.waitForTimeout(300);
     const v = await p.evaluate(() => scrollY); if (Math.abs(v - 3000) > 2) falla(p.donde, `al volver al índice quedó en ${v} y estaba en 3000`);
   });
   // El laboratorio se juega entero: mandos, apuesta, revelar, explicar y el gemelo.

@@ -1,12 +1,12 @@
 import { useAvance } from "../avance/almacen";
 import { useEffect, useRef, useState } from "react";
-import { avanceDe, type Estado } from "../avance/eventos";
+import { avanceDe } from "../avance/eventos";
 import { puntoDePartida } from "../avance/siguiente";
 import { mezcla } from "../comun/numeros";
 import { useFoco, useHoy, useRecuerdo } from "../comun/ritmo";
-import { CAPITULOS, fichas, parteDe, porId, usadoPor, usaDe } from "../catalogo";
+import { CAPITULOS, enLista, fichas, parteDe, porId, usadoPor, usaDe } from "../catalogo";
 import { NoEncontrada } from "../comun/Aviso";
-import { baja, Boton, Html, Portada, ve } from "../comun/piezas";
+import { baja, Boton, Html, Marca, Portada, ve } from "../comun/piezas";
 import { Figura } from "../figuras";
 import { DelLaboratorio, Laminas } from "./Historias";
 import { EleccionMetodo } from "./EleccionMetodo";
@@ -38,10 +38,6 @@ export function Capitulo({ n }: { n: number }) {
   </article>;
 }
 
-/** El avance de una ficha en un cuadro. Siempre va con su nombre escrito al lado o en la misma fila. */
-export const Marca = ({ estado }: { estado: Estado }) => <i className={`bloque ${estado === "vista" ? "abierta" : estado.replace(" ", "-")}`} aria-hidden="true" />;
-
-const enLista = (l: number[]) => (l.length > 1 ? `los capítulos ${l.slice(0, -1).join(", ")} y ${l.at(-1)}` : `el capítulo ${l[0]}`);
 const ROTULO = { consolidar: "Consolidar", repasar: "Repasar" };
 
 /** En la cabecera: por dónde seguir, cuánto va respondido y qué capítulos hacen falta. */

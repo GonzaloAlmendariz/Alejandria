@@ -73,3 +73,16 @@
 .fila-tabla .salida{grid-row:2;text-align:left}.salida small{display:inline;font:14px/20px var(--interfaz);color:var(--tinta-2)}
 }
 @media (max-width:640px){.intervalo{font-size:25px}}
+.cercanos{margin-top:20px;overflow-x:auto}
+.cercanos table{width:100%;border-collapse:collapse;font:500 15px/20px var(--interfaz);font-variant-numeric:tabular-nums}
+.cercanos caption{text-align:left;font:var(--t-nota);padding-bottom:4px}
+.cercanos th,.cercanos .de-que{font:400 14px/20px var(--interfaz);color:var(--tinta-2);text-align:right;padding:4px 6px}
+.cercanos :is(thead,tbody) th:first-child{text-align:left}.cercanos .de-que td{padding:0 6px 4px;text-align:right;border:0}
+.cercanos td{padding:0;border:0}.cercanos td button{width:100%;min-height:44px;padding:0 6px;text-align:right;border-radius:var(--radio);font:inherit}
+.cercanos td button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+@media (hover:hover){.cercanos td button:not([aria-pressed=true]):hover{background:var(--papel-2)}}
+.nombres-base{margin-bottom:16px}.nombres-base input{font:16px/24px var(--codigo)}.nombres-base .menor{margin-top:8px}
+.nombres-base input::placeholder{color:var(--tinta-2);opacity:1}
+#s-r mark{background:var(--marcador);color:inherit}
+.enlace{color:var(--azul-texto);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.copia-r{align-items:center;margin-top:8px}.copia-r .fila{margin-top:0!important}
