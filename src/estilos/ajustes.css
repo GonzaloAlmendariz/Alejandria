@@ -22,3 +22,7 @@
 /* Listas: la última columna termina en el borde. */
 .ajustes{max-width:none}
 }
+.historial{display:grid;gap:40px}.historial .menor a{color:inherit}.historial h1{margin:8px 0 16px}.historial section{border-top:var(--filete) solid var(--tinta);padding-top:12px}.historial h2{font:var(--t-h3)}
+.historial ul{list-style:none;margin:0;padding:0}.historial li{display:grid;grid-template-columns:136px minmax(0,1fr) 96px auto;gap:4px 24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--linea);font:var(--t-lectura)}
+.historial li p{overflow-wrap:anywhere}
+@media (max-width:860px){.historial li{grid-template-columns:minmax(0,1fr) auto}.historial li>div{grid-column:1/-1;grid-row:1}.historial li>.b{grid-column:2;grid-row:2/4}.historial li>time,.historial li>span{grid-column:1}}
