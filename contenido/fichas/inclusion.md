@@ -15,8 +15,8 @@ apuesta:
   o: ["No necesariamente", "Sí, eso la define", "Solo si salen más de 30"]
   x: "Falta saber qué grupos pueden salir juntos. Cuatro manzanas enteras también dan 1/9 a cada hogar, y son una muestra muy distinta."
 confunde:
+  - [sorteado, "**\"Si todos tienen la misma probabilidad de salir, el error es el de una muestra simple.\"** Es falso. También importa qué pares pueden salir juntos. El sorteo simple es un diseño entre muchos, y este concepto sirve para todos."]
   - [peso-idea, "El peso es su inverso: si sales 1 de cada 9 veces, representas a 9."]
-  - [sorteado, "El sorteo simple es un diseño entre muchos. Este concepto sirve para todos."]
 ---
 ## Notación
 Cuatro casas en dos calles: A y B en una, C y D en la otra. Se sortea una casa de cada calle.
@@ -76,6 +76,8 @@ $$\n{1}{\sum_{i=1}^N\pi_i}=\n{2}{E(\text{tamaño de la muestra})}$$
 Dos diseños pueden tener las mismas $\pi_i$ y distintas $\pi_{ij}$. Entonces sus errores pueden ser distintos.
 
 ## Demostración
+**El plan.** Un diseño puede tener muchísimas muestras posibles. En vez de recorrerlas, se mira una casa con una variable que vale 1 o 0, y su promedio es la probabilidad de salir. Con dos casas se hace lo mismo con el producto. Para (d) basta un ejemplo: dos diseños con las mismas $\pi_i$ y distinto error.
+
 ### 1. Variable que vale 0 o 1
 $Z_i$ vale 1 en las muestras que contienen a $i$ y 0 en las demás. Su promedio sobre todos los sorteos es la suma de las probabilidades de las primeras:
 :::anota
@@ -130,6 +132,9 @@ Si las casas gastan 2, 4, 6 y 8, la varianza del promedio es distinta con cada u
 $$V_{\text{cualquier pareja}}=\n{1}{\tfrac53}\qquad V_{\text{una por calle}}=\n{2}{\tfrac12}$$
 1 arriba | puede salir la pareja 2 y 4, o la 6 y 8
 2 abajo | esas parejas ya no pueden salir
+:::
+:::cuenta De dónde salen
+Con cualquier pareja, los promedios son 3, 4, 5, 5, 6 y 7: varianza $\tfrac{10}6$. Con una casa por calle son 4, 5, 5 y 6: varianza $\tfrac24$.
 :::
 :::nota Relación con el error estándar
 Al calcular la varianza de una suma aparecen las covarianzas de (b), y en ellas está $\pi_{ij}$. Por eso para estimar bastan las $\pi_i$, y para el error no.

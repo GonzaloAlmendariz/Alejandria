@@ -16,7 +16,7 @@ apuesta:
   o: ["Sobraba una columna", "R se equivocó", "En el sur faltan datos"]
   x: "Norte más sur da la constante. La tercera columna no agrega nada, y R la deja fuera."
 confunde:
-  - [independencia, "Allá, dos variables al azar no se dan información. Aquí, ninguna columna se arma con las otras."]
+  - [independencia, "**\"Si dos variables están muy correlacionadas, R deja fuera una.\"** Es falso. La deja fuera solo si se arma exactamente con las otras. Si la correlación es alta, crecen los errores estándar. En la otra ficha, dos variables al azar no se dan información. Aquí, ninguna columna se arma con las otras."]
 ---
 ## Notación
 :::anota
@@ -31,6 +31,8 @@ $$\n{1}{1}\cdot\mathbf 1\;\n{2}{-1}\cdot\text{norte}\;\n{2}{-1}\cdot\text{sur}=\
 - $\mathbf d$ | **Coeficientes que dan cero.** | $(1,-1,-1)$
 - $\text{rango}(X)$ | **El mayor número de columnas** que son independientes entre sí. | 2
 - $\mathbf b$ | **Los coeficientes** de la regresión. | $(20,-8,0)$
+- $\mathbf x_1,\dots,\mathbf x_p$ | **Las columnas de $X$.** |
+- $t$ | **Cuántas veces sumas $\mathbf d$.** Puede ser cualquier número. |
 
 ## Definición y supuestos
 Las columnas de $X$ son **independientes** si la única combinación que da cero es la que no usa ninguna:
@@ -56,6 +58,8 @@ $$\n{1}{\mathbf b}+\n{2}{t}\,\n{3}{\mathbf d}$$
 $X'X\mathbf d=\mathbf 0$ si y solo si $X\mathbf d=\mathbf 0$. Por eso las ecuaciones normales tienen una sola solución justo cuando las columnas son independientes.
 
 ## Demostración
+**El plan.** Si una columna sobra, hay una combinación de todas que da cero sin que sus coeficientes sean todos cero. Con esa idea se prueba todo. Se despeja la columna, se ve que esa combinación no cambia las predicciones y se comprueba que $X'X$ tiene las mismas. Al final se usa que una flecha de largo cero es cero.
+
 ### 1. Despeje de la columna redundante
 Supón $d_1\mathbf x_1+\dots+d_p\mathbf x_p=\mathbf 0$ con, por ejemplo, $d_p\ne0$. Despeja:
 :::anota
@@ -77,6 +81,9 @@ Al revés, si dos listas de coeficientes $\mathbf b$ y $\mathbf c$ dan lo mismo,
 :::usa matriz
 Una matriz respeta sumas y múltiplos.
 :::
+:::cuenta Norte y sur
+Con $t=12$, $(20,-8,0)$ pasa a $(32,-20,-12)$. En el norte sale $12$ y en el sur, $20$, con las dos listas.
+:::
 ### 3. Paso a $X'X$
 Si $X\mathbf d=\mathbf 0$, multiplica por $X'$ y sale $X'X\mathbf d=\mathbf 0$. Al revés, si $X'X\mathbf d=\mathbf 0$, multiplica por $\mathbf d'$:
 :::anota
@@ -88,6 +95,9 @@ $$\n{1}{\mathbf d'X'}\,\n{2}{X\mathbf d}=\lVert X\mathbf d\rVert^2=\n{3}{0}$$
 Una flecha de largo cero es cero en todo: $X\mathbf d=\mathbf 0$. **Queda probado (c),** con (b) aplicado a $X'X$.
 :::usa punto
 El producto de una flecha por sí misma es su largo al cuadrado.
+:::
+:::cuenta Dos hogares en cada zona
+$X'X\mathbf d=\begin{pmatrix}4&2&2\\2&2&0\\2&0&2\end{pmatrix}\begin{pmatrix}1\\-1\\-1\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix}$.
 :::
 
 ## Un ejemplo resuelto

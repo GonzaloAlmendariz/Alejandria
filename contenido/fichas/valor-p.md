@@ -14,7 +14,7 @@ apuesta:
   o: ["No, con seis hogares es imposible", "Sí, es el resultado más extremo que hay", "Depende de cuántos soles gasten de más"]
   x: "Hay 20 maneras de repartir seis hogares en dos grupos de tres, y dos de ellas son igual de extremas. Lo más chico que puede salir es 2/20 = 0.10."
 confunde:
-  - [condicional, "El valor p es P(datos | sin efecto). No es P(sin efecto | datos), aunque se lea así muy a menudo."]
+  - [condicional, "**\"Con un p de 0.03, hay 3 % de probabilidad de que el programa no funcione.\"** Es falso. El valor p se calcula suponiendo que no funciona, así que no mide qué tan probable es eso. Dice qué tan seguido saldría, en ese caso, una diferencia como la tuya o mayor."]
   - [lista-valores, "El valor p prueba un solo valor, el cero. El intervalo los prueba todos."]
 ---
 ## Notación
@@ -31,6 +31,10 @@ $$\n{1}{\frac{5+6}2}-\n{2}{\frac{6+8}2}=\n{3}{-1.5}$$
 - $H_0$ | **La hipótesis nula** (*null hypothesis*), la que pones a prueba: el programa no cambió el gasto de nadie. | cada casa gastaría lo mismo
 - $M$ | **Cuántos repartos eran posibles.** | $\binom42=6$
 - $\alpha$ | **El corte** que eliges antes de mirar, casi siempre 0.05. |
+- $z$ | **Un reparto cualquiera** de los que pudieron salir. En esta ficha no es un número de errores estándar. | A y C
+- $p$ | **El valor p.** | $\tfrac46$
+- $m$ | **Cuántas casas hay en cada grupo,** si son iguales. | $2$
+- $k$ | **Cuántos repartos quedan bajo el corte.** Solo aparece en la demostración. |
 
 ## Definición y supuestos
 El **valor p** es la parte de los repartos posibles en que la diferencia es al menos tan grande como la que viste, hacia cualquiera de los dos lados:
@@ -65,6 +69,8 @@ $$p\ge\frac{{\n{1}{2}}}{\n{2}{\binom{2m}m}}$$
 :::
 
 ## Demostración
+**El plan.** Quieres saber qué tan seguido sale un p chico cuando el programa no hizo nada. En ese caso cada casa habría gastado lo mismo con cualquier reparto, y todos los repartos eran igual de probables. Entonces basta contar cuántos tienen un p chico. (c) cuenta los que nunca faltan: el tuyo y su espejo.
+
 ### 1. Tabla completa bajo $H_0$
 Del capítulo 3: cada casa tiene dos gastos posibles y solo ves uno. $H_0$ dice que los dos son iguales. Entonces el que no viste es igual al que viste, y la tabla queda completa.
 
@@ -84,6 +90,9 @@ $$\n{1}{k}\le M\cdot p(z^*)\le \n{2}{M\alpha}$$
 1 arriba | los repartos que hacen sonar la alarma
 2 abajo | con corte de 0.05, 5 de cada 100 repartos
 :::
+:::cuenta Un corte de 0.70
+De los seis repartos, cuatro tienen $p=0.67$ y dos tienen $p=1$. Quedan $k=4$ bajo el corte, y $4\le6\cdot0.70=4.2$.
+:::
 :::nota Empates
 Los empates solo agregan repartos a la cuenta de $z^*$. La desigualdad se mantiene.
 :::
@@ -95,6 +104,9 @@ $$P(p\le\alpha)=\n{1}{\frac kM}\le\n{2}{\alpha}$$
 2 abajo | el corte que elegiste
 :::
 **Queda probado (b).** Si usas 0.05 y el programa no hace nada, darás una falsa alarma en 5 de cada 100 estudios como mucho.
+:::cuenta El mismo corte
+Uno de esos cuatro sale con probabilidad $4/6=0.67$, que no pasa de 0.70.
+:::
 ### 4. Valor mínimo
 Con grupos iguales, cada reparto tiene su espejo: intercambia las dos etiquetas de todos y la diferencia cambia solo de signo. Los dos son igual de extremos. Entonces siempre hay al menos dos repartos tan extremos como el tuyo, entre los $\binom{2m}m$ posibles. **Queda probado (c).**
 :::usa contar-muestras

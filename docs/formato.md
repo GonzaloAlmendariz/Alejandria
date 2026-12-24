@@ -38,8 +38,14 @@ Cabecera: `orden`, `titulo` y `preguntas` (como las buscaría). El cuerpo son en
 
 Una guía que se llena con datos propios tiene un modelo en `src/guias/`, anotado por su id en `src/guias/index.ts`. Sus pasos dicen qué campos llevan con `:::campos clave clave`, y todos alimentan un solo resultado, con su texto para copiar. En ese texto, lo que falta completar va entre corchetes. Cada modelo se rehace por otro camino en `verificacion/guias_datos.py`.
 
+Una última sección `## En R`, que no cuenta como paso, lleva en un solo bloque el código de la tarea completa. Se corre en R con una base inventada antes de subirlo.
+
 ## Historias, `contenido/historias/<id>.md`
 Cabecera: `titulo`, `anio` (negativo si es antes de Cristo), `cuando` si no basta el año, `lugar`, `capitulos` que cierra, `fichas` y `linea`. Después del relato van tres secciones: `## Idea principal`, `## Información sin confirmar` (o `## Puntos en disputa`) y `## Fuentes`. Sin alguna de ellas no compila.
+
+- Un término se enlaza a mano con `[[id|texto]]`. Al tocarlo, la respuesta de la ficha se abre debajo del párrafo.
+- Cada fuente lleva después de dos puntos qué dato respalda. Si no se leyó o se leyó solo una parte, se dice.
+- `figura` pone una figura de `src/figuras/historias.ts` después del relato. Si pide estimar un dato, el relato no lo cuenta y el dato va en `## Resultado`, que se lee después de comparar.
 
 ## Laboratorio, `contenido/laboratorio/<id>.md`
 ```
@@ -55,7 +61,11 @@ apuesta:
   rangos:
     - [20, 1000, "Qué confundió quien apostó en este rango."]
     - [3, 3, "Un número exacto se explica aunque haya quedado cerca.", pobres]   # el cuarto dato, si va, es la decisión con la que vale, o una lista
+segunda:                    # casos para volver a apostar con otros datos; se usa el primero que cambie algo
+  - [[0, null], "Ahora cada muestra tiene 25 hogares en lugar de 100."]
 ```
+En `segunda`, la primera lista dice dónde va cada mando, en el orden en que aparecen: el valor de una regla, el número de opción de un grupo, contando desde 0, o `null` para no moverlo.
+
 El cuerpo es el encargo. Después van `## Después` (la explicación), `## Señal de aprendizaje` y `## Gemelo`, con un solo problema en el formato de las fichas. La figura se llama igual que el archivo en `JUEGOS`, dentro de `src/laboratorio/juegos.ts`, y sus números se rehacen en `verificacion/laboratorio.py`.
 
 ## Capítulos, `contenido/capitulos/NN.md`

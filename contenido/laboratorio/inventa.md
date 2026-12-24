@@ -1,5 +1,5 @@
 ---
-orden: 2
+orden: 3
 titulo: Una medida de variación
 capitulo: 1
 fichas: [varianzas]

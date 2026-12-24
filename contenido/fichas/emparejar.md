@@ -16,7 +16,7 @@ apuesta:
   o: ["No, pueden ser distintos en lo que no mediste", "Sí, si coinciden en todo lo medido", "Sí, si hay muchas variables"]
   x: "Uno se inscribió y el otro no, teniendo la misma edad y los mismos estudios. Alguna diferencia hubo."
 confunde:
-  - [residuos, "Una regresión con controles busca lo mismo y supone la forma de la relación. Emparejar no la supone."]
+  - [residuos, "**\"Emparejar corrige más sesgo que una regresión con los mismos controles.\"** Es falso en general. Las dos suponen que no falta ninguna variable importante. La regresión supone además la forma de la relación, y emparejar no."]
   - [no-responde, "Es el mismo cálculo que se usa para corregir a quienes no contestan."]
 ---
 ## Notación
@@ -32,6 +32,11 @@ $$\n{1}{e}(x)=P(\n{2}{D=1}\mid\n{3}{X=x})$$
 - $\bar Y_1(x),\;\bar Y_0(x)$ | **Los promedios** de participantes y no participantes con ese $x$. |
 - $\text{ATE},\;\text{ATT}$ | **El efecto promedio en todos,** y en los que participaron. | $3$ y $2.4$
 - $\dfrac{D_i}{e(X_i)}$ | **El peso** de un participante. | $1.25$ o $5$
+- $g(X)$ | **Cualquier cuenta con lo que mediste.** | la edad
+
+### Símbolos de fichas anteriores
+- $Y(1),\;Y(0)$ | **Los dos resultados posibles** de cada persona. |
+- $D_i$ | **Vale 1 si $i$ participó.** |
 
 ## Definición y supuestos
 1. **Lo que importa está medido.** A igual $X$, participar no guarda relación con $Y(1)$ ni con $Y(0)$. Se llama **independencia condicional**, o selección en observables.
@@ -63,10 +68,15 @@ $$\n{1}{E\!\left[\frac{D\,g(X)}{e(X)}\right]}=\n{2}{E[g(X)]}$$
 :::
 
 ## Demostración
+**El plan.** Quienes participaron son distintos de los demás, pero se supone que, a igual $x$, participar no se relaciona con lo que habría pasado. Entonces se compara dentro de cada $x$ y se promedia. (b) llega a lo mismo con pesos, porque dividir entre la probabilidad de participar la cancela. (c) usa esa cancelación con la edad o cualquier dato previo.
+
 ### 1. Efecto con un mismo $x$
 Por (1), $E[Y\mid D=1,x]=E[Y(1)\mid x]$, y lo mismo con 0. La diferencia es el efecto promedio con ese $x$. Promédialo con los pesos de la población, o con los de quienes participaron. **Queda probado (a).**
 :::usa metodos
 Dentro de cada $x$ el sesgo de selección es cero.
+:::
+:::cuenta En las dos zonas
+Los efectos son 2 y 4. En todos, $\tfrac12\cdot2+\tfrac12\cdot4=3$. En quienes participaron, $0.8\cdot2+0.2\cdot4=2.4$.
 :::
 ### 2. Efecto del peso
 Fija $x$. $DY$ vale $Y(1)$ si participó y 0 si no. Como a igual $x$ participar no se relaciona con $Y(1)$,
@@ -79,11 +89,17 @@ Promedia sobre $x$. El otro caso es igual. **Queda probado (b).**
 :::usa promedio-grupo
 El promedio de los promedios condicionales es el promedio total.
 :::
+:::cuenta Con 100 personas y e(x) = 0.2
+Participan 20, y cada una pesa $1/0.2=5$. Juntas representan a las 100.
+:::
 :::nota Relación con Horvitz-Thompson
 Cada participante representa a $1/e(x)$ personas parecidas, como cada entrevistado representa a $1/\pi_i$. La diferencia es que $\pi_i$ lo pusiste tú, y $e(x)$ hay que estimarla.
 :::
 ### 3. Equilibrio
 Repite el paso 2 con $g(X)$ en lugar de $Y$: $E[D\mid x]=e(x)$ y se cancela. **Queda probado (c).** No usa el supuesto (1), y por eso se puede revisar: con los pesos, los dos grupos deben tener la misma edad promedio.
+:::cuenta La edad de las dos zonas
+Hay 100 personas en cada una, de 30 y de 50 años en promedio. Sin pesos, los participantes promedian $\tfrac{80\cdot30+20\cdot50}{100}=34$. Con pesos, 40, como la población.
+:::
 
 ## Un ejemplo resuelto
 Un programa voluntario, con 200 personas.

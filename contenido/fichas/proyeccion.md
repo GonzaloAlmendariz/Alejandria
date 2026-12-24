@@ -17,7 +17,7 @@ apuesta:
   o: ["2 + 3 × personas", "0 + 4 × personas", "6 + 1 × personas"]
   x: "Sus errores al cuadrado suman 6. Las otras suman 8 y 14."
 confunde:
-  - [recta, "Es el mismo cálculo. Allá se minimiza con sumas. Aquí se ve por qué, y sirve con cualquier número de variables."]
+  - [recta, "**\"En el gráfico de puntos, el error forma un ángulo recto con la recta.\"** Es falso. Ahí el error es vertical: va del gasto a su predicción. El ángulo recto está en el dibujo donde cada eje es una persona. Es el mismo cálculo de la otra ficha, y sirve con cualquier número de variables."]
 ---
 ## Notación
 :::anota
@@ -33,6 +33,10 @@ $$\n{1}{\mathbf y}=\n{2}{X\mathbf b}+\n{3}{\mathbf e}$$
 - $\hat{\mathbf y}=X\mathbf b$ | **El punto más cercano** que se puede armar con las columnas. | $(5,8,11)$
 - $\mathbf e=\mathbf y-\hat{\mathbf y}$ | **Lo que falta:** los residuos. Una sola flecha. | $(1,-2,1)$
 - $X'$ | **La transpuesta.** Cada fila de $X'$ es una columna de $X$. |
+- $\mathbf c$ | **Otra lista de coeficientes,** para comparar. | $(6,1)$
+- $t$ | **Cuánto te mueves** en una dirección. |
+- $\theta,\;R^2$ | **El ángulo entre $\mathbf y$ y $\hat{\mathbf y}$,** sin su promedio, y su coseno al cuadrado. | $30$ grados y $0.75$
+- $\mathbf x$ | **Una columna cualquiera de $X$.** | $(1,2,3)$
 
 ## Figura recorrido-proyeccion | Proyección de tres hogares
 Con tres hogares, cada recta es un punto de un plano. La mejor recta es el punto más cercano al gasto real.
@@ -77,6 +81,8 @@ $$\begin{aligned}&\n{1}{\sum(y_i-\bar y)^2}\\&\quad=\n{2}{\sum(\hat y_i-\bar y)^
 y $R^2=\cos^2\theta$, con $\theta$ el ángulo entre $\mathbf y$ y $\hat{\mathbf y}$ sin su promedio.
 
 ## Demostración
+**El plan.** Hay infinitas combinaciones de las columnas, y se busca la más cercana a $\mathbf y$. Se prueba que es la que deja el error en ángulo recto: cualquier otra suma un cuadrado, y sin ángulo recto todavía se puede mejorar. Ese ángulo, escrito columna por columna, da las ecuaciones. El triángulo que se forma da el $R^2$.
+
 ### 1. Distancia mínima con ángulo recto
 Toma cualquier otra lista de coeficientes $\mathbf c$. Escribe su error así:
 :::anota
@@ -109,6 +115,9 @@ $$\lVert\mathbf e\rVert^2-\n{1}{\frac{(\mathbf e\cdot\mathbf x)^2}{\mathbf x\cdo
 1 arriba | lo que se acortó
 :::
 No estabas en el más cercano. **Queda probado (a).**
+:::cuenta Desde la recta 6 + 1x
+El error es $(-1,-2,3)$ y su producto con $(1,2,3)$ es 4. Con $t=4/14=0.29$, el error al cuadrado baja de $14$ a $12.86$.
+:::
 ### 3. Obtención de las ecuaciones normales
 Cada fila de $X'$ es una columna de $X$, así que $X'\mathbf e$ junta todos los productos punto en una lista. Pedir que sean cero es
 :::anota
@@ -132,6 +141,9 @@ $$\n{1}{\mathbf y-\bar y\mathbf 1}=(\n{2}{\hat{\mathbf y}-\bar y\mathbf 1})+\n{3
 3 arriba | el otro, en ángulo recto
 :::
 El paréntesis está en el plano, y $\mathbf e$ le es perpendicular. Pitágoras da la igualdad de (c).
+:::cuenta En los tres hogares
+$(-2,-2,4)=(-3,0,3)+(1,-2,1)$.
+:::
 ### 5. R² y ángulo
 En ese triángulo recto, $\cos\theta$ es el lado que explica la recta entre el lado largo. Al cuadrado:
 :::anota

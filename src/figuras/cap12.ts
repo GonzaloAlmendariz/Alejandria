@@ -38,7 +38,7 @@ export const pesosRegresion: Figura = (c) => {
     const recta = (m: number, l: number, f: string, g2: number, x = "") => lin([X(-l), Y(-l * m)], [X(l), Y(l * m)], f, g2, x);
     s.pon(W, H, Z.map(([a, e], k) => { const S = k < sur, x = Math.max(-4.8, Math.min(4.8, S ? 2 * a : a)), y = (S ? 3 : 1) * x + e * 1.3; return circ(X(x), Y(Math.max(-12.6, Math.min(12.6, y))), 4, S ? C.muestra : C.poblacion, 'stroke="rgba(22,25,31,.6)" stroke-width="1"'); }).join("") + recta(1, 4.6, C.tinta, 2, 'stroke-dasharray="7 6"') + recta(3, 4.1, C.tinta, 2, 'stroke-dasharray="7 6"') + recta(b, 4.4, C.estimacion, 6)
       + mano(X(1.6), 22, ["el sur sube rápido"], "end") + flechita([X(1.6) + 8, 17], [X(3.75), Y(11.4)], -0.1) + apunta([W - 4, H - 40], [X(4.2), Y(4.2) + 6], ["el norte sube poco"], { a: "end", debajo: true, curva: 0.16 }));
-    nota.textContent = `Blanco, el norte (800 hogares, efecto 1). Negro, el sur (200, efecto 3 y x más variable). La recta azul da ${fijo(b, 2)}. ${w === "si" ? "Con pesos sale siempre 2, el valor de un censo. El efecto promedio de los hogares es 1.4." : "Sin pesos depende de cuántas encuestas se hicieron en cada zona."}`;
+    nota.textContent = `Blanco, el norte (800 hogares, efecto 1). Negro, el sur (200, efecto 3 y x más variable). La recta azul da ${fijo(b, 2)}. ${w === "si" ? "Con pesos sale siempre 2, el valor de un censo. El efecto promedio de los hogares es 1.4." : "Sin pesos depende de cuántas entrevistas se hicieron en cada zona."}`;
   };
   c.dibuja(pinta);
 };

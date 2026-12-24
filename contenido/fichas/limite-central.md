@@ -11,7 +11,7 @@ formula: |
   3 abajo | con más casos, menos fallas grandes
 figura: grandes
 confunde:
-  - [error-estandar, "El error estándar dice qué tan ancha es la montaña. El límite central dice qué forma tiene."]
+  - [error-estandar, "**\"Después de varios resultados altos vienen otros bajos que los compensan.\"** Es falso si los casos son independientes. El promedio se acerca al valor real porque los primeros casos pesan cada vez menos. El error estándar dice qué tan ancha es la montaña. El límite central dice qué forma tiene."]
 ---
 ## La idea
 Son dos resultados distintos.

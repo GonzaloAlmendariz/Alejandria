@@ -17,7 +17,7 @@ apuesta:
   o: ["A todos", "Solo a los que quedan entre las dos", "Solo a los que tienen coordenadas enteras"]
   x: "Puedes estirarlas, encogerlas y darles vuelta. Dos direcciones distintas bastan para toda la hoja."
 confunde:
-  - [rango, "Allá se pregunta si alguna flecha sobra. Aquí, adónde llegas con las que tienes."]
+  - [rango, "**\"Con dos flechas siempre se llega a toda la hoja.\"** Es falso si están en la misma recta: solo se llega a los puntos de esa recta. En la otra ficha se pregunta si alguna flecha sobra. Aquí, adónde llegas con las que tienes."]
 ---
 ## Notación
 :::anota
@@ -31,6 +31,7 @@ $$D=\n{1}{u_1v_2}-\n{2}{v_1u_2}$$
 - $\mathbf p$ | **El punto** al que quieres llegar. | $(0.5,\,2.5)$
 - $D$ | $u_1v_2-v_1u_2$. Dice si las flechas apuntan en direcciones distintas. | $3$
 - $\mathbf 1,\ \mathbf x$ | En una regresión: **la columna de unos** y la de una variable. | 
+- $k$ | **Cuántas veces una flecha es la otra,** si van en la misma recta. |
 
 ## Definición y supuestos
 Una **combinación lineal** de $\mathbf u$ y $\mathbf v$ es cualquier flecha de la forma
@@ -61,6 +62,8 @@ $$b=\frac{u_1p_2-p_1u_2}{D}$$
 Si $\mathbf v=k\,\mathbf u$, todas las combinaciones caen en la recta de $\mathbf u$.
 
 ## Demostración
+**El plan.** Llegar a un punto es acertar en todas sus coordenadas a la vez, y cada una da una ecuación. En la hoja son dos, con dos incógnitas. Se elimina una, se despeja la otra y aparece el número $D$. Si no es cero, hay un solo par de coeficientes. (c) es el caso en que una flecha es la otra estirada.
+
 ### 1. Suma y multiplicación
 :::anota
 $$(a\mathbf u+b\mathbf v)+(c\mathbf u+d\mathbf v)=\n{1}{(a+c)}\mathbf u+\n{2}{(b+d)}\mathbf v$$
@@ -72,12 +75,18 @@ Las dos tienen la misma forma. Con $a=b=0$ sale el cero. **Queda probado (a).**
 :::usa dos-maneras
 Las sumas de flechas van persona por persona, así que se reordenan como números.
 :::
+:::cuenta Con las flechas de la figura
+$(\mathbf u+\mathbf v)+(2\mathbf u-\mathbf v)=3\mathbf u$. En números, $(1,2)+(5,1)=(6,3)$.
+:::
 ### 2. Condición de cada coordenada
 Llegar a $\mathbf p$ pide dos igualdades, una por coordenada:
 :::anota
 $$\begin{aligned}&\n{1}{au_1+bv_1=p_1}\\&\n{2}{au_2+bv_2=p_2}\end{aligned}$$
 1 arriba | lo que avanza hacia la derecha
 2 abajo | lo que avanza hacia arriba
+:::
+:::cuenta Llegar a (0.5, 2.5)
+Con $a=1$ y $b=1.5$: $2-1.5=0.5$ y $1+1.5=2.5$. Se cumplen las dos.
 :::
 ### 3. Eliminación de una incógnita
 Multiplica la primera por $v_2$, la segunda por $v_1$, y resta:
@@ -92,6 +101,9 @@ $$a\,(\n{1}{u_1v_2-v_1u_2})=p_1v_2-v_1p_2$$
 1 abajo | esto es $D$
 :::
 Para dejar solo $b$: la segunda por $u_1$ menos la primera por $u_2$ da $bD=u_1p_2-p_1u_2$.
+:::cuenta Llegar a (0.5, 2.5)
+$3a=0.5\cdot1-(-1)\cdot2.5=3$, así que $a=1$.
+:::
 ### 4. Despeje de los coeficientes
 Como $D\ne0$, se puede dividir, y cada incógnita queda con un solo valor. Al reemplazarlos se cumplen las dos igualdades. **Queda probado (b).**
 :::cuenta En la figura
@@ -103,6 +115,9 @@ $$a\mathbf u+bk\,\mathbf u=\n{1}{(a+bk)}\,\mathbf u$$
 1 arriba | un solo número: sigues en la recta de $\mathbf u$
 :::
 **Queda probado (c).**
+:::cuenta Si v es el doble de u
+Con $a=1$ y $b=1.5$ sale $(1+3)\,\mathbf u=4\,\mathbf u$. Es $(8,4)$, en la misma recta que $(2,1)$.
+:::
 :::nota Infinitas soluciones
 En ese caso hay infinitos pares $(a,b)$ que llegan al mismo punto. Es lo que pasa en R cuando aparece un NA.
 :::

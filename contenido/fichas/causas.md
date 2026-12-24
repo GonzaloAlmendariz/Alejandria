@@ -10,8 +10,8 @@ apuesta:
   o: [Que los de mejores notas son peores en deporte, Que no hay relación, Que los de mejores notas son mejores en deporte]
   x: "Quien entró con malas notas entró por el deporte. Mirar solo a los admitidos es controlar un efecto común, y eso fabrica una relación."
 confunde:
+  - [malos, "**\"Conviene controlar todo lo que se relaciona con las dos variables.\"** Es falso. Conviene con las causas comunes. Con un paso intermedio se borra parte del efecto, y con un efecto común se crea una relación. La otra ficha lo muestra en una regresión."]
   - [omitida, "Esa ficha calcula el sesgo de una regresión que deja fuera una causa común."]
-  - [malos, "Esa ficha muestra en una regresión lo que pasa al agregar un mediador o un efecto común."]
 ---
 ## Notación
 Una flecha se lee "influye en". Los diagramas usan tres letras:
@@ -27,6 +27,12 @@ $$\n{1}{T}\to\n{2}{Y}\qquad\n{3}{X}$$
 - $T\to X\to Y$ | **Paso intermedio,** o mediador. | lo que aprendió en el curso
 - $T\to X\leftarrow Y$ | **Efecto común,** o colisionador. | estar en un registro al que entran inscritos y empleados
 - controlar $X$ | **Comparar solo a quienes tienen el mismo $X$.** También si lo haces sin querer, al filtrar la base. | mirar solo a los que contestaron
+- $a,\;b,\;c$ | **La fuerza de cada flecha:** cuánto cambia una variable cuando la anterior sube en 1. |
+- $\tau$ | **El efecto de $T$ en $Y$.** |
+- $U,\;V,\;W$ | **Ruidos:** todo lo demás que influye. $V(X)$, con paréntesis, es la varianza. |
+
+### Símbolos de fichas anteriores
+- $\sigma^2$ | **Una varianza.** En (c), la misma para $T$ y para $Y$. |
 
 ## Definición y supuestos
 Un diagrama muestra lo que supones sobre las causas. Cada flecha dice "esto influye en aquello". **Cada flecha que falta es una afirmación más fuerte:** dice que no influye nada.
@@ -62,6 +68,8 @@ $$\operatorname{Cov}\bigl(\n{1}{T-\tfrac12X},\,Y-\tfrac12X\bigr)=\n{2}{-\frac{\s
 :::
 
 ## Demostración
+**El plan.** Un diagrama no se puede calcular, así que cada flecha se escribe como un coeficiente. Con esas ecuaciones se ve cómo se mueven juntas $T$ e $Y$ sin controlar $X$ y con $X$ controlada. Son tres casos, y en cada uno controlar hace algo distinto: quita un sesgo, borra parte del efecto o crea una relación.
+
 ### 1. Demostración para la causa común
 La covarianza se reparte, y $T$ no tiene relación con $V$:
 :::anota

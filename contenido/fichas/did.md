@@ -16,7 +16,7 @@ apuesta:
   o: [7 puntos, 12 puntos, 3 puntos]
   x: "12 es todo lo que subió. Los otros subieron 5 sin programa. Y 3 es comparar solo el final, cuando ya partían distintos."
 confunde:
-  - [sesgo-seleccion, "Comparar solo después arrastra la diferencia de partida. Aquí se resta."]
+  - [sesgo-seleccion, "**\"Los dos grupos deben partir del mismo nivel.\"** Es falso. La diferencia de partida se resta. Lo que hace falta es que, sin el programa, los dos hubieran cambiado igual. Comparar solo después sí arrastra esa diferencia."]
   - [paralelas, "Esa es la condición que hace que esta resta sea un efecto."]
 ---
 ## Notación
@@ -34,6 +34,10 @@ $$\n{1}{\bar Y}_{\n{2}{1}\,\n{3}{0}}$$
 - $\bar Y_{gt}$ | **El promedio observado** del grupo $g$ en $t$. | $10,15$ y $12,14$
 - $\text{ATT}$ | **El efecto en quienes lo recibieron,** después. | $3$
 - $\text{DD}$ | **La doble resta.** | $(15-10)-(14-12)=3$
+- $\sigma^2,\;n$ | **La varianza de cada medida** y cuántas personas hay por grupo. |
+- $r$ | **La correlación entre las dos medidas** de una misma persona. |
+- $\Delta$ | **Lo que habrían cambiado los dos grupos sin programa.** Se lee "delta". | $2$
+- $\beta_0,\dots,\beta_3$ | **Los coeficientes de la regresión.** $\beta_3$ es la doble resta. | $12,-2,2,3$
 
 ## Definición y supuestos
 :::anota
@@ -81,6 +85,8 @@ $$V(\text{DD})=\frac{\n{1}{4\sigma^2}}{\n{2}{n}}\,\n{3}{(1-r)}$$
 Si encuestas a **otras personas** cada vez, $r=0$ y queda $4\sigma^2/n$.
 
 ## Demostración
+**El plan.** El grupo con programa cambia por dos motivos: el programa y lo que habría pasado de todos modos. Para separarlos se suma y se resta su resultado sin programa. El segundo motivo es igual al cambio del otro grupo, y al restar se cancela. Después se comprueba que una regresión da ese mismo número, y se calcula su varianza.
+
 ### 1. Cambio del grupo con programa
 En el grupo 1, el cambio esperado es $E[Y_{i1}(1)-Y_{i0}(0)\mid G=1]$, por el supuesto 2. Suma y resta $Y_{i1}(0)$:
 :::anota
@@ -90,6 +96,9 @@ $$\begin{aligned}&\n{1}{E[Y_{i1}(1)-Y_{i1}(0)\mid G=1]}\\&\quad+\n{2}{E[Y_{i1}(0
 :::
 :::usa contrafactual
 $Y_{i1}(0)$ existe para quien recibió el programa, aunque nadie lo haya visto.
+:::
+:::cuenta En el grupo 1
+Subió 5, de 10 a 15. Son $3$ del programa más $2$ que habría subido igual.
 :::
 ### 2. Resta del otro grupo
 El cambio esperado del grupo 0 es $E[Y_{i1}(0)-Y_{i0}(0)\mid G=0]$. Por el supuesto 1 es igual al segundo término de arriba. Llama $\Delta$ a los dos:
@@ -107,6 +116,9 @@ La regresión puede reproducir los cuatro promedios sin error: $\beta_0=\bar Y_{
 :::usa interaccion
 Con dos variables de sí o no, la interacción es una diferencia de diferencias.
 :::
+:::cuenta Con los cuatro promedios
+$\beta_0=12$, $\beta_1=-2$, $\beta_2=2$ y $\beta_3=3$. Suman $12-2+2+3=15$.
+:::
 ### 4. Varianza
 Con personas distintas son cuatro promedios independientes, y cada uno aporta $\sigma^2/n$. Con las mismas personas, el cambio de cada una tiene varianza $2\sigma^2-2r\sigma^2$, y se restan dos promedios de cambios:
 :::anota
@@ -118,6 +130,9 @@ $$V(\text{DD})=\n{1}{2}\cdot\frac{\n{2}{2\sigma^2(1-r)}}{\n{3}{n}}$$
 **Queda probado (c).**
 :::usa covarianza
 La varianza de una resta baja cuando las dos medidas tienen covarianza positiva.
+:::
+:::cuenta Con 100 personas por grupo
+Si $\sigma=10$ y son personas distintas, $V=4\cdot100/100=4$ y el error es 2. Con las mismas personas y $r=0.75$, $V=1$ y el error es 1.
 :::
 
 ## Un ejemplo resuelto
@@ -144,7 +159,7 @@ $$7\pm\n{1}{1.96}\cdot\n{2}{4.97}=\n{3}{-2.7\text{ a }16.7}$$
 3 arriba | el cero está dentro
 :::
 
-Con 1600 encuestas todavía no se distingue de cero. **La doble resta es menos precisa:** cada resta suma varianza. Si se sortearon distritos, hay que agrupar por distrito y el intervalo es aún más ancho.
+Con 1600 entrevistas todavía no se distingue de cero. **La doble resta es menos precisa:** cada resta suma varianza. Si se sortearon distritos, hay que agrupar por distrito y el intervalo es aún más ancho.
 
 ## Problemas
 ### Error estándar con las mismas personas

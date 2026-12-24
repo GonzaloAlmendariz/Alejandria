@@ -15,8 +15,8 @@ apuesta:
   o: ["Porque dejaría de ser un sorteo y no podrías calcular el error", "Porque tomaría demasiado tiempo", "Porque ninguna muestra da el total exacto"]
   x: "En el cubo cada aula conserva la probabilidad que le diste. A mano, algunas aulas no saldrían nunca y no sabrías cuáles."
 confunde:
+  - [calibracion, "**\"Si la muestra reproduce la matrícula, también acierta en lo que se pregunta.\"** Es falso, salvo que lo que preguntas dependa solo de la matrícula. Lo demás sigue sujeto al azar. El cubo iguala los totales antes de salir a campo. Calibrar los iguala después, cambiando los pesos."]
   - [estratos, "Estratificar es un caso particular: equilibras el número de elegidos en cada estrato."]
-  - [calibracion, "El cubo iguala los totales antes de salir a campo. Calibrar los iguala después, cambiando los pesos."]
 ---
 ## Notación
 Tres aulas de 10, 20 y 30 alumnos, cada una con probabilidad $\tfrac12$.
@@ -32,6 +32,12 @@ $$s=(\n{1}{1},\n{2}{1},\n{3}{0})$$
 - $a_i=x_i/\pi_i$ | **Lo que aporta al total estimado** si sale. | $20,40,60$
 - $u$ | **Una dirección** en la que se puede avanzar. | por ejemplo, $(1,1,-1)$
 - $K$ | **Cuántas condiciones** pides. | $1$
+- $\lambda_1,\;\lambda_2$ | **Cuánto se puede avanzar** hacia cada lado antes de chocar. | $\tfrac12$ y $\tfrac12$
+- $q$ | **El punto donde estás** en un paso cualquiera. |
+- $m$ | **Cuántas unidades faltan decidir.** |
+
+### Símbolos de fichas anteriores
+- $N$ | **Cuántas unidades hay.** | $3$
 
 ## Definición y supuestos
 Una muestra está **equilibrada** en $x$ si el total estimado es exacto:
@@ -70,6 +76,8 @@ $$\n{1}{\sum_ia_i\,s_i}=\n{2}{\sum_ix_i}$$
 Al terminar el vuelo, hay como máximo $K$ coordenadas que no son 0 ni 1.
 
 ## Demostración
+**El plan.** Las probabilidades son un punto dentro de un cubo, y las muestras son sus esquinas. Se camina al azar desde ese punto hacia los bordes. Hay que probar tres cosas: que en promedio nadie sale favorecido, que los totales no cambian en el camino y que se puede seguir mientras queden más unidades libres que condiciones.
+
 ### 1. Posición esperada después de un paso
 Estás en un punto $q$. Vas a $q+\lambda_1u$ con probabilidad $\tfrac{\lambda_2}{\lambda_1+\lambda_2}$ y a $q-\lambda_2u$ con $\tfrac{\lambda_1}{\lambda_1+\lambda_2}$. La posición esperada es
 :::anota
@@ -89,6 +97,9 @@ Con $u=(1,1,-1)$ desde el centro, los dos lados miden $\tfrac12$. Vas a $(1,1,0)
 Después de cada paso, la posición esperada es donde estabas. Entonces la esperada al final es donde empezaste, que es $\pi$. El aterrizaje decide las coordenadas que faltan respetando su valor como probabilidad. **Queda probado (a).**
 :::usa promedio-grupo
 El promedio de los promedios condicionales, paso a paso.
+:::
+:::cuenta En las tres aulas
+Sale $(1,1,0)$ o $(0,0,1)$, cada una la mitad de las veces. Cada aula entra con probabilidad $\tfrac12$, como se fijó.
 :::
 ### 3. Total estimado constante
 Al avanzar $\lambda u$ desde $q$, el total estimado pasa a ser
@@ -110,6 +121,9 @@ $$\n{1}{m}>\n{2}{K}$$
 2 abajo | condiciones que pediste
 :::
 Mientras sea así, hay más incógnitas que ecuaciones y siempre existe una solución que no es toda ceros: se puede seguir volando. El vuelo solo para cuando $m\le K$. Cada paso decide al menos una coordenada, así que termina. **Queda probado (c).**
+:::cuenta En las tres aulas
+Al empezar, $m=3$ y $K=1$: se puede avanzar. Después del primer paso las tres ya son 0 o 1, y el vuelo termina.
+:::
 :::nota Resultado de álgebra que se usa
 Que un sistema con más incógnitas que ecuaciones, igualado a cero, tiene soluciones distintas de cero. Se demuestra en [[nucleo|núcleo]], capítulo 16.
 :::

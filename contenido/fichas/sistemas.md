@@ -16,7 +16,7 @@ apuesta:
   o: ["No, una puede repetir o contradecir a las otras", "Sí, si los números son distintos de cero", "Sí, siempre"]
   x: "Contar ecuaciones no basta. Importa que cada una diga algo nuevo y que no se contradigan."
 confunde:
-  - [calibracion, "Calibrar es un caso: las incógnitas corrigen los pesos y cada total del censo es una ecuación."]
+  - [calibracion, "**\"Un sistema de ecuaciones lineales puede tener exactamente dos soluciones.\"** Es falso. Si hay dos, toda la recta que pasa por ellas también cumple, y son infinitas. Calibrar es un caso de sistema: las incógnitas corrigen los pesos y cada total del censo es una ecuación."]
 ---
 ## Notación
 :::anota
@@ -30,6 +30,7 @@ $$\n{1}{100}\n{2}{g}+60m+30j=\n{3}{0}$$
 - $\mathbf x$ | **Las incógnitas.** | $(g,m,j)$
 - $\mathbf b$ | **Lo que debe dar** cada ecuación. | $(0,-60,120)$
 - pivote | **El primer coeficiente distinto de cero** de una fila, con el que se elimina en las de abajo. |
+- $\mathbf u,\;\mathbf v,\;t$ | **Dos soluciones distintas** y cuánto avanzas de una hacia la otra. |
 
 En el ejemplo: $g$ corrige el peso de todos, $m$ el de las mujeres y $j$ el de los jóvenes.
 
@@ -57,8 +58,13 @@ Hay una solución, ninguna o infinitas. No puede haber dos, ni siete.
 Si hay tantas ecuaciones como incógnitas, y la eliminación encuentra un pivote en cada fila, hay una sola solución, para cualquier $\mathbf b$.
 
 ## Demostración
+**El plan.** Con las incógnitas mezcladas no se puede despejar ninguna. Se eliminan de una en una, y primero se prueba que eso no cambia las soluciones, porque cada movimiento se puede deshacer. (b) muestra que con dos soluciones ya hay infinitas. (c) despeja desde la última ecuación hacia arriba.
+
 ### 1. Movimientos reversibles
 Si $\mathbf x$ cumple las ecuaciones viejas, cumple las nuevas, porque son sumas y múltiplos de ellas. Y cada movimiento tiene su contrario: volver a intercambiar, dividir entre el mismo número, restar lo que se sumó. Así que lo que cumple las nuevas cumple las viejas. **Queda probado (a).**
+:::cuenta El primer movimiento
+A la segunda ecuación réstale $0.6$ veces la primera: $24m+2j=-60$. La solución $(0,-3,6)$ cumple la vieja y la nueva: $-72+12=-60$.
+:::
 ### 2. Recta de soluciones
 Supón que $\mathbf u$ y $\mathbf v$ son soluciones distintas. Entonces, para cualquier $t$,
 :::anota
@@ -70,8 +76,14 @@ Toda la recta que pasa por las dos es solución. **Queda probado (b).**
 :::usa matriz
 $A$ respeta sumas y múltiplos.
 :::
+:::cuenta Una sola ecuación
+En $x+y=4$, $(1,3)$ y $(3,1)$ son soluciones. El punto medio, $(2,2)$, también.
+:::
 ### 3. Despeje de abajo hacia arriba
 Con un pivote en cada fila, el sistema queda en escalera. La última ecuación tiene una sola incógnita, con coeficiente distinto de cero: se despeja de una única manera. Con ella, la penúltima queda con una sola incógnita, y así hasta la primera. En ningún paso hubo más de un valor posible. **Queda probado (c).**
+:::cuenta En el ejemplo
+La última queda $20.83\,j=125$: $j=6$. Después, $24m=-60-12$ da $m=-3$. Al final, $100g=180-180$ da $g=0$.
+:::
 :::nota Falta de un pivote
 Una fila queda $0=0$ o $0=k$. En el primer caso, hay infinitas soluciones o las decide el resto. En el segundo, ninguna.
 :::

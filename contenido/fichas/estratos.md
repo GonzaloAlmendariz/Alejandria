@@ -18,7 +18,7 @@ apuesta:
   o: ["Como estratos: unos pocos hogares de cada manzana", "Como conglomerados: unas pocas manzanas completas", "Da igual, son las mismas manzanas"]
   x: "Si visitas todas, la diferencia entre manzanas ya no depende del azar. Si visitas unas pocas, depende todo de cuáles te tocaron."
 confunde:
-  - [conglomerados, "En estratos entras a todos los grupos y sorteas adentro. En conglomerados sorteas los grupos."]
+  - [conglomerados, "**\"Usar grupos siempre mejora la precisión.\"** Es falso. En los estratos entras a todos los grupos y sorteas adentro, y el error suele bajar. En los conglomerados sorteas los grupos, y suele subir."]
   - [entre-dentro, "Es la herramienta de la demostración: parte la varianza en entre grupos y dentro de ellos."]
 ---
 ## Notación
@@ -36,6 +36,11 @@ $$\bar y_{\text{str}}=\n{1}{\sum_h}\n{2}{W_h}\,\n{3}{\bar y_h}$$
 - $\bar y_h$ | **El promedio de tu muestra** en ese estrato. | cambia
 - $S_h^2$ | **La varianza dentro del estrato,** entre $N_h-1$. | $2$ y $2$
 - $\bar y_{\text{str}}=\sum_hW_h\bar y_h$ | **El promedio estratificado.** | con A y D, $\tfrac12\cdot2+\tfrac12\cdot8=5$
+- $f=n/N$ | **Qué parte de la población entrevistas.** | $\tfrac12$
+- $V_{\text{prop}}$ | **La varianza con reparto proporcional.** $V_{\text{simple}}$ es la de una muestra simple. | $\tfrac12$ y $\tfrac53$
+
+### Símbolos de fichas anteriores
+- $\bar y_{\mathcal U}$ | **El promedio real de todos.** | $5$
 
 ## Figura recorrido-estratos | Muestra con una casa por calle
 Las cuatro casas, sorteadas con calles y sin ellas. Al visitar una casa por calle, algunas muestras dejan de ser posibles.
@@ -81,6 +86,8 @@ $$\begin{aligned}&\frac1{N-1}\Bigl[\n{1}{\sum_hN_h(\bar y_{\mathcal Uh}-\bar y_{
 Crece con la distancia entre estratos.
 
 ## Demostración
+**El plan.** Cada estrato es una muestra simple aparte, con su propio sorteo. Por eso el promedio y la varianza se arman sumando los de cada estrato según su tamaño. Para medir la ganancia, esa varianza se resta de la de una muestra simple. La partición entre y dentro muestra de dónde sale: de la distancia entre estratos.
+
 ### 1. Promedio de cada estrato
 Dentro de un estrato tienes una muestra simple, así que $E(\bar y_h)=\bar y_{\mathcal Uh}$. Al sumar con los pesos $W_h$, que son fijos,
 :::anota
@@ -118,6 +125,9 @@ $$V_{\text{prop}}=\sum_h\n{1}{\frac{W_h^2}{n_h}}(1-f)S_h^2=\frac{1-f}{\n{2}{n}}\
 3 arriba | y queda una sola
 :::
 La simple es $\tfrac{1-f}nS^2$. Resta. **Queda probado (c).**
+:::cuenta En las cuatro casas
+$\tfrac{1/2}2\bigl(\tfrac12\cdot2+\tfrac12\cdot2\bigr)=\tfrac12$, el mismo número del paso 2.
+:::
 :::nota Comparación con igual tamaño
 Es la misma cantidad de gente. Solo cambia $S^2$ por el promedio de las varianzas de dentro.
 :::

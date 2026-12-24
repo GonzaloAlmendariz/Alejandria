@@ -6,7 +6,7 @@ capitulos: [15]
 fichas: [matriz]
 linea: 'La palabra "matriz" la puso en 1850 un matemático que trabajaba de actuario y estudiaba leyes.'
 ---
-James Joseph Sylvester tuvo una carrera difícil, en parte por ser judío. Entre un puesto universitario y otro trabajó de actuario y se hizo abogado. En ese ambiente trató a Arthur Cayley, otro matemático que ejercía de abogado. Sylvester usó la palabra *matriz* en 1850. Cayley publicó en 1858 el artículo que enseñó a sumarlas, multiplicarlas e invertirlas como si fueran números.
+James Joseph Sylvester tuvo una carrera difícil, en parte por ser judío. Entre un puesto universitario y otro trabajó de actuario y se hizo abogado. En ese ambiente trató a Arthur Cayley, otro matemático que ejercía de abogado. Sylvester usó la palabra *matriz* en 1850. Cayley publicó en 1858 el artículo que enseñó a sumarlas, [[producto|multiplicarlas]] e [[inversa|invertirlas]] como si fueran números.
 
 ## Idea principal
 Lo que distingue a una matriz de una tabla son las operaciones definidas sobre ella.

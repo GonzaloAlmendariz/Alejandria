@@ -5,3 +5,22 @@
 .lamina .de{font:var(--t-control);margin-bottom:12px}
 .fuentes ul{display:grid;gap:4px}.fuentes a{color:inherit;text-underline-offset:3px;display:inline-block;padding:2px 0}
 @media (max-width:860px){.lamina .ancho{grid-template-columns:minmax(0,1fr)}}
+/* La explicación de un término se abre debajo de su párrafo. */
+.explica{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--m-estado) var(--curva-cambia)}.explica.abierta{grid-template-rows:1fr}
+.explica>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility var(--m-estado)}.explica.abierta>div{visibility:visible}
+.explica .dentro{margin-top:12px;padding:12px 16px;background:var(--papel-2);border-radius:var(--radio);font:400 18px/28px var(--lectura)}
+.explica a{display:inline-block;padding:10px 0;font:var(--t-control)}
+.parrafo .termino[aria-expanded=true]{background:var(--tinta);color:var(--papel)}
+/* Figuras de las historias. */
+.figura-historia{padding:24px;margin:32px 0 24px}
+.figura-historia .b:disabled{background:none;color:var(--escena-tinta);border:1px dashed var(--escena-tinta)}
+.tazas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.taza{background:var(--escena-boton);color:var(--escena-tinta);border:1px solid var(--escena-tinta);border-radius:var(--radio);padding:12px 4px 8px;min-height:104px;text-align:center}
+.taza svg{display:block;width:64px;max-width:80%;margin:0 auto}.taza small{display:block;font:400 14px/16px var(--interfaz);min-height:32px;margin-top:6px}
+.taza[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--escena-tinta)}
+.servido{transform:scaleY(0);transform-origin:0 45px}.taza:not([data-primero=""]) .servido{transform:none;transition:transform var(--m-figura) var(--curva-entra)}
+.servido path{fill:var(--p-papel);stroke:var(--escena-tinta);stroke-width:1.6}[data-primero=te] .abajo,[data-primero=leche] .arriba{fill:var(--escena-tinta)}
+.aciertos>div{display:grid;grid-template-columns:56px minmax(0,1fr) 68px;gap:12px;align-items:center;font:400 16px/28px var(--interfaz);font-variant-numeric:tabular-nums}
+.aciertos b{display:block;height:16px;background:var(--escena-boton);border:1px solid var(--escena-tinta)}.aciertos .actual b{background:var(--escena-tinta)}.aciertos .actual{font-weight:600}
+.aciertos span:last-child{text-align:right}
+@media (max-width:640px){.figura-historia{margin-inline:calc(-1*var(--borde));padding:24px var(--borde)}}

@@ -15,7 +15,7 @@ apuesta:
   o: [Que gastan menos que las otras, Que gastan más que las otras, Que gastan lo mismo]
   x: "Ya gastaban mucho menos antes. El programa las ayuda, pero no alcanza a borrar esa distancia. Lo que ves mezcla las dos cosas."
 confunde:
-  - [sesgo-seleccion, "El contrafactual es lo que falta. El sesgo de selección es el error que cometes al reemplazarlo con un grupo distinto."]
+  - [sesgo-seleccion, "**\"El contrafactual es cómo estaba la gente antes del programa.\"** Es falso. Es cómo estaría ahora sin él, y mientras tanto pudieron cambiar otras cosas. El sesgo de selección es el error de reemplazarlo con un grupo distinto."]
   - [esperanza, "Un efecto promedio es el promedio de muchos efectos. Puede ser cero aunque a unos los ayude y a otros los perjudique."]
 ---
 ## Notación
@@ -41,6 +41,8 @@ $$Y_{\n{1}{A}}(\n{2}{1})=\n{3}{5}$$
 - $\tau_i$ | **El efecto en $i$.** No se puede observar. | $\tau_A=3$
 - $\tau$ | **El efecto promedio en todos** (ATE, por sus siglas en inglés). | $1.5$
 - $\tau_T$ | **El efecto promedio en quienes lo recibieron** (ATT). | con A y B: $2.5$
+- $\bar Y(1),\;\bar Y(0)$ | **El promedio si todos recibieran el programa** y si nadie lo recibiera. | $6.5$ y $5$
+- $\sigma_1,\;\sigma_0$ | **La desviación estándar** de los gastos con programa y sin él, entre $N$. | $1.12$ y $2.24$
 
 ## Definición y supuestos
 El efecto de un programa en una persona es la diferencia entre sus dos resultados posibles. Si la casa A recibió el programa:
@@ -83,6 +85,8 @@ $$(\n{1}{\sigma_1}-\n{2}{\sigma_0})^2\le \n{3}{V(\tau_i)}\le(\sigma_1+\sigma_0)^
 :::
 
 ## Demostración
+**El plan.** De cada persona solo se ve uno de sus dos resultados, y su efecto no se puede calcular. Una variable de ceros y unos indica cuál se ve. Los promedios sí se pueden separar, y de ahí sale (b). Para saber cuánto varía el efecto hace falta una covarianza que nadie ve, así que solo se acota.
+
 ### 1. Variable de ceros y unos
 Prueba con los dos valores de $T_i$:
 :::anota

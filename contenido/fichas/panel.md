@@ -12,8 +12,8 @@ formula: |
   4 abajo | lo que falta explicar
 figura: panel
 confunde:
+  - [residuos, "**\"Con efectos fijos ya está controlado todo.\"** Es falso. Se borra lo que en cada persona no cambia, y lo que cambia con el tiempo sigue ahí. Es controlar por la persona: a cada dato se le resta su propio promedio."]
   - [multinivel, "Los efectos fijos borran las diferencias entre grupos. El multinivel las estima."]
-  - [residuos, "Es controlar por la persona: a cada dato se le resta su propio promedio."]
 ---
 ## La idea
 Un **panel** sigue a las mismas personas, colegios o distritos en varios momentos. Eso permite poner una constante por persona, $\alpha_i$, que recoge todo lo suyo que no cambia: el barrio donde creció, su carácter, lo que nunca preguntaste.

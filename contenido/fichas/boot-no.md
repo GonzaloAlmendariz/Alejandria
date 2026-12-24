@@ -10,7 +10,7 @@ formula: |
   2 abajo | el error estándar usual
 figura: boot-no
 confunde:
-  - [replicas, "Allí el bootstrap está adaptado al diseño de la encuesta, con pesos."]
+  - [replicas, "**\"Con 1000 remuestreos, 8 datos equivalen a muchos más.\"** Es falso. Todos los remuestreos salen de los mismos 8 datos, y repetir más solo hace más estable la cuenta. En la otra ficha el bootstrap está adaptado al diseño de la encuesta, con pesos."]
 ---
 ## La idea
 El bootstrap trata a tu muestra como si fuera la población: saca de ella muestras nuevas, con reemplazo, y mira cuánto cambia el resultado. Funciona muy bien cuando la muestra es grande y se parece a la población. Falla en cuatro casos.

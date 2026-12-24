@@ -16,7 +16,7 @@ apuesta:
   o: [A quienes sacaron cerca de 14, A todos los becados, A todos los postulantes]
   x: "Quien sacó 19 no tiene con quién compararse cerca. Si se quiere mover un poco el corte, este resultado es el que interesa."
 confunde:
-  - [filtraciones, "Allá cruzar el corte sube la probabilidad de entrar. Aquí la decide."]
+  - [filtraciones, "**\"A los dos lados del corte la gente es igual, así que basta restar los promedios.\"** Es falso si el puntaje también se relaciona con el resultado. Por eso se usa una recta a cada lado. En la otra ficha, cruzar el corte sube la probabilidad de entrar. Aquí la decide."]
   - [mita, "Es la misma idea, con una frontera en un mapa en vez de un puntaje."]
 ---
 ## Notación
@@ -26,6 +26,10 @@ confunde:
 - $h$ | **La ventana.** Se mira de $c-h$ a $c+h$. | $2$
 - $\beta$ | **Cuánto sube $Y$ con el puntaje,** sin programa. | $50$ por punto
 - $r\downarrow c,\;r\uparrow c$ | **Acercarse al corte** por arriba y por abajo. |
+- $\sigma^2,\;m$ | **La varianza de $Y$ cerca del corte** y cuántos casos hay a cada lado. |
+- $\alpha$ | **El promedio de $Y$ justo en el corte,** sin programa. Se lee "alfa". |
+- $u_i$ | **La distancia de cada puntaje** al promedio de su lado. |
+- $Y$ | **El resultado.** | ingreso en soles
 
 ## Definición y supuestos
 1. **El puntaje decide.** Todos los de arriba reciben y ninguno de los de abajo.
@@ -58,10 +62,15 @@ $$\n{1}{\frac{8\sigma^2}m}\quad\text{en vez de}\quad\n{2}{\frac{2\sigma^2}m}$$
 :::
 
 ## Demostración
+**El plan.** En el corte no hay con quién comparar: de un lado todos reciben y del otro, nadie. Se llega a él por los dos lados, y el salto que queda es el efecto. (b) mide cuánto se equivoca quien compara los promedios de una ventana. (c) calcula cuánta precisión se pierde al corregir eso con dos rectas.
+
 ### 1. Límites en el corte
 Por arriba todos reciben: el promedio de $Y$ es $E[Y(1)\mid R=r]$, y al acercarse llega a $E[Y(1)\mid R=c]$, porque no salta. Por abajo nadie recibe, y llega a $E[Y(0)\mid R=c]$. Resta. **Queda probado (a).**
 :::usa metodos
 Cerca del corte el sesgo de selección se hace cero.
+:::
+:::cuenta La beca
+Si al acercarse a 14 el promedio llega a 900 soles por abajo y a 1100 por arriba, $\tau_c=200$.
 :::
 ### 2. Sesgo de los promedios
 A cada lado, la distancia promedio al corte es $h/2$. Llama $\alpha$ a lo que se gana justo en el corte, sin programa. El promedio de arriba menos el de abajo:
@@ -93,6 +102,9 @@ $$\n{1}{2}\Bigl(\n{2}{\frac{\sigma^2}m}+\n{3}{\frac{3\sigma^2}m}\Bigr)=\frac{8\s
 **Queda probado (c).**
 :::usa robusto
 $V(b)=\sigma^2/\sum u_i^2$, y la pendiente no se correlaciona con $\bar Y$.
+:::
+:::cuenta Con 50 casos a cada lado
+Si $\sigma=100$, los promedios dan una varianza de $2\cdot10\,000/50=400$ y un error de 20. Con dos rectas, $1600$ y $40$: el doble.
 :::
 :::nota Ancho de la ventana
 Angosta: pocos casos, mucho error. Ancha: la relación deja de ser recta y vuelve el sesgo. Los programas la eligen buscando el equilibrio.

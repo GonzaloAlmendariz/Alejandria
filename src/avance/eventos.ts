@@ -1,6 +1,6 @@
 /** El avance es una lista de hechos que solo crece. Todo lo demás se calcula a partir de ella. */
 export type Datos =
-  | { tipo: "respuesta"; ficha: string; ejercicio: string; semilla?: number; bien: boolean; ayuda: boolean; clase: Clase; /** El error previsto que se reconoció: su número en la ficha, o su nombre en un ejercicio con números que cambian. */ error?: string }
+  | { tipo: "respuesta"; ficha: string; ejercicio: string; semilla?: number; bien: boolean; ayuda: boolean; clase: Clase; /** El error previsto que se reconoció: su número en la ficha, o su nombre en un ejercicio con números que cambian. */ error?: string; /** Solo en el Repaso: qué tan segura fue la respuesta. */ seguridad?: Seguridad }
   | { tipo: "abrio"; ficha: string }
   | { tipo: "nota"; ficha: string; clase: "duda" | "ejemplo" | "correccion" | "explicacion"; texto: string }
   | { tipo: "anula"; de: string }
@@ -60,8 +60,11 @@ export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): 
     else if (recaida) { if (paso >= 1) { recaida = false; desde = hoy; } }
     else if (hoy - desde >= CASI * ESCALERA[escalon]) {
       const van = hoy - desde;
-      if (escalon < ESCALERA.length - 1) escalon++;
-      while (escalon < ESCALERA.length - 1 && van >= ESCALERA[escalon]) escalon++; // si llegó tarde y salió, ese tiempo cuenta
+      // Un acierto al tanteo repite el mismo plazo.
+      if (e.seguridad !== "tanteo") {
+        if (escalon < ESCALERA.length - 1) escalon++;
+        while (escalon < ESCALERA.length - 1 && van >= ESCALERA[escalon]) escalon++; // si llegó tarde y salió, ese tiempo cuenta
+      }
       desde = hoy;
     }
     if (sola) { dias.add(hoy); clases.add(e.clase); if (paso !== null && paso >= 21) lejos = true; }

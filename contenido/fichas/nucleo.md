@@ -16,7 +16,7 @@ apuesta:
   o: ["Sí, al menos 18 direcciones", "No, dos condiciones lo fijan todo", "Solo si los hogares son iguales"]
   x: "Cada condición quita, como máximo, una dirección. Quedan 20 menos 2."
 confunde:
-  - [cubo, "Allá está el método completo para sacar la muestra. Aquí, por qué siempre hay una dirección por donde seguir."]
+  - [cubo, "**\"Un cambio que la matriz convierte en cero no sirve para nada.\"** Es falso. En el método del cubo son justo los que se usan: cambian quién entra y dejan iguales los totales. Allá está el método completo. Aquí, por qué siempre hay una dirección por donde seguir."]
 ---
 ## Notación
 :::anota
@@ -31,6 +31,9 @@ $$\n{1}{(1\ \ 1\ \ 1)}\cdot(\n{2}{1},\n{3}{-1},0)=0$$
 - $m$ | **Cuántas incógnitas.** | 3
 - $\mathbf u$ | **Una dirección** que no mueve las condiciones. | $(1,-1,0)$
 - $\ker A$ | **El núcleo:** todas esas direcciones. |
+- $\mathbf p,\;\mathbf b$ | **Una solución** y lo que debe dar cada condición. |
+- $\mathbf v,\;\mathbf q$ | **Otra dirección del núcleo** y otra solución. |
+- $a_1,\;a_2$ | **Los coeficientes de una condición.** |
 
 ## Definición y supuestos
 :::anota
@@ -58,6 +61,8 @@ $$\text{direcciones}=\n{1}{m}-\n{2}{\text{rango}(A)}$$
 :::
 
 ## Demostración
+**El plan.** (a) y (b) salen de multiplicar por $A$. Lo difícil es probar que con más incógnitas que condiciones siempre queda libertad. Con una condición se ve directamente. Con más, una se usa para despejar una incógnita, y queda el mismo problema con una condición menos. (d) cuenta cuántas incógnitas quedan libres.
+
 ### 1. Combinación y traslado
 :::anota
 $$A(a\mathbf u+b\mathbf v)=a\,\n{1}{A\mathbf u}+b\,\n{2}{A\mathbf v}=\mathbf 0$$
@@ -65,6 +70,9 @@ $$A(a\mathbf u+b\mathbf v)=a\,\n{1}{A\mathbf u}+b\,\n{2}{A\mathbf v}=\mathbf 0$$
 2 abajo | también cero
 :::
 **Queda probado (a).** Si $\mathbf q$ es otra solución, $A(\mathbf q-\mathbf p)=\mathbf b-\mathbf b=\mathbf 0$, así que $\mathbf q-\mathbf p$ está en el núcleo. Y sumarle a $\mathbf p$ algo del núcleo no cambia $\mathbf b$. **Queda probado (b).**
+:::cuenta Dos cambios que suman cero
+$(1,-1,0)+(0,1,-1)=(1,0,-1)$. También suma cero.
+:::
 ### 2. Caso de una condición
 Si $a_1=0$, sirve $(1,0,0,\dots)$. Si no, pon $u_2=1$ y los demás en cero:
 :::anota
@@ -73,6 +81,9 @@ $$a_1\n{1}{\left(-\frac{a_2}{a_1}\right)}+a_2\cdot\n{2}{1}=0$$
 2 abajo | $u_2$, el que elegiste
 :::
  En los dos casos hay una solución que no es toda ceros.
+:::cuenta Con 2 y 6
+Si $a_1=2$ y $a_2=6$, pon $u_2=1$ y $u_1=-3$: $-6+6=0$.
+:::
 ### 3. Paso de K − 1 a K condiciones
 Supón que ya lo sabes para $K-1$ condiciones. Toma $K$ condiciones y $m>K$ incógnitas.
 - Si $u_1$ no aparece en ninguna, sirve $(1,0,0,\dots)$.
@@ -87,6 +98,9 @@ $u_1+u_2+u_3=0$ y $u_1+2u_2+4u_3=0$. Resta: $u_2+3u_3=0$. Con $u_3=1$: $u_2=-3$ 
 :::
 ### 4. Conteo de las direcciones
 Al eliminar, cada condición que dice algo nuevo deja un pivote, y hay $\text{rango}(A)$ de ellos. Cada pivote fija una incógnita. Las otras $m-\text{rango}(A)$ quedan libres. Pon una libre en 1 y las demás libres en 0, y resuelve: sale una dirección. Hay una por cada libre. Son independientes, porque cada una es la única que tiene un 1 en su lugar. Y toda solución es la combinación que usa sus propios valores libres. **Queda probado (d).**
+:::cuenta Una condición, tres hogares
+Si los cambios suman cero, hay $3-1=2$ direcciones: $(-1,1,0)$ y $(-1,0,1)$.
+:::
 :::nota Rango por filas y por columnas
 Aquí el rango cuenta condiciones con algo nuevo. Es el mismo número que cuenta columnas independientes: las que tienen pivote son independientes, y las demás se arman con ellas.
 :::

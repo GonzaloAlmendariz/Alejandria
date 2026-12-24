@@ -2,7 +2,7 @@
 en: effect of unequal weights
 simbolos: ["1 + cv²"]
 alias: [n_ef, deff_w, kish, efecto de los pesos, efecto de ponderación, tamaño efectivo, muestra efectiva, effective sample size, unequal weighting effect, design effect due to weighting, pérdida por ponderar, UWE]
-preguntas: ["¿Cuánto pierdo por tener pesos muy distintos?", "¿A cuántas encuestas equivalen las mías después de ponderar?"]
+preguntas: ["¿Cuánto pierdo por tener pesos muy distintos?", "¿A cuántas entrevistas equivalen las mías después de ponderar?"]
 respuesta: "Cuando unos pesan mucho más que otros, pocas entrevistas deciden el resultado, y la muestra equivale a una más chica."
 formula: |
   $$\n{1}{n_{\text{ef}}}=\frac{\n{2}{\bigl(\sum w_i\bigr)^2}}{\n{3}{\sum w_i^2}}$$
@@ -13,7 +13,7 @@ formula: |
 figura: desiguales
 calculadora: desiguales
 confunde:
-  - [deff, "Ese junta todo: pesos, estratos y conglomerados. Este es solo el efecto de los pesos."]
+  - [deff, "**\"Mil entrevistas con pesos equivalen a mil.\"** Es falso si los pesos son desiguales. Equivalen a menos, porque unas pocas deciden el resultado. El efecto de diseño junta pesos, estratos y conglomerados. Este es solo el de los pesos."]
   - [recorte, "Recortar los pesos grandes baja este costo y agrega un poco de sesgo."]
 ---
 ## La idea
@@ -85,7 +85,7 @@ $$\frac{\n{1}{(1+1+1+5)^2}}{\n{2}{1+1+1+25}}=\frac{64}{28}\approx2.29$$
 :::
 :::
 ### Margen con pesos desiguales
-Haces 1000 encuestas y el efecto de los pesos es 1.6. ¿Cuál es el margen, en puntos, para un porcentaje cercano al 50 %?
+Haces 1000 entrevistas y el efecto de los pesos es 1.6. ¿Cuál es el margen, en puntos, para un porcentaje cercano al 50 %?
 :::respuesta 3.92 0.03 puntos
 Correcto. Sin contar los pesos habrías publicado 3.1.
 :::

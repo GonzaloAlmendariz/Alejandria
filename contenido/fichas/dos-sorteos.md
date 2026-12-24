@@ -14,7 +14,7 @@ apuesta:
   o: [Que en el país van juntos, Que el deporte hace dormir mejor, Ninguna de las dos cosas]
   x: "El sorteo de la muestra permite hablar del país. Pero nadie sorteó quién hace deporte, así que no sabes si es la causa."
 confunde:
-  - [sorteo, "Esa ficha trata solo del segundo sorteo."]
+  - [sorteo, "**\"Si el programa se sorteó bien, el resultado vale para todo el país.\"** Es falso. Ese sorteo permite medir el efecto en quienes participaron. Para hablar del país hay que sortear también a quién se estudia. La otra ficha trata solo del sorteo del programa."]
   - [sorteado, "Esa trata solo del primero."]
 ---
 ## Notación
@@ -31,6 +31,12 @@ $$\n{1}{Z_i}=1\qquad\n{2}{T_i}=1$$
 - $T_i$ | **Segundo sorteo:** 1 si, estando en el estudio, recibe el programa. | $n_1$ de las $n$
 - $\tau$ | **El efecto promedio en la población.** | $1.5$
 - $\tau_{\mathcal S}$ | **El efecto promedio en los que entraron al estudio.** Cambia con el primer sorteo. | con A, B y C: $2$
+- $\hat\tau$ | **La diferencia de promedios** que calcula el estudio. |
+
+### Símbolos de fichas anteriores
+- $S_1^2,\;S_0^2$ | **La varianza de los resultados con programa y sin él,** en toda la población. | $\tfrac53$ y $\tfrac{20}3$
+- $S_\tau^2$ | **La varianza de los efectos.** | $\tfrac53$
+- $n_1,\;n_0$ | **Cuántos reciben el programa y cuántos no,** dentro del estudio. | $2$ y $1$
 
 ## Definición y supuestos
 Son dos preguntas, y cada una tiene su sorteo:
@@ -66,6 +72,8 @@ $$V(\hat\tau)=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}}-\frac{S_\tau^2}{\n{2}{N
 Aquí $S_1^2$, $S_0^2$ y $S_\tau^2$ son de la población entera.
 
 ## Demostración
+**El plan.** Los dos sorteos actúan a la vez, y juntos complican la cuenta. Se separan: primero se deja fija la muestra y solo actúa el sorteo del programa, y después se promedia sobre las muestras. La varianza también se parte así, y al sumar las dos partes un término se cancela.
+
 ### 1. Muestra fija
 Una vez que sabes quiénes entraron, solo queda el segundo sorteo. Es el teorema de la ficha anterior, con el estudio en el papel de la población. **Queda probado (a).** Aunque la muestra sea de voluntarios, estimas un efecto causal: el que tuvo en ellos.
 :::usa sorteo

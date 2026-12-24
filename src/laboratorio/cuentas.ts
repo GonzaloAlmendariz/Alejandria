@@ -85,3 +85,20 @@ export function mide(c: number[], { de, signo, junta }: Medida) {
 export const ordenaBien = (m: Medida) => { const l = PUEBLOS.map((p) => [errorDeDos(p.c), mide(p.c, m)]).sort((a, b) => a[0] - b[0]); return l.every((x, i) => i === 0 || x[1] > l[i - 1][1] + 1e-9); };
 
 export const repite = <T,>(n: number, semilla: number, f: (r: Azar) => T) => { const r = azar(semilla); return Array.from({ length: n }, () => f(r)); };
+
+/** Desviaciones del gasto en los cuatro distritos de la prueba piloto. */
+export const PILOTOS = { iguales: [7, 8, 9, 10], distintos: [3, 4, 6, 15] };
+/** Error de repartir n encuestas en cuatro distritos de 225 hogares con desviaciones S. */
+export const errorCuatro = (n: number[], S: number[]) => Math.sqrt(S.reduce((a, x, i) => a + x * x * (1 / n[i] - 1 / 225), 0) / 16);
+/** Reparte cien encuestas según las desviaciones de una prueba piloto de k hogares por distrito, que cuenta entre las cien. */
+export function segunPiloto(S: number[], k: number, r: Azar) {
+  const e = S.map((x) => Math.sqrt(S2(Array.from({ length: k }, () => x * normal(r))))), n = [k, k, k, k];
+  for (let q = 100 - 4 * k; q > 0; q--) { const z = e.map((x, i) => (x * x) / (n[i] * (n[i] + 1))); n[z.indexOf(Math.max(...z))]++; }
+  return { n, x: errorCuatro(n, S) };
+}
+
+/** Aprobación real de las diez regiones, de cada cien. La quinta es la primera de verdad. */
+export const REGIONES = [45, 41, 47, 43, 48, 40, 46, 44, 42, 45];
+/** Error de una región con n entrevistas y un efecto de diseño de 1.5 por las manzanas. */
+export const errorRegion = (p: number, n: number) => 100 * Math.sqrt(((p / 100) * (1 - p / 100) * 1.5) / n);
+export const encuestaRegiones = (n: number, r: Azar) => REGIONES.map((p) => p + errorRegion(p, n) * normal(r));
