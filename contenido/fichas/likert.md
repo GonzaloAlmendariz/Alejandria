@@ -198,7 +198,7 @@ Con $x=0$ era 0.401.
 ### Respuestas "no sabe"
 Un 12 % marcó "no sabe". ¿Qué haces?
 :::opciones
-- Lo muestro aparte y digo sobre quiénes calculo lo demás :: Correcto. No es un punto de la escala, y su tamaño ya es un resultado.
+- Lo muestro aparte y lo declaro :: Correcto. También se dice sobre quiénes se calcula lo demás. No es un punto de la escala, y su tamaño ya es un resultado.
 - Lo pongo en 3, que es neutral :: No saber no es ser neutral.
 - Lo borro sin decirlo :: Cambia el denominador y quien lee no lo sabe.
 :::

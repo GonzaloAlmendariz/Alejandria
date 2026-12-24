@@ -93,6 +93,9 @@ Correcto.
 Primero se eleva cada valor y después se suma.
 :::
 :::pista
+Al elevar una matriz al cuadrado, sus valores propios también se elevan.
+:::
+:::pista
 $8^2+2^2$.
 :::
 :::solución

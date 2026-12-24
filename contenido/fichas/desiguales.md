@@ -89,10 +89,10 @@ Haces 1000 encuestas y el efecto de los pesos es 1.6. ¿Cuál es el margen, en p
 :::respuesta 3.92 0.03 puntos
 Correcto. Sin contar los pesos habrías publicado 3.1.
 :::
-:::si 3.1
+:::si 3.1 vecinos
 Ese es el de una muestra simple, sin contar los pesos.
 :::
-:::si 4.96
+:::si 4.96 sin-raiz
 Multiplicaste el margen por 1.6. El margen se multiplica por la raíz.
 :::
 :::pista

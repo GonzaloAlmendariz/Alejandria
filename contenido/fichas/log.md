@@ -86,6 +86,9 @@ Eso sería con un coeficiente de 1.
 Los dos están en logaritmo: el 0.6 se aplica al 10 %.
 :::
 :::pista
+Con logaritmo en los dos lados, el coeficiente dice qué porcentaje cambia $y$ cuando $x$ cambia 1 %.
+:::
+:::pista
 Aproximado, $0.6\cdot10$. Exacto, $1.1^{0.6}$.
 :::
 :::solución

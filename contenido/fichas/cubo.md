@@ -178,6 +178,9 @@ Al revés: es más probable ir al lado que está más cerca.
 Solo si las dos distancias fueran iguales.
 :::
 :::pista
+Para que el promedio no se mueva, es más probable ir al lado que está más cerca.
+:::
+:::pista
 Las distancias son $\lambda_1=\tfrac14$ y $\lambda_2=\tfrac1{12}$.
 :::
 :::solución
@@ -260,3 +263,10 @@ rbind(estimado = colSums((X / pik)[s > 0.5, ]), real = colSums(X))
 1. Por qué avanzar así no cambia las probabilidades.
 1. Por qué el total estimado se mantiene durante el vuelo.
 1. Cuándo hay que aterrizar y qué se pierde.
+:::modelo Por qué caminar así no cambia las probabilidades.
+En cada paso hay dos destinos posibles, uno a cada lado. La moneda no es pareja: el lado más cercano tiene más probabilidad, justo la necesaria para que el promedio de los dos destinos sea el punto de partida. Si una coordenada está en 1/4 y puede ir a 0 o a 1, va a 0 con 3/4 y a 1 con 1/4. En promedio sigue en 1/4.
+- Se sortea entre dos destinos.
+- El más cercano es más probable.
+- En promedio no se mueve, y eso vale en cada paso.
+falta | Decir que la moneda es de mitad y mitad.
+:::

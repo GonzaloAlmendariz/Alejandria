@@ -182,6 +182,9 @@ Eso sería si formaran un ángulo recto.
 Ese es el de la resta. En la suma, el doble producto se suma.
 :::
 :::pista
+Abre el cuadrado como en $(a+b)^2$. El producto punto ya lo tienes.
+:::
+:::pista
 $9+16+2\cdot6$.
 :::
 :::solución

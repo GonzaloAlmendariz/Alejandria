@@ -77,7 +77,7 @@ Quieres que un 10 % tenga un CV de 15 %, y tu efecto de diseño es 2. ¿Cuántas
 :::respuesta 800
 Correcto.
 :::
-:::si 400
+:::si 400 vecinos
 Eso es con muestra simple. Falta el efecto de diseño.
 :::
 :::si 1600

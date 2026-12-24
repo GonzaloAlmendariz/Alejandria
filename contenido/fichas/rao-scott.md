@@ -178,7 +178,7 @@ Comparas escuelas rurales y urbanas con la chi cuadrado común, y el divisor cor
 :::respuesta 32.7 0.6 %
 Correcto: una de cada tres.
 :::
-:::si 5
+:::si 5 vecinos
 Ese es el valor nominal. El corte de 1.96 equivale aquí a 0.98.
 :::
 :::si 20
@@ -290,3 +290,10 @@ svychisq(~turno + resp, d)    # F = 3.07, p = 0.118
 1. Qué se cancela al comparar mujeres y varones de la misma aula.
 1. Qué le pasa a la tasa de falsas alarmas si ignoras las aulas.
 1. Qué escribirías en tu informe, además de "chi cuadrado".
+:::modelo Qué se cancela al comparar mujeres y varones de la misma aula.
+Lo que tiene de particular cada aula. Si un aula es muy entusiasta, sube la respuesta de sus mujeres y también la de sus varones. Al restar los dos grupos, ese entusiasmo desaparece. Por turno no se cancela, porque cada aula está en un solo grupo.
+- El efecto del aula entra en los dos grupos.
+- Al restar se va.
+- La comparación puede ser más precisa que con personas sueltas.
+falta | Decir que el conglomerado siempre agranda el error. En esta comparación lo achica.
+:::

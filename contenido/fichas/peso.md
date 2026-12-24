@@ -202,7 +202,7 @@ Correcto: 50 en vez de 38.
 :::si 38
 Ese es el porcentaje correcto. Falta compararlo con el que sale sin peso.
 :::
-:::si 50
+:::si 50 sin-pesos
 Ese es el promedio sin peso.
 :::
 :::pista
@@ -284,3 +284,10 @@ svymean(~aprueba, d)
 1. Cuándo el promedio sin peso tiene sesgo y hacia dónde.
 1. Por qué los pesos de cada etapa se multiplican.
 1. Por qué pesos que suman un millón no dan un millón de encuestas.
+:::modelo Cuándo el promedio sin peso tiene sesgo y hacia dónde.
+Tiene sesgo cuando la probabilidad de salir está relacionada con lo que se mide. Si salen más quienes tienen valores altos, el promedio sale alto. Ejemplo: dos zonas de 800 000 y 200 000 personas, con 600 encuestas cada una, y 40 y 60 % de respuestas a favor. Sin peso sale 50 %. Con peso, 44 %.
+- No basta con que las probabilidades sean distintas.
+- Tienen que ir juntas con lo que se mide.
+- El sesgo va hacia el grupo que aparece de más.
+falta | Decir que ponderar siempre cambia el resultado. Si la probabilidad no va con la respuesta, los dos promedios apuntan al mismo valor.
+:::

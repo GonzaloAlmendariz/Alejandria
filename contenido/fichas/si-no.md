@@ -168,6 +168,9 @@ Correcto. La razón de proporciones es 1.5.
 Esa es la de proporciones, 60 entre 40.
 :::
 :::pista
+Los momios comparan los que dicen que sí con los que dicen que no, en cada grupo.
+:::
+:::pista
 $\dfrac{120/80}{80/120}$.
 :::
 :::solución

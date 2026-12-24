@@ -151,6 +151,9 @@ Correcto. Subir la constante y bajar todos los departamentos lo mismo no cambia 
 Eso es el rango.
 :::
 :::pista
+Suma las 25 columnas de departamentos. ¿A qué columna se parece?
+:::
+:::pista
 $26-25$.
 :::
 :::solución

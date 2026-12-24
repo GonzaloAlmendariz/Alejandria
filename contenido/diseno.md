@@ -49,7 +49,10 @@ Cuando una fórmula sale de un dibujo, el dibujo va primero. Aquí, la varianza:
 Van sobre amarillo, y son lo único grande que va sobre amarillo. Llevan dos o tres flechas que digan qué mirar, y una frase debajo que cambia con los controles. La flecha señala la forma, nunca pasa por encima de un número.
 
 - **Dos o tres casos con nombre** cuando la figura tiene mandos. Llevan los mandos a los valores que conviene mirar.
-- **"Reiniciar la figura"** está en todas las que se pueden cambiar, y siempre es el último botón.
+- **"Reiniciar la figura"** está en todas las que se pueden cambiar. Va en la última fila, junto a "Copiar la figura".
+- Si el dibujo y sus mandos no caben juntos en la pantalla, el último mando usado queda fijo abajo mientras se ve la figura.
+- "Copiar la figura" la lleva a un informe con fondo blanco, título, valores elegidos y la nota "Datos inventados". Lo que era blanco sobre amarillo recibe un contorno.
+- La letra de una figura no baja de 14 píxeles en la computadora, y con los mandos en sus extremos ningún rótulo queda fuera del dibujo.
 - **El mismo mando lleva el mismo nombre** en todas las figuras.
 - **Todo lo que la frase nombra se ve.** Si dos líneas coinciden, la frase lo dice.
 

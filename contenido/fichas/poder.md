@@ -179,7 +179,7 @@ $$\n{1}{36}\cdot\n{2}{2^2}=144$$
 ### Estudio con poder de 35 %
 Un estudio con poder de 35 % no encuentra un efecto significativo. ¿Qué puedes decir?
 :::opciones
-- Casi nada, porque aun si el efecto existe se pierde 65 de cada 100 veces :: Correcto. La falta de anuncio era lo esperable en los dos casos.
+- Casi nada, el poder es muy bajo :: Correcto. Aun si el efecto existe, se pierde 65 de cada 100 veces. La falta de anuncio era lo esperable en los dos casos.
 - Que el programa no funciona :: Con ese poder, no encontrarlo es lo más común también cuando funciona.
 - Que hay 35 % de probabilidad de que funcione :: El poder supone que el efecto existe. No dice qué tan probable es que exista.
 :::
@@ -194,7 +194,7 @@ De 500 ideas que se prueban, 50 son ciertas. Todos los estudios tienen poder de 
 :::respuesta 42.86 0.2 %
 Correcto: 22.5 de 52.5.
 :::
-:::si 5
+:::si 5 denominador
 Ese es el porcentaje de las ideas falsas que se anuncian. Aquí preguntan al revés: de lo anunciado, cuánto es falso.
 :::
 :::si 57.14

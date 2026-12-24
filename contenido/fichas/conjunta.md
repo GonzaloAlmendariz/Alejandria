@@ -77,11 +77,14 @@ Con correlación de 0.8 y desviaciones de 1, ¿cuál es la desviación de $y$ en
 :::respuesta 0.6
 Correcto.
 :::
-:::si 0.36
+:::si 0.36 sin-raiz
 Esa es la varianza.
 :::
 :::si 0.2
 Es $\sqrt{1-\rho^2}$, no $1-\rho$.
+:::
+:::pista
+Al conocer $x$ se descuenta una parte de la varianza. Esa parte es la correlación al cuadrado.
 :::
 :::pista
 $\sqrt{1-0.64}$.

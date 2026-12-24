@@ -156,16 +156,16 @@ $V(X)=9$, $V(Y)=4$ y $\operatorname{Cov}(X,Y)=3$. ¿Cuánto vale $V(X-Y)$?
 :::respuesta 7
 Correcto: 9 + 4 − 6.
 :::
-:::si 13
+:::si 13 resta
 Eso valdría si la covarianza fuera cero.
 :::
-:::si 5
+:::si 5 resta
 Las varianzas nunca se restan: b = −1 entra al cuadrado.
 :::
-:::si 19
+:::si 19 resta
 Esa es la de la suma. Con la resta, el término del medio cambia de signo.
 :::
-:::si 10
+:::si 10 resta
 La covarianza entra dos veces.
 :::
 :::pista
@@ -192,7 +192,7 @@ Se divide entre las dos desviaciones estándar.
 :::solución
 $3/(3\cdot2)=0.5$.
 :::
-### Covarianza cero con dependencia
+### Una variable y su cuadrado
 $X$ vale −1, 0 o 1 con la misma probabilidad, y $Y=X^2$. ¿Qué es cierto?
 :::opciones
 - La covarianza es cero, aunque Y depende por completo de X :: Correcto. La covarianza solo ve la parte recta de una relación.
@@ -210,10 +210,10 @@ Diez vecinos de una manzana tienen todos varianza $\sigma^2=4$, y cada pareja ti
 :::respuesta 0.76
 Correcto. Parecerse un poco casi duplica la varianza.
 :::
-:::si 0.4
+:::si 0.4 vecinos
 Eso sería si no se parecieran en nada: σ²/n.
 :::
-:::si 0.58
+:::si 0.58 resta
 Contaste cada pareja una vez. Son 10 × 9 = 90 covarianzas.
 :::
 :::pista
@@ -260,3 +260,10 @@ var(x - y)   # 1.333333
 1. Por qué restar dos cosas que van juntas da algo que varía poco.
 1. Por qué la correlación no puede pasar de 1.
 1. Un ejemplo con covarianza cero y dependencia total.
+:::modelo Por qué restar dos cosas que van juntas da algo que varía poco.
+Si las dos suben y bajan a la vez, la resta elimina lo que tienen en común. En la fórmula, la covarianza entra dos veces y restando: con varianzas 9 y 4 y covarianza 3, la resta tiene varianza $9 + 4 - 6 = 7$. Sin covarianza tendría 13.
+- Lo común se cancela.
+- Las dos varianzas se suman.
+- La covarianza entra dos veces y con signo menos.
+falta | Restar las varianzas.
+:::

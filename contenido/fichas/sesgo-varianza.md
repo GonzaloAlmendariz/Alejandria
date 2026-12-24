@@ -171,6 +171,9 @@ Esa es la A.
 Sumaste sin elevar al cuadrado.
 :::
 :::pista
+Calcula el ECM de cada una: el sesgo al cuadrado más la varianza.
+:::
+:::pista
 $\sqrt{1+9}$ y $\sqrt{4+4}$.
 :::
 :::solución
@@ -185,8 +188,11 @@ Un estimador tiene error estándar de 2 y sesgo de 4. ¿Qué porcentaje del ECM 
 :::respuesta 80 %
 Correcto: 16 de 20.
 :::
-:::si 66.7
+:::si 66.7 raiz-del-tamano
 Falta elevar al cuadrado antes de comparar. Son 16 contra 4.
+:::
+:::pista
+Los porcentajes se calculan sobre cantidades al cuadrado.
 :::
 :::pista
 $\dfrac{16}{16+4}$.
@@ -211,7 +217,7 @@ $\sqrt{0+9}=3$. Hoy es 5.
 ### Diez resultados casi iguales
 Repites una encuesta diez veces con el mismo cuestionario. Los diez resultados son casi idénticos. ¿Qué puedes decir?
 :::opciones
-- Que la varianza es chica, y nada sobre el sesgo :: Correcto. Una regla mal graduada también da siempre lo mismo.
+- Que la varianza es chica :: Correcto. No dice nada sobre el sesgo. Una regla mal graduada también da siempre lo mismo.
 - Que el sesgo es chico :: Para verlo hace falta un dato externo, como un registro.
 - Que el error total es chico :: Falta la mitad de la cuenta.
 :::

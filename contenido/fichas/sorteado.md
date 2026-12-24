@@ -57,7 +57,7 @@ $$\frac{\n{1}{0\cdot2}+\n{2}{1\cdot4}+1\cdot6+0\cdot8}{\n{3}{2}}=5$$
 3 abajo | visitaste dos casas
 :::
 :::
-### Sorteo de filas completas
+### Dos filas de un aula
 Un aula tiene 20 filas de 5 alumnos. Sorteas dos filas y entrevistas a los 10. ¿Es una muestra aleatoria simple de 10 alumnos?
 :::opciones
 - No, porque la mayoría de los grupos de 10 no puede salir :: Correcto. Solo pueden salir grupos formados por dos filas completas.
