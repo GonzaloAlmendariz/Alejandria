@@ -83,6 +83,19 @@ $$\frac{50\cdot10+50\cdot14+\n{1}{200\cdot6}}{\n{2}{50+50+200}}=\frac{2400}{300}
 2 abajo | todos los hogares representados
 :::
 :::
+### Personas representadas
+En una muestra, Ana tenía una probabilidad de 1/50 de ser elegida y Luis, de 1/200. ¿Quién representa a más personas?
+:::opciones
+- Luis :: Correcto. Su peso es 200, cuatro veces el de Ana.
+- Ana :: Tenía más probabilidad de ser elegida. Por eso en la muestra hay más personas como Ana y cada una pesa menos.
+- Los dos por igual :: Solo ocurriría con la misma probabilidad de ser elegidos.
+:::
+:::pista
+El peso es el inverso de la probabilidad.
+:::
+:::solución
+$w=1/\pi$: el peso de Ana es 50 y el de Luis, 200.
+:::
 
 ## Cuándo no vale
 - **Un peso no corrige una probabilidad cero.** Si un grupo no podía salir, nadie lo representa.

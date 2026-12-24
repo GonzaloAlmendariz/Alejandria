@@ -74,6 +74,19 @@ Tu estudio se diseñó para medir el efecto de un taller sorteado sobre la nota.
 :::solución
 La primera.
 :::
+### Coeficiente de un control
+Se estudia el efecto de los años de estudio en el ingreso y se controla la educación de los padres. El coeficiente de esa educación es 40 soles. ¿Qué mide?
+:::opciones
+- La parte de su relación con el ingreso que no pasa por los estudios del hijo :: Correcto. Al fijar los estudios del hijo, ese camino queda fuera del coeficiente.
+- El efecto total de la educación de los padres :: Falta la parte que pasa por los estudios del hijo, que quedaron fijos.
+- El error que tendría el estudio sin ese control :: El error depende además de cuánto se relacionan los estudios con la educación de los padres.
+:::
+:::pista
+Los estudios del hijo están en el modelo. ¿Qué queda fijo al comparar?
+:::
+:::solución
+El modelo se eligió para interpretar los años de estudio. La educación de los padres influye también a través de ellos, y ese camino queda fijo.
+:::
 
 ## Cuándo no vale
 - **Si solo quieres describir o predecir,** puedes mostrar todos. Di "se asocia con", y para todos igual.

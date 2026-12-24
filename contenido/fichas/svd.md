@@ -105,6 +105,19 @@ $$\frac{\n{1}{6^2}}{\n{2}{6^2+3^2+2^2}}=\frac{36}{49}=73.5\,\%$$
 2 abajo | las tres capas
 :::
 :::
+### Un valor singular igual a cero
+Una tabla de 50 filas y 3 columnas tiene valores singulares 6, 3 y 0. ¿Qué indica el cero?
+:::opciones
+- Que una columna depende de las otras :: Correcto. Con dos capas se reconstruye la tabla completa.
+- Que una columna está llena de ceros :: Puede no haber ninguna. Basta con que una columna sea combinación de las demás.
+- Que la primera capa conserva dos tercios de la tabla :: El cero no indica eso. Además, la proporción se calcula con los cuadrados: 80 %.
+:::
+:::pista
+¿Cuántas capas hacen falta para reconstruir la tabla?
+:::
+:::solución
+El rango es 2, el número de valores singulares distintos de cero. La primera capa conserva $36/(36+9)=0.80$.
+:::
 
 ## Cuándo no vale
 - **Sin centrar, la primera capa es casi el promedio.** Para componentes, centra antes.

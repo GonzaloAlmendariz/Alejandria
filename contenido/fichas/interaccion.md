@@ -98,6 +98,19 @@ $$800\cdot\n{1}{4}\cdot\n{2}{4}=12\,800$$
 2 abajo | por ser de la mitad del tamaño
 :::
 :::
+### Coeficiente con interacción
+Un modelo del ingreso incluye años de estudio, edad y su producto. El coeficiente de los años de estudio es 50 soles y el del producto, 2 soles. ¿Qué mide el 50?
+:::opciones
+- El efecto de un año de estudio a los 0 años de edad :: Correcto. Es el valor de $50+2\cdot\text{edad}$ cuando la edad es cero, una edad sin personas que trabajen.
+- El efecto promedio de un año de estudio :: Para el promedio falta sumar 2 soles por la edad media.
+- El efecto de un año de estudio a cualquier edad :: Con el producto en el modelo, el efecto cambia con la edad.
+:::
+:::pista
+El efecto de un año de estudio es $50+2\cdot\text{edad}$.
+:::
+:::solución
+A los 40 años el efecto es $50+2\cdot40=130$ soles. Si se resta 40 a la edad antes de estimar, el coeficiente pasa a ser 130.
+:::
 
 ## Cuándo no vale
 - **Deja siempre $x$ y $z$ sueltas** en el modelo, además del producto.

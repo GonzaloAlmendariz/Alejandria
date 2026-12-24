@@ -1,13 +1,18 @@
 import { azar } from "../comun/numeros";
 import { BANCO, type Plantilla } from "./banco.mjs";
+import { PARA_REPASO } from "./repaso.mjs";
 
-export type Variante = { plantilla: Plantilla; semilla: number; p: any; c: any; enunciado: string; valor?: number; tol: number };
-export const plantilla = (id: string) => BANCO.find((b) => b.id === id);
+export type Variante = { plantilla: Alguna; semilla: number; p: any; c: any; enunciado: string; valor?: number; tol: number };
+type Alguna = Omit<Plantilla, "nivel">;
+/** Un ejercicio del banco, o un problema de ficha que en el Repaso cambia de números. */
+export const plantilla = (id: string): Alguna | undefined => BANCO.find((b) => b.id === id) ?? PARA_REPASO.find((b) => b.id === id);
+/** ¿Ese problema de ficha tiene versiones con otros números? */
+export const conNumeros = (id: string) => PARA_REPASO.some((b) => b.id === id);
 
 const todas = (P: Record<string, any[]>): any[] => Object.entries(P).reduce<any[]>((L, [k, v]) => L.flatMap((o) => v.map((x) => ({ ...o, [k]: x }))), [{}]);
 
 /** Una variante sirve si ningún error conocido se confunde con la respuesta. */
-function sirve(e: Plantilla, p: any) {
+function sirve(e: Alguna, p: any) {
   if (e.valido && !e.valido(p)) return false;
   const c = e.calcula(p), v = e.respuesta?.(c);
   if (v === undefined) return true;
