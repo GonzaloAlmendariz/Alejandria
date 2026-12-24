@@ -12,18 +12,18 @@
 .port .rotulo{margin-bottom:6px}
 .port small,.guias small{display:block}
 /* El estudio, el repaso y las consultas: un filete arriba y el contenido debajo. */
-.sigue,.renglon,.fin{border-top:var(--filete) solid var(--tinta);padding-top:20px;width:100%;max-width:560px}
+.sigue,.port-renglon,.fin{border-top:var(--filete) solid var(--tinta);padding-top:20px;width:100%;max-width:560px}
 .sigue{display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;align-items:start}
 .sigue p{margin:4px 0 12px}
-.renglon{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.sigue+.renglon,.renglon+.renglon,.fin+.renglon{border-top:1px solid var(--linea);padding-top:16px}
-.renglon h3{font-size:24px;line-height:30px;margin-bottom:2px}.renglon .b{flex:none}
+.port-renglon{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sigue+.port-renglon,.port-renglon+.port-renglon,.fin+.port-renglon{border-top:1px solid var(--linea);padding-top:16px}
+.port-renglon h3{font-size:24px;line-height:30px;margin-bottom:2px}.port-renglon .b{flex:none}
 .consultas{margin-top:16px}
 .pares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
-.pares a,.aparte{display:flex;align-items:center;min-height:48px;padding:8px 0;border-top:1px solid var(--linea);font:400 18px/24px var(--lectura);color:inherit;text-decoration:none}
-.aparte{display:block;margin-top:20px}
-.pares a:hover,.aparte:hover{background:var(--papel-2)}
-.corta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.pares a,.port-aparte{display:flex;align-items:center;min-height:48px;padding:8px 0;border-top:1px solid var(--linea);font:400 18px/24px var(--lectura);color:inherit;text-decoration:none}
+.port-aparte{display:block;margin-top:20px}
+.pares a:hover,.port-aparte:hover{background:var(--papel-2)}
+.port-corta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 @media (max-width:760px){.port{grid-template-columns:minmax(0,1fr)}.sigue{grid-template-columns:96px minmax(0,1fr)}.pares{column-gap:20px}.pares a{font-size:17px;line-height:22px}.rot{width:36%}.rot b{font-size:17px;line-height:20px}}
 .bote{animation:bote var(--m-figura) var(--curva-entra)}@keyframes bote{0%{transform:translateX(-46px)}100%{transform:none}}
 .partes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px;margin-top:32px}

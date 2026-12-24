@@ -54,7 +54,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
         : <>{antes && elRepaso}{elEstudio()}{!antes && elRepaso}</>}
     </div>
       <div className="cartel"><div className="marco"><Faro encendido={encendido} />{([["9.5%", "La luz", "Laboratorio"], ["23.5%", "El cilindro", "Evaluación de impacto"], ["37.5%", "El octágono", "Encuestas"], ["54%", "El cuadrado", "Estadística"], ["75%", "La roca", "Matemática"]] as const).map(([y, a, b]) => <p key={a} className="rot" style={{ top: y }}><b>{a}</b>{b}</p>)}</div></div></div>
-    <Filas titulo="Dudas anotadas" todas="dudas" l={dudas.map((e) => e.tipo === "nota" && <a key={e.id} href={`#/ficha/${e.ficha}`}><span><span className="corta">{e.texto}</span><small className="menor">{porId.get(e.ficha)!.titulo}</small></span></a>)} n={4} />
+    <Filas titulo="Dudas anotadas" todas="dudas" l={dudas.map((e) => e.tipo === "nota" && <a key={e.id} href={`#/ficha/${e.ficha}`}><span><span className="port-corta">{e.texto}</span><small className="menor">{porId.get(e.ficha)!.titulo}</small></span></a>)} n={4} />
     {guias.length > 0 && <Filas titulo="Guías de trabajo" l={guias.map((g) => <a key={g.id} href={`#/guia/${g.id}`}>{g.titulo}</a>)} />}
     <Filas titulo="Fichas guardadas" todas="fichas" l={[...guardo].reverse().map((x) => <a key={x} href={`#/ficha/${x}`}><span>{porId.get(x)!.titulo}<small className="menor">Capítulo {porId.get(x)!.cap}</small></span></a>)} n={8} />
     <div className="banda" id="temario"><div className="ancho"><h2>Temario</h2><p className="leer" style={{ marginTop: 12 }}>Veinte capítulos en cuatro partes. Ninguno necesita contenidos de un capítulo posterior. Los tres últimos son opcionales.</p>
@@ -82,7 +82,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
       {va && hoy - dia(va.ultimo) > 7 && <Html html={f.respuesta} como="p" />}
       <p className="menor">Capítulo {f.cap}{lugar}{suyas > 0 && `. Dudas anotadas: ${suyas}`}</p>
       <Boton principal={!antes} onClick={() => ve(`/ficha/${f.id}${va?.paso ? "/estudiar" : ""}`)}>{va ? "Continuar" : "Abrir la ficha"}</Boton>
-      {m.aparte && <a className="aparte" href={`#/ficha/${m.aparte.f.id}`}>{m.aparte.f.titulo}<small className="menor">{m.aparte.dice}</small></a>}</div></div>;
+      {m.aparte && <a className="port-aparte" href={`#/ficha/${m.aparte.f.id}`}>{m.aparte.f.titulo}<small className="menor">{m.aparte.dice}</small></a>}</div></div>;
   }
 }
 
@@ -93,7 +93,7 @@ function Consulta({ id }: { id: string }) {
   return g ? <a href={`#/guia/${g.id}`}><span>{g.titulo}<small className="menor">Guía de trabajo</small></span></a> : porId.has(id) ? <a href={`#/ficha/${id}`}>{porId.get(id)!.titulo}</a> : null;
 }
 
-const Renglon = ({ rotulo, boton, children }: { rotulo: string; boton?: ReactNode; children: ReactNode }) => <section className="renglon"><div><h2 className="rotulo">{rotulo}</h2>{children}</div>{boton}</section>;
+const Renglon = ({ rotulo, boton, children }: { rotulo: string; boton?: ReactNode; children: ReactNode }) => <section className="port-renglon"><div><h2 className="rotulo">{rotulo}</h2>{children}</div>{boton}</section>;
 
 /** Una sección de enlaces en columnas. Con `n`, se ven los primeros y un botón muestra el resto. Si sobra una sola fila, se ven todos. */
 function Filas({ titulo, l, n = Infinity, todas }: { titulo: string; l: ReactNode[]; n?: number; todas?: string }) {
