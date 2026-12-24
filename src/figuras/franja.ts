@@ -31,8 +31,11 @@ export function franja(raiz: HTMLElement) {
   raiz.addEventListener("pointerdown", usa);
   raiz.addEventListener("keydown", usa);
   mide();
-  // Con las letras puestas, el texto puede ocupar otro alto.
-  let fuera = false;
-  if (document.fonts.status !== "loaded") void document.fonts.ready.then(() => { if (!fuera) mide(); });
-  return { mide, quita() { fuera = true; mira?.disconnect(); raiz.removeEventListener("click", rehecho); raiz.removeEventListener("pointerdown", usa); raiz.removeEventListener("keydown", usa); delete raiz.dataset.franja; } };
+  // Al llegar las letras, el texto puede ocupar otro alto. Desde que alguien toca la figura ya no se vuelve a medir sola, para que nada se mueva bajo el dedo.
+  const alto0 = new ResizeObserver(() => mide());
+  alto0.observe(raiz);
+  const tocada = () => alto0.disconnect();
+  raiz.addEventListener("pointerdown", tocada, { once: true });
+  raiz.addEventListener("keydown", tocada, { once: true });
+  return { mide, quita() { alto0.disconnect(); mira?.disconnect(); raiz.removeEventListener("click", rehecho); raiz.removeEventListener("pointerdown", usa); raiz.removeEventListener("keydown", usa); delete raiz.dataset.franja; } };
 }
