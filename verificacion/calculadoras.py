@@ -116,6 +116,23 @@ def _(n, b, r):
     return [v, math.sqrt(v), n / v, 100 * Z * math.sqrt(0.25 * v / n)]
 
 
+@caso("cuantos-manzana", T=60000, M=150, E=25, r=0.05)
+@caso("cuantos-manzana", T=2400, M=60, E=15, r=0.1)
+def _(T, M, E, r):
+    def margen(b):
+        m = int(T // (M + b * E))
+        rho = sum(1 if i == j else r for i in range(b) for j in range(b)) / b
+        return 196 * math.sqrt(0.25 * rho / (m * b)) if m > 1 else math.inf
+    mejor = min(range(1, 201), key=lambda b: round(margen(b), 6))
+    de = hasta = mejor
+    while de > 1 and margen(de - 1) <= 1.05 * margen(mejor):
+        de -= 1
+    while margen(hasta + 1) <= 1.05 * margen(mejor):
+        hasta += 1
+    m = T // (M + mejor * E)
+    return [m, mejor, m * mejor, margen(mejor), math.sqrt(M / E * (1 - r) / r), de, hasta]
+
+
 @caso("dos-etapas", c=12, m=50, t=3000, r=44, b=9)
 def _(c, m, t, r, b):
     g = c * m / t

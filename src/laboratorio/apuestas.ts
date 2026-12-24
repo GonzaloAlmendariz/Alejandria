@@ -9,8 +9,12 @@ export function sinResultado(id: string, eventos: Evento[]) {
   const u = eventos.filter((e): e is Extract<Evento, { tipo: "apuesta" }> => e.tipo === "apuesta" && e.dinamica === id).reduce<Extract<Evento, { tipo: "apuesta" }> | null>((a, b) => (a && a.t > b.t ? a : b), null);
   return u && !eventos.some((e) => e.tipo === "dinamica" && e.dinamica === id && e.semilla === u.semilla) ? u : null;
 }
-/** Los estudios de la multa no coinciden y nadie conoce el valor real: esa apuesta no se califica. */
-export const seCalifica = (id: string) => id !== "multa";
+/** Donde nadie conoce el valor real la apuesta no se califica: con qué se compara y qué se dice. */
+export const SIN_CALIFICAR: Record<string, { con: string; dice: (a: number) => string }> = {
+  multa: { con: "Tercer estudio", dice: (a) => frenteAlTercero(a) },
+  "sin-programa": { con: "Doble resta", dice: () => "Ninguno de los dos puntos se puede observar." },
+};
+export const seCalifica = (id: string) => !(id in SIN_CALIFICAR);
 /** Dónde queda la apuesta frente al intervalo del tercer estudio. */
 export const frenteAlTercero = (a: number) => (a >= 0.1 && a <= 2.1 ? "La apuesta está dentro del intervalo del tercer estudio, que va de 0.1 a 2.1." : `La apuesta está por ${a < 0.1 ? "debajo" : "encima"} del intervalo del tercer estudio, que va de 0.1 a 2.1.`);
 /** Cerca es quedar a menos de una cuarta parte del valor, con el mismo signo. En los porcentajes altos eso sería demasiado: ahí es a 5 puntos o menos. */
@@ -19,12 +23,12 @@ export const claveGemelo = (id: string) => `laboratorio-${id}`;
 /** La primera apuesta de cada pregunta. Al repetirla con los mismos datos la respuesta ya se conoce, así que no suma. */
 export const primeras = (l: Apuesta[]) => {
   const v = new Set<string>();
-  return l.filter((e) => { const k = ["sube-baja", "inventa"].includes(e.dinamica) ? e.dinamica : `${e.dinamica} ${e.decision}`; return !v.has(k) && v.add(k); }); // en esas dos, la decisión es lo que se respondió
+  return l.filter((e) => { const k = ["sube-baja", "inventa", "ojo"].includes(e.dinamica) ? e.dinamica : `${e.dinamica} ${e.decision}`; return !v.has(k) && v.add(k); }); // en esas, la decisión es lo que se respondió
 };
-/** Las que se marcaron con mucha seguridad y quedaron lejos, hasta que otra con otros datos queda cerca. Primero la más reciente. */
-export const porRevisar = (l: Apuesta[]) => {
+/** Las que se marcaron con mucha seguridad y quedaron lejos, hasta que otra queda cerca: con otros datos, si la dinámica los tiene. Primero la más reciente. */
+export const porRevisar = (l: Apuesta[], conOtros: (id: string) => boolean) => {
   const p = primeras(l).filter((e) => seCalifica(e.dinamica));
-  return p.filter((u) => u.seguridad === "seguro" && !u.cerca && !p.some((e) => e.dinamica === u.dinamica && e.t > u.t && e.cerca)).filter((u, i, t) => t.findLastIndex((x) => x.dinamica === u.dinamica) === i).reverse().slice(0, 3);
+  return p.filter((u) => u.seguridad === "seguro" && !u.cerca && !(conOtros(u.dinamica) ? p : l).some((e) => e.dinamica === u.dinamica && e.t > u.t && e.cerca)).filter((u, i, t) => t.findLastIndex((x) => x.dinamica === u.dinamica) === i).reverse().slice(0, 3);
 };
 /** Por dinámica, la primera apuesta y la última hecha con otros datos. Cada una, como cuántas veces el resultado: nada si el signo es el contrario. */
 export const historial = (l: Apuesta[]) => {

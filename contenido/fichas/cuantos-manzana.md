@@ -11,6 +11,7 @@ formula: |
   3 abajo | grande si los vecinos se parecen poco
   lee | si llegar es caro, haz más entrevistas por manzana, y si los vecinos se parecen, menos.
 figura: cuantos-manzana
+calculadora: cuantos-manzana
 confunde:
   - [deff, "**\"Como es barato entrevistar a un vecino más, conviene hacer muchas por manzana.\"** Es falso a partir de cierto número, porque los vecinos se parecen y cada uno agrega menos. El efecto de diseño dice cuánto pierdes con un $b$ dado. Aquí se elige el $b$ según el costo."]
 ---

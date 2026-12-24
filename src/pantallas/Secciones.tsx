@@ -7,6 +7,7 @@ import { esRecorrido, Figura } from "../figuras";
 import type { Ficha as F, Lado, Parte, Seccion } from "../tipos";
 import { Completa } from "./Completa";
 import { ConVariantes, UnProblema } from "./Problemas";
+import { Pasos } from "./Significado";
 
 export const nombre = (id: string) => porId.get(id)?.titulo ?? id;
 
@@ -59,8 +60,8 @@ export function UnaSeccion({ s, f }: { s: Seccion; f: F }) {
     return <section id={id} className="prob"><div className="banda"><div className="ancho"><h2>Problemas</h2><Html html={s.html} /><ol className="pro">{s.problemas!.map((p, i) => <UnProblema key={i} p={p} n={i + 1} ficha={f.id} clave={`${f.id}-p${i + 1}`} />)}{varia.map((e, i) => <ConVariantes key={e} id={e} ficha={f.id} n={base + i + 1} />)}</ol></div></div></section>;
   }
   return <section id={id} className="banda"><div className="ancho"><h2>{s.titulo}</h2>
-    {s.tipo === "notacion" ? <><div style={{ marginTop: 16 }}><Html html={s.html} /></div><Notacion s={s} /></>
+    {s.tipo === "notacion" ? <><div style={{ marginTop: 16 }}><Html html={s.html} /></div><Notacion s={s} /><p className="menor" style={{ marginTop: 16 }}>Al tocar un símbolo en cualquier fórmula se ve su significado.</p></>
       : s.lados?.length ? <Libre s={s} /> : <div style={{ marginTop: 16 }}><Html html={s.html} /></div>}
-    {s.partes?.map((p, i) => <Paso key={i} p={p} />)}
+    {s.partes?.map((p, i) => <Paso key={i} p={p} />)}{s.tipo === "demostracion" && (s.partes?.length ?? 0) > 1 && <Pasos titulos={s.partes!.map((p) => p.titulo)} />}
     {s.completa && <Completa key={f.id} c={s.completa} ficha={f.id} />}</div></section>;
 }
