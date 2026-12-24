@@ -76,7 +76,7 @@ it("los significados son de dos a cuatro, de fichas que existen, y se piden por 
   const s = creaSentidos(SENTIDOS as Sentidos[]); expect(s("Media")).toHaveLength(4); expect(s("beta")).toEqual(s("β")); expect(s("media ponderada")).toEqual([]);
 });
 it("la guía sale con una tarea y no con el nombre de una ficha", () => {
-  const guia = creaBuscaGuia(guias), arriba = (q: string) => (completo(q).comienza ? undefined : guia(q)?.id);
+  const guia = creaBuscaGuia(guias), arriba = (q: string) => { const g = guia(q)?.id; return g && !completo(q).comienza ? g : undefined; };
   expect(arriba("cuantos alumnos entrevisto por aula")).toBe("alumnos-aula"); expect(arriba("que metodo de evaluacion uso")).toBe("funciono");
   for (const f of resumidas) for (let i = 2; i <= f.titulo.length; i += 1) expect(arriba(f.titulo.slice(0, i)), f.titulo.slice(0, i)).toBeUndefined();
 });
