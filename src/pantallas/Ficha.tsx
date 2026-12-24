@@ -3,6 +3,7 @@ import { anota, avanceActual, useAvance } from "../avance/almacen";
 import { abiertas, CAPITULOS, dinamicas, fichas, historias, parteDe, porId, traeFicha } from "../catalogo";
 import { guardadas } from "../avance/eventos";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
+import { FichaSiguiente } from "../comun/FichaSiguiente";
 import { abreBuscador, baja, Boton, Copiable, Html, ve } from "../comun/piezas";
 import { useBorrador, usePorPartes, useRecuerdo } from "../comun/ritmo";
 import { esRecorrido, Figura } from "../figuras";
@@ -123,6 +124,7 @@ export function Ficha({ id }: { id: string }) {
     <nav className="salta" aria-label="Partes de la ficha"><div className="fila">{f.secciones.filter((x) => ATAJOS[x.tipo]).map((x) => <Boton key={x.tipo} className="chico" onClick={() => baja(`s-${x.tipo}`)}>{ATAJOS[x.tipo]}</Boton>)}<Boton className="chico" onClick={() => baja("s-uso")}>Uso</Boton></div></nav>
     {teoria.map((x, i) => <UnaSeccion key={i} s={x} f={f} />)}
     {s("problemas") && <UnaSeccion s={s("problemas")!} f={f} />}
+    {veces > 0 && <Siguiente key={id} id={id} />}
     <div className="banda" id="s-uso"><div className="ancho cuatro">
       {s("novale") && <Bloque s={s("novale")!} />}
       {f.confunde.length > 0 && <section><h2>Conceptos parecidos</h2><div className="liga">{f.confunde.map((x) => <div key={x.con}><Html html={x.dice} /><Boton style={{ marginTop: 8 }} onClick={() => ve(`/ficha/${x.con}`)}>{nombre(x.con)}</Boton></div>)}</div></section>}
@@ -137,6 +139,9 @@ export function Ficha({ id }: { id: string }) {
     </div></div>
   </article>;
 }
+
+/** Al terminar los problemas, qué ficha conviene después. No aparece al consultar una ficha sin respuestas. */
+const Siguiente = ({ id }: { id: string }) => <FichaSiguiente desde={id} envuelve={(x) => <section className="banda" id="s-siguiente"><div className="ancho"><h2>Ficha siguiente</h2>{x}</div></section>} />;
 
 const Vecinas = ({ rotulo, ids }: { rotulo: string; ids: string[] }) => (ids.length ? <div><p className="rotulo" style={{ marginBottom: 8 }}>{rotulo}</p>{ids.slice(0, 3).map((x) => <a key={x} href={`#/ficha/${x}`}>{nombre(x)}</a>)}</div> : null);
 
@@ -164,6 +169,7 @@ function Estudiar({ f, modos, migas }: { f: F; modos: React.ReactNode; migas: Re
     </div></div>
     {p.t === "Figura" && <div className="escena"><div className="banda"><div className="ancho"><Figura nombre={f.figura!} cap={f.cap} /></div></div></div>}
     {p.s.map((s, k) => <UnaSeccion key={k} s={s} f={f} />)}
+    {i === pasos.length - 1 && <Siguiente id={f.id} />}
     <div className="banda" style={{ paddingTop: 16 }}><div className="ancho fila">{i > 0 && <Boton onClick={() => pasa(i - 1)}>Paso anterior</Boton>}{i < pasos.length - 1 && <Boton principal disabled={p.t === "Apuesta" && voto < 0} onClick={() => pasa(i + 1)}>{p.t === "Apuesta" && voto < 0 ? "Elige una respuesta para seguir" : `Seguir: ${pasos[i + 1].t}`}</Boton>}</div></div>
   </article>;
 }

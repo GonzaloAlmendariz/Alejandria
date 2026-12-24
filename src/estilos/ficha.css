@@ -120,3 +120,9 @@
 .lado{padding:16px 12px}/* 256 px libres: dos notas con flecha, una junto a otra */
 .nota{grid-template-columns:minmax(96px,max-content) minmax(0,1fr) 192px}
 }
+/* Ficha siguiente (src/comun/FichaSiguiente.tsx). */
+.siguiente h3{margin:4px 0 8px}.siguiente .leer{max-width:680px}.siguiente>.fila{margin-top:16px}
+.siguiente details{margin-top:16px}.siguiente summary{font:var(--t-control);min-height:44px;display:flex;align-items:center;gap:8px;width:fit-content;cursor:pointer}
+.siguiente summary::before{content:"";width:7px;height:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.siguiente details[open] summary::before{transform:rotate(90deg)}.siguiente summary::-webkit-details-marker{display:none}
+.siguiente li{font:var(--t-nota);margin-top:4px}
+@media print{#s-siguiente{display:none}}

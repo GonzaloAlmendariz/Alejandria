@@ -50,7 +50,7 @@ export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): 
     return !gemelo || leida;
   });
   const r = suyos.filter((e) => e.tipo === "respuesta");
-  if (!r.length) return { estado: suyos.length ? "vista" : "sin ver", escalon: 0, debe: null, ultimo: null };
+  if (!r.length) { const t = conocidas(eventos).get(ficha); return { estado: suyos.length ? "vista" : "sin ver", escalon: 0, debe: t === undefined ? null : dia(t) + PLAZO_CONOCIDA, ultimo: null }; }
   let escalon = 0, recaida = false, ultimo: number | null = null, desde = 0, lejos = false;
   const dias = new Set<number>(), clases = new Set<Clase>();
   for (const e of r) {
@@ -98,3 +98,12 @@ export function guardadas(eventos: Evento[]) {
 
 /** La ficha asignada a cada búsqueda sin resultado. Vale la última elección. */
 export const asignadas = (eventos: Evento[]) => new Map(eventos.flatMap((e) => (e.tipo === "ajuste" && e.clave.startsWith("alias:") ? [[e.clave.slice(6), e.valor] as const] : [])));
+
+/** Días hasta la pregunta que comprueba una ficha marcada como conocida. */
+export const PLAZO_CONOCIDA = 7;
+/** Fichas marcadas con "Ya la conozco" y cuándo. Vale la última marca; una vacía la deshace. En cuanto hay una respuesta, manda la respuesta. */
+export function conocidas(eventos: Evento[]) {
+  const m = new Map<string, number>();
+  for (const e of eventos) if (e.tipo === "ajuste" && e.clave.startsWith("conocida:")) { const k = e.clave.slice(9); if (e.valor) m.set(k, e.t); else m.delete(k); }
+  return m;
+}

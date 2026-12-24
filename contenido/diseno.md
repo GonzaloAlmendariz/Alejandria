@@ -72,6 +72,7 @@ Toda sugerencia tiene cuatro partes: qué propone, el motivo, un botón para ace
 - **Una por pantalla,** y nunca mientras se escribe una respuesta.
 - **Si se rechaza,** no vuelve ese día.
 - **Deshacer** queda a la vista hasta la siguiente acción.
+- **Ficha siguiente:** la ficha, la Portada y el capítulo usan la misma regla, `src/avance/siguiente.ts`. Es una parte fija de la página, con su motivo aparte.
 
 ## Palabras
 El lector es una persona inteligente que no ha estudiado el tema. Las frases son cortas y hablan de soles, casas y personas.
