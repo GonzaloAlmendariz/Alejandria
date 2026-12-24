@@ -35,7 +35,9 @@ function Papel({ clave }: { clave: string }) {
     // En el iPad, sin esto Safari toma el trazo del lápiz para convertirlo en texto o mover la página.
     const quieta = (e: TouchEvent) => { if (actual.current) e.preventDefault(); }, mide = new ResizeObserver(dibuja);
     k.addEventListener("touchmove", quieta, { passive: false }); mide.observe(k); noche.addEventListener("change", dibuja);
-    return () => { k.removeEventListener("touchmove", quieta); mide.disconnect(); noche.removeEventListener("change", dibuja); };
+    // El tema elegido en Ajustes se aplica después de este aviso.
+    const tema = () => requestAnimationFrame(dibuja); addEventListener("tema", tema);
+    return () => { k.removeEventListener("touchmove", quieta); mide.disconnect(); noche.removeEventListener("change", dibuja); removeEventListener("tema", tema); };
   }, []);
 
   const punto = (e: { clientX: number; clientY: number; pressure: number }): Trazo[number] => { const r = ref.current!.getBoundingClientRect(); return [e.clientX - r.left - 1, e.clientY - r.top - 1, e.pressure || 0.4]; };

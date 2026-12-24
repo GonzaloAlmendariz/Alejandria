@@ -6,6 +6,7 @@ import { notasEnTexto, tablaDeRespuestas } from "../avance/salidas";
 import { llano } from "../buscador/buscar";
 import { sinResultado } from "../buscador/filas";
 import { edicionLohr, fichas, porId } from "../catalogo";
+import { conAtajos, ponAtajos } from "../comun/Atajos";
 import { elige, guardada, LETRAS } from "../comun/letra";
 import { Boton, ve } from "../comun/piezas";
 import { EnLaMac, Renglon, saca, sacaCopia, SinInternet, useIpad } from "./Ipad";
@@ -51,9 +52,10 @@ function Avance({ visto }: { visto?: number }) {
 
 function Apariencia() {
   const [tema, pon] = useState(() => { try { return localStorage.getItem("alejandria-tema") ?? "sistema"; } catch { return "sistema"; } });
-  const [tamano, ponTamano] = useState(guardada);
+  const [tamano, ponTamano] = useState(guardada), [atajos, ponLosAtajos] = useState(conAtajos);
   const cambia = (t: string) => { pon(t); try { localStorage.setItem("alejandria-tema", t); } catch { document.documentElement.dataset.theme = t; } window.dispatchEvent(new Event("tema")); };
   return <section><h2>Apariencia</h2><div className="renglon"><p id="r-tema">Tema</p><div className="fila" role="group" aria-labelledby="r-tema">{([["sistema", "Automático"], ["light", "Claro"], ["dark", "Oscuro"]] as const).map(([k, t]) => <Boton key={k} aria-pressed={tema === k} onClick={() => cambia(k)}>{t}</Boton>)}</div></div>
+    <div className="renglon"><p id="r-atajos">Atajos de teclado en el Repaso y los problemas mezclados</p><div className="fila" role="group" aria-labelledby="r-atajos">{([[true, "Encendidos"], [false, "Apagados"]] as const).map(([v, t]) => <Boton key={t} aria-pressed={atajos === v} onClick={() => { ponLosAtajos(v); ponAtajos(v); }}>{t}</Boton>)}</div></div>
     <div className="renglon"><p id="r-letra">Tamaño de letra</p><div className="fila" role="group" aria-labelledby="r-letra">{LETRAS.map(([k, t]) => <Boton key={k} aria-pressed={tamano === k} onClick={() => { ponTamano(k); elige(k); }}>{t}</Boton>)}</div></div>
     <p className="leer muestra-letra">El error estándar mide cuánto varía una estimación de una muestra a otra.</p></section>;
 }

@@ -5,6 +5,7 @@ import { fecha, fichasDe, gemeloDe, motivoDe, preguntaDe, quitadas, sesionDe } f
 import { siguientes } from "../avance/siguiente";
 import { CAPITULOS, cargas, dinamicas, fichas, guias, parteDe, porId } from "../catalogo";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
+import { Atajos } from "../comun/Atajos";
 import { Boton, Html, ve } from "../comun/piezas";
 import { useHoy } from "../comun/ritmo";
 import { conNumeros, seMuestra } from "../ejercicios/variantes";
@@ -38,7 +39,7 @@ function Sesion({ g }: { g?: (typeof guias)[number] }) {
   const debe = fichas.flatMap((x) => { const d = avanceDe(x.id, eventos, x.clases).debe; return d === null ? [] : [{ x, d }]; }).sort((a, b) => a.d - b.d);
   const mas = masParaHoy(escritas, eventos, hoy, cola).map((x) => x.id);
   return <div className="banda"><div className="ancho">{g && <nav className="migas" aria-label="Ubicación"><a href={`#/guia/${g.id}`}>Guía: {g.titulo}</a></nav>}<h1>{g ? "Repaso de la guía" : "Repaso"}</h1>
-    {id ? <Turno key={id} id={id} conGemelo={!g} n={i} total={cola.length} pasa={pasa} />
+    {id ? <Atajos directa><Turno key={id} id={id} conGemelo={!g} n={i} total={cola.length} pasa={pasa} /></Atajos>
       : cola.length ? <Resumen hechos={hechos} eventos={eventos} hoy={hoy} mas={g ? 0 : mas.length} seguir={() => { pon([...cola, ...mas]); }} />
         : g ? <div className="rep-cierre"><p className="leer">Las fichas de esta guía todavía no se han abierto. Después de leerlas, aquí sale un problema de cada una.</p></div>
         : debe.length ? <div className="rep-cierre"><p className="leer">No hay problemas para hoy.{debe[0].d > hoy && ` El próximo repaso es el ${fecha(debe[0].d)}.`}</p>{mas.length > 0 && <div className="fila"><Boton principal onClick={() => pon(mas)}>{MAS[mas.length]}</Boton></div>}</div>

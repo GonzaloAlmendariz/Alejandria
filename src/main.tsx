@@ -27,6 +27,7 @@ import "./estilos/impresion.css";
 import "./estilos/recorrido.css";
 import "./estilos/fluidez.css";
 import "./estilos/letra.css";
+import "./estilos/atajos.css";
 import { Component, StrictMode, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./comun/anotada";

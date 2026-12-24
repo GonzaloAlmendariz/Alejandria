@@ -100,6 +100,20 @@ try {
     await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.locator("[data-ficha=varianzas]").waitFor(); await p.evaluate(() => { location.hash = "/ficha/estratos"; }); await p.locator("[data-ficha=estratos]").waitFor(); await k.scrollIntoViewIfNeeded(); assert.ok((await tinta()) > 50, "no se conservó");
     await s.getByRole("button", { name: "Deshacer" }).click(); assert.equal(await tinta(), 0);
   });
+  await paso("los problemas mezclados se responden con el teclado, y los atajos se apagan en Ajustes", async () => {
+    await va("/capitulo/17"); await p.getByRole("button", { name: "Empezar los problemas" }).click(); await p.getByText(/^Problema 1 de/).waitFor();
+    await p.keyboard.press("?"); assert.equal(await p.locator(".atajos").getAttribute("open"), ""); await foto(p.locator("#mezcla"), "atajos"); await p.keyboard.press("?"); assert.equal(await p.locator(".atajos").getAttribute("open"), null);
+    let letras = 0, numeros = 0;
+    for (let k = 1; k < 7; k++) {
+      const este = p.getByText(new RegExp(`^Problema ${k} de`)); if (!(await este.count())) break;
+      if (await p.locator("#mezcla .opciones").count()) { letras++; await p.keyboard.press("b"); assert.equal(await p.locator("#mezcla .dicho").count(), 0); assert.ok(await p.evaluate(() => document.activeElement === document.querySelectorAll("#mezcla .opciones .b")[1])); }
+      else { numeros++; await p.keyboard.type("7"); assert.equal(await p.locator("#mezcla .resp input").inputValue(), "7"); }
+      await p.keyboard.press("Enter"); await p.locator("#mezcla .dicho").first().waitFor(); await p.keyboard.press("Enter"); await este.waitFor({ state: "detached" });
+    }
+    assert.ok(letras + numeros > 2); await p.getByText(/^Resueltos sin ayuda/).waitFor();
+    await va("/ajustes"); await p.getByRole("button", { name: "Apagados" }).click(); await va("/capitulo/17"); await p.getByRole("button", { name: "Empezar los problemas" }).click(); await p.getByText(/^Problema 1 de/).waitFor(); await p.keyboard.press("?"); assert.equal(await p.locator(".atajos").count(), 0);
+    await va("/ajustes"); await p.getByRole("button", { name: "Encendidos" }).click();
+  });
   await paso("5. un acierto después de abrir y ocultar la solución cuenta como hecho con ayuda", async () => {
     await va("/ficha/fpc"); await problema(1).getByText("Ver la solución").click(); await problema(1).getByText("Ocultar la solución").click();
     await problema(1).locator("input").fill("0.8"); await problema(1).getByRole("button", { name: "Comprobar" }).click();
