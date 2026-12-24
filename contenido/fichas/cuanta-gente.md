@@ -89,6 +89,8 @@ Falta elevar al cuadrado.
 :::pista
 $n_0=(zS/e)^2$.
 :::
+:::gemelo gemelo-cuanta-gente
+:::
 :::solución
 $(1.96\cdot12/2)^2=11.76^2=138.3$, que se redondea a 139.
 :::

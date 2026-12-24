@@ -1,11 +1,12 @@
 import { azar } from "../comun/numeros";
 import { BANCO, type Plantilla } from "./banco.mjs";
+import { GEMELOS } from "./gemelos.mjs";
 import { PARA_REPASO } from "./repaso.mjs";
 
 export type Variante = { plantilla: Alguna; semilla: number; p: any; c: any; enunciado: string; valor?: number; tol: number };
 type Alguna = Omit<Plantilla, "nivel">;
 /** Un ejercicio del banco, o un problema de ficha que en el Repaso cambia de números. */
-export const plantilla = (id: string): Alguna | undefined => BANCO.find((b) => b.id === id) ?? PARA_REPASO.find((b) => b.id === id);
+export const plantilla = (id: string): Alguna | undefined => BANCO.find((b) => b.id === id) ?? GEMELOS.find((b) => b.id === id) ?? PARA_REPASO.find((b) => b.id === id);
 /** ¿Ese problema de ficha tiene versiones con otros números? */
 export const conNumeros = (id: string) => PARA_REPASO.some((b) => b.id === id);
 
@@ -17,6 +18,8 @@ function sirve(e: Alguna, p: any) {
   const c = e.calcula(p), v = e.respuesta?.(c);
   if (v === undefined) return true;
   const t = e.tolRel ? Math.abs(v) * e.tolRel : (e.tol ?? 0.01);
+  // En los gemelos, además, un número equivocado tiene una sola causa posible.
+  if (GEMELOS.some((g) => g.id === e.id)) { const x = (e.errores ?? []).map((y) => y.valor(p, c)); if (x.some((a, i) => x.some((b, j) => j > i && Math.abs(a - b) <= t))) return false; }
   return Number.isFinite(v) && !(e.errores ?? []).some((x) => Math.abs(x.valor(p, c) - v) <= 2 * t);
 }
 

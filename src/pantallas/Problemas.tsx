@@ -11,6 +11,7 @@ import { Sugerencia } from "../comun/Sugerencia";
 import { abreAyuda, ayudaDe, useMarcha } from "../ejercicios/hoy";
 import { decimalesDe, juzga, leeRespuesta, type Clave, type Juicio } from "../ejercicios/juzga";
 import { variante } from "../ejercicios/variantes";
+import { Hoja } from "./Hoja";
 import type { Ficha, Parte, Problema } from "../tipos";
 
 type Anota = { bien: boolean; ayuda: boolean };
@@ -100,6 +101,7 @@ export function UnProblema({ p, n, ficha, clave, alResponder, de }: { de?: Ficha
   };
   const responde = (b: boolean) => { marca({ propia: b }); cuenta(b, "demostrar"); };
   const f = de ?? abiertas.get(ficha), ayudas = [...p.pistas.slice(0, m.pistas).map((x, i) => ({ t: p.pistas.length > 1 ? `Pista ${i + 1} de ${p.pistas.length}` : "Pista", x })), ...(m.ve ? [{ t: "Solución", x: p.solucion }] : [])], vistas = new Set<Parte>();
+  const [gemelo, ponGemelo] = useState(false);
   const antes = guarda && !juicio && !elegida && m.propia === null && eventos.some((e) => e.tipo === "respuesta" && e.ejercicio === clave && dia(e.t) === hoy);
   return <li><span className="num" aria-hidden="true">{n}</span><div>
     <h3 dangerouslySetInnerHTML={{ __html: p.titulo }} />
@@ -107,6 +109,7 @@ export function UnProblema({ p, n, ficha, clave, alResponder, de }: { de?: Ficha
     {de && <Contexto f={de} p={p} />}
     {pide && <Campo id={`${clave}-r`} clave={pide} texto={m.texto} pon={(texto) => marca({ texto, comprobado: false })} comprueba={comprueba} />}
     {p.opciones && <div className="opciones">{orden.map((i) => { const buena = i === 0 && (bien || m.ve), suya = i === m.toca && i > 0; return <button key={i} type="button" className={`b dos ${buena ? "buena" : ""}`} aria-pressed={m.toca === i} onClick={() => { if (bien) return; marca({ toca: i }); cuenta(i === 0, "elegir"); }}><span className="o" dangerouslySetInnerHTML={{ __html: p.opciones![i].html }} />{(buena || suya) && <Marca bien={buena} />}</button>; })}</div>}
+    {abierta && <Hoja clave={clave} />}
     <div aria-live="polite">{(juicio || elegida) && <div className="dicho" key={juicio ? `${juicio.que}${juicio.valor}` : m.toca}><b>{juicio ? TITULOS[juicio.que] : bien ? "Correcto" : "Incorrecto"}</b>{dicho && <Html html={dicho} clase="aviso" />}</div>}{antes && <p className="menor" style={{ marginTop: 16 }}>Respondido hoy.</p>}</div>
     {guarda && <Previa ficha={ficha} clave={clave} />}
     <div className="ayudas"><div className="fila">
@@ -116,9 +119,11 @@ export function UnProblema({ p, n, ficha, clave, alResponder, de }: { de?: Ficha
     </div>
       {ayudas.map(({ t, x }) => <div className="ayuda" key={t}><h4>{t}</h4><Html html={x} />
         {citadas(x, f).filter((y) => !vistas.has(y) && vistas.add(y)).map((y) => <div className="citada" key={y.titulo}><Html html={y.titulo} como="h4" clase="" /><Html html={y.html} /></div>)}
+        {t === "Solución" && guarda && p.gemelo && !gemelo && <Boton style={{ marginTop: 16 }} onClick={() => ponGemelo(true)}>Repetir con otros números</Boton>}
         {t === "Solución" && abierta && (m.propia === null ? <div style={{ marginTop: 16 }}><p className="rotulo">Compara con lo que escribiste. ¿La resolviste sin ayuda?</p><div className="fila" style={{ marginTop: 8 }}><Boton onClick={() => responde(true)}>Sí</Boton><Boton onClick={() => responde(false)}>Todavía no</Boton></div></div> : <p className="menor" style={{ marginTop: 12 }}>Respuesta registrada.</p>)}
       </div>)}
     </div>
+    {gemelo && <ol className="pro gemelo"><ConVariantes id={p.gemelo!} ficha={ficha} n={n} conAyuda /></ol>}
   </div></li>;
 }
 
@@ -143,8 +148,9 @@ export function problemaDe(id: string, semilla: number): Problema {
 }
 
 /** Ejercicio con números que cambian. Cada variante es un intento nuevo. */
-export function ConVariantes({ id, ficha, n, semilla: inicial, alResponder }: { id: string; ficha: string; n: number; semilla?: number; alResponder?: (r: Anota) => void }) {
-  const [semilla, ponSemilla] = useState(inicial ?? 1), p = useMemo(() => problemaDe(id, semilla), [id, semilla]);
+export function ConVariantes({ id, ficha, n, semilla: inicial, alResponder, conAyuda = false }: { id: string; ficha: string; n: number; semilla?: number; /** Es el gemelo de un problema cuya solución ya se vio: cada respuesta se anota como hecha con ayuda. */ conAyuda?: boolean; alResponder?: (r: Anota) => void }) {
+  const [semilla, ponSemilla] = useState(inicial ?? (conAyuda ? 1 + (dia(Date.now()) % 40) : 1)), p = useMemo(() => problemaDe(id, semilla), [id, semilla]);
+  useEffect(() => { if (conAyuda) abreAyuda(`${id}@${semilla}`, "solucion"); }, [conAyuda, id, semilla]);
   return <><UnProblema key={`${id}-${semilla}`} p={p} n={n} ficha={ficha} clave={`${id}@${semilla}`} alResponder={alResponder} />
     {inicial === undefined && <li style={{ borderTop: 0, paddingTop: 0 }}><span /><div><Boton onClick={() => ponSemilla(semilla + 1)}>Cambiar los números</Boton></div></li>}</>;
 }

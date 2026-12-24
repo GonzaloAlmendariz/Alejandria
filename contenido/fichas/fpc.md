@@ -177,6 +177,8 @@ Esa es la fracción de muestreo.
 :::pista
 Calcula 1 − n/N y piensa si hablas de varianza o de su raíz.
 :::
+:::gemelo gemelo-fpc
+:::
 :::solución
 $\sqrt{1-180/500}=\sqrt{0.64}=0.8$.
 :::
