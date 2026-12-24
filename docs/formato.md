@@ -45,6 +45,7 @@ apuesta:
   min: -100                 # si no se pone, no acepta negativos; también hay `max`
   rangos:
     - [20, 1000, "Qué confundió quien apostó en este rango."]
+    - [3, 3, "Un número exacto se explica aunque haya quedado cerca.", pobres]   # el cuarto dato, si va, es la decisión con la que vale, o una lista
 ```
 El cuerpo es el encargo. Después van `## Después` (la explicación), `## Señal de aprendizaje` y `## Gemelo`, con un solo problema en el formato de las fichas. La figura se llama igual que el archivo en `JUEGOS`, dentro de `src/laboratorio/juegos.ts`, y sus números se rehacen en `verificacion/laboratorio.py`.
 

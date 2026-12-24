@@ -7,7 +7,8 @@ linea: "Con 2400 soles hay que decidir cuántas manzanas visitar y cuántos hoga
 apuesta:
   p: "¿A cuántos soles del valor real quedará el promedio, por lo general?"
   unidad: soles
-  rangos: []
+  rangos:
+    - [0.7, 0.8, "Coincide con el error de sortear 132 hogares uno por uno. Aquí están juntos en seis manzanas, y los vecinos se parecen.", mezclados 6x22]
 ---
 Tienes que estimar el gasto promedio de La Ciudad con S/ 2400. Llegar a una manzana cuesta S/ 60 y cada encuesta S/ 15. Los precios son inventados.
 

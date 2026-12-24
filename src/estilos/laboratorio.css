@@ -13,3 +13,17 @@
 /* Una dinámica que todavía no dibuja nada empieza por la pregunta. */
 #mesa .figura:not(:has(>:not([hidden],svg:empty)))+.apuesta{margin-top:0;padding-top:0;border-top:0}
 }
+
+/* Desde que se apuesta, el resultado va primero y los mandos quedan al lado o justo debajo: se mueve uno y se ve el efecto. La Ciudad pasa al final. */
+.jugada>*{order:1}.jugada>:is(.decision,.fila){order:2}.jugada>.ciudad-marco{order:3}.jugada>.decision:disabled~.fila{order:1}
+.tras{font:400 19px/30px var(--lectura)}.tras:not(:has(p)){display:none}.tras p+p{margin-top:8px}.tras .fila{margin-top:12px}
+#mesa .figura{scroll-margin-top:-68px}
+.apuesta .b:disabled{background:none;color:var(--escena-tinta);border:1px dashed var(--escena-tinta);cursor:default}
+/* En el teléfono la recta se queda arriba mientras se mueven los mandos. */
+@media screen and (max-width:999px) and (min-height:700px){.jugada>.recta{position:sticky;top:64px;z-index:1;background:var(--escena);padding:8px 0}}
+@media screen and (min-width:1000px){
+.jugada:has(>.ciudad-marco){grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:repeat(3,auto) 1fr auto;column-gap:48px;align-items:start}
+.jugada:has(>.ciudad-marco)>*{grid-column:2}
+.jugada:has(>.ciudad-marco)>.decision{grid-area:1/1/5/2;display:grid}
+.jugada:has(>.ciudad-marco)>.ciudad-marco{grid-area:5/1/6/3}
+}
