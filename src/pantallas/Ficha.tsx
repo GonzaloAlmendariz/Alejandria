@@ -3,7 +3,7 @@ import { anota, avanceActual, useAvance } from "../avance/almacen";
 import { abiertas, CAPITULOS, dinamicas, fichas, historias, parteDe, porId, traeFicha } from "../catalogo";
 import { guardadas } from "../avance/eventos";
 import { baja, Boton, Copiable, Html, ve } from "../comun/piezas";
-import { usePorPartes, useRecuerdo } from "../comun/ritmo";
+import { useBorrador, usePorPartes, useRecuerdo } from "../comun/ritmo";
 import { Figura } from "../figuras";
 import type { Ficha as F, Lado, Parte, Seccion } from "../tipos";
 import { Calculadora, CUENTAS } from "./Calculadora";
@@ -41,7 +41,7 @@ const Bloque = ({ s, codigo }: { s: Seccion; codigo?: boolean }) => <section id=
 
 const CLASES = { duda: "Duda", ejemplo: "Ejemplo propio", correccion: "Corrección", explicacion: "Explicación propia" } as const;
 export function Notas({ ficha, clase }: { ficha: string; clase?: keyof typeof CLASES }) {
-  const { eventos } = useAvance(), [texto, pon] = useState(""), [k, ponK] = useState<keyof typeof CLASES>(clase ?? "duda");
+  const { eventos } = useAvance(), [texto, pon] = useBorrador(`${ficha}:${clase ?? "nota"}`), [k, ponK] = useState<keyof typeof CLASES>(clase ?? "duda");
   const suyas = eventos.filter((e) => e.tipo === "nota" && e.ficha === ficha && (!clase || e.clase === clase));
   return <div className="notas">
     {!clase && <div className="fila" role="group" aria-label="Clase de nota">{(Object.keys(CLASES) as (keyof typeof CLASES)[]).map((c) => <Boton key={c} aria-pressed={k === c} onClick={() => ponK(c)}>{CLASES[c]}</Boton>)}</div>}

@@ -31,11 +31,18 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
   const b1 = boton(f, o.botones[0], () => { uno = o.una(azar(m.semilla + 17 * ++tanda)); habla.innerHTML = o.diceUno(uno); b1.textContent = "Repetir"; b1.classList.add("dos"); b2.hidden = false; pinta(); }, true);
   const b2 = boton(f, o.botones[1], () => mil(), true);
   f.hidden = b2.hidden = true;
+  /** La recta de la dinámica, más ancha si la apuesta no cabe: recortarla la haría parecer otro número. */
+  const recta = (): [number, number] => {
+    const [lo, hi] = o.eje();
+    if (apuesta === null || !(o.antes || visto)) return [lo, hi];
+    const [p, q] = o.apuesta(apuesta), aire = (Math.max(hi, p, q) - Math.min(lo, p, q)) * 0.04;
+    return [Math.min(p, q) < lo ? Math.min(p, q) - aire : lo, Math.max(p, q) > hi ? Math.max(p, q) + aire : hi];
+  };
   const pinta = () => {
     // Sin apuesta no hay nada que mirar: la recta aparece al escribirla.
     lienzo.s.style.display = apuesta === null ? "none" : ""; habla.hidden = !uno && !visto;
     if (apuesta === null) return;
-    const w = lienzo.ancho(), h = w < 560 ? 250 : 310, pie = 52, [lo, hi] = o.eje(), X = (x: number) => ((Math.max(lo, Math.min(hi, x)) - lo) / (hi - lo)) * (w - 24) + 12, n = Math.min(60, Math.round(w / 12)), a = (w - 24) / n;
+    const w = lienzo.ancho(), h = w < 560 ? 250 : 310, pie = 52, [lo, hi] = recta(), X = (x: number) => ((Math.max(lo, Math.min(hi, x)) - lo) / (hi - lo)) * (w - 24) + 12, n = Math.min(60, Math.round(w / 12)), a = (w - 24) / n;
     const todos = Array<number>(n).fill(0), si = Array<number>(n).fill(0);
     for (const y of l) { const k = Math.min(n - 1, Math.floor((X(y.x) - 12) / a)); todos[k]++; if (y.si !== false) si[k]++; }
     const alto = (h - pie - 62) / Math.max(8, ...todos), base = h - pie, algun = l.some((y) => y.si === false);

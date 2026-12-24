@@ -5,6 +5,7 @@ import path from "node:path";
 import katex from "katex";
 import MarkdownIt from "markdown-it";
 import { load as yaml } from "js-yaml";
+import { BANCO } from "../src/ejercicios/banco.mjs";
 
 const md = new MarkdownIt({ html: true, typographer: false });
 
@@ -103,6 +104,14 @@ function lados(lista, donde) {
   });
 }
 
+/** En el archivo la opción correcta va primero, y en pantalla se mezclan: "La primera." se cambia por la opción. */
+const nombraLaCorrecta = (solucion, opciones) => {
+  if (!opciones) return solucion;
+  const [bien, dice = ""] = opciones.split("\n").find(Boolean).replace(/^- /, "").split(" :: ").map((x) => x.trim());
+  const porque = solucion.trim() === "La primera." ? dice.replace(/^Correcto\.\s*/, " ") : ""; // si no hay más explicación, la de la propia opción
+  return solucion.replace(/^La primera\.(?=\s|$)/, () => `La opción correcta es: ${bien}${/[.?!]"?$/.test(bien) ? "" : "."}${porque}`);
+};
+
 function problema([titulo, cuerpo], donde) {
   const [enunciado, extra] = bloques(cuerpo);
   const p = { titulo, html: texto(enunciado), errores: [], pistas: [], solucion: "" };
@@ -119,7 +128,7 @@ function problema([titulo, cuerpo], donde) {
         return { html: texto(o, true), dice: texto(r, true) };
       });
     } else if (tipo === "pista") p.pistas.push(texto(dentro));
-    else if (tipo === "solución") p.solucion = texto(dentro);
+    else if (tipo === "solución") p.solucion = texto(nombraLaCorrecta(dentro, extra.find((x) => x.tipo === "opciones")?.dentro));
     else throw new Error(`${donde}: bloque desconocido ":::${tipo}" en un problema`);
   }
   if (!p.solucion) throw new Error(`${donde}: el problema "${titulo}" no tiene solución`);
@@ -139,6 +148,21 @@ const SECCIONES = {
   "Comprobarlo a mano": "amano", "Un ejemplo resuelto": "ejemplo", Problemas: "problemas", "Cuándo no vale": "novale",
   "En R": "r", "Para el informe": "informe", "De vuelta a Lohr": "lecturas", "Dónde leerlo": "lecturas", "Explícalo sin mirar": "explica",
 };
+
+const CONTEXTO = yaml(fs.readFileSync(path.join(import.meta.dirname, "../contenido/contexto.yml"), "utf8"));
+/** Los problemas que no se entienden solos dicen de dónde salen sus datos. */
+function ponContexto(f) {
+  const ps = f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [];
+  for (const [k, de] of Object.entries(CONTEXTO[f.id] ?? {})) {
+    const p = ps[k - 1], van = [de].flat();
+    if (!p) throw new Error(`contexto.yml: no hay problema ${k}`);
+    for (const x of van) if (!(/^p\d+$/.test(x) ? ps[x.slice(1) - 1] : f.secciones.some((s) => s.tipo === x))) throw new Error(`contexto.yml: "${x}" no existe`);
+    p.contexto = van;
+  }
+}
+
+/** Cuántas clases de pregunta tiene la ficha: calcular, elegir y demostrar. */
+const clases = (f) => new Set([...f.secciones.flatMap((s) => (s.problemas ?? []).map((p) => (p.respuesta ? "calcular" : p.opciones ? "elegir" : "demostrar"))), ...f.ejercicios.filter((e) => ["numero", "linea"].includes(BANCO.find((b) => b.id === e)?.forma)).map(() => "calcular")]).size;
 
 export function compilaFicha(archivo, temario) {
   const id = path.basename(archivo, ".md");
@@ -180,6 +204,7 @@ export function compilaFicha(archivo, temario) {
       }
       f.secciones.push(s);
     }
+    ponContexto(f);
   } catch (e) {
     throw new Error(`${id}: ${e.message}`);
   }
@@ -189,7 +214,7 @@ export function compilaFicha(archivo, temario) {
 /** Lo que necesitan el índice, el buscador y las vistas breves. La teoría y la fórmula viajan con cada ficha. */
 export function resumen(f) {
   const { secciones, apuesta, confunde, formula: _, ...r } = f;
-  return { ...r, escrita: true, partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
+  return { ...r, escrita: true, clases: clases(f), partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
 }
 
 export function compilaCapitulo(archivo) {
@@ -276,7 +301,7 @@ export function complementoContenido(raiz) {
     load(id) {
       if (id === CAT) {
         const t = todo(raiz), hechas = new Map(t.fichas.map((f) => [f.id, f]));
-        const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, en: "", simbolos: [], alias: [], preguntas: [], respuesta: "", respuestaLlana: "", partes: [], problemas: [], ejercicios: [] }));
+        const fichas = t.temario.map((b) => (hechas.has(b.id) ? resumen(hechas.get(b.id)) : { ...b, escrita: false, en: "", simbolos: [], alias: [], preguntas: [], respuesta: "", respuestaLlana: "", clases: 0, partes: [], problemas: [], ejercicios: [] }));
         const cargas = t.fichas.map((f) => `${JSON.stringify(f.id)}:()=>import(${JSON.stringify("virtual:ficha/" + f.id)})`).join(",");
         return `export const fichas=${JSON.stringify(fichas)};export const capitulos=${JSON.stringify(t.capitulos)};export const guias=${JSON.stringify(t.guias)};export const historias=${JSON.stringify(t.historias)};export const dinamicas=${JSON.stringify(t.dinamicas)};export const diseno=${JSON.stringify(t.diseno)};export const edicionLohr=${LOHR.edicion};export const lohr=${JSON.stringify(Object.keys(LOHR.temas).map((k) => ({ clave: k, tema: LOHR.temas[k], ...LOHR.secciones[k] })))};export const cargas={${cargas}};`;
       }

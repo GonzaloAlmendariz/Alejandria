@@ -6,7 +6,9 @@ export type Datos =
   | { tipo: "anula"; de: string }
   | { tipo: "ajuste"; clave: string; valor: string }
   | { tipo: "busqueda"; texto: string }
-  | { tipo: "dinamica"; dinamica: string; apuesta: number; seguridad: Seguridad; real: number; cerca: boolean; decision: string; semilla: number };
+  /** La apuesta en cuanto se hace. El resultado llega después, en un registro "dinamica" con la misma semilla. */
+  | { tipo: "apuesta"; dinamica: string; apuesta: number; seguridad: Seguridad; semilla: number; mandos: number[] }
+  | { tipo: "dinamica"; dinamica: string; apuesta: number; seguridad: Seguridad; real: number; /** Falta donde nadie conoce el valor real. */ cerca?: boolean; decision: string; semilla: number };
 export type Seguridad = "tanteo" | "creo" | "seguro";
 export type Clase = "calcular" | "elegir" | "explicar" | "demostrar";
 export type Evento = Datos & { v: 1; id: string; t: number; aparato: string };
@@ -23,28 +25,29 @@ export const vigentes = (eventos: Evento[]) => {
   return eventos.filter((e) => e.tipo !== "anula" && !fuera.has(e.id)).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
 };
 
-export function avanceDe(ficha: string, eventos: Evento[]): Avance {
+/** Una respuesta solo alarga el plazo cuando ya tocaba repasar: practicar antes no mueve la fecha.
+ *  `clasesQueTiene` es cuántas clases de pregunta hay en la ficha. Para dominarla se piden dos, o una si no hay más. */
+export function avanceDe(ficha: string, eventos: Evento[], clasesQueTiene = 2): Avance {
   const suyos = eventos.filter((e) => "ficha" in e && e.ficha === ficha);
   const r = suyos.filter((e) => e.tipo === "respuesta");
   if (!r.length) return { estado: suyos.length ? "vista" : "sin ver", escalon: 0, debe: null, ultimo: null };
-  let escalon = 0, recaida = false, ultimo: number | null = null, lejos = false;
+  let escalon = 0, recaida = false, ultimo: number | null = null, desde = 0, lejos = false;
   const dias = new Set<number>(), clases = new Set<Clase>();
   for (const e of r) {
     const hoy = dia(e.t), sola = e.bien && !e.ayuda, paso: number | null = ultimo === null ? null : hoy - ultimo;
-    if (paso === null) recaida = !sola;
-    else if (!sola) { if (!recaida && paso >= 1) escalon = Math.max(0, escalon - 1); recaida = true; }
-    else if (paso >= 1) {
-      if (recaida) recaida = false;
-      else {
-        escalon = Math.min(escalon + 1, ESCALERA.length - 1);
-        while (escalon < ESCALERA.length - 1 && paso >= ESCALERA[escalon]) escalon++; // llegó tarde y salió: ese tiempo cuenta
-      }
+    if (paso === null) { recaida = !sola; desde = hoy; }
+    else if (!sola) { if (!recaida && paso >= 1) escalon = Math.max(0, escalon - 1); recaida = true; desde = hoy; }
+    else if (recaida) { if (paso >= 1) { recaida = false; desde = hoy; } }
+    else if (hoy - desde >= ESCALERA[escalon]) {
+      const van = hoy - desde;
+      while (escalon < ESCALERA.length - 1 && van >= ESCALERA[escalon]) escalon++; // si llegó tarde y salió, ese tiempo cuenta
+      desde = hoy;
     }
     if (sola) { dias.add(hoy); clases.add(e.clase); if (paso !== null && paso >= 21) lejos = true; }
     ultimo = hoy;
   }
-  const dominada = !recaida && dias.size >= 3 && clases.size >= 2 && lejos;
-  return { estado: recaida ? "por afirmar" : dominada ? "dominada" : "en marcha", escalon, ultimo, debe: ultimo! + (recaida ? 2 : ESCALERA[escalon]) };
+  const dominada = !recaida && dias.size >= 3 && clases.size >= Math.min(2, clasesQueTiene || 1) && lejos;
+  return { estado: recaida ? "por afirmar" : dominada ? "dominada" : "en marcha", escalon, ultimo, debe: desde + (recaida ? 2 : ESCALERA[escalon]) };
 }
 
 /** Hasta tres fichas que ya tocan: las más atrasadas, de capítulos distintos mientras se pueda. */

@@ -17,7 +17,8 @@ La idea, Notación, Definición y supuestos, Teorema, Demostración, Comprobarlo
 Se abren con `:::` y se cierran con `:::`.
 
 - Al lado de un paso: `:::usa id-de-ficha`, `:::casas`, `:::nota Título`, `:::cuenta Título`.
-- En un problema: `:::respuesta valor [tolerancia]`, `:::si valor` para un error previsible, `:::opciones` (la primera es la correcta, `texto :: explicación`), `:::pista` y `:::solución`.
+- En un problema: `:::respuesta valor [tolerancia]`, `:::si valor` para un error previsible, `:::opciones` (la primera es la correcta, `texto :: explicación`), `:::pista` y `:::solución`. En pantalla las opciones cambian de orden: la solución no dice "la primera" ni "la segunda". Si empieza con "La primera.", la app pone en su lugar el texto de la opción correcta.
+- Un problema que se apoya en el ejemplo o en un problema anterior ("con esos números") se anota en `contenido/contexto.yml`, con el lugar de donde salen sus datos. El Repaso y los problemas mezclados los muestran junto a él.
 - En un capítulo: `:::margen Título`.
 
 Un término enlazado es `[[id|texto]]` y una cita, `@lohr(2.3)`.
@@ -26,7 +27,7 @@ Un término enlazado es `[[id|texto]]` y una cita, `@lohr(2.3)`.
 En `verificacion/capNN.py`, `comprueba("id", …)` recibe los valores recalculados de cada `:::respuesta`, en orden. Si falta una ficha, `npm run cuentas` falla.
 
 ## Guías, `contenido/guias/<id>.md`
-Cabecera: `orden`, `titulo` y `preguntas` (como las buscaría). El cuerpo son entre tres y cinco pasos con `##`. Un paso puede llevar `:::calculadora <id> campo=valor` con una calculadora ya rellena, y `:::copia` con un texto listo para copiar.
+Cabecera: `orden`, `titulo` y `preguntas` (como las buscaría). El cuerpo son entre tres y cinco pasos con `##`. Un paso puede llevar `:::calculadora <id> campo=valor` con una calculadora ya rellena, y `:::copia` con un texto listo para copiar. Los números que salen de una calculadora van entre llaves, como `{entrevistas}`, y se calculan en `src/pantallas/textoGuia.ts`.
 
 ## Historias, `contenido/historias/<id>.md`
 Cabecera: `titulo`, `anio` (negativo si es antes de Cristo), `cuando` si no basta el año, `lugar`, `capitulos` que cierra, `fichas` y `linea`. Después del relato van tres secciones: `## Idea principal`, `## Información sin confirmar` (o `## Puntos en disputa`) y `## Fuentes`. Sin alguna de ellas no compila.

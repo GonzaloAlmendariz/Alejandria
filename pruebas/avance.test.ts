@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { avanceDe, dia, paraHoy, une, vigentes, type Evento } from "../src/avance/eventos";
 
 const { creaAlmacen, eventoValido } = createRequire(import.meta.url)("../electron/avance.cjs");
@@ -23,6 +23,17 @@ describe("repaso", () => {
     expect(avanceDe("error-estandar", e).estado).toBe("en marcha");
     e.push(responde(30, true, { clase: "elegir" })); expect(avanceDe("error-estandar", e).estado).toBe("dominada");
     e.push(responde(90, false)); expect(avanceDe("error-estandar", e)).toMatchObject({ estado: "por afirmar", debe: dia(cero) + 92 });
+  });
+  it("practicar antes de que toque no adelanta el plazo ni mueve la fecha", () => {
+    const seguidos = [0, 1, 2, 3, 4].map((d) => responde(d));
+    expect(avanceDe("error-estandar", seguidos)).toMatchObject({ escalon: 1, debe: dia(cero) + 9 });
+    expect(avanceDe("error-estandar", [responde(0), responde(1)]).debe).toBe(dia(cero) + 2);
+    expect(avanceDe("error-estandar", [responde(0), responde(30)]).debe, "si llegó tarde y salió, ese tiempo cuenta").toBe(dia(cero) + 90);
+    expect(avanceDe("error-estandar", [...seguidos, responde(5, false)]).debe, "una falla vuelve a los dos días").toBe(dia(cero) + 7);
+  });
+  it("una ficha con una sola clase de pregunta también llega a dominada", () => {
+    const e = [responde(0), responde(2), responde(30)];
+    expect(avanceDe("error-estandar", e).estado).toBe("en marcha"); expect(avanceDe("error-estandar", e, 1).estado).toBe("dominada");
   });
   it("con ayuda no cuenta como acierto y el mismo día no sube", () => {
     expect(avanceDe("error-estandar", [responde(0, true, { ayuda: true })]).estado).toBe("por afirmar");
@@ -71,6 +82,31 @@ describe("carpeta del avance", () => {
     fs.writeFileSync(path.join(tmp, "a"), "no soy una carpeta");
     const r = abre().guardar([responde(0)]);
     expect(r.guardados).toHaveLength(1); expect(r.errores).toHaveLength(1);
+  });
+  const nota = (texto: string): Evento => ({ v: 1, id: `evento-${String(++n).padStart(6, "0")}`, t: cero, aparato: "eq-prueba", tipo: "nota", ficha: "error-estandar", clase: "duda", texto });
+  it("una nota de varias páginas se copia y se vuelve a leer", () => {
+    const larga = nota("ñandú ".repeat(20_000)), s = abre();
+    expect(s.guardar([larga, responde(0)]).guardados).toHaveLength(2);
+    expect(s.leer()).toMatchObject({ danadas: 0 }); expect(s.leer().eventos.find((e: Evento) => e.id === larga.id)).toEqual(larga);
+  });
+  it("un registro que no se reconoce no detiene a los demás", () => {
+    const a = responde(0), malo = { ...responde(1), tipo: "del-futuro" };
+    expect(abre().guardar([malo, a]).guardados).toEqual([a.id]);
+    expect(() => abre().guardar([malo])).toThrow();
+  });
+  it("con el disco lleno no da por guardado un registro cortado, y lo repone cuando hay sitio", () => {
+    const s = creaAlmacen({ carpeta: path.join(tmp, "a") }), a = responde(0), b = responde(1), de = fs.writeSync;
+    s.guardar([a]);
+    let sitio = 40;
+    const espia = vi.spyOn(fs, "writeSync").mockImplementation(((fd: number, x: Buffer | string, i = 0, largo?: number) => {
+      const t = Buffer.from(x as string).subarray(i, largo === undefined ? undefined : i + largo);
+      if (!sitio) throw new Error("ENOSPC");
+      const k = Math.min(sitio, t.length); sitio -= k;
+      return de(fd, t, 0, k);
+    }) as typeof fs.writeSync);
+    try { expect(() => s.guardar([b])).toThrow("ENOSPC"); } finally { espia.mockRestore(); }
+    expect(s.leer().eventos).toHaveLength(1);
+    expect(s.guardar([b]).guardados).toEqual([b.id]); expect(s.leer().eventos).toHaveLength(2);
   });
   it("rechaza lo que no tiene forma de evento", () => {
     expect(() => abre().guardar([{ hola: 1 }])).toThrow();

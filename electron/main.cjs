@@ -47,7 +47,8 @@ function abreAlmacen() {
 let servidor = null;
 let activando = "";
 let problemaIpad = "";
-const estadoIpad = () => ({ hay: Boolean(ipad.buscaPrograma()), activo: Boolean(ajustes().ipad && servidor), activando, direccion: ajustes().ipad ? `https://${ajustes().ipad.anfitrion}/` : "", dueno: ajustes().ipad?.dueno ?? "", problema: problemaIpad });
+const direccionAnterior = () => { const { ipad: a, ipadAnterior: b } = ajustes(); return a && b && b !== a.anfitrion ? `https://${b}/` : ""; };
+const estadoIpad = () => ({ hay: Boolean(ipad.buscaPrograma()), activo: Boolean(ajustes().ipad && servidor), activando, direccion: ajustes().ipad ? `https://${ajustes().ipad.anfitrion}/` : "", anterior: direccionAnterior(), dueno: ajustes().ipad?.dueno ?? "", problema: problemaIpad });
 
 /** En la versión de desarrollo la ventana usa Vite, así que lo que recibe el iPad se construye aparte. */
 function construyeParaIpad() {
@@ -113,7 +114,9 @@ function instalaPuentes() {
     try {
       await enciendeIpad();
       const acceso = await ipad.publica(programa, (url) => { activando = "permiso"; afuera(url); });
-      ajusta({ ipad: acceso });
+      // Para el iPad, otra dirección es otra app y vacía. Lo que no se copió sigue en la anterior.
+      const antes = ajustes().ipadUltimo ?? ajustes().ipad?.anfitrion;
+      ajusta({ ipad: acceso, ipadUltimo: acceso.anfitrion, ...(antes && antes !== acceso.anfitrion ? { ipadAnterior: antes } : {}) });
       problemaIpad = "";
     } catch (e) { if (!ajustes().ipad) apagaServidor(); throw e; } finally { activando = ""; }
     return estadoIpad();

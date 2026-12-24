@@ -76,7 +76,7 @@ Tu intervalo del 95 % para el gasto promedio va de 49 a 55 soles.
 ¿Qué cambia de una muestra a otra: el valor real o el intervalo?
 :::
 :::solución
-La primera. Para poder decir la segunda hace falta otro marco, el de [[conjugados|un intervalo bayesiano]], que parte de otros supuestos.
+La primera. Para poder decir que hay 95 % de probabilidad hace falta otro marco, el de [[conjugados|un intervalo bayesiano]], que parte de otros supuestos.
 :::
 ### Más confianza, más ancho
 ¿Por cuánto se multiplica el ancho al pasar de 95 % a 99 % con los mismos datos?

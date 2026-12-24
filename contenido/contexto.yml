@@ -1,0 +1,48 @@
+# Problemas que se apoyan en algo dicho antes en su ficha ("con esos números", "en el ejemplo").
+# Dentro de la ficha se entienden. En el Repaso y en los problemas mezclados salen sueltos,
+# así que la app muestra junto a ellos lo que dice aquí.
+# ficha: { número del problema: de dónde salen sus datos }. Vale p1, p2..., ejemplo, notacion, teorema y demostracion, o una lista.
+altura: { 3: p2 }
+areas: { 2: ejemplo }
+causas: { 4: teorema }
+coeficiente: { 1: ejemplo }
+componentes: { 3: ejemplo }
+condicional: { 3: ejemplo }
+contrafactual: { 3: notacion }
+covarianza: { 2: p1 }
+delta: { 5: ejemplo }
+densidad: { 2: p1, 3: ejemplo }
+dos-etapas: { 1: ejemplo }
+dos-mandos: { 1: ejemplo }
+error-estandar: { 4: demostracion }
+espectral: { 1: ejemplo, 2: ejemplo }
+esperanza: { 5: notacion }
+estratos: { 5: teorema }
+eventos: { 3: p2 }
+fpc: { 4: teorema }
+gradiente: { 2: p1 }
+icc: { 5: teorema }
+lagrange: { 2: ejemplo, 3: ejemplo, 4: ejemplo, 5: ejemplo }
+mal-elegidos: { 2: p1, 5: teorema }
+mita: { 1: ejemplo }
+np: { 1: ejemplo }
+optimo-manzana: { 2: ejemplo, 5: ejemplo }
+pedacitos: { 3: ejemplo }
+peso: { 5: teorema }
+pesos-regresion: { 1: ejemplo, 2: [ejemplo, p1] }
+promedio-grupo: { 3: teorema }
+propios: { 5: ejemplo }
+proyeccion: { 1: ejemplo, 2: ejemplo, 3: ejemplo }
+punto: { 3: p2 }
+rango: { 2: ejemplo }
+rao-dentro: { 2: p1 }
+rao-scott: { 5: teorema }
+recorte: { 1: ejemplo, 2: ejemplo }
+regresion-sombra: { 2: p1 }
+residuos: { 4: notacion }
+sesgo-seleccion: { 4: notacion }
+sistemas: { 3: ejemplo, 4: ejemplo }
+sorteo: { 5: notacion }
+tabla: { 1: ejemplo, 2: ejemplo }
+tamano: { 5: teorema }
+var-combinacion: { 1: ejemplo }

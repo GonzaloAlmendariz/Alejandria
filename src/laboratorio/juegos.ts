@@ -240,8 +240,8 @@ export const multa: Juego = (m) => {
     METODOS.slice(0, k).forEach((x, i) => { const y = 34 + i * (corta ? 58 : 40); d += txt(0, corta ? y + 14 : y + 20, x.n) + rec(x0, corta ? y + 20 : y + 3, (W * x.e) / 0.21, 24, C.estimacion) + txt(x0 + (W * x.e) / 0.21 + 8, corta ? y + 38 : y + 21, x.e, { w: 600 }); });
     let h = 34 + k * (corta ? 58 : 40) + 10;
     if (k === 3) {
-      const tope = Math.max(4, Math.min(30, Math.ceil(Math.abs(ap) * 1.15))), X = (v: number) => 14 + (Math.max(0, Math.min(tope, v)) / tope) * (w - 28), y = h + 84;
-      d += txt(0, h + 26, "Puntos de participación al duplicar la multa", { w: 600 }) + lin([14, y], [w - 14, y]) + marcas(0, tope, 6).map((x) => lin([X(x), y], [X(x), y + 7]) + txt(X(x), y + 25, x, { a: "middle" })).join("") + lin([X(0.1), y - 14], [X(2.1), y - 14], C.estimacion, 8) + circ(X(1.2), y - 14, 9, C.estimacion, filete);
+      const v0 = Number.isFinite(ap) ? ap : 0, tope = Math.max(4, Math.ceil(v0 * 1.15)), piso = Math.min(0, Math.floor(v0 * 1.15)), X = (v: number) => 14 + ((v - piso) / (tope - piso)) * (w - 28), y = h + 84;
+      d += txt(0, h + 26, "Puntos de participación al duplicar la multa", { w: 600 }) + lin([14, y], [w - 14, y]) + marcas(piso, tope, 6).map((x) => lin([X(x), y], [X(x), y + 7]) + txt(X(x), y + 25, String(x).replace("-", "−"), { a: "middle" })).join("") + lin([X(0.1), y - 14], [X(2.1), y - 14], C.estimacion, 8) + circ(X(1.2), y - 14, 9, C.estimacion, filete);
       if (Number.isFinite(ap)) d += lin([X(ap), y], [X(ap), y - 30], C.tinta, 3) + txt(X(ap), y - 36, "Apuesta", { a: X(ap) < 60 ? "start" : X(ap) > w - 60 ? "end" : "middle", w: 600 });
       h = y + 34;
     }

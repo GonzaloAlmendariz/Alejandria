@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { anota, elige, enIpad, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
 import { avanceDe, dia, paraHoy, type Evento } from "../avance/eventos";
+import { sinResultado } from "../buscador/Buscador";
 import { preguntaDe } from "../avance/repaso";
 import { CAPITULOS, cargas, edicionLohr, fichas, guias, parteDe, porId } from "../catalogo";
 import { Boton, Copiable, Html, ve } from "../comun/piezas";
+import { useRecuerdo } from "../comun/ritmo";
 import { Calculadora } from "./Calculadora";
+import { alAbrir, enlaza, textoDe, type Valores } from "./textoGuia";
 import { EnElIpad, sacaCopia } from "./Ipad";
-import type { Ficha } from "../tipos";
+import type { Ficha, Guia as GuiaT } from "../tipos";
 import { seMuestra } from "../ejercicios/variantes";
-import { ConVariantes, UnProblema } from "./Problemas";
+import { Contexto, ConVariantes, UnProblema } from "./Problemas";
 
 /** Hasta tres preguntas al día, de fichas que ya respondiste antes. */
 export function Repaso() {
@@ -22,9 +25,9 @@ export function Repaso() {
     return preguntaDe(f.ejercicios.filter(seMuestra), f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [], veces);
   }, [f]); // la pregunta queda fija mientras la respondes
   if (!cola) return <div className="banda" />;
-  const debe = fichas.map((x) => ({ x, a: avanceDe(x.id, eventos) })).filter((y) => y.a.debe !== null).sort((a, b) => a.a.debe! - b.a.debe!), hoy = dia(Date.now());
+  const debe = fichas.map((x) => ({ x, a: avanceDe(x.id, eventos, x.clases) })).filter((y) => y.a.debe !== null).sort((a, b) => a.a.debe! - b.a.debe!), hoy = dia(Date.now());
   return <div className="banda"><div className="ancho"><h1>Repaso</h1>
-    {id && pregunta ? <><p className="menor" style={{ marginTop: 16 }}>Pregunta {i + 1} de {cola.length}. La ficha de origen aparece al responder.</p><ol className="pro">{"e" in pregunta ? <ConVariantes key={id} id={pregunta.e} ficha={id} n={i + 1} semilla={pregunta.semilla} alResponder={() => ponHecho(true)} /> : <UnProblema key={id} p={pregunta.p} n={i + 1} ficha={id} clave={`${id}-p${pregunta.k + 1}`} alResponder={() => ponHecho(true)} />}</ol><div className="fila">{hecho && <Boton principal onClick={() => ponI(i + 1)}>{i + 1 < cola.length ? "Siguiente" : "Terminar"}</Boton>}<Boton onClick={() => ve(`/ficha/${id}`)}>{hecho ? `Ficha: ${f!.titulo}` : "Abrir la ficha"}</Boton></div></>
+    {id && pregunta ? <><p className="menor" style={{ marginTop: 16 }}>Pregunta {i + 1} de {cola.length}. La ficha de origen aparece al responder.</p>{"p" in pregunta && <Contexto key={`c-${id}`} f={f!} p={pregunta.p} />}<ol className="pro">{"e" in pregunta ? <ConVariantes key={id} id={pregunta.e} ficha={id} n={i + 1} semilla={pregunta.semilla} alResponder={() => ponHecho(true)} /> : <UnProblema key={id} p={pregunta.p} n={i + 1} ficha={id} clave={`${id}-p${pregunta.k + 1}`} alResponder={() => ponHecho(true)} />}</ol><div className="fila">{hecho && <Boton principal onClick={() => ponI(i + 1)}>{i + 1 < cola.length ? "Siguiente" : "Terminar"}</Boton>}<Boton onClick={() => ve(`/ficha/${id}`)}>{hecho ? `Ficha: ${f!.titulo}` : "Abrir la ficha"}</Boton></div></>
       : id && f ? <p className="leer" style={{ marginTop: 16 }}>Esta ficha no tiene problemas. <Boton onClick={() => ponI(i + 1)}>Seguir</Boton></p>
         : !id && <p className="leer" style={{ marginTop: 16 }}>{cola.length ? "Repaso de hoy terminado." : debe.length ? "No hay preguntas para hoy." : "Los problemas que respondas en las fichas vuelven aquí a los 2, 7, 21, 60 y 120 días, con un máximo de tres por día."}</p>}
     {!id && debe.length > 0 && <section style={{ marginTop: 48 }}><h2>Próximos repasos</h2><ul className="lista">{debe.map(({ x, a }) => <li key={x.id}><a className="item" href={`#/ficha/${x.id}`}><b>{x.titulo}</b><span className="r">{a.debe! <= hoy ? "Pendiente" : a.debe! - hoy === 1 ? "Mañana" : `En ${a.debe! - hoy} días`}</span><span className="menor">{a.estado === "por afirmar" ? "Por consolidar" : a.estado === "dominada" ? "Dominada" : "En curso"}</span></a></li>)}</ul></section>}
@@ -36,19 +39,29 @@ const DICE = { "sin ver": "sin abrir", vista: "vista", "en marcha": "en curso", 
 /** Cada bloque es una ficha: contorno si no la abriste, a medio llenar si va en marcha, lleno si ya es tuya. */
 function Mapa({ eventos }: { eventos: Evento[] }) {
   return <section style={{ marginTop: 64 }}><h2>Mapa de avance</h2><p className="leer" style={{ margin: "12px 0 8px" }}>Cada bloque es una ficha: vacío si no tiene respuestas, a medias si está en curso y lleno si está dominada. Para dominarla hacen falta aciertos en tres días distintos, uno de ellos después de tres semanas.</p>
-    <div className="mapa">{CAPITULOS.map((c) => <div key={c.n}><a href={`#/capitulo/${c.n}`}>{c.n}. {c.titulo}</a><div>{c.fichas.map((f) => { const e = avanceDe(f.id, eventos).estado; return <a key={f.id} className={`bloque ${parteDe(c.n).clave} ${e === "vista" ? "abierta" : e.replace(" ", "-")}`} href={`#/ficha/${f.id}`} title={`${f.titulo}: ${DICE[e]}`} aria-label={`${f.titulo}, ${DICE[e]}`} />; })}</div></div>)}</div></section>;
+    <div className="mapa">{CAPITULOS.map((c) => <div key={c.n}><a href={`#/capitulo/${c.n}`}>{c.n}. {c.titulo}</a><div>{c.fichas.map((f) => { const e = avanceDe(f.id, eventos, f.clases).estado; return <a key={f.id} className={`bloque ${parteDe(c.n).clave} ${e === "vista" ? "abierta" : e.replace(" ", "-")}`} href={`#/ficha/${f.id}`} title={`${f.titulo}: ${DICE[e]}`} aria-label={`${f.titulo}, ${DICE[e]}`} />; })}</div></div>)}</div></section>;
 }
 
 export function Guia({ id }: { id: string }) {
   const g = guias.find((x) => x.id === id);
-  if (!g) return <div className="banda"><div className="ancho"><h1>Guía no encontrada</h1></div></div>;
-  return <article className="banda"><div className="ancho"><h1>{g.titulo}</h1><div className="intro" style={{ marginTop: 16 }}><Html html={g.html} /></div><div className="pasos-guia">{g.pasos.map((p, i) => <section className="paso" key={i}><div><h3>{i + 1}. {p.titulo}</h3><Html html={p.html} />{p.copia && <><p className="codigo copia">{p.copia}</p><Copiable rotulo="Copiar el texto" texto={p.copia} /></>}</div>{p.calculadora && <div><Calculadora cual={p.calculadora.cual} datos={p.calculadora.datos} /></div>}</section>)}</div></div></article>;
+  return g ? <UnaGuia g={g} /> : <div className="banda"><div className="ancho"><h1>Guía no encontrada</h1></div></div>;
+}
+
+function UnaGuia({ g }: { g: GuiaT }) {
+  const [v, pon] = useRecuerdo<Valores>("calculadoras", alAbrir(g)), [propio, ponPropio] = useRecuerdo("entrevistas-propias", false);
+  const cambia = (cual: string, x: Record<string, string>, campo: string) => {
+    // Manda lo último que se escribió: el margen, o un número de entrevistas propio.
+    const p = cual === "deff" && campo === "n" ? Boolean(x.n.trim()) : cual === "cuanta-gente" ? false : propio;
+    ponPropio(p); pon(cual === "deff" && campo === "n" ? { ...v, deff: x } : enlaza(g.id, { ...v, [cual]: x }, p));
+  };
+  return <article className="banda"><div className="ancho"><h1>{g.titulo}</h1><div className="intro" style={{ marginTop: 16 }}><Html html={g.html} /></div><div className="pasos-guia">{g.pasos.map((p, i) => { const copia = p.copia && textoDe(g.id, p.copia, v, propio); return <section className="paso" key={i}><div><h3>{i + 1}. {p.titulo}</h3><Html html={p.html} />{copia ? <><p className="codigo copia">{copia}</p><Copiable key={copia} rotulo="Copiar el texto" texto={copia} /></> : copia === null && <p className="aviso">Falta corregir un dato en las calculadoras de esta guía.</p>}</div>{p.calculadora && <div><Calculadora cual={p.calculadora.cual} x={v[p.calculadora.cual]} alCambiar={(x, campo) => cambia(p.calculadora!.cual, x, campo)} /></div>}</section>; })}</div></div></article>;
 }
 
 export function Ajustes() {
   const a = useAvance(), [dicho, pon] = useState(""), [tema, ponTema] = useState(() => document.documentElement.dataset.theme ?? "sistema");
   const cambia = (t: string) => { ponTema(t); if (t === "sistema") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; try { localStorage.setItem("alejandria-tema", t); } catch { /* sin almacenamiento */ } window.dispatchEvent(new Event("tema")); };
-  const sinHallar = [...new Set(a.eventos.flatMap((e) => (e.tipo === "busqueda" ? [e.texto] : [])))];
+  const anotadas = [...new Set(a.eventos.flatMap((e) => (e.tipo === "busqueda" ? [e.texto] : [])))].join("\n");
+  const sinHallar = useMemo(() => (anotadas ? anotadas.split("\n").filter(sinResultado) : []), [anotadas]);
   return <div className="banda"><div className="ancho ajustes"><h1>Ajustes</h1>
     <section><h2>Ubicación del avance</h2>{enIpad ? <p className="leer">Las respuestas y las notas se guardan en este iPad y se copian a la carpeta de la Mac.</p> : a.enCarpeta ? <><p className="leer">Las respuestas y las notas se guardan en esta carpeta y en el navegador. Si se borran los datos del navegador, la app las recupera de la carpeta.</p><p style={{ marginTop: 12 }}><code>{a.carpeta}</code></p></> : <p className="leer">Las respuestas y las notas se guardan solo en este navegador. Para guardarlas también en una carpeta, abre Alejandría como app o descarga una copia.</p>}
       <p className="menor" style={{ marginTop: 12 }}>{a.eventos.length} registros. {a.pendientes ? `${a.pendientes} por copiar a la carpeta.` : ""} {enIpad ? "" : a.problema}</p>

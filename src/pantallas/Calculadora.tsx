@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { propios } from "../comun/algebra";
-import { cuantil, fijo, lee, media, Phi, S2, Sxy, tCuantil } from "../comun/numeros";
+import { cuantil, fijo, lee, leeLista, media, Phi, S2, Sxy, tCuantil } from "../comun/numeros";
 
 type Campo = [clave: string, rotulo: string, inicial: string];
 /** En los campos de `listas` se escriben varios números; llegan en el segundo argumento. */
@@ -294,12 +294,27 @@ export const CUENTAS: Record<string, Cuenta> = {
   } },
 };
 
-export function Calculadora({ cual, datos = {} }: { cual: string; datos?: Record<string, string> }) {
-  const c = CUENTAS[cual], [x, pon] = useState(() => Object.fromEntries(c.campos.map(([k, , v]) => [k, datos[k] ?? v])));
-  const v = Object.fromEntries(Object.entries(x).map(([k, t]) => [k, t.trim() ? lee(t) : NaN])), es = (k: string) => c.listas?.includes(k), malo = c.campos.find(([k]) => !es(k) && x[k].trim() && !Number.isFinite(v[k])), falta = c.campos.find(([k]) => !x[k].trim() && k !== "N" && k !== "m" && k !== "t");
-  const r = malo ? `"${x[malo[0]]}" no es un número.` : falta ? `Falta: ${falta[1]}.` : c.hace(v, Object.fromEntries((c.listas ?? []).map((k) => [k, x[k].split(/[;,\s]+/).filter(Boolean).map(Number)])));
+/** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
+export const comoSeLee = (rotulo: string) => ({
+  enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),
+  proporcion: /%|^porcentaje$/i.test(rotulo),
+  conteo: /^(muestra|población|entrevistas|encuestas|respuestas|casos|personas|hogares|participantes|no participantes|unidades|grupos|tamaño del grupo|número de|presupuesto|peso total|total|mujeres|hombres|grupo \d, (sí|no)$)/i.test(rotulo),
+});
+export const inicio = (cual: string, datos: Record<string, string> = {}): Record<string, string> => Object.fromEntries(CUENTAS[cual].campos.map(([k, , v]) => [k, datos[k] ?? v]));
+/** Los números de los campos. Uno vacío es NaN. */
+export const numeros = (cual: string, x: Record<string, string>): Record<string, number> => Object.fromEntries(CUENTAS[cual].campos.map(([k, r]) => [k, lee(x[k], comoSeLee(r))]));
+
+/** Quien la usa puede llevar los valores, con `x` y `alCambiar`. Si no, los lleva la calculadora. */
+export function Calculadora({ cual, x: dados, alCambiar }: { cual: string; x?: Record<string, string>; alCambiar?: (x: Record<string, string>, campo: string) => void }) {
+  const c = CUENTAS[cual], [propios, pon] = useState(() => inicio(cual)), x = dados ?? propios;
+  const v = numeros(cual, x), es = (k: string) => c.listas?.includes(k), listas = Object.fromEntries((c.listas ?? []).map((k) => [k, leeLista(x[k], comoSeLee(c.campos.find(([z]) => z === k)![1]))]));
+  const malo = c.campos.find(([k]) => x[k].trim() && (es(k) ? listas[k].some(Number.isNaN) : Number.isNaN(v[k]))), falta = c.campos.find(([k]) => !x[k].trim() && k !== "N" && k !== "m" && k !== "t");
+  const r = malo ? (es(malo[0]) ? `En "${malo[1]}" hay un valor que no es un número.` : `"${x[malo[0]]}" no es un número.`) : falta ? `Falta: ${falta[1]}.` : c.hace(v, listas);
+  // Con comas, puntos de miles, fracciones o % se dice qué número se usó.
+  const dudosos = malo ? [] : c.campos.filter(([k]) => (es(k) ? /\d[,'’]\d|\.\d{3}(?!\d)|[/%]/ : /[,'’/%]|\d \d|^\s*[1-9]\d{0,2}\.\d{3}\s*$/).test(x[k]) || (!es(k) && x[k].trim() && v[k] !== lee(x[k])));
   return <section className="calc" aria-label="Calculadora"><h3>Calculadora</h3>
-    <div className="campos">{c.campos.map(([k, r]) => <label key={k}>{r}<input value={x[k]} inputMode={es(k) ? "text" : "decimal"} autoComplete="off" placeholder={k === "N" ? "enorme" : ""} onChange={(e) => pon({ ...x, [k]: e.target.value })} /></label>)}</div>
-    <div aria-live="polite">{typeof r === "string" ? <p className="aviso" style={{ marginTop: 16 }}>{r}</p> : <><div className="dato">{r.valor}</div><p className="aviso">{r.dice}</p></>}</div>
+    <div className="campos">{c.campos.map(([k, r]) => <label key={k}>{r}<input value={x[k]} inputMode={es(k) ? "text" : "decimal"} autoComplete="off" placeholder={k === "N" ? "enorme" : ""} onChange={(e) => { const y = { ...x, [k]: e.target.value }; if (alCambiar) alCambiar(y, k); else pon(y); }} /></label>)}</div>
+    <div aria-live="polite">{typeof r === "string" ? <p className="aviso" style={{ marginTop: 16 }}>{r}</p> : <><div className="dato">{r.valor}</div><p className="aviso">{r.dice}</p></>}
+      {dudosos.length > 0 && <p className="menor" style={{ marginTop: 8 }}>{dudosos.map(([k, r]) => `${r}: se usa ${(es(k) ? listas[k] : [v[k]]).map((n) => String(Number(n.toPrecision(6))).replace("-", "−")).join("; ")}.`).join(" ")}</p>}</div>
   </section>;
 }

@@ -1,0 +1,111 @@
+// Recorre en Chromium lo que una persona escribe y espera que se conserve: respuestas, calculadoras, textos para copiar, notas, repaso y búsquedas.
+// Usa una carpeta temporal. Necesita `npm run build` antes.
+import { spawn } from "node:child_process";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import os from "node:os";
+import path from "node:path";
+
+const { chromium } = createRequire(import.meta.url)("playwright");
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-respuestas-")), carpeta = path.join(tmp, "carpeta"), port = Number(process.env.PORT ?? 5393), url = `http://127.0.0.1:${port}/`, fotos = process.argv[2];
+const s = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview"], { env: { ...process.env, PORT: String(port), ALEJANDRIA_CARPETA: carpeta, ALEJANDRIA_ESPEJO: path.join(tmp, "espejo") }, stdio: ["ignore", "ignore", "inherit"] });
+for (let i = 0; i < 300; i += 1) { if (await fetch(url).then(() => true, () => false)) break; await new Promise((r) => setTimeout(r, 100)); }
+const lineas = () => (fs.existsSync(carpeta) ? fs.readdirSync(carpeta).flatMap((a) => fs.readFileSync(path.join(carpeta, a), "utf8").trim().split("\n")).map((l) => JSON.parse(l)) : []);
+const espera = async (f, que) => { for (let i = 0; i < 60; i += 1) { if (await f()) return; await new Promise((r) => setTimeout(r, 100)); } throw new Error(que); };
+const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: fotos ? 2 : 1 });
+await c.grantPermissions(["clipboard-read", "clipboard-write"]);
+let p = await c.newPage(), fallas = 0;
+p.setDefaultTimeout(8000);
+const va = async (ruta) => { await p.goto("about:blank"); await p.goto(`${url}#${ruta}`); await p.waitForSelector("main h1"); };
+const paso = async (que, f) => { try { await f(); console.log(`bien: ${que}`); } catch (e) { fallas += 1; console.log(`FALLA: ${que}. ${String(e.message).split("\n")[0]}`); } finally { await p.unroute("**/api/avance"); } };
+const problema = (n) => p.locator("#s-problemas .pro > li").nth(n - 1);
+const responde = async (ficha, n, t) => { await va(`/ficha/${ficha}`); await problema(n).locator("input").fill(t); await problema(n).getByRole("button", { name: "Comprobar" }).click(); return problema(n).locator(".dicho b").first().innerText(); };
+const foto = async (l, n) => { if (fotos) await l.screenshot({ path: path.join(fotos, `${n}.png`) }); };
+const campo = (t) => p.locator(".calc label", { hasText: t }).locator("input").first();
+
+try {
+  await paso("1. \"70.5 %\" es la respuesta cuando se pide un porcentaje", async () => assert.equal(await responde("poder", 1, "70.5 %"), "Bien"));
+  await paso("2. \"3,120\" es tres mil ciento veinte en un problema", async () => assert.equal(await responde("peso-idea", 1, "3,120"), "Bien"));
+  for (const t of ["1,200", "1.200"]) await paso(`2. una población de ${t} pide 292 personas`, async () => { await va("/ficha/cuanta-gente"); await campo("Población").fill(t); assert.equal(await p.locator(".calc .dato").innerText(), "292"); await foto(p.locator(".calc"), "calculadora-miles"); });
+  await paso("2. la proporción 0.5 y la confianza 0.95 piden 385", async () => { await va("/ficha/cuanta-gente"); await campo("Proporción").fill("0.5"); await campo("Confianza").fill("0.95"); assert.equal(await p.locator(".calc .dato").innerText(), "385"); });
+  await paso("3. el texto de la guía sigue a la calculadora", async () => {
+    await va("/guia/cuanta-gente"); await campo("Margen").fill("3");
+    await p.getByRole("button", { name: "Copiar el texto" }).click();
+    await p.getByText("Copiado.").waitFor();
+    const t = await p.evaluate(() => navigator.clipboard.readText());
+    assert.match(t, /1549 entrevistas.*±3 puntos.*2384 viviendas/);
+    await foto(p.locator(".pasos-guia"), "guia-texto");
+  });
+  await paso("4. una nota sin guardar sigue ahí al cambiar de paso y de ficha", async () => {
+    await va("/ficha/error-estandar"); await p.locator(".notas textarea").fill("Nota a medias");
+    await p.getByRole("button", { name: "Estudiar", exact: true }).click(); await p.locator(".opciones button").first().click();
+    for (;;) { const x = p.getByRole("button", { name: /^Seguir: / }); if (!(await x.count())) break; await x.click(); }
+    await p.locator(".notas textarea").fill("Explicación a medias"); await p.getByRole("button", { name: "Paso anterior" }).click();
+    await p.getByRole("button", { name: /^Seguir: / }).click();
+    assert.equal(await p.locator(".notas textarea").inputValue(), "Explicación a medias");
+    await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.locator("[data-ficha=varianzas]").waitFor();
+    await va("/ficha/error-estandar"); assert.equal(await p.locator(".notas textarea").inputValue(), "Nota a medias");
+    await p.getByText("Guardar la nota").click(); assert.equal(await p.locator(".notas textarea").inputValue(), "");
+  });
+  await paso("5. un acierto después de abrir y ocultar la solución cuenta como hecho con ayuda", async () => {
+    await va("/ficha/fpc"); await problema(1).getByText("Ver la solución").click(); await problema(1).getByText("Ocultar la solución").click();
+    await problema(1).locator("input").fill("0.8"); await problema(1).getByRole("button", { name: "Comprobar" }).click();
+    await espera(() => lineas().some((e) => e.ejercicio === "fpc-p1"), "no llegó a la carpeta");
+    const e = lineas().find((x) => x.ejercicio === "fpc-p1"); assert.deepEqual([e.bien, e.ayuda], [true, true]);
+  });
+  await paso("6. la solución nombra la opción correcta", async () => { await va("/ficha/estratos"); await problema(2).getByText("Ver la solución").click(); assert.match(await problema(2).locator(".ayuda").innerText(), /La opción correcta es: El nivel socioeconómico/); await foto(problema(2), "solucion"); });
+  await paso("7. una nota de 30 000 letras no detiene la copia", async () => {
+    await va("/ficha/varianzas"); await p.locator(".notas textarea").fill("larga ".repeat(5000)); await p.getByText("Guardar la nota").click();
+    await p.locator(".notas textarea").fill("La de después"); await p.getByText("Guardar la nota").click();
+    await espera(() => lineas().some((e) => e.texto === "La de después") && lineas().some((e) => e.texto?.length > 29_000), "no llegaron las dos");
+  });
+  await paso("8. el aviso de no cerrar sigue mientras haya algo sin guardar", async () => {
+    await va("/ficha/fpc"); await p.waitForTimeout(500); await p.route("**/api/avance", (r) => r.abort());
+    await p.evaluate(() => { const de = IDBObjectStore.prototype.put; globalThis.falla = true; IDBObjectStore.prototype.put = function (...a) { if (globalThis.falla || a[0].texto === "Primera") throw new DOMException("lleno", "QuotaExceededError"); return de.apply(this, a); }; });
+    const nota = async (t) => { await p.locator(".notas textarea").fill(t); await p.getByText("Guardar la nota").click(); await p.waitForTimeout(400); };
+    await nota("Primera"); await p.getByText("No cierres la app").waitFor();
+    await p.evaluate(() => { globalThis.falla = false; }); await nota("Segunda");
+    assert.equal(await p.getByText("No cierres la app").count(), 1);
+    await p.unroute("**/api/avance"); await va("/ficha/fpc");
+  });
+  await paso("10. la prueba de entrada cambia de orden", async () => {
+    const vistos = new Set(); for (let i = 0; i < 6; i += 1) { await va("/capitulo/1"); vistos.add(await p.locator("#entrada .opciones").innerText()); }
+    assert(vistos.size > 1, "seis veces el mismo orden");
+  });
+  await paso("11. en el repaso, un problema trae el dato del que depende", async () => {
+    // Densidad 2 ("Con la misma acumulada") es la segunda pregunta de la ficha: sale con una respuesta previa.
+    const e = { v: 1, id: "prueba-repaso-1", t: Date.now() - 5 * 86_400_000, aparato: "eq-prueba", tipo: "respuesta", ficha: "densidad", ejercicio: "densidad-p1", bien: true, ayuda: false, clase: "calcular" };
+    assert.equal(await p.evaluate(async (x) => (await fetch("/api/avance", { method: "POST", headers: { "X-Alejandria": "1" }, body: JSON.stringify([x]) })).status, e), 200);
+    await va("/repaso"); await p.getByText("Con la misma acumulada").waitFor();
+    assert.match(await p.locator(".contexto").innerText(), /entre 0.2 y 0.6/); await foto(p.locator("main .ancho").first(), "repaso");
+  });
+  const apuesta = async (id, t, antes = async () => {}) => { await va(`/laboratorio/${id}`); await p.locator("#mesa .decision").waitFor({ state: "attached" }); await antes(); await p.locator(".cifra input").fill(t); await p.locator("[data-seguridad=seguro]").click(); };
+  const revela = async () => { for (let i = 0; i < 6 && !(await p.locator("#despues").count()); i += 1) await p.locator("#mesa .figura > .fila button:visible").last().click(); await p.locator("#despues").waitFor(); };
+  await paso("laboratorio: la apuesta y los mandos siguen ahí al salir y volver", async () => {
+    await apuesta("encargo", "1.5", async () => { const r = p.locator("#mesa .decision input"); await r.nth(0).fill("10"); await r.nth(1).fill("5"); });
+    await espera(() => lineas().some((e) => e.tipo === "apuesta" && e.dinamica === "encargo"), "no llegó a la carpeta");
+    await va("/laboratorio"); await p.getByText("sin resultado todavía").waitFor();
+    await va("/laboratorio/encargo"); await p.getByText("Apuesta: 1.5 soles").waitFor(); await p.getByText("10 manzanas y 50 encuestas").waitFor(); await revela();
+    await espera(() => lineas().some((e) => e.tipo === "dinamica" && e.dinamica === "encargo" && /10x5/.test(e.decision)), "no guardó el resultado");
+    await va("/laboratorio/encargo"); await p.locator(".cifra input").waitFor();
+  });
+  await paso("laboratorio: una apuesta grande se dibuja en su sitio", async () => {
+    await apuesta("montana", "35");
+    const [a, z] = await p.evaluate(() => { // el valor que marca cada tope, leído contra el eje
+      const s = document.querySelector("#mesa .figura svg"), t = [...s.querySelectorAll("text")].filter((x) => /^−?[\d.]+$/.test(x.textContent)).map((x) => [Number(x.textContent.replace("−", "-")), x.getBoundingClientRect()]).map(([v, r]) => [v, r.x + r.width / 2]);
+      const [v1, x1] = t[0], [v2, x2] = t.at(-1); return [...s.querySelectorAll("line[stroke-dasharray='4 5'],path[stroke-dasharray='4 5']")].map((l) => { const r = l.getBoundingClientRect(); return v1 + ((r.x + r.width / 2 - x1) / (x2 - x1)) * (v2 - v1); });
+    });
+    await foto(p.locator("#mesa"), "apuesta-grande"); assert(Math.abs(z - a - 35) < 0.6, `se dibuja ${z - a}`);
+  });
+  await paso("laboratorio: con números negativos la comparación conserva el sentido", async () => { await apuesta("segunda", "-6"); await revela(); await p.getByText("El resultado está más cerca de cero que la apuesta").waitFor(); await foto(p.locator("#despues"), "negativos"); });
+  await paso("laboratorio: la apuesta de la multa no se califica", async () => {
+    await apuesta("multa", "2"); await revela(); await p.getByText("dentro del intervalo del tercer estudio").waitFor(); await foto(p.locator("article"), "multa");
+    await espera(() => lineas().some((e) => e.tipo === "dinamica" && e.dinamica === "multa"), "no llegó"); assert.equal(lineas().find((e) => e.tipo === "dinamica" && e.dinamica === "multa").cerca, undefined);
+  });
+  await paso("una búsqueda con resultado no se anota como pendiente", async () => {
+    for (const [q, hay] of [["bootstrap", true], ["zzzzqq", false]]) { await va("/"); await p.keyboard.press("Control+k"); await p.locator(".buscador input").fill(q); if (hay) { await p.locator("#hall button").first().waitFor(); await p.keyboard.press("Enter"); } else { await p.getByText("No hay resultados").waitFor(); await p.keyboard.press("Escape"); } await p.waitForTimeout(400); }
+    assert.deepEqual(lineas().filter((e) => e.tipo === "busqueda").map((e) => e.texto), ["zzzzqq"]);
+  });
+} finally { await b.close(); s.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
+process.exitCode = fallas ? 1 : 0;
