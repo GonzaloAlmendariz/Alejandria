@@ -65,6 +65,13 @@ try {
     await p.getByRole("button", { name: "Empezar de nuevo" }).click(); await p.getByRole("heading", { name: /^Paso 1 de/ }).waitFor();
     assert.equal(await p.locator(".opciones button[disabled]").count(), 0);
   });
+  await paso("Estudiar se retoma aunque el avance tarde en leerse", async () => {
+    await va("/ficha/icc/estudiar"); await p.locator(".opciones button").first().click(); await hasta("Problemas");
+    await espera(() => lineas().some((e) => e.clave === "paso:icc" && /problemas$/.test(e.valor)), "no se guardó el paso");
+    const c = await p.context().browser().newContext(), q = await c.newPage(); // Sin nada en el navegador: el avance llega de la carpeta, un segundo después.
+    await q.route("**/api/avance", async (r) => { await new Promise((s) => setTimeout(s, 1000)); await r.continue(); });
+    await q.goto(`${url}#/ficha/icc/estudiar`); await q.locator(".paso-actual", { hasText: "Apuesta" }).waitFor(); await q.locator(".paso-actual", { hasText: "Problemas" }).waitFor({ timeout: 8000 }); await q.getByText("Retomada donde quedó.").waitFor({ timeout: 8000 }); await c.close();
+  });
   await paso("el cierre cuenta los problemas, lleva al pendiente y muestra un error repetido", async () => {
     await responde("boot-no", 1, "80"); await responde("ficha-tecnica", 1, "5.33"); // El mismo error, falta la raíz, en dos fichas.
     await va("/ficha/ficha-tecnica/estudiar"); if (await p.locator(".opciones button:not([disabled])").count()) await p.locator(".opciones button").first().click();
