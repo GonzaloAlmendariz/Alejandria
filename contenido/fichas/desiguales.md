@@ -77,6 +77,8 @@ Esa es la suma de los pesos.
 :::pista
 Suma al cuadrado entre suma de cuadrados.
 :::
+:::gemelo gemelo-desiguales
+:::
 :::solución
 :::anota
 $$\frac{\n{1}{(1+1+1+5)^2}}{\n{2}{1+1+1+25}}=\frac{64}{28}\approx2.29$$

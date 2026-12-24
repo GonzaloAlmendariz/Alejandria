@@ -70,6 +70,8 @@ Usaste solo las desviaciones. Falta el tamaño.
 :::pista
 Compara $6000\cdot10$ con $2000\cdot30$.
 :::
+:::gemelo gemelo-reparto
+:::
 :::solución
 :::anota
 $$\n{1}{6000\cdot10}=60\,000=\n{2}{2000\cdot30}$$

@@ -67,6 +67,8 @@ Falta la raíz.
 :::pista
 $(1-\tfrac6{60})\cdot\tfrac{90}6$.
 :::
+:::gemelo gemelo-conglomerados
+:::
 :::solución
 :::anota
 $$\sqrt{\n{1}{\Bigl(1-\frac6{60}\Bigr)}\cdot\frac{\n{2}{90}}{\n{3}{6}}}=\sqrt{0.9\cdot15}\approx3.67$$

@@ -2,12 +2,13 @@ export type Lado = { tipo: "usa" | "casas" | "nota" | "cuenta"; titulo: string; 
 export type Parte = { titulo: string; html: string; lados: Lado[] };
 export type Problema = {
   titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string; /** "%", "soles", "puntos"... Se ve dentro del campo. */ unidad?: string }; errores: { valor: number; dice: string; /** Nombre del error en un ejercicio con números que cambian. */ id?: string; /** Uno de src/ejercicios/familias.mjs. */ familia?: string }[];
-  opciones?: { html: string; dice: string }[]; /** En qué orden se muestran, si no se mezclan. */ orden?: number[]; pistas: string[]; solucion: string;
+  opciones?: { html: string; dice: string }[]; /** En qué orden se muestran, si no se mezclan. */ orden?: number[]; /** Uno de src/ejercicios/gemelos.mjs. */ gemelo?: string; pistas: string[]; solucion: string;
   /** De dónde salen los datos que el enunciado da por sabidos: "p1", "ejemplo"... */
   /** Los datos que el problema da por sabidos. */ datos?: string; contexto?: string[];
 };
 export type TipoSeccion = "idea" | "notacion" | "supuestos" | "teorema" | "demostracion" | "amano" | "ejemplo" | "problemas" | "novale" | "r" | "informe" | "lecturas" | "explica" | "figura";
-export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; previas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string; /** Con qué comparar la explicación propia. */ modelo?: Modelo; /** El mismo cálculo, con pasos en blanco. */ repite?: Repite };
+export type Seccion = { tipo: TipoSeccion; titulo: string; html: string; filas?: [string, string, string][]; previas?: [string, string, string][]; lados?: Lado[]; partes?: Parte[]; problemas?: Problema[]; figura?: string; /** Con qué comparar la explicación propia. */ modelo?: Modelo; /** En Estudiar, la demostración va de a un paso y esto se responde antes del último. */ completa?: Completa; /** El mismo cálculo del ejemplo, con pasos en blanco. */ repite?: Repite };
+export type Completa = { html: string; opciones: { html: string; dice: string }[] };
 /** La primera columna es el ejemplo. Una celda con `valor` se pide; las demás se ven. */
 export type Celda = { ve: string; valor?: number; tol?: number; errores?: { valor: number; dice: string }[] };
 export type Repite = { filas: { nombre: string; /** El nombre sin fórmulas, para el lector de pantalla. */ llano: string; /** Qué cuenta se hace. Los datos no lo llevan. */ como?: string; celdas: Celda[] }[] };

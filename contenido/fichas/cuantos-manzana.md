@@ -82,6 +82,8 @@ Influyen dos cosas: cuánto cuesta llegar frente a entrevistar, y cuánto difier
 :::pista
 $180/20=9$ y $(1-0.1)/0.1=9$.
 :::
+:::gemelo gemelo-cuantos-manzana
+:::
 :::solución
 :::anota
 $$\sqrt{\n{1}{\frac{180}{20}}\cdot\n{2}{\frac{0.9}{0.1}}}=\sqrt{9\cdot9}=9$$
