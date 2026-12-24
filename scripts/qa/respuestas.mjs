@@ -188,6 +188,16 @@ try {
     assert.match(antes, /Resultado: −12/); assert.equal(await p.locator(".tras").innerText(), antes); assert.equal(await p.locator("#frase").inputValue(), "Reciben quienes tienen menos");
     const n = lineas().filter((e) => e.tipo === "dinamica" && e.dinamica === "a-quien").length; await p.locator("#mesa .figura > .fila button:visible").last().click(); await p.waitForTimeout(1500); assert.equal(lineas().filter((e) => e.tipo === "dinamica" && e.dinamica === "a-quien").length, n);
   });
+  await paso("laboratorio: la segunda apuesta trae otros datos, y la recta se arrastra", async () => {
+    await va("/laboratorio/montana"); await p.locator("#mesa .figura svg, .cifra input").first().waitFor({ state: "attached" });
+    if (await p.getByText("Apuesta: ", { exact: false }).count()) { await revela(); await va("/laboratorio/montana"); } // quedaba una apuesta sin resultado
+    const campo = p.locator(".cifra input"); await campo.fill("5"); const asa = p.locator("#mesa [data-asa='1']"), c = await asa.boundingBox();
+    await p.mouse.move(c.x + c.width / 2, c.y + 22); await p.mouse.down(); await p.mouse.move(c.x + c.width / 2 + 60, c.y + 22, { steps: 4 }); await p.mouse.up(); const v = Number(await campo.inputValue()); assert(v > 5.3 && v < 12, `quedó en ${v}`);
+    await asa.focus(); await p.keyboard.press("ArrowRight"); assert.equal(Number(await campo.inputValue()).toFixed(1), (v + 0.2).toFixed(1));
+    await p.locator("[data-seguridad=creo]").click(); await revela(); await p.getByText("Leer sin escribir").click(); await p.getByText("Apostar con estos datos").click(); await p.getByText("25 hogares en lugar de 100").waitFor(); await campo.fill("13.3"); await p.locator("[data-seguridad=creo]").click(); await revela();
+    await p.locator(".tras").getByText("el ancho se duplica").waitFor(); await p.locator(".tras").getByText("Primer caso").waitFor(); await foto(p.locator("#mesa"), "segunda-apuesta");
+    await espera(() => lineas().some((e) => e.tipo === "dinamica" && e.dinamica === "montana" && e.decision === "n=25"), "no guardó la segunda"); await va("/laboratorio"); await p.getByRole("button", { name: /La montaña de promedios/ }).click(); await p.getByText("Última: apuesta 13.3, resultado 7.").waitFor(); await foto(p.locator(".historial"), "historial");
+  });
   await paso("un problema de la ficha conserva su respuesta y cuenta un solo intento al día", async () => {
     assert.equal(await responde("icc", 1, "998"), "Incorrecto"); const cuantas = () => lineas().filter((e) => e.tipo === "respuesta" && e.ejercicio === "icc-p1").length;
     await espera(() => cuantas() === 1, "no llegó"); await p.evaluate(() => { location.hash = "/ficha/deff"; }); await p.getByRole("heading", { level: 1, name: /Efecto de diseño/ }).waitFor();

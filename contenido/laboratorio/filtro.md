@@ -9,7 +9,10 @@ apuesta:
   unidad: de cada 100
   max: 100
   rangos:
-    - [75, 100, "El 90 % es lo que acierta la pregunta entre quienes reciben el programa. Aquí se parte de quienes respondieron que sí, que son otro grupo."]
+    - [75, 100, "El 90 % es lo que acierta la pregunta entre quienes reciben el programa. Aquí se parte de quienes respondieron que sí, que son otro grupo.", ""]
+    - [38, 42, "Coincide con el primer caso. Al haber más hogares con el programa, hay menos síes falsos.", "50 "]
+segunda:
+  - [[450, null, null], "Ahora la mitad de los hogares recibe el programa. La pregunta filtro es la misma."]
 ---
 En La Ciudad, 90 de los 900 hogares reciben un programa. La encuesta tiene una pregunta filtro: la responden bien 90 de cada 100 hogares que lo reciben. Entre los que no lo reciben, 15 de cada 100 se confunden y dicen que sí.
 

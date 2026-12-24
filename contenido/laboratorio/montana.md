@@ -9,6 +9,9 @@ apuesta:
   unidad: soles
   rangos:
     - [20, 1000, "Ese es aproximadamente el ancho de los hogares. Aquí se cuentan promedios, y dentro de cada uno los valores altos y bajos ya se compensaron."]
+    - [12.5, 14, "Coincide con multiplicar por cuatro el ancho de 100 hogares. Con cuatro veces menos hogares, el ancho se duplica.", n=25]
+segunda:
+  - [[0, null], "Ahora cada muestra tiene 25 hogares en lugar de 100."]
 ---
 Se sortean 100 hogares de los 900 de La Ciudad y se anota su gasto promedio. Se repite mil veces, cada vez con otros hogares. Los promedios varían de una muestra a otra y se acumulan alrededor de un valor.
 

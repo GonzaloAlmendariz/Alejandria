@@ -55,6 +55,7 @@ cerca(seis((3, 7, 7, 11)), 1.63, 0.005)
 cerca(81 / (81 + 121.5), 0.40)
 dice("filtro", "81 dicen que sí", "unos 122", "203 síes", "40 de cada 100")
 gemelo("filtro", 100 * 45 / 140)
+cerca(100 * 405 / (405 + 0.15 * 450), 86, 0.5)  # segunda apuesta, con la mitad de los hogares en el programa
 
 # Repartos: la brecha de partida más los 3 soles.
 o = sorted(Y)
@@ -77,6 +78,8 @@ assert 0.41 < p < 0.44
 cerca(d, 7.6, 0.06)
 p, d = publican(500)
 assert 0.78 < p < 0.82 and d < 5.8
+p, d = publican(50)
+cerca(d, 13.6, 0.05)  # segunda apuesta
 dice("publica", "7.6 en vez de 5", "8 de cada 10")
 gemelo("publica", 2 * 2.8**2 * 100 / 4)
 gemelo("sube-baja", 120 - 50 * 0.6)
@@ -95,6 +98,7 @@ cerca(dos(6, 22), 1.91, 0.005)
 cerca(dos(20, 4), 1.09, 0.005)
 assert 6 * (60 + 22 * 15) <= 2400 and 20 * (60 + 4 * 15) == 2400
 dice("encargo", "132 encuestas y un error de 1.91", "80 encuestas y 1.09")
+cerca(1.91 * sqrt(132 / 80), 2.45, 0.005)  # el error de la segunda apuesta, si solo contara el número de encuestas
 cerca(sqrt((1 - 132 / 900) * S2(Z) / 132), 0.73, 0.005)  # sortear 132 hogares uno por uno
 # Repartir por manzanas frente a hogares: las 18 manzanas de cada grupo son la mitad de las 36.
 for cual, veces in (("mezclados", 2.8), ("parecidos", 4.5)):
@@ -114,5 +118,6 @@ abre = [max(0.15, min(0.9, 1.05 - 0.025 * g)) for g in Z]
 assert 0.47 < media(abre) < 0.55
 una, tres = sesgo(abre), sesgo([1 - (1 - x) ** 3 for x in abre])
 assert 0.45 < tres / una < 0.58, tres / una
+cerca(tres, -1.9, 0.1)  # segunda apuesta
 dice("segunda", "cerca de la mitad", "se equivoca la mitad")
 gemelo("segunda", 20 - 24)

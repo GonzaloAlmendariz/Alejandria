@@ -1,11 +1,15 @@
 import { azar, fijo, type Azar } from "../comun/numeros";
-import { anima, boton, C, CAMBIO, circ, dice, el, fila, FIGURA, filete, lin, r1, real, rec, svg, txt, type Caja } from "../figuras/kit";
+import { anima, arrastra, boton, C, CAMBIO, circ, dice, el, fila, FIGURA, filete, lin, r1, real, rec, svg, txt, type Caja } from "../figuras/kit";
 
 export type Salida = { real: number; decision?: string };
 /** Lo que recibe una dinámica: la caja de dibujo, los mandos que se congelan al apostar y cómo avisar a la página.
  *  Los mandos vacíos o escondidos aparecen al revelar, para explorar. */
-export type Mesa = Caja & { semilla: number; mandos: HTMLFieldSetElement; listo(si: boolean): void; revela(s: Salida): void };
-export type Juego = (m: Mesa) => { alApostar(v: number): void; previo?(v: number): void };
+export type Mesa = Caja & { semilla: number; mandos: HTMLFieldSetElement; listo(si: boolean): void; revela(s: Salida): void;
+  /** La apuesta se movió con el dedo o con las flechas sobre la figura. */
+  propone(v: number): void;
+  /** La simulación del caso anterior, en una segunda apuesta: se ve como contorno. */
+  previa: unknown[] };
+export type Juego = (m: Mesa) => { alApostar(v: number): void; previo?(v: number): void; vista?(): unknown[] };
 
 /** Marcas redondas para un eje. */
 export function marcas(lo: number, hi: number, cuantas = 6) {
@@ -22,6 +26,8 @@ type Opciones<U extends Uno> = {
   cuenta: (l: U[]) => Salida & { dice: string }; linea: () => [number, string]; apuesta: (v: number) => [number, number];
   /** La apuesta se dibuja antes de repetir solo si no delata el valor real. */
   antes?: boolean; veces?: () => number;
+  /** De un punto de la recta a la apuesta, si se puede arrastrar. Solo donde la recta no delata la respuesta. */
+  deRecta?: (x: number) => number;
   /** Se llama una vez, al salir el resultado. */
   alRevelar?: () => void;
 };
@@ -37,7 +43,9 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
   const sueltos: U[] = [];
   let cae = 1;
   /** La última simulación completa, la que quedó como contorno y el aviso de que un mando se sigue moviendo. */
-  let buena: U[] = [], contorno: U[] = [], quieto = 0;
+  let buena: U[] = [], contorno = m.previa as U[], quieto = 0;
+  /** Mientras no se registra, la apuesta se arrastra. Al tomarla, la recta no cambia de escala hasta soltarla. */
+  let puesta = false, fija: [number, number] | null = null;
   const b1 = boton(f, o.botones[0], () => {
     const y = o.una(azar(m.semilla + 17 * ++tanda));
     sueltos.push(y); habla.innerHTML = o.diceUno(y);
@@ -46,17 +54,21 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
   }, true);
   const b2 = boton(f, o.botones[1], () => mil(), true);
   f.hidden = b2.hidden = true;
+  if (contorno.length) habla.textContent = "El contorno es la simulación del primer caso.";
   /** La recta de la dinámica, más ancha si la apuesta no cabe: recortarla la haría parecer otro número. */
   const recta = (): [number, number] => {
     const [lo, hi] = o.eje();
+    if (fija) return fija;
     if (apuesta === null || !(o.antes || visto)) return [lo, hi];
     const [p, q] = o.apuesta(apuesta), aire = (Math.max(hi, p, q) - Math.min(lo, p, q)) * 0.04;
     return [Math.min(p, q) < lo ? Math.min(p, q) - aire : lo, Math.max(p, q) > hi ? Math.max(p, q) + aire : hi];
   };
+  const propone = (v: number) => { apuesta = Math.round(v * 10) / 10; m.propone(apuesta); pinta(); };
   const pinta = () => {
     // Sin apuesta no hay nada que mirar: la recta aparece al escribirla.
-    lienzo.s.style.display = apuesta === null ? "none" : ""; habla.hidden = !sueltos.length && !visto;
-    if (apuesta === null) return;
+    const hay = apuesta !== null || !!contorno.length;
+    lienzo.s.style.display = hay ? "" : "none"; habla.hidden = !sueltos.length && !visto && !contorno.length;
+    if (!hay) return;
     const w = lienzo.ancho(), h = w < 560 ? 250 : 310, pie = 52, [lo, hi] = recta(), X = (x: number) => ((Math.max(lo, Math.min(hi, x)) - lo) / (hi - lo)) * (w - 24) + 12, n = Math.min(60, Math.round(w / 12)), a = (w - 24) / n;
     const todos = Array<number>(n).fill(0), si = Array<number>(n).fill(0);
     for (const y of l) { const k = Math.min(n - 1, Math.floor((X(y.x) - 12) / a)); todos[k]++; if (y.si !== false) si[k]++; }
@@ -74,6 +86,7 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
     if (apuesta !== null && (o.antes || visto)) {
       const [p, q] = o.apuesta(apuesta), xp = X(p), xq = X(q), medio = (xp + xq) / 2, ancla = medio < 80 ? "start" : medio > w - 80 ? "end" : "middle";
       s += lin([xp, 26], [xq, 26], C.tinta, 3) + [xp, xq].map((x) => lin([x, 20], [x, base], C.tinta, 2, 'stroke-dasharray="4 5"')).join("") + txt(ancla === "start" ? 12 : ancla === "end" ? w - 12 : medio, 14, "Apuesta", { a: ancla, w: 600 });
+      if (o.deRecta && !puesta) s += [...new Set([xp, xq])].map((x, i) => `<g data-asa="${i}" class="tirar" tabindex="0" role="slider" aria-label="Apuesta" aria-valuenow="${apuesta}">${rec(x - 22, 4, 44, base - 4, "transparent")}${circ(x, 26, 11, "#fff", filete)}</g>`).join("");
     }
     if (visto) { const [x, t] = o.linea(), der = X(x) > w * 0.5; s += real([X(x), base], [X(x), 40]) + txt(X(x) + (der ? -8 : 8), 54, t, { a: der ? "end" : "start", color: C.real, halo: "var(--escena)", w: 600 }); }
     lienzo.pon(w, h, s);
@@ -103,9 +116,16 @@ export function banco<U extends Uno>(m: Mesa, o: Opciones<U>) {
   /** Lo que había antes de empezar a mover un mando queda como contorno. */
   const empieza = () => { if (!quieto) contorno = buena; clearTimeout(quieto); quieto = 0; };
   m.dibuja(pinta);
+  if (o.deRecta) {
+    const deX = (x: number) => { const [lo, hi] = recta(), w = lienzo.ancho(); return lo + ((x - 12) / (w - 24)) * (hi - lo); };
+    lienzo.s.addEventListener("pointerdown", (e) => { if ((e.target as Element).closest("[data-asa]")) fija = recta(); });
+    arrastra(lienzo.s, (_, [x]) => { const [lo, hi] = recta(); propone(o.deRecta!(Math.max(lo, Math.min(hi, deX(x))))); }, (i, dx, dy) => propone(o.deRecta!(o.apuesta(apuesta!)[i] + (dx || dy) * 0.1)));
+    for (const t of ["pointerup", "pointercancel"] as const) lienzo.s.addEventListener(t, () => { if (fija) { fija = null; pinta(); } });
+  }
   return {
+    vista: () => buena.slice(0, 1000),
     previo(v: number) { apuesta = Number.isFinite(v) ? v : null; pinta(); },
-    alApostar(v: number) { apuesta = v; f.hidden = false; pinta(); },
+    alApostar(v: number) { apuesta = v; puesta = true; f.hidden = false; pinta(); },
     /** El diseño de los mandos no se puede simular: la figura sigue con el anterior y lo dice. */
     noSimula(porque: string) {
       b1.disabled = b2.disabled = true;
