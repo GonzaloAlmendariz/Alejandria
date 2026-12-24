@@ -43,7 +43,7 @@ describe("las descargas para leer fuera de la app", () => {
 it("una nota escrita junto a un paso dice cuál es, y la carpeta la acepta", () => {
   const e = ev(1, { tipo: "nota", ficha: "varianzas", clase: "duda", texto: "a", paso: { en: "demostracion", titulo: "2. Cuadrado" } });
   expect(reconoce(e)).toBe(true);
-  expect(notasEnTexto([e], fichas)).toContain('**Duda sobre "2. Cuadrado", 24 de diciembre de 2026.** a');
+  expect(notasEnTexto([e], [])).toContain('**Duda sobre "2. Cuadrado", 24 de diciembre de 2026.** a');
 });
 
 it("quitar una búsqueda de la lista se puede deshacer", () => {
