@@ -247,9 +247,9 @@ export function compilaGuia(archivo) {
   return {
     id: path.basename(archivo, ".md"), orden: c.orden, titulo: c.titulo, preguntas: c.preguntas ?? [], html: texto(intro),
     pasos: pasos.map(([titulo, d]) => {
-      const [t, l] = bloques(d), extra = l.find((x) => !["calculadora", "copia"].includes(x.tipo));
+      const [t, l] = bloques(d), extra = l.find((x) => !["calculadora", "copia", "campos"].includes(x.tipo));
       if (extra) throw new Error(`${archivo}: bloque desconocido ":::${extra.tipo}" en una guía`);
-      return { titulo, html: texto(t), calculadora: conDatos(l.find((x) => x.tipo === "calculadora")?.arg), copia: l.find((x) => x.tipo === "copia")?.dentro };
+      return { titulo, html: texto(t), calculadora: conDatos(l.find((x) => x.tipo === "calculadora")?.arg), copia: l.find((x) => x.tipo === "copia")?.dentro, campos: l.find((x) => x.tipo === "campos")?.arg?.split(/\s+/) };
     }),
   };
 }
