@@ -27,3 +27,17 @@
 .jugada:has(>.ciudad-marco)>.decision{grid-area:1/1/5/2;display:grid}
 .jugada:has(>.ciudad-marco)>.ciudad-marco{grid-area:5/1/6/3}
 }
+
+/* Apuestas y resultados: una fila por dinámica, con el resultado al centro. */
+.separada{margin-top:64px}.separada>.leer{margin:12px 0 24px}
+.historial button{display:grid;gap:4px 24px;width:100%;min-height:56px;align-items:center;border:0;border-top:1px solid var(--linea);background:none;color:inherit;text-align:left;padding:12px 0;font:400 18px/28px var(--lectura);cursor:pointer}
+.historial button:hover{background:var(--papel-2)}.historial button>b{font-weight:500}
+.historial .escala>div,.historial .pista{position:relative;height:28px}.historial .escala span{position:absolute;transform:translateX(-50%);white-space:nowrap;font:500 14px/28px var(--interfaz)}
+.historial .escala span:first-child{transform:translateX(-25%)}.historial .escala span:last-child{transform:translateX(-75%)}
+.historial .pista i{position:absolute;top:50%}.historial .pista .cerca{top:0;bottom:0;background:var(--papel-2)}.historial button:hover .cerca{background:var(--papel)}
+.historial .pista .valor{left:50%;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--rojo-texto)}
+.historial .pista .une{height:2px;margin-top:-1px;background:var(--tinta)}
+.historial .punto{width:18px;height:18px;margin:-9px;border-radius:50%;border:2px solid var(--tinta);background:var(--papel)}.historial .punto.ultima{background:var(--tinta)}
+.historial .cifras{font:500 15px/24px var(--interfaz)}
+.cuadros{display:flex;flex-wrap:wrap;gap:6px}.cuadros i{width:18px;height:18px;border:2px solid var(--tinta)}.cuadros .si{background:var(--tinta)}
+@media (min-width:861px){.historial :is(.escala,button){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.historial .escala>div,.historial .pista,.historial .menor,.historial .cifras{grid-column:2}}

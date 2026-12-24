@@ -286,7 +286,7 @@ export function compilaDinamica(archivo) {
   const { p: pregunta, unidad = "", o, min = 0, max, rangos = [] } = c.apuesta;
   return {
     id, orden: c.orden, titulo: c.titulo, capitulo: c.capitulo, fichas: c.fichas, linea: c.linea, html: texto(encargo), despues: texto(p["Después"]), senal: texto(p["Señal de aprendizaje"]),
-    apuesta: { p: texto(pregunta, true), unidad, o, min, max, rangos: rangos.map(([de, a, dice, solo]) => ({ de, a, dice: texto(dice, true), solo: solo && [solo].flat() })) }, gemelo: problema(corta(p.Gemelo, "###")[1][0], id),
+    apuesta: { p: texto(pregunta, true), unidad, o, min, max, rangos: rangos.map(([de, a, dice, solo]) => ({ de, a, dice: texto(dice, true), solo: solo && [solo].flat() })) }, segunda: (c.segunda ?? []).map(([mandos, dice]) => ({ mandos, dice: texto(dice, true) })), gemelo: problema(corta(p.Gemelo, "###")[1][0], id),
   };
 }
 

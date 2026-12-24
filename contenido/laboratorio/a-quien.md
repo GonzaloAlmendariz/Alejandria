@@ -11,6 +11,10 @@ apuesta:
   rangos:
     - [3, 3, "Coincide con el efecto del programa. La diferencia observada también incluye la que ya había entre los dos grupos.", [pobres, distritos, anotan]]
     - [-15, -15, "Coincide con la diferencia que ya había. Falta sumar los 3 soles del programa.", pobres]
+    - [-12, -12, "Coincide con el reparto a los que menos gastan. Con el sorteo, la diferencia de partida es cero en promedio.", hogar]
+segunda:
+  - [[3, null], "Ahora los 450 hogares se eligen por sorteo entre los 900."]
+  - [[0, null], "Ahora el programa llega a los 450 hogares que menos gastan."]
 ---
 Hay cupo para 450 de los 900 hogares. El programa aumenta el gasto de cada hogar que entra en 3 soles exactos. Quien lo evalúa no conoce ese dato.
 

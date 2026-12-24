@@ -17,15 +17,25 @@ export const frenteAlTercero = (a: number) => (a >= 0.1 && a <= 2.1 ? "La apuest
 export const cerca = (apuesta: number, real: number, deCien = false) => deCien ? Math.abs(apuesta - real) <= 5 : (real === 0 ? apuesta === 0 : apuesta / real >= 0.8 && apuesta / real <= 1.25);
 export const claveGemelo = (id: string) => `laboratorio-${id}`;
 /** La primera apuesta de cada pregunta. Al repetirla con los mismos datos la respuesta ya se conoce, así que no suma. */
-const primeras = (l: Apuesta[]) => {
+export const primeras = (l: Apuesta[]) => {
   const v = new Set<string>();
   return l.filter((e) => { const k = ["sube-baja", "inventa"].includes(e.dinamica) ? e.dinamica : `${e.dinamica} ${e.decision}`; return !v.has(k) && v.add(k); }); // en esas dos, la decisión es lo que se respondió
+};
+/** Las que se marcaron con mucha seguridad y quedaron lejos, hasta que otra con otros datos queda cerca. Primero la más reciente. */
+export const porRevisar = (l: Apuesta[]) => {
+  const p = primeras(l).filter((e) => seCalifica(e.dinamica));
+  return p.filter((u) => u.seguridad === "seguro" && !u.cerca && !p.some((e) => e.dinamica === u.dinamica && e.t > u.t && e.cerca)).filter((u, i, t) => t.findLastIndex((x) => x.dinamica === u.dinamica) === i).reverse().slice(0, 3);
+};
+/** Por dinámica, la primera apuesta y la última hecha con otros datos. Cada una, como cuántas veces el resultado: nada si el signo es el contrario. */
+export const historial = (l: Apuesta[]) => {
+  const p = primeras(l).filter((e) => seCalifica(e.dinamica)), veces = (e?: Apuesta) => (e && e.real !== 0 && e.apuesta / e.real > 0 ? e.apuesta / e.real : null);
+  return [...new Set(p.map((e) => e.dinamica))].map((id) => { const suyas = p.filter((e) => e.dinamica === id), a = suyas[0], z = suyas.length > 1 ? suyas.at(-1) : undefined; return { id, a, z, va: veces(a), vz: veces(z) }; });
 };
 /** Cuántas veces quedaste cerca según lo seguro que estabas. */
 export const calibra = (l: Apuesta[]) => SEGURIDAD.map(([k, dice]) => { const s = primeras(l).filter((e) => e.seguridad === k && seCalifica(e.dinamica)); return { k, dice, n: s.length, bien: s.filter((e) => e.cerca).length }; });
 /** De dónde sale una apuesta reconocible. Un número exacto se explica aunque haya quedado cerca. */
 export const explica = (rangos: Dinamica["apuesta"]["rangos"], apuesta: number, decision: string, bien: boolean) =>
-  rangos.find((x) => apuesta >= x.de && apuesta <= x.a && (!bien || x.de === x.a) && (!x.solo || x.solo.some((s) => decision.startsWith(s))))?.dice;
+  rangos.find((x) => apuesta >= x.de && apuesta <= x.a && (!bien || x.de === x.a) && (!x.solo || x.solo.some((s) => (s ? decision.startsWith(s) : !decision))))?.dice;
 /** Una frase que compara la apuesta con lo que salió. */
 export function compara(a: number, r: number, deCien = false) {
   if (cerca(a, r, deCien)) return "Quedaste cerca.";

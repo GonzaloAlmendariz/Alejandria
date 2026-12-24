@@ -5,7 +5,7 @@ import { GASTO, MU, PARADAS } from "../src/figuras/ciudad3d";
 // @ts-expect-error módulo de construcción sin tipos
 import { todo } from "../scripts/contenido.mjs";
 import { JUEGOS } from "../src/laboratorio";
-import { apuestas, calibra, cerca, compara, explica, sinResultado } from "../src/laboratorio/apuestas";
+import { apuestas, calibra, cerca, compara, explica, historial, porRevisar, sinResultado, type Apuesta } from "../src/laboratorio/apuestas";
 import type { Dinamica, Ficha } from "../src/tipos";
 import { audita, brecha, cercanos, cuesta, dosEtapas, errorDosEtapas, estudio, mejor, ordenaBien, promedio, repite, reparte, visita, VISITAS, type Medida } from "../src/laboratorio/cuentas";
 
@@ -68,7 +68,7 @@ describe("laboratorio", () => {
 
 const { fichas, dinamicas } = todo(path.resolve(import.meta.dirname, "..")) as { fichas: Ficha[]; dinamicas: Dinamica[] };
 it.each(dinamicas.map((d) => [d.id, d] as const))("dinámica %s", (id, d) => {
-  const ids = new Set(fichas.map((f) => f.id)), t = JSON.stringify(d).replace(/<svg.*?<\/svg>/g, "");
+  const ids = new Set(fichas.map((f) => f.id)), t = JSON.stringify({ ...d, segunda: d.segunda.map((s) => s.dice) }).replace(/<svg.*?<\/svg>/g, "");
   expect(JUEGOS[id], "tiene su figura").toBeTruthy();
   for (const x of [...d.fichas, ...[...t.matchAll(/data-termino=\\"([^"\\]+)/g)].map((m) => m[1])]) expect(ids.has(x), x).toBe(true);
   expect(fichas.find((f) => f.id === d.fichas[0])!.cap, "la primera ficha es del capítulo").toBe(d.capitulo);
@@ -92,6 +92,28 @@ it("explica un número reconocible solo con la decisión que le toca", () => {
   expect(explica(r, 3, "hogar", true)).toBeUndefined();
   expect(explica(r, -15, "pobres", true)).toMatch(/3 soles/);
   expect(explica(dinamicas.find((d) => d.id === "auditoria")!.apuesta.rangos, 92, "mezclados", true)).toBeUndefined();
+});
+it("la segunda apuesta trae otros datos y sus errores previsibles se explican", () => {
+  const con = dinamicas.filter((d) => d.segunda.length);
+  expect(con.map((d) => d.id).sort()).toEqual(["a-quien", "auditoria", "encargo", "filtro", "montana", "publica", "segunda"]);
+  for (const d of con) for (const s of d.segunda) { expect(s.dice.length, d.id).toBeGreaterThan(20); expect(s.mandos.some((x) => x !== null), d.id).toBe(true); }
+  const r = (id: string) => dinamicas.find((d) => d.id === id)!.apuesta.rangos;
+  expect(explica(r("montana"), 13.3, "n=25", false)).toMatch(/se duplica/);
+  expect(explica(r("montana"), 13.3, "n=100", false)).toBeUndefined();
+  expect(explica(r("filtro"), 40, "50 0.9 0.15", false)).toMatch(/primer caso/);
+  expect(explica(r("filtro"), 90, "", false)).toMatch(/^El 90.% es lo que acierta/);
+  expect(explica(r("filtro"), 90, "50 0.9 0.15", true)).toBeUndefined();
+  expect(explica(r("a-quien"), -12, "hogar", false)).toMatch(/menos gastan/);
+  expect(explica(r("encargo"), 2.5, "mezclados 20x4", false)).toMatch(/número de encuestas/);
+});
+it("el historial cuenta la primera apuesta de cada pregunta y separa los signos contrarios", () => {
+  const e = (t: number, dinamica: string, apuesta: number, real: number, decision: string, cerca = false) => ({ v: 1, id: String(t), t, aparato: "eq-prueba", tipo: "dinamica", dinamica, apuesta, real, decision, cerca, seguridad: "seguro", semilla: t }) as Apuesta;
+  const l = [e(1, "montana", 33, 3.3, "n=100"), e(2, "montana", 3.3, 3.3, "n=100", true), e(3, "a-quien", 3, -12, "pobres"), e(4, "multa", 2, 1.2, "")];
+  expect(historial(l).map((x) => [x.id, x.va && Math.round(x.va), x.vz])).toEqual([["montana", 10, null], ["a-quien", null, null]]);
+  expect(porRevisar(l).map((x) => x.id)).toEqual(["3", "1"]); // repetir la misma pregunta no la saca
+  const m = [...l, e(5, "montana", 7, 7, "n=25", true)];
+  expect(historial(m)[0].vz).toBe(1);
+  expect(porRevisar(m).map((x) => x.id)).toEqual(["3"]);
 });
 it("recuerda la apuesta sin resultado y no califica la de la multa", () => {
   const base = { v: 1, aparato: "eq-prueba", apuesta: 2, seguridad: "seguro" } as const;
