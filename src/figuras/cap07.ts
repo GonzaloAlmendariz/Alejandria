@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, S2, sortea, suma, tCuantil, tFuera, type Azar } from "../comun/numeros";
 import { MANZANAS, MU, PARADAS } from "./ciudad3d";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, real, rec, recuerda, svg, txt, type Figura } from "./kit";
+import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, NOMBRE, real, rec, recuerda, svg, txt, type Figura } from "./kit";
 
 const punteado = 'stroke-dasharray="7 6"', borde = `stroke="${C.tinta}" stroke-width="1.5"`;
 
@@ -64,7 +64,7 @@ export const falsasAlarmas: Figura = (c) => {
   let rho = 0.1, por = "turno", sem = 1;
   elige(c.raiz, [["turno", "Comparar por turno"], ["sexo", "Comparar por sexo"]], por, (v) => { por = v; pinta(); });
   const s = svg(c.raiz, "Cien encuestas; en negro, las que detectan una diferencia que no existe"), nota = dice(c.raiz);
-  mando(c.raiz, { rotulo: "Parecido entre compañeros", min: 0, max: 0.3, paso: 0.01, valor: rho, formato: (v) => fijo(v, 2), alMover: (v) => { rho = v; pinta(); } });
+  mando(c.raiz, { rotulo: NOMBRE.icc("compañeros"), min: 0, max: 0.3, paso: 0.01, valor: rho, formato: (v) => fijo(v, 2), alMover: (v) => { rho = v; pinta(); } });
   boton(fila(c.raiz), "Otras cien encuestas", () => { sem++; pinta(); }, true);
   const corteF = (gl: number) => tCuantil(0.975, gl) ** 2, F18 = corteF(18), F19 = corteF(19);
   const una = (r: Azar) => {

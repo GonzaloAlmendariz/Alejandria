@@ -16,7 +16,6 @@ export const maximoCurva: Figura = (c) => {
   const n = 10, L = (x: number) => k * x - n * Math.log(1 + Math.exp(x)), p = (x: number) => 1 / (1 + Math.exp(-x)), d = (x: number) => k - n * p(x), d2 = (x: number) => -n * p(x) * (1 - p(x));
   const s = svg(c.raiz, "Curva del logaritmo de la verosimilitud con su pendiente y la parábola del siguiente paso"), nota = dice(c.raiz), f = fila(c.raiz);
   boton(f, "Dar un paso", () => { para(); const a = t, b = Math.max(-4, Math.min(4, t - d(t) / d2(t))); cam = [...cam, b]; para = anima(FIGURA, (u) => { t = a + (b - a) * u; pinta(); }); }, true);
-  boton(f, "Empezar de nuevo", () => { para(); t = -0.8; cam = [t]; pinta(); });
   const g = el("div", "mandos", "", c.raiz);
   mando(g, { rotulo: "Síes, de diez", min: 1, max: 10, paso: 1, valor: k, alMover: (v) => { para(); k = v; t = -0.8; cam = [t]; pinta(); } });
   const pinta = () => {
@@ -32,7 +31,7 @@ export const maximoCurva: Figura = (c) => {
 export const curvatura: Figura = (c) => {
   let n = 20, q = 0.6;
   const s = svg(c.raiz, "Cerro de la verosimilitud con la parábola que lo imita y el error estándar"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), N = [10, 20, 50, 100, 200, 400];
-  mando(g, { rotulo: "Encuestas", min: 0, max: 5, paso: 1, valor: 1, formato: (v) => String(N[v]), alMover: (v) => { n = N[v]; pinta(); } });
+  mando(g, { rotulo: "Entrevistas", min: 0, max: 5, paso: 1, valor: 1, formato: (v) => String(N[v]), alMover: (v) => { n = N[v]; pinta(); } });
   mando(g, { rotulo: "Proporción de síes", min: 0.1, max: 0.9, paso: 0.1, valor: q, formato: (v) => fijo(v, 1), alMover: (v) => { q = v; pinta(); } });
   const pinta = () => {
     const W = s.ancho(), H = 320, k = Math.round(n * q), l = ele(k, n), J = n / (q * (1 - q)), e = 1 / Math.sqrt(J), P = plano(W, H, { x: [0, 1], y: [0, 1.12], xs: [0, 0.25, 0.5, 0.75, 1], ys: [], izq: 12, rx: "proporción" }), a = Math.max(0, q - 1.96 * e), b = Math.min(1, q + 1.96 * e), L = (x: number) => (x <= 0 || x >= 1 ? 0 : Math.exp(l(x)));
@@ -70,7 +69,7 @@ export const buenEstimador: Figura = (c) => {
 export const cramer: Figura = (c) => {
   let n = 50, sd = 9;
   const s = svg(c.raiz, "Varianza de varios estimadores comparada con el piso de Cramér-Rao"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  mando(g, { rotulo: "Encuestas", min: 20, max: 200, paso: 10, valor: n, alMover: (v) => { n = v; pinta(); } });
+  mando(g, { rotulo: "Entrevistas", min: 20, max: 200, paso: 10, valor: n, alMover: (v) => { n = v; pinta(); } });
   mando(g, { rotulo: "Desviación de los datos", min: 3, max: 12, paso: 1, valor: sd, alMover: (v) => { sd = v; pinta(); } });
   const pinta = () => {
     const p = (sd * sd) / n, V: [string, number][] = [["Promedio de todas", p], ["Mediana", (Math.PI / 2) * p], ["Promedio de la mitad", 2 * p], ["Pesos al azar, de 1 a 3", (13 / 12) * p]], W = s.ancho(), H = 290, mx = 2.3 * p, x0 = 0, w = W - 60, X = (v: number) => x0 + (v / mx) * w;
@@ -87,7 +86,7 @@ export const tresPruebas: Figura = (c) => {
   elige(c.raiz, [["w", "Wald"], ["u", "Puntaje"], ["r", "Razón"]], que, (v) => { que = v; pinta(); });
   const s = svg(c.raiz, "Curva del logaritmo de la verosimilitud con la hipótesis y la cumbre"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   const mk = mando(g, { rotulo: "Síes", min: 0, max: 100, paso: 1, valor: k, alMover: (v) => { k = Math.min(v, n); if (k !== v) mk.pon(k); pinta(); } });
-  mando(g, { rotulo: "Encuestas", min: 10, max: 100, paso: 10, valor: n, alMover: (v) => { k = Math.round((k / n) * v); n = v; mk.pon(k); pinta(); } });
+  mando(g, { rotulo: "Entrevistas", min: 10, max: 100, paso: 10, valor: n, alMover: (v) => { k = Math.round((k / n) * v); n = v; mk.pon(k); pinta(); } });
   mando(g, { rotulo: "Hipótesis", min: 0.05, max: 0.95, paso: 0.05, valor: p0, formato: (v) => fijo(v, 2), alMover: (v) => { p0 = v; pinta(); } });
   const pinta = () => {
     const l = ele(k, n), h = k / n, w = (h - p0) ** 2 / ((h * (1 - h)) / n), u = (h - p0) ** 2 / ((p0 * (1 - p0)) / n), r = Math.max(0, -2 * l(p0)), W = s.ancho(), H = 320, bajo = Math.max(6, Math.min(40, 1.5 * r / 2 + 3)), P = plano(W, H, { x: [0, 1], y: [-bajo, bajo * 0.12], xs: [0, 0.25, 0.5, 0.75, 1], ys: [], izq: 12, rx: "proporción" }), y0 = Math.max(-bajo, l(p0)), pd = k / p0 - (n - k) / (1 - p0), a = Math.max(0, p0 - 0.14), b = Math.min(1, p0 + 0.14), base = P.Y(-bajo);
@@ -148,8 +147,8 @@ export const conjugados: Figura = (c) => {
   let m = 0.3, v = 50, n = 150, h = 0.4;
   const s = svg(c.raiz, "Tres curvas: la creencia previa, los datos y la combinación"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   mando(g, { rotulo: "Creencia previa", min: 0.1, max: 0.9, paso: 0.05, valor: m, formato: pc, alMover: (x) => { m = x; pinta(); } });
-  mando(g, { rotulo: "Peso de la creencia, en encuestas", min: 2, max: 200, paso: 2, valor: v, alMover: (x) => { v = x; pinta(); } });
-  mando(g, { rotulo: "Encuestas nuevas", min: 0, max: 300, paso: 10, valor: n, alMover: (x) => { n = x; pinta(); } });
+  mando(g, { rotulo: "Peso de la creencia, en entrevistas", min: 2, max: 200, paso: 2, valor: v, alMover: (x) => { v = x; pinta(); } });
+  mando(g, { rotulo: "Entrevistas nuevas", min: 0, max: 300, paso: 10, valor: n, alMover: (x) => { n = x; pinta(); } });
   mando(g, { rotulo: "Síes en las nuevas", min: 0, max: 1, paso: 0.05, valor: h, formato: pc, alMover: (x) => { h = x; pinta(); } });
   // Rejilla fina: la densidad se normaliza sumando, sin la función gamma.
   const M = 2000, beta = (a: number, b: number) => { const l = [...Array(M)].map((_, i) => { const p = (i + 0.5) / M; return (a - 1) * Math.log(p) + (b - 1) * Math.log(1 - p); }), x = l.reduce((q, z) => Math.max(q, z), -Infinity), d = l.map((z) => Math.exp(z - x)), T = d.reduce((q, z) => q + z, 0) / M; return d.map((z) => z / T); };

@@ -1,5 +1,5 @@
 import { azar, fijo, media, normal, num, S2, suma, Sxy } from "../comun/numeros";
-import { anima, apunta, arrastra, boton, C, circ, dice, el, elige, fila, FIGURA, filete, flecha, lin, mando, montana, pol, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, apunta, arrastra, boton, C, circ, dice, el, elige, FIGURA, fila, filete, flecha, lin, mando, montana, NOMBRE, pol, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 import { AZUL, det, ejes, espacio3d, hoja, largo, menos, pun, ROJO, type Camara, type Matriz, type V3 } from "./espacio";
 import { apuntaClaro } from "./cap15";
 
@@ -52,7 +52,7 @@ const CANTO: Camara = { y: 0, p: 0.03 }, LIBRE: Camara = { y: -0.5, p: 0.5 };
 export const proyeccion: Figura = (c) => {
   const y = [6, 6, 12];
   let a = 6, b = 1, para = () => {};
-  const p2 = svg(c.raiz, "Tres hogares, una recta y sus tres errores"), v3 = espacio3d(c, c.raiz, "El gasto real, el plano de las rectas posibles y la soga entre ambos.", { vistas: [["Volver al inicio", LIBRE], ["Ver de canto", CANTO]], centro: [1.6, 0, 0.7], alcance: 4.6, H: 280 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  const p2 = svg(c.raiz, "Tres hogares, una recta y sus tres errores"), v3 = espacio3d(c, c.raiz, "El gasto real, el plano de las rectas posibles y la soga entre ambos.", { vistas: [[NOMBRE.vista, LIBRE], ["Ver de canto", CANTO]], centro: [1.6, 0, 0.7], alcance: 4.6, H: 280 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   const ma = mando(g, { rotulo: "a, inicio de la recta", min: -4, max: 14, paso: 0.5, valor: a, formato: num, alMover: (v) => { para(); a = v; pinta(); } }), mb = mando(g, { rotulo: "b, pendiente", min: -2, max: 7, paso: 0.5, valor: b, formato: num, alMover: (v) => { para(); b = v; pinta(); } });
   boton(fila(c.raiz), "Llevar la soga a su mínimo", () => { const A = a, B = b; para(); para = anima(FIGURA, (t) => { a = A + (2 - A) * t; b = B + (3 - B) * t; ma.pon(Math.round(a * 2) / 2); mb.pon(Math.round(b * 2) / 2); pinta(); }); }, true);
   const pinta = () => {
@@ -72,7 +72,7 @@ export const rango: Figura = (c) => {
   const T = { sur: [0, 0, 1], cel: [0, 1, 1], casi: [0, 0.12, 1] };
   let k: keyof typeof T = "sur", t = 0;
   elige(c.raiz, [["sur", "Sur"], ["cel", "Tiene celular"], ["casi", "Casi sur"]] as const, k, (v) => { k = v; pinta(); }, "Tercera columna");
-  const e = espacio3d(c, c.raiz, "Tres columnas como flechas y el plano que forman.", { vistas: [["Volver al inicio", { y: 1.7, p: 0.4 }], ["Ver de canto", { y: 0.785, p: 0 }]], centro: [0.5, 0.5, 0.5], alcance: 1.25, H: 300 }), nota = dice(c.raiz), g = el("div", "", "", c.raiz);
+  const e = espacio3d(c, c.raiz, "Tres columnas como flechas y el plano que forman.", { vistas: [[NOMBRE.vista, { y: 1.7, p: 0.4 }], ["Ver de canto", { y: 0.785, p: 0 }]], centro: [0.5, 0.5, 0.5], alcance: 1.25, H: 300 }), nota = dice(c.raiz), g = el("div", "", "", c.raiz);
   mando(g, { rotulo: "Coeficiente de la tercera columna", min: 0, max: 20, paso: 1, valor: t, alMover: (v) => { t = v; pinta(); } });
   const pinta = () => {
     const N: V3 = [1, 1, 0], z = T[k], d = det([UNO, N, z] as unknown as Matriz);
@@ -94,7 +94,6 @@ export const sistemas: Figura = (c) => {
   let x = [0, 0, 0], para = () => {};
   const n = [[30, 10], [40, 20]], s = svg(c.raiz, "Pesos de cuatro grupos y los tres totales que deben cumplirse"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), R = ["Para todos, g", "Extra si es mujer, m", "Extra si es joven, j"], m = R.map((t, i) => mando(g, { rotulo: t, min: -8, max: 8, paso: 1, valor: 0, formato: num, alMover: (v) => { para(); x[i] = v; pinta(); } })), f = fila(c.raiz);
   boton(f, "Resolver", () => { const de = [...x], a = [0, -3, 6]; para(); para = anima(FIGURA, (t) => { x = de.map((v, i) => v + (a[i] - v) * t); m.forEach((q, i) => q.pon(Math.round(x[i]))); pinta(); }); }, true);
-  boton(f, "Empezar de nuevo", () => { para(); x = [0, 0, 0]; m.forEach((q) => q.pon(0)); pinta(); });
   const pinta = () => {
     const W = s.ancho(), H = 366, p = [0, 1].map((i) => [0, 1].map((j) => 9 + x[0] + i * x[1] + j * x[2])), T: [string, number, number][] = [["Población", suma(p.flatMap((f, i) => f.map((v, j) => v * n[i][j]))), 900], ["Mujeres", p[1][0] * 40 + p[1][1] * 20, 480], ["Jóvenes", p[0][1] * 10 + p[1][1] * 20, 390]], cw = (W - 86) / 2, B = (v: number) => Math.max(0, Math.min(W, (v / 1100) * W));
     let h = ["Mayores", "Jóvenes"].map((t, j) => txt(86 + cw * j + cw / 2, 14, t, { a: "middle" })).join("");
@@ -125,7 +124,7 @@ export const inversa: Figura = (c) => {
 export const nucleo: Figura = (c) => {
   const DOS = [2 / 3, 2 / 3, 2 / 3], D: Record<string, number[]> = { a: [1, -1, 0], b: [0, 1, -1], c: [1, 1, 1] }, r = azar(161);
   let p = [...DOS], cam = [p], para = () => {};
-  const cuenta = new Map<string, number>(), e = espacio3d(c, c.raiz, "Cubo cuyas esquinas son todas las muestras de tres hogares, con el plano de las que tienen dos.", { vistas: [["Volver al inicio", { y: 0.45, p: 0.35 }], ["Ver el corte de frente", { y: 3.927, p: 0.615 }]], centro: [0.5, 0.5, 0.5], alcance: 1.15, H: 310 }), nota = dice(c.raiz), f = fila(c.raiz);
+  const cuenta = new Map<string, number>(), e = espacio3d(c, c.raiz, "Cubo cuyas esquinas son todas las muestras de tres hogares, con el plano de las que tienen dos.", { vistas: [[NOMBRE.vista, { y: 0.45, p: 0.35 }], ["Ver el corte de frente", { y: 3.927, p: 0.615 }]], centro: [0.5, 0.5, 0.5], alcance: 1.15, H: 310 }), nota = dice(c.raiz), f = fila(c.raiz);
   const pared = (u: number[], g: number) => Math.min(...u.map((v, i) => (Math.abs(v) < 1e-9 ? Infinity : g * v > 0 ? (1 - p[i]) / Math.abs(v) : p[i] / Math.abs(v)))), libre = (i: number) => p[i] > 1e-6 && p[i] < 1 - 1e-6;
   const anda = (u: number[]) => { const a = pared(u, 1), b = pared(u, -1); if (a + b < 1e-9) return; const k = r() < b / (a + b) ? a : -b, de = p, q = mas(p, u, k).map((v) => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : v)); cam.push(q); para(); para = anima(FIGURA, (t) => { p = t === 1 ? q : mas(de, menos(q, de), t); pinta(); }); };
   const cero = () => { para(); p = [...DOS]; cam = [p]; pinta(); };
@@ -169,7 +168,7 @@ export const varCombinacion: Figura = (c) => {
 export const regresionSombra: Figura = (c) => {
   const y = [6, 6, 12];
   let cual = 2, antes = [...y];
-  const e = espacio3d(c, c.raiz, "El gasto, su sombra sobre el piso de las rectas posibles y la altura que falta.", { vistas: [["Volver al inicio", { y: 0.5, p: 0.45 }], ["De frente", { y: 0, p: 0.04 }]], centro: [1, 0.6, 1], alcance: 6, H: 320 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  const e = espacio3d(c, c.raiz, "El gasto, su sombra sobre el piso de las rectas posibles y la altura que falta.", { vistas: [[NOMBRE.vista, { y: 0.5, p: 0.45 }], ["De frente", { y: 0, p: 0.04 }]], centro: [1, 0.6, 1], alcance: 6, H: 320 }), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   elige(g, [[0, "Hogar de 1"], [1, "Hogar de 2"], [2, "Hogar de 3"]], cual, (v) => { cual = v; antes = [...y]; m.pon(y[v]); m.rotulo(`Gasto del hogar de ${v + 1}`); pinta(); });
   const m = mando(g, { rotulo: "Gasto del hogar de 3", min: 0, max: 16, paso: 1, valor: y[2], alMover: (v) => { y[cual] = v; pinta(); } });
   const aj = (v: number[]) => { const b = (v[2] - v[0]) / 2, a = media(v) - 2 * b; return { a, b, f: PER.map((x) => a + b * x) }; };
