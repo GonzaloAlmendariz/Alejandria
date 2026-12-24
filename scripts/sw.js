@@ -4,6 +4,8 @@
 async function guarda() {
   const nueva = await caches.open(VERSION);
   const faltan = [...ARCHIVOS];
+  let van = 0;
+  const cuenta = async () => { van += 1; for (const c of await self.clients.matchAll({ includeUncontrolled: true })) c.postMessage({ van, de: ARCHIVOS.length }); };
   const una = async (a) => {
     if (a.startsWith("assets/")) { // su nombre cambia con su contenido: si ya está, sirve
       const ya = await caches.match(new URL(a, self.registration.scope));
@@ -14,7 +16,7 @@ async function guarda() {
     return nueva.put(new URL(a, self.registration.scope), r);
   };
   // De seis en seis. Si se corta, la próxima vez sigue con lo que falte.
-  await Promise.all(Array.from({ length: 6 }, async () => { while (faltan.length) await una(faltan.pop()); }));
+  await Promise.all(Array.from({ length: 6 }, async () => { while (faltan.length) { await una(faltan.pop()); void cuenta(); } }));
 }
 
 self.addEventListener("install", (e) => e.waitUntil(guarda()));

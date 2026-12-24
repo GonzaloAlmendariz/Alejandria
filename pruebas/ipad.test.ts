@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import type { AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
+import { gunzipSync } from "node:zlib";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const pide = createRequire(import.meta.url);
@@ -42,10 +43,24 @@ describe("el servidor", () => {
     const p = http.request({ host: "127.0.0.1", port: puerto, path: ruta, method: cuerpo ? "POST" : "GET", headers: headers as http.OutgoingHttpHeaders }, (r) => { let dice = ""; r.on("data", (t) => { dice += t; }); r.on("end", () => listo({ codigo: r.statusCode!, dice })); });
     p.on("error", falla); p.end(cuerpo);
   });
+  const fetchCrudo = (ruta: string, headers: object) => new Promise<{ cabeceras: http.IncomingHttpHeaders; datos: Buffer }>((listo, falla) => {
+    http.get({ host: "127.0.0.1", port: puerto, path: ruta, headers: headers as http.OutgoingHttpHeaders }, (r) => { const t: Buffer[] = []; r.on("data", (x) => t.push(x)); r.on("end", () => listo({ cabeceras: r.headers, datos: Buffer.concat(t) })); }).on("error", falla);
+  });
   it("entrega la app y nada fuera de su carpeta", async () => {
     expect(await va("/", buenas)).toEqual({ codigo: 200, dice: "hola" });
     for (const r of ["/../secreto.txt", "/%2e%2e/secreto.txt", "/..%2fsecreto.txt", "/%"]) expect((await va(r, buenas)).dice, r).not.toBe("no");
     expect((await va("/", { host: acceso.anfitrion })).codigo).toBe(403);
+  });
+  it("comprime los textos si el equipo lo acepta, y al cambiar un archivo entrega el nuevo", async () => {
+    const trae = () => fetchCrudo("/app.js", { ...buenas, "accept-encoding": "gzip, br" }), ruta = path.join(tmp, "dist/app.js"), texto = "const a = 1;\n".repeat(2000);
+    fs.writeFileSync(ruta, texto); fs.writeFileSync(path.join(tmp, "dist/letra.woff2"), "letra");
+    const r = await trae();
+    expect(r.cabeceras["content-encoding"]).toBe("gzip"); expect(r.cabeceras["content-type"]).toContain("javascript"); expect(r.datos.length).toBeLessThan(texto.length / 5);
+    expect(gunzipSync(r.datos).toString()).toBe(texto);
+    fs.writeFileSync(ruta, "const b = 2;"); expect(gunzipSync((await trae()).datos).toString()).toBe("const b = 2;");
+    expect((await fetchCrudo("/app.js", buenas)).datos.toString()).toBe("const b = 2;");
+    expect((await fetchCrudo("/letra.woff2", { ...buenas, "accept-encoding": "gzip" })).cabeceras["content-encoding"]).toBeUndefined();
+    expect((await va("/falta.js", { ...buenas, "accept-encoding": "gzip" })).codigo).toBe(404);
   });
   it("recibir dos veces lo mismo no lo duplica", async () => {
     const api = { ...buenas, "x-alejandria": "1" }, e = JSON.stringify([{ v: 1, id: "evento-000001", t: 1, aparato: "eq-ipad", tipo: "abrio", ficha: "error-estandar" }]);

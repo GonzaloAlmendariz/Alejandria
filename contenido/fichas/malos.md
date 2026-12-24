@@ -79,6 +79,9 @@ La igualdad es la misma de la variable omitida, con $m$ en lugar de $z$. **Queda
 :::usa omitida
 Corta es larga más $\hat\gamma\hat\delta$.
 :::
+:::cuenta Con los números de la ficha anterior
+Si $\hat\beta=1$, $\hat\gamma=8$ y $\hat\delta=0.125$, el efecto total es $1+8\cdot0.125=2$. Al controlar $m$ solo se ve el 1.
+:::
 :::nota Mismo cálculo, distinto sentido
 Los mismos números sirven para las dos historias. Lo que decide es el orden en que ocurren las cosas.
 :::
@@ -97,6 +100,9 @@ $p_{00}=0.2$, $p_{01}=p_{10}=0.6$, $p_{11}=0.8$. Factor: $\dfrac{0.16}{0.36}=0.4
 :::
 ### 3. Selección sin sesgo
 El factor vale 1 si $p_{11}p_{00}=p_{10}p_{01}$. Ocurre cuando $p_{jk}$ es un número que depende de $x$ por otro que depende de $y$. En particular, **si la selección depende solo de $x$, no hay sesgo en la relación**.
+:::cuenta La selección depende solo de $x$
+Contesta el 20 % con $x=0$ y el 60 % con $x=1$, sea cual sea $y$. El factor es $\dfrac{0.6\cdot0.2}{0.6\cdot0.2}=1$.
+:::
 ### 4. Variable que solo mueve $y$
 Si $w$ no se relaciona con $x$, su $\hat\delta$ es cero. **Queda probado (c).** Suele convenir ponerla, porque achica el residuo y el error estándar.
 :::usa residuos

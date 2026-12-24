@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { alDia, copia, enIpad, instalada, ipad, useAvance, type EstadoIpad } from "../avance/almacen";
-import { pasaALaNueva, useSinInternet } from "../avance/sinInternet";
+import { pasaALaNueva, useDescarga, useSinInternet } from "../avance/sinInternet";
 import { Boton, Copiable } from "../comun/piezas";
 
 export const registros = (n: number) => (n === 1 ? "1 registro" : `${n} registros`);
@@ -29,13 +29,14 @@ export async function sacaCopia() {
 
 export const EnElIpad = () => (enIpad ? <DesdeElIpad /> : ipad ? <DesdeLaMac de={ipad} /> : null);
 
-const SIN = { no: "Este navegador no puede guardar la app para usarla sin internet.", bajando: "Guardando la app en el iPad. No la cierres hasta que termine.", listo: "Lista para usar sin internet.", nueva: "Lista para usar sin internet. Hay una versión nueva.", fallo: "Todavía no se guardó para usar sin internet. Vuelve a abrirla con la Mac encendida." };
+const SIN = { no: "Este navegador no puede guardar la app para usarla sin internet.", bajando: "Guardando la app para usarla sin internet. Mantenla abierta hasta que termine.", listo: "Lista para usar sin internet.", nueva: "Lista para usar sin internet. Hay una versión nueva.", fallo: "Todavía no se guardó para usar sin internet. Vuelve a abrirla con la Mac encendida." };
 
 function DesdeElIpad() {
-  const a = useAvance(), app = useSinInternet(), [va, pon] = useState(false);
+  const a = useAvance(), app = useSinInternet(), baja = useDescarga(), [va, pon] = useState(false);
   return <section><h2>Sincronización con la Mac</h2>
-    <p className="leer">{a.enCarpeta ? (a.pendientes ? `Copiando ${registros(a.pendientes)} a la Mac.` : "Los dos equipos tienen el mismo avance.") : `${a.problema || "Buscando la Mac."} Lo que hagas en el iPad se copiará cuando los dos equipos estén conectados y Alejandría esté abierta en la Mac.`}</p>
+    <p className="leer">{a.enCarpeta ? (a.pendientes ? `Copiando ${registros(a.pendientes)} a la Mac.` : "Los dos equipos tienen el mismo avance.") : a.problema ? `${a.problema} ${a.pendientes ? `${registros(a.pendientes)} por copiar. La copia se completa sola al recuperar la conexión.` : "No hay nada por copiar."}` : "Buscando la Mac."}</p>
     <p className="leer" style={{ marginTop: 12 }}>{SIN[app]}</p>
+    {app === "bajando" && baja && <div className="descarga"><progress max={baja.de} value={baja.van} aria-label="Archivos guardados" /><span className="menor">{baja.van} de {baja.de} archivos</span></div>}
     {!instalada && <p className="leer" style={{ marginTop: 12 }}>Agrega la app a la pantalla de inicio desde el menú Compartir de Safari, y úsala siempre desde ese ícono. Safari y el ícono guardan el avance por separado, y Safari puede borrar lo suyo si pasa una semana sin abrirse.</p>}
     <div className="fila"><Boton disabled={va} onClick={() => { pon(true); void alDia().finally(() => pon(false)); }}>{va ? "Copiando" : "Copiar ahora"}</Boton></div>
   </section>;

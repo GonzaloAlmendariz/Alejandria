@@ -85,6 +85,9 @@ El puntaje promedia cero, así que a la izquierda está su varianza. Con $n$ dat
 :::usa maximo-curva
 El puntaje promedia cero en el valor real.
 :::
+:::cuenta Un sí o no, con $p=0.6$
+La pendiente es $\tfrac1{0.6}$ si sale sí y $-\tfrac1{0.4}$ si sale no. El promedio de su cuadrado es $\tfrac1{0.6}+\tfrac1{0.4}=4.17$, igual que $\tfrac1{0.6\cdot0.4}$.
+:::
 ### 2. Distancia hasta la cumbre
 En la cumbre la pendiente es cero. Aproxima la pendiente con su recta alrededor de $\theta_0$:
 :::anota
@@ -104,6 +107,9 @@ $$\n{1}{\hat\theta-\theta_0}\approx\frac{\n{2}{U(\theta_0)}}{\n{3}{I(\theta_0)}}
 :::usa taylor
 Una recta en lugar de la curva.
 :::
+:::cuenta 58 de 100
+Si el valor real es 0.6, la pendiente ahí es $\tfrac{58}{0.6}-\tfrac{42}{0.4}=-8.33$. Dividida entre 416.7 da $-0.02$: la cumbre está en 0.58.
+:::
 ### 3. Varianza y distribución
 :::anota
 $$V(\hat\theta)\approx\frac{\n{1}{V(U)}}{\n{2}{I^2}}=\frac I{I^2}=\frac1I$$
@@ -113,6 +119,9 @@ $$V(\hat\theta)\approx\frac{\n{1}{V(U)}}{\n{2}{I^2}}=\frac I{I^2}=\frac1I$$
 Y $U$ es una suma de muchos términos independientes, así que es casi normal. **Queda probado (b).**
 :::usa limite-central
 Una suma de muchos términos independientes es casi normal.
+:::
+:::cuenta 60 de 100
+$\dfrac{416.7}{416.7^2}=\dfrac1{416.7}=0.0024$. La raíz es 0.049.
 :::
 ### 4. Cálculo para una proporción
 :::anota
