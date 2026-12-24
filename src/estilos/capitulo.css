@@ -1,0 +1,14 @@
+/* Capítulo: portada, presentación y apuntes al margen. La historia usa los mismos apuntes. */
+.cap-ab{color:#fff}.cap-ab .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:48px;align-items:center}
+.cap-ab .de{font:var(--t-control);margin-bottom:12px}.cap-ab .entrada{margin-top:16px}
+.sec{display:grid;grid-template-columns:minmax(0,var(--columna)) minmax(0,1fr);gap:24px 72px;margin-top:20px}
+.margen{border-top:var(--filete) solid var(--tinta);padding-top:12px;font:400 17px/26px var(--lectura);max-width:360px;align-self:start}
+.margen h4{margin-bottom:4px}
+@media (max-width:900px){.cap-ab .ancho,.sec{grid-template-columns:minmax(0,1fr)}.margen{max-width:none}}
+@media screen and (min-width:1200px){
+/* Capítulo e historia: apuntes siempre en su zona, uno debajo de otro. */
+.sec{gap:0 32px;margin-top:0}.sec>.margen+.margen{margin-top:24px}
+.ancho>h2~.sec,section>h2~.sec{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-auto-rows:min-content}
+.sec>.margen{grid-column:2}.sec:has(>.margen)>.leer{grid-column:1;grid-row:1/span 9}
+.ancho>.sec{grid-template-columns:repeat(2,minmax(0,1fr))}.ancho>.sec .margen{max-width:none}
+}

@@ -47,6 +47,32 @@ Cuando una fórmula sale de un dibujo, el dibujo va primero. Aquí, la varianza:
 ## Figuras que se mueven
 Van sobre amarillo, y son lo único grande que va sobre amarillo. Llevan dos o tres flechas que digan qué mirar, y una frase debajo que cambia con los controles. La flecha señala la forma, nunca pasa por encima de un número.
 
+## Movimiento
+Lo que hace lo mismo se mueve igual en toda la app. Hay cuatro tiempos, y ninguna figura elige el suyo.
+
+| Tiempo | Duración | Uso |
+|:--|:--|:--|
+| Respuesta | 120 ms | Un botón presionado o un mando tomado. |
+| Cambio | 240 ms, y 160 al cerrar | Una opción, una parte de la fórmula o un cuadro que se abre. |
+| Pantalla | 200 ms | El paso de una pantalla a otra. |
+| Figura | 1000 ms por acción | Lo que explica algo. Dos acciones son dos tiempos seguidos. |
+
+- **Una curva para lo que llega** y otra para lo que cambia de lugar.
+- **Tocar otra vez lleva al final,** para no esperar cuando se repite una acción.
+- Con "reducir movimiento" se ve el resultado, sin recorrido.
+
+## Vacío, espera y error
+Siempre se sabe qué pasó y cuál es el paso siguiente: un título, una frase con la causa y uno o dos botones. El primero es el camino más probable y el segundo suele ser Buscar.
+
+El aviso de espera aparece después de un segundo. Antes, solo parpadearía.
+
+## Sugerencias
+Toda sugerencia tiene cuatro partes: qué propone, el motivo, un botón para aceptarla y Deshacer.
+
+- **Una por pantalla,** y nunca mientras se escribe una respuesta.
+- **Si se rechaza,** no vuelve ese día.
+- **Deshacer** queda a la vista hasta la siguiente acción.
+
 ## Palabras
 El lector es una persona inteligente que no ha estudiado el tema. Las frases son cortas y hablan de soles, casas y personas.
 

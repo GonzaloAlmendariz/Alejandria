@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { anota, avanceActual, useAvance } from "../avance/almacen";
 import { abiertas, CAPITULOS, dinamicas, fichas, historias, parteDe, porId, traeFicha } from "../catalogo";
 import { guardadas } from "../avance/eventos";
-import { baja, Boton, Copiable, Html, ve } from "../comun/piezas";
+import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
+import { abreBuscador, baja, Boton, Copiable, Html, ve } from "../comun/piezas";
 import { useBorrador, usePorPartes, useRecuerdo } from "../comun/ritmo";
 import { esRecorrido, Figura } from "../figuras";
 import type { Ficha as F, Lado, Parte, Seccion } from "../tipos";
@@ -89,19 +90,20 @@ const TEORIA = ["idea", "notacion", "figura", "supuestos", "teorema", "demostrac
 const ATAJOS: Record<string, string> = { notacion: "Notación", supuestos: "Definición", teorema: "Teorema", demostracion: "Demostración", amano: "A mano", ejemplo: "Ejemplo", problemas: "Problemas", idea: "La idea" };
 
 export function Ficha({ id }: { id: string }) {
-  const base = porId.get(id), [f, pon] = useState<F | null>(() => abiertas.get(id) ?? null), [modo, ponModo] = useRecuerdo<"consultar" | "estudiar">("modo", "consultar"), hoja = useRef<HTMLElement>(null);
+  const base = porId.get(id), [f, pon] = useState<F | null>(() => abiertas.get(id) ?? null), [modo, ponModo] = useRecuerdo<"consultar" | "estudiar">("modo", "consultar"), hoja = useRef<HTMLElement>(null), [falla, ponFalla] = useState(false), [vez, ponVez] = useState(0);
   const { eventos } = useAvance();
   useEffect(() => {
     let vale = true;
-    void traeFicha(id).then((m) => { if (!vale || !m) return; pon(m); const u = avanceActual().eventos.findLast((e) => e.tipo === "abrio"); if (u?.tipo !== "abrio" || u.ficha !== id) anota({ tipo: "abrio", ficha: id }); });
+    void traeFicha(id).then((m) => { if (!vale || !m) return; pon(m); const u = avanceActual().eventos.findLast((e) => e.tipo === "abrio"); if (u?.tipo !== "abrio" || u.ficha !== id) anota({ tipo: "abrio", ficha: id }); }, () => { if (vale) ponFalla(true); });
     return () => { vale = false; };
-  }, [id]);
+  }, [id, vez]);
   usePorPartes(hoja, modo + Boolean(f));
-  if (!base) return <div className="banda"><div className="ancho"><h1>Ficha no encontrada</h1><p className="leer" style={{ margin: "16px 0" }}>Es posible que haya cambiado de nombre.</p><Boton principal onClick={() => ve("/indice")}>Ir al índice</Boton></div></div>;
+  if (!base) return <NoEncontrada titulo="Ficha no encontrada" causa="Ninguna ficha tiene esta dirección. Es posible que haya cambiado de nombre." />;
   const cap = CAPITULOS[base.cap - 1], despues = fichas.filter((x) => x.necesita.includes(id));
   const migas = <nav className="migas" aria-label="Ubicación"><a href={`#/capitulo/${cap.n}`}>Capítulo {cap.n}: {cap.titulo}</a></nav>;
   if (!base.escrita) return <div className="banda"><div className="ancho">{migas}<h1>{base.titulo}</h1><div className="borrador" style={{ marginTop: 24, maxWidth: 592 }}><b>Ficha sin escribir</b><p className="aviso">Está en el temario y todavía no tiene contenido.</p></div>{base.necesita.length > 0 && <><p className="rotulo" style={{ marginBottom: 8 }}>Fichas previas</p><div className="fila">{base.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div></>}</div></div>;
-  if (!f) return <div className="banda"><div className="ancho">{migas}<h1>{base.titulo}</h1><p className="menor" aria-live="polite">Abriendo la ficha.</p></div></div>;
+  if (!f && falla) return <Aviso pagina titulo={base.titulo} causa="No se pudo abrir la ficha."><Boton principal onClick={() => { ponFalla(false); ponVez(vez + 1); }}>Reintentar</Boton><Boton onClick={abreBuscador}>Buscar</Boton></Aviso>;
+  if (!f) return <div className="banda"><div className="ancho">{migas}<h1>{base.titulo}</h1><Espera>Abriendo la ficha.</Espera></div></div>;
   const s = (t: string) => f.secciones.find((x) => x.tipo === t), teoria = f.secciones.filter((x) => TEORIA.includes(x.tipo)), veces = eventos.filter((e) => e.tipo === "respuesta" && e.ficha === id).length;
   const modos = <div className="fila modo" role="group" aria-label="Modo"><Boton aria-pressed={modo === "consultar"} onClick={() => ponModo("consultar")}>Consultar</Boton><Boton aria-pressed={modo === "estudiar"} onClick={() => ponModo("estudiar")}>Estudiar</Boton></div>;
   if (modo === "estudiar") return <Estudiar f={f} modos={modos} migas={migas} />;

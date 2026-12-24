@@ -4,6 +4,7 @@ import { avanceDe } from "../avance/eventos";
 import { mezcla } from "../comun/numeros";
 import { useFoco, useRecuerdo } from "../comun/ritmo";
 import { CAPITULOS, parteDe, porId } from "../catalogo";
+import { NoEncontrada } from "../comun/Aviso";
 import { baja, Boton, Html, Portada, ve } from "../comun/piezas";
 import { Figura } from "../figuras";
 import { DelLaboratorio, Laminas } from "./Historias";
@@ -14,7 +15,7 @@ const DICE = { "sin ver": "", vista: "Vista", "en marcha": "En curso", "por afir
 
 export function Capitulo({ n }: { n: number }) {
   const c = CAPITULOS[n - 1], { eventos } = useAvance();
-  if (!c) return <div className="banda"><div className="ancho"><h1>Capítulo no encontrado</h1></div></div>;
+  if (!c) return <NoEncontrada titulo="Capítulo no encontrado" causa="Los capítulos van del 1 al 20." />;
   const parte = parteDe(n), g = c.pagina, sin = c.fichas.filter((f) => !f.escrita).length;
   return <article data-capitulo={n}>
     <div className={`cap-ab ${parte.clave}`}><div className="banda"><div className="ancho"><div><p className="de">Capítulo {n}, {parte.titulo}</p><h1>{c.titulo}</h1>{g && <Html html={g.pregunta} clase="entrada" como="p" />}</div><Portada n={n} /></div></div></div>

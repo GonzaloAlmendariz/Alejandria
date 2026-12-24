@@ -1,0 +1,9 @@
+/* Repaso: mapa de avance. */
+.mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px 40px;margin-top:24px}
+.mapa>div>a{color:inherit;text-decoration:none;font:var(--t-control);display:block;padding:4px 0}
+.mapa>div>div{display:flex;flex-wrap:wrap;gap:4px}
+.bloque{width:24px;height:28px;border:var(--filete) solid var(--linea-control);background:var(--papel)!important}
+.bloque.abierta{border-color:var(--tinta)}
+.bloque:is(.en-marcha,.por-afirmar){border-color:var(--tinta);box-shadow:inset 0 -12px 0 var(--tinta)}
+.bloque.dominada{border-color:var(--tinta);background:var(--tinta)!important}
+@media screen and (min-width:761px){.mapa{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:32px}}

@@ -1,0 +1,9 @@
+/* Guía de diseño. */
+.guia .banda{padding-top:0}.guia .leer :is(td,th){white-space:normal;vertical-align:top}.guia>.banda:first-child{padding-top:clamp(40px,5vw,72px)}
+.muestras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px;margin-top:32px}
+.muestras li{border-top:var(--filete) solid var(--tinta);padding-top:12px;font:400 17px/26px var(--lectura)}.muestras b{font:var(--t-control);display:block}
+.muestras i{display:block;height:96px;border:var(--filete) solid var(--tinta);margin-bottom:12px}.letras li>p:first-child{font-size:32px;line-height:44px;margin-bottom:8px}
+@media screen and (min-width:1200px){
+.guia section .ancho{border-top:1px solid var(--linea)}
+.guia section .ancho>h2{border-top:0;padding-top:28px}.guia section .ancho>h2+*{padding-top:32px}
+}

@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, Phi, S2, suma, Sxy } from "../comun/numeros";
 import { distrito, DISTRITOS, ESTUDIOS, GASTO, TODOS } from "./ciudad3d";
-import { anima, apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, quebrada, quieto, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, apunta, boton, C, circ, dice, el, elige, fila, FIGURA, filete, lin, mando, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 
 /** Deja sitio arriba para las notas a mano. */
 const baja = (alto: number, d: string) => `<g transform="translate(0 ${alto})">${d}</g>`;
@@ -28,11 +28,12 @@ export const escalera: Figura = (c) => {
 
 /** Quitar el promedio del distrito: las cuatro nubes comparten centro. */
 export const residuos: Figura = (c) => {
-  let t = 0;
+  let t = 0, para = () => {};
   const mx = DISTRITOS.map((d) => media(d.map((k) => ESTUDIOS[k]))), my = DISTRITOS.map((d) => media(d.map((k) => GASTO[k]))), gx = media(ESTUDIOS), gy = media(GASTO);
   const s = svg(c.raiz, "Estudios y gasto, quitando poco a poco el promedio de cada distrito"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
   const m = mando(g, { rotulo: "Quitar el promedio del distrito", min: 0, max: 100, paso: 1, valor: 0, formato: (v) => `${v} %`, alMover: (v) => { t = v / 100; pinta(); } });
-  boton(fila(c.raiz), "Controlar por distrito", () => { const de = t, a = t > 0.5 ? 0 : 1; if (quieto()) { t = a; m.pon(t * 100); pinta(); } else c.alSalir(anima(1300, (u) => { t = de + (a - de) * u; m.pon(Math.round(t * 100)); pinta(); })); }, true);
+  boton(fila(c.raiz), "Controlar por distrito", () => { para(); const de = t, a = t > 0.5 ? 0 : 1; para = anima(FIGURA, (u) => { t = de + (a - de) * u; m.pon(Math.round(t * 100)); pinta(); }); }, true);
+  c.alSalir(() => para());
   const pinta = () => {
     const W = s.ancho(), H = Math.min(360, W * 0.8), X = (v: number) => 30 + (v / 18) * (W - 46), Y = (v: number) => H - 30 - (v / 50) * (H - 44);
     const x = ESTUDIOS.map((v, k) => v - t * (mx[distrito(k)] - gx)), y = GASTO.map((v, k) => v - t * (my[distrito(k)] - gy)), b = pend(x, y), corta = W < 560;
@@ -45,12 +46,13 @@ export const residuos: Figura = (c) => {
 
 /** La nube en 3D: estudios, gasto y, hacia el fondo, el distrito. */
 export const sombra: Figura = (c) => {
-  let g = 0;
+  let g = 0, para = () => {};
   const w = DISTRITOS.map((d) => { const x = d.map((k) => ESTUDIOS[k]), y = d.map((k) => GASTO[k]), b = pend(x, y); return { b, a: media(y) - b * media(x), lo: Math.max(0, media(x) - 2 * Math.sqrt(S2(x))), hi: Math.min(18, media(x) + 2 * Math.sqrt(S2(x))) }; });
   const b0 = pend(ESTUDIOS, GASTO), a0 = media(GASTO) - b0 * media(ESTUDIOS), xd = ESTUDIOS.map((v, k) => v - media(DISTRITOS[distrito(k)].map((j) => ESTUDIOS[j]))), dentro = pend(xd, GASTO);
   const s = svg(c.raiz, "Nube de hogares en tres dimensiones"), nota = dice(c.raiz), caja = el("div", "mandos", "", c.raiz);
   const m = mando(caja, { rotulo: "Girar", min: 0, max: 70, paso: 1, valor: 0, formato: (v) => `${v}°`, alMover: (v) => { g = v; pinta(); } });
-  const ir = (a: number) => { const de = g; if (quieto()) { g = a; m.pon(g); pinta(); } else c.alSalir(anima(1400, (u) => { g = de + (a - de) * u; m.pon(Math.round(g)); pinta(); })); };
+  const ir = (a: number) => { para(); const de = g; para = anima(FIGURA, (u) => { g = de + (a - de) * u; m.pon(Math.round(g)); pinta(); }); };
+  c.alSalir(() => para());
   const f = fila(c.raiz);
   boton(f, "Abrir por distrito", () => ir(48), true); boton(f, "Ver de frente", () => ir(0));
   const pinta = () => {

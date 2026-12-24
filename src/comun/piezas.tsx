@@ -8,6 +8,8 @@ export const Portada = ({ n }: { n: number }) => <svg viewBox="0 0 400 283" aria
 export const Boton = ({ children, principal, ...r }: { children: ReactNode; principal?: boolean } & React.ButtonHTMLAttributes<HTMLButtonElement>) => <button type="button" {...r} className={`${principal ? "b" : "b dos"} ${r.className ?? ""}`}>{children}</button>;
 
 export function ve(ruta: string) { location.hash = ruta; }
+/** Abre el buscador desde cualquier pantalla. */
+export const abreBuscador = () => dispatchEvent(new Event("buscar"));
 export const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const baja = (id: string) => { acabaPartes(); document.getElementById(id)?.scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "start" }); };
 

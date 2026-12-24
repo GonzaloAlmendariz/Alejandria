@@ -1,0 +1,6 @@
+/* Buscador. */
+.buscador{margin:8vh auto auto}.buscador .campo{position:sticky;top:0;z-index:1;background:var(--papel);border:0;border-bottom:var(--filete) solid var(--tinta);border-radius:0;height:72px;font-size:24px}
+.buscador .campo:focus-visible{outline:0;box-shadow:inset 0 -4px 0 var(--tinta)}
+.hall a,.hall button{display:block;width:100%;padding:12px 20px;border-top:1px solid var(--linea);color:inherit;text-decoration:none}
+.hall [aria-selected=true]{background:var(--papel-2);box-shadow:inset 0 0 0 var(--filete) var(--tinta)}
+.hall b{font:500 20px/28px var(--lectura)}.hall .en{font:var(--t-nota);color:var(--tinta-2);margin-left:8px}.hall span.r{display:block;font:400 16px/24px var(--lectura)}

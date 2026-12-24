@@ -1,6 +1,6 @@
 import { azar, combina, cuantil, fijo, media, num, S2, sortea, Sxy, type Azar } from "../comun/numeros";
 import { ciudad3d, EE, GASTO, MU, N, S2C, SC, TODOS } from "./ciudad3d";
-import { anima, apunta, arrastra, boton, C, circ, dice, el, elige, fila, filete, flechita, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura } from "./kit";
+import { anima, apunta, arrastra, boton, C, circ, dice, el, elige, fila, FIGURA, filete, flechita, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura } from "./kit";
 
 const CASAS = [2, 4, 6, 8], PARES = combina([0, 1, 2, 3], 2), LETRAS = "ABCD";
 const nombres = (p: number[]) => p.map((i) => LETRAS[i]).join(" y ");
@@ -23,7 +23,7 @@ export const ciudadError: Figura = (c) => {
     nota.textContent = n === N ? "Se entrevistó a todos: el promedio siempre coincide con el valor real." : `La última muestra dio ${fijo(u, 1)} soles. Los ${prom.length} promedios se alejan del valor real ${fijo(Math.sqrt(media(prom.map((x) => (x - MU) ** 2))), 2)} soles por lo general. La fórmula da ${fijo(EE(n), 2)}.`;
   };
   const meta = () => { const s = new Set(sel); return TODOS.map((k) => (parte === "n" ? (s.has(k) ? GASTO[k] : 0.6) : parte === "N" ? (s.has(k) ? 0.6 : GASTO[k]) : parte === "S" ? Math.abs(GASTO[k] - MU) * 1.5 : GASTO[k])); };
-  const pasa = () => { para(); const a = altura, b = meta(); para = anima(600, (u) => { altura = u === 1 ? b : b.map((x, i) => a[i] + (x - a[i]) * u); ciudad.pon(sel, altura); }); };
+  const pasa = () => { para(); const a = altura, b = meta(); para = anima(FIGURA, (u) => { altura = u === 1 ? b : b.map((x, i) => a[i] + (x - a[i]) * u); ciudad.pon(sel, altura); }); };
   const f = fila(c.raiz);
   boton(f, "Tomar una muestra", () => { saca(1); pinta(true); pasa(); }, true);
   boton(f, "Tomar 100", () => { saca(100); pinta(); pasa(); });
