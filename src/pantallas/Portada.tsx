@@ -42,7 +42,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
   const plazos = [...estados.values()].flatMap((x) => (x.debe === null ? [] : [x.debe])), pendientes = plazos.filter((x) => x <= hoy).length;
   const antes = repaso.length > 0 && pendientes >= MUCHO && !m.va, sinAvance = !eventos.length && (sinLeer || !listo);
 
-  const elRepaso = repaso.length > 0 ? <Renglon rotulo="Repaso de hoy" boton={<Boton principal={antes} onClick={() => ve("/repaso")}>Repasar</Boton>}><p className="menor">{repaso.length === 1 ? "Una pregunta" : `${repaso.length} preguntas`} de fichas ya estudiadas</p></Renglon>
+  const elRepaso = repaso.length > 0 ? <Renglon rotulo="Repaso de hoy" boton={<Boton principal={antes} onClick={() => ve("/repaso")}>Repasar</Boton>}><p className="menor">{repaso.length === 1 ? "Un problema" : `${repaso.length} problemas`} de fichas ya estudiadas</p></Renglon>
     : plazos.length > 0 && !pendientes && <Renglon rotulo="Próximo repaso"><p className="menor">{fecha(Math.min(...plazos))}</p></Renglon>;
 
   return <>
