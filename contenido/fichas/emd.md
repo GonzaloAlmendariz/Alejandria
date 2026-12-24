@@ -38,7 +38,7 @@ $$2.8\cdot\n{1}{9.02}\,\sqrt{\frac1{\n{2}{0.25}\cdot\n{3}{900}}}\approx1.7$$
 - **Se sortean hogares.** El mínimo es de 1.7 soles. Alcanza.
 - **Se sortean manzanas enteras.** Los vecinos se parecen, y el mínimo sube a 7.5. Con el mismo presupuesto, el estudio ya no sirve.
 
-La razón de esa diferencia está en el capítulo 6.
+La razón de esa diferencia es el [[deff|efecto de diseño]].
 
 :::repite
 - Desviación estándar, en soles | 9.02 | 12 | 20 | 15

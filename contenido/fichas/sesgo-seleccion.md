@@ -122,7 +122,7 @@ Hay seis maneras de entregar el programa a dos casas. Tapa las dos últimas colu
 | B y D | 3 | 1 | 2 |
 | C y D | 4.5 | 0.5 | 4 |
 
-En la primera fila el programa ayudó a las dos y parece que las perjudicó. En la última casi no hizo nada y parece que funcionó muy bien. La columna de lo que ves promedia 1.5, el efecto real. De ahí sale la ficha siguiente.
+En la primera fila el programa ayudó a las dos y parece que las perjudicó. En la última casi no hizo nada y parece que funcionó muy bien. La columna de lo que ves promedia 1.5, el efecto real. De ahí sale la [[sorteo|asignación por sorteo]].
 
 ## Un ejemplo resuelto
 Una capacitación laboral atrae a gente con más ganas de trabajar. Sin ella, el 50 % de los inscritos tendría empleo, contra el 40 % de los no inscritos. Un año después trabaja el 58 % de los inscritos y el 40 % de los demás.

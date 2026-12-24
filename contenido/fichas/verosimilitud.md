@@ -82,7 +82,7 @@ $$\n{1}{\ln x}\le \n{2}{x-1}$$
 1 arriba | la curva
 2 abajo | la recta que la toca en 1
 :::
-Solo hay igualdad en $x=1$. Los dos valen 0 ahí, y en cualquier otro punto el logaritmo queda debajo. La prueba con derivadas está en el capítulo 17.
+Solo hay igualdad en $x=1$. Los dos valen 0 ahí, y en cualquier otro punto el logaritmo queda debajo. La prueba con derivadas está en [[reglas|Reglas de derivación]].
 :::cuenta A los dos lados de 1
 $\ln2=0.69$, menor que $2-1=1$. $\ln0.5=-0.69$, menor que $0.5-1=-0.5$.
 :::

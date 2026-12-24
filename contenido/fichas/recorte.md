@@ -131,4 +131,4 @@ sqrt(ecm(c(.5, .4, .2), D = 5))    # 1.67 1.50 1.83
 :::
 
 ## Dónde leerlo
-@lohr(8.6) cierra con las ventajas y los costos de ajustar pesos. El error cuadrático medio se demuestra en el capítulo 9.
+@lohr(8.6) cierra con las ventajas y los costos de ajustar pesos. El error cuadrático medio se demuestra en [[sesgo-varianza|Sesgo y varianza]].

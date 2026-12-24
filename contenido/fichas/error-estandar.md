@@ -435,7 +435,7 @@ $$\n{1}{14.2}\pm\n{2}{1.96\cdot0.458}\;\approx\;\n{3}{(13.3,\;15.1)}$$
 :::
 
 :::nota Justificación de cada línea
-La varianza estimada viene de (b) y (c). El 1.96 no: supone que la montaña de promedios ya parece una campana, y eso es el teorema central del límite, del capítulo 4.
+La varianza estimada viene de (b) y (c). El 1.96 no: supone que la montaña de promedios ya parece una campana, y eso es el [[limite-central|teorema central del límite]].
 :::
 
 :::nota Cálculo sin la corrección
