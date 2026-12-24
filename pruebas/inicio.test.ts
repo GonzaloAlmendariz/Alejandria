@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { avanceDe, dia, type Datos, type Evento } from "../src/avance/eventos";
-import { avances, consultas, estudio, pasoDe, siguiente } from "../src/avance/inicio";
+import { avances, consultas, estudio, pasoDe } from "../src/avance/inicio";
 import type { Resumen } from "../src/tipos";
 
 const D = 86_400_000, cero = Date.UTC(2026, 0, 5, 17);
@@ -50,11 +50,6 @@ describe("estudio en curso", () => {
   });
 });
 
-describe("ficha siguiente", () => {
-  it("sigue el orden y no repite", () => { expect(siguiente("uno", fichas, porId, new Map([["uno", 1]]))!.f.id).toBe("dos"); expect(siguiente("uno", fichas, porId, new Map(fichas.map((f) => [f.id, 1])))).toBeNull(); });
-  it("si falta una previa, va esa y dice para cuál", () => { const s = siguiente(undefined, [porId.get("tres")!], porId, new Map([["uno", 1]]))!; expect([s.f.id, s.para!.id]).toEqual(["dos", "tres"]); });
-});
-
 it("consultas: las dos últimas y las dos más usadas, sin las que se piden fuera", () => {
   const { visitas } = estudio([abre(0, "uno"), abre(1, "uno"), abre(2, "guia:g"), abre(3, "dos"), abre(4, "tres"), abre(5, "cuatro")], porId);
   expect(consultas(visitas, [], dia(cero) + 5)).toEqual(["cuatro", "tres", "uno", "dos"]);
@@ -63,6 +58,7 @@ it("consultas: las dos últimas y las dos más usadas, sin las que se piden fuer
 });
 
 it("repartir los registros por ficha da lo mismo que recorrerlos todos", () => {
-  const l = [...todos(0, "uno"), responde(2, "uno", 1), ...todos(3, "dos"), responde(9, "uno", 2)], a = avances(l, fichas);
+  const l = [...todos(0, "uno"), responde(2, "uno", 1), ...todos(3, "dos"), responde(9, "uno", 2), e(10, { tipo: "ajuste", clave: "conocida:tres", valor: "si" })], a = avances(l, fichas);
+  expect(a.get("tres")!.debe).not.toBeNull();
   for (const f of fichas) expect(a.get(f.id)).toEqual(avanceDe(f.id, l, f.clases));
 });

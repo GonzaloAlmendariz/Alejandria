@@ -1,7 +1,8 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { alDia, useAvance } from "../avance/almacen";
-import { dia, guardadas, paraHoy } from "../avance/eventos";
-import { avances, consultas, DE_GUIA, estudio, siguiente } from "../avance/inicio";
+import { conocidas, dia, guardadas, paraHoy } from "../avance/eventos";
+import { avances, consultas, DE_GUIA, estudio } from "../avance/inicio";
+import { siguientes } from "../avance/siguiente";
 import { CAPITULOS, fichas, guias, lista, PARTES, porId } from "../catalogo";
 import { Aviso, Espera } from "../comun/Aviso";
 import { Faro } from "../comun/faro";
@@ -32,7 +33,8 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
   const estados = useMemo(() => avances(eventos, fichas), [eventos]), repaso = useMemo(() => paraHoy(leidas, eventos, hoy), [eventos, hoy]);
   const encendido = useMemo(() => Object.fromEntries(PARTES.map((p) => { const suyas = fichas.filter((x) => p.caps.includes(x.cap)); return [p.clave, suyas.filter((x) => estados.get(x.id)!.estado === "dominada").length / suyas.length]; })) as Record<"matematica" | "estadistica" | "muestreo" | "impacto", number>, [estados]);
   const m = useMemo(() => {
-    const { curso, otra, hechos, visitas } = estudio(eventos, porId), sigue = siguiente(curso?.f.id, leidas, porId, hechos), va = curso && !curso.terminada ? curso : null;
+    const { curso, otra, visitas } = estudio(eventos, porId), va = curso && !curso.terminada && !conocidas(eventos).has(curso.f.id) ? curso : null;
+    const [s] = siguientes(fichas, eventos, { desde: curso?.f.id }), sigue = s && { f: porId.get(s.id)!, motivo: s.motivos[0] };
     // Debajo de la ficha en curso queda otra a medias o, si ya va por la mitad, la siguiente.
     const aparte = otra ? { f: otra.f, dice: otra.paso ? `También en curso. Paso ${otra.paso.va} de ${otra.paso.de}` : "También en curso" } : va && sigue && va.hechos * 2 >= va.total ? { f: sigue.f, dice: "Ficha siguiente" } : null;
     return { curso, va, sigue, aparte, vio: consultas(new Map([...visitas].filter(([x]) => porId.has(x) || guiaDe(x))), [va?.f.id, aparte?.f.id], hoy) };
@@ -74,7 +76,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
       const g = guardo.map((x) => porId.get(x)!).find((x) => x.escrita), x = g ?? f;
       return <Renglon rotulo={g ? "Guardada para estudiar" : "Primera ficha para estudiar"} boton={<Boton onClick={() => ve(`/ficha/${x.id}`)}>Abrir la ficha</Boton>}><h3>{x.titulo}</h3><p className="menor">Capítulo {x.cap}: {CAPITULOS[x.cap - 1].titulo}</p></Renglon>;
     }
-    const lugar = va ? (va.hechos ? `. Problemas respondidos: ${va.hechos} de ${va.total}` : va.paso ? `. Paso ${va.paso.va} de ${va.paso.de}` : "") : sigue?.para ? `. Hace falta para ${sigue.para.titulo}` : curso ? `. Continúa después de ${curso.f.titulo}` : `: ${CAPITULOS[f.cap - 1].titulo}`;
+    const lugar = va ? (va.hechos ? `. Problemas respondidos: ${va.hechos} de ${va.total}` : va.paso ? `. Paso ${va.paso.va} de ${va.paso.de}` : "") : curso && !sigue.motivo.startsWith("Sigue en el capítulo") ? `. ${sigue.motivo.replace(/\.$/, "")}` : `: ${CAPITULOS[f.cap - 1].titulo}`;
     const suyas = dudas.filter((e) => e.tipo === "nota" && e.ficha === f.id).length;
     return <div className="sigue"><Lamina n={f.cap} /><div><h2 className="rotulo">{va ? "Estudio en curso" : curso ? "Ficha siguiente" : "Primera ficha"}</h2><h3>{f.titulo}</h3>
       {va && hoy - dia(va.ultimo) > 7 && <Html html={f.respuesta} como="p" />}

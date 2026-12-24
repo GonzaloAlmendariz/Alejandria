@@ -52,15 +52,6 @@ export function estudio(eventos: Evento[], porId: Catalogo) {
   return { curso: ahora, otra, hechos, visitas };
 }
 
-/** La que sigue a `de` entre `suyas`, sin repetir. Si le falta una previa, va primero esa, y `para` dice cuál la necesita. */
-export function siguiente(de: string | undefined, suyas: Resumen[], porId: Catalogo, hechos: Map<string, unknown>): { f: Resumen; para?: Resumen } | null {
-  const i = suyas.findIndex((f) => f.id === de), meta = [...suyas.slice(i + 1), ...suyas.slice(0, i + 1)].find((f) => f.escrita && !hechos.has(f.id));
-  if (!meta) return null;
-  let f = meta;
-  for (let previa; (previa = f.necesita.map((x) => porId.get(x)).find((x) => x?.escrita && !hechos.has(x.id))); ) f = previa;
-  return f === meta ? { f } : { f, para: meta };
-}
-
 /** Hasta cuatro: las dos últimas y las dos que se abrieron en más días de los últimos 90. */
 export function consultas(visitas: Map<string, Visita>, sin: (string | undefined)[], hoy: number) {
   const v = [...visitas].filter(([id]) => !sin.includes(id)).map(([id, x]) => ({ id, dias: [...x.dias].filter((d) => d > hoy - 90).length, ultima: x.ultima })).filter((x) => x.dias).sort((a, b) => b.ultima - a.ultima);
@@ -70,6 +61,10 @@ export function consultas(visitas: Map<string, Visita>, sin: (string | undefined
 /** Cómo va cada ficha. Los registros se reparten una sola vez, para que la Portada no se ponga lenta con los años. */
 export function avances(eventos: Evento[], fichas: Resumen[]) {
   const suyos = new Map<string, Evento[]>();
-  for (const e of eventos) if ("ficha" in e) { const l = suyos.get(e.ficha); if (l) l.push(e); else suyos.set(e.ficha, [e]); }
+  for (const e of eventos) {
+    // "Ya la conozco" es un ajuste, pero también decide el plazo de su ficha.
+    const id = "ficha" in e ? e.ficha : e.tipo === "ajuste" && e.clave.startsWith("conocida:") ? e.clave.slice(9) : "", l = suyos.get(id);
+    if (l) l.push(e); else if (id) suyos.set(id, [e]);
+  }
   return new Map(fichas.map((f) => [f.id, avanceDe(f.id, suyos.get(f.id) ?? [], f.clases)]));
 }
