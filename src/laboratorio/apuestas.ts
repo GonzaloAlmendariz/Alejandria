@@ -1,4 +1,5 @@
 import type { Datos, Evento } from "../avance/eventos";
+import type { Dinamica } from "../tipos";
 
 export type Apuesta = Extract<Evento, { tipo: "dinamica" }>;
 export const SEGURIDAD = [["tanteo", "Al tanteo"], ["creo", "Con cierta seguridad"], ["seguro", "Con mucha seguridad"]] as const satisfies readonly [Extract<Datos, { tipo: "dinamica" }>["seguridad"], string][];
@@ -22,6 +23,9 @@ const primeras = (l: Apuesta[]) => {
 };
 /** Cuántas veces quedaste cerca según lo seguro que estabas. */
 export const calibra = (l: Apuesta[]) => SEGURIDAD.map(([k, dice]) => { const s = primeras(l).filter((e) => e.seguridad === k && seCalifica(e.dinamica)); return { k, dice, n: s.length, bien: s.filter((e) => e.cerca).length }; });
+/** De dónde sale una apuesta reconocible. Un número exacto se explica aunque haya quedado cerca. */
+export const explica = (rangos: Dinamica["apuesta"]["rangos"], apuesta: number, decision: string, bien: boolean) =>
+  rangos.find((x) => apuesta >= x.de && apuesta <= x.a && (!bien || x.de === x.a) && (!x.solo || x.solo.some((s) => decision.startsWith(s))))?.dice;
 /** Una frase que compara la apuesta con lo que salió. */
 export function compara(a: number, r: number, deCien = false) {
   if (cerca(a, r, deCien)) return "Quedaste cerca.";

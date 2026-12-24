@@ -1,0 +1,76 @@
+# Palabras y símbolos que nombran varias cosas. El buscador muestra sus significados y se elige uno.
+# Cada línea es una ficha y lo que la palabra significa ahí. De dos a cuatro por palabra.
+- palabras: [media, promedio, mean]
+  sentidos:
+    - [esperanza, Promedio al que se llega al repetir muchas veces]
+    - [error-estandar, Media de una muestra y cuánto varía]
+    - [peso, Media con pesos]
+    - [promedio-grupo, Media dentro de un grupo]
+- palabras: [error, errores]
+  sentidos:
+    - [error-estandar, Variación de una estimación entre muestras]
+    - [cuanta-gente, Margen de error de una encuesta]
+    - [poder, Errores de tipo 1 y tipo 2 de una prueba]
+    - [error-total, Errores que no vienen del muestreo]
+- palabras: [sesgo, bias]
+  sentidos:
+    - [sesgo-varianza, Diferencia entre lo esperado y el valor real]
+    - [sesgo-seleccion, Grupos distintos desde el inicio]
+    - [no-responde, Falta de respuesta]
+    - [omitida, Variable omitida en una regresión]
+- palabras: [efecto, effect]
+  sentidos:
+    - [contrafactual, Efecto de un programa]
+    - [deff, Efecto de diseño de una encuesta]
+    - [emd, Efecto mínimo detectable]
+- palabras: [control]
+  sentidos:
+    - [sorteo, Grupo de control]
+    - [residuos, Variable de control en una regresión]
+    - [sintetico, Control sintético]
+- palabras: [correlación, correlation]
+  sentidos:
+    - [covarianza, Correlación entre dos variables]
+    - [icc, Correlación intraclase]
+    - [causas, Correlación sin relación causal]
+- palabras: [razón, ratio]
+  sentidos:
+    - [razon, División de dos totales estimados]
+    - [si-no, Razón de momios]
+    - [tres-pruebas, Razón de verosimilitud]
+- palabras: [consistencia]
+  sentidos:
+    - [buen-estimador, Propiedad de un estimador]
+    - [fiabilidad, Consistencia interna de una escala]
+- palabras: [marginal]
+  sentidos:
+    - [conjunta, Distribución de una sola variable]
+    - [si-no, Efecto marginal en una regresión logística]
+    - [siguiente, Cambio al agregar una unidad]
+- palabras: [conglomerado, conglomerados, cluster, clusters]
+  sentidos:
+    - [conglomerados, Grupos sorteados enteros en una encuesta]
+    - [agrupados, Errores por conglomerado en una regresión]
+    - [sortear-manzanas, Programa asignado por grupos]
+- palabras: [p]
+  sentidos:
+    - [valor-p, Valor p de una prueba]
+    - [cuanta-gente, Proporción de la población]
+    - [condicional, Probabilidad de un suceso]
+- palabras: [α]
+  sentidos:
+    - [poder, Nivel de significancia de una prueba]
+    - [fiabilidad, Alfa de Cronbach de una escala]
+- palabras: [β]
+  sentidos:
+    - [recta, Coeficiente de una regresión]
+    - [poder, Probabilidad de error de tipo 2]
+- palabras: [ρ]
+  sentidos:
+    - [icc, Correlación intraclase]
+    - [covarianza, Correlación entre dos variables]
+- palabras: [λ]
+  sentidos:
+    - [propios, Valor propio de una matriz]
+    - [lagrange, Precio sombra de una restricción]
+    - [multinivel, Peso del grupo en un modelo multinivel]

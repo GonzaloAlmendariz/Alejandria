@@ -1,4 +1,4 @@
-import { conocidas, type Evento } from "./eventos";
+import { avanceDe, conocidas, type Evento } from "./eventos";
 
 /* La ficha que conviene después, con su motivo. Es una sola regla para la ficha, la Portada y el capítulo:
    así la app no sugiere dos cosas distintas. No guarda nada: se calcula con el temario y las respuestas. */
@@ -49,4 +49,16 @@ export function siguientes(temario: Nodo[], eventos: Evento[], { desde, prefiere
     if (usan > 1) m.push(`Es previa de otras ${usan} fichas.`);
     return { id: f.id, motivos: m };
   });
+}
+
+/** Por dónde seguir dentro de un capítulo: lo que sigue a la última ficha respondida en él, o su primera ficha sin respuestas. Con todas respondidas, una por consolidar y, si no hay, la que ya toca repasar. */
+export function puntoDePartida(cap: number, temario: (Nodo & { clases: number })[], eventos: Evento[], hoy: number) {
+  const suyas = temario.filter((f) => f.cap === cap && f.escrita), ids = new Set(suyas.map((f) => f.id)), sabe = sabidas(eventos);
+  const ultima = eventos.findLast((e) => e.tipo === "respuesta" && ids.has(e.ficha)), sigue = ultima?.tipo === "respuesta" && siguientes(temario, eventos, { desde: ultima.ficha }).find((x) => ids.has(x.id));
+  const nueva = (sigue && suyas.find((f) => f.id === sigue.id)) || suyas.find((f) => !sabe.has(f.id));
+  if (nueva) return { ficha: nueva, que: "estudiar" as const, antes: nueva.necesita.filter((x) => !ids.has(x) && !sabe.has(x)) };
+  const con = suyas.map((f) => ({ f, a: avanceDe(f.id, eventos, f.clases) })), floja = con.find((x) => x.a.estado === "por afirmar");
+  if (floja) return { ficha: floja.f, que: "consolidar" as const, antes: [] };
+  const toca = con.filter((x) => x.a.debe !== null && x.a.debe <= hoy).sort((x, y) => x.a.debe! - y.a.debe!)[0];
+  return toca ? { ficha: toca.f, que: "repasar" as const, antes: [] } : null;
 }

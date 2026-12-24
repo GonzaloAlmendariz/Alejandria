@@ -2,7 +2,7 @@ import { azar, fijo, media, num, sortea } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, distrito, EE, GASTO, MANZANAS, MU, PARADAS, TODOS } from "../figuras/ciudad3d";
 import { boton, C, circ, dice, el, elige, fila, filete, lin, mando, real, rec, svg, txt, type Figura } from "../figuras/kit";
 import { banco, grupo, marcas, soles, type Juego } from "./banco";
-import { audita, brecha, COSTO, cuesta, dosEtapas, errorDeDos, errorDosEtapas, estudio, mejor, mide, NOMBRES, ordenaBien, promedio, PUEBLOS, repite, reparte, REPARTOS, visita, VISITAS, type Barrio, type Medida, type Reparto, type Visita } from "./cuentas";
+import { audita, brecha, cercanos, COSTO, cuesta, dosEtapas, errorDeDos, errorDosEtapas, estudio, mejor, mide, NOMBRES, ordenaBien, promedio, PUEBLOS, repite, reparte, REPARTOS, visita, VISITAS, type Barrio, type Medida, type Reparto, type Visita } from "./cuentas";
 
 const desvio = (l: { x: number }[]) => Math.sqrt(media(l.map((y) => (y.x - MU) ** 2)));
 
@@ -14,7 +14,7 @@ export const montana: Juego = (m) => {
   elige(grupo(m, "Repeticiones"), [[1000, "Mil"], [10000, "Diez mil"]], veces, (v) => { veces = v; b.rehace(); });
   const b = banco(m, {
     rotulo: "Recta con los gastos promedio de muchas muestras.", eje: () => [Math.floor(MU - 6), Math.ceil(MU + 6)], pie: "Gasto promedio de la muestra, en soles", veces: () => veces,
-    una: (r) => ({ x: promedio(GASTO, sortea(TODOS, n, r)) }), diceUno: (y) => `La primera muestra de ${n} hogares promedia ${soles(y.x)}. Otra muestra daría otro valor.`,
+    una: (r) => ({ x: promedio(GASTO, sortea(TODOS, n, r)) }), diceUno: (y) => `Esta muestra de ${n} hogares promedia ${soles(y.x)}. Otra daría otro valor.`,
     botones: ["Sacar una muestra", "Repetir mil veces"], linea: () => [MU, "Promedio real"], apuesta: (v) => [MU - v / 2, MU + v / 2], antes: true,
     cuenta: (l) => { const o = l.map((y) => y.x).sort((a, c) => a - c), k = o.length; return { real: t(), decision: `n=${n}`, dice: `Con ${n} hogares, 95 de cada 100 promedios cayeron en un tramo de ${soles(o[Math.floor(k * 0.975)] - o[Math.floor(k * 0.025)])}. La fórmula daba ${fijo(t(), 1)}.` }; },
   });
@@ -86,19 +86,23 @@ export const filtro: Juego = (m) => {
 };
 
 export const aQuien: Juego = (m) => {
-  let como: Reparto = "pobres";
-  const pone = () => { const e = new Set(reparte(como, GASTO, azar(m.semilla))); ciudad.pon(e, GASTO); };
+  let como: Reparto = "pobres", barrio: Barrio = "mezclados";
+  const Y = () => PARADAS[barrio], pone = () => { ciudad.pon(new Set(reparte(como, Y(), azar(m.semilla))), Y()); };
   elige(grupo(m, "Hogares que reciben el programa"), REPARTOS, como, (v) => { como = v; pone(); b.rehace(); });
+  // El parecido entre vecinos se explora después: antes serían dos cosas a la vez.
+  const g = grupo(m, "Parecido entre vecinos");
+  elige(g, NOMBRES, barrio, (v) => { barrio = v; pone(); b.rehace(); });
+  g.hidden = true;
   const ciudad = ciudad3d(m, "La Ciudad: en negro, los 450 hogares que reciben el programa.");
   pone();
   const fija = () => como === "pobres" || como === "distritos";
   const b = banco(m, {
     rotulo: "Diferencias entre quienes recibieron el programa y quienes no.", eje: () => [-16, 16], pie: "Los que recibieron menos los que no, en soles",
-    una: (r) => ({ x: brecha(GASTO, reparte(como, GASTO, r)) + 3 }), diceUno: (y) => `Los que recibieron el programa gastan ${soles(Math.abs(y.x))} ${y.x < 0 ? "menos" : "más"} que los demás.`,
+    alRevelar: () => { g.hidden = false; }, una: (r) => ({ x: brecha(Y(), reparte(como, Y(), r)) + 3 }), diceUno: (y) => `Los que recibieron el programa gastan ${soles(Math.abs(y.x))} ${y.x < 0 ? "menos" : "más"} que los demás.`,
     botones: ["Repartir y comparar", "Repetir mil veces"], linea: () => [3, "Efecto real"], apuesta: (v) => [v, v], antes: true,
     cuenta: (l) => {
       const r = media(l.map((y) => y.x)), o = l.map((y) => y.x).sort((a, c) => a - c);
-      return { real: r, decision: como, dice: fija() ? `Este reparto elige siempre a los mismos hogares, y la diferencia siempre es ${fijo(r, 1)}. El efecto del programa es 3.` : `La diferencia promedio es ${fijo(r, 1)} y el efecto del programa es 3. En un solo reparto, 95 de cada 100 veces queda entre ${fijo(o[25], 1)} y ${fijo(o[974], 1)}.` };
+      return { real: r, decision: como === "distritos" || como === "manzana" ? `${como} ${barrio}` : como, dice: fija() ? `Este reparto elige siempre a los mismos hogares, y la diferencia siempre es ${fijo(r, 1)}. El efecto del programa es 3.` : `La diferencia promedio es ${fijo(r, 1)} y el efecto del programa es 3. En un solo reparto, 95 de cada 100 veces queda entre ${fijo(o[Math.floor(o.length * 0.025)], 1)} y ${fijo(o[Math.floor(o.length * 0.975) - 1], 1)}.` };
     },
   });
   return b;
@@ -166,16 +170,24 @@ export const subeBaja: Juego = (m) => {
 
 export const encargo: Juego = (m) => {
   let barrio: Barrio = "mezclados", M = 6, K = 22, dist = false;
+  const tope: Record<string, ReturnType<typeof mejor>> = {}; // el mejor diseño no cambia al mover los mandos
   const Y = () => PARADAS[barrio];
   elige(grupo(m, "Parecido entre vecinos"), NOMBRES, barrio, (v) => { barrio = v; pone(); });
   const mm = mando(m.mandos, { rotulo: "Manzanas", min: 2, max: 32, paso: 1, valor: M, alMover: (v) => { M = v; ajusta(); } });
-  mando(m.mandos, { rotulo: "Hogares por manzana", min: 1, max: 25, paso: 1, valor: K, alMover: (v) => { K = v; pone(); } });
+  const mk = mando(m.mandos, { rotulo: "Hogares por manzana", min: 1, max: 25, paso: 1, valor: K, alMover: (v) => { K = v; pone(); } });
   elige(grupo(m, "Sorteo de las manzanas"), [["no", "En toda la ciudad"], ["si", "Por igual en cada distrito"]], "no", (v) => { dist = v === "si"; ajusta(); });
-  const gasto = el("p", "rotulo", "", m.mandos), ciudad = ciudad3d(m, "La Ciudad: en negro, los hogares de una encuesta con este diseño.");
+  const gasto = el("p", "rotulo", "", m.mandos), salidas = fila(m.mandos);
+  /** Cuando no alcanza, los dos diseños más cercanos que sí: menos hogares por manzana o menos manzanas. */
+  let caben: [number, number][] = [];
+  const bs = [0, 1].map((i) => boton(salidas, "", () => { const x = caben[i]; if (!x) return; [M, K] = x; mm.pon(M); mk.pon(K); pone(); }));
+  const ciudad = ciudad3d(m, "La Ciudad: en negro, los hogares de una encuesta con este diseño.");
   const ajusta = () => { if (dist) M = Math.max(4, Math.round(M / 4) * 4); mm.pon(M); pone(); };
   const cabe = () => cuesta(M, K) <= COSTO.total;
   const pone = () => {
-    gasto.textContent = `${M} manzanas y ${M * K} encuestas: S/ ${cuesta(M, K)} de ${COSTO.total}.${cabe() ? "" : " Supera el presupuesto."}`;
+    gasto.textContent = `${M} manzanas y ${M * K} encuestas: S/ ${cuesta(M, K)} de ${COSTO.total}.${cabe() ? "" : ` Faltan S/ ${cuesta(M, K) - COSTO.total}. Diseños cercanos que sí alcanzan:`}`;
+    caben = cabe() ? [] : cercanos(M, K, dist);
+    salidas.hidden = !caben.length;
+    bs.forEach((x, i) => { x.hidden = !caben[i]; if (caben[i]) x.textContent = `${caben[i][0]} manzanas de ${caben[i][1]}`; });
     ciudad.pon(dosEtapas(M, K, dist, azar(m.semilla)), Y());
     m.listo(cabe());
     if (cabe()) b.rehace(); else b.noSimula(`Este diseño cuesta S/ ${cuesta(M, K)}, más de los ${COSTO.total} del presupuesto, y no se simula.`);
@@ -185,7 +197,7 @@ export const encargo: Juego = (m) => {
     una: (r) => ({ x: promedio(Y(), dosEtapas(M, K, dist, r)) }), diceUno: (y) => `Esta encuesta da ${soles(y.x)}. Con una sola no se puede saber qué tan bueno es el diseño.`,
     botones: ["Hacer la encuesta", "Repetir mil veces"], linea: () => [MU, "Promedio real"], apuesta: (v) => [MU - v, MU + v],
     cuenta: (l) => {
-      const e = errorDosEtapas(Y(), M, K, dist), j = mejor(Y(), dist);
+      const e = errorDosEtapas(Y(), M, K, dist), j = (tope[`${barrio} ${dist}`] ??= mejor(Y(), dist));
       return { real: e, decision: `${barrio} ${M}x${K}${dist ? " por distrito" : ""}`, dice: `El diseño se aleja del valor real unos ${fijo(desvio(l), 2)} soles. La fórmula da ${fijo(e, 2)}. ${e <= j.e * 1.03 ? "Está entre los mejores diseños posibles con ese presupuesto." : `Con el mismo presupuesto, ${j.m} manzanas de ${j.k} ${j.k === 1 ? "hogar" : "hogares"} dan ${fijo(j.e, 2)}.`}` };
     },
   });
