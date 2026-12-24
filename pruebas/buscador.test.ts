@@ -1,6 +1,8 @@
 import path from "node:path";
 import { expect, it } from "vitest";
 import { creaBuscador, creaBuscaGuia, creaSentidos, formula } from "../src/buscador/buscar";
+import { creaCalcula } from "../src/buscador/calcula";
+import { CUENTAS } from "../src/comun/cuentas";
 import { creaFiltro, filtraSimbolos, seccionDe, type Simbolo } from "../src/buscador/filtro";
 import type { Resumen, Sentidos } from "../src/tipos";
 // @ts-expect-error módulo de construcción sin tipos
@@ -74,11 +76,27 @@ it("los significados son de dos a cuatro, de fichas que existen, y se piden por 
   const s = creaSentidos(SENTIDOS as Sentidos[]); expect(s("Media")).toHaveLength(4); expect(s("beta")).toEqual(s("β")); expect(s("media ponderada")).toEqual([]);
 });
 it("la guía sale con una tarea y no con el nombre de una ficha", () => {
-  const guia = creaBuscaGuia(guias), arriba = (q: string) => (completo(q).comienza ? undefined : guia(q)?.id);
+  const guia = creaBuscaGuia(guias), arriba = (q: string) => { const g = guia(q)?.id; return g && !completo(q).comienza ? g : undefined; };
   expect(arriba("cuantos alumnos entrevisto por aula")).toBe("alumnos-aula"); expect(arriba("que metodo de evaluacion uso")).toBe("funciono");
   for (const f of resumidas) for (let i = 2; i <= f.titulo.length; i += 1) expect(arriba(f.titulo.slice(0, i)), f.titulo.slice(0, i)).toBeUndefined();
 });
 
+const calcula = creaCalcula(resumidas, CUENTAS);
+it.each([
+  ["deff 1200 20 0.10", "deff", { n: "1200", b: "20", r: "0.10" }, []], ["efecto de diseño: icc 0.05 con 1,200 entrevistas y 12 por manzana", "deff", { n: "1,200", b: "12", r: "0.05" }, []],
+  ["margen 3 puntos población 1200", "cuanta-gente", { e: "3", N: "1200", p: "50", c: "95" }, ["p", "c"]], ["margen de error 5 % al 99 %", "cuanta-gente", { e: "5", c: "99" }, ["p"]], ["margen de error 3", "cuanta-gente", { e: "3" }, ["p", "c"]],
+  ["intervalo 14.2 error 0.458", "intervalo", { m: "14.2", e: "0.458" }, ["c"]], ["error estándar, desviación 9, muestra 100", "error-estandar", { s: "9", n: "100", N: "" }, []], ["fpc 150 1200", "fpc", { n: "150", N: "1200" }, []], ["conglomerado último 18 25 21 30 26", "ultimo", { z: "18 25 21 30 26" }, []],
+] as const)("calcula %s", (q, cual, x, ejemplos) => { const r = calcula(q); expect(r?.cual).toBe(cual); expect(r?.x).toMatchObject(x); expect(r?.ejemplos).toEqual(ejemplos); expect(r?.dudas).toEqual([]); });
+it("si no se sabe de qué es un número, lo pregunta y no llena nada con él", () => { for (const q of ["margen con 1200", "fpc 150"]) { const r = calcula(q)!; expect(r.dudas).toHaveLength(1); expect(Object.values(r.x).join("")).toBe(""); } });
+it("una búsqueda con números que no es una cuenta sigue siendo una búsqueda", () => {
+  for (const q of ["385", "1.96", "error tipo 2", "chi cuadrado 2x2", "intervalo entre encuestas 2024 y 2025", "intervalo de 95 %", "margen de error para 600 encuestas", "s²", "n-1"]) expect(calcula(q), q).toBeNull();
+  const activan = [...resumidas.flatMap((f) => [f.titulo, f.en, ...f.alias, ...f.preguntas, ...f.cotidianas, ...f.formas, ...f.simbolos]), ...guias.flatMap((g) => [g.titulo, ...g.preguntas])].filter(calcula);
+  expect(activan.every((q) => /margen de \d+ puntos/.test(q)), activan.join()).toBe(true);
+});
+it("con el nombre y todos los números en orden, llena la calculadora de cualquier ficha", () => {
+  for (const f of resumidas) { const m = CUENTAS[f.calculadora ?? ""]; if (!m || m.listas?.length) continue; const van = m.campos.filter(([, , v]) => v), r = calcula(`${f.titulo.replace(/\d+/g, "")} ${van.map(([, , v]) => v).join(" ")}`); if (r && !r.dudas.length && r.ficha === f.id) for (const [k, , v] of van) expect(r.x[k], `${f.id} ${k}`).toBe(v); }
+  expect(resumidas.filter((f) => { const m = CUENTAS[f.calculadora ?? ""]; return m && !m.listas?.length && calcula(`${f.titulo} ${m.campos.map(([, , v]) => v).filter(Boolean).join(" ")}`)?.cual === f.calculadora; }).length).toBeGreaterThan(40);
+});
 it("el filtro del Índice deja la ficha buscada, con pocas fichas de más", () => {
   const filtra = creaFiltro(resumidas), cuantas: number[] = [];
   for (const [q, van] of CONSULTAS) {
