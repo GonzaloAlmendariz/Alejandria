@@ -8,7 +8,7 @@ Investigación didáctica, 23 de diciembre de 2026. Continúa los informes [16](
 
 | # | Cambio | Qué hay hoy | Evidencia | Esfuerzo |
 |---|---|---|---|---|
-| 1 | **Pasos en blanco después de cada ejemplo resuelto:** falta uno, faltan dos, entero. | 1 de las 83 fichas completas tiene un problema así. El informe 16 ya lo ponía primero. | Sólida para los ejemplos resueltos, media para ir quitando pasos | Medio |
+| 1 | **Pasos en blanco después de cada ejemplo resuelto:** falta uno, faltan dos, entero. | 1 de las 83 fichas completas tiene un problema así. El informe 16 ya lo ponía primero. **Hecho en 18 fichas de los capítulos 1, 4 y 6.** | Sólida para los ejemplos resueltos, media para ir quitando pasos | Medio |
 | 2 | **Una guía de 15 minutos, "Cómo leer una demostración",** enlazada desde cada una. | No existe. | Media: tres experimentos | Bajo |
 | 3 | **Una respuesta modelo en "Explícalo sin mirar",** que se abre después de escribir la tuya. | 308 preguntas en 83 fichas, ninguna con respuesta. | Media | Medio |
 | 4 | **Nombrar el error, decir que es falso y explicar por qué,** en ese orden. | "Se confunde con" distingue dos ideas, pero no suele decir cuál es la lectura equivocada. **Hecho en los veinte capítulos.** | Sólida en ciencias, poca en estadística | Bajo |

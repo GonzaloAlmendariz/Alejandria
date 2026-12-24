@@ -159,6 +159,20 @@ Se comprueba directo: sobran $-1,1,-1$ y $1$, con varianza $\tfrac43$.
 Ingreso y gasto varían mucho, y lo que sobra varía poco. Por eso comparar a cada persona consigo misma, antes y después, suele ser más preciso que comparar dos grupos.
 :::
 
+:::repite
+- Casos | 4 | 5 | 6 | 9
+- Suma de los productos | 16 | 12 | −18 | 36
+- Varianza de $x$ | 6.67 | 10 | 9 | 9
+- Varianza de $y$ | 5.33 | 2.5 | 4 | 4
+- Covarianza :: la suma entre los casos menos uno | 5.33 | 3 | −3.6 | [4.5]
+- Correlación :: la covarianza entre las dos desviaciones estándar | 0.894 | 0.6 | [−0.6] | [0.75]
+- Varianza de $x-y$ :: las dos varianzas, menos dos veces la covarianza | 1.33 | [6.5] | [20.2] | [4]
+si Covarianza | 4.00 | 2.40 | −3.0 | 4.0 | Dividiste entre los casos. Va uno menos.
+si Correlación | 0.1500 | 0.1200 | −0.1000 | 0.1250 | Dividiste entre las varianzas. Van las desviaciones estándar, que son sus raíces.
+si Varianza de $x-y$ | 12.00 | 12.50 | 13.0 | 13 | Sumaste las varianzas. Falta quitar dos veces la covarianza.
+si Varianza de $x-y$ | 22.67 | 18.50 | 5.80 | 22 | Sumaste la covarianza. Al restar dos variables, se quita.
+:::
+
 ## Problemas
 ### Varianza de una resta
 $V(X)=9$, $V(Y)=4$ y $\operatorname{Cov}(X,Y)=3$. ¿Cuánto vale $V(X-Y)$?

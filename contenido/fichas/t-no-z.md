@@ -43,6 +43,16 @@ $$\n{1}{2.26}\cdot\n{2}{1.90}=4.29$$
 :::
 Con 1.96 habrías dicho 3.72.
 
+:::repite
+- Casos | 10 | 5 | 30
+- Desviación estándar | 6 | 4 | 11
+- Multiplicador de la t | 2.26 | 2.78 | 2.05
+- Error estándar :: la desviación entre la raíz de los casos | 1.90 | 1.79 | [2.01]
+- Margen :: el multiplicador por el error estándar | 4.29 | [4.97] | [4.12]
+si Margen | 3.72 | 3.51 | 3.94 | Usaste 1.96. Con tan pocos casos va el multiplicador de la t.
+tol Margen | 0.01
+:::
+
 ## Problemas
 ### Margen con cinco talleres
 Cinco talleres tienen en promedio 30 asistentes, con $s=5$. ¿Cuál es el margen del 95 %? Con 4 grados de libertad, t vale 2.776.

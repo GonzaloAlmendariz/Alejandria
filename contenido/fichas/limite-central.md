@@ -49,6 +49,16 @@ Vale para cualquier población, y por eso da un límite tan alto.
 
 **La campana** dice que 3 soles son $3/0.9=3.33$ errores estándar: cerca de 0.1 %.
 
+:::repite
+- Varianza de los hogares | 81 | 64 | 100 | 36
+- Hogares | 100 | 64 | 400 | 144
+- Falla que preocupa, en soles | 3 | 2.5 | 2 | 1.5
+- Error estándar :: la raíz de la varianza entre los hogares | 0.9 | 1 | 0.5 | [0.5]
+- Falla en errores estándar :: la falla entre el error estándar | 3.33 | 2.5 | [4] | [3]
+- Límite de Chebyshev :: 1 entre lo anterior al cuadrado | 0.09 | [0.16] | [0.06] | [0.11]
+si Límite de Chebyshev | 0.30 | 0.40 | 0.25 | 0.33 | Falta elevar al cuadrado antes de dividir.
+:::
+
 ## Problemas
 ### Cota sin suponer una distribución
 La desviación estándar es 12 y tienes 400 casos independientes. Según Chebyshev, ¿cuál es el máximo de muestras que fallan por 2 o más? Responde en porcentaje.
