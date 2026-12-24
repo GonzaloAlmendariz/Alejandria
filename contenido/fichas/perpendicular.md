@@ -3,7 +3,7 @@ en: orthogonal, orthogonality
 simbolos: [x ⊥ y]
 alias: [ortogonal, ortogonalidad, ángulo recto, perpendiculares, residuos ortogonales, pitágoras, sin correlación]
 preguntas: ["¿Qué significa que dos variables sean ortogonales?", "¿Por qué los residuos suman cero?"]
-respuesta: "Dos flechas forman un ángulo recto cuando su producto punto es cero. Avanzar por una no te mueve nada en la dirección de la otra."
+respuesta: "Dos variables son ortogonales, o perpendiculares, cuando su producto punto es cero. Dibujadas como flechas, forman un ángulo recto."
 formula: |
   $$\n{1}{\mathbf x\cdot\mathbf y}=\n{2}{0}$$
   1 arriba | multiplica persona por persona y suma
@@ -16,14 +16,14 @@ confunde:
 ## La idea
 El coseno de 90 grados es cero. Por eso basta mirar el producto punto: si da cero, las flechas son perpendiculares. No importa cuántas personas haya, aunque no se pueda dibujar.
 
-**Pitágoras vale justo ahí:**
+**Relación con Pitágoras:**
 :::anota
 $$\lVert\mathbf x+\mathbf y\rVert^2=\n{1}{\lVert\mathbf x\rVert^2+\lVert\mathbf y\rVert^2}+\n{2}{2\,\mathbf x\cdot\mathbf y}$$
 1 arriba | los cuadrados de los dos lados
 2 abajo | esto sobra, salvo en ángulo recto
 :::
 
-**Dos perpendiculares que vas a ver siempre:**
+**Perpendiculares en una regresión.** Los residuos son perpendiculares:
 - **A la columna de unos:** los residuos suman cero.
 - **A una variable:** $\mathbf x\cdot\mathbf e=0$. En lo que sobra ya no queda nada que $\mathbf x$ pueda explicar en línea recta.
 
@@ -34,7 +34,7 @@ $$\n{1}{\mathbf 1}\cdot\n{2}{\mathbf e}=\sum e_i=\n{3}{0}$$
 3 arriba | los de más compensan a los de menos
 :::
 
-**Y una que ya usaste:** cualquier columna sin su promedio es perpendicular a la de unos. Por eso el largo total se reparte entre promedio y variación.
+**Columnas sin su promedio.** Cualquier columna sin su promedio es perpendicular a la de unos. Por eso el largo total se reparte entre promedio y variación.
 
 ## Un ejemplo resuelto
 Los residuos de una recta son $(1,-2,1)$, para hogares de 1, 2 y 3 personas.
@@ -49,13 +49,13 @@ $$\n{1}{1\cdot1}-\n{2}{2\cdot2}+\n{1}{1\cdot3}=0$$
 Dos ceros. Si solo se cumpliera el primero, la recta todavía se podría girar para mejorar. Por ejemplo, $(2,-1,-1)$ suma cero, pero contra personas da $2-2-3=-3$: no son residuos de esa regresión.
 
 ## Problemas
-### El número que falta
+### Valor que hace perpendiculares dos listas
 ¿Qué valor de $k$ hace perpendiculares a $(2,k,1)$ y $(3,-1,4)$?
 :::respuesta 10
 Correcto.
 :::
 :::si -10
-Cuida el signo: el producto del medio es $-k$.
+Revisa el signo: el producto del medio es $-k$.
 :::
 :::pista
 $6-k+4=0$.
@@ -63,7 +63,7 @@ $6-k+4=0$.
 :::solución
 $k=10$.
 :::
-### El largo de la suma
+### Largo de una suma perpendicular
 Dos flechas perpendiculares miden 5 y 12. ¿Cuánto mide su suma?
 :::respuesta 13
 Correcto.
@@ -81,7 +81,7 @@ $$\sqrt{\n{1}{5^2}+\n{2}{12^2}}=\sqrt{169}=13$$
 2 arriba | el otro, en ángulo recto
 :::
 :::
-### ¿Qué te dice?
+### Residuos y columna de mujer
 Un residuo es perpendicular a la columna de "mujer", que vale 1 o 0.
 :::opciones
 - Los residuos de las mujeres suman cero :: Correcto. El producto con esa columna solo suma los de ellas.
@@ -96,8 +96,8 @@ $\sum_{\text{mujeres}}e_i=0$.
 :::
 
 ## Cuándo no vale
-- **Perpendicular no es independiente.** $x=(-1,0,1)$ y su cuadrado $(1,0,1)$ son perpendiculares, y uno decide al otro.
-- **Un producto chico no es casi perpendicular.** Depende de las unidades. Lo que se mira es el coseno.
+- **Dos variables perpendiculares pueden ser dependientes.** $x=(-1,0,1)$ y su cuadrado $(1,0,1)$ son perpendiculares, y una determina a la otra.
+- **Un producto chico no indica que sean casi perpendiculares.** Depende de las unidades. Lo que se mira es el coseno.
 
 ## En R
 ```r

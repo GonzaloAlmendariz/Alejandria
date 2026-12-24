@@ -1,15 +1,15 @@
 ---
 en: design effect
 simbolos: [deff, deft, EDIS, "n_ef"]
-alias: [efecto de diseño, efecto del diseño, DEFF, DEFT, EDIS, tamaño efectivo, design effect, moulton]
-preguntas: ["¿Cuántas encuestas valen las mías?", "¿Por qué el margen de la ficha técnica puede estar mal?", "¿Cómo uso el EDIS de la ENDES?"]
+alias: [efecto de diseño, efecto del diseño, DEFF, DEFT, EDIS, tamaño efectivo, design effect, moulton, muestra compleja, complex sample]
+preguntas: ["¿A cuántas encuestas equivalen las mías?", "¿Por qué el margen de la ficha técnica puede estar mal?", "¿Cómo uso el EDIS de la ENDES?"]
 respuesta: "Es cuántas veces cambia la varianza por elegir la muestra como la elegiste, en vez de sortearla simple con la misma cantidad de entrevistas."
 formula: |
   $$\n{1}{\text{deff}}=\n{2}{1}+\n{3}{(b-1)}\,\n{4}{\text{ICC}}$$
   1 arriba | por cuánto se multiplica la varianza
-  2 abajo | tú, contigo mismo
-  3 arriba | los vecinos tuyos que también entrevistaron
-  4 abajo | cuánto se parece cada uno a ti
+  2 abajo | cada persona, consigo misma
+  3 arriba | los demás entrevistados de tu manzana
+  4 abajo | cuánto se parecen dos de la misma manzana
 figura: cuantas-valen
 calculadora: deff
 ejercicios: [c02-deff-12]
@@ -43,8 +43,8 @@ Doce entrevistas y una tabla de doce por doce. El efecto de diseño es el largo 
 ## Definición y supuestos
 :::anota
 $$\text{deff}=\frac{\n{1}{V(\text{estimador con tu diseño})}}{\n{2}{V(\text{estimador con muestra simple del mismo tamaño})}}$$
-1 arriba | cuánto se mueve tu resultado
-2 abajo | cuánto se movería sorteando persona por persona
+1 arriba | cuánto varía tu resultado
+2 abajo | cuánto variaría sorteando persona por persona
 lee | cuántas veces más varía tu encuesta que una sorteada simple con la misma cantidad de gente.
 :::
 Puede ser menor que 1: con estratos por distrito, en la Ciudad es 0.32.
@@ -56,28 +56,28 @@ Para la fórmula corta de (b) se supone que:
 1. Todos pesan lo mismo.
 
 ## Teorema
-### a. Manzanas completas, sin aproximar
+### a. Manzanas completas, fórmula exacta
 :::anota
 $$\text{deff}=\n{1}{\frac{N-1}{N-B}}\,[1+\n{2}{(B-1)\rho}]$$
 1 arriba | casi 1 si hay muchas manzanas
 2 abajo | el parecido con todos los vecinos
 :::
-### b. Una muestra en cada manzana
+### b. Muestra dentro de cada manzana
 :::anota
 $$\text{deff}=1+\n{1}{(b-1)}\,\n{2}{\rho}$$
 1 arriba | solo los vecinos que entrevistas
 2 abajo | la ICC: cuánto se parecen
 :::
-### c. Lo que vale tu muestra
+### c. Muestra efectiva y su límite
 :::anota
 $$\n{1}{n_{\text{ef}}}=\frac{cb}{1+(b-1)\rho}<\n{2}{\frac c\rho}$$
-1 abajo | cuántas entrevistas sueltas valen las tuyas
-2 arriba | el techo: aquí ya no está $b$
+1 abajo | a cuántas entrevistas simples equivalen las tuyas
+2 arriba | el límite: aquí ya no está $b$
 :::
 La desigualdad vale si $0<\rho<1$. Por más que alargues cada punto, no pasas de $c/\rho$.
 
 ## Demostración
-### 1. Las dos varianzas, con manzanas completas
+### 1. Las dos varianzas con manzanas completas
 Con $c$ manzanas de $C$, la fracción que visitas es la misma que con $cB$ hogares de $CB$: $f=c/C$. Entonces
 :::anota
 $$V_{\text{cong}}=\n{1}{(1-f)}\frac{S_b^2}{\n{2}{c}},\qquad V_{\text{simple}}=(1-f)\frac{S^2}{\n{3}{cB}}$$
@@ -89,7 +89,7 @@ y el cociente es $\text{deff}=B\,S_b^2/S^2$.
 :::usa conglomerados
 Con manzanas completas se trabaja con un número por manzana.
 :::
-### 2. Meter la correlación
+### 2. Sustitución de la correlación
 $S_b^2=\dfrac{\text{SC}_{\text{entre}}}{B(C-1)}$ y $S^2=\dfrac{\text{SC}_{\text{total}}}{N-1}$. Al dividir, la $B$ de adelante se cancela con la de $S_b^2$:
 :::anota
 $$\text{deff}=\frac{N-1}{C-1}\cdot\n{1}{\frac{\text{SC}_{\text{entre}}}{\text{SC}_{\text{total}}}}=\frac{N-1}{C-1}\cdot\n{2}{\frac{1+(B-1)\rho}B}$$
@@ -103,7 +103,7 @@ La parte (c) de esa ficha.
 :::cuenta En las cuatro casas
 $\tfrac32\cdot[1+0.6]=2.4$. Con una manzana, los promedios posibles son 3 y 7: varianza 4. Con dos casas al azar era $\tfrac53$. Y $4\div\tfrac53=2.4$.
 :::
-### 3. Una muestra en cada manzana
+### 3. Muestra dentro de cada manzana
 La varianza de una suma junta lo que varía cada dato y lo que varía junto con los demás. Dibujado para una persona, con 20 entrevistas por manzana y un parecido de 0.10:
 :::boceto companeros 20 0.1
 
@@ -118,10 +118,10 @@ $$\begin{aligned}V(\bar y)&=\frac1{n^2}\bigl[\n{1}{n\sigma^2}+\n{2}{n(b-1)\rho\s
 :::usa covarianza
 La varianza de una suma incluye dos veces la covarianza de cada pareja, una por cada orden.
 :::
-:::nota Por qué el parecido chico importa
+:::nota Efecto de una correlación baja
 Cada persona aporta 1 de su propia varianza y $\rho$ por cada compañero. Con 19 compañeros, un $\rho$ de 0.10 ya pesa 1.9.
 :::
-### 4. El techo
+### 4. Límite de la muestra efectiva
 Compara $\tfrac{cb}{1+(b-1)\rho}$ con $\tfrac c\rho$ multiplicando en cruz:
 :::anota
 $$\n{1}{b\rho}<1-\rho+\n{2}{b\rho}\;\Rightarrow\;\n{3}{\rho<1}$$
@@ -130,14 +130,14 @@ $$\n{1}{b\rho}<1-\rho+\n{2}{b\rho}\;\Rightarrow\;\n{3}{\rho<1}$$
 3 arriba | siempre se cumple, salvo vecinos idénticos
 :::
 **Queda probado (c).**
-:::cuenta Un punto larguísimo
-Con 60 puntos y $\rho=0.10$, ni con mil entrevistas en cada uno pasas de valer 600.
+:::cuenta Con muchas entrevistas por punto
+Con 60 puntos y $\rho=0.10$, ni con mil entrevistas en cada uno la muestra efectiva pasa de 600.
 :::
 
 ## Un ejemplo resuelto
 Las mismas 1200 entrevistas, con $\rho=0.10$ y un porcentaje cercano al 50 %:
 
-| Reparto | deff | Valen | Margen |
+| Reparto | deff | Muestra efectiva | Margen |
 |---|---|---|---|
 | Sorteo simple | 1 | 1200 | ±2.8 |
 | 120 puntos de 10 | 1.9 | 632 | ±3.9 |
@@ -147,17 +147,17 @@ La última fila, paso por paso:
 :::anota
 $$1+\n{1}{19}\cdot0.10=2.9\qquad\frac{1200}{2.9}\approx\n{2}{414}\qquad\frac{\n{3}{98}}{\sqrt{414}}\approx4.8$$
 1 arriba | los otros 19 de su punto
-2 abajo | las entrevistas que de verdad valen
+2 abajo | la muestra efectiva
 3 arriba | 1.96 por 50, en puntos
 :::
 
-Una ficha técnica que informa ±2.8 en ese caso promete más de lo que tiene.
-:::nota Cuidado con el EDIS
-La ENDES publica un "efecto del diseño (EDIS)" que es un cociente de **errores estándar**, o sea el deft. Para la muestra efectiva hay que elevarlo al cuadrado. En la zona urbana de 2016, anemia en niños tiene 13 664 casos y EDIS de 1.399: valen $13\,664/1.399^2\approx6981$, no 9767.
+Una ficha técnica que informa ±2.8 en ese caso declara un margen menor que el real.
+:::nota EDIS de la ENDES
+La ENDES publica un "efecto del diseño (EDIS)" que es un cociente de **errores estándar**, o sea el deft. Para la muestra efectiva hay que elevarlo al cuadrado. En la zona urbana de 2016, anemia en niños tiene 13 664 casos y EDIS de 1.399. Equivalen a $13\,664/1.399^2\approx6981$. Sin elevarlo al cuadrado saldría 9767.
 :::
 
 ## Problemas
-### Diez por manzana
+### Efecto de diseño con diez por manzana
 Entrevistas a 10 hogares por manzana y la ICC es 0.20. ¿Cuál es el efecto de diseño?
 :::respuesta 2.8
 Correcto: 1 + 9 × 0.20.
@@ -178,8 +178,8 @@ $$1+\n{1}{(10-1)}\cdot\n{2}{0.20}=2.8$$
 2 abajo | lo que se parece a cada uno
 :::
 :::
-### Lee una tabla ajena
-Una tabla publica un efecto de diseño de 2 y aclara que compara errores estándar. ¿Cuántas entrevistas simples valen 1000 casos?
+### Muestra efectiva a partir de un deft
+Una tabla publica un efecto de diseño de 2 y aclara que compara errores estándar. ¿A cuántas entrevistas simples equivalen 1000 casos?
 :::respuesta 250
 Correcto. La varianza crece 4 veces.
 :::
@@ -199,13 +199,13 @@ $$\text{deff}=\n{1}{2^2}=4\qquad\frac{1000}{\n{2}{4}}=250$$
 2 abajo | la muestra se divide entre el de varianzas
 :::
 :::
-### Escuelas
+### Aumento de alumnos por colegio
 En rendimiento escolar, la ICC es 0.40. Encuestas a 50 colegios. ¿Cuántos alumnos efectivos ganas al pasar de 10 a 20 alumnos por colegio?
 :::respuesta 7.58 0.3
 Correcto: 500 encuestas más para ganar menos de 8.
 :::
 :::si 500
-Esas son las encuestas nuevas, no lo que valen.
+Esas son las encuestas nuevas. Falta calcular a cuántas equivalen.
 :::
 :::pista
 Calcula $n_{\text{ef}}$ en los dos casos.
@@ -215,11 +215,11 @@ Calcula $n_{\text{ef}}$ en los dos casos.
 $$\frac{500}{\n{1}{4.6}}\approx108.7\qquad\frac{1000}{\n{2}{8.6}}\approx116.3\qquad\frac{50}{0.40}=\n{3}{125}$$
 1 abajo | $1+9\cdot0.40$
 2 abajo | $1+19\cdot0.40$: casi el doble, como la muestra
-3 arriba | el techo, por más alumnos que agregues
+3 arriba | el límite, por más alumnos que agregues
 :::
 La diferencia es 7.6.
 :::
-### ¿De quién es el efecto?
+### Efecto de diseño de cada variable
 Una colega dice: "mi encuesta tiene un efecto de diseño de 1.5". ¿Qué le falta decir?
 :::opciones
 - De qué variable :: Correcto. En el mismo cuadro de la ENDES 2016 urbana va de 1.2 a 9.4, al cuadrado.
@@ -232,18 +232,18 @@ Una colega dice: "mi encuesta tiene un efecto de diseño de 1.5". ¿Qué le falt
 :::solución
 La primera. Tener desagüe y ser zurdo no se agrupan igual en el mapa.
 :::
-### Traer un dato de otra encuesta
+### Efecto de diseño de otra encuesta
 Una encuesta parecida tuvo deff de 2.9 con 20 entrevistas por punto. La tuya hará 8. Encuentra el efecto de diseño que puedes esperar y explica por qué no usarías el 2.9.
 :::pista
 Despeja primero $\rho$.
 :::
 :::solución
-$\rho=(2.9-1)/19=0.10$. Con 8 por punto, $1+7\cdot0.10=1.7$. El efecto de diseño depende de $b$. La ICC viaja mejor de una encuesta a otra, aunque tampoco es fija.
+$\rho=(2.9-1)/19=0.10$. Con 8 por punto, $1+7\cdot0.10=1.7$. El efecto de diseño depende de $b$. La ICC cambia menos de una encuesta a otra, aunque tampoco es fija.
 :::
 
 ## Cuándo no vale
 - **La fórmula corta es para planear.** Con estratos, pesos o puntos de tamaño distinto, calcúlalo con los datos.
-- **Si visitas una parte grande de los grupos,** exagera. En la Ciudad solo hay 36 manzanas.
+- **Si visitas una parte grande de los grupos,** la fórmula sobrestima el efecto. En la Ciudad solo hay 36 manzanas.
 - **No se aplica a diferencias dentro del grupo.** Al comparar hombres y mujeres de los mismos barrios, el efecto de diseño puede ser menor que 1: [[rao-scott|Rao-Scott]].
 
 :::anota
@@ -273,7 +273,7 @@ c(deff = deff(r), deft = sqrt(deff(r)))
 @lohr(7.4) lo define y reúne ejemplos. @lohr(5.2) deduce la versión con conglomerados completos.
 
 ## Explícalo sin mirar
-1. Por qué un parecido de 0.10 puede costar dos tercios de la muestra.
+1. Por qué un parecido de 0.10 puede reducir la muestra efectiva a un tercio.
 1. Por qué va $b-1$ y no $b$.
 1. Qué hay que hacer con el EDIS antes de usarlo.
-1. Por qué alargar cada punto tiene un techo.
+1. Por qué hacer más entrevistas por punto tiene un límite.

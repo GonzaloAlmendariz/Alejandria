@@ -17,7 +17,7 @@ confunde:
   - [fpc, "La fórmula supone una población enorme. Si es chica, ajusta con la corrección."]
 ---
 ## La idea
-Empieza por el final: ¿qué margen $e$ necesitas para decidir? El margen es $z$ veces el error estándar. Para una proporción $p$ en una población enorme:
+Lo primero es fijar el margen $e$ que necesitas para decidir. El margen es $z$ veces el error estándar. Para una proporción $p$ en una población enorme:
 :::anota
 $$\n{1}{e}=\n{2}{z}{\n{3}{\sqrt{\frac{p(1-p)}{n_0}}}}$$
 1 arriba | los puntos a cada lado del resultado
@@ -26,7 +26,7 @@ $$\n{1}{e}=\n{2}{z}{\n{3}{\sqrt{\frac{p(1-p)}{n_0}}}}$$
 :::
 Eleva al cuadrado y despeja $n_0$. Sale la fórmula de arriba.
 
-Falta $p$, que es justo lo que quieres averiguar. Usa lo que sepas de estudios anteriores. Si no sabes nada, usa 0.5: es el valor que pide más gente, porque $p(1-p)$ es máximo ahí. Con $e=0.05$ y 95 % sale $384.16$, y de ahí el famoso 385.
+Falta $p$, que es justo lo que quieres averiguar. Usa lo que sepas de estudios anteriores. Si no sabes nada, usa 0.5: es el valor que pide más gente, porque $p(1-p)$ es máximo ahí. Con $e=0.05$ y 95 % sale $384.16$, que se redondea a 385, una cifra que aparece en muchos manuales.
 
 Para un promedio, en vez de $p(1-p)$ va la varianza que esperas:
 :::anota
@@ -53,7 +53,7 @@ $$\frac{\n{1}{459}}{\n{2}{0.75}}=\n{3}{612}$$
 :::
 
 ## Problemas
-### Cuatro puntos
+### Margen de 4 puntos
 ¿Cuántas personas hacen falta para un margen de 4 puntos con 95 % de confianza, si no sabes nada de la proporción y la población es enorme?
 :::respuesta 601 1
 Correcto: 600.25, y se redondea hacia arriba.
@@ -75,7 +75,7 @@ $$\frac{1.96^2\cdot\n{1}{0.25}}{\n{2}{0.0016}}=600.25$$
 :::
 Se redondea hacia arriba: 601.
 :::
-### Para un promedio
+### Muestra para un promedio
 Quieres el gasto promedio con ±2 soles y 95 % de confianza. Un estudio previo dio una desviación estándar de 12. ¿Cuántos hogares?
 :::respuesta 139 1
 Correcto.
@@ -92,7 +92,7 @@ $n_0=(zS/e)^2$.
 :::solución
 $(1.96\cdot12/2)^2=11.76^2=138.3$, que se redondea a 139.
 :::
-### Los que no responden
+### Ajuste por no respuesta
 Necesitas 400 encuestas completas y esperas que responda el 80 %. ¿A cuántas personas tienes que sortear?
 :::respuesta 500
 Correcto: 400/0.8.
@@ -107,7 +107,7 @@ Eso es lo que obtendrías si sortearas 400.
 ¿Qué número, multiplicado por 0.8, da 400?
 :::
 :::solución
-$400/0.8=500$. Esto repone la cantidad, pero no arregla el sesgo si quienes no responden son distintos.
+$400/0.8=500$. Esto repone la cantidad, pero no corrige el sesgo si quienes no responden son distintos.
 :::
 
 ## Cuándo no vale

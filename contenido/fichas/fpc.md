@@ -1,9 +1,9 @@
 ---
 en: finite population correction
 simbolos: [fpc, "1 − n/N", f]
-alias: [corrección por población finita, factor de corrección, cpf, población finita, fracción de muestreo, sin reemplazo, sampling fraction]
+alias: [corrección por población finita, factor de corrección, cpf, población finita, fracción de muestreo, sin reemplazo, sampling fraction, sorteo sin reposición, sampling without replacement]
 preguntas: ["¿Importa si encuesté a casi todos?", "Mi población es chica, ¿la fórmula cambia?", "Mi población es de unos cientos de docentes, ¿qué hago?", "¿Necesito más encuestas si la ciudad es más grande?"]
-respuesta: "Achica la varianza cuando entrevistas a una buena parte de la población: a quienes ya entrevistaste no les queda azar."
+respuesta: "Achica la varianza cuando entrevistas a buena parte de la población: queda menos gente cuyo dato no conoces."
 formula: |
   $$\n{1}{V(\bar y)}=\Bigl(\n{2}{1-\frac nN}\Bigr)\frac{{\n{3}{S^2}}}{\n{4}{n}}$$
   1 arriba | cuánto se mueve el promedio entre sorteos
@@ -36,26 +36,26 @@ $$\n{1}{Y_k}\qquad\qquad\n{2}{y_i}$$
 - $n_0$ | **La muestra que haría falta** si la población fuera enorme. | se usa al final
 
 ## Definición y supuestos
-Compara dos maneras de sacar $n$ papeles de una bolsa con $N$. **Con reemplazo,** devuelves cada papel antes de sacar el siguiente. **Sin reemplazo,** no lo devuelves. Las encuestas casi siempre son de la segunda clase: nadie responde dos veces.
+Compara dos maneras de sacar $n$ papeles de una bolsa con $N$. **Con reemplazo,** devuelves cada papel antes de sacar el siguiente. **Sin reemplazo** (*without replacement*), también dicho sin reposición, no lo devuelves. Las encuestas casi siempre son de la segunda clase: nadie responde dos veces.
 
 Se supone que:
 1. En cada extracción, todos los papeles que quedan en la bolsa tienen la misma probabilidad.
 1. Lo que quieres saber es de esas $N$ unidades, y no de otras que vendrán después.
 
 ## Teorema
-### a. Con reemplazo
+### a. Varianza con reemplazo
 :::anota
 $$V(\bar y)=\frac{{\n{1}{\sigma^2}}}{\n{2}{n}}$$
 1 arriba | lo que varía un solo papel
 2 abajo | cuántos sacas
 :::
-### b. Sin reemplazo
+### b. Varianza sin reemplazo
 :::anota
 $$\begin{aligned}V(\bar y)&=\n{1}{\frac{N-n}{N-1}}\cdot\frac{\sigma^2}n\\[4pt]&=\Bigl(\n{2}{1-\frac nN}\Bigr)\frac{S^2}n\end{aligned}$$
 1 arriba | los papeles que quedan en la bolsa
 2 abajo | lo mismo, si usas $S^2$ en vez de $\sigma^2$
 :::
-### c. Cuánta gente, corregido
+### c. Tamaño de muestra corregido
 :::anota
 $$n=\frac{{\n{1}{n_0}}}{\n{2}{1+n_0/N}}$$
 1 arriba | las que harían falta en un país enorme
@@ -63,8 +63,8 @@ $$n=\frac{{\n{1}{n_0}}}{\n{2}{1+n_0/N}}$$
 :::
 
 ## Demostración
-Es otro camino que el de la ficha de [[error-estandar|error estándar]]. Allí se sumaba sobre las personas, con $Z_i$. Aquí se suma sobre las extracciones, con $Y_k$: $\bar y=\tfrac1n(Y_1+\cdots+Y_n)$.
-### 1. Una sola extracción
+Es un camino distinto al de la ficha de [[error-estandar|error estándar]]. Allí se sumaba sobre las personas, con $Z_i$. Aquí se suma sobre las extracciones, con $Y_k$: $\bar y=\tfrac1n(Y_1+\cdots+Y_n)$.
+### 1. Varianza de una extracción
 Antes de sacar nada, el papel número $k$ puede ser cualquiera de los $N$ con igual probabilidad. Así que toda extracción, sea la primera o la última, tiene
 :::anota
 $$\n{1}{E(Y_k)=\bar y_{\mathcal U}}\qquad \n{2}{V(Y_k)=\sigma^2}$$
@@ -77,7 +77,7 @@ La varianza de un sorteo de una unidad es $\sigma^2$, la que divide entre $N$.
 :::casas
 $$\sigma^2=\tfrac14(9+1+1+9)=5$$
 :::
-### 2. Si devuelves los papeles
+### 2. Extracciones con reemplazo
 Las extracciones no se influyen y todas sus covarianzas son cero:
 :::anota
 $$V(\bar y)=\n{1}{\frac1{n^2}}{\n{2}{\sum_{k=1}^{n}V(Y_k)}}=\frac{n\sigma^2}{n^2}=\n{3}{\frac{\sigma^2}n}$$
@@ -92,7 +92,7 @@ La varianza de una suma, cuando las covarianzas son cero.
 :::casas
 $$\tfrac52=2.5$$
 :::
-### 3. La covarianza, si no los devuelves
+### 3. Covarianza sin reemplazo
 Llama $\gamma$ a la covarianza entre dos extracciones. Es la misma para cualquier par y no depende de cuántas hagas en total. Entonces puedes elegir el caso más cómodo: vaciar la bolsa. La suma de los $N$ papeles es siempre la misma, y una constante no varía:
 :::anota
 $$\begin{aligned}0&=V(\n{1}{Y_1+\cdots+Y_N})\\[16pt]&=N\sigma^2+\n{2}{N(N-1)\gamma}\end{aligned}$$
@@ -111,7 +111,7 @@ Una varianza por cada extracción y una covarianza por cada par ordenado.
 $$\gamma=-\tfrac53$$
 Directo: $E(Y_1Y_2)=\tfrac{280}{12}=\tfrac{70}3$, y $\tfrac{70}3-25=-\tfrac53$.
 :::
-### 4. Sumar con esas covarianzas
+### 4. Suma con las covarianzas
 :::anota
 $$\begin{aligned}V(\bar y)&=\frac1{n^2}\bigl[n\sigma^2+\n{1}{n(n-1)\gamma}\bigr]\\[16pt]&=\frac{\sigma^2}n\Bigl[1-\n{2}{\frac{n-1}{N-1}}\Bigr]\\[16pt]&=\frac{\sigma^2}n\cdot\n{3}{\frac{N-n}{N-1}}\end{aligned}$$
 1 derecha | ahora sí hay que contar las parejas
@@ -125,7 +125,7 @@ La relación entre $\sigma^2$ y $S^2$.
 :::casas
 $$\tfrac52\cdot\tfrac23=\tfrac53$$
 :::
-### 5. Despejar $n$
+### 5. Despeje de $n$
 Con una población enorme, $n_0$ entrevistas dan varianza $S^2/n_0$. Busca la $n$ que da la misma en tu población:
 :::anota
 $$\n{1}{\Bigl(1-\frac nN\Bigr)\frac1n}=\n{2}{\frac1{n_0}}\;\Rightarrow\;\frac1n=\frac1{n_0}+\n{3}{\frac1N}$$
@@ -135,7 +135,7 @@ $$\n{1}{\Bigl(1-\frac nN\Bigr)\frac1n}=\n{2}{\frac1{n_0}}\;\Rightarrow\;\frac1n=
 :::
 Al invertir sale $n=\dfrac{n_0}{1+n_0/N}$. **Queda probado (c).** Se ve que $n$ nunca pasa de $N$, por más precisión que pidas.
 :::casas
-Si $n_0=4$: $\tfrac1n=\tfrac14+\tfrac14$, y $n=2$. Dos casas sin repetir valen lo que cuatro de un pueblo enorme.
+Si $n_0=4$: $\tfrac1n=\tfrac14+\tfrac14$, y $n=2$. Dos casas sin repetir equivalen a cuatro de un pueblo enorme.
 :::
 
 ## Un ejemplo resuelto
@@ -148,12 +148,12 @@ $$\n{1}{\sqrt{1-\tfrac{120}{300}}}\cdot\n{2}{\frac{15}{\sqrt{120}}}=\n{3}{1.06}$
 3 arriba | horas de error, con tus 300 docentes
 :::
 
-:::nota Dicho de otra manera
-Tus 120 docentes valen lo que $120/0.6=200$ de una red enorme.
+:::nota Muestra equivalente
+Tus 120 docentes equivalen a $120/0.6=200$ de una red enorme.
 :::
 
 ## Problemas
-### Cuánto se achica
+### Corrección con 180 de 500
 Entrevistas a 180 de 500 socios. ¿Por cuánto se multiplica el error estándar gracias a la corrección?
 :::respuesta 0.8
 Correcto: √0.64.
@@ -173,7 +173,7 @@ Calcula 1 − n/N y piensa si hablas de varianza o de su raíz.
 :::solución
 $\sqrt{1-180/500}=\sqrt{0.64}=0.8$.
 :::
-### Ajustar el tamaño
+### Ajuste del tamaño de muestra
 Una calculadora te pide 385 encuestas, suponiendo una población enorme. Tu universidad tiene 1000 estudiantes. ¿Cuántas bastan?
 :::respuesta 278 0.5
 Correcto. Se redondea hacia arriba.
@@ -195,7 +195,7 @@ $$\frac{\n{1}{385}}{1+\n{2}{385/1000}}=277.98$$
 :::
 Se redondea hacia arriba: 278.
 :::
-### La regla del 5 %
+### Regla del 5 %
 Muchos manuales dicen que la corrección se puede ignorar si entrevistas a menos del 5 % de la población. Si entrevistas justo al 5 % y la ignoras, ¿en qué porcentaje sale más grande el error estándar?
 :::respuesta 2.6 0.06
 Correcto, un 2.6 %. La regla es razonable, y el error va hacia el lado prudente.
@@ -212,7 +212,7 @@ Divide el error sin corregir entre el corregido.
 :::solución
 $1/\sqrt{0.95}\approx1.026$.
 :::
-### Los que no entrevistaste
+### Promedio de quienes quedaron fuera
 Sea $\bar y_r$ el promedio de las $N-n$ unidades que quedaron fuera, y $f=n/N$. Demuestra que
 $$\bar y_r-\bar y_{\mathcal U}=-\frac f{1-f}(\bar y-\bar y_{\mathcal U})$$
 y usa eso para calcular $V(\bar y_r)$ sin el teorema. Después compara con (b), viendo a los que quedaron fuera como otra muestra aleatoria simple.
@@ -224,13 +224,13 @@ Resta $\bar y_{\mathcal U}=f\bar y_{\mathcal U}+(1-f)\bar y_{\mathcal U}$ de los
 $$0=f(\bar y-\bar y_{\mathcal U})+(1-f)(\bar y_r-\bar y_{\mathcal U})$$
 y despeja. Entonces:
 $$\begin{aligned}V(\bar y_r)&=\frac{f^2}{(1-f)^2}\,(1-f)\frac{S^2}n\\[6pt]&=\frac f{1-f}\cdot\frac{S^2}N=\frac nN\cdot\frac{S^2}{N-n}\end{aligned}$$
-Es (b) con $N-n$ en el lugar de $n$. Si la muestra se pasa, el resto se queda corto en la proporción exacta.
+Es (b) con $N-n$ en el lugar de $n$. Si el promedio de la muestra sale alto, el del resto sale bajo, en la proporción $n/(N-n)$.
 :::
 
 ## Cuándo no vale
 - **Si hablas de algo más que esas $N$ unidades.** Encuestas a los 40 alumnos de este año para saber cómo funcionará el curso en los próximos. Los entrevistaste a todos, pero sobre los futuros sigue habiendo incertidumbre. No la uses.
 - **Si sorteaste manzanas o colegios.** La corrección se aplica al sorteo de manzanas, no al de personas.
-- **Si comparas dos grupos en un experimento.** El azar que importa es otro: ve [[dos-sorteos|los dos sorteos]].
+- **Si comparas dos grupos en un experimento.** El azar que importa es otro: ve [[dos-sorteos|muestra sorteada y programa sorteado]].
 
 ## En R
 ```r

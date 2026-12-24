@@ -7,9 +7,9 @@ respuesta: "Un dato se publica cuando su error es chico comparado con el propio 
 formula: |
   $$\n{1}{\text{CV}}=\frac{\n{2}{\widehat{\operatorname{SE}}(\hat\theta)}}{\n{3}{\hat\theta}}$$
   1 abajo | el error, medido contra el propio dato
-  2 arriba | cuánto puede moverse
+  2 arriba | cuánto puede variar
   3 abajo | el dato que quieres publicar
-  lee | qué parte del dato es error.
+  lee | qué tan grande es el error comparado con el dato.
 figura: publicable
 confunde:
   - [varianzas, "La desviación entre el promedio también se llama coeficiente de variación. Ahí compara a las personas. Aquí se usa el error estándar, y habla de tu estimación."]
@@ -25,19 +25,19 @@ $$\frac{\n{1}{2}}{50}=\n{2}{4\,\%}\qquad\frac{2}{3}=\n{3}{67\,\%}$$
 
 Ese cociente es el **coeficiente de variación**.
 
-Las oficinas de estadística ponen un corte. No sale de un teorema: es un acuerdo, y cada una tiene el suyo.
+Las oficinas de estadística ponen un corte. Es una convención, y cada una tiene la suya.
 
 | Quién | Regla |
 |---|---|
 | INEI, ENDES 2022 | Menos de 5 %, muy buena. Hasta 10, buena. Hasta 15, aceptable. De 15 en adelante, referencial |
 | INE de Chile | Sobre 15 y hasta 30 %, poco fiable. No fiable si pasa de 30, si hay menos de 60 casos o menos de 9 grados de libertad |
 
-**El problema con los porcentajes.** Para una proporción $p$ con muestra simple,
+**Coeficiente de variación de un porcentaje.** Para una proporción $p$ con muestra simple,
 :::anota
 $$\text{CV}=\sqrt{\frac{\n{1}{1-p}}{\n{2}{n}\,\n{3}{p}}}$$
 1 arriba | los que no
 2 abajo | cuántos entrevistaste
-3 abajo | los que sí: si son pocos, el CV se dispara
+3 abajo | los que sí: si son pocos, el CV es muy grande
 :::
 Con el mismo $n$, la misma encuesta es "mala" para el 5 % que usa un servicio y "buena" para el 95 % que no lo usa. El error es idéntico. Por eso, para proporciones, conviene mirar el intervalo. El INE de Chile usa para ellas un criterio basado en el error estándar.
 
@@ -51,10 +51,10 @@ $$\sqrt{\frac{0.05\cdot0.95}{400}}=\n{1}{0.0109}\qquad\frac{1.09}{\n{2}{5}}=\n{3
 4 abajo | los que no: "muy buena"
 :::
 
-El intervalo del primero va de 2.9 a 7.1 %. Eso dice más que la palabra "referencial".
+El intervalo del primero va de 2.9 a 7.1 %. Eso informa más que la palabra "referencial".
 
 ## Problemas
-### ¿Pasa el corte?
+### Coeficiente de variación de un 8 %
 Un porcentaje de 8 % tiene error estándar de 1.4 puntos. ¿Cuál es su coeficiente de variación, en porcentaje?
 :::respuesta 17.5
 Correcto. Con la regla del INEI es referencial.
@@ -72,7 +72,7 @@ $$\frac{\n{1}{1.4}}{\n{2}{8}}=0.175$$
 2 abajo | el dato, en puntos también
 :::
 :::
-### Cuántos casos hacen falta
+### Entrevistas para un CV de 15 %
 Quieres que un 10 % tenga un CV de 15 %, y tu efecto de diseño es 2. ¿Cuántas entrevistas necesitas?
 :::respuesta 800
 Correcto.
@@ -98,8 +98,8 @@ $$n=\n{1}{2}\cdot\frac{\n{2}{0.9}}{\n{3}{0.1}\cdot\n{4}{0.15^2}}=2\cdot400=800$$
 
 ## Cuándo no vale
 - **Si el dato puede ser cero o negativo,** como una diferencia o un cambio, el CV no tiene sentido. Usa el intervalo.
-- **Un CV bajo no dice que el dato sea correcto.** No ve los sesgos: [[error-total|error total]].
-- **Que un dato no pase el corte no quiere decir que haya que esconderlo.** Se marca y se muestra el intervalo, salvo que ponga en riesgo la reserva de alguien.
+- **Un CV bajo no dice que el dato sea correcto.** No mide los sesgos: [[error-total|error total]].
+- **Un dato que no pasa el corte también se puede publicar.** Se marca y se muestra el intervalo, salvo que ponga en riesgo la reserva de alguien.
 
 :::anota
 $$\text{CV}=\frac{\n{1}{1.5}}{\n{2}{0.1}}=1500\,\%$$

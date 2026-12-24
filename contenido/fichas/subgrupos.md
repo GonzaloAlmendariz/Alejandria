@@ -3,14 +3,14 @@ en: domain estimation, subpopulations
 simbolos: ["dᵢ"]
 alias: [subpoblación, subpoblaciones, dominio, dominios, subgrupo, filtrar la base, subset, analizar solo a mujeres, domain, subpop]
 preguntas: ["¿Puedo filtrar la base y quedarme solo con las mujeres?", "¿Por qué usar subset sobre el diseño y no sobre los datos?"]
-respuesta: "No borres a los demás. Un colegio sin nadie del subgrupo también es información: podría haberte salido con muchos."
+respuesta: "Se declara el diseño con toda la base y después se toma el subgrupo. Los conglomerados sin nadie del subgrupo también cuentan para el error."
 formula: |
   $$\n{1}{z_g}=\n{2}{\sum_{i\in g}}\n{3}{w_i}\,\n{4}{d_i}\,y_i$$
   1 arriba | lo que aporta la manzana $g$ al total del subgrupo
   2 abajo | suma a toda su gente
-  3 arriba | por cuántos habla cada uno
+  3 arriba | a cuántos representa cada uno
   4 abajo | 1 si es del subgrupo, 0 si no
-  lee | nadie se borra: quien no es del subgrupo se queda y suma cero.
+  lee | quien no es del subgrupo se queda en la base y suma cero.
 figura: subgrupos
 confunde:
   - [estratos, "En un estrato fijaste cuántas entrevistas hacer. En un subgrupo, ese número salió del azar."]
@@ -20,7 +20,7 @@ Quieres el total de horas de trabajo de los adolescentes. Sorteaste 5 manzanas y
 
 El error mide cuánto habría cambiado tu resultado con otras manzanas. Que algunas aporten mucho y otras nada es justamente lo que lo hace cambiar. Si las borras, las que quedan se parecen más entre sí y el error sale chico.
 
-**El arreglo.** Deja a todos en la base y crea una variable que vale $y$ si la persona está en el subgrupo y 0 si no. El total del subgrupo es el total de esa variable, así que valen las fórmulas del [[ultimo|conglomerado último]], con todas las manzanas y también con sus ceros.
+**Solución.** Deja a todos en la base y crea una variable que vale $y$ si la persona está en el subgrupo y 0 si no. El total del subgrupo es el total de esa variable, así que valen las fórmulas del [[ultimo|conglomerado último]], con todas las manzanas y también con sus ceros.
 
 **Para un promedio** se usa la [[razon|razón]] entre el total de $d_iy_i$ y el total de $d_i$: el número de personas del subgrupo también lo decidió el azar. Ahí una manzana sin nadie aporta cero a la varianza, pero sigue contando en $c$ y en los grados de libertad.
 
@@ -38,15 +38,15 @@ $$\widehat V=\n{1}{\frac54}\cdot\n{2}{3200}=4000,\qquad\text{error}=\n{3}{63.2}$
 **Si borras las vacías.** Quedan 40, 60 y 50:
 :::anota
 $$\widehat V=\n{1}{\frac32}\cdot\n{2}{200}=300,\qquad\text{error}=\n{3}{17.3}$$
-1 arriba | la cuenta cree que sorteaste tres
+1 arriba | el cálculo supone que sorteaste tres
 2 abajo | se parecen mucho entre sí
-3 arriba | casi cuatro veces más chico de lo debido
+3 arriba | casi cuatro veces menor que el correcto
 :::
 
 El total es el mismo, 150.
 
 ## Problemas
-### Cuatro centros de salud
+### Error del total con centros sin casos
 Cuatro centros aportan 30, 0, 30 y 0 al total estimado de casos de una enfermedad. ¿Cuál es el error estándar del total?
 :::respuesta 34.64 0.05
 Correcto, con los ceros adentro.
@@ -67,12 +67,12 @@ $$\sqrt{\n{1}{\tfrac43}\cdot\n{2}{4\cdot15^2}}=\sqrt{1200}\approx34.6$$
 2 abajo | los cuatro están a 15 del promedio, que es 15
 :::
 :::
-### El orden de las órdenes
+### Orden del análisis por subgrupo
 ¿Qué haces para analizar solo a las mujeres?
 :::opciones
 - Declaras el diseño con toda la base y después tomas el subgrupo :: Correcto. Así el programa sabe cuántos conglomerados había.
 - Filtras la base y después declaras el diseño :: Los conglomerados sin mujeres desaparecen, y los estratos pueden quedar con uno solo.
-- Pones peso cero a los hombres y borras las filas con peso cero :: Lo primero sirve. Lo segundo lo arruina.
+- Pones peso cero a los hombres y borras las filas con peso cero :: Lo primero sirve. Al borrar las filas se pierden los conglomerados.
 :::
 :::pista
 ¿En qué momento se cuenta cuántos conglomerados hay?
@@ -84,7 +84,7 @@ La primera.
 ## Cuándo no vale
 - **Si todos los conglomerados tienen gente del subgrupo,** filtrar antes da casi lo mismo. Con mujeres y hombres rara vez se nota. Con un grupo poco común, sí.
 - **Si el subgrupo es un estrato completo,** no hay problema: el diseño ya lo trata aparte.
-- **Con muy pocos casos** la cuenta sale bien hecha y aun así no sirve: [[publicable|cuándo un dato se publica]].
+- **Con muy pocos casos** el cálculo es correcto, pero el error es demasiado grande: [[publicable|criterios para publicar un dato]].
 
 :::anota
 $$\bar y_{\text{sub}}=\frac{\n{1}{\sum w_id_iy_i}}{\n{2}{\sum w_id_i}}$$

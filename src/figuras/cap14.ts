@@ -25,7 +25,7 @@ export const metodos: Figura = (c) => {
     if (q === "sorteo") g += abajo(W * 0.3, [14 + 28 * 3, 206], "el color lo decidió el azar");
     if (q === "did") g += apunta([W * 0.24, 236], [W * 0.3, 172], corta ? ["iban a la par"] : ["antes iban a la par"], { debajo: true }) + apunta([W - 4, 186], [W - 18, 134], ["el efecto"], { a: "end", debajo: true });
     if (q === "rd") g += abajo(W * 0.62, [W * 0.55, 214], corta ? "solo estos se comparan" : "solo se comparan los de esta franja");
-    if (q === "iv") g += abajo(W * 0.3, [W * 0.3, 164], "el empujón") + abajo(W * 0.68, [W * 0.655, 164], "lo que buscas");
+    if (q === "iv") g += abajo(W * 0.3, [W * 0.3, 164], "el instrumento") + abajo(W * 0.68, [W * 0.655, 164], "lo que buscas");
     if (q === "pond") g += abajo(W / 2, [W / 2, 212], "se compara dentro de cada caja");
     s.pon(W, H, g); nota.textContent = T.find((t) => t[0] === q)![2];
   };
@@ -50,13 +50,13 @@ export const rd: Figura = (c) => {
     const cu = [...Array(28)].map((_, i) => D.filter((p) => p[0] >= 6 + i / 2 && p[0] < 6.5 + i / 2).length), mx = Math.max(...cu);
     const L = (a: number, b: number, de: number, a2: number) => lin([X(de), Y(a + b * (de - 14))], [X(a2), Y(a + b * (a2 - 14))], C.estimacion, 5), yA = pr ? mA : bA.a, yB = pr ? mB : bB.a;
     s.pon(W, H, rec(X(14 - h), 38, X(14 + h) - X(14 - h), 224, "rgba(255,255,255,.4)") + D.map((p) => circ(X(p[0]), Y(p[1]), 3, p[0] >= 14 ? C.muestra : C.poblacion, `${FINO} opacity="${Math.abs(p[0] - 14) <= h ? 1 : 0.35}"`)).join("") + lin([X(14), 38], [X(14), H - 24], C.tinta, 2) + L(yB, pr ? 0 : bB.b, 14 - h, 14) + L(yA, pr ? 0 : bA.b, 14, Math.min(20, 14 + h)) + real([X(14), Y(yB)], [X(14), Y(yA)], 5) + cu.map((n, i) => rec(X(6 + i / 2) + 1, H - 24 - (n / mx) * 62, (W - 16) / 28 - 2, (n / mx) * 62, i >= 16 ? C.muestra : C.poblacion)).join("") + [6, 10, 14, 18].map((v) => txt(X(v), H - 6, v, { a: v === 6 ? "start" : "middle" })).join("")
-      + apunta([X(11.4), 20], [X(14) - 7, (Y(yA) + Y(yB)) / 2], corta ? ["el escalón"] : ["el escalón es el efecto"], { curva: -0.1 }) + apunta([4, H - 84], aco === "si" ? [X(14) - 4, H - 78] : [X(9.6), H - 24 - (cu[7] / mx) * 62 - 6], aco === "si" ? ["sospechoso"] : corta ? ["cuántos hay"] : ["cuántos hay en cada nota"], { a: "start", curva: 0.2 }));
-    nota.textContent = `Efecto real: 200. Con ventana de ${num(h, 1)} y ${V.length} casos, el escalón es ${fijo(ef, 0)}, con error de ${fijo(ee, 0)}. ${aco === "si" ? "En las barras de abajo faltan casos antes de 14 y sobran justo después. El escalón ya no es confiable." : pr ? "Los promedios incluyen el aumento del ingreso con la nota." : h <= 1 ? "Muy cerca del corte quedan pocos casos y el error crece." : "Abajo, cuántos casos hay por cada medio punto: no hay acumulación."}`;
+      + apunta([X(11.4), 20], [X(14) - 7, (Y(yA) + Y(yB)) / 2], corta ? ["el salto"] : ["el salto es el efecto"], { curva: -0.1 }) + apunta([4, H - 84], aco === "si" ? [X(14) - 4, H - 78] : [X(9.6), H - 24 - (cu[7] / mx) * 62 - 6], aco === "si" ? ["sospechoso"] : corta ? ["cuántos hay"] : ["cuántos hay en cada nota"], { a: "start", curva: 0.2 }));
+    nota.textContent = `Efecto real: 200. Con ventana de ${num(h, 1)} y ${V.length} casos, el salto es ${fijo(ef, 0)}, con error de ${fijo(ee, 0)}. ${aco === "si" ? "En las barras de abajo faltan casos antes de 14 y sobran justo después. El salto ya no es confiable." : pr ? "Los promedios incluyen el aumento del ingreso con la nota." : h <= 1 ? "Muy cerca del corte quedan pocos casos y el error crece." : "Abajo, cuántos casos hay por cada medio punto: no hay acumulación."}`;
   };
   c.dibuja(pinta);
 };
 
-/** Dos escalones y su cociente. */
+/** Dos saltos y su cociente. */
 export const filtraciones: Figura = (c) => {
   let a = 15, b = 65, y = 40;
   const s = svg(c.raiz, "Participación e ingreso a cada lado del corte"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
@@ -71,7 +71,7 @@ export const filtraciones: Figura = (c) => {
   c.dibuja(pinta);
 };
 
-/** Instrumento con una segunda puerta. */
+/** Instrumento con una segunda vía. */
 export const iv: Figura = (c) => {
   let pi = 0.4, ga = 0;
   const s = svg(c.raiz, "El vale, la participación y el ingreso, con una posible segunda vía"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);

@@ -19,16 +19,16 @@ confunde:
 ## La idea
 Tienes $n$ entrevistas y varios estratos. Hay tres repartos usuales.
 
-**Proporcional:** cada estrato recibe según su tamaño. Todos pesan igual y casi nunca es una mala decisión.
+**Proporcional:** cada estrato recibe según su tamaño. Todos pesan igual, y da buenos resultados en casi todos los casos.
 
 **De Neyman:** según tamaño por dispersión, $N_hS_h$. Da el menor error para el promedio total. En un estrato donde todos se parecen basta preguntar a pocos.
 
 **Parejo:** el mismo número en cada uno. Conviene cuando vas a publicar cada región por separado.
 
-**Por qué el de Neyman es el mejor.** En la varianza del promedio estratificado, lo que depende del reparto es $\sum_hW_h^2S_h^2/n_h$. Usa la desigualdad de Cauchy-Schwarz, $(\sum a_hb_h)^2\le\sum a_h^2\sum b_h^2$, con $a_h=W_hS_h/\sqrt{n_h}$ y $b_h=\sqrt{n_h}$:
+**Demostración del reparto de Neyman.** En la varianza del promedio estratificado, lo que depende del reparto es $\sum_hW_h^2S_h^2/n_h$. Usa la desigualdad de Cauchy-Schwarz, $(\sum a_hb_h)^2\le\sum a_h^2\sum b_h^2$, con $a_h=W_hS_h/\sqrt{n_h}$ y $b_h=\sqrt{n_h}$:
 :::anota
 $$\n{1}{\Bigl(\sum_hW_hS_h\Bigr)^2}\le\n{2}{\Bigl(\sum_h\frac{W_h^2S_h^2}{n_h}\Bigr)}\cdot\n{3}{n}$$
-1 abajo | un piso: no depende de cómo repartas
+1 abajo | un mínimo: no depende de cómo repartas
 2 arriba | la varianza, que sí depende
 3 abajo | las entrevistas que tienes, fijas
 :::
@@ -56,7 +56,7 @@ $$n_1=\n{1}{100}\cdot\frac{\n{2}{2}}{\n{3}{2+4+6+12}}\approx8$$
 A cambio, el primer estrato queda con 8 entrevistas, muy pocas para decir algo sobre él.
 
 ## Problemas
-### Reparte
+### Reparto de Neyman con dos estratos
 Dos estratos con 6000 y 2000 hogares. Las desviaciones son 10 y 30. Con 400 entrevistas, ¿cuántas van al primero según Neyman?
 :::respuesta 200
 Correcto. El segundo es más chico y varía más: se compensan.
@@ -79,7 +79,7 @@ $$\n{1}{6000\cdot10}=60\,000=\n{2}{2000\cdot30}$$
 
 Empatan, así que tocan 200 y 200.
 :::
-### ¿Cuál reparto?
+### Reparto para 25 regiones
 Tienes que publicar resultados de cada una de las 25 regiones con precisión parecida. ¿Qué haces?
 :::opciones
 - Un reparto parejo, o casi, y pesos para el total nacional :: Correcto. El error de una región depende de cuántas entrevistas tiene, no de cuánta gente vive ahí.
@@ -95,7 +95,7 @@ La primera. Muchas encuestas usan algo intermedio, como repartir según la raíz
 
 ## Cuándo no vale
 - **El óptimo es para una sola variable.** Lo que es óptimo para el ingreso puede ser malo para la vacunación.
-- **Los $S_h$ hay que conocerlos o adivinarlos.** Usa una encuesta anterior. Un error moderado en ellos cuesta poco.
+- **Los $S_h$ hay que conocerlos o suponerlos.** Usa una encuesta anterior. Un error moderado en ellos cambia poco el resultado.
 - **Si $n_h$ sale mayor que $N_h$,** entrevista a todo ese estrato y reparte el resto.
 
 :::anota
@@ -116,7 +116,7 @@ c(ee(rep(25, 4)), ee(neyman))             # 0.67 0.55
 :::anota
 "La muestra se distribuyó {1:por igual entre las regiones} para obtener resultados en cada una. El total nacional {2:usa pesos}."
 1 arriba | una región chica tiene más entrevistas de las que le tocan
-2 abajo | para que en el total vuelva a contar lo suyo
+2 abajo | para que en el total cuente según su tamaño
 :::
 
 ## Dónde leerlo

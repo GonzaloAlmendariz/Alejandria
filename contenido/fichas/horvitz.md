@@ -3,7 +3,7 @@ en: Horvitz-Thompson estimator
 simbolos: [HT, "t̂"]
 alias: [horvitz thompson, estimador de horvitz-thompson, estimador pi, pi estimator, estimador de expansión, estimador de narain, elefante de basu, probabilidades desiguales, PPS, proporcional al tamaño]
 preguntas: ["¿Cómo estimo un total si no todos tenían la misma probabilidad?", "¿Cuándo conviene dar más probabilidad a unos que a otros?"]
-respuesta: "Suma cada dato dividido entre su probabilidad de salir. Acierta en promedio con cualquier diseño, pero solo es preciso si las probabilidades siguen a lo que mides."
+respuesta: "Suma cada dato dividido entre su probabilidad de salir. Es insesgado con cualquier diseño, y más preciso si las probabilidades crecen con lo que mides."
 formula: |
   $$\n{1}{\hat t}=\n{2}{\sum_{i\in\mathcal S}}\frac{\n{3}{y_i}}{\n{4}{\pi_i}}$$
   1 arriba | el total que estimas; el sombrero avisa que es estimado
@@ -16,7 +16,7 @@ confunde:
   - [peso, "Es la misma suma de $w_iy_i$. Aquí interesa cuánto cambia de una muestra a otra."]
 ---
 ## La idea
-Que sea insesgado ya está probado en la ficha de [[peso|peso]]: cada probabilidad se cancela. Falta saber cuándo es bueno.
+Que sea insesgado ya está probado en la ficha de [[peso|peso]]: cada probabilidad se cancela. Falta saber cuándo es preciso.
 
 Escribe el total con indicadoras, $\hat t=\sum_i\tfrac{y_i}{\pi_i}Z_i$. Es una suma, así que su varianza junta las covarianzas de todas las parejas de casas, las de [[inclusion|probabilidad de inclusión]]:
 :::anota
@@ -35,7 +35,7 @@ $$\n{1}{\pi_i=\frac{n\,y_i}t}\;\Rightarrow\;\n{2}{\frac{y_i}{\pi_i}=\frac tn}\;\
 
 El total sale exacto en cada sorteo: **la varianza es cero.**
 
-No puedes hacerlo, porque para eso tendrías que conocer $y$. Pero a menudo conoces algo que se le parece: el número de viviendas de una manzana, los alumnos de un colegio, las ventas del año pasado. Sortear con probabilidad proporcional a ese tamaño baja el error cuando lo que mides crece con él.
+En la práctica no se puede, porque tendrías que conocer $y$. Pero a menudo conoces algo que se le parece: el número de viviendas de una manzana, los alumnos de un colegio, las ventas del año pasado. Sortear con probabilidad proporcional a ese tamaño baja el error cuando lo que mides crece con él.
 
 ## Un ejemplo resuelto
 Cuatro casas gastan 2, 4, 6 y 8. El total es 20. Sorteas una sola.
@@ -55,7 +55,7 @@ $$\hat t=\frac{\n{1}{8}}{\n{2}{0.1}}=\n{3}{80}$$
 :::
 
 ## Problemas
-### Estima un total
+### Total de alumnos que trabajan
 Tu muestra tiene tres colegios, con 120, 300 y 80 alumnos que trabajan. Sus probabilidades de salir eran 0.2, 0.5 y 0.1. ¿Cuántos alumnos trabajan en total?
 :::respuesta 2000
 Correcto: 600 + 600 + 800.
@@ -72,11 +72,11 @@ $120/0.2$ es el primero.
 :::solución
 :::anota
 $$\n{1}{\frac{120}{0.2}}+\frac{300}{0.5}+\n{2}{\frac{80}{0.1}}=600+600+800=2000$$
-1 arriba | sale 1 de cada 5 veces: habla por 5 colegios
-2 abajo | sale 1 de cada 10: habla por 10
+1 arriba | sale 1 de cada 5 veces: representa a 5 colegios
+2 abajo | sale 1 de cada 10: representa a 10
 :::
 :::
-### ¿Qué usarías?
+### Probabilidades para sortear distritos
 Vas a sortear distritos para estimar cuántos hogares cocinan con leña. ¿Con qué probabilidades?
 :::opciones
 - Proporcionales al número de hogares rurales :: Correcto. Es lo que más se parece a lo que buscas, y lo tienes en el censo.
@@ -91,7 +91,7 @@ La primera. Las tres aciertan en promedio y difieren en el error.
 :::
 
 ## Cuándo no vale
-- **Si una probabilidad muy chica cae en una unidad grande,** una sola respuesta puede mover todo el total.
+- **Si una probabilidad muy chica cae en una unidad grande,** una sola respuesta puede cambiar mucho el total.
 - **Una probabilidad pensada para una variable puede ser mala para otra.** En una encuesta con cien preguntas no hay un reparto perfecto para todas.
 - **La fórmula de la varianza pide las $\pi_{ij}$,** que casi nunca vienen en la base. En la práctica se usa [[ultimo|el último conglomerado]].
 

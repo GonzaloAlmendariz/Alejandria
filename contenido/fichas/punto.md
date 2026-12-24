@@ -3,7 +3,7 @@ en: dot product, angle, cosine
 simbolos: ["x'y", "cos θ"]
 alias: [producto punto, producto escalar, producto interno, coseno, ángulo entre variables, similitud coseno, correlación como ángulo]
 preguntas: ["¿Qué es el producto punto?", "¿Qué tiene que ver la correlación con un ángulo?"]
-respuesta: "Multiplicar dos columnas persona por persona y sumar. Dice cuánto apuntan al mismo lado. Sin sus promedios, el coseno del ángulo es la correlación."
+respuesta: "Es multiplicar dos columnas persona por persona y sumar. Dice cuánto apuntan al mismo lado. Sin sus promedios, el coseno del ángulo es la correlación."
 formula: |
   $$\mathbf x\cdot\mathbf y=\n{1}{\sum x_iy_i}=\n{2}{\lVert\mathbf x\rVert\lVert\mathbf y\rVert}\n{3}{\cos\theta}$$
   1 arriba | multiplica persona por persona y suma
@@ -47,19 +47,19 @@ Salen de la definición, sumando término por término:
 - $\mathbf x\cdot(a\mathbf y+b\mathbf z)=a\,\mathbf x\cdot\mathbf y+b\,\mathbf x\cdot\mathbf z$
 
 ## Teorema
-### a. La distancia entre dos flechas
+### a. Distancia entre dos flechas
 :::anota
 $$\n{1}{\lVert\mathbf y-\mathbf x\rVert^2}=\lVert\mathbf x\rVert^2+\lVert\mathbf y\rVert^2-\n{2}{2\,\mathbf x\cdot\mathbf y}$$
 1 arriba | la distancia entre las dos puntas
 2 abajo | apuntan parecido: están más cerca
 :::
-### b. El ángulo
+### b. Producto punto y ángulo
 :::anota
 $$\mathbf x\cdot\mathbf y=\n{1}{\lVert\mathbf x\rVert}\,\n{2}{\lVert\mathbf y\rVert\cos\theta}$$
 1 arriba | el largo de $x$
 2 abajo | la sombra de $y$ sobre $x$
 :::
-### c. La correlación es un coseno
+### c. Correlación como coseno
 :::anota
 $$\n{1}{r}=\n{2}{\cos\theta}\ \text{ entre }\ \n{3}{\tilde{\mathbf x}\text{ y }\tilde{\mathbf y}}$$
 1 arriba | la correlación
@@ -68,7 +68,7 @@ $$\n{1}{r}=\n{2}{\cos\theta}\ \text{ entre }\ \n{3}{\tilde{\mathbf x}\text{ y }\
 :::
 
 ## Demostración
-### 1. Abrir el cuadrado
+### 1. Desarrollo del cuadrado
 :::anota
 $$(\mathbf y-\mathbf x)\cdot(\mathbf y-\mathbf x)=\n{1}{\mathbf y\cdot\mathbf y}-\n{2}{2\,\mathbf x\cdot\mathbf y}+\mathbf x\cdot\mathbf x$$
 1 arriba | el largo de $y$, al cuadrado
@@ -78,37 +78,37 @@ $$(\mathbf y-\mathbf x)\cdot(\mathbf y-\mathbf x)=\n{1}{\mathbf y\cdot\mathbf y}
 :::usa dos-maneras
 El producto de una flecha por sí misma es su largo al cuadrado.
 :::
-### 2. La misma distancia, con el ángulo
+### 2. Distancia a partir del ángulo
 Dos flechas siempre caben en un plano. Dibuja el triángulo con lados $\mathbf x$, $\mathbf y$ y $\mathbf y-\mathbf x$.
 
 :::boceto sombra 4 3 50
 
-Desde la punta de $\mathbf y$ baja a plomo sobre la recta de $\mathbf x$. Avanzó $\lVert\mathbf y\rVert\cos\theta$ y subió $\lVert\mathbf y\rVert\operatorname{sen}\theta$. Por Pitágoras,
+Desde la punta de $\mathbf y$ baja en ángulo recto hasta la recta de $\mathbf x$. Avanzó $\lVert\mathbf y\rVert\cos\theta$ y subió $\lVert\mathbf y\rVert\operatorname{sen}\theta$. Por Pitágoras,
 :::anota
 $$\begin{aligned}\lVert\mathbf y-\mathbf x\rVert^2&=(\n{1}{\lVert\mathbf y\rVert\operatorname{sen}\theta})^2\\&\quad+(\n{2}{\lVert\mathbf x\rVert-\lVert\mathbf y\rVert\cos\theta})^2\end{aligned}$$
 1 arriba | lo que sube
 2 abajo | lo que le falta a la sombra para llegar a la punta
 :::
-### 3. Abrir y juntar
+### 3. Simplificación
 Como $\operatorname{sen}^2\theta+\cos^2\theta=1$,
 $$\lVert\mathbf y-\mathbf x\rVert^2=\lVert\mathbf x\rVert^2+\lVert\mathbf y\rVert^2-2\lVert\mathbf x\rVert\lVert\mathbf y\rVert\cos\theta$$
 Compara con (a): lo único distinto es el último término, así que son iguales. **Queda probado (b).**
 :::cuenta Con (3, 0) y (2, 2)
 El producto es 6. Los largos, $3$ y $2.83$. El coseno es $6/8.49=0.707$: 45 grados.
 :::
-### 4. Quitar el promedio
+### 4. Columnas sin su promedio
 $\tilde{\mathbf x}\cdot\tilde{\mathbf y}=\sum(x_i-\bar x)(y_i-\bar y)=(n-1)S_{xy}$. Y cada largo es $\sqrt{n-1}$ veces su desviación estándar. Al dividir, $n-1$ se cancela:
 :::anota
 $$\cos\theta=\frac{\n{1}{S_{xy}}}{\n{2}{S_xS_y}}=\n{3}{r}$$
 1 arriba | la covarianza
 2 abajo | las dos desviaciones estándar
-3 arriba | la correlación de siempre
+3 arriba | la correlación
 :::
 **Queda probado (c).**
 :::usa covarianza
 La covarianza es la suma de los productos de desvíos entre $n-1$.
 :::
-:::nota De regalo
+:::nota Límites de la correlación
 Un coseno va de −1 a 1. Por eso una correlación nunca pasa de 1.
 :::
 
@@ -137,13 +137,13 @@ El ángulo es de 19 grados.
 | −1 | 180° |
 
 ## Problemas
-### Calcular
+### Producto punto de dos listas
 $(2,3,-1)\cdot(4,-1,2)$.
 :::respuesta 3
 Correcto.
 :::
 :::si 13
-Perdiste los signos: hay dos productos negativos.
+Faltaron los signos: hay dos productos negativos.
 :::
 :::pista
 $8-3-2$.
@@ -151,7 +151,7 @@ $8-3-2$.
 :::solución
 Se multiplica lugar por lugar y se suma: $2\cdot4+3\cdot(-1)+(-1)\cdot2=8-3-2=3$.
 :::
-### Encontrar el ángulo
+### Ángulo entre dos flechas
 Las flechas miden 3 y 4, y su producto punto es 6. ¿Cuántos grados hay entre ellas?
 :::respuesta 60
 Correcto.
@@ -170,7 +170,7 @@ $$\cos\theta=\frac{\n{1}{6}}{\n{2}{3\cdot4}}=\n{3}{0.5}$$
 3 arriba | es el coseno de 60 grados
 :::
 :::
-### Sumar flechas
+### Largo de una suma
 Con las mismas dos flechas, ¿cuánto vale $\lVert\mathbf x+\mathbf y\rVert^2$?
 :::respuesta 37
 Correcto.
@@ -185,9 +185,9 @@ Ese es el de la resta. En la suma, el doble producto se suma.
 $9+16+2\cdot6$.
 :::
 :::solución
-Sale 37. Es la misma cuenta que la varianza de una suma.
+Sale 37. Es el mismo cálculo que la varianza de una suma.
 :::
-### ¿Qué ángulo?
+### Ángulo de una correlación negativa
 Dos preguntas tienen correlación de $-0.5$. ¿Qué ángulo forman, sin sus promedios?
 :::opciones
 - 120 grados :: Correcto. El coseno de 120 es −0.5. Apuntan más bien a lados contrarios.
@@ -200,7 +200,7 @@ Un coseno negativo es de un ángulo de más de 90 grados.
 :::solución
 120 grados.
 :::
-### Con el promedio puesto
+### Ángulo sin quitar el promedio
 Dos preguntas de escala, de 1 a 5, sin quitarles el promedio, forman un ángulo de 20 grados. ¿Quiere decir que están muy correlacionadas?
 :::pista
 ¿Hacia dónde apunta casi toda la flecha de una pregunta cuyos números son todos positivos?
@@ -210,7 +210,7 @@ No. Las dos apuntan sobre todo hacia la columna de unos, porque todos sus númer
 :::
 
 ## Cuándo no vale
-- **Correlación cero no es "sin relación".** Solo dice que no hay relación en línea recta.
+- **Una correlación cero solo indica que no hay relación en línea recta.** Puede haber otra relación.
 - **Hay que quitar los promedios** para leer el coseno como correlación.
 - **Una columna que no varía** queda en cero al quitar su promedio. No tiene dirección, y la correlación no existe.
 - **Con pesos,** el ángulo cambia, porque el producto es otro:

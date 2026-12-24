@@ -3,22 +3,22 @@ en: geographic regression discontinuity, spatial autocorrelation
 simbolos: []
 alias: [mita, melissa dell, discontinuidad geográfica, frontera, geographic discontinuity, correlación espacial, autocorrelación espacial, conley, efectos persistentes, historia económica, potosí, huancavelica]
 preguntas: ["¿Se puede usar una frontera como corte?", "¿Qué encontró Dell sobre la mita?"]
-respuesta: "Una frontera antigua sirve de corte: compara pueblos a cada lado. Pero los vecinos se parecen, y eso agranda el error."
+respuesta: "Una frontera antigua sirve de corte: compara pueblos a cada lado. Como los pueblos vecinos se parecen, el error es mayor."
 figura: mita
 confunde:
   - [rd, "Allá la distancia al corte es un puntaje. Aquí es un mapa, con dos dimensiones y vecinos parecidos."]
-  - [agrupados, "Los pueblos cercanos son como alumnos de un aula sin paredes: no se sabe dónde termina el grupo."]
+  - [agrupados, "Allá se sabe quién pertenece a cada grupo. Entre pueblos cercanos no hay un límite claro."]
 ---
 ## La idea
 Entre 1573 y 1812, ciertas comunidades del sur andino tuvieron que mandar a parte de sus hombres a las minas de Potosí y Huancavelica. Otras, al otro lado de una línea, no. Melissa Dell (2010) comparó hoy a los hogares cerca de esa línea.
 
-**Es una discontinuidad en un mapa.** A pocos kilómetros, el clima, la altura y la lengua casi no cambian. La obligación, sí. Encontró dentro un consumo cerca de 25 % menor y más desnutrición crónica en niños, unos 6 puntos.
+**Discontinuidad geográfica.** A pocos kilómetros, el clima, la altura y la lengua casi no cambian. La obligación, sí. Encontró dentro un consumo cerca de 25 % menor y más desnutrición crónica en niños, unos 6 puntos.
 
-**Hay que creer** que la línea no separaba lugares que ya eran distintos, y que la gente no se cambió de lado. Dell lo revisa con altura, pendiente e impuestos de la época.
+**Supuestos.** Hay que suponer que la línea no separaba lugares que ya eran distintos, y que la gente no se cambió de lado. Dell lo revisa con altura, pendiente e impuestos de la época.
 
-**Dónde está la discusión.** Los pueblos cercanos se parecen por mil razones que no son la mita. Cuando las observaciones vecinas se parecen, valen por menos, igual que los alumnos de un aula. Conley y Kelly rehicieron 30 estudios de este tipo tomando eso en cuenta. En el de la mita, el valor p pasa de 0.001 a entre 0.06 y 0.19, según en cuántos grupos se divida el mapa. Un trabajo posterior, aún sin publicar cuando se leyó, encuentra efectos mayores.
+**Discusión.** Los pueblos cercanos se parecen por muchas razones distintas de la mita. Cuando las observaciones vecinas se parecen, aportan menos información, igual que los alumnos de un aula. Conley y Kelly rehicieron 30 estudios de este tipo tomando eso en cuenta. En el de la mita, el valor p pasa de 0.001 a entre 0.06 y 0.19, según en cuántos grupos se divida el mapa. Un trabajo posterior, aún sin publicar cuando se leyó, encuentra efectos mayores.
 
-Lo honesto es contarlo así: una idea brillante, una evidencia que se está discutiendo y un mecanismo plausible.
+Al citarlo conviene decir que la evidencia todavía se discute.
 
 ## Un ejemplo resuelto
 Tienes 200 pueblos, 100 a cada lado, y una diferencia de 0.30 desviaciones en consumo.
@@ -42,7 +42,7 @@ $$\n{1}{\sqrt{\tfrac2{100}}}\cdot\sqrt{1+\n{2}{9}\cdot\n{3}{0.3}}=0.272$$
 
 El cociente baja a 1.1.
 
-La diferencia de 0.30 no se movió. Los 200 pueblos valen por menos:
+La diferencia de 0.30 no cambió. Los 200 pueblos equivalen a menos:
 :::anota
 $$\frac{\n{1}{200}}{\n{2}{3.7}}=54$$
 1 arriba | los que encuestaste
@@ -50,7 +50,7 @@ $$\frac{\n{1}{200}}{\n{2}{3.7}}=54$$
 :::
 
 ## Problemas
-### Con menos parecido
+### Error con correlación de 0.1
 En el mismo caso, la correlación entre vecinos es 0.1. ¿Cuánto vale el error estándar?
 :::respuesta 0.195 0.003
 Correcto. El cociente queda en 1.5.
@@ -68,15 +68,15 @@ $$\sqrt{\tfrac2{100}}\cdot\sqrt{1+\n{1}{9}\cdot\n{2}{0.1}}=0.195$$
 2 abajo | se parecen menos que antes
 :::
 :::
-### Otra frontera
+### Límite entre dos regiones
 Quieres comparar escuelas a los dos lados del límite entre dos regiones. ¿Qué objeción es más seria?
 :::opciones
-- En ese límite cambian muchas políticas a la vez :: Correcto. El escalón sería la suma de todas.
-- Hay pocas escuelas pegadas al límite :: Es un problema de precisión, que se puede resolver con más ancho.
+- En ese límite cambian muchas políticas a la vez :: Correcto. El salto sería la suma de todas.
+- Hay pocas escuelas cerca del límite :: Es un problema de precisión, que se puede resolver con más ancho.
 - Las regiones tienen tamaños distintos :: No afecta a quienes están cerca del límite.
 :::
 :::pista
-¿Qué más cambia en la raya?
+¿Qué más cambia en ese límite?
 :::
 :::solución
 La primera.
@@ -84,7 +84,7 @@ La primera.
 
 ## Cuándo no vale
 - **La distancia sola no basta.** Dos pueblos a 5 km de la línea pueden estar a 300 km entre sí. Se comparan los que están frente a frente.
-- **Persistencia no es mecanismo.** Que haya una diferencia hoy no dice por qué camino llegó.
+- **La persistencia no explica el mecanismo.** Que haya una diferencia hoy no dice por qué camino llegó.
 - **Un mapa con patrón suave** cruza cualquier línea que dibujes con alguna diferencia. Prueba con líneas falsas.
 
 ## En R

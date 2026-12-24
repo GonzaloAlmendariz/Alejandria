@@ -3,7 +3,7 @@ en: hat matrix, Gauss-Markov theorem, leverage
 simbolos: [H, "h", BLUE]
 alias: [regresión como proyección, matriz sombrero, hat matrix, palanca, leverage, gauss markov, blue, grados de libertad, varianza de los coeficientes, mejor estimador lineal insesgado]
 preguntas: ["¿Qué es la matriz sombrero?", "¿Qué dice el teorema de Gauss-Markov?"]
-respuesta: "Si alumbras tus datos a plomo sobre el plano de las variables, la sombra es la regresión. La altura que falta son los residuos."
+respuesta: "La regresión proyecta tus datos sobre el plano de las variables, y la matriz sombrero hace esa proyección. Los residuos son lo que falta."
 formula: |
   $$\n{1}{\hat{\mathbf y}}=\n{2}{X(X'X)^{-1}X'}\,\n{3}{\mathbf y}$$
   1 arriba | la sombra: lo que predice la recta
@@ -17,29 +17,29 @@ confunde:
 De las ecuaciones normales, $\mathbf b=(X'X)^{-1}X'\mathbf y$. Entonces $\hat{\mathbf y}=X\mathbf b=H\mathbf y$. La matriz $H$ le pone el sombrero a $\mathbf y$: es la que proyecta.
 :::anota
 $$\hat y_i=\n{1}{h_{ii}}\,\n{2}{y_i}+\n{3}{\text{lo de los demás}}$$
-1 arriba | la palanca: cuánto se escucha a sí mismo
+1 arriba | la palanca: cuánto influye su propio dato
 2 abajo | su propio dato
 3 arriba | lo que ponen los otros
 :::
 
-- **Proyectar dos veces es como una:** $HH=H$. La sombra de una sombra es ella misma.
+- **Proyectar dos veces da lo mismo que una:** $HH=H$. La sombra de una sombra es ella misma.
 - **La palanca** de la persona $i$ es $h_{ii}$, su casilla en la diagonal. Dice cuánto se mueve su predicción si su propio dato sube 1. Va de 0 a 1.
 - **Suman el número de columnas:** $\sum h_{ii}=p$. A los residuos les quedan $n-p$ direcciones, y por eso $\sigma^2$ se estima dividiendo entre $n-p$.
 
 **La varianza de los coeficientes.** Si los errores tienen la misma varianza $\sigma^2$ y no se relacionan,
 :::anota
 $$V(\mathbf b)=\n{1}{\sigma^2}\,\n{2}{(X'X)^{-1}}$$
-1 arriba | el ruido de cada dato
+1 arriba | la varianza de cada error
 2 abajo | baja con más datos y más variados
 :::
 **Gauss-Markov.** Con esos supuestos, y si el modelo es correcto en promedio, ninguna otra combinación lineal de los datos que no tenga sesgo es más precisa que mínimos cuadrados. No pide que los errores sean normales.
 
 ## Demostración
-### La varianza
+### Varianza de los coeficientes
 $\mathbf b=A\mathbf y$, con $A=(X'X)^{-1}X'$. Entonces
 :::anota
 $$\begin{aligned}V(\mathbf b)&=A(\n{1}{\sigma^2I})A'\\&=\sigma^2(X'X)^{-1}\n{2}{X'X(X'X)^{-1}}\end{aligned}$$
-1 arriba | mismo ruido en todos, sin relación
+1 arriba | misma varianza en todos, sin relación
 2 abajo | una deshace a la otra: queda $\sigma^2(X'X)^{-1}$
 :::
 :::usa var-combinacion
@@ -60,11 +60,11 @@ Lo menor se alcanza con $\mathbf d=\mathbf 0$. **Queda probado.**
 :::usa perpendicular
 Los cuadrados de los largos se suman.
 :::
-:::nota Otra vez el ángulo recto
+:::nota Interpretación geométrica
 Apartarse de mínimos cuadrados agrega una flecha perpendicular, y solo alarga.
 :::
-### Las palancas suman p
-La suma de la diagonal no cambia si se da vuelta a un producto: $\sum_i(AB)_{ii}=\sum_{i,k}a_{ik}b_{ki}=\sum_k(BA)_{kk}$. Entonces la de $X\cdot(X'X)^{-1}X'$ es la de $(X'X)^{-1}X'X=I$, que tiene $p$ unos.
+### Suma de las palancas
+La suma de la diagonal no cambia si se invierte el orden de un producto: $\sum_i(AB)_{ii}=\sum_{i,k}a_{ik}b_{ki}=\sum_k(BA)_{kk}$. Entonces la de $X\cdot(X'X)^{-1}X'$ es la de $(X'X)^{-1}X'X=I$, que tiene $p$ unos.
 
 ## Un ejemplo resuelto
 Hogares de 1, 2 y 3 personas. Con una sola variable:
@@ -86,7 +86,7 @@ Suman 2: la constante y la pendiente. Si el hogar de 3 personas sube su gasto en
 **Un competidor sin sesgo.** Para la pendiente, usar solo los extremos, $(y_3-y_1)/2$, es aquí lo mismo que mínimos cuadrados. En cambio, $y_2-y_1$ tampoco tiene sesgo, y su varianza es $2\sigma^2$ contra $0.5\,\sigma^2$.
 
 ## Problemas
-### Direcciones que quedan
+### Divisor de la varianza residual
 Una regresión con 50 personas, la constante y 4 variables. ¿Entre cuánto se divide para estimar $\sigma^2$?
 :::respuesta 45
 Correcto.
@@ -107,10 +107,10 @@ $$\n{1}{50}-\n{2}{5}=45$$
 2 abajo | la constante y 4 variables
 :::
 :::
-### El promedio de las palancas
+### Palanca promedio
 En esa misma regresión, ¿cuánto vale la palanca promedio?
 :::respuesta 0.1
-Correcto. Una de más de 0.2 o 0.3 merece una mirada.
+Correcto. Conviene revisar una de más de 0.2 o 0.3.
 :::
 :::pista
 Suman 5 entre 50 personas.
@@ -122,11 +122,11 @@ $$\frac{\n{1}{5}}{\n{2}{50}}=0.1$$
 2 abajo | repartidas entre las personas
 :::
 :::
-### ¿Qué garantiza Gauss-Markov?
+### Garantía de Gauss-Markov
 :::opciones
 - La menor varianza entre los lineales sin sesgo :: Correcto. Con errores de igual varianza y sin relación entre sí.
 - Que el coeficiente es causal :: No dice nada de causas. Supone que el modelo es correcto.
-- La menor varianza entre todos :: Un estimador con algo de sesgo, como el de un modelo multinivel, puede errar menos.
+- La menor varianza entre todos :: Un estimador con algo de sesgo, como el de un modelo multinivel, puede tener menos error.
 :::
 :::pista
 Fíjate en las tres palabras: lineal, sin sesgo, mejor.
@@ -137,8 +137,8 @@ La primera.
 
 ## Cuándo no vale
 - **En una encuesta con conglomerados** los errores se relacionan. $\sigma^2(X'X)^{-1}$ ya no es la varianza, y hace falta la [[robusto|robusta]].
-- **Palanca alta no es error.** Dice que ese punto puede mover la recta, no que lo haga.
-- **Si el modelo está mal,** el mejor estimador lineal sin sesgo lo es de algo que no buscabas.
+- **Una palanca alta no indica un error.** Indica que ese punto puede cambiar la recta.
+- **Si el modelo es incorrecto,** mínimos cuadrados estima algo distinto de lo que buscabas.
 
 ## En R
 ```r

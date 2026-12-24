@@ -16,7 +16,7 @@ Elige cuántas manzanas y cuántos hogares en cada una. También puedes repartir
 ## Después
 Con más encuestas el error puede ser mayor. Con vecinos algo parecidos, 6 manzanas de 22 hogares son 132 encuestas y un error de 1.91 soles. Con 20 manzanas de 4 son 80 encuestas y 1.09. El presupuesto es el mismo.
 
-Mientras más se parecen los vecinos, más conviene visitar muchas manzanas. Si no se parecen, conviene hacer más entrevistas en cada una y ahorrar viajes. El cálculo está en [[cuantos-manzana|cuántos por manzana]].
+Mientras más se parecen los vecinos, más conviene visitar muchas manzanas. Si no se parecen, conviene hacer más entrevistas en cada una y ahorrar viajes. El cálculo está en [[cuantos-manzana|encuestas por manzana]].
 
 Un diseño no se juzga por una sola encuesta, porque uno malo puede acertar por azar. Por eso la última figura repite la encuesta mil veces.
 

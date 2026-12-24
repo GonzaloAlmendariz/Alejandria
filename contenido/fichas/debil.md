@@ -3,35 +3,35 @@ en: weak instrument
 simbolos: [F]
 alias: [instrumento débil, weak instruments, primera etapa débil, f mayor que 10, anderson rubin, estadístico f, regla de 10]
 preguntas: ["¿Mi instrumento es débil?", "¿Basta con que F sea mayor que 10?"]
-respuesta: "Si el empujón es chico, divides entre un número cercano a cero. El resultado salta, y el intervalo habitual no lo avisa."
+respuesta: "Es débil si cambia poco la participación. Entonces divides entre un número cercano a cero: el resultado varía mucho y el intervalo habitual no lo muestra."
 formula: |
   $$F=\Bigl(\frac{\n{1}{\hat\pi}}{\n{2}{\text{EE}(\hat\pi)}}\Bigr)^2$$
-  1 arriba | cuánto empuja el instrumento
-  2 abajo | cuánto tiembla esa medida
+  1 arriba | cuánto cambia la participación
+  2 abajo | el error de esa medida
 figura: debil
 calculadora: debil
 confunde:
-  - [iv, "Allá la duda es si hay otra puerta. Aquí, si el empujón es bastante fuerte."]
+  - [iv, "Allá la duda es si hay otra vía. Aquí, si el instrumento es bastante fuerte."]
 ---
 ## La idea
 El estimador es un cociente, $\hat\rho/\hat\pi$. Si $\hat\pi$ está cerca de cero, un poco de azar abajo cambia todo:
 :::anota
 $$\frac{10}{\n{1}{0.05}}=200\qquad\frac{10}{\n{2}{0.02}}=\n{3}{500}$$
-1 abajo | un empujón chico
+1 abajo | una primera etapa chica
 2 abajo | otra muestra: apenas 0.03 menos
 3 arriba | más del doble
 :::
 
 Pasan tres cosas:
-- **La distribución deja de ser una campana.** Tiene colas largas, y a veces dos jorobas.
+- **La distribución deja de ser una campana.** Tiene colas largas, y a veces dos picos.
 - **Se acerca al sesgo de la regresión común,** justo lo que querías evitar.
-- **El intervalo de siempre miente.** Usa 1.96 como si el denominador fuera conocido.
+- **El intervalo habitual no es válido.** Usa 1.96 como si el denominador fuera conocido.
 
 La fuerza se mide con el **F de la primera etapa.** Con un solo instrumento, es su cociente t al cuadrado.
 
-**La regla de "F mayor que 10" se quedó corta.** Lee y otros (2022) calcularon que, con un instrumento, para que el 1.96 tenga de verdad 5 % de error haría falta un F de más de 104.7. Con $F=10$ habría que multiplicar el error estándar por 1.75.
+**La regla de "F mayor que 10" es insuficiente.** Lee y otros (2022) calcularon que, con un instrumento, para que el 1.96 tenga en realidad 5 % de error haría falta un F de más de 104.7. Con $F=10$ habría que multiplicar el error estándar por 1.75.
 
-**Qué hacer.** Informa el F. Usa el intervalo de **Anderson y Rubin**, que vale con cualquier fuerza: prueba cada valor posible de $\beta$ y se queda con los que no se rechazan. Con un instrumento muy débil puede salir infinito, y eso es una respuesta honesta.
+**Qué hacer.** Informa el F. Usa el intervalo de **Anderson y Rubin**, que vale con cualquier fuerza: prueba cada valor posible de $\beta$ y se queda con los que no se rechazan. Con un instrumento muy débil puede salir infinito, y eso informa que los datos no permiten concluir.
 
 ## Un ejemplo resuelto
 El vale sube la participación en 0.08, con error de 0.025. El ingreso sube 12 soles, con error de 5.
@@ -44,14 +44,14 @@ El vale sube la participación en 0.08, con error de 0.025. El ingreso sube 12 s
 :::anota
 $$150\pm\n{1}{1.75}\cdot\n{2}{1.96\cdot62.5}=\n{3}{-64\text{ a }364}$$
 1 arriba | la corrección, con $F$ cerca de 10
-2 abajo | el margen de siempre
-3 arriba | ya no se sabe ni el signo
+2 abajo | el margen habitual
+3 arriba | tampoco se conoce el signo
 :::
 
 El primer intervalo se podía publicar. El segundo dice que no se sabe.
 
 ## Problemas
-### Calcular F
+### F de la primera etapa
 La primera etapa es 0.12 con error estándar de 0.03. ¿Cuánto vale F?
 :::respuesta 16
 Correcto. Más de 10, y lejos de 104.7.
@@ -65,12 +65,12 @@ $(0.12/0.03)^2$.
 :::solución
 :::anota
 $$\Bigl(\frac{\n{1}{0.12}}{\n{2}{0.03}}\Bigr)^2=4^2=16$$
-1 arriba | el empujón
+1 arriba | la primera etapa
 2 abajo | su error
 :::
 :::
-### ¿Más datos ayudan?
-Tienes $F=9$ con 1000 personas. ¿Con cuántas llegarías a $F=36$, si el empujón es el mismo?
+### F según el tamaño de muestra
+Tienes $F=9$ con 1000 personas. ¿Con cuántas llegarías a $F=36$, si la primera etapa es la misma?
 :::respuesta 4000
 Correcto. El cociente t crece con la raíz de la muestra, y F, en proporción a ella.
 :::
@@ -85,8 +85,8 @@ $1000\cdot4=4000$.
 :::
 
 ## Cuándo no vale
-- **Probar muchos instrumentos y quedarse con el de mayor F** fabrica fuerza por azar.
-- **Un F enorme no arregla la exclusión.** Un instrumento fuerte con otra puerta sigue mal.
+- **Probar muchos instrumentos y quedarse con el de mayor F** da una fuerza aparente, por azar.
+- **Un F enorme no corrige la exclusión.** Un instrumento fuerte que influye por otra vía sigue teniendo sesgo.
 - **Con conglomerados,** el F también se calcula agrupado.
 
 ## En R
@@ -103,7 +103,7 @@ AR.test(ivmodel(Y = base$ingreso, D = base$capacitado, Z = base$vale))
 :::anota
 "El F de la primera etapa es de {1:10.2}. Dado que el instrumento es débil, se reporta el {2:intervalo de Anderson-Rubin}."
 1 arriba | 0.08 entre 0.025, al cuadrado
-2 abajo | vale aunque el empujón sea chico
+2 abajo | vale aunque el instrumento sea débil
 :::
 
 ## Dónde leerlo

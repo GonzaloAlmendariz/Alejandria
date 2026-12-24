@@ -3,7 +3,7 @@ en: variance of a linear combination, covariance matrix
 simbolos: ["a'Σa", Σ]
 alias: [matriz de covarianzas, matriz de varianzas y covarianzas, varianza de una combinación, error estándar de una diferencia, sigma mayúscula, forma cuadrática, vcov, propagación del error]
 preguntas: ["¿Cuál es el error estándar de una diferencia?", "¿Qué es la matriz de covarianzas?"]
-respuesta: "Para sumar o restar estimaciones no basta con sus varianzas: hace falta la covarianza. La matriz guarda todo y una sola cuenta lo resuelve."
+respuesta: "Para sumar o restar estimaciones no basta con sus varianzas: hace falta la covarianza. La matriz de covarianzas reúne todos esos valores."
 formula: |
   $$V(\n{1}{\mathbf a'\mathbf x})=\mathbf a'\,\n{2}{\Sigma}\,\n{3}{\mathbf a}$$
   1 arriba | la suma o la resta que te interesa
@@ -41,7 +41,7 @@ $$\mathbf a'\mathbf x=\n{1}{a_1}\n{2}{x_1}+a_2x_2+\dots+a_kx_k$$
 Los $a_i$ son números fijos. Los $x_i$ varían de muestra a muestra o de persona a persona. La diagonal de $\Sigma$ tiene las varianzas, y afuera están las covarianzas. Es **simétrica**: $\sigma_{ij}=\sigma_{ji}$.
 
 ## Teorema
-### a. Una combinación
+### a. Varianza de una combinación
 :::anota
 $$V(\mathbf a'\mathbf x)=\n{1}{\sum_i\sum_j}\n{2}{a_ia_j}\n{3}{\sigma_{ij}}$$
 1 arriba | recorre todas las casillas
@@ -49,9 +49,9 @@ $$V(\mathbf a'\mathbf x)=\n{1}{\sum_i\sum_j}\n{2}{a_ia_j}\n{3}{\sigma_{ij}}$$
 3 arriba | la casilla de $\Sigma$
 :::
 En corto, $\mathbf a'\Sigma\,\mathbf a$.
-### b. Nunca es negativa
+### b. Varianza no negativa
 $\mathbf a'\Sigma\,\mathbf a\ge0$ para toda $\mathbf a$.
-### c. Varias a la vez
+### c. Varias combinaciones a la vez
 :::anota
 $$V(\n{1}{A\mathbf x})=\n{2}{A\,\Sigma\,A'}$$
 1 arriba | varias combinaciones a la vez
@@ -59,7 +59,7 @@ $$V(\n{1}{A\mathbf x})=\n{2}{A\,\Sigma\,A'}$$
 :::
 
 ## Demostración
-### 1. Abrir el cuadrado
+### 1. Desarrollo del cuadrado
 Llama $z_i=x_i-E(x_i)$ a cada desvío. El desvío de la combinación es $\sum a_iz_i$, y su varianza,
 :::anota
 $$E\Bigl[\Bigl(\n{1}{\sum_ia_iz_i}\Bigr)^2\Bigr]=E\Bigl[\n{2}{\sum_i\sum_ja_ia_jz_iz_j}\Bigr]$$
@@ -69,7 +69,7 @@ $$E\Bigl[\Bigl(\n{1}{\sum_ia_iz_i}\Bigr)^2\Bigr]=E\Bigl[\n{2}{\sum_i\sum_ja_ia_j
 :::usa varianzas
 La varianza es la esperanza del desvío al cuadrado.
 :::
-### 2. Entrar la esperanza
+### 2. Esperanza de cada término
 La esperanza reparte sumas y deja afuera los números fijos:
 :::anota
 $$\sum_i\sum_j\n{1}{a_ia_j}\,\n{2}{E(z_iz_j)}=\sum_i\sum_ja_ia_j\n{3}{\sigma_{ij}}$$
@@ -77,12 +77,12 @@ $$\sum_i\sum_j\n{1}{a_ia_j}\,\n{2}{E(z_iz_j)}=\sum_i\sum_ja_ia_j\n{3}{\sigma_{ij
 2 abajo | desvío por desvío, en promedio
 3 arriba | eso es la covarianza
 :::
-### 3. Escribirlo con matrices
+### 3. Forma matricial
 La lista $\Sigma\mathbf a$ tiene en su lugar $i$ el número $\sum_j\sigma_{ij}a_j$. Al multiplicarla por $\mathbf a'$ se suma $\sum_ia_i\sum_j\sigma_{ij}a_j$. Es lo mismo. **Queda probado (a).** Como es una varianza, no puede ser negativa. **Queda probado (b).**
 :::cuenta Con dos
 $\Sigma\mathbf a=\begin{pmatrix}5-3\\3-5\end{pmatrix}=\begin{pmatrix}2\\-2\end{pmatrix}$. Y $1\cdot2+(-1)(-2)=4$.
 :::
-### 4. Varias a la vez
+### 4. Covarianza entre combinaciones
 Si $\mathbf a$ y $\mathbf c$ son dos filas de $A$, los mismos pasos 1 y 2 dan $\operatorname{Cov}(\mathbf a'\mathbf x,\mathbf c'\mathbf x)=\mathbf a'\Sigma\mathbf c$. Esa es justo la casilla de $A\Sigma A'$ en su fila y su columna. **Queda probado (c).**
 :::usa producto
 Una casilla del producto es fila por columna.
@@ -101,7 +101,7 @@ La diferencia, casilla por casilla:
 :::anota
 $$\n{1}{5}+\n{1}{5}-\n{2}{2\cdot3}=4$$
 1 arriba | las dos varianzas
-2 abajo | lo que comparten se va al restar
+2 abajo | lo que comparten se cancela al restar
 :::
 
 Si olvidas la covarianza, dices 10 para la suma y para la diferencia. Te equivocas hacia abajo en una y hacia arriba en la otra.
@@ -109,7 +109,7 @@ Si olvidas la covarianza, dices 10 para la suma y para la diferencia. Te equivoc
 **En una encuesta.** Dos distritos con muestras separadas tienen covarianza cero: sus varianzas se suman. Pero dos grupos dentro de las mismas manzanas, o las mismas personas en dos momentos, comparten error. Restar sus errores estándar por separado no sirve: pide la diferencia al programa.
 
 ## Problemas
-### Otra combinación
+### Varianza de una combinación con pesos distintos
 Con la misma $\Sigma$, ¿cuál es la varianza de $2x_1-x_2$?
 :::respuesta 13
 Correcto.
@@ -131,7 +131,7 @@ $$\n{1}{2^2\cdot5}+\n{2}{1\cdot5}-\n{3}{2\cdot2\cdot3}=13$$
 3 arriba | el cruce, que resta
 :::
 :::
-### Un índice de tres
+### Varianza de un índice de tres preguntas
 Tres preguntas tienen varianza de 4 y covarianza de 1 entre cada par. ¿Cuál es la varianza de la suma?
 :::respuesta 18
 Correcto.
@@ -153,7 +153,7 @@ $$\n{1}{3\cdot4}+\n{2}{6\cdot1}=18$$
 :::
  Con $\mathbf a=(1,1,1)$, es la suma de todas las casillas.
 :::
-### Las mismas personas
+### Error estándar del cambio
 Mides lo mismo antes y después. Cada promedio tiene error estándar de 2, y su correlación es de 0.75. ¿Cuál es el error estándar del cambio?
 :::respuesta 1.41
 Correcto. Con dos muestras separadas sería 2.83.
@@ -174,7 +174,7 @@ $$\sqrt{\n{1}{2^2+2^2}-\n{2}{2\cdot3}}=\sqrt2=1.41$$
 2 abajo | son las mismas personas
 :::
 :::
-### ¿Es posible?
+### Matriz de covarianzas imposible
 Un colega te da una matriz con varianzas de 4 y 9, y covarianza de 7.
 :::opciones
 - No, alguna diferencia tendría varianza negativa :: Correcto. La correlación sería 7/6, más de 1.
@@ -187,7 +187,7 @@ Con $\mathbf a=(1,-1)$: $4+9-14$.
 :::solución
 $-1$. Imposible.
 :::
-### Dos porcentajes de la misma pregunta
+### Margen de una ventaja
 Un 40 % va por A y un 35 % por B, con una muestra simple de 1000. ¿Por qué el margen de la ventaja no es el de la ficha técnica?
 :::pista
 Quien vota por A no vota por B. ¿Qué signo tiene la covarianza?

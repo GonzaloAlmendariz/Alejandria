@@ -22,12 +22,12 @@ $$\bigl[\n{1}{Y(0)+d}\bigr]-\bigl[\n{2}{Y(0)+q}\bigr]=\n{3}{d-q}$$
 2 abajo | tu vecino, al que también le llegó algo
 3 arriba | lo que queda al restar
 :::
-Si el derrame es bueno, te quedas corto. Si es malo, exageras: un curso que le consigue el puesto a uno quitándoselo a otro se ve el doble de bueno de lo que es.
+Si el derrame beneficia al control, subestimas el efecto. Si lo perjudica, lo sobrestimas: un curso que le consigue el puesto a uno quitándoselo a otro aparenta el doble de su efecto.
 
-**Qué hacer.** Sortea grupos lo bastante separados para que no se influyan, como barrios enteros. O haz dos sorteos: primero en qué barrios hay programa y después qué hogares lo reciben. Así, comparando a los vecinos sin programa con los barrios donde no hubo nada, mides también el derrame.
+**Diseños que lo evitan.** Sortea grupos lo bastante separados para que no se influyan, como barrios enteros. O haz dos sorteos: primero en qué barrios hay programa y después qué hogares lo reciben. Así, comparando a los vecinos sin programa con los barrios donde no hubo nada, mides también el derrame.
 
 ## Problemas
-### Dos comparaciones
+### Cálculo del derrame
 En los pueblos con programa, quienes lo recibieron gastan 26 y sus vecinos, 22. En los pueblos sin programa, el gasto es 20. ¿Cuánto vale el derrame?
 :::respuesta 2
 Correcto: 22 − 20.
@@ -49,7 +49,7 @@ $$\n{1}{22}-\n{2}{20}=2$$
 :::
 El efecto en quienes lo recibieron es $26-20=6$, y comparar dentro del pueblo habría dado solo 4.
 :::
-### ¿Hacia dónde?
+### Dirección del sesgo por derrame
 Un curso ayuda a conseguir empleo, pero las vacantes de la ciudad son las mismas. Comparas a quienes lo tomaron con quienes no. ¿Qué pasa?
 :::opciones
 - Exageras el efecto del curso :: Correcto. Parte de lo que ganan unos lo pierden los del control.
@@ -60,7 +60,7 @@ Un curso ayuda a conseguir empleo, pero las vacantes de la ciudad son las mismas
 ¿Qué le pasa al control cuando otros ocupan los puestos?
 :::
 :::solución
-El control empeora, y la diferencia crece por los dos lados. El curso puede no crear ni un empleo y verse muy bueno.
+El control empeora, y la diferencia crece por los dos lados. El curso puede no crear ningún empleo y aun así aparentar un efecto grande.
 :::
 
 ## Cuándo no vale

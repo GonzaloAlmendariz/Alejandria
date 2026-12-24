@@ -3,11 +3,11 @@ en: projection, least squares
 simbolos: [ŷ, "X'X b = X'y"]
 alias: [proyección, proyección ortogonal, mínimos cuadrados, ecuaciones normales, normal equations, least squares, valores ajustados, sombra, r cuadrado geométrico]
 preguntas: ["¿Qué es una proyección?", "¿Qué tiene que ver la regresión con una proyección?", "¿De dónde salen las ecuaciones normales?"]
-respuesta: "El punto más cercano al que puedes llegar cuando solo te permiten moverte en ciertas direcciones. Lo que falta queda en ángulo recto."
+respuesta: "Es el punto más cercano a tus datos entre los que se pueden armar con tus variables. El error queda en ángulo recto."
 formula: |
   $$\n{1}{X'X}\,\n{2}{\mathbf b}=\n{3}{X'\mathbf y}$$
   1 arriba | tus variables contra ellas mismas
-  2 abajo | lo que buscas: la receta
+  2 abajo | lo que buscas: los coeficientes
   3 arriba | tus variables contra lo que explicas
 figura: proyeccion
 calculadora: proyeccion
@@ -17,7 +17,7 @@ apuesta:
   o: ["2 + 3 × personas", "0 + 4 × personas", "6 + 1 × personas"]
   x: "Sus errores al cuadrado suman 6. Las otras suman 8 y 14."
 confunde:
-  - [recta, "Es la misma cuenta. Allá se minimiza con sumas. Aquí se ve por qué, y sirve con cualquier número de variables."]
+  - [recta, "Es el mismo cálculo. Allá se minimiza con sumas. Aquí se ve por qué, y sirve con cualquier número de variables."]
 ---
 ## Notación
 :::anota
@@ -29,7 +29,7 @@ $$\n{1}{\mathbf y}=\n{2}{X\mathbf b}+\n{3}{\mathbf e}$$
 
 - $\mathbf y$ | **Lo que quieres explicar.** Una flecha con un número por hogar. | $(6,6,12)$
 - $X$ | **Tus columnas.** Aquí, unos y personas. | $\mathbf 1$ y $(1,2,3)$
-- $\mathbf b$ | **La receta:** cuánto de cada columna. | $(2,3)$
+- $\mathbf b$ | **Los coeficientes:** cuánto de cada columna. | $(2,3)$
 - $\hat{\mathbf y}=X\mathbf b$ | **El punto más cercano** que se puede armar con las columnas. | $(5,8,11)$
 - $\mathbf e=\mathbf y-\hat{\mathbf y}$ | **Lo que falta:** los residuos. Una sola flecha. | $(1,-2,1)$
 - $X'$ | **La transpuesta.** Cada fila de $X'$ es una columna de $X$. |
@@ -50,7 +50,7 @@ $$\n{1}{\lVert\mathbf y-X\mathbf b\rVert^2}=\n{2}{\sum e_i^2}$$
 No se supone nada sobre cómo se generaron los datos. Es geometría.
 
 ## Teorema
-### a. El más cercano deja un ángulo recto
+### a. Ángulo recto en el punto más cercano
 $X\mathbf b$ es el punto más cercano **si y solo si** el error es perpendicular a cada columna:
 :::anota
 $$\n{1}{X'}(\n{2}{\mathbf y-X\mathbf b})=\n{3}{\mathbf 0}$$
@@ -58,7 +58,7 @@ $$\n{1}{X'}(\n{2}{\mathbf y-X\mathbf b})=\n{3}{\mathbf 0}$$
 2 abajo | el error
 3 arriba | un cero por columna: ángulo recto
 :::
-### b. Las ecuaciones normales
+### b. Ecuaciones normales
 $$X'X\,\mathbf b=X'\mathbf y$$
 Con una sola columna, es una división:
 :::anota
@@ -77,18 +77,18 @@ $$\begin{aligned}&\n{1}{\sum(y_i-\bar y)^2}\\&\quad=\n{2}{\sum(\hat y_i-\bar y)^
 y $R^2=\cos^2\theta$, con $\theta$ el ángulo entre $\mathbf y$ y $\hat{\mathbf y}$ sin su promedio.
 
 ## Demostración
-### 1. Si hay ángulo recto, nada está más cerca
-Toma cualquier otra receta $\mathbf c$. Escribe su error así:
+### 1. Distancia mínima con ángulo recto
+Toma cualquier otra lista de coeficientes $\mathbf c$. Escribe su error así:
 :::anota
 $$\mathbf y-X\mathbf c=\n{1}{(\mathbf y-X\mathbf b)}+\n{2}{X(\mathbf b-\mathbf c)}$$
-1 arriba | este es $\mathbf e$, a plomo sobre el plano
+1 arriba | este es $\mathbf e$, en ángulo recto con el plano
 2 abajo | un paso dentro del plano
 :::
 $\mathbf e$ es perpendicular a cada columna, y por eso también a cualquier combinación de ellas. Por Pitágoras,
 :::anota
 $$\lVert\mathbf y-X\mathbf c\rVert^2=\n{1}{\lVert\mathbf e\rVert^2}+\n{2}{\lVert X(\mathbf b-\mathbf c)\rVert^2}$$
 1 arriba | lo mínimo
-2 abajo | lo que pagas por apartarte: nunca es negativo
+2 abajo | lo que aumenta por apartarte: nunca es negativo
 :::
 :::usa perpendicular
 Si dos flechas son perpendiculares, los cuadrados de los largos se suman.
@@ -96,12 +96,12 @@ Si dos flechas son perpendiculares, los cuadrados de los largos se suman.
 :::cuenta La recta 6 + 1x
 Su error al cuadrado es 14. El de la mejor es 6. Los 8 que sobran son el largo al cuadrado entre $(5,8,11)$ y $(7,8,9)$.
 :::
-### 2. Si no hay ángulo recto, se puede mejorar
+### 2. Mejora sin ángulo recto
 Supón que $\mathbf e\cdot\mathbf x\ne0$ para alguna columna $\mathbf x$. Muévete $t$ en esa dirección:
 :::anota
 $$\lVert\mathbf e-t\mathbf x\rVert^2=\lVert\mathbf e\rVert^2-\n{1}{2t\,\mathbf e\cdot\mathbf x}+\n{2}{t^2\,\mathbf x\cdot\mathbf x}$$
-1 arriba | con un $t$ pequeño, esto gana
-2 abajo | el costo del paso
+1 arriba | con un $t$ pequeño, esto pesa más
+2 abajo | lo que agrega el paso
 :::
 Con $t=\dfrac{\mathbf e\cdot\mathbf x}{\mathbf x\cdot\mathbf x}$ queda menos que antes:
 :::anota
@@ -109,7 +109,7 @@ $$\lVert\mathbf e\rVert^2-\n{1}{\frac{(\mathbf e\cdot\mathbf x)^2}{\mathbf x\cdo
 1 arriba | lo que se acortó
 :::
 No estabas en el más cercano. **Queda probado (a).**
-### 3. De los ceros a las ecuaciones
+### 3. Obtención de las ecuaciones normales
 Cada fila de $X'$ es una columna de $X$, así que $X'\mathbf e$ junta todos los productos punto en una lista. Pedir que sean cero es
 :::anota
 $$\n{1}{X'\mathbf y}-\n{2}{X'X\mathbf b}=\mathbf 0$$
@@ -123,7 +123,7 @@ $X'X$ guarda los productos punto entre columnas.
 :::cuenta En los tres hogares
 $3a+6b=24$ y $6a+14b=54$. Sale $a=2$ y $b=3$.
 :::
-### 4. Quitar el promedio
+### 4. Descomposición sin el promedio
 Como $\mathbf e\perp\mathbf 1$, los residuos suman cero y el promedio de $\hat{\mathbf y}$ es $\bar y$. Entonces
 :::anota
 $$\n{1}{\mathbf y-\bar y\mathbf 1}=(\n{2}{\hat{\mathbf y}-\bar y\mathbf 1})+\n{3}{\mathbf e}$$
@@ -132,7 +132,7 @@ $$\n{1}{\mathbf y-\bar y\mathbf 1}=(\n{2}{\hat{\mathbf y}-\bar y\mathbf 1})+\n{3
 3 arriba | el otro, en ángulo recto
 :::
 El paréntesis está en el plano, y $\mathbf e$ le es perpendicular. Pitágoras da la igualdad de (c).
-### 5. El R² es un ángulo
+### 5. R² y ángulo
 En ese triángulo recto, $\cos\theta$ es el lado que explica la recta entre el lado largo. Al cuadrado:
 :::anota
 $$\cos^2\theta=\frac{\n{1}{\sum(\hat y_i-\bar y)^2}}{\n{2}{\sum(y_i-\bar y)^2}}=R^2$$
@@ -162,10 +162,10 @@ $$\n{1}{1-2+1}=0\qquad\n{2}{1-4+3}=0$$
 :::
 Son dos ceros porque el plano tiene dos direcciones.
 
-**El n − 1, de paso.** El promedio también es una proyección, sobre la columna de unos. Al quitarlo, al error le quedan dos direcciones y no tres. Por eso la varianza se divide entre 2.
+**Relación con n − 1.** El promedio también es una proyección, sobre la columna de unos. Al quitarlo, al error le quedan dos direcciones y no tres. Por eso la varianza se divide entre 2.
 
 ## Problemas
-### Otros gastos
+### Pendiente con otros gastos
 Los mismos hogares gastan 6, 4 y 8. ¿Cuál es la pendiente?
 :::respuesta 1
 Correcto. La recta es $4+x$.
@@ -179,7 +179,7 @@ $3a+6b=18$ y $6a+14b=38$.
 :::solución
 De la primera, $a=6-2b$. En la segunda: $36-12b+14b=38$, y $b=1$.
 :::
-### Su R²
+### R² con otros gastos
 ¿Cuánto vale el $R^2$ con esos gastos, 6, 4 y 8?
 :::respuesta 0.25
 Correcto. El ángulo es de 60 grados.
@@ -200,7 +200,7 @@ $$R^2=\frac{\n{1}{1+0+1}}{\n{2}{0+4+4}}=\frac28=0.25$$
 2 abajo | todo lo que varía
 :::
 :::
-### ¿Son residuos?
+### Comprobación de residuos
 Alguien te muestra los residuos 2, −1 y −1 para los hogares de 1, 2 y 3 personas, y dice que vienen de esta regresión.
 :::opciones
 - No pueden ser :: Correcto. Suman cero, pero contra personas dan −3.
@@ -213,7 +213,7 @@ Multiplícalos por personas.
 :::solución
 $2\cdot1-1\cdot2-1\cdot3=-3\ne0$.
 :::
-### La soga más corta
+### Largo del error en una proyección
 Proyectas $(3,4)$ sobre la dirección $(1,0)$. ¿Cuánto mide lo que falta?
 :::respuesta 4
 Correcto. La proyección es $(3,0)$.
@@ -230,7 +230,7 @@ Ese es el largo de la proyección.
 :::solución
 El punto más cercano sobre el eje horizontal es $(3,0)$. Falta $(3,4)-(3,0)=(0,4)$, que mide 4.
 :::
-### Calibrar también es proyectar
+### Calibración como proyección
 En una encuesta, calibras con sexo y edad. ¿Por qué ayuda si esas variables explican bien tu respuesta?
 :::pista
 ¿Qué parte de $\mathbf y$ está en el plano de las variables de control, y qué parte no?
@@ -240,8 +240,8 @@ Lo que el sexo y la edad explican se estima sin error, porque los totales del ce
 :::
 
 ## Cuándo no vale
-- **Es geometría, no causa.** Que la flecha del error sea corta no dice que el tamaño del hogar produzca el gasto.
-- **La predicción siempre es única. La receta, no.** Si una columna se arma con las otras, hay infinitos $\mathbf b$. Mira [[rango|independencia y rango]].
+- **Una proyección no demuestra causalidad.** Que la flecha del error sea corta no dice que el tamaño del hogar produzca el gasto.
+- **La predicción siempre es única, pero los coeficientes pueden no serlo.** Si una columna se arma con las otras, hay infinitos $\mathbf b$. Mira [[rango|independencia y rango]].
 - **Con pesos cambia el ángulo recto.** Si el tercer hogar pesa el doble, salen 1.64 y 3.27, y los ceros se cumplen al multiplicar cada error por su peso.
 
 ## En R
@@ -264,7 +264,7 @@ solve(crossprod(X), crossprod(X, gasto))   # 2 y 3, a mano
 En inglés, <a href="https://textbooks.math.gatech.edu/ila/least-squares.html" target="_blank" rel="noreferrer">Interactive Linear Algebra, sección 6.5</a>, tiene una figura donde se arrastra $\mathbf y$.
 
 ## Explícalo sin mirar
-1. Qué se quiere acortar.
+1. Qué distancia se minimiza.
 1. Por qué el error tiene que quedar en ángulo recto.
 1. Cuántos ceros se cumplen y por qué.
 1. Qué ángulo es el R².

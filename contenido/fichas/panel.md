@@ -26,7 +26,7 @@ $$\n{1}{y_{it}-\bar y_i}=\n{2}{\beta}\,(\n{3}{x_{it}-\bar x_i})+\dots$$
 3 arriba | si nunca cambia, esto es cero
 :::
 
-**Solo cuenta quien cambia.** Si alguien tiene siempre el mismo $x$, su resta es cero y no aporta nada. Por eso no se puede estimar el efecto de algo fijo, como el lugar de nacimiento.
+**Información de quienes cambian.** Si alguien tiene siempre el mismo $x$, su resta es cero y no aporta nada. Por eso no se puede estimar el efecto de algo fijo, como el lugar de nacimiento.
 
 **Con dos momentos,** es lo mismo que restar después menos antes y hacer una regresión con los cambios.
 
@@ -54,7 +54,7 @@ Cuando una misma persona trabaja una hora más, su ánimo baja 1.
 Los dos números son ciertos. Beto tiene mejor ánimo y trabaja más por algo que no medimos, y al comparar a cada uno consigo mismo eso desaparece.
 
 ## Problemas
-### Tres momentos
+### Pendiente con tres momentos
 Carla tiene $x=1,2,6$ e $y=5,8,11$. Solo con ella, ¿qué pendiente sale al restar sus promedios?
 :::respuesta 1.0714
 Correcto.
@@ -72,10 +72,10 @@ $$\frac{\n{1}{6+0+9}}{\n{2}{4+1+9}}=\frac{15}{14}=1.07$$
 2 abajo | las distancias de $x$, al cuadrado
 :::
 :::
-### ¿Qué se puede estimar?
+### Efecto que no se puede estimar
 Tienes un panel de 5 años de los mismos hogares, con efectos fijos por hogar. ¿Cuál de estos efectos **no** puedes estimar?
 :::opciones
-- El de haber nacido en la sierra :: Correcto. No cambia nunca, y se va con la constante del hogar.
+- El de haber nacido en la sierra :: Correcto. No cambia nunca, y queda incluido en la constante del hogar.
 - El de recibir una transferencia que algunos ganan y otros pierden :: Cambia dentro del hogar. Se puede.
 - El de tener un hijo más :: Cambia en algunos hogares. Se puede, con ellos.
 :::
@@ -88,8 +88,8 @@ La primera.
 
 ## Cuándo no vale
 - **Lo que cambia con el tiempo no se borra.** Si alguien trabaja más porque se enfermó un familiar, ahí sigue el sesgo.
-- **El error de medida pesa más.** Al restar queda poca señal y todo el ruido.
-- **Los que se van.** Un panel pierde gente, y no al azar.
+- **El error de medida pesa más.** Al restar queda poca variación real y todo el error de medida.
+- **Desgaste.** Un panel pierde gente, y no al azar.
 - **Con programas que empiezan en fechas distintas,** las dos constantes juntas hacen [[prohibidas|comparaciones prohibidas]].
 
 ## En R
@@ -105,7 +105,7 @@ feols(y ~ x | id + anio, base, cluster = ~id)
 ## Para el informe
 :::anota
 "El modelo incluye {1:efectos fijos por hogar} y por año: compara a cada hogar consigo mismo y descuenta {2:lo que afectó a todos cada año}."
-1 arriba | una constante por hogar, que se lleva lo que no cambia
+1 arriba | una constante por hogar, que recoge lo que no cambia
 2 abajo | una crisis, por ejemplo
 :::
 

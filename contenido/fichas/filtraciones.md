@@ -3,7 +3,7 @@ en: fuzzy regression discontinuity
 simbolos: []
 alias: [discontinuidad difusa, fuzzy rd, corte difuso, incumplimiento en el corte, filtración, subcobertura, regresión discontinua difusa]
 preguntas: ["¿Qué hago si algunos sobre el corte no reciben y otros debajo sí?", "¿Qué es una discontinuidad difusa?"]
-respuesta: "Si cruzar la raya solo sube la probabilidad de recibir, divide el salto en el resultado entre el salto en la participación."
+respuesta: "Si cruzar el corte solo sube la probabilidad de recibir, divide el salto en el resultado entre el salto en la participación."
 formula: |
   $$\tau=\frac{\n{1}{\text{salto en }Y}}{\n{2}{\text{salto en participación}}}$$
   1 arriba | qué cambió por quedar del lado elegible
@@ -12,24 +12,24 @@ figura: filtraciones
 calculadora: filtraciones
 confunde:
   - [ofrecido, "Es la misma división. Allá la oferta se sortea, y aquí la da el puntaje."]
-  - [rd, "Si todos cumplen, el salto en participación vale 1 y las dos cuentas coinciden."]
+  - [rd, "Si todos cumplen, el salto en participación vale 1 y los dos cálculos coinciden."]
 ---
 ## La idea
-Los cortes de papel casi nunca se cumplen del todo. Hay hogares elegibles que no se inscriben y otros que entran por otra vía. En la raya, la participación no pasa de 0 a 100 %. Pasa, por ejemplo, de 15 a 65 %:
+En la práctica los cortes casi nunca se cumplen del todo. Hay hogares elegibles que no se inscriben y otros que entran por otra vía. En el corte, la participación no pasa de 0 a 100 %. Pasa, por ejemplo, de 15 a 65 %:
 :::anota
 $$\n{1}{65\,\%}-\n{2}{15\,\%}=\n{3}{50\,\%}$$
 1 arriba | participan, justo encima
 2 abajo | justo debajo: entraron por otra vía
-3 arriba | entraron por cruzar la raya
+3 arriba | entraron por cruzar el corte
 :::
 
-Comparar a quienes recibieron con quienes no, cerca del corte, vuelve a traer el sesgo: inscribirse es una decisión. Lo que **no** eligieron es de qué lado de la raya cayeron.
+Comparar a quienes recibieron con quienes no, cerca del corte, vuelve a traer el sesgo: inscribirse es una decisión. Lo que **no** eligieron es de qué lado del corte quedaron.
 
-Entonces hay dos escalones que sí se pueden creer:
+Entonces hay dos saltos que no tienen ese sesgo:
 - El del resultado: qué cambia por quedar del lado elegible.
 - El de la participación: cuántos más entran por eso.
 
-Su cociente es el efecto en quienes entraron **porque** cruzaron la raya. Es la cuenta de [[ofrecido|lo ofrecido y lo recibido]], con los mismos supuestos: el corte solo actúa a través del programa, y nadie hace lo contrario de lo que le toca.
+Su cociente es el efecto en quienes entraron **porque** cruzaron el corte. Es el mismo cálculo de [[ofrecido|el efecto de ofrecer y de recibir]], con los mismos supuestos: el corte solo actúa a través del programa, y nadie hace lo contrario de lo que le toca.
 
 ## Un ejemplo resuelto
 En la Jornada Escolar Completa el corte era de ocho secciones. Al cruzarlo, la participación sube 47.9 puntos. Supón que la nota de matemática sube 0.116 desviaciones.
@@ -37,7 +37,7 @@ En la Jornada Escolar Completa el corte era de ocho secciones. Al cruzarlo, la p
 :::anota
 $$\frac{\n{1}{0.116}}{\n{2}{0.479}}=\n{3}{0.24}$$
 1 arriba | el efecto de ser elegible
-2 abajo | las que entraron por cruzar la raya
+2 abajo | las que entraron por cruzar el corte
 3 arriba | el efecto de participar
 :::
 
@@ -45,12 +45,12 @@ El 0.24 habla solo de las escuelas que entraron por tener ocho secciones.
 
 Las dos cifras sirven. La primera, para decidir si se mueve el corte. La segunda, para saber qué hace la jornada.
 
-:::cuenta El error también se divide
-Si el escalón de 0.116 tiene error de 0.04, el de 0.24 tiene cerca de $0.04/0.479=0.084$. Con saltos chicos en participación, el error explota.
+:::cuenta Error del cociente
+Si el salto de 0.116 tiene error de 0.04, el de 0.24 tiene cerca de $0.04/0.479=0.084$. Con saltos chicos en participación, el error es enorme.
 :::
 
 ## Problemas
-### Dividir
+### Efecto de participar
 En el corte, la participación pasa de 15 a 65 % y el ingreso sube 40 soles. ¿Cuál es el efecto de participar?
 :::respuesta 80
 Correcto.
@@ -71,10 +71,10 @@ $$\frac{\n{1}{40}}{\n{2}{0.65-0.15}}=80$$
 2 abajo | los que entraron por cruzar
 :::
 :::
-### ¿Qué comparación está bien?
+### Elegibles que no se inscribieron
 Hay elegibles que no se inscribieron. ¿Qué haces con ellos?
 :::opciones
-- Los dejo del lado elegible y divido :: Correcto. Quitarlos rompe la comparación en la raya.
+- Los dejo del lado elegible y divido :: Correcto. Quitarlos invalida la comparación en el corte.
 - Los paso al grupo de comparación :: Son elegibles que decidieron no entrar. Se parecen poco a los que no podían.
 - Los saco :: Del otro lado también hay quienes no se habrían inscrito, y no sabes quiénes son.
 :::
@@ -86,9 +86,9 @@ La primera.
 :::
 
 ## Cuándo no vale
-- **Si el salto en participación es chico,** el cociente tiembla, igual que con un [[debil|instrumento débil]].
+- **Si el salto en participación es chico,** el cociente varía mucho, igual que con un [[debil|instrumento débil]].
 - **Usa la misma ventana** arriba y abajo.
-- **Si el corte cambia algo más que la participación,** como el trato del personal, el cociente se infla.
+- **Si el corte cambia algo más que la participación,** como el trato del personal, el cociente sale demasiado grande.
 
 ## En R
 ```r

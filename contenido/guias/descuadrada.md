@@ -9,7 +9,7 @@ Una muestra distinta del censo todavía puede usarse. Importa por qué es distin
 Si se eligió a más gente de una zona a propósito, lo corrige el [[peso|peso de diseño]], que se aplica primero. Las diferencias que quedan después se deben a la falta de respuesta o al azar.
 
 ## Perfil de quienes no respondieron
-Compara a quienes contestaron con la lista de elegidos: zona, tipo de vivienda, día y hora de visita. Si faltan jóvenes y los jóvenes opinan distinto, hay sesgo. Si opinan igual, solo se pierden casos. La explicación está en [[no-responde|cuándo sesga no contestar]].
+Compara a quienes contestaron con la lista de elegidos: zona, tipo de vivienda, día y hora de visita. Si faltan jóvenes y los jóvenes opinan distinto, hay sesgo. Si opinan igual, solo se pierden casos. La explicación está en [[no-responde|sesgo por falta de respuesta]].
 
 ## Calibración a totales conocidos
 La [[calibracion|calibración]] cambia los pesos lo menos posible hasta que coincidan con el censo. Conviene usar variables relacionadas con la respuesta y con el tema de la encuesta. El cálculo siguiente usa dos variables.

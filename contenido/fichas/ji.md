@@ -12,7 +12,7 @@ figura: ji
 calculadora: ji
 confunde:
   - [independencia, "La independencia es la hipótesis. Chi cuadrado mide qué tan lejos quedaron tus datos."]
-  - [rao-scott, "En una encuesta por manzanas o con pesos, el chi cuadrado común exagera."]
+  - [rao-scott, "En una encuesta por manzanas o con pesos, el chi cuadrado común da demasiadas falsas alarmas."]
 ---
 ## La idea
 Preguntaste a 200 mujeres y 200 hombres si apoyan una obra: 120 y 100 dicen que sí. ¿Hay relación con el sexo?
@@ -27,7 +27,7 @@ Es la regla de [[independencia|independencia]]: total de la fila por total de la
 
 **La distancia.** Para cada casilla, resta, eleva al cuadrado y divide entre lo esperado. Se divide porque 10 personas de más pesan mucho donde esperabas 20 y casi nada donde esperabas 2000.
 
-**El corte.** Si no hay relación, la suma sigue de cerca una curva conocida, la $\chi^2$, con (filas − 1) × (columnas − 1) grados de libertad. En una tabla de 2 por 2 hay uno solo: con los totales fijos, una casilla decide las demás. El corte al 5 % es $1.96^2=3.84$, y no es casualidad: en ese caso, $\chi^2$ es exactamente el cuadrado del $z$ que compara los dos porcentajes, si usas la proporción conjunta en el error estándar.
+**El corte.** Si no hay relación, la suma sigue de cerca una curva conocida, la $\chi^2$, con (filas − 1) × (columnas − 1) grados de libertad. En una tabla de 2 por 2 hay uno solo: con los totales fijos, una casilla decide las demás. El corte al 5 % es $1.96^2=3.84$, porque en ese caso $\chi^2$ es exactamente el cuadrado del $z$ que compara los dos porcentajes, si usas la proporción conjunta en el error estándar.
 
 ## Un ejemplo resuelto
 Con esos datos, las cuatro casillas se alejan 10 de lo esperado:
@@ -40,7 +40,7 @@ $$\chi^2=\frac{{\n{1}{10^2}}}{\n{2}{110}}+\frac{10^2}{90}+\frac{10^2}{110}+\frac
 El valor p es 0.044. Por el otro camino, $z=0.10/\sqrt{0.55\cdot0.45\,(2/200)}=2.01$, y $2.01^2=4.04$.
 
 ## Problemas
-### Lo esperado
+### Frecuencia esperada
 De 300 encuestados, 120 son jóvenes y 90 usan el servicio. Si no hubiera relación, ¿cuántos jóvenes lo usarían?
 :::respuesta 36
 Correcto: 120 × 90/300.
@@ -58,10 +58,10 @@ $$\n{1}{0.30}\cdot\n{2}{120}=36$$
 2 abajo | jóvenes
 :::
 :::
-### El doble de encuestas
+### Chi cuadrado con el doble de encuestas
 Repites la encuesta con el doble de gente y obtienes exactamente los mismos porcentajes. ¿Qué pasa con $\chi^2$?
 :::opciones
-- Se duplica :: Correcto. Cada distancia se duplica y al cuadrado da 4; lo esperado también se duplica, y $4/2=2$.
+- Se duplica :: Correcto. Cada distancia se duplica y al cuadrado da 4. Lo esperado también se duplica, y $4/2=2$.
 - Queda igual, porque la relación es la misma :: La relación es la misma, pero hay más evidencia. $\chi^2$ mide evidencia, no fuerza.
 - Se multiplica por 4 :: Falta dividir entre lo esperado, que también creció.
 :::
@@ -91,8 +91,8 @@ $$(\n{1}{4-1})(\n{2}{3-1})=6$$
 :::
 
 ## Cuándo no vale
-- **Con casillas donde esperas menos de 5,** la curva no encaja bien. Junta categorías o baraja las etiquetas.
-- **En una encuesta por manzanas o con pesos,** el resultado sale inflado. Se corrige con [[rao-scott|Rao-Scott]].
+- **Con casillas donde esperas menos de 5,** la aproximación no es buena. Junta categorías o baraja las etiquetas.
+- **En una encuesta por manzanas o con pesos,** el estadístico sale demasiado grande. Se corrige con [[rao-scott|Rao-Scott]].
 - **No dice cuál casilla es distinta** ni qué tan fuerte es la relación.
 
 ## En R

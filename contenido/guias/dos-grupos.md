@@ -17,9 +17,9 @@ El intervalo de la diferencia va de 1.5 a 12.5 puntos. Indica que hay diferencia
 Con 40 000 casos, una diferencia de medio punto puede ser significativa y no tener ninguna consecuencia práctica. Antes de ver el resultado, fija la diferencia mínima que cambiaría una decisión.
 
 ## Resultado no significativo
-Revisa si la muestra alcanzaba para detectar una diferencia importante. Si no alcanzaba, no se puede afirmar que los grupos sean iguales. La explicación está en [[no-es-no|no significativo no es "no hay"]].
+Revisa si la muestra alcanzaba para detectar una diferencia importante. Si no alcanzaba, no se puede afirmar que los grupos sean iguales. La explicación está en [[no-es-no|resultados no significativos]].
 :::calculadora poder
 :::
 
 ## Número de comparaciones
-En veinte cruces sin ninguna relación real, se espera que uno salga significativo por azar. La corrección está en [[muchas|muchas comparaciones]]. En el informe va cuántos cruces se probaron.
+En veinte cruces sin ninguna relación real, se espera que uno salga significativo por azar. La corrección está en [[muchas|comparaciones múltiples]]. En el informe va cuántos cruces se probaron.

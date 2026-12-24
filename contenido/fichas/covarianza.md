@@ -52,19 +52,19 @@ Se supone que:
 1. Sus varianzas existen. Para la correlación, además, ninguna es cero.
 
 ## Teorema
-### a. La forma corta
+### a. Forma corta
 :::anota
 $$\begin{aligned}\operatorname{Cov}(X,Y)=\,&\n{1}{E(XY)}\\&-\n{2}{E(X)E(Y)}\end{aligned}$$
 1 arriba | primero multiplicas, después promedias
 2 abajo | primero promedias, después multiplicas
 :::
-### b. La varianza de una suma
+### b. Varianza de una suma
 :::anota
 $$\begin{aligned}&\n{1}{V(aX+bY)}=\\[4pt]&\quad a^2V(X)+b^2V(Y)\\[4pt]&\quad+\n{2}{2ab\operatorname{Cov}(X,Y)}\end{aligned}$$
 1 arriba | cuánto varía la mezcla de las dos
 2 abajo | lo que agrega que se muevan juntas
 :::
-### c. La correlación no pasa de 1
+### c. Límites de la correlación
 :::anota
 $$\n{1}{-1}\le\operatorname{Corr}(X,Y)\le\n{2}{1}$$
 1 arriba | una sube justo cuando la otra baja
@@ -73,7 +73,7 @@ $$\n{1}{-1}\le\operatorname{Corr}(X,Y)\le\n{2}{1}$$
 
 ## Demostración
 Llama $\mu_X$ y $\mu_Y$ a las dos esperanzas, y $\sigma_X$ y $\sigma_Y$ a las dos desviaciones estándar.
-### 1. Abrir el producto
+### 1. Desarrollo del producto
 :::anota
 $$\begin{aligned}&E\bigl[(X-\mu_X)(Y-\mu_Y)\bigr]\\[16pt]&\quad=E(XY)\\[4pt]&\qquad\n{1}{-\mu_YE(X)-\mu_XE(Y)}\\[4pt]&\qquad+\mu_X\mu_Y\\[16pt]&\quad=E(XY)\n{2}{-\mu_X\mu_Y}\end{aligned}$$
 1 derecha | cada uno vale $-\mu_X\mu_Y$
@@ -87,7 +87,7 @@ La esperanza es lineal y las constantes salen.
 $Z_AZ_B$ vale 1 solo en una de las seis parejas:
 $$\tfrac16-\tfrac12\cdot\tfrac12=-\tfrac1{12}$$
 :::
-### 2. El cuadrado de una suma
+### 2. Cuadrado de una suma
 El centro de $aX+bY$ es $a\mu_X+b\mu_Y$. Llama $U=X-\mu_X$ y $W=Y-\mu_Y$:
 :::anota
 $$\begin{aligned}V(aX+bY)&=E\bigl[(\n{1}{aU+bW})^2\bigr]\\[16pt]&=a^2E(U^2)+b^2E(W^2)\\[4pt]&\quad+2ab\,\n{2}{E(UW)}\end{aligned}$$
@@ -107,7 +107,7 @@ El cuadrado de una suma lleva los cuadrados y todos los productos cruzados.
 $Z_A+Z_B$ vale 2, 1, 1, 1, 1 o 0. Su varianza es $\tfrac86-1=\tfrac13$. Con la fórmula:
 $$\tfrac14+\tfrac14-\tfrac2{12}=\tfrac13$$
 :::
-### 3. Una varianza no puede ser negativa
+### 3. Varianza no negativa
 Aplica (b) con $a=1/\sigma_X$ y $b=\pm1/\sigma_Y$, y llama $\rho$ a la correlación:
 :::anota
 $$\n{1}{0\le} V\Bigl(\frac X{\sigma_X}\pm\frac Y{\sigma_Y}\Bigr)=\n{2}{1+1}{\n{3}{\pm2\rho}}$$
@@ -146,12 +146,12 @@ $$\n{1}{\tfrac{20}3+\tfrac{16}3}-\n{2}{2\cdot\tfrac{16}3}=\tfrac43$$
 2 abajo | lo que se cancela por ir juntos
 :::
 Se comprueba directo: sobran $-1,1,-1$ y $1$, con varianza $\tfrac43$.
-:::nota Por qué importa
+:::nota Uso en comparaciones de antes y después
 Ingreso y gasto varían mucho, y lo que sobra varía poco. Por eso comparar a cada persona consigo misma, antes y después, suele ser más preciso que comparar dos grupos.
 :::
 
 ## Problemas
-### La varianza de una resta
+### Varianza de una resta
 $V(X)=9$, $V(Y)=4$ y $\operatorname{Cov}(X,Y)=3$. ¿Cuánto vale $V(X-Y)$?
 :::respuesta 7
 Correcto: 9 + 4 − 6.
@@ -178,7 +178,7 @@ $$9+\n{1}{4}\n{2}{{}-2\cdot3}=7$$
 2 abajo | la covarianza entra dos veces y restando
 :::
 :::
-### La correlación
+### Cálculo de la correlación
 Con los mismos datos, ¿cuánto vale la correlación?
 :::respuesta 0.5
 Correcto.
@@ -192,7 +192,7 @@ Se divide entre las dos desviaciones estándar.
 :::solución
 $3/(3\cdot2)=0.5$.
 :::
-### Cero no es independencia
+### Covarianza cero con dependencia
 $X$ vale −1, 0 o 1 con la misma probabilidad, y $Y=X^2$. ¿Qué es cierto?
 :::opciones
 - La covarianza es cero, aunque Y depende por completo de X :: Correcto. La covarianza solo ve la parte recta de una relación.
@@ -205,7 +205,7 @@ Usa (a). $XY=X^3$.
 :::solución
 $E(X)=0$ y $E(X^3)=0$, así que $\operatorname{Cov}=0-0\cdot\tfrac23=0$. La relación existe y es una curva.
 :::
-### Personas que se parecen
+### Promedio de diez vecinos
 Diez vecinos de una manzana tienen todos varianza $\sigma^2=4$, y cada pareja tiene correlación 0.1. ¿Cuál es la varianza de su promedio?
 :::respuesta 0.76
 Correcto. Parecerse un poco casi duplica la varianza.
@@ -228,7 +228,7 @@ $$\frac{{\n{1}{10\cdot4}}+\n{2}{90\cdot0.4}}{\n{3}{100}}=\frac{76}{100}=0.76$$
 :::
 En general queda $\frac{\sigma^2}n[1+(n-1)\rho]$. Ese corchete es el [[deff|efecto de diseño]].
 :::
-### Cambiar de unidades
+### Cambio de unidades
 Demuestra que $\operatorname{Cov}(aX+b,\,cY+d)=ac\operatorname{Cov}(X,Y)$ y di qué le pasa a la correlación si pasas de soles a dólares.
 :::pista
 Al restar el centro, $b$ y $d$ desaparecen.
@@ -239,7 +239,7 @@ La distancia de $aX+b$ a su centro es $a(X-\mu_X)$, y la otra es $c(Y-\mu_Y)$. L
 
 ## Cuándo no vale
 - **Solo mide relaciones rectas.** Una U perfecta puede dar cero.
-- **Un punto lejano puede fabricarla.** En la figura, lleva un hogar a una esquina y mira cómo cambia. Dibuja siempre los datos.
+- **Un punto lejano puede producirla.** En la figura, lleva un hogar a una esquina y mira cómo cambia. Dibuja siempre los datos.
 - **No dice qué causa qué.** Eso es tema del capítulo 3: [[contrafactual|contrafactual]].
 
 ## En R

@@ -15,7 +15,7 @@ confunde:
 ## La idea
 El 1.96 sale de una campana que supone conocida la desviación $S$. En una encuesta no la conoces: usas $s$, que también cambia de muestra a muestra.
 
-Cuando $s$ sale chica por casualidad, tu intervalo queda demasiado angosto, y justo ahí es más fácil fallar. Cuando sale grande, se ensancha de más. Los dos errores no se compensan. Con 5 casos, un intervalo hecho con 1.96 atrapa el valor real 87.8 de cada 100 veces y no 95.
+Cuando $s$ sale chica por casualidad, tu intervalo queda demasiado angosto, y es más probable que no contenga el valor real. Cuando sale grande, queda demasiado ancho. Los dos errores no se compensan. Con 5 casos, un intervalo hecho con 1.96 contiene el valor real 87.8 de cada 100 veces, en lugar de 95.
 
 William Gosset encontró en 1908 la curva exacta de
 :::anota
@@ -44,7 +44,7 @@ $$\n{1}{2.26}\cdot\n{2}{1.90}=4.29$$
 Con 1.96 habrías dicho 3.72.
 
 ## Problemas
-### Cinco talleres
+### Margen con cinco talleres
 Cinco talleres tienen en promedio 30 asistentes, con $s=5$. ¿Cuál es el margen del 95 %? Con 4 grados de libertad, t vale 2.776.
 :::respuesta 6.21 0.05
 Correcto.
@@ -65,7 +65,7 @@ $$2.776\cdot\frac{\n{1}{5}}{\n{2}{\sqrt5}}\approx6.21$$
 2 abajo | la raíz de cinco talleres
 :::
 :::
-### Mil encuestas
+### Uso de t o z con mil encuestas
 Con 1000 casos, ¿importa usar t o z?
 :::opciones
 - Casi nada, los multiplicadores son 1.962 y 1.960 :: Correcto. Usa siempre la t y no tendrás que decidir.
@@ -80,7 +80,7 @@ La primera. La diferencia aparece con pocos casos.
 :::
 
 ## Cuándo no vale
-- **La t no arregla datos muy desiguales.** Es exacta con poblaciones normales. Con 8 ingresos muy desiguales, el intervalo del 95 % cubre cerca de 90.
+- **La t no corrige datos muy desiguales.** Es exacta con poblaciones normales. Con 8 ingresos muy desiguales, el intervalo del 95 % cubre cerca de 90.
 - **En una muestra por manzanas,** los grados de libertad se cuentan con manzanas, no con hogares: [[ultimo|último conglomerado]].
 
 ## En R

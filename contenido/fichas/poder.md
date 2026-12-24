@@ -3,7 +3,7 @@ en: statistical power, type I and type II errors
 simbolos: ["1 − β", "α", "β"]
 alias: [potencia, poder estadístico, error tipo 1, error tipo I, error tipo 2, error tipo II, falso positivo, falso negativo, falsa alarma, exageración, error tipo M, power, winner's curse, crisis de replicación]
 preguntas: ["¿Mi estudio podía detectar algo?", "¿Qué probabilidad tengo de encontrar el efecto?", "¿Por qué los estudios chicos encuentran efectos enormes?"]
-respuesta: "Es la probabilidad de detectar un efecto que sí existe. Con poco poder se te escapa, y si lo encuentras, sale exagerado."
+respuesta: "Es la probabilidad de detectar un efecto que sí existe. Con poco poder casi nunca lo detectas, y si lo detectas, suele salir exagerado."
 formula: |
   $$\n{1}{1-\beta}\approx\n{2}{\Phi}\!\left(\n{3}{\frac{\delta}{\operatorname{SE}}}-\n{4}{1.96}\right)$$
   1 arriba | el poder: qué tan seguido lo detectas
@@ -13,7 +13,7 @@ formula: |
 figura: poder
 calculadora: poder
 apuesta:
-  p: "Un estudio chico encuentra un efecto significativo y otro grande también. ¿En cuál es más probable que el tamaño del efecto esté inflado?"
+  p: "Un estudio chico encuentra un efecto significativo y otro grande también. ¿En cuál es más probable que el tamaño del efecto esté exagerado?"
   o: [En el chico, En el grande, En los dos igual]
   x: "En el estudio chico el corte queda lejos. Solo pasan los resultados grandes, y muchos son grandes por casualidad."
 confunde:
@@ -46,7 +46,7 @@ Se supone que:
 1. $\operatorname{SE}$ se conoce y es el mismo con programa y sin él.
 
 ## Teorema
-### a. El poder
+### a. Fórmula del poder
 Con $k=\delta/\operatorname{SE}$,
 :::anota
 $$\begin{aligned}1-\beta=\,&\n{1}{\Phi(k-z_{\alpha/2})}\\[4pt]&+\n{2}{\Phi(-k-z_{\alpha/2})}\end{aligned}$$
@@ -54,7 +54,7 @@ $$\begin{aligned}1-\beta=\,&\n{1}{\Phi(k-z_{\alpha/2})}\\[4pt]&+\n{2}{\Phi(-k-z_
 2 abajo | los que lo pasan por el lado contrario
 :::
 Si $\delta$ es positivo, el segundo sumando casi siempre es despreciable.
-### b. Lo que hace falta
+### b. Efecto necesario
 Para tener poder $1-\beta$, sin contar ese segundo sumando,
 :::anota
 $$\delta=(\n{1}{z_{\alpha/2}}+\n{2}{z_\beta})\operatorname{SE}$$
@@ -62,28 +62,28 @@ $$\delta=(\n{1}{z_{\alpha/2}}+\n{2}{z_\beta})\operatorname{SE}$$
 2 abajo | 0.84: para pasarlo 80 de cada 100 veces
 :::
 Con 5 % y 80 %, $\delta=2.8\operatorname{SE}$.
-### c. Cuánta gente
+### c. Tamaño de muestra
 Con $n$ por grupo y desviación $S$ en los dos,
 :::anota
 $$n=\frac{2(z_{\alpha/2}+z_\beta)^2\n{1}{S^2}}{\n{2}{\delta^2}}$$
 1 arriba | si la gente varía más, hacen falta más hogares
 2 abajo | con la mitad de efecto, cuatro veces más hogares
 :::
-### d. La exageración
+### d. Exageración del efecto
 Todo efecto que pasa el corte mide más de $1.96\operatorname{SE}$. Si $\delta$ es menor que eso, todos los que se anuncian están exagerados o tienen el signo al revés.
 
 ## Demostración
-### 1. Medir en errores estándar
+### 1. Efecto en errores estándar
 $\hat\delta$ sigue una campana con centro en $\delta$ y ancho $\operatorname{SE}$. Entonces $\hat\delta/\operatorname{SE}$ sigue una de ancho 1, con centro en $k=\delta/\operatorname{SE}$. Anuncias si cae a la derecha de $z_{\alpha/2}$ o a la izquierda de $-z_{\alpha/2}$.
 :::cuenta En la Ciudad
 $k=3/2.01=1.49$.
 :::
-### 2. Las dos colas
+### 2. Área de las dos colas
 El área a la derecha de $z_{\alpha/2}$ en una campana centrada en $k$ es igual, por simetría, al área a la izquierda de $k-z_{\alpha/2}$ en una centrada en cero: $\Phi(k-z_{\alpha/2})$. El área a la izquierda de $-z_{\alpha/2}$ es $\Phi(-z_{\alpha/2}-k)$. Súmalas. **Queda probado (a).**
 :::cuenta En la Ciudad
-$\Phi(-0.47)+\Phi(-3.45)=0.319+0.0003\approx0.32$. Dos de cada tres estudios no detectan un programa que sí funciona.
+$\Phi(-0.47)+\Phi(-3.45)=0.319+0.0003\approx0.32$. Dos de cada tres estudios no detectan un programa que funciona.
 :::
-### 3. Despejar el efecto
+### 3. Despeje del efecto
 Pides $\Phi(k-z_{\alpha/2})=1-\beta$. El valor que deja $1-\beta$ a la izquierda es $z_\beta$. Entonces $k-z_{\alpha/2}=z_\beta$, y como $k=\delta/\operatorname{SE}$,
 :::anota
 $$\n{1}{\frac{\delta}{\operatorname{SE}}}=\n{2}{z_{\alpha/2}+z_\beta}\;\Rightarrow\;\delta=(z_{\alpha/2}+z_\beta)\operatorname{SE}$$
@@ -91,10 +91,10 @@ $$\n{1}{\frac{\delta}{\operatorname{SE}}}=\n{2}{z_{\alpha/2}+z_\beta}\;\Rightarr
 2 abajo | cuántos tiene que medir: 1.96 + 0.84 = 2.8
 :::
 **Queda probado (b).**
-:::nota El 2.8
+:::nota Origen del 2.8
 $1.96+0.84=2.80$. El efecto tiene que medir casi tres errores estándar. Con 1.96 justos el poder es 50 %: la mitad de la campana queda de cada lado del corte.
 :::
-### 4. Despejar la gente
+### 4. Despeje del tamaño de muestra
 Con $n$ por grupo, las dos varianzas se suman:
 :::anota
 $$\operatorname{SE}^2=\n{1}{\frac{S^2}n}+\n{2}{\frac{S^2}n}=\frac{2S^2}n$$
@@ -108,23 +108,23 @@ El error estándar de una diferencia entre dos grupos sorteados.
 :::cuenta En la Ciudad
 $2\cdot2.8^2\cdot81/9\approx141$ hogares por grupo para ver 3 soles con poder de 80 %.
 :::
-### 5. Solo pasan los grandes
+### 5. Efectos que pasan el corte
 Anunciar exige $|\hat\delta|>1.96\operatorname{SE}$. Si $\delta<1.96\operatorname{SE}$, entonces $|\hat\delta|>\delta$ en todos los anuncios: o el efecto sale más grande que el real, o sale con el signo contrario. **Queda probado (d).**
 :::cuenta En la Ciudad
 El corte es $1.96\cdot2.01=3.94$ soles. El efecto real es 3. Ningún estudio de este tamaño puede anunciar un 3: en promedio anuncian 5.3.
 :::
 
-## Figura cerro | El cerro del poder
+## Figura cerro | Poder según encuestas y efecto
 Un lado son las encuestas y el otro, el efecto. Gíralo. Lo azul es la zona donde conviene estar.
 
 ## Un ejemplo resuelto
-**De cada 100 anuncios, ¿cuántos son ciertos?** Se evalúan 1000 programas y 100 sirven de verdad.
+**Proporción de anuncios falsos.** Se evalúan 1000 programas y 100 funcionan.
 
 Con poder de 80 %: de los 100 que sirven se detectan 80. De los 900 que no sirven, 5 % da falsa alarma: 45. De lo anunciado, esto es falso:
 :::anota
 $$\frac{\n{1}{45}}{\n{2}{80}+\n{3}{45}}=0.36$$
 1 arriba | falsas alarmas
-2 abajo | programas que sí sirven
+2 abajo | programas que funcionan
 3 abajo | otra vez las falsas alarmas
 :::
 
@@ -136,7 +136,7 @@ Es la condicional al revés: de los anunciados, cuántos sirven.
 :::
 
 ## Problemas
-### Poder de un estudio
+### Poder con un efecto de 5 puntos
 El efecto que te importa es de 5 puntos y el error estándar de la diferencia será de 2. ¿Qué poder tienes? Responde en porcentaje.
 :::respuesta 70.5 0.7
 Correcto: Φ(2.5 − 1.96) = Φ(0.54).
@@ -145,7 +145,7 @@ Correcto: Φ(2.5 − 1.96) = Φ(0.54).
 Olvidaste restar el corte: 2.5 − 1.96.
 :::
 :::si 29.5
-Ese es β, lo que se te escapa.
+Ese es β, la probabilidad de no detectarlo.
 :::
 :::pista
 ¿Cuántos errores estándar mide el efecto? ¿Cuánto pasa del corte?
@@ -158,7 +158,7 @@ $$\Phi\Bigl(\n{1}{\frac52}-\n{2}{1.96}\Bigr)=\Phi(\n{3}{0.54})\approx0.705$$
 3 arriba | lo que sobra después del corte
 :::
 :::
-### La mitad del efecto
+### Muestra para la mitad del efecto
 Para ver un efecto de 6 soles necesitas 36 hogares por grupo. ¿Cuántos por grupo para ver uno de 3?
 :::respuesta 144
 Correcto: cuatro veces más.
@@ -176,7 +176,7 @@ $$\n{1}{36}\cdot\n{2}{2^2}=144$$
 2 abajo | el efecto es la mitad, y va al cuadrado
 :::
 :::
-### Los que no se anunciaron
+### Estudio con poder de 35 %
 Un estudio con poder de 35 % no encuentra un efecto significativo. ¿Qué puedes decir?
 :::opciones
 - Casi nada, porque aun si el efecto existe se pierde 65 de cada 100 veces :: Correcto. La falta de anuncio era lo esperable en los dos casos.
@@ -189,7 +189,7 @@ Si el efecto existiera, ¿qué tan seguido saldría esto?
 :::solución
 La primera. Lo útil es mirar el intervalo y ver qué efectos no quedan descartados.
 :::
-### Anuncios falsos
+### Porcentaje de anuncios falsos
 De 500 ideas que se prueban, 50 son ciertas. Todos los estudios tienen poder de 60 % y usan 0.05. ¿Qué porcentaje de los anuncios es falso?
 :::respuesta 42.86 0.2
 Correcto: 22.5 de 52.5.
@@ -211,7 +211,7 @@ $$\frac{\n{1}{22.5}}{\n{2}{30+22.5}}\approx0.429$$
 2 abajo | todos los anuncios
 :::
 :::
-### El poder con lo que salió
+### Poder calculado con el efecto observado
 Un estudio obtiene $p=0.05$ exacto. Alguien calcula después el poder con el efecto observado. Muestra que siempre da cerca de 50 % y explica por qué no agrega nada.
 :::pista
 Con $p=0.05$, ¿cuánto vale $\hat\delta/\operatorname{SE}$?

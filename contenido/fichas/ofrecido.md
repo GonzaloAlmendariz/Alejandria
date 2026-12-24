@@ -16,7 +16,7 @@ apuesta:
   x: "Entre los que perdieron también hay gente que no la habría usado, y no sabes quiénes son. Los sacas de un lado y no del otro."
 confunde:
   - [sorteo, "Allí todos reciben lo que les tocó. Aquí se sortea la oferta y cada quien decide."]
-  - [iv, "Es la misma cuenta, cuando lo que empuja a participar no es un sorteo que hiciste tú."]
+  - [iv, "Es el mismo cálculo, cuando lo que cambia la participación no es un sorteo que hiciste tú."]
 ---
 ## Notación
 :::anota
@@ -35,7 +35,7 @@ Las cuatro casas reciben o no una oferta. A y B aceptan si se la ofrecen; C y D,
 - $\text{LATE}$ | **El efecto de recibir, en los cumplidores.** | $2.5$
 
 ## Definición y supuestos
-Según lo que haría con oferta y sin ella, cada persona es de uno de cuatro tipos: **cumplidora**; la que **siempre** participa; la que **nunca** participa; y la que haría **lo contrario** de lo que le toca. No se puede saber el tipo de una persona, porque solo ves una de sus dos decisiones.
+Según lo que haría con oferta y sin ella, cada persona es de uno de cuatro tipos: la **cumplidora**, la que **siempre** participa, la que **nunca** participa y la que haría **lo contrario** de lo que le toca. No se puede saber el tipo de una persona, porque solo ves una de sus dos decisiones.
 
 Se supone que:
 1. La oferta se sorteó.
@@ -43,7 +43,7 @@ Se supone que:
 1. Nadie hace lo contrario de lo que le toca.
 1. La oferta mueve a alguien: $\pi_c>0$.
 
-El sorteo garantiza el primero. Los datos muestran el cuarto. El segundo y el tercero hay que defenderlos con lo que sabes del programa.
+El sorteo garantiza el primero. Los datos muestran el cuarto. El segundo y el tercero se justifican con lo que sabes del programa.
 
 ## Teorema
 ### a. Efecto de ofrecer
@@ -53,7 +53,7 @@ $$\n{1}{\text{ITT}}=\n{2}{\pi_c}\cdot\n{3}{\text{LATE}}$$
 2 abajo | los que aceptan
 3 arriba | el efecto de recibir, en ellos
 :::
-### b. Cuántos cumplen
+### b. Proporción de cumplidores
 :::anota
 $$\begin{aligned}\pi_c=\,&\n{1}{E[D\mid Z=1]}\\&-\n{2}{E[D\mid Z=0]}\end{aligned}$$
 1 arriba | qué parte participa con oferta
@@ -67,8 +67,8 @@ $$\begin{aligned}&\text{LATE}=\\&\;\frac{{\n{1}{E[Y\mid Z=1]-E[Y\mid Z=0]}}}{\n{
 :::
 
 ## Demostración
-### 1. El efecto de ofrecer, tipo por tipo
-Como la oferta se sorteó, la diferencia entre los dos grupos es, en promedio, el efecto de ofrecer en todos. Pártelo por tipos:
+### 1. Efecto de ofrecer por tipo
+Como la oferta se sorteó, la diferencia entre los dos grupos es, en promedio, el efecto de ofrecer en todos. Sepáralo por tipos:
 - **Siempre y nunca:** la oferta no cambia si participan, y por la exclusión tampoco cambia su resultado. Su efecto es 0.
 - **Cumplidores:** la oferta los lleva de no participar a participar. Su efecto es el de recibir.
 - **Los que hacen lo contrario:** no hay.
@@ -85,15 +85,15 @@ El promedio de todos es la suma de los promedios por tipo, con sus pesos.
 :::cuenta En las cuatro casas
 Los efectos de ofrecer son 3, 2, 0 y 0. Promedian $\tfrac54=1.25=\tfrac12\cdot2.5$.
 :::
-### 2. Contar a los cumplidores
+### 2. Conteo de cumplidores
 Con oferta participan los de siempre y los cumplidores. Sin oferta, solo los de siempre. Por el sorteo, la parte de cada tipo es la misma en los dos grupos, en promedio. Al restar quedan los cumplidores. **Queda probado (b).**
 :::usa sorteo
 Lo que no depende del sorteo está igual repartido, en promedio, en los dos grupos.
 :::
 :::cuenta En las cuatro casas
-Con oferta participa la mitad; sin oferta, nadie: $\tfrac12-0$.
+Con oferta participa la mitad y sin oferta, nadie: $\tfrac12-0$.
 :::
-### 3. Dividir
+### 3. División
 Despeja $\text{LATE}$ de (a) y reemplaza $\pi_c$ con (b). **Queda probado (c).**
 :::cuenta En las cuatro casas
 $$1.25\div0.5=2.5$$
@@ -113,12 +113,12 @@ $$\n{1}{0.079}\div\n{2}{0.64}\approx\n{3}{0.123}$$
 3 arriba | lo que logra en quien participa
 :::
 El informe reporta 0.122. La diferencia es de redondeo y de los controles que usa.
-:::nota Cuál reportar
+:::nota Efecto que se reporta
 Los dos. Quien decide si financiar el servicio no puede obligar a nadie a usarlo, así que necesita el primero. Quien quiere saber si las visitas sirven necesita el segundo.
 :::
 
 ## Problemas
-### Con algunos que entran por su cuenta
+### Participación sin oferta
 Ofrecer un curso subió el ingreso en 1.8 soles en promedio. Lo tomó el 70 % de los que tuvieron la oferta y el 10 % de los que no. ¿Cuál es el efecto en los cumplidores?
 :::respuesta 3
 Correcto: 1.8/0.6.
@@ -140,7 +140,7 @@ $$\frac{\n{1}{1.8}}{\n{2}{0.70}-\n{3}{0.10}}=3$$
 3 abajo | lo habrían tomado igual
 :::
 :::
-### Tres maneras de comparar
+### Comparación que respeta el sorteo
 Acepta la oferta sobre todo la gente más pobre. ¿Cuál comparación respeta el sorteo?
 :::opciones
 - Todos los que tuvieron oferta contra todos los que no :: Correcto. Son los dos grupos que formó el sorteo, completos.
@@ -153,13 +153,13 @@ Acepta la oferta sobre todo la gente más pobre. ¿Cuál comparación respeta el
 :::solución
 Solo la primera. Después, si quieres el efecto de recibir, divides.
 :::
-### Cuánta gente más
+### Muestra con participación parcial
 Si acepta solo la mitad, el efecto de ofrecer es la mitad del de recibir. La muestra necesaria crece con el inverso del cuadrado del efecto. ¿Cuántas veces más gente necesitas que si aceptaran todos?
 :::respuesta 4
-Correcto. Conseguir que la gente participe suele salir más barato que cuadruplicar la muestra.
+Correcto. Aumentar la participación suele costar menos que cuadruplicar la muestra.
 :::
 :::si 2
-El efecto se parte en dos, pero entra al cuadrado.
+El efecto baja a la mitad, pero entra al cuadrado.
 :::
 :::pista
 $1/0.5^2$.
@@ -167,11 +167,11 @@ $1/0.5^2$.
 :::solución
 :::anota
 $$\frac{1}{\n{1}{(\tfrac12)}^{\n{2}{2}}}=4$$
-1 abajo | el efecto se parte en dos
+1 abajo | el efecto baja a la mitad
 2 arriba | y la muestra crece con el cuadrado
 :::
 :::
-### Cuando nadie más puede entrar
+### LATE sin participación de control
 Supón que sin oferta nadie participa. Demuestra que el LATE es entonces el efecto promedio en quienes participaron.
 :::pista
 ¿Qué tipos quedan? ¿Quiénes participan?
@@ -181,9 +181,9 @@ Si $D(0)=0$ para todos, no hay de los que siempre participan. Los que participan
 :::
 
 ## Cuándo no vale
-- **Si la oferta cambia algo por sí sola.** Una familia recibe la visita de inscripción, no se inscribe, pero se anima a llevar al niño al centro de salud. Se rompe la exclusión y la división exagera.
+- **Si la oferta cambia algo por sí sola.** Una familia recibe la visita de inscripción, no se inscribe, pero se anima a llevar al niño al centro de salud. La exclusión deja de cumplirse y la división sobrestima el efecto.
 - **No vale para todos.** Es el efecto en quienes participan porque se les ofreció. De los que nunca aceptarían no dice nada.
-- **Si casi nadie acepta,** divides entre un número muy chico y cualquier ruido se agranda: ve [[debil|instrumento débil]].
+- **Si casi nadie acepta,** divides entre un número muy chico y cualquier error se amplía: ve [[debil|instrumento débil]].
 
 ## En R
 ```r

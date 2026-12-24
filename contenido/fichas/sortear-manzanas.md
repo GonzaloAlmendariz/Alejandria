@@ -8,12 +8,12 @@ formula: |
   $$\begin{aligned}&\n{1}{\text{EMD}}\approx\\[2pt]&\quad\n{2}{2.8}\sqrt{\frac{S^2\,[\n{3}{1+(b-1)\rho}]}{\n{4}{P(1-P)\,n}}}\end{aligned}$$
   1 arriba | el efecto más chico que casi siempre verías
   2 abajo | 1.96 por la confianza más 0.84 por la potencia
-  3 arriba | lo que cuesta sortear manzanas enteras
+  3 arriba | el efecto de sortear manzanas enteras
   4 abajo | hogares, y qué parte recibe el programa
 figura: sortear-manzanas
 confunde:
   - [conglomerados, "Allí las manzanas se sortean para encuestar. Aquí, para recibir el programa."]
-  - [sorteo, "Con grupos, lo que se sortea son manzanas. Barajar hogares daría un valor p equivocado."]
+  - [sorteo, "Con grupos, lo que se sortea son manzanas. Permutar hogares daría un valor p equivocado."]
 ---
 ## La idea
 A veces no se puede sortear por persona. Un curso de radio llega a todo el pueblo y una mejora de la pista, a toda la cuadra. A veces no conviene, porque los vecinos se contagian: ve [[derrames|derrames]].
@@ -26,7 +26,7 @@ $$\text{EMD}_{\text{manzanas}}=\text{EMD}_{\text{hogares}}\cdot\n{1}{\sqrt{\n{2}
 lee | con manzanas enteras hace falta un efecto más grande para verlo, tantas veces como la raíz del efecto de diseño.
 :::
 
-**Lo que ayuda:**
+**Maneras de reducir el error:**
 - **Más manzanas.** Más hogares en las mismas manzanas casi no baja el error.
 - **Sortear dentro de distritos.** Compara manzanas de un mismo distrito y quita la diferencia entre distritos.
 - **Una medición de antes.** Si el gasto del año pasado explica parte de la diferencia, se descuenta.
@@ -48,10 +48,10 @@ $$\n{1}{1.7}\cdot\sqrt{1+\n{2}{24}\cdot\n{3}{0.77}}\approx7.5$$
 3 arriba | se parecen muchísimo
 :::
 
-El programa de 3 soles se pierde en el ruido. Con el mismo presupuesto y el sorteo hecho por distritos, se ve.
+Con 18 y 18 manzanas, un programa de 3 soles no se detecta. Con el mismo presupuesto y el sorteo hecho por distritos, sí.
 
 ## Problemas
-### Cuarenta comunidades
+### Efecto mínimo con cuarenta comunidades
 Se sortean 40 comunidades, 20 y 20, con 25 hogares encuestados en cada una. La desviación estándar es 10 y la ICC, 0.10. ¿Cuál es el efecto mínimo detectable?
 :::respuesta 3.27 0.04
 Correcto.
@@ -74,7 +74,7 @@ $$2.8\sqrt{\frac{\n{1}{100}\cdot\n{2}{3.4}}{\n{3}{0.25}\cdot\n{4}{1000}}}=2.8\sq
 4 abajo | 40 comunidades de 25 hogares
 :::
 :::
-### ¿Qué agregas?
+### Colegios o alumnos adicionales
 Tienes 10 colegios por lado, con 30 alumnos en cada uno, y una ICC de 0.30. Hay dinero para 600 encuestas más. ¿Qué conviene?
 :::opciones
 - 20 colegios más con 30 alumnos cada uno :: Correcto. Duplicas los datos casi independientes, y la varianza baja a la mitad.
@@ -94,9 +94,9 @@ $$\frac{9.7}{600}=\n{1}{0.0162}\qquad\frac{9.7}{1200}=\n{2}{0.0081}\qquad\frac{1
 :::
 
 ## Cuándo no vale
-- **Con menos de unas 20 manzanas por lado,** el 2.8 se queda corto y los errores usuales salen demasiado chicos. Ayuda barajar manzanas: [[valor-p|valor p]].
+- **Con menos de unas 20 manzanas por lado,** el 2.8 se queda corto y los errores usuales salen demasiado chicos. Ayuda una prueba de permutación con manzanas: [[valor-p|valor p]].
 - **Con una sola comunidad por lado** no hay manera de separar el programa de lo que tenía esa comunidad.
-- **El análisis tiene que saber qué se sorteó.** Tratar a los hogares como independientes inventa efectos: [[agrupados|errores agrupados]].
+- **El análisis tiene que saber qué se sorteó.** Tratar a los hogares como independientes produce falsas alarmas: [[agrupados|errores agrupados]].
 
 :::anota
 $$\n{1}{1}\text{ comunidad con programa},\quad\n{2}{1}\text{ sin programa}$$
@@ -114,7 +114,7 @@ emd(10, 25, 0.10, 1000)    # 3.27
 ## Para el informe
 :::anota
 "El programa se asignó por sorteo a {1:20 de 40 comunidades}, estratificadas por distrito. El análisis {2:agrupa los errores por comunidad}, que es la unidad sorteada."
-1 arriba | son 40 datos, por más hogares que haya
+1 arriba | son 40 datos, aunque haya muchos hogares
 2 abajo | le avisas al programa que los vecinos no son independientes
 :::
 

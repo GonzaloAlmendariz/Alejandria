@@ -3,16 +3,16 @@ en: random sampling and random assignment
 simbolos: []
 alias: [validez interna, validez externa, muestreo aleatorio y asignación aleatoria, random sampling, random assignment, internal validity, external validity]
 preguntas: ["¿Es lo mismo una muestra al azar que un experimento?", "¿Para quién vale el resultado de mi estudio?"]
-respuesta: "Un sorteo decide a quién estudias y otro quién recibe el programa. El primero permite hablar de todos; el segundo, de causas."
+respuesta: "Un sorteo decide a quién estudias y otro quién recibe el programa. El primero permite generalizar a la población y el segundo, medir un efecto causal."
 formula: |
   $$V(\hat\tau)=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}}-\n{2}{\frac{S_\tau^2}N}$$
-  1 arriba | la duda de los dos promedios
+  1 arriba | la varianza de los dos promedios
   2 abajo | casi cero, si la población es enorme
 figura: dos-sorteos
 apuesta:
   p: "Sorteas 1000 personas de todo el país y ves que quienes hacen deporte duermen mejor. ¿Qué puedes afirmar?"
   o: [Que en el país van juntos, Que el deporte hace dormir mejor, Ninguna de las dos cosas]
-  x: "El sorteo de la muestra te deja hablar del país. Pero nadie sorteó quién hace deporte, así que no sabes si es la causa."
+  x: "El sorteo de la muestra permite hablar del país. Pero nadie sorteó quién hace deporte, así que no sabes si es la causa."
 confunde:
   - [sorteo, "Esa ficha trata solo del segundo sorteo."]
   - [sorteado, "Esa trata solo del primero."]
@@ -45,19 +45,19 @@ Casi todas las encuestas están arriba a la derecha. Casi todos los experimentos
 Para el teorema se supone que los dos son aleatorios simples, uno después del otro, y que todos participan y cumplen.
 
 ## Teorema
-### a. Solo el segundo sorteo
+### a. Esperanza con la muestra fija
 :::anota
 $$E(\hat\tau\n{1}{\mid\mathcal S})=\n{2}{\tau_{\mathcal S}}$$
 1 arriba | con la muestra ya elegida
 2 abajo | el efecto en esa gente, no en todos
 :::
-### b. Los dos
+### b. Esperanza con los dos sorteos
 :::anota
 $$\n{1}{E(\hat\tau)}=\n{2}{\tau}$$
 1 arriba | ahora también se promedia sobre quiénes entran
 2 abajo | el efecto en toda la población
 :::
-### c. La varianza con los dos
+### c. Varianza con los dos sorteos
 :::anota
 $$V(\hat\tau)=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}}-\frac{S_\tau^2}{\n{2}{N}}$$
 1 arriba | se achica con más gente en cada grupo
@@ -66,15 +66,15 @@ $$V(\hat\tau)=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_0}}-\frac{S_\tau^2}{\n{2}{N
 Aquí $S_1^2$, $S_0^2$ y $S_\tau^2$ son de la población entera.
 
 ## Demostración
-### 1. Fijar la muestra
-Una vez que sabes quiénes entraron, solo queda el segundo sorteo. Es el teorema de la ficha anterior, con el estudio en el papel de la población. **Queda probado (a).** Aunque la muestra sea de voluntarios, el efecto que estimas es de verdad: el de ellos.
+### 1. Muestra fija
+Una vez que sabes quiénes entraron, solo queda el segundo sorteo. Es el teorema de la ficha anterior, con el estudio en el papel de la población. **Queda probado (a).** Aunque la muestra sea de voluntarios, estimas un efecto causal: el que tuvo en ellos.
 :::usa sorteo
 La diferencia de medias es insesgada para quienes entraron al sorteo.
 :::
 :::cuenta En las cuatro casas
 Si entran A, B y C, el promedio de $\hat\tau$ sobre los sorteos es $\tfrac{3+2+1}3=2$.
 :::
-### 2. Promediar sobre las muestras
+### 2. Promedio sobre las muestras
 $\tau_{\mathcal S}$ es la media de los $\tau_i$ en una muestra aleatoria simple. Por eso
 :::anota
 $$E(\hat\tau)=E\bigl[\n{1}{E(\hat\tau\mid\mathcal S)}\bigr]=E(\n{2}{\tau_{\mathcal S}})=\tau$$
@@ -88,7 +88,7 @@ La esperanza total, con la muestra como grupo.
 :::cuenta En las cuatro casas
 Los cuatro estudios posibles dan $2$, $\tfrac53$, $\tfrac43$ y $1$. Promedian $1.5$.
 :::
-### 3. Partir la varianza
+### 3. Separación de la varianza
 :::anota
 $$V(\hat\tau)=\n{1}{V\bigl[E(\hat\tau\mid\mathcal S)\bigr]}+\n{2}{E\bigl[V(\hat\tau\mid\mathcal S)\bigr]}$$
 1 arriba | quiénes entraron: el primer sorteo
@@ -108,7 +108,7 @@ $$E\bigl[V(\hat\tau\mid\mathcal S)\bigr]=\n{1}{\frac{S_1^2}{n_1}+\frac{S_0^2}{n_
 :::
 Al sumar, los $S_\tau^2/n$ se cancelan. **Queda probado (c).**
 
-Si la población es enorme, el último término desaparece y la cuenta usual, $s_1^2/n_1+s_0^2/n_0$, es insesgada para la varianza. Lo que en un experimento suelto era prudencia de más, aquí es justo lo necesario.
+Si la población es enorme, el último término desaparece y la cuenta usual, $s_1^2/n_1+s_0^2/n_0$, es insesgada para la varianza. En un experimento sin muestra sorteada, esa misma cuenta sobrestima la varianza.
 :::usa entre-dentro
 La varianza total es la de entre más la de dentro.
 :::
@@ -119,14 +119,14 @@ Con $n_1=2$ y $n_0=1$: $\tfrac56+\tfrac{20}3-\tfrac5{12}=\tfrac{85}{12}$.
 ## Un ejemplo resuelto
 Una ONG prueba un curso con 300 personas que se inscribieron por internet y sortea quién lo toma primero. El curso sube la probabilidad de conseguir empleo en 9 puntos, con error estándar de 4. ¿Qué puede decir?
 
-**Lo que sí:** en gente como la que se inscribió, el curso ayudó. El segundo sorteo lo respalda.
+**Conclusión respaldada:** en gente como la que se inscribió, el curso ayudó. El segundo sorteo lo respalda.
 
-**Lo que no:** que ayudaría 9 puntos a cualquier desempleado de la ciudad. Quien se inscribe por internet tiene conexión, tiempo y ganas.
+**Conclusión sin respaldo:** que ayudaría 9 puntos a cualquier desempleado de la ciudad. Quien se inscribe por internet tiene conexión, tiempo y ganas.
 
-**Lo que haría falta:** sortear a los participantes de una lista de desempleados, o estudiar para quién cambia el efecto y volver a pesar los grupos.
+**Datos necesarios:** sortear a los participantes de una lista de desempleados, o estudiar para quién cambia el efecto y volver a pesar los grupos.
 
 ## Problemas
-### ¿Qué se sorteó?
+### Dieta con voluntarios
 Un hospital invita a sus pacientes a probar una dieta. De los que aceptan, un sorteo decide quién la sigue y quién no. ¿Qué se puede concluir?
 :::opciones
 - El efecto de la dieta en pacientes como los que aceptaron :: Correcto. Hubo sorteo del programa, no de la muestra.
@@ -137,9 +137,9 @@ Un hospital invita a sus pacientes a probar una dieta. De los que aceptan, un so
 Busca los dos sorteos por separado.
 :::
 :::solución
-Es la casilla de abajo a la izquierda. El efecto es de verdad, para esa gente.
+Es la casilla de abajo a la izquierda. El efecto es causal, para esa gente.
 :::
-### Otra mezcla
+### Efecto con otra composición
 En el estudio, el 80 % vive en la ciudad y el efecto es de 5 puntos allí y de 1 en el campo. En el país, el 50 % vive en la ciudad. Si dentro de cada zona el efecto fuera el mismo, ¿cuánto sería en el país?
 :::respuesta 3
 Correcto: 0.5 × 5 + 0.5 × 1.
@@ -158,7 +158,7 @@ $$\n{1}{0.5}\cdot\n{2}{5}+0.5\cdot1=3$$
 :::
 Supone que lo único que cambia entre el estudio y el país es esa mezcla.
 :::
-### La parte que aporta cada sorteo
+### Varianza debida a la muestra
 Un estudio toma $n=100$ unidades de una población enorme, 50 en cada grupo. $S_1^2=S_0^2=25$ y $S_\tau^2=4$. ¿Qué parte de $V(\hat\tau)$ se debe a qué unidades entraron al estudio?
 :::respuesta 0.04
 Correcto. El 4 %: casi todo el error viene del segundo sorteo.
@@ -175,17 +175,17 @@ Con $N$ enorme, la varianza de $\tau_{\mathcal S}$ es $S_\tau^2/n$.
 :::solución
 :::anota
 $$\frac{\n{1}{4/100}}{\n{2}{25/50+25/50}}=0.04$$
-1 arriba | la suerte de quiénes entraron
+1 arriba | el azar de quiénes entraron
 2 abajo | todo lo que puede variar
 :::
 :::
-### Cuando no hay primer sorteo
+### Generalización sin muestra sorteada
 Demuestra que el error de usar el estudio para hablar de la población, $E(\hat\tau\mid\mathcal S)-\tau$, vale cero si todas las unidades tienen el mismo efecto.
 :::pista
 ¿Cuánto vale $\tau_{\mathcal S}$ en ese caso?
 :::
 :::solución
-Si $\tau_i=\tau$ para todos, el promedio en cualquier grupo es $\tau$. Entonces $\tau_{\mathcal S}=\tau$ sea cual sea la muestra, incluso de voluntarios. Lo que impide generalizar no es la falta de sorteo por sí sola, sino que el efecto varíe junto con quién entra.
+Si $\tau_i=\tau$ para todos, el promedio en cualquier grupo es $\tau$. Entonces $\tau_{\mathcal S}=\tau$ sea cual sea la muestra, incluso de voluntarios. Lo que impide generalizar es que el efecto varíe junto con quién entra.
 :::
 
 ## Cuándo no vale

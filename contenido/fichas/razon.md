@@ -3,7 +3,7 @@ en: ratio estimation
 simbolos: ["B̂"]
 alias: [estimador de razón, razón, cociente, ratio, ratio estimator, estimación por razón, estimador de hajek, hajek, variable auxiliar, tasa, por hogar]
 preguntas: ["¿Cómo calculo gasto por persona a partir de una muestra de hogares?", "¿Cómo uso un total que ya conozco para mejorar mi estimación?"]
-respuesta: "Divide dos totales de la misma muestra. Si suben y bajan juntos, buena parte del ruido se cancela al dividir."
+respuesta: "Divide dos totales de la misma muestra. Si suben y bajan juntos, buena parte de la variación se cancela al dividir."
 formula: |
   $$\n{1}{\hat B}=\frac{\n{2}{\sum_{\mathcal S}w_iy_i}}{\n{3}{\sum_{\mathcal S}w_ix_i}}$$
   1 arriba | soles por persona, estimado
@@ -18,11 +18,11 @@ confunde:
 ## La idea
 Dos situaciones llevan a la misma cuenta.
 
-**Quieres un cociente.** Gasto por persona, alumnos por docente. El número de personas también cambia con la muestra, así que divides dos cantidades al azar.
+**Estimar un cociente.** Gasto por persona, alumnos por docente. El número de personas también cambia con la muestra, así que divides dos cantidades al azar.
 
-**Conoces el total de otra cosa.** Quieres el agua que consume una provincia y sabes cuántos habitantes tiene. Mides en tu muestra los litros por habitante, $\hat B$, y multiplicas por la población conocida.
+**Aprovechar un total conocido.** Quieres el agua que consume una provincia y sabes cuántos habitantes tiene. Mides en tu muestra los litros por habitante, $\hat B$, y multiplicas por la población conocida.
 
-**Por qué funciona.** Si todas las familias consumieran lo mismo, las comunidades caerían en la recta. El error sale de cuánto se apartan. Estas cuatro se apartan más que las del ejemplo, para que se note:
+**Origen del error.** Si todas las familias consumieran lo mismo, las comunidades caerían en la recta. El error sale de cuánto se apartan. Estas cuatro se apartan más que las del ejemplo, para que se note:
 :::boceto origen 10 28 20 32 30 70 40 70
 
 Escribe el error del cociente con $B=t_y/t_x$, el valor real:
@@ -65,10 +65,10 @@ $$\n{1}{25}\cdot\frac{\n{2}{21+39}}{\n{3}{10+20}}=25\cdot2=50$$
 3 abajo | las familias de A y B
 :::
 
-El valor real es 50. El error típico baja de 12.5 a 1.0, y queda un sesgo de 0.1.
+El valor real es 50. El error estándar baja de 12.5 a 1.0, y queda un sesgo de 0.1.
 
 ## Problemas
-### Por persona
+### Gasto por persona
 En tu muestra, tres hogares gastan 60, 90 y 50 soles y tienen 4, 5 y 1 personas. ¿Cuánto gastan por persona?
 :::respuesta 20
 Correcto: 200 entre 10.
@@ -89,10 +89,10 @@ $$\frac{\n{1}{60+90+50}}{\n{2}{4+5+1}}=\frac{200}{10}=20$$
 2 abajo | todas las personas juntas, y recién divides
 :::
 :::
-### ¿Cuándo no ayuda?
+### Variable auxiliar sin relación
 Conoces el número de ventanas de cada casa. ¿Te sirve para mejorar la estimación del promedio de llamadas telefónicas?
 :::opciones
-- No, si las llamadas no crecen con las ventanas, y puede empeorarla :: Correcto. Dividir entre algo que no tiene relación agrega su ruido.
+- No, si las llamadas no crecen con las ventanas, y puede empeorarla :: Correcto. Dividir entre algo que no tiene relación agrega su variación.
 - Sí, cualquier dato conocido ayuda :: Solo si va en proporción con lo que mides.
 - Sí, porque divide entre un número grande :: El tamaño no importa. Importa que suban y bajen juntos.
 :::
@@ -106,7 +106,7 @@ La primera. Con una muestra grande ayuda si la correlación supera la mitad de $
 ## Cuándo no vale
 - **Con muestras muy chicas,** el sesgo puede notarse y la fórmula del error se queda corta.
 - **Si la relación no pasa por cero,** conviene [[recta|regresión]].
-- **Si el total conocido es viejo o de otra población,** arrastras su error.
+- **Si el total conocido es viejo o de otra población,** tu estimación hereda su error.
 
 :::anota
 $$\hat t_y=\n{1}{\hat B}\cdot\n{2}{t_x}$$

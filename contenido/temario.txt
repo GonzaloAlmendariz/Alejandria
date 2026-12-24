@@ -1,69 +1,69 @@
 # id|cap|C completa, B breve|titulo|necesita|se deduce mejor con (no obliga)
 poblacion|1|B|Población y muestra||
-sumatorias|1|B|Leer una suma||poblacion
-sorteado|1|B|Sorteado o no|poblacion|
-contar-muestras|1|B|Contar muestras|sorteado|
+sumatorias|1|B|Sumatorias||poblacion
+sorteado|1|B|Indicadora de inclusión|poblacion|
+contar-muestras|1|B|Número de muestras posibles|sorteado|
 esperanza|1|C|Esperanza|poblacion,sumatorias|sorteado,contar-muestras
 varianzas|1|C|Cuatro varianzas|esperanza|
-n-1|1|C|Por qué n − 1|varianzas|
+n-1|1|C|División entre n − 1|varianzas|
 covarianza|1|C|Covarianza|varianzas|
-fpc|1|C|De dónde sale 1 − n/N|sorteado,varianzas,covarianza|
+fpc|1|C|Corrección por población finita|sorteado,varianzas,covarianza|
 error-estandar|1|C|Error estándar|varianzas|fpc,n-1
 intervalo|1|B|Intervalo de confianza|error-estandar|
-cuanta-gente|1|B|Cuánta gente para un margen|intervalo|
-peso-idea|1|B|El peso, la idea|sorteado|
-condicional|2|C|Condicional y Bayes||
+cuanta-gente|1|B|Muestra para un margen de error|intervalo|
+peso-idea|1|B|Peso de una encuesta|sorteado|
+condicional|2|C|Probabilidad condicional y Bayes||
 independencia|2|B|Independencia|condicional|
-promedio-grupo|2|C|Promedio dentro de un grupo|esperanza,condicional|
-entre-dentro|2|C|Entre grupos y dentro de grupos|varianzas,promedio-grupo|
+promedio-grupo|2|C|Promedio por grupo|esperanza,condicional|
+entre-dentro|2|C|Variación entre grupos y dentro de ellos|varianzas,promedio-grupo|
 contrafactual|3|C|Contrafactual|poblacion|
 sesgo-seleccion|3|C|Sesgo de selección|contrafactual,promedio-grupo|
-sorteo|3|C|Por qué funciona el sorteo|sesgo-seleccion,error-estandar|independencia
-dos-sorteos|3|C|Los dos sorteos|sorteo|peso-idea
-causas|3|C|Dibujar las causas|sesgo-seleccion|
-ofrecido|3|C|Lo ofrecido y lo recibido|sorteo|
+sorteo|3|C|Asignación por sorteo|sesgo-seleccion,error-estandar|independencia
+dos-sorteos|3|C|Muestra sorteada y programa sorteado|sorteo|peso-idea
+causas|3|C|Diagramas causales|sesgo-seleccion|
+ofrecido|3|C|Efecto de ofrecer y de recibir|sorteo|
 derrames|3|B|Derrames|sorteo|
 perdidos|3|B|Casos perdidos|sorteo|
-otro-lugar|3|B|¿Serviría en otro lugar?|dos-sorteos|
-se-puede-sortear|3|B|¿Se puede sortear esto?|sorteo|
-valor-p|4|C|Valor p, barajando ocho hogares|error-estandar|contrafactual
-lista-valores|4|C|El intervalo como lista de valores|valor-p,intervalo|
+otro-lugar|3|B|Validez externa|dos-sorteos|
+se-puede-sortear|3|B|Condiciones para sortear un programa|sorteo|
+valor-p|4|C|Valor p|error-estandar|contrafactual
+lista-valores|4|C|Intervalo como lista de valores|valor-p,intervalo|
 limite-central|4|B|Grandes números y límite central|error-estandar|
-poder|4|C|Dos errores, poder y exageración|valor-p|
+poder|4|C|Tipos de error y poder|valor-p|
 tamano|4|C|Tamaño de muestra|poder,cuanta-gente|deff
 emd|4|B|Efecto mínimo detectable|sorteo,tamano|
-no-es-no|4|B|No significativo no es "no hay"|poder|
-muchas|4|B|Muchas comparaciones|valor-p|
-t-no-z|4|B|Por qué t y no z|intervalo|
-boot-no|4|B|Bootstrap: cuándo no|error-estandar|
+no-es-no|4|B|Resultados no significativos|poder|
+muchas|4|B|Comparaciones múltiples|valor-p|
+t-no-z|4|B|Distribución t|intervalo|
+boot-no|4|B|Límites del bootstrap|error-estandar|
 ji|4|B|Chi cuadrado|valor-p|
-verosimilitud|4|C|Verosimilitud, la idea|condicional|
+verosimilitud|4|C|Verosimilitud|condicional|
 inclusion|5|C|Probabilidad de inclusión|peso-idea|
-peso|5|C|Peso|inclusion|
+peso|5|C|Peso muestral|inclusion|
 horvitz|5|B|Horvitz-Thompson|peso,esperanza|
 estratos|5|C|Estratos|error-estandar,entre-dentro|
-reparto|5|B|Repartir la muestra|estratos|lagrange
-desiguales|5|B|El costo de pesos desiguales|peso,error-estandar|
+reparto|5|B|Reparto de la muestra|estratos|lagrange
+desiguales|5|B|Efecto de los pesos desiguales|peso,error-estandar|
 sistematico|5|B|Muestreo sistemático|inclusion|estratos
-razon|5|B|Razón|covarianza,error-estandar|
+razon|5|B|Estimador de razón|covarianza,error-estandar|
 conglomerados|6|B|Conglomerados|error-estandar,peso|
 icc|6|C|Correlación intraclase|conglomerados,entre-dentro|
 deff|6|C|Efecto de diseño|icc|
-cuantos-manzana|6|B|Cuántos por manzana|deff|optimo-manzana
+cuantos-manzana|6|B|Encuestas por manzana|deff|optimo-manzana
 dos-etapas|6|C|Dos etapas y tamaño proporcional|conglomerados,inclusion,horvitz|
 cubo|6|C|Método del cubo|horvitz,estratos|nucleo
-sortear-manzanas|6|B|Sortear un programa por manzanas|emd,deff|
-ultimo|7|C|El conglomerado último|dos-etapas,deff|
+sortear-manzanas|6|B|Asignación por manzanas|emd,deff|
+ultimo|7|C|Conglomerado último|dos-etapas,deff|
 replicas|7|C|Réplicas|ultimo,boot-no|
-rao-scott|7|C|Rao-Scott en aulas|ji,deff|
-subgrupos|7|B|Subgrupos sin borrar casos|ultimo,razon|
-publicable|7|B|Cuándo un dato se publica|ultimo|
-ficha-tecnica|7|B|Leer una ficha técnica|deff,ultimo|
-no-responde|8|C|Cuándo sesga no contestar|peso,promedio-grupo|
+rao-scott|7|C|Corrección de Rao-Scott|ji,deff|
+subgrupos|7|B|Análisis de subgrupos|ultimo,razon|
+publicable|7|B|Criterios para publicar un dato|ultimo|
+ficha-tecnica|7|B|Lectura de una ficha técnica|deff,ultimo|
+no-responde|8|C|Sesgo por falta de respuesta|peso,promedio-grupo|
 calibracion|8|C|Calibración|no-responde,estratos|lagrange
-varias-aulas|8|C|Un alumno en varias aulas|dos-etapas,peso|
-recorte|8|B|Recortar pesos|calibracion,desiguales|
-segunda-visita|8|B|La segunda visita|no-responde|
+varias-aulas|8|C|Alumnos en varias aulas|dos-etapas,peso|
+recorte|8|B|Recorte de pesos|calibracion,desiguales|
+segunda-visita|8|B|Segunda visita|no-responde|
 error-total|9|C|Error total de una encuesta|error-estandar,no-responde|
 sesgo-varianza|9|C|Sesgo y varianza|esperanza,varianzas|
 fiabilidad|9|C|Fiabilidad|covarianza,entre-dentro|
@@ -89,34 +89,34 @@ likert|12|C|Escalas de tipo Likert|si-no|
 multinivel|12|C|Modelos multinivel|agrupados,entre-dentro|
 tabla|12|B|Lectura de una tabla de regresión|agrupados,coeficiente|
 areas|12|B|Estimación en áreas pequeñas|multinivel|calibracion
-did|13|C|Dos grupos, dos momentos|sesgo-seleccion,interaccion|
+did|13|C|Diferencias en diferencias|sesgo-seleccion,interaccion|
 panel|13|B|Panel y efectos fijos|residuos,entre-dentro|
 paralelas|13|C|Tendencias paralelas|did|
 eventos|13|C|Estudio de eventos|paralelas|
 prohibidas|13|C|Comparaciones prohibidas|panel,eventos|
 sintetico|13|C|Control sintético|paralelas|
-aguanta|13|B|Cuánto aguanta el resultado|eventos|
-metodos|14|C|Qué supone cada método|sorteo,causas|did
+aguanta|13|B|Sensibilidad del resultado|eventos|
+metodos|14|C|Supuestos de cada método|sorteo,causas|did
 rd|14|C|Regresión discontinua|recta,sorteo|
-filtraciones|14|B|Corte con filtraciones|rd,ofrecido|
+filtraciones|14|B|Discontinuidad difusa|rd,ofrecido|
 iv|14|C|Variable instrumental|ofrecido,omitida|
 debil|14|B|Instrumento débil|iv|
-emparejar|14|C|Emparejar y ponderar|sorteo,omitida,si-no|
-mita|14|B|La mita como frontera|rd|
-dos-maneras|15|C|Tu base, vista de dos maneras||
+emparejar|14|C|Emparejamiento y ponderación|sorteo,omitida,si-no|
+mita|14|B|Discontinuidad geográfica: la mita|rd|
+dos-maneras|15|C|Filas y columnas de una base||
 combinacion|15|C|Combinación lineal|dos-maneras|
 matriz|15|C|Matriz como transformación|combinacion|
 producto|15|B|Producto de matrices|matriz|
 determinante|15|B|Determinante|matriz|
 punto|16|C|Producto punto y ángulo|dos-maneras|covarianza
-perpendicular|16|B|Perpendicular|punto|
+perpendicular|16|B|Perpendicularidad|punto|
 proyeccion|16|C|Proyección|perpendicular,combinacion|
 rango|16|C|Independencia y rango|combinacion|determinante
 sistemas|16|C|Sistemas de ecuaciones|matriz|calibracion
 inversa|16|B|Inversa|sistemas,producto|determinante
-nucleo|16|C|Núcleo, o el cubo de las muestras|sistemas|cubo
+nucleo|16|C|Núcleo y muestras equilibradas|sistemas|cubo
 var-combinacion|16|C|Varianza de una combinación|producto,covarianza|
-regresion-sombra|16|B|La regresión como sombra|proyeccion,residuos|inversa
+regresion-sombra|16|B|Regresión como proyección|proyeccion,residuos|inversa
 altura|17|C|Altura y pendiente||
 derivada|17|C|Derivada en un punto|altura|error-estandar
 reglas|17|B|Reglas de derivación|derivada|

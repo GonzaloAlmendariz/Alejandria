@@ -14,9 +14,9 @@ confunde:
   - [error-estandar, "El error estándar dice qué tan ancha es la montaña. El límite central dice qué forma tiene."]
 ---
 ## La idea
-Son dos resultados distintos y conviene no mezclarlos.
+Son dos resultados distintos.
 
-**Grandes números: a dónde va el promedio.** Con más casos se acerca al valor real. La prueba es corta. Llama $\varepsilon$ a un error que te preocupa. En cada muestra que falla por $\varepsilon$ o más, el error al cuadrado vale al menos $\varepsilon^2$. Si esas muestras son una parte $P$ del total, el promedio de los errores al cuadrado es al menos $\varepsilon^2P$. Y ese promedio es la varianza de $\bar y$, que en casos independientes vale $\sigma^2/n$:
+**Ley de los grandes números.** Con más casos se acerca al valor real. Para demostrarlo, llama $\varepsilon$ a un error que te preocupa. En cada muestra que falla por $\varepsilon$ o más, el error al cuadrado vale al menos $\varepsilon^2$. Si esas muestras son una parte $P$ del total, el promedio de los errores al cuadrado es al menos $\varepsilon^2P$. Y ese promedio es la varianza de $\bar y$, que en casos independientes vale $\sigma^2/n$:
 :::anota
 $$\n{1}{\frac{\sigma^2}n}\ge\n{2}{\varepsilon^2}\,\n{3}{P(|\bar y-\mu|\ge\varepsilon)}$$
 1 arriba | el promedio de todos los errores al cuadrado
@@ -25,7 +25,7 @@ $$\n{1}{\frac{\sigma^2}n}\ge\n{2}{\varepsilon^2}\,\n{3}{P(|\bar y-\mu|\ge\vareps
 :::
 Divide entre $\varepsilon^2$ y sale la fórmula de arriba, la **desigualdad de Chebyshev**. El lado derecho baja a cero cuando $n$ crece.
 
-**Límite central: qué forma tiene el error.** La montaña de promedios se parece a una campana, tenga la forma que tenga la población. Ese parecido permite usar el 1.96.
+**Teorema central del límite.** La montaña de promedios se parece a una campana, tenga la forma que tenga la población. Ese parecido permite usar el 1.96.
 :::anota
 $$\frac{{\n{1}{\bar y-\mu}}}{\n{2}{\sigma/\sqrt n}}\;\text{se reparte casi como una normal}$$
 1 arriba | cuánto falló tu promedio
@@ -45,12 +45,12 @@ $$\frac{\n{1}{81}}{\n{2}{100}\cdot\n{3}{9}}=0.09$$
 2 abajo | hogares
 3 abajo | los 3 soles, al cuadrado
 :::
-Vale para cualquier población, y por eso es tan prudente.
+Vale para cualquier población, y por eso da un límite tan alto.
 
 **La campana** dice que 3 soles son $3/0.9=3.33$ errores estándar: cerca de 0.1 %.
 
 ## Problemas
-### Sin suponer ninguna forma
+### Cota sin suponer una distribución
 La desviación estándar es 12 y tienes 400 casos independientes. Según Chebyshev, ¿cuál es el máximo de muestras que fallan por 2 o más? Responde en porcentaje.
 :::respuesta 9
 Correcto: 144/(400 × 4) = 0.09.
@@ -76,7 +76,7 @@ $$\frac{\n{1}{144}}{\n{2}{400}\cdot\n{3}{4}}=0.09$$
 :::
 O sea 9 %. Con la campana sería menos de 0.1 %.
 :::
-### ¿Qué se vuelve campana?
+### Histograma de ingresos
 Tienes 5000 ingresos muy desiguales: la mayoría bajos y unos pocos altísimos. ¿Qué forma tiene el histograma de esos 5000?
 :::opciones
 - La misma forma desigual de la población :: Correcto. Juntar más casos muestra mejor la población, no la cambia.
@@ -91,7 +91,7 @@ La primera. Muchas veces se escucha que con 30 casos los datos se vuelven normal
 :::
 
 ## Cuándo no vale
-- **30 no es un número mágico.** Con datos parejos alcanza con menos. Con ingresos o con sucesos raros pueden hacer falta cientos.
+- **30 no es una regla general.** Con datos parejos alcanza con menos. Con ingresos o con sucesos raros pueden hacer falta cientos.
 - **Si los casos no son independientes,** como vecinos de una manzana, la varianza no es $\sigma^2/n$ y el promedio tarda más en acercarse.
 - **Más casos no corrigen un sesgo.** El promedio se acerca al valor de la gente que alcanzas, aunque no sea la que te interesa.
 
@@ -104,4 +104,4 @@ hist(prom)
 ```
 
 ## Dónde leerlo
-@lohr(A.2) repasa esperanza y varianza. En @lohr(2.5) está el límite central para muestras de una población con final.
+@lohr(A.2) repasa esperanza y varianza. En @lohr(2.5) está el límite central para muestras de una población finita.

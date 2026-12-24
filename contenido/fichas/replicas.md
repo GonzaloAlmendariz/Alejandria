@@ -2,8 +2,8 @@
 en: replication methods for variance
 simbolos: [JK1, BRR]
 alias: [réplica, jackknife, navaja, pesos replicados, replicate weights, BRR, repetidas balanceadas, fay, medias muestras, bootstrap de rao-wu, bootstrap para encuestas, JKn]
-preguntas: ["¿Qué hago con los pesos replicados que trae mi base?", "¿Cómo saco el error de una mediana o un índice raro?", "¿Qué es el jackknife?"]
-respuesta: "Calculas tu resultado muchas veces, quitando o repitiendo unidades primarias, y mides cuánto se mueve. Sirve para cualquier estimador que sepas calcular."
+preguntas: ["¿Qué hago con los pesos replicados que trae mi base?", "¿Cómo saco el error de una mediana o un índice poco común?", "¿Qué es el jackknife?"]
+respuesta: "Calculas tu resultado muchas veces, quitando o repitiendo unidades primarias, y mides cuánto varía. Sirve para cualquier estimador que sepas calcular."
 formula: |
   $$\widehat V_{\text{JK}}=\n{1}{\frac{c-1}c}\n{2}{\sum_{g=1}^c}\bigl(\n{3}{\hat\theta_{(g)}}-\n{4}{\hat\theta}\bigr)^2$$
   1 abajo | casi 1: los movimientos se suman, no se promedian
@@ -39,16 +39,16 @@ Una **réplica** es tu mismo cálculo con otros pesos. Con cuatro aulas, los pes
 :::anota
 $$\n{1}{0},\quad\n{2}{\tfrac43,\;\tfrac43,\;\tfrac43}$$
 1 arriba | la que se va
-2 abajo | tres hacen el trabajo de cuatro
+2 abajo | tres representan a las cuatro
 lee | quita un aula, agranda las demás para que ocupen su lugar y vuelve a calcular.
 :::
 
-Hay tres recetas conocidas:
+Hay tres métodos conocidos:
 - **Jackknife:** se quita una UPM y las demás se agrandan por $\tfrac c{c-1}$.
 - **Medias muestras:** con dos UPM por estrato, en cada estrato se queda una sola, con el doble de peso.
-- **Bootstrap de encuestas:** se sortean con reposición $c-1$ de las $c$ UPM.
+- **Bootstrap de encuestas:** se sortean con reemplazo $c-1$ de las $c$ UPM.
 
-El teorema trata un promedio de $z_g$, donde se puede comparar con la fórmula conocida, $s_z^2/c$. La utilidad está en los estimadores que no son un promedio: ahí las réplicas aproximan bien si hay muchas UPM y el estimador es suave. Eso último se enuncia sin demostrar.
+El teorema trata un promedio de $z_g$, donde se puede comparar con la fórmula conocida, $s_z^2/c$. Las réplicas son útiles sobre todo en los estimadores que no son un promedio: ahí aproximan bien el error si hay muchas UPM y el estimador es suave. Eso último se enuncia sin demostrar.
 
 ## Teorema
 ### a. Jackknife
@@ -63,17 +63,17 @@ Si $\hat\theta=\sum_h\bar z_h$, al recorrer las $2^H$ medias muestras
 :::anota
 $$\n{1}{\frac1{2^H}\sum_r(\hat\theta_r-\hat\theta)^2}=\n{2}{\sum_h\frac{s_{zh}^2}2}$$
 1 arriba | aquí sí se promedia
-2 abajo | la fórmula de siempre, con dos UPM por estrato
+2 abajo | la fórmula conocida, con dos UPM por estrato
 :::
 ### c. Bootstrap
-Al promediar $m=c-1$ UPM sorteadas con reposición de las $c$, la varianza del remuestreo es
+Al promediar $m=c-1$ UPM sorteadas con reemplazo de las $c$, la varianza del remuestreo es
 :::anota
 $$V_{\text{boot}}=\n{1}{\frac{s_z^2}c}$$
 1 abajo | otra vez la misma: por eso se saca una menos
 :::
 
 ## Demostración
-### 1. Cuánto se mueve al quitar una
+### 1. Cambio al quitar una UPM
 Sin la UPM $g$, el promedio de las demás es
 :::anota
 $$\hat\theta_{(g)}=\frac{\n{1}{c\,\bar z}-\n{2}{z_g}}{\n{3}{c-1}}$$
@@ -85,13 +85,13 @@ $$\hat\theta_{(g)}=\frac{\n{1}{c\,\bar z}-\n{2}{z_g}}{\n{3}{c-1}}$$
 Réstale $\bar z$:
 :::anota
 $$\hat\theta_{(g)}-\bar z=\frac{\n{1}{\bar z-z_g}}{\n{2}{c-1}}$$
-1 arriba | qué tan rara era la que quitaste
-2 abajo | achicado: las otras $c-1$ amortiguan
+1 arriba | cuánto se aparta la que quitaste
+2 abajo | dividido entre las otras $c-1$
 :::
 :::cuenta Con 18, 25, 21, 30 y 26
 Sin la primera, el promedio pasa de 24 a 25.5. El desvío era −6 y $6/4=1.5$.
 :::
-### 2. Agrandarlo de vuelta
+### 2. Factor del jackknife
 Eleva al cuadrado y suma:
 :::anota
 $$\sum_g(\hat\theta_{(g)}-\bar z)^2=\frac{\n{1}{(c-1)\,s_z^2}}{\n{2}{(c-1)^2}}=\n{3}{\frac{s_z^2}{c-1}}$$
@@ -103,14 +103,14 @@ $$\sum_g(\hat\theta_{(g)}-\bar z)^2=\frac{\n{1}{(c-1)\,s_z^2}}{\n{2}{(c-1)^2}}=\
 :::usa ultimo
 $s_z^2/c$ es el estimador del conglomerado último.
 :::
-### 3. Medias muestras: un estrato
+### 3. Medias muestras en un estrato
 Con dos UPM, quedarse con una mueve el promedio en $\pm d_h$:
 :::anota
 $$d_h=\n{1}{\frac{z_{h1}-z_{h2}}2}\qquad d_h^2=\n{2}{\frac{s_{zh}^2}2}$$
 1 arriba | el promedio está justo a la mitad entre las dos
 2 abajo | la varianza de dos números es su diferencia al cuadrado, entre 2
 :::
-### 4. Todos los estratos a la vez
+### 4. Medias muestras en todos los estratos
 Los movimientos se suman: $\hat\theta_r-\hat\theta=\sum_h\delta_hd_h$. Al cuadrado:
 :::anota
 $$(\hat\theta_r-\hat\theta)^2=\n{1}{\sum_hd_h^2}+\n{2}{\sum_{h\ne k}\delta_h\delta_k\,d_hd_k}$$
@@ -118,11 +118,11 @@ $$(\hat\theta_r-\hat\theta)^2=\n{1}{\sum_hd_h^2}+\n{2}{\sum_{h\ne k}\delta_h\del
 2 abajo | la mitad de las veces suma y la otra resta: se cancela
 :::
 Queda $\sum_hd_h^2$. **Queda probado (b).**
-:::nota Balanceadas
+:::nota Medias muestras balanceadas
 No hacen falta las $2^H$. Basta un grupo de medias muestras donde cada producto $\delta_h\delta_k$ sume cero. Por eso se llaman repetidas balanceadas.
 :::
-### 5. Bootstrap con una menos
-Las $c$ UPM son ahora la población, y de ahí sacas $m$ con reposición:
+### 5. Bootstrap con $c-1$ UPM
+Las $c$ UPM son ahora la población, y de ahí sacas $m$ con reemplazo:
 :::anota
 $$V_{\text{boot}}=\frac{\n{1}{\tfrac{c-1}c\,s_z^2}}{\n{2}{m}}=\frac{s_z^2}c$$
 1 arriba | su varianza, dividiendo entre $c$ porque ahora son todas
@@ -130,7 +130,7 @@ $$V_{\text{boot}}=\frac{\n{1}{\tfrac{c-1}c\,s_z^2}}{\n{2}{m}}=\frac{s_z^2}c$$
 :::
 **Queda probado (c).** Con $m=c$ faltaría el factor $\tfrac{c-1}c$.
 :::usa boot-no
-Es el arreglo para el bootstrap que sale angosto.
+Corrige el bootstrap que subestima el error.
 :::
 
 ## Un ejemplo resuelto
@@ -150,14 +150,14 @@ $$\sqrt{\n{1}{\tfrac34}\cdot\n{2}{0.0101}}=\n{3}{0.087}$$
 3 arriba | 8.7 puntos de error estándar
 :::
 
-La fórmula por linealización, del capítulo 17, da 0.085. Como cien alumnos sueltos habría dado 0.049.
+La fórmula por linealización, del capítulo 17, da 0.085. Con cien alumnos independientes habría dado 0.049.
 
-:::nota Si tu base ya trae pesos replicados
-No necesitas saber estratos ni UPM. ERCE 2019, por ejemplo, entrega 100 pesos con la variante de Fay. El manual de la base dice la receta y las constantes: cópialas, no las adivines.
+:::nota Bases con pesos replicados
+No necesitas saber estratos ni UPM. ERCE 2019, por ejemplo, entrega 100 pesos con la variante de Fay. El manual de la base indica el método y las constantes: úsalos tal como están.
 :::
 
 ## Problemas
-### Quitar una
+### Promedio sin una UPM
 Quince UPM estiman en promedio 40. La UPM 7 dio 68. ¿Cuánto vale el promedio sin ella?
 :::respuesta 38 0.05
 Correcto: se mueve 28/14 = 2.
@@ -179,7 +179,7 @@ $$\frac{\n{1}{15\cdot40}-\n{2}{68}}{\n{3}{14}}=\frac{532}{14}=38$$
 3 abajo | quedan catorce
 :::
 :::
-### Ocho réplicas
+### Error estándar con ocho réplicas
 Un jackknife con 8 UPM da movimientos cuyos cuadrados suman 0.0032. ¿Cuál es el error estándar?
 :::respuesta 0.0529 0.0005
 Correcto.
@@ -220,20 +220,20 @@ $$\sqrt{\frac{36}{\n{1}{100}\cdot\n{2}{0.25}}}=1.2$$
 2 abajo | los pesos se movieron la mitad; al cuadrado, un cuarto
 :::
 :::
-### ¿Cuál usarías?
-Quieres el error de la mediana del ingreso en una encuesta por manzanas. ¿Qué receta conviene?
+### Método para una mediana
+Quieres el error de la mediana del ingreso en una encuesta por manzanas. ¿Qué método conviene?
 :::opciones
 - Bootstrap de unidades primarias :: Correcto. La mediana salta de un dato a otro, y quitar una sola UPM a la vez no la mueve de manera pareja.
-- Jackknife quitando una UPM :: Es la receta que falla con la mediana, porque no es un estimador suave.
+- Jackknife quitando una UPM :: Es el método que falla con la mediana, porque no es un estimador suave.
 - Bootstrap de personas :: Ignora que los vecinos salieron juntos.
 :::
 :::pista
-¿Cuál de las tres necesita que el resultado cambie de a poquitos?
+¿Cuál de los tres necesita que el resultado cambie poco a poco?
 :::
 :::solución
 La primera. También sirven las medias muestras.
 :::
-### Tres estratos
+### Medias muestras con tres estratos
 Escribe las $2^3$ combinaciones de $\delta_1,\delta_2,\delta_3$ y encuentra cuatro que basten para que todos los productos sumen cero.
 :::pista
 Elige $\delta_3=\delta_1\delta_2$.
@@ -244,7 +244,7 @@ $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$ y $(-1,-1,1)$. $\delta_1\delta_2$ vale $1,-1
 
 ## Cuándo no vale
 - **El jackknife falla con la mediana** y otros percentiles.
-- **Con pocas UPM,** las réplicas tampoco inventan información. Los grados de libertad son los mismos.
+- **Con pocas UPM,** las réplicas no agregan información. Los grados de libertad son los mismos.
 - **Las réplicas deben rehacer todo el proceso.** Si calibraste, cada réplica se vuelve a calibrar. Las bases oficiales suelen traerlo hecho.
 
 :::anota
