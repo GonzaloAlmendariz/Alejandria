@@ -33,8 +33,8 @@ const DATOS: Record<string, (v: Valores, propio: boolean) => Datos> = {
 
 export const alAbrir = (g: Guia): Valores => Object.fromEntries(g.pasos.flatMap(({ calculadora: c }) => (c ? [[c.cual, inicio(c.cual, c.datos)]] : [])));
 const sirve = (cual: string, x: Record<string, string>) => {
-  const { campos, hace } = CUENTAS[cual], v = numeros(cual, x);
-  return campos.every(([k]) => (x[k].trim() ? Number.isFinite(v[k]) : k === "N")) && typeof hace(v, {}) !== "string";
+  const { campos, hace, opcionales } = CUENTAS[cual], v = numeros(cual, x);
+  return campos.every(([k]) => (x[k].trim() ? Number.isFinite(v[k]) : opcionales?.includes(k))) && typeof hace(v, {}) !== "string";
 };
 
 /** En "Tamaño de la muestra", la segunda calculadora sigue a la primera hasta que se escribe en ella otro número de entrevistas. */
