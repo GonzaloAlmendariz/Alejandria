@@ -72,6 +72,9 @@ export function svg(padre: HTMLElement, rotulo: string, clase = "") {
   };
 }
 
+/** Recuerda lo ya calculado para cada combinación de mandos. */
+export const recuerda = <T,>() => { const m = new Map<string, T>(); return (clave: string, f: () => T): T => { if (!m.has(clave)) m.set(clave, f()); return m.get(clave)!; }; };
+
 export const fila = (padre: HTMLElement) => el("div", "fila", "", padre);
 export const dice = (padre: HTMLElement, alto = "") => { const p = el("p", "dice", "", padre); p.setAttribute("aria-live", "polite"); if (alto) p.style.minHeight = alto; return p; };
 

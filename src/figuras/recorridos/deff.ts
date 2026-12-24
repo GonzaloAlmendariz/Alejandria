@@ -1,24 +1,23 @@
-import { fijo, num } from "../../../src/comun/numeros";
-import { C, el, elige, filete, flechita, lin, mando, rec, svg, txt, type Caja } from "../../../src/figuras/kit";
-import { entre, fase, recorrido, suave, turno } from "./recorrido";
+import { fijo, num } from "../../comun/numeros";
+import { C, el, elige, filete, flechita, lin, mando, rec, svg, txt, type Figura } from "../kit";
+import { entre, fase, recorrido, suave, turno } from "../recorrido";
 
 const n = 12;
 const casa = (x: number, y: number, a: number) => `M${x - a} ${y + a}V${y - a * 0.2}L${x} ${y - a * 1.1}L${x + a} ${y - a * 0.2}V${y + a}Z`;
 
-export function deff(c: Caja) {
+export const figura: Figura = (c) => {
   let b = 4, ro = 0.25;
   const de = () => 1 + (b - 1) * ro, ef = () => n / de();
   const R = recorrido(c.raiz, {
-    donde: "Capítulo 6: Efecto de diseño", titulo: "Lo que se repite entre vecinos",
-    entrada: "Doce entrevistas y una tabla de doce por doce. La fórmula del efecto de diseño es lo que mide cada fila.",
+    nombre: "Lo que se repite entre vecinos",
     formula: [String.raw`\parte{deff}{\text{deff}}=\parte{uno}{1}+\parte{vecinos}{(b-1)}\,\parte{vecinos}{\rho}`, String.raw`\parte{ef}{n_{\text{ef}}}=\frac{n}{\parte{ef}{\text{deff}}}`],
     lee: "tú cuentas una vez, y cada vecino tuyo que también respondió repite una parte.",
     pasos: [
       { titulo: "Doce entrevistas", dice: () => `Vienen de ${n / b === 1 ? "una manzana" : `${n / b} manzanas`}, ${b === 1 ? "una en cada una" : `${b} en cada una`}. La tabla cruza cada entrevista con todas: ahí se mira cuánto se parecen dos respuestas.` },
-      { titulo: "Cada una consigo misma", parte: "uno", ms: 1500, dice: () => "La diagonal: una respuesta se parece del todo a sí misma. En un sorteo simple solo cuenta esto, un cuadro lleno por fila." },
-      { titulo: "Y con sus vecinos", parte: "vecinos", ms: 1700, dice: () => (b === 1 ? "Con una entrevista por manzana no hay vecinos en la muestra. No se agrega nada." : `Dos de la misma manzana se parecen en parte. Con ρ = ${num(ro)}, cada cuadro se llena hasta ${num(ro)}. En cada fila hay ${b - 1}. Entre manzanas distintas, nada.`) },
-      { titulo: "Empujas cada fila", parte: "deff", ms: 1900, dice: () => `Un cuadro lleno${b === 1 ? "" : ` más ${b - 1} de ${num(ro)}`}: cada fila mide ${num(de())}. Ese largo es el efecto de diseño: la varianza del promedio es ${num(de())} veces la de un sorteo simple.` },
-      { titulo: "Lo que vale tu muestra", parte: "ef", ms: 1200, dice: () => `${n} entre ${num(de())} es ${fijo(ef(), 1)}. Hiciste ${n} entrevistas y sabes lo mismo que con ${fijo(ef(), 1)} sorteadas de toda la ciudad.` },
+      { titulo: "Parecido consigo misma", parte: "uno", ms: 1500, dice: () => "La diagonal: una respuesta se parece del todo a sí misma. En un sorteo simple solo cuenta esto, un cuadro lleno por fila." },
+      { titulo: "Parecido con sus vecinos", parte: "vecinos", ms: 1700, dice: () => (b === 1 ? "Con una entrevista por manzana no hay vecinos en la muestra. No se agrega nada." : `Dos de la misma manzana se parecen en parte. Con ρ = ${num(ro)}, cada cuadro se llena hasta ${num(ro)}. En cada fila hay ${b - 1}. Entre manzanas distintas, nada.`) },
+      { titulo: "Suma de cada fila", parte: "deff", ms: 1900, dice: () => `Un cuadro lleno${b === 1 ? "" : ` más ${b - 1} de ${num(ro)}`}: cada fila mide ${num(de())}. Ese largo es el efecto de diseño: la varianza del promedio es ${num(de())} veces la de un sorteo simple.` },
+      { titulo: "Muestra efectiva", parte: "ef", ms: 1200, dice: () => `${n} entre ${num(de())} es ${fijo(ef(), 1)}. Hiciste ${n} entrevistas y sabes lo mismo que con ${fijo(ef(), 1)} sorteadas de toda la ciudad.` },
     ],
     dibuja: (t) => pinta(t),
   });
@@ -64,4 +63,4 @@ export function deff(c: Caja) {
   /** Nota sobre la tabla: lleva un fondo liso para que las rayas no crucen las letras. */
   const nota = (x: number, y: number, qx: number, qy: number, l: string[], curva = -0.12) => rec(x - 6, y - 18, Math.max(...l.map((k) => k.length)) * 9 + 10, l.length * 21 + 6, C.escena) + l.map((k, i) => `<text class="mano" x="${x}" y="${y + i * 21}" font-size="17">${k}</text>`).join("") + flechita([x - 8, y + 4], [qx, qy], curva);
   c.dibuja(() => R.refresca());
-}
+};

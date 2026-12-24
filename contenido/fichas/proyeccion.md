@@ -34,6 +34,9 @@ $$\n{1}{\mathbf y}=\n{2}{X\mathbf b}+\n{3}{\mathbf e}$$
 - $\mathbf e=\mathbf y-\hat{\mathbf y}$ | **Lo que falta:** los residuos. Una sola flecha. | $(1,-2,1)$
 - $X'$ | **La transpuesta.** Cada fila de $X'$ es una columna de $X$. |
 
+## Figura recorrido-proyeccion | Proyección de tres hogares
+Con tres hogares, cada recta es un punto de un plano. La mejor recta es el punto más cercano al gasto real.
+
 ## Definición y supuestos
 Las combinaciones de las columnas de $X$ forman un plano, o algo parecido con más dimensiones. Casi nunca $\mathbf y$ está en él.
 

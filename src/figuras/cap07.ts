@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, S2, sortea, suma, tCuantil, tFuera, type Azar } from "../comun/numeros";
 import { MANZANAS, MU, PARADAS } from "./ciudad3d";
-import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, real, rec, svg, txt, type Figura } from "./kit";
+import { apunta, boton, C, circ, dice, el, elige, fila, filete, lin, mando, real, rec, recuerda, svg, txt, type Figura } from "./kit";
 
 const punteado = 'stroke-dasharray="7 6"', borde = `stroke="${C.tinta}" stroke-width="1.5"`;
 
@@ -13,8 +13,9 @@ export const ultimo: Figura = (c) => {
   boton(fila(c.raiz), "Otras sesenta encuestas", () => { sem++; pinta(); }, true);
   const encuesta = (r: Azar) => { const z = sortea(MANZANAS, 8, r).map((m) => sortea(m, 10, r).map((k) => y[k])), a = z.map(media), m = media(a), d = bien ? t7 * Math.sqrt(S2(a) / 8) : 1.96 * Math.sqrt(S2(z.flat()) / 80); return [m - d, m + d] as const; };
   const falla = ([a, b]: readonly [number, number]) => a > MU || b < MU;
+  const largas = recuerda<number>();
   const pinta = () => {
-    const r = azar(sem * 13), v = [...Array(60)].map(() => encuesta(r)), q = azar(5), mil = [...Array(1500)].filter(() => falla(encuesta(q))).length / 15, W = s.ancho(), G = 52, H = 60 * 5 + 40 + G, X = (x: number) => ((x - 6) / 32) * W, k0 = v.findIndex(falla), i0 = v[Math.max(0, k0)], izq = i0[1] < MU, ancha = v[0];
+    const r = azar(sem * 13), v = [...Array(60)].map(() => encuesta(r)), mil = largas(String(bien), () => { const q = azar(5); return [...Array(1500)].filter(() => falla(encuesta(q))).length / 15; }), W = s.ancho(), G = 52, H = 60 * 5 + 40 + G, X = (x: number) => ((x - 6) / 32) * W, k0 = v.findIndex(falla), i0 = v[Math.max(0, k0)], izq = i0[1] < MU, ancha = v[0];
     s.pon(W, H, real([X(MU), G - 6], [X(MU), H - 34], 3) + v.map((i, k) => lin([Math.max(2, X(i[0])), G + 5 + k * 5], [Math.min(W - 2, X(i[1])), G + 5 + k * 5], falla(i) ? C.muestra : C.estimacion, falla(i) ? 4 : 2.4)).join("") + lin([0, H - 30], [W, H - 30]) + [10, 20, 30].map((x) => txt(X(x), H - 8, x, { a: "middle" })).join("")
       + (k0 < 0 ? "" : apunta([izq ? 4 : W - 4, 16], [izq ? Math.max(8, X(i0[0]) - 6) : Math.min(W - 8, X(i0[1]) + 6), G + 5 + k0 * 5], W < 560 ? ["esta falló"] : ["esta encuesta falló: no contiene el valor real"], { a: izq ? "start" : "end", curva: izq ? 0.12 : -0.12 })) + apunta([k0 < 0 || !izq ? 4 : W - 4, 16], [X(k0 < 0 || !izq ? ancha[0] : ancha[1]), G + 1], W < 560 ? ["una encuesta"] : ["cada línea, una encuesta"], { a: k0 < 0 || !izq ? "start" : "end", curva: k0 < 0 || !izq ? 0.05 : -0.05 }));
     nota.textContent = `Cada línea es una encuesta de 8 manzanas y 10 hogares en cada una. En negro, las que no contienen el valor real: ${v.filter(falla).length} de 60. Repetido 1500 veces falla el ${fijo(mil, 0)} %, y debería fallar cerca del 5 %. ${bien ? "Con un número por manzana, el intervalo es más ancho y cubre el 95 % anunciado." : "El cálculo trata a cada hogar como información independiente. Los intervalos resultan demasiado angostos y fallan más de lo anunciado."}`;

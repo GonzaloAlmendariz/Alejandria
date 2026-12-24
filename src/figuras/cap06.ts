@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, S2, sortea, suma, type Azar } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, EE, GASTO, manzana, MANZANAS, MU, PARADAS, TODOS } from "./ciudad3d";
-import { anima, apunta, boton, C, circ, dice, el, elige, fila, FIGURA, filete, lin, mando, montana, pol, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, apunta, boton, C, circ, dice, el, elige, FIGURA, fila, filete, lin, mando, montana, pol, quebrada, real, rec, recuerda, svg, txt, type Figura, type P2 } from "./kit";
 
 const pct = (v: number) => `${Math.round(v * 100)} %`, punteado = 'stroke-dasharray="7 6"';
 /** Correlación intraclase con manzanas iguales de 25. */
@@ -149,16 +149,18 @@ export const cubo: Figura = (c) => {
 /** Un programa repartido por hogares o por manzanas enteras. */
 export const sortearManzanas: Figura = (c) => {
   let que = "manzanas", par: keyof typeof PARADAS = "mezclados", sem = 1;
-  const parte = (l: number[], r: Azar) => sortea(l, l.length / 2, r), F: Record<string, (r: Azar) => number[]> = {
+  const BARRIOS = DISTRITOS.map((d) => [...new Set(d.map(manzana))]), parte = (l: number[], r: Azar) => sortea(l, l.length / 2, r), F: Record<string, (r: Azar) => number[]> = {
     hogares: (r) => parte(TODOS, r), manzanas: (r) => parte([...MANZANAS.keys()], r).flatMap((m) => MANZANAS[m]),
-    dentro: (r) => DISTRITOS.flatMap((d) => { const ms = [...new Set(d.map(manzana))], n = r() < 0.5 ? 4 : 5; return sortea(ms, n, r).flatMap((m) => MANZANAS[m]); }),
+    dentro: (r) => BARRIOS.flatMap((ms) => { const n = r() < 0.5 ? 4 : 5; return sortea(ms, n, r).flatMap((m) => MANZANAS[m]); }),
   };
   elige(c.raiz, [["hogares", "Se sortean hogares"], ["manzanas", "Manzanas enteras"], ["dentro", "Manzanas, distrito por distrito"]], que, (v) => { que = v; pinta(); }, "Qué se sortea");
   elige(c.raiz, [["parecidos", "Vecinos muy parecidos"], ["mezclados", "Algo parecidos"], ["revueltos", "Casi nada"]], par, (v) => { par = v; pinta(); }, "Cuánto se parecen los vecinos");
   const ciudad = ciudad3d(c, "En negro, los hogares que reciben el programa."), s = svg(c.raiz, "Diferencias que salen solo por el sorteo"), nota = dice(c.raiz);
   boton(fila(c.raiz), "Otro sorteo", () => { sem++; pinta(); }, true);
+  // Los 500 sorteos no dependen de cuánto se parecen los vecinos, y "Otro sorteo" no los cambia.
+  const sorteos = recuerda<number[][]>(), nubes = recuerda<number[]>();
   const pinta = () => {
-    const y = PARADAS[par], dif = (z: number[]) => { const on = new Set(z); return media(z.map((k) => y[k])) - media(TODOS.filter((k) => !on.has(k)).map((k) => y[k])); }, r = azar(17), v = [...Array(500)].map(() => dif(F[que](r))), ee = Math.sqrt(media(v.map((x) => x * x)) - media(v) ** 2), z = F[que](azar(sem * 7)), d = dif(z), W = s.ancho(), H = 230, X = (x: number) => W / 2 + (x / 9) * (W / 2);
+    const y = PARADAS[par], todo = suma(y), dif = (z: number[]) => { let s = 0; for (const k of z) s += y[k]; return s / z.length - (todo - s) / (900 - z.length); }, v = nubes(que + par, () => sorteos(que, () => { const r = azar(17); return [...Array(500)].map(() => F[que](r)); }).map(dif)), ee = Math.sqrt(media(v.map((x) => x * x)) - media(v) ** 2), z = F[que](azar(sem * 7)), d = dif(z), W = s.ancho(), H = 230, X = (x: number) => W / 2 + (x / 9) * (W / 2);
     ciudad.pon(z, y);
     s.pon(W, H, `<g transform="translate(0 50)">${montana(v, { w: W, h: H - 50, lo: -9, hi: 9, casillas: Math.round(W / 8), minimo: 45 })}</g>` + lin([0, H - 28], [W, H - 28]) + lin([X(3), 80], [X(3), H - 28], C.tinta, 3, punteado) + (W < 560 ? txt(X(3) + 8, 90, "un efecto de 3", { w: 600 }) : "") + circ(X(d), H - 28, 8, C.muestra, 'stroke="#fff" stroke-width="2"') + [-8, -4, 0, 4, 8].map((x) => txt(X(x), H - 6, num(x), { a: "middle" })).join("")
       + apunta([4, 18], [X(-ee * 0.9), H - 110], W < 560 ? ["puro sorteo,", "sin programa"] : ["diferencias de puro sorteo:", "el programa no hace nada"], { a: "start" }) + (W < 560 ? "" : apunta([W - 4, 18], [X(3) + 3, 112], 2.8 * ee <= 3 ? ["un efecto de 3 soles:", "casi nunca sale por azar"] : ["un efecto de 3 soles:", "el azar solo también llega"], { a: "end", curva: -0.1 })));

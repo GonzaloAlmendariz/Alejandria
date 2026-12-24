@@ -71,7 +71,7 @@ describe.each(fichas.map((f) => [f.id, f] as const))("%s", (_, f) => {
     if (f.completa) { expect(f.figura).toBeTruthy(); expect(f.apuesta).toBeTruthy(); expect(f.secciones.find((s) => s.tipo === "demostracion")!.partes!.length).toBeGreaterThan(1); }
   });
   it("sus figuras, calculadora, términos y ejercicios existen", () => {
-    for (const x of [f.figura, ...f.secciones.map((s) => s.figura)].filter(Boolean)) expect(figuras(f.cap)).toContain(x);
+    for (const x of [f.figura, ...f.secciones.map((s) => s.figura)].filter((v) => v !== undefined && v !== "")) { if (x.startsWith("recorrido-")) expect(fs.existsSync(path.join(raiz, `src/figuras/recorridos/${x.slice(10)}.ts`)), x).toBe(true); else expect(figuras(f.cap)).toContain(x); }
     if (f.calculadora) expect(CUENTAS).toHaveProperty(f.calculadora);
     for (const [, t] of JSON.stringify(f).matchAll(/data-termino=\\"([^"\\]+)/g)) expect(ids.has(t), `término ${t}`).toBe(true);
     for (const l of f.secciones.flatMap((s) => [...(s.lados ?? []), ...(s.partes ?? []).flatMap((p) => p.lados)])) if (l.ficha) expect(ids.has(l.ficha), `usa ${l.ficha}`).toBe(true);

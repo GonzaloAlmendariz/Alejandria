@@ -40,19 +40,19 @@ La medida "salto" sigue marcando 0.345 en "Error estándar" y 0.125 en "La regre
 - Las letras de fórmulas y notas se piden al abrir la app. Si llegaban con la ficha a la vista, la movían.
 - No se agregó ninguna animación. "Reducir movimiento" sigue igual.
 
-## Figuras lentas, sin corregir
-No se tocaron porque sus archivos se están editando en otros hilos. Es el peor tiempo de respuesta a un toque, en el teléfono lento. Para que un mando se sienta pegado al dedo hacen falta unos 16 ms.
+## Figuras lentas, corregidas
+Peor tiempo de respuesta a un toque, en el teléfono lento, medido con `--figuras` el mismo día y en la misma máquina. Los resultados que muestran son los mismos que antes.
 
-| Figura | Tiempo | Causa |
-|:--|:--|:--|
-| `sortear-manzanas` (cap. 6) | 243 ms | repite 500 sorteos aunque solo se pida "Otro sorteo" |
-| `mita` (cap. 14) | 204 ms | por revisar |
-| `no-responde` (cap. 8) | 198 ms | repite 500 encuestas en cada toque |
-| `svd` (cap. 19) | 194 ms | rehace 1568 cuadritos por movimiento; conviene un `canvas` |
-| `buen-estimador` (cap. 20) | 182 ms | 1200 muestras la primera vez; después las recuerda |
-| `ultimo` (cap. 7) | 117 ms | por revisar |
+| Figura | Antes | Después | Cambio |
+|:--|:--|:--|:--|
+| `sortear-manzanas` (cap. 6) | 227 ms | 35 ms | Los 500 sorteos se guardan por diseño |
+| `buen-estimador` (cap. 20) | 176 ms | 97 ms | Las listas no se copian. Es la primera vez, después las recuerda |
+| `mita` (cap. 14) | 174 ms | 42 ms | Los 150 mapas se calculan sin copias y se guardan por posición del mando |
+| `no-responde` (cap. 8) | 138 ms | 53 ms | Los sorteados se guardan por tamaño de muestra |
+| `ultimo` (cap. 7) | 66 ms | 63 ms | Las 1500 encuestas se guardan por método. "Otras sesenta encuestas" ya no las repite |
+| `svd` (cap. 19) | 57 ms | 25 ms | Cada faro es una imagen y no 784 cuadros |
 
-En `sortear-manzanas` y `no-responde` basta guardar los resultados por combinación de mandos, como ya hace `buen-estimador`.
+Una segunda medición varía hasta unos 30 ms.
 
 ## Sin probar
 Safari, un iPhone, un iPad y la Mac de verdad. `content-visibility` ya está en los navegadores principales según [web.dev](https://web.dev/blog/css-content-visibility-baseline). Donde falte, la ficha se acomoda de golpe, como antes.
