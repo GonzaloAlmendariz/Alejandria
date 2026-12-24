@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { porId } from "../catalogo";
+import { useRecuerdo } from "../comun/ritmo";
 import { propios } from "../comun/algebra";
 import { cuantil, fijo, lee, leeLista, media, Phi, S2, Sxy, tCuantil } from "../comun/numeros";
 
@@ -137,7 +138,11 @@ export const CUENTAS: Record<string, Cuenta> = {
     const g = a ** 2 / (a ** 2 + e ** 2);
     return { valor: num(g * y + (1 - g) * m), dice: `La encuesta pesa ${fijo(100 * g, 0)} %. El error baja de ${num(e)} a ${num(Math.sqrt(g) * e)}.` };
   } },
-  did: { campos: [["a", "Con programa, antes", "46"], ["b", "Con programa, después", "58"], ["c", "Sin programa, antes", "50"], ["d", "Sin programa, después", "55"]], hace: ({ a, b, c, d }) => ({ valor: num(b - a - (d - c)), dice: `Es el efecto, si los cambios sin programa habrían sido iguales. Un grupo cambió ${num(b - a)} y el otro, ${num(d - c)}.${c > 0 && a > 0 ? ` Suponiendo el mismo cambio en porcentaje, daría ${num(b - (a * d) / c)}.` : ""}` }) },
+  did: { campos: [["a", "Con programa, antes", "46"], ["b", "Con programa, después", "58"], ["c", "Sin programa, antes", "50"], ["d", "Sin programa, después", "55"], ["ea", "Error estándar, con programa, antes", ""], ["eb", "Error estándar, con programa, después", ""], ["ec", "Error estándar, sin programa, antes", ""], ["ed", "Error estándar, sin programa, después", ""]], opcionales: ["ea", "eb", "ec", "ed"], hace: ({ a, b, c, d, ea, eb, ec, ed }) => {
+    const y = b - a - (d - c), s = Math.hypot(ea, eb, ec, ed);
+    if ([ea, eb, ec, ed].some((e) => e < 0)) return "Los errores no pueden ser negativos.";
+    return { valor: num(y), dice: `Es el efecto, si los cambios sin programa habrían sido iguales. ${Number.isNaN(s) ? "Con los cuatro errores estándar se obtiene su intervalo. Sin ellos no se sabe si el efecto se distingue de cero." : `Con muestras separadas, su intervalo de 95 % va de ${num(y - 1.96 * s)} a ${num(y + 1.96 * s)}.`} Un grupo cambió ${num(b - a)} y el otro, ${num(d - c)}.${c > 0 && a > 0 ? ` Suponiendo el mismo cambio en porcentaje, daría ${num(b - (a * d) / c)}.` : ""}` };
+  } },
   prohibidas: { campos: [["a", "Temprana, primer año", "2"], ["b", "Temprana, segundo año", "6"], ["c", "Tardía, primer año", "2"]], hace: ({ a, b, c }) => ({ valor: num(a + (c - b) / 2), dice: `Es el resultado de la regresión habitual con esos tres efectos. El promedio de los tres es ${num((a + b + c) / 3)}. La comparación permitida da ${num(a)} y la prohibida, ${num(c - (b - a))}.` }) },
   aguanta: { campos: [["e", "Efecto", "5"], ["s", "Error estándar", "1"], ["d", "Mayor salto previo", "2"]], hace: ({ e, s, d }) => {
     if (!(s > 0 && d > 0)) return "El error y el salto deben ser mayores que cero.";
@@ -317,22 +322,22 @@ const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regre
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),
   proporcion: /%|^porcentaje$/i.test(rotulo),
-  conteo: /^(muestra|población|entrevistas|encuestas|respuestas|casos|personas|hogares|participantes|no participantes|unidades|grupos|tamaño del grupo|número de|presupuesto|peso total|total|mujeres|hombres|grupo \d, (sí|no)$)/i.test(rotulo),
+  conteo: /^(muestra|población|entrevistas|encuestas|respuestas|casos|personas|hogares|participantes|no participantes|unidades|grupos|tamaño del grupo|número de|presupuesto|peso total|total|mujeres|hombres|alumnos en total|mínimo por región|grupo \d, (sí|no)$)/i.test(rotulo),
 });
 export const inicio = (cual: string, datos: Record<string, string> = {}): Record<string, string> => Object.fromEntries(CUENTAS[cual].campos.map(([k, , v]) => [k, datos[k] ?? v]));
 /** Los números de los campos. Uno vacío es NaN. */
 export const numeros = (cual: string, x: Record<string, string>): Record<string, number> => Object.fromEntries(CUENTAS[cual].campos.map(([k, r]) => [k, lee(x[k], comoSeLee(r))]));
 
-/** Quien la usa puede llevar los valores, con `x` y `alCambiar`. Si no, los lleva la calculadora. */
-export function Calculadora({ cual, x: dados, alCambiar }: { cual: string; x?: Record<string, string>; alCambiar?: (x: Record<string, string>, campo: string) => void }) {
-  const c = CUENTAS[cual], [propios, pon] = useState(() => inicio(cual)), x = dados ?? propios;
+/** Lo escrito se conserva al volver atrás. `datos` cambia los valores con los que abre. */
+export function Calculadora({ cual, datos }: { cual: string; datos?: Record<string, string> }) {
+  const c = CUENTAS[cual], [x, pon] = useRecuerdo(`calculadora:${cual}`, inicio(cual, datos));
   const v = numeros(cual, x), es = (k: string) => c.listas?.includes(k), listas = Object.fromEntries((c.listas ?? []).map((k) => [k, leeLista(x[k], comoSeLee(c.campos.find(([z]) => z === k)![1]))]));
   const malo = c.campos.find(([k]) => x[k].trim() && (es(k) ? listas[k].some(Number.isNaN) : Number.isNaN(v[k]))), falta = c.campos.find(([k]) => !x[k].trim() && !c.opcionales?.includes(k));
   const r = malo ? (es(malo[0]) ? `En "${malo[1]}" hay un valor que no es un número.` : `"${x[malo[0]]}" no es un número.`) : falta ? `Falta: ${falta[1]}.` : c.hace(v, listas);
   // Con comas, puntos de miles, fracciones o % se dice qué número se usó.
   const dudosos = malo ? [] : c.campos.filter(([k]) => (es(k) ? /\d[,'’]\d|\.\d{3}(?!\d)|[/%]/ : /[,'’/%]|\d \d|^\s*[1-9]\d{0,2}\.\d{3}\s*$/).test(x[k]) || (!es(k) && x[k].trim() && v[k] !== lee(x[k])));
-  return <section className="calc" aria-label="Calculadora"><h3>Calculadora</h3>
-    <div className="campos">{c.campos.map(([k, r]) => <label key={k}>{r}<input value={x[k]} inputMode={es(k) || NEGATIVOS.test(cual) ? "text" : "decimal"} autoComplete="off" placeholder={k === "N" ? "enorme" : ""} onChange={(e) => { const y = { ...x, [k]: e.target.value }; if (alCambiar) alCambiar(y, k); else pon(y); }} /></label>)}</div>
+  return <section className="calc" aria-label={`Calculadora: ${porId.get(cual)?.titulo ?? ""}`}><h3>Calculadora</h3>
+    <div className="campos">{c.campos.map(([k, r]) => <label key={k}>{r}<input value={x[k]} inputMode={es(k) || NEGATIVOS.test(cual) ? "text" : "decimal"} autoComplete="off" placeholder={k === "N" ? "enorme" : ""} onChange={(e) => pon({ ...x, [k]: e.target.value })} /></label>)}</div>
     <div aria-live="polite">{typeof r === "string" ? <p className="aviso" style={{ marginTop: 16 }}>{r}</p> : <><div className={`dato${r.valor.length > 13 ? " larga" : ""}`}>{r.valor}</div><p className="aviso">{r.dice}</p></>}
       {dudosos.length > 0 && <p className="menor" style={{ marginTop: 8 }}>{dudosos.map(([k, r]) => `${r}: se usa ${(es(k) ? listas[k] : [v[k]]).map((n) => String(Number(n.toPrecision(6))).replace("-", "−")).join("; ")}.`).join(" ")}</p>}</div>
   </section>;
