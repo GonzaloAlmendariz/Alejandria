@@ -192,6 +192,18 @@ try {
       if (await p.locator(".significado").count() || !(await p.evaluate((q) => document.activeElement === document.querySelector(q), q))) falla(p.donde, `al cerrar, el teclado no vuelve a ${q}`);
     }
   });
+  // Al girar, el renglón que se lee sigue en su sitio. En una ventana baja solo queda fija la barra de partes.
+  if (!solo) trabajos.push(async (p) => {
+    const v = p.viewportSize(); await p.setViewportSize({ width: 820, height: 1180 });
+    try {
+      await abre(p, "/ficha/icc", "[data-ficha=icc] #s-uso"); await p.evaluate(() => scrollTo({ top: document.body.scrollHeight * 0.5, behavior: "instant" })); await p.waitForTimeout(500);
+      await p.evaluate(() => { globalThis.leo = [...document.querySelectorAll("main p,main li,main h3,main .ec,main .anota-ec")].find((e) => { const r = e.getBoundingClientRect(); return r.height && r.top >= 130; }); globalThis.leoY = globalThis.leo.getBoundingClientRect().top; });
+      for (const [width, height] of [[1000, 1000], [1180, 820], [820, 1180]]) { await p.setViewportSize({ width, height }); await p.waitForTimeout(300); const d = await p.evaluate(() => Math.round(globalThis.leo.getBoundingClientRect().top - globalThis.leoY)); if (Math.abs(d) > 30) falla(p.donde, `al girar a ${width}x${height} el renglón se corrió ${d} px`); }
+      await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(300); await mide(p);
+      const fijo = await p.evaluate(() => { scrollTo({ top: 3000, behavior: "instant" }); return [...document.querySelectorAll(".cab,.nav,.salta")].reduce((a, e) => { const r = e.getBoundingClientRect(); return a + Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); }, 0); });
+      if (fijo > 60) falla(p.donde, `en una ventana de 390 de alto las barras tapan ${fijo} px`);
+    } finally { await p.setViewportSize(v); }
+  });
   // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
   if (!solo) trabajos.push(async (p) => {
     await abre(p, "/indice", "main h1"); await p.waitForSelector("#lista-indice li"); await p.getByRole("button", { name: "Capítulos", exact: true }).click(); await p.waitForTimeout(300); await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(100);

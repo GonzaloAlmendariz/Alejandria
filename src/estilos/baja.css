@@ -1,0 +1,18 @@
+/* Ventanas de menos de 500 px de alto: un teléfono horizontal o una página ampliada. Solo queda fija la barra de partes; la cabecera y el menú están al inicio. */
+@media screen and (max-height:499px){
+html{scroll-padding-top:80px}
+.cab{position:static}
+.salta{top:0}
+[data-ficha] .paso{scroll-margin-top:64px}
+.regreso{bottom:12px}
+.significado.abajo{bottom:0;max-height:60vh}
+}
+@media screen and (max-height:499px) and (max-width:860px){
+.nav{position:static;margin:0 auto;border:0;padding:0}
+.nav a{padding:12px 8px}
+.marca{font-size:0;gap:0}
+.cifras-abajo{bottom:0}
+body{padding-bottom:0}
+}
+@media screen and (max-height:499px) and (max-width:560px){.cab>div{flex-wrap:wrap;height:auto;gap:4px 12px;padding-block:8px}.nav{order:3;width:100%}}
+@media screen and (max-height:499px) and (min-width:1200px){[data-ficha] section .ancho>h2{top:64px}main .banda>.ancho>h2,main .ancho:not(.cuatro)>section>h2{top:24px}}

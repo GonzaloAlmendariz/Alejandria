@@ -111,6 +111,40 @@ export function useBorrador(nombre: string) {
   return [t, (x: string) => { borradores.set(k, x); try { if (x) localStorage.setItem(k, x); else localStorage.removeItem(k); } catch { /* sin almacenamiento: queda mientras la app siga abierta */ } pon(x); }] as const;
 }
 
+/* ---- El renglón que se lee ---- */
+/** Debajo de las barras fijas. */
+const tope = () => (innerHeight < 500 ? 60 : 130);
+const RENGLON = ["p", "li", "h1", "h3", "h4", "dt", "tr", "pre", ".ec", ".anota-ec", ".lienzo"].map((x) => `main ${x}`).join();
+export type Lugar = { e: HTMLElement; y: number };
+/** El primer renglón que empieza a la vista y a qué altura está. Si ninguno empieza ahí, el que la ocupa. */
+export function renglon(): Lugar | null {
+  let cruza: Lugar | null = null;
+  for (const e of document.querySelectorAll<HTMLElement>(RENGLON)) {
+    const r = e.getBoundingClientRect();
+    if (!r.height || r.bottom <= tope() || r.top > innerHeight || e.closest(".al-margen")) continue;
+    if (r.top >= tope()) return { e, y: r.top };
+    cruza ??= { e, y: r.top };
+  }
+  return cruza;
+}
+export function ponRenglon({ e, y }: Lugar) { if (e.isConnected && e.getClientRects().length) scrollBy({ top: e.getBoundingClientRect().top - y, behavior: "instant" }); }
+
+/* Al girar el iPad o cambiar el ancho de la ventana, el renglón que se leía sigue en su sitio. El giro llega en varios avisos: manda el renglón anotado antes del primero. */
+let leido: Lugar | null = null, ancho = innerWidth, espera = 0, puesto = -9;
+const apunta = () => { if (innerWidth === ancho && Math.abs(scrollY - puesto) > 3) { leido = scrollY > innerHeight / 3 ? renglon() : null; puesto = -9; } };
+addEventListener("scroll", () => { clearTimeout(espera); espera = window.setTimeout(apunta, 150); }, { passive: true });
+let cuadro = 0;
+addEventListener("resize", () => {
+  if (innerWidth === ancho || !leido) { ancho = innerWidth; return; }
+  const l = leido, w = innerWidth;
+  acabaPartes(); ponRenglon(l);
+  cancelAnimationFrame(cuadro);
+  // Las fórmulas con notas se acomodan en los dos cuadros que siguen.
+  let n = 3;
+  const otra = () => { ponRenglon(l); if (n--) cuadro = requestAnimationFrame(otra); else if (innerWidth === w) { ancho = w; puesto = scrollY; } };
+  cuadro = requestAnimationFrame(otra);
+});
+
 /* ---- Acomodar por partes ---- */
 const PARTES = "[data-ficha]>section:not(.escena),#s-uso,.paso,.pro>li";
 let acaba: (() => void) | null = null;

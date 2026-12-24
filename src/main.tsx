@@ -28,6 +28,7 @@ import "./estilos/impresion.css";
 import "./estilos/recorrido.css";
 import "./estilos/fluidez.css";
 import "./estilos/consulta.css";
+import "./estilos/baja.css";
 import "./estilos/letra.css";
 import "./estilos/atajos.css";
 import { Component, StrictMode, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
