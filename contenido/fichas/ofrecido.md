@@ -1,7 +1,7 @@
 ---
 en: intention to treat and local average treatment effect
 simbolos: [ITT, LATE, CACE]
-alias: [intención de tratar, efecto local promedio, cumplidores, cumplimiento, no todos participan, take-up, compliers, intention to treat, local average treatment effect]
+alias: [intención de tratar, efecto local promedio, cumplidores, cumplimiento, no todos participan, take-up, compliers, intention to treat, local average treatment effect, compliance]
 preguntas: ["Muchos de los que ganaron el sorteo no usaron el programa, ¿qué hago?", "¿Puedo sacar del análisis a los que no participaron?"]
 respuesta: "Si solo algunos aceptan, el efecto de ofrecer es el de recibir, repartido entre todos los que tuvieron la oferta."
 formula: |

@@ -1,7 +1,7 @@
 ---
 en: staggered adoption, forbidden comparisons, two-way fixed effects bias
 simbolos: [TWFE, "ATT(g,t)"]
-alias: [entrada escalonada, adopción escalonada, staggered, comparaciones prohibidas, forbidden comparisons, goodman bacon, callaway sant'anna, sun abraham, pesos negativos, twfe, implementación por etapas, borusyak]
+alias: [entrada escalonada, adopción escalonada, staggered, comparaciones prohibidas, forbidden comparisons, goodman bacon, callaway sant'anna, sun abraham, pesos negativos, twfe, implementación por etapas, borusyak, cohorte]
 preguntas: ["El programa llegó en años distintos, ¿puedo usar efectos fijos?", "¿Por qué la regresión da cero si todos los efectos son positivos?"]
 respuesta: "Quien ya recibió el programa no sirve para saber qué le habría pasado a quien recién lo recibe. La regresión habitual hace esa comparación de todos modos."
 formula: |

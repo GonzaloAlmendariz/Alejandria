@@ -1,7 +1,7 @@
 ---
 en: variance of a linear combination, covariance matrix
 simbolos: ["a'Σa", Σ]
-alias: [matriz de covarianzas, matriz de varianzas y covarianzas, varianza de una combinación, error estándar de una diferencia, sigma mayúscula, forma cuadrática, vcov, propagación del error]
+alias: [matriz de covarianzas, matriz de varianzas y covarianzas, varianza de una combinación, error estándar de una diferencia, sigma mayúscula, forma cuadrática, vcov, propagación del error, error de una diferencia, error de una resta]
 preguntas: ["¿Cuál es el error estándar de una diferencia?", "¿Qué es la matriz de covarianzas?"]
 respuesta: "Para sumar o restar estimaciones no basta con sus varianzas: hace falta la covarianza. La matriz de covarianzas reúne todos esos valores."
 formula: |

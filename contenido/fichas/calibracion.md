@@ -1,7 +1,7 @@
 ---
 en: calibration, raking, poststratification
 simbolos: ["w", "λ"]
-alias: [calibrar, raking, rake, posestratificación, postestratificación, iterative proportional fitting, ajuste a totales conocidos, estimador de regresión, GREG, poststratification, ajustar al censo, factores de expansión calibrados]
+alias: [calibrar, raking, rake, posestratificación, postestratificación, iterative proportional fitting, ajuste a totales conocidos, estimador de regresión, GREG, poststratification, ajustar al censo, factores de expansión calibrados, weighting, muestra desbalanceada]
 preguntas: ["¿Cómo hago que mi muestra coincida con el censo?", "¿Qué diferencia hay entre raking y posestratificación?", "¿Con qué variables conviene calibrar?"]
 respuesta: "Cambia los pesos lo menos posible hasta que la muestra reproduzca totales que ya conoces, como mujeres, jóvenes o matrícula."
 formula: |

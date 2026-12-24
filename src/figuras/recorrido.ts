@@ -1,5 +1,5 @@
 import katex from "katex";
-import { anima, boton, C, el, fila, filete, pol, type P2 } from "./kit";
+import { anima, boton, C, el, fila, FIGURA, filete, pol, tocable, type P2 } from "./kit";
 
 /** Un recorrido es una figura contada por pasos.
  *  El dibujo es una función del avance `t`: 0 es el estado inicial, 1 el primer paso terminado, y así.
@@ -10,7 +10,8 @@ export type Paso = {
   dice: () => string;
   /** La parte de la fórmula que este paso dibuja: el nombre usado en \parte{nombre}{...}. */
   parte?: string;
-  ms?: number;
+  /** Cuántas cosas pasan, una después de otra. Cada una dura el tiempo FIGURA. */
+  acciones?: number;
 };
 export type Recorrido = { figura: HTMLElement; mandos: HTMLElement; t: () => number; ir: (t: number) => void; corre: (hasta: number) => void; refresca: () => void };
 
@@ -57,6 +58,7 @@ export function recorrido(raiz: HTMLElement, o: { nombre: string; formula: Texto
   const reg = el("div", "avance-regla", "", guia), i = el("input", "", "", reg), marcas = el("div", "avance-marcas", o.pasos.map(() => "<i></i>").join(""), reg);
   i.type = "range"; i.min = "0"; i.max = String(fin); i.step = "0.01"; i.setAttribute("aria-label", `Avance de la figura: ${o.nombre}`);
   i.addEventListener("input", () => { para(); ir(Number(i.value)); });
+  tocable(i);
   // Las flechas del teclado van de paso en paso; arrastrando se ve el movimiento entero.
   i.addEventListener("keydown", (e) => { const d = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 } as Record<string, number>)[e.key]; if (!d) return; e.preventDefault(); para(); ir(Math.min(fin, Math.max(0, d > 0 ? Math.floor(t + 1e-6) + 1 : Math.ceil(t - 1e-6) - 1))); });
 
@@ -80,7 +82,7 @@ export function recorrido(raiz: HTMLElement, o: { nombre: string; formula: Texto
   function ir(x: number) { t = x; pinta(); }
   function corre(hasta: number) {
     para();
-    const de = t, a = Math.min(fin, hasta), ms = Math.min(4200, Math.abs(a - de) * (o.pasos[Math.max(1, a)].ms ?? 1300));
+    const de = t, a = Math.min(fin, hasta), ms = Math.min(4, Math.abs(a - de) * (o.pasos[Math.max(1, a)].acciones ?? 1)) * FIGURA;
     if (a < de) return ir(a);
     para = anima(ms, (u) => ir(u === 1 ? a : de + (a - de) * u));
   }

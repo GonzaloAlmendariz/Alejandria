@@ -1,6 +1,6 @@
 import datos from "./ciudad.json";
 import { azar, media, normal, S2 } from "../comun/numeros";
-import { boton, C, el, fila, type Caja } from "./kit";
+import { boton, C, el, fila, NOMBRE, type Caja } from "./kit";
 
 /* La Ciudad: 900 hogares, 36 manzanas de 25, 4 distritos de 9 manzanas. Los gastos están congelados en ciudad.json. */
 export const N = 900;
@@ -75,7 +75,7 @@ export function ciudad3d(caja: Caja, rotulo: string, padre: HTMLElement = caja.r
   f.classList.add("vistas");
   boton(f, "Girar a la izquierda", () => gira(-0.35, 0)).classList.add("chico");
   boton(f, "Girar a la derecha", () => gira(0.35, 0)).classList.add("chico");
-  VISTAS.forEach(([n, v]) => boton(f, n === "Esquina" ? "Volver al inicio" : n, () => { cam = { ...v }; pide(); }).classList.add("chico"));
+  VISTAS.forEach(([n, v]) => boton(f, n === "Esquina" ? NOMBRE.vista : n, () => { cam = { ...v }; pide(); }).classList.add("chico"));
   caja.alSalir(() => cancelAnimationFrame(pend));
   caja.dibuja(pinta);
   return { pon(s: Iterable<number>, alturas: ArrayLike<number> = alto) { sel = new Set(s); alto = alturas; pide(); }, pinta };

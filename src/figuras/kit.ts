@@ -106,6 +106,40 @@ export function elige<T extends string | number>(padre: HTMLElement, opciones: r
   return { pinta, f };
 }
 
+/** Los mandos y botones que hacen lo mismo se llaman igual en todas las figuras. */
+export const NOMBRE = {
+  icc: (entre = "vecinos") => `Correlación intraclase, entre ${entre}`,
+  porManzana: "Entrevistas por manzana",
+  llegar: "Costo de llegar a una manzana",
+  otraMuestra: "Otra muestra",
+  vista: "Vista inicial",
+  reinicia: "Reiniciar la figura",
+};
+
+/** Con el dedo, un mando responde en toda su línea: un toque lo lleva a ese punto y un gesto de lado lo arrastra.
+ *  Un gesto hacia arriba o abajo desplaza la página y deja el valor como estaba. Con ratón y teclado manda el navegador. */
+export function tocable(i: HTMLInputElement) {
+  if (!matchMedia("(any-pointer: coarse)").matches) return;
+  const caja = el("div", "toque"), capa = el("i", "", "", caja), RADIO = 14;
+  i.before(caja); caja.prepend(i);
+  let g: { x: number; y: number; d: number; arrastra: boolean } | null = null;
+  const centro = () => { const r = i.getBoundingClientRect(), lo = Number(i.min); return r.left + RADIO + ((Number(i.value) - lo) / (Number(i.max) - lo || 1)) * (r.width - 2 * RADIO); };
+  const lleva = (x: number) => {
+    const r = i.getBoundingClientRect(), lo = Number(i.min), u = Math.min(1, Math.max(0, (x - r.left - RADIO) / (r.width - 2 * RADIO))), antes = i.value;
+    i.value = String(lo + u * (Number(i.max) - lo)); // el navegador lo ajusta al paso
+    if (i.value !== antes) i.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  capa.addEventListener("pointerdown", (e) => { const d = centro() - e.clientX; g = { x: e.clientX, y: e.clientY, d: Math.abs(d) < 24 ? d : 0, arrastra: false }; });
+  capa.addEventListener("pointermove", (e) => {
+    if (!g) return;
+    const dx = Math.abs(e.clientX - g.x);
+    if (!g.arrastra && dx > 5 && dx > Math.abs(e.clientY - g.y)) { g.arrastra = true; capa.setPointerCapture(e.pointerId); }
+    if (g.arrastra) lleva(e.clientX + g.d);
+  });
+  capa.addEventListener("pointerup", (e) => { if (g && !g.arrastra && !g.d && Math.abs(e.clientY - g.y) < 8) lleva(e.clientX); g = null; });
+  capa.addEventListener("pointercancel", () => { g = null; });
+}
+
 let serie = 0;
 export function mando(padre: HTMLElement, o: { rotulo: string; min: number; max: number; paso: number; valor: number; formato?: (v: number) => string; alMover: (v: number) => void }) {
   const d = el("div", "regla", "", padre), id = `m-${++serie}`;
@@ -114,8 +148,26 @@ export function mando(padre: HTMLElement, o: { rotulo: string; min: number; max:
   i.min = String(o.min); i.max = String(o.max); i.step = String(o.paso); i.value = String(o.valor);
   const f = o.formato ?? String, pinta = (v: number) => { s.textContent = f(v); i.setAttribute("aria-valuetext", f(v)); };
   pinta(o.valor);
-  i.addEventListener("input", () => { pinta(Number(i.value)); o.alMover(Number(i.value)); });
-  return { pon(v: number) { i.value = String(v); pinta(v); }, rotulo(t: string) { n.innerHTML = t; }, limite(max: number) { i.max = String(max); }, caja: d };
+  i.addEventListener("input", () => {
+    const y = i.getBoundingClientRect().top;
+    pinta(Number(i.value)); o.alMover(Number(i.value));
+    // Si el dibujo de arriba cambió de alto, la página se corre lo mismo y el mando no se mueve del dedo.
+    const d = i.getBoundingClientRect().top - y;
+    if (Math.abs(d) > 0.5 && y > 0 && y < innerHeight) scrollBy({ top: d, behavior: "instant" });
+  });
+  tocable(i);
+  return { pon(v: number) { i.value = String(v); pinta(v); }, valor: () => Number(i.value), lleva(v: number) { i.value = String(v); i.dispatchEvent(new Event("input", { bubbles: true })); }, rotulo(t: string) { n.innerHTML = t; }, limite(max: number) { i.max = String(max); }, caja: d };
+}
+
+export type Mando = ReturnType<typeof mando>;
+/** Casos con nombre: cada botón lleva los mandos a unos valores que conviene mirar. Van sobre los mandos. */
+export function casos(ms: Mando[], lista: [string, number[]][]) {
+  const f = el("div", "fila"), igual = (v: number[]) => ms.every((m, i) => Math.abs(m.valor() - v[i]) < 1e-9), primero = ms[0].caja;
+  f.setAttribute("role", "group"); f.setAttribute("aria-label", "Casos");
+  (primero.closest(".mandos") ?? primero).before(f);
+  const bs = lista.map(([t, v]) => [boton(f, t, () => ms.forEach((m, i) => m.lleva(v[i]))), v] as const), marca = () => bs.forEach(([b, v]) => b.setAttribute("aria-pressed", String(igual(v))));
+  ms.forEach((m) => m.caja.addEventListener("input", marca));
+  marca();
 }
 
 const alCambiar = curva(...CAMBIA);
@@ -155,12 +207,18 @@ export function arrastra(s: SVGSVGElement, mueve: (asa: number, p: P2) => void, 
   });
 }
 
-/** Montaña de resultados: cuenta valores por casillero y los dibuja como barras o puntos. */
-export function montana(v: number[], o: { w: number; h: number; lo: number; hi: number; casillas: number; color?: string; puntos?: boolean; pie?: number; cae?: boolean; minimo?: number }) {
+type Montana = { w: number; h: number; lo: number; hi: number; casillas: number; color?: string; puntos?: boolean; pie?: number; cae?: boolean; minimo?: number };
+/** Dónde va cada punto de una montaña de puntos, y su radio. */
+export function sitios(v: number[], o: Montana) {
   const pie = o.pie ?? 28, G: number[] = [], bw = o.w / o.casillas, orden: P2[] = [];
   let mx = o.minimo ?? 8;
   for (const x of v) { const b = Math.floor(((Math.min(o.hi - 1e-9, Math.max(o.lo, x)) - o.lo) / (o.hi - o.lo)) * o.casillas); G[b] = (G[b] ?? 0) + 1; mx = Math.max(mx, G[b]); orden.push([b, G[b]]); }
-  const u = (o.h - pie - 26) / mx, color = o.color ?? C.estimacion;
-  if (o.puntos) { const a = Math.min(bw, u); return orden.map(([b, n], i) => circ((b + 0.5) * bw, o.h - pie - a * (n - 0.5), Math.max(1.5, Math.min(bw, Math.max(a, 5)) * 0.44), color, o.cae && i === orden.length - 1 ? 'class="cae"' : "")).join(""); }
+  const u = (o.h - pie - 26) / mx, a = Math.min(bw, u);
+  return { G, bw, u, pie, r: Math.max(1.5, Math.min(bw, Math.max(a, 5)) * 0.44), p: orden.map(([b, n]): P2 => [(b + 0.5) * bw, o.h - pie - a * (n - 0.5)]) };
+}
+/** Montaña de resultados: cuenta valores por casillero y los dibuja como barras o puntos. */
+export function montana(v: number[], o: Montana) {
+  const { G, bw, u, pie, r, p } = sitios(v, o), color = o.color ?? C.estimacion;
+  if (o.puntos) return p.map(([x, y], i) => circ(x, y, r, color, o.cae && i === p.length - 1 ? 'class="cae"' : "")).join("");
   return G.map((n, b) => rec(b * bw + 0.6, o.h - pie - n * u, bw - 1.2, n * u, color)).join("");
 }

@@ -33,7 +33,7 @@ $$V(\hat\pi)=\n{1}{4}\cdot\n{2}{\frac{p(1-p)}n}$$
 2 abajo | la varianza de cualquier porcentaje
 :::
 
-**Proteger la respuesta exige más encuestas.**
+**Proteger la respuesta exige más entrevistas.**
 
 **La lista.** A la mitad de la gente, elegida por sorteo, le muestras cuatro frases inofensivas. A la otra mitad, las mismas cuatro y la delicada. Cada quien dice **cuántas** se aplican a su caso, y no cuáles. La diferencia entre los dos promedios estima la parte a la que se aplica la delicada. Es una [[sorteo|diferencia de promedios]] de un experimento, con su mismo error estándar.
 
@@ -49,7 +49,7 @@ $$\hat\pi=2(\n{1}{0.34}-\n{2}{0.25})=\n{3}{0.18}$$
 3 arriba | 18 de cada 100, sin saber quiénes
 :::
 
-El error estándar es $2\sqrt{0.34\cdot0.66/1000}=0.030$. Si hubieran contestado la verdad a una pregunta directa, sería 0.012. Para igualarlo harían falta unas seis veces más encuestas.
+El error estándar es $2\sqrt{0.34\cdot0.66/1000}=0.030$. Si hubieran contestado la verdad a una pregunta directa, sería 0.012. Para igualarlo harían falta unas seis veces más entrevistas.
 
 ## Problemas
 ### Respuesta con un dado

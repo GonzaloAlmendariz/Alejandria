@@ -1,7 +1,7 @@
 ---
 en: law of large numbers and central limit theorem
 simbolos: [LGN, TLC, CLT, LLN]
-alias: [ley de los grandes números, teorema del límite central, teorema central del límite, normal, campana, distribución normal, gauss, chebyshev, tchebycheff, central limit theorem]
+alias: [ley de los grandes números, teorema del límite central, teorema central del límite, normal, campana, distribución normal, gauss, chebyshev, tchebycheff, central limit theorem, puntaje z]
 preguntas: ["¿Por qué aparece siempre la campana?", "¿Mis datos tienen que ser normales?", "¿Con 30 casos ya alcanza?"]
 respuesta: "Con más casos, el promedio se acerca al valor real, y sus errores toman forma de campana aunque los datos no la tengan."
 formula: |

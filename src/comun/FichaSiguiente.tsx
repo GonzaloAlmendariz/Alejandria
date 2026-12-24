@@ -19,3 +19,6 @@ export function FichaSiguiente({ desde, prefiere, envuelve = (x) => x }: { desde
     <div role="status">{quitada && <Recuadro botones={<Boton onClick={() => { anota({ tipo: "ajuste", clave: `conocida:${quitada}`, valor: "" }); ponQuitada(""); }}>Deshacer</Boton>}><p>{porId.get(quitada)!.titulo} deja de sugerirse. El Repaso la preguntará en {PLAZO_CONOCIDA} días.</p></Recuadro>}</div>
   </div>);
 }
+
+/** Al terminar los problemas de una ficha o el estudio. No va en una ficha sin respuestas, para no estorbar a quien consulta. */
+export const SeccionSiguiente = ({ id }: { id: string }) => <FichaSiguiente desde={id} envuelve={(x) => <section className="banda" id="s-siguiente"><div className="ancho"><h2>Ficha siguiente</h2>{x}</div></section>} />;

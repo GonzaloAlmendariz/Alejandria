@@ -1,7 +1,7 @@
 ---
 en: two-stage sampling and probability proportional to size
 simbolos: [PPS, PPT]
-alias: [bietápico, dos etapas, muestreo bietápico, probabilidad proporcional al tamaño, PPT, PPS, proporcional al tamaño, two-stage sampling, multietápico, muestra autoponderada, self-weighting, medida de tamaño, unidad secundaria de muestreo, USM, SSU]
+alias: [bietápico, dos etapas, muestreo bietápico, probabilidad proporcional al tamaño, PPT, PPS, proporcional al tamaño, two-stage sampling, multietápico, muestra autoponderada, self-weighting, medida de tamaño, unidad secundaria de muestreo, USM, SSU, selección dentro del hogar]
 preguntas: ["Sorteé aulas según su tamaño, ¿tengo que ponderar?", "¿Cómo sorteo colegios y luego alumnos?", "¿Qué es una muestra autoponderada?"]
 respuesta: "Sorteas grupos dándole más opciones al más grande, y en cada uno eliges el mismo número de personas. Las dos cosas se cancelan y todos pesan igual."
 formula: |

@@ -47,6 +47,11 @@ Cuando una fórmula sale de un dibujo, el dibujo va primero. Aquí, la varianza:
 ## Figuras que se mueven
 Van sobre amarillo, y son lo único grande que va sobre amarillo. Llevan dos o tres flechas que digan qué mirar, y una frase debajo que cambia con los controles. La flecha señala la forma, nunca pasa por encima de un número.
 
+- **Dos o tres casos con nombre** cuando la figura tiene mandos. Llevan los mandos a los valores que conviene mirar.
+- **"Reiniciar la figura"** está en todas las que se pueden cambiar, y siempre es el último botón.
+- **El mismo mando lleva el mismo nombre** en todas las figuras.
+- **Todo lo que la frase nombra se ve.** Si dos líneas coinciden, la frase lo dice.
+
 ## Movimiento
 Lo que hace lo mismo se mueve igual en toda la app. Hay cuatro tiempos, y ninguna figura elige el suyo.
 

@@ -1,7 +1,7 @@
 ---
 en: design weight and weighted mean
 simbolos: [w, "1/π"]
-alias: [peso de diseño, media ponderada, ponderar, factor de elevación, sobremuestra, sobremuestreo, ponderación, weighted mean, design weight, base weight, factor de expansión básico]
+alias: [peso de diseño, media ponderada, ponderar, factor de elevación, sobremuestra, sobremuestreo, ponderación, weighted mean, design weight, base weight, factor de expansión básico, weighting, peso]
 preguntas: ["Hice más encuestas en una región, ¿cómo junto todo?", "¿Los pesos tienen que sumar la población?", "¿Cómo calculo el factor de expansión?"]
 respuesta: "Es el inverso de la probabilidad de salir. Multiplicar por él devuelve a cada grupo el tamaño que tiene en la población."
 formula: |
