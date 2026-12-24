@@ -3,6 +3,7 @@ orden: 3
 titulo: Una medida de variación
 capitulo: 1
 fichas: [varianzas]
+antes: varianzas
 linea: "Cuatro pueblos con el mismo promedio y distinto error de muestreo. Hay que ordenarlos sin tomar muestras."
 apuesta:
   p: "Con una muestra de dos casas, ¿en qué pueblo será mayor el error, por lo general?"

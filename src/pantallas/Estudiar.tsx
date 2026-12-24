@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { anota, useAvance } from "../avance/almacen";
 import { apuestaGuardada, claveDeApuesta, claveDelPaso, escribePaso, pasoGuardado } from "../avance/estudio";
+import { DinamicaAntes } from "../comun/DinamicaAntes";
 import { SeccionSiguiente } from "../comun/FichaSiguiente";
 import { Boton, Html } from "../comun/piezas";
 import { useFoco, useRecuerdo } from "../comun/ritmo";
@@ -42,6 +43,7 @@ export function Estudiar({ f, modos, migas }: { f: F; modos: React.ReactNode; mi
       <h2 className="paso-actual" ref={foco}><span>Paso {i + 1} de {pasos.length}:</span> {p.t}</h2><div className="pasos-estudio" aria-hidden="true">{pasos.map((x, k) => <i key={x.k} className={k <= i ? "hecho" : ""} />)}</div>
       {suyo < 0 && quedo && <div className="retoma"><p className="menor">{Date.now() - quedo.t > SEMANAS ? `Última visita: ${new Date(quedo.t).toLocaleDateString("es-PE", { day: "numeric", month: "long", timeZone: "America/Lima" })}.` : "Retomada donde quedó."}</p><Boton className="chico" onClick={() => { ponVoto(-1); pasa(0); }}>Empezar de nuevo</Boton></div>}
       <div className="entra" key={p.k}>
+        {i === 0 && <DinamicaAntes ficha={f.id} />}
         {p.k === "apuesta" && <><Html html={f.apuesta!.p} clase="entrada" /><div className="opciones">{orden.map((k) => <button key={k} type="button" className={`b dos ${voto >= 0 && k === 0 ? "buena" : ""}`} disabled={voto >= 0} aria-pressed={voto === k} onClick={() => { ponVoto(k); anota({ tipo: "ajuste", clave: claveDeApuesta(f.id), valor: String(k) }); }}><span className="o" dangerouslySetInnerHTML={{ __html: f.apuesta!.o[k] }} />{voto >= 0 && (k === 0 || k === voto) && <Marca bien={k === 0} />}</button>)}</div><div aria-live="polite">{voto >= 0 && <div className="dicho" style={{ maxWidth: 592 }}><b>{voto === 0 ? "Correcto" : "Incorrecto"}</b><Html html={f.apuesta!.x} clase="aviso" /></div>}</div></>}
         {p.k === "explicacion" && <><p className="leer" style={{ marginBottom: 16 }}>Escribe la explicación sin mirar la ficha, como para alguien del trabajo que no conoce el tema.</p>{modelo ? <Explicacion ficha={f.id} m={modelo} /> : <Notas ficha={f.id} clase="explicacion" />}</>}
         {p.k === "cierre" && <Cierre f={f} voto={voto} alProblema={(n) => { ponProblema(n); pasa(pasos.findIndex((x) => x.k === "problemas")); }} />}

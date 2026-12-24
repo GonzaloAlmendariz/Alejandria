@@ -10,7 +10,7 @@ import { useRecuerdo } from "../comun/ritmo";
 import { monta } from "../figuras";
 import { el } from "../figuras/kit";
 import { Historial } from "../laboratorio/Historial";
-import { apuestas, cerca, claveGemelo, compara, explica, frenteAlTercero, porRevisar, SEGURIDAD, seCalifica, sinResultado } from "../laboratorio/apuestas";
+import { apuestas, cerca, claveGemelo, compara, explica, porRevisar, SEGURIDAD, SIN_CALIFICAR, seCalifica, sinResultado } from "../laboratorio/apuestas";
 import type { Dinamica } from "../tipos";
 import { UnProblema } from "./Problemas";
 
@@ -29,14 +29,14 @@ const resultado = (x: number) => num(x, Math.abs(x) < 5 ? 2 : 1);
 const valor = (d: Dinamica, x: number) => (d.apuesta.o ? d.apuesta.o[x] : `${num(x, 2)} ${d.apuesta.unidad}`);
 
 export function Laboratorio() {
-  const { eventos } = useAvance(), hechas = apuestas(eventos), ref = useRef<HTMLDivElement>(null), revisar = porRevisar(hechas);
+  const { eventos } = useAvance(), hechas = apuestas(eventos), ref = useRef<HTMLDivElement>(null), revisar = porRevisar(hechas, (id) => !!dinamicas.find((d) => d.id === id)?.segunda.length);
   const gemelos = new Set(eventos.flatMap((e) => (e.tipo === "respuesta" && e.bien ? [e.ejercicio] : [])));
   useEffect(() => { let quita = () => {}, fuera = false; void piezas().then((m) => { if (!fuera) quita = monta(ref.current!, m.laCiudad); }); return () => { fuera = true; quita(); }; }, []);
   return <>
     <div className="banda"><div className="ancho"><h1>Laboratorio</h1><p className="entrada" style={{ marginTop: 16 }}>En cada dinámica apuestas un resultado y después lo comparas con el de una simulación.</p>
-      <ol className="lista">{dinamicas.map((d) => { const u = hechas.filter((e) => e.dinamica === d.id).at(-1), queda = sinResultado(d.id, eventos); return <li key={d.id}><a className="item" href={`#/laboratorio/${d.id}`}><b>{d.titulo}</b><span className="r">{d.linea}</span><span className="menor">{queda ? `Apuesta ${d.apuesta.o ? "registrada" : num(queda.apuesta, 2)}, sin resultado todavía` : u ? <>{d.apuesta.o ? (u.cerca ? "Acierto" : "Sin acierto") : <>Apuesta {num(u.apuesta, 2)}<br />{seCalifica(d.id) ? "Resultado" : "Tercer estudio"} {resultado(u.real)}</>}{!gemelos.has(claveGemelo(d.id)) && <><br />Gemelo pendiente</>}</> : `Capítulo ${d.capitulo}`}</span></a></li>; })}</ol>
+      <ol className="lista">{dinamicas.map((d) => { const u = hechas.filter((e) => e.dinamica === d.id).at(-1), queda = sinResultado(d.id, eventos); return <li key={d.id}><a className="item" href={`#/laboratorio/${d.id}`}><b>{d.titulo}</b><span className="r">{d.linea}</span><span className="menor">{queda ? `Apuesta ${d.apuesta.o ? "registrada" : num(queda.apuesta, 2)}, sin resultado todavía` : u ? <>{d.apuesta.o ? (u.cerca ? "Acierto" : "Sin acierto") : <>Apuesta {num(u.apuesta, 2)}<br />{SIN_CALIFICAR[d.id]?.con ?? "Resultado"} {resultado(u.real)}</>}{!gemelos.has(claveGemelo(d.id)) && <><br />Gemelo pendiente</>}</> : `Capítulo ${d.capitulo}`}</span></a></li>; })}</ol>
       <Historial hechas={hechas} />
-      {revisar.length > 0 && <section className="separada"><h2>Seguras y lejos del resultado</h2><p className="leer">Apuestas marcadas con mucha seguridad que quedaron lejos. Salen de aquí cuando otra, con otros datos, queda cerca.</p>
+      {revisar.length > 0 && <section className="separada"><h2>Seguras y lejos del resultado</h2><p className="leer">Apuestas marcadas con mucha seguridad que quedaron lejos. Salen de aquí cuando otra queda cerca, con otros datos si la dinámica los tiene.</p>
         <ul className="lista">{revisar.map((u) => { const d = dinamicas.find((x) => x.id === u.dinamica); return d && <li key={u.id}><a className="item" href={`#/laboratorio/${d.id}`} onClick={() => { if (hechas.find((e) => e.dinamica === d.id) === u) otroCaso = d.id; }}><b>{d.titulo}</b><span className="r">{d.apuesta.o ? `Apuesta: ${d.apuesta.o[u.apuesta].split(":")[0]}. Resultado: ${d.apuesta.o[u.real].split(":")[0]}.` : `Apuesta: ${num(u.apuesta, 2)}. Resultado: ${resultado(u.real)}.`}</span><span className="menor">Otra apuesta</span></a></li>; })}</ul></section>}
     </div></div>
     <section className="escena"><div className="banda"><div className="ancho"><h2>La Ciudad</h2><p className="leer">Población inventada que usan casi todas las dinámicas. Ningún dato sale de una encuesta real.</p><div className="figura" data-figura="la-ciudad" ref={ref} /></div></div></section>
@@ -58,7 +58,7 @@ export function UnaDinamica({ id }: { id: string }) {
 function Mesa({ d, vuelta, segunda, otra }: { d: Dinamica; vuelta: number; segunda: Segunda | null; otra: (s: Segunda | null) => void }) {
   const { eventos } = useAvance(), [queda] = useState(() => sinResultado(d.id, eventos)); // se apostó y se salió: sigue donde estaba
   const ref = useRef<HTMLDivElement>(null), juego = useRef<{ alApostar(v: number): void; previo?(v: number): void; vista?(): unknown[] } | null>(null), mandos = useRef<HTMLFieldSetElement | null>(null), apostado = useRef<Fase>(queda);
-  const [listo, ponListo] = useState(true), [fase, ponFase] = useRecuerdo<Fase>(`fase-${vuelta}`, queda), [real, ponReal] = useRecuerdo<number | null>(`real-${vuelta}`, null), [t, ponT] = useState(""), [op, ponOp] = useState(-1), [falta, ponFalta] = useState("");
+  const [porElegir, ponPorElegir] = useState(""), [fase, ponFase] = useRecuerdo<Fase>(`fase-${vuelta}`, queda), [real, ponReal] = useRecuerdo<number | null>(`real-${vuelta}`, null), [t, ponT] = useState(""), [op, ponOp] = useState(-1), [falta, ponFalta] = useState("");
   const [frase, ponFrase] = useRecuerdo(`frase-${vuelta}`, ""), [leyo, ponLeyo] = useRecuerdo(`leyo-${vuelta}`, false), [gemelo, ponGemelo] = useRecuerdo(`gemelo-${vuelta}`, false);
   const [decidio, ponDecidio] = useRecuerdo(`decision-${vuelta}`, ""), [tras, ponTras] = useState<HTMLElement | null>(null); // tras: donde se lee el resultado, junto a la figura
   const [vista, ponVista] = useRecuerdo<{ semilla: number; mandos: ReturnType<typeof leeMandos> } | null>(`mesa-${vuelta}`, null), [volvio] = useState(real !== null ? fase : null); // ya vio el resultado, fue a una ficha y volvió
@@ -75,7 +75,7 @@ function Mesa({ d, vuelta, segunda, otra }: { d: Dinamica; vuelta: number; segun
         mandos.current = f;
         const t = el("div", "tras");
         ponTras(t);
-        juego.current = m.JUEGOS[d.id]({ ...caja, semilla, mandos: f, listo: ponListo, previa: segunda?.previa ?? [], propone: (v) => ponT(num(v, 1)), revela: ({ real: r, decision = "" }) => {
+        juego.current = m.JUEGOS[d.id]({ ...caja, semilla, mandos: f, listo: ponPorElegir, previa: segunda?.previa ?? [], propone: (v) => ponT(num(v, 1)), revela: ({ real: r, decision = "" }) => {
           const a = apostado.current;
           if (!a) return;
           apostado.current = null; // solo cuenta la primera vez
@@ -109,14 +109,14 @@ function Mesa({ d, vuelta, segunda, otra }: { d: Dinamica; vuelta: number; segun
   };
   /** El primer caso que cambia algo de lo que se decidió en este. */
   const otroMas = segunda || real === null ? undefined : d.segunda.find((s) => s.mandos.some((x, i) => x !== null && x !== vista?.mandos[i]));
-  const multa = !seCalifica(d.id), bien = fase && real !== null && (o ? fase.apuesta === real : d.id === "sube-baja" ? Math.abs(fase.apuesta - real) <= 1 : cerca(fase.apuesta, real, deCien(d)));
+  const sinCalificar = SIN_CALIFICAR[d.id], bien = fase && real !== null && (o ? fase.apuesta === real : d.id === "sube-baja" ? Math.abs(fase.apuesta - real) <= 1 : cerca(fase.apuesta, real, deCien(d)));
   const mensaje = fase && real !== null ? explica(d.apuesta.rangos, fase.apuesta, decidio, !!bien) : undefined;
   return <article data-dinamica={d.id}>
     <div className="banda" style={{ paddingBottom: 40 }}><div className="ancho"><p className="migas"><a href="#/laboratorio">Laboratorio</a><a href={`#/capitulo/${d.capitulo}`}>Capítulo {d.capitulo}: {CAPITULOS[d.capitulo - 1].titulo}</a></p><h1>{d.titulo}</h1><div className="intro" style={{ marginTop: 20 }}><Html html={d.html} /></div></div></div>
     <section className="escena" id="mesa"><div className="banda"><div className="ancho">
       <div className={`figura${fase ? " jugada" : ""}`} ref={ref} />
       {tras && createPortal(<div aria-live="polite">{fase && real !== null && <>
-        <p><b>{multa ? `Apuesta: ${valor(d, fase.apuesta)}. Tercer estudio: 1.2 puntos.` : d.id === "sube-baja" ? `Apuesta: ${num(fase.apuesta)}. Aciertos: ${real}.` : o ? `Apuesta: ${o[fase.apuesta].split(":")[0]}. Resultado: ${o[real].split(":")[0]}.` : `Apuesta: ${num(fase.apuesta, 2)}. Resultado: ${resultado(real)}.`}</b> {multa ? frenteAlTercero(fase.apuesta) : o || d.id === "sube-baja" ? "" : compara(fase.apuesta, real, deCien(d))} {!multa && !bien && fase.seguridad === "seguro" ? "La marcaste con mucha seguridad: conviene leer la explicación con detalle." : ""}</p>
+        <p><b>{sinCalificar ? `Apuesta: ${valor(d, fase.apuesta)}. ${sinCalificar.con}: ${valor(d, real)}.` : d.id === "sube-baja" ? `Apuesta: ${num(fase.apuesta)}. Aciertos: ${real}.` : o ? `Apuesta: ${o[fase.apuesta].split(":")[0]}. Resultado: ${o[real].split(":")[0]}.` : `Apuesta: ${num(fase.apuesta, 2)}. Resultado: ${resultado(real)}.`}</b> {sinCalificar ? sinCalificar.dice(fase.apuesta) : o || d.id === "sube-baja" ? "" : compara(fase.apuesta, real, deCien(d))} {!sinCalificar && !bien && fase.seguridad === "seguro" ? "La marcaste con mucha seguridad: conviene leer la explicación con detalle." : ""}</p>
         {segunda?.dice && <p>{segunda.dice}</p>}
         {mensaje && <Html html={mensaje} como="p" />}
         <div className="fila"><Boton principal onClick={() => document.getElementById("despues")?.scrollIntoView({ behavior: quieto() ? "auto" : "smooth" })}>{leyo ? "Ver la explicación" : "Ir a la explicación"}</Boton></div></>}</div>, tras)}
@@ -126,8 +126,8 @@ function Mesa({ d, vuelta, segunda, otra }: { d: Dinamica; vuelta: number; segun
         {o ? <div className="fila" style={{ marginTop: 16 }}>{orden.map((i) => <Boton key={i} aria-pressed={op === i} onClick={() => ponOp(i)}>{o[i]}</Boton>)}</div>
           : <label className="cifra"><span className="rotulo">Apuesta</span><input value={t} inputMode="text" autoComplete="off" onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); document.querySelector<HTMLElement>("[data-seguridad]")?.focus(); } }} onChange={(e) => { ponT(e.target.value); juego.current?.previo?.(leeApuesta(e.target.value)); }} /><span className="rotulo">{unidad}</span></label>}
         <p className="rotulo" style={{ margin: "20px 0 8px" }}>¿Con cuánta seguridad? La apuesta se registra al elegir.</p>
-        <div className="fila">{SEGURIDAD.map(([k, x]) => <Boton key={k} data-seguridad={k} disabled={!listo} onClick={() => apuesta(k)}>{x}</Boton>)}</div>
-        {(falta || !listo) && <p className="rotulo" style={{ marginTop: 12 }}>{listo ? falta : "El diseño supera el presupuesto. Cambia el número de manzanas o de hogares."}</p>}</>}
+        <div className="fila">{SEGURIDAD.map(([k, x]) => <Boton key={k} data-seguridad={k} disabled={!!porElegir} onClick={() => apuesta(k)}>{x}</Boton>)}</div>
+        {(porElegir || falta) && <p className="rotulo" style={{ marginTop: 12 }}>{porElegir || falta}</p>}</>}
       </div>
     </div></div></section>
     {fase && real !== null && <div className="banda" id="despues"><div className="ancho">

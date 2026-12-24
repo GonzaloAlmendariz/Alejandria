@@ -3,6 +3,7 @@ orden: 8
 titulo: Diseño con presupuesto fijo
 capitulo: 6
 fichas: [cuantos-manzana, deff]
+antes: cuantos-manzana
 linea: "Con 2400 soles hay que decidir cuántas manzanas visitar y cuántos hogares entrevistar en cada una."
 apuesta:
   p: "¿A cuántos soles del valor real quedará el promedio, por lo general?"
@@ -21,7 +22,7 @@ Elige cuántas manzanas y cuántos hogares en cada una. También puedes repartir
 ## Después
 Con más entrevistas el error puede ser mayor. Con vecinos algo parecidos, 6 manzanas de 22 hogares son 132 entrevistas y un error de 1.91 soles. Con 20 manzanas de 4 son 80 entrevistas y 1.09. El presupuesto es el mismo.
 
-Mientras más se parecen los vecinos, más conviene visitar muchas manzanas. Si no se parecen, conviene hacer más entrevistas en cada una y ahorrar viajes. El cálculo está en [[cuantos-manzana|entrevistas por manzana]].
+Mientras más se parecen los vecinos, más conviene visitar muchas manzanas. Si no se parecen, conviene hacer más entrevistas en cada una y ahorrar viajes. El cálculo está en [[cuantos-manzana|entrevistas por manzana]], con una calculadora para otros precios.
 
 Un diseño no se juzga por una sola encuesta, porque uno malo puede acertar por azar. Por eso la última figura repite la encuesta mil veces.
 

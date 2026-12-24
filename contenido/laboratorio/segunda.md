@@ -3,6 +3,7 @@ orden: 10
 titulo: Estrategias ante la falta de respuesta
 capitulo: 8
 fichas: [segunda-visita, no-responde]
+antes: no-responde
 linea: "La mitad de los hogares no responde, y quienes más gastan responden menos."
 apuesta:
   p: "¿A cuántos soles del valor real quedará el promedio, por lo general? Si crees que quedará por debajo, escribe un número negativo."

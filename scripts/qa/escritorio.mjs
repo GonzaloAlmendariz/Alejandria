@@ -28,6 +28,7 @@ const antes = Date.now();
 [a, p] = await abre();
 assert(Date.now() - antes < 8000, "tardó en abrir");
 await p.evaluate(() => { location.hash = "/ficha/fpc"; });
+await p.locator("[data-ficha=fpc]").waitFor(); // la app reabre en la ficha anterior, que también tiene notas
 await p.locator(".notas textarea").fill("Con la carpeta detenida"); await p.getByText("Guardar la nota").click();
 await p.locator(".notas li", { hasText: "Con la carpeta detenida" }).waitFor({ timeout: 3000 });
 await p.locator(".aviso-guardado", { hasText: "no responde" }).waitFor({ timeout: 8000 });
