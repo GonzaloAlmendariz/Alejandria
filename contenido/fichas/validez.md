@@ -23,7 +23,7 @@ La validez se sustenta con un argumento hecho de varias pruebas. Ningún número
 1. **Convergente.** ¿Va con lo que debería ir? Quien confía en las cortes debería denunciar más.
 1. **Divergente.** ¿No va con lo que no debería? Si tu índice de confianza se confunde con "contesta que sí a todo", hay un problema.
 
-**Lo que une fiabilidad y validez.** Llama $C$ al concepto, medido sin ruido. La ficha anterior dice cuánto va tu medida con él:
+**Lo que une fiabilidad y validez.** Llama $C$ al concepto, medido sin ruido. La [[fiabilidad|fiabilidad]] dice cuánto va tu medida con él:
 :::anota
 $$\n{1}{\operatorname{Corr}(X,C)}=\,\n{2}{\operatorname{Corr}(T,C)}\cdot\n{3}{\sqrt r}$$
 1 arriba | lo que alcanzas a ver

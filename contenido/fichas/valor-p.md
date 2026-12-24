@@ -75,7 +75,7 @@ $$p\ge\frac{{\n{1}{2}}}{\n{2}{\binom{2m}m}}$$
 Del capítulo 3: cada casa tiene dos gastos posibles y solo ves uno. $H_0$ dice que los dos son iguales. Entonces el que no viste es igual al que viste, y la tabla queda completa.
 
 Con la tabla completa puedes calcular la diferencia que habría salido con cualquier reparto. El sorteo hizo que todos fueran igual de probables. **Queda probado (a).**
-:::usa contrafactual
+:::usa contrafactual ficha
 El dato que falta se puede completar solo porque supones que no hubo efecto.
 :::
 :::cuenta En las cuatro casas

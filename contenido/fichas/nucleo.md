@@ -90,7 +90,7 @@ Supón que ya lo sabes para $K-1$ condiciones. Toma $K$ condiciones y $m>K$ inc�
 - Si aparece, úsala para despejar $u_1$ en una condición y reemplazarla en las otras. Quedan $K-1$ condiciones con $m-1$ incógnitas, y $m-1>K-1$. Por lo que ya sabes, tienen una solución que no es toda ceros. Con ella se calcula $u_1$.
 
 Empieza en una condición y sube de una en una hasta $K$. **Queda probado (c).** Es lo que usa el método del cubo.
-:::usa sistemas
+:::usa sistemas a
 Eliminar no cambia las soluciones.
 :::
 :::cuenta Dos condiciones, tres hogares

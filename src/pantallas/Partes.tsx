@@ -5,7 +5,7 @@ import { baja, vuelve, type Lugar, type Salto } from "../comun/salto";
 import type { Ficha } from "../tipos";
 
 const TEORIA: Record<string, string> = { notacion: "Notación", supuestos: "Definición", teorema: "Teorema", demostracion: "Demostración", amano: "A mano", ejemplo: "Ejemplo", problemas: "Problemas", idea: "La idea" };
-const TRABAJO: Record<string, string> = { novale: "Límites", r: "En R", informe: "Para el informe" };
+const TRABAJO: Record<string, string> = { novale: "Límites", r: "Código en R", informe: "Texto para el informe" };
 /** Tiempo en que se ofrece volver después de un salto, en milésimas. */
 const OFRECE = 30_000;
 

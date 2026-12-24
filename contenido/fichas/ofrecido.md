@@ -27,7 +27,7 @@ $$D_{\n{1}{A}}(\n{2}{1})=\n{3}{1}$$
 :::
 
 Las cuatro casas reciben o no una oferta. A y B aceptan si se la ofrecen; C y D, nunca.
-- $Z_i$ | **La oferta,** que se sortea. Vale 1 si a $i$ le tocó. | aquí $Z$ no es la muestra del capítulo 1
+- $Z_i$ | **La oferta,** que se sortea. Vale 1 si a $i$ le tocó. | aquí $Z$ no es la [[inclusion|indicadora de inclusión]]
 - $D_i(1),\;D_i(0)$ | **Si participa** cuando le ofrecen y cuando no. | A: 1 y 0. C: 0 y 0
 - cumplidor | **Participa solo si le ofrecen:** $D(1)=1$, $D(0)=0$. | A y B
 - $\pi_c$ | **La parte de cumplidores.** | $\tfrac12$
@@ -81,7 +81,7 @@ $$\text{ITT}=\n{1}{\pi_c\cdot\text{LATE}}+\n{2}{(1-\pi_c)\cdot0}$$
 2 abajo | a los demás no les hace nada
 :::
 **Queda probado (a).**
-:::usa promedio-grupo
+:::usa promedio-grupo a
 El promedio de todos es la suma de los promedios por tipo, con sus pesos.
 :::
 :::cuenta En las cuatro casas
@@ -89,7 +89,7 @@ Los efectos de ofrecer son 3, 2, 0 y 0. Promedian $\tfrac54=1.25=\tfrac12\cdot2.
 :::
 ### 2. Conteo de cumplidores
 Con oferta participan los de siempre y los cumplidores. Sin oferta, solo los de siempre. Por el sorteo, la parte de cada tipo es la misma en los dos grupos, en promedio. Al restar quedan los cumplidores. **Queda probado (b).**
-:::usa sorteo
+:::usa sorteo ficha
 Lo que no depende del sorteo está igual repartido, en promedio, en los dos grupos.
 :::
 :::cuenta En las cuatro casas

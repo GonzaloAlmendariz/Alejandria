@@ -72,7 +72,7 @@ $$\n{1}{E\!\left[\frac{D\,g(X)}{e(X)}\right]}=\n{2}{E[g(X)]}$$
 
 ### 1. Efecto con un mismo $x$
 Por (1), $E[Y\mid D=1,x]=E[Y(1)\mid x]$, y lo mismo con 0. La diferencia es el efecto promedio con ese $x$. Promédialo con los pesos de la población, o con los de quienes participaron. **Queda probado (a).**
-:::usa metodos
+:::usa metodos b
 Dentro de cada $x$ el sesgo de selección es cero.
 :::
 :::cuenta En las dos zonas
@@ -86,7 +86,7 @@ $$\frac{\n{1}{e(x)}\,E[Y(1)\mid x]}{\n{2}{e(x)}}=E[Y(1)\mid x]$$
 2 abajo | el peso la compensa: se cancelan
 :::
 Promedia sobre $x$. El otro caso es igual. **Queda probado (b).**
-:::usa promedio-grupo
+:::usa promedio-grupo a
 El promedio de los promedios condicionales es el promedio total.
 :::
 :::cuenta Con 100 personas y e(x) = 0.2

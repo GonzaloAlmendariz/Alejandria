@@ -89,7 +89,7 @@ $$\begin{aligned}&E\bigl[(X-\mu_X)(Y-\mu_Y)\bigr]\\[16pt]&\quad=E(XY)\\[4pt]&\qq
 2 derecha | quitas dos y vuelves a poner uno
 :::
 **Queda probado (a).** Con $Y=X$ aparece la forma corta de la varianza.
-:::usa esperanza
+:::usa esperanza a
 La esperanza es lineal y las constantes salen.
 :::
 :::casas
@@ -125,7 +125,7 @@ $$\n{1}{0\le} V\Bigl(\frac X{\sigma_X}\pm\frac Y{\sigma_Y}\Bigr)=\n{2}{1+1}{\n{3
 3 arriba | no puede restar más de 2
 :::
 Con el signo más, $\rho\ge-1$. Con el menos, $\rho\le1$. **Queda probado (c).** Solo se llega a 1 o a −1 cuando esa combinación no varía, es decir, cuando los puntos caen en una recta.
-:::usa varianzas
+:::usa varianzas ficha
 Una varianza es el promedio de unos cuadrados, así que nunca es negativa.
 :::
 :::casas

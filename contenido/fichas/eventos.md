@@ -64,7 +64,7 @@ $$\theta_k=\n{1}{D_k}-\n{2}{D_{-1}}$$
 2 abajo | el "antes"
 :::
 Para $k\ge0$, da el efecto en ese período. Para $k<-1$ no hay programa en ninguno de los dos momentos: el efecto es cero y, con tendencias paralelas, también la resta. **Queda probado (a).**
-:::usa did
+:::usa did a
 $E(\text{DD})=\text{ATT}$.
 :::
 :::cuenta Con brechas inventadas
@@ -94,7 +94,7 @@ $$\operatorname{Cov}(\n{1}{D_j}-\n{2}{D_{-1}},\;\n{1}{D_k}-\n{2}{D_{-1}})=\n{3}{
 3 arriba | solo queda lo que comparten
 :::
 Divide entre $2s^2$. **Queda probado (c).**
-:::usa covarianza
+:::usa covarianza ficha
 Solo la parte común aporta covarianza.
 :::
 :::cuenta Si cada brecha tiene varianza 1

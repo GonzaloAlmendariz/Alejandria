@@ -78,7 +78,7 @@ $$X(\mathbf b+t\mathbf d)=\n{1}{X\mathbf b}+t\,\n{2}{X\mathbf d}=X\mathbf b$$
 2 abajo | esto es cero
 :::
 Al revés, si dos listas de coeficientes $\mathbf b$ y $\mathbf c$ dan lo mismo, $X(\mathbf b-\mathbf c)=\mathbf 0$. Si las columnas son independientes, $\mathbf b=\mathbf c$. **Queda probado (b).**
-:::usa matriz
+:::usa matriz c
 Una matriz respeta sumas y múltiplos.
 :::
 :::cuenta Norte y sur
@@ -93,7 +93,7 @@ $$\n{1}{\mathbf d'X'}\,\n{2}{X\mathbf d}=\lVert X\mathbf d\rVert^2=\n{3}{0}$$
 3 arriba | no mide nada: es cero
 :::
 Una flecha de largo cero es cero en todo: $X\mathbf d=\mathbf 0$. **Queda probado (c),** con (b) aplicado a $X'X$.
-:::usa punto
+:::usa punto ficha
 El producto de una flecha por sí misma es su largo al cuadrado.
 :::
 :::cuenta Dos hogares en cada zona

@@ -49,7 +49,7 @@ $$g\Bigl(\n{1}{R}+\n{2}{\frac{X_1}{\sqrt n}}\Bigr)=g(R)+g'(R)\n{3}{\frac{X_1}{\s
 4 abajo | en promedio es $1/(2n)$, igual que con $Z_1$
 :::
 y el resto no pasa de $\dfrac{M|X_1|^3}{6\,n\sqrt n}$. Con $Z_1$ es igual.
-:::usa taylor
+:::usa taylor ficha
 Con tres derivadas, el resto de la parábola crece con el cubo del paso.
 :::
 Toma esperanzas y resta. Como $X_1$ y $Z_1$ tienen el mismo promedio y la misma varianza, y son independientes de $R$, los tres primeros términos **se cancelan**. Solo quedan los restos:

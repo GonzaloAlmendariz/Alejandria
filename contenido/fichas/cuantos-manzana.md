@@ -131,4 +131,4 @@ optimo(c(10, 100), 1, 0.08)    # 10.7 33.9
 :::
 
 ## Dónde leerlo
-@lohr(5.4) trata cómo diseñar una muestra por conglomerados. La misma cuenta con derivadas está en el capítulo 17.
+@lohr(5.4) trata cómo diseñar una muestra por conglomerados. La misma cuenta con derivadas está en [[optimo-manzana|Número óptimo por manzana]].

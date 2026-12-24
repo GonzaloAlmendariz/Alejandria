@@ -171,7 +171,7 @@ try {
     await abre(p, "/ficha/deff", "[data-ficha=deff] .salta"); await p.evaluate(() => document.querySelector("#s-notacion").scrollIntoView({ behavior: "instant" })); await p.waitForTimeout(300);
     const salta = (t) => p.evaluate((t) => [...document.querySelectorAll(".salta button")].find((x) => x.textContent === t).click(), t), ve = () => p.evaluate(() => ({ y: scrollY, en: document.querySelector(".salta [aria-current]")?.textContent, foco: document.activeElement.textContent }));
     const antes = await ve(); if (antes.en !== "Notación") falla(p.donde, `la barra marca ${antes.en} al leer Notación`);
-    for (const t of ["Problemas", "En R", "Para el informe"]) { await salta(t); await p.waitForTimeout(500); const v = await ve(); if (v.en !== t || v.foco !== t) falla(p.donde, `al saltar a ${t} la barra marca ${v.en} y el teclado queda en ${v.foco.slice(0, 30)}`); }
+    for (const t of ["Problemas", "Código en R", "Texto para el informe"]) { await salta(t); await p.waitForTimeout(500); const v = await ve(); if (v.en !== t || v.foco !== t) falla(p.donde, `al saltar a ${t} la barra marca ${v.en} y el teclado queda en ${v.foco.slice(0, 30)}`); }
     await mide(p); await p.getByRole("button", { name: "Volver a Notación" }).click(); await p.waitForTimeout(300);
     const v = await ve(); if (Math.abs(v.y - antes.y) > 3 || v.en !== "Notación") falla(p.donde, `volver del salto dejó la página en ${v.y} y estaba en ${antes.y}; marca ${v.en}`);
   });
@@ -181,6 +181,16 @@ try {
     await abre(p, "/ficha/error-estandar", "[data-ficha=error-estandar] .pasos");
     const junto = await p.evaluate(async () => { const s = document.querySelector("#s-demostracion"), y = s.getBoundingClientRect().bottom + scrollY; let m = Infinity; for (let d = 900; d > 0; d -= 60) { scrollTo({ top: y - d, behavior: "instant" }); await new Promise((r) => requestAnimationFrame(r)); m = Math.min(m, s.querySelector(".pasos").getBoundingClientRect().top - s.querySelector("h2").getBoundingClientRect().bottom); } return m; });
     if (junto < 8) falla(p.donde, `los pasos del margen quedan a ${junto} px del título`);
+  });
+  // Una cita y la regla de otra ficha se leen sin moverse del renglón, y al cerrar el teclado vuelve.
+  if (!solo) trabajos.push(async (p) => {
+    await abre(p, "/ficha/error-estandar", "[data-ficha=error-estandar] #s-demostracion .cita");
+    for (const [q, dice] of [["#s-demostracion .cita[data-cita='2']", "2. "], ["#s-demostracion [data-regla=covarianza]", "Covarianza"]]) {
+      await p.locator(q).first().focus(); await p.keyboard.press("Enter"); await p.waitForSelector(".significado .resultado");
+      if (!(await p.locator(".significado .titulo").innerText()).startsWith(dice)) falla(p.donde, `al tocar ${q} no se ve su resultado`);
+      await mide(p); await p.keyboard.press("Escape"); await p.waitForTimeout(100);
+      if (await p.locator(".significado").count() || !(await p.evaluate((q) => document.activeElement === document.querySelector(q), q))) falla(p.donde, `al cerrar, el teclado no vuelve a ${q}`);
+    }
   });
   // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
   if (!solo) trabajos.push(async (p) => {

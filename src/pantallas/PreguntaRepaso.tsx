@@ -17,7 +17,7 @@ const NIVELES: [Seguridad, string][] = [["tanteo", "Al tanteo"], ["creo", "Creo 
  *  `enfoca` lleva el teclado a la respuesta al pasar de un problema a otro. */
 export function PreguntaRepaso({ f, p, clave, enfoca, alResponder }: { f: Ficha; p: Problema; clave: string; enfoca: boolean; alResponder: (c: Contestada) => void }) {
   const [texto, ponTexto] = useState(""), [toca, ponToca] = useState(-1), [aviso, avisa] = useState<{ titulo: string; html: ReactNode } | null>(null), [ve, ponVe] = useState(false), [ya, ponYa] = useState(false);
-  const orden = useMemo(() => mezcla(p.opciones?.length ?? 0), [p]), pide = useMemo(() => (p.respuesta ? claveDe(p) : null), [p]), raiz = useRef<HTMLDivElement>(null);
+  const orden = useMemo(() => p.orden ?? mezcla(p.opciones?.length ?? 0), [p]), pide = useMemo(() => (p.respuesta ? claveDe(p) : null), [p]), raiz = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const n = raiz.current!;
     if (!enfoca) return;

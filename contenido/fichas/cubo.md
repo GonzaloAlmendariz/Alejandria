@@ -87,7 +87,7 @@ $$\n{1}{\frac{\lambda_2}{\lambda_1+\lambda_2}}(q+\n{2}{\lambda_1u})+\n{3}{\frac{
 3 arriba | la distancia de un lado es la probabilidad del otro
 4 abajo | $\lambda_1\lambda_2$ entra sumando y restando: se cancela
 :::
-:::usa esperanza
+:::usa esperanza ficha
 Cada destino por su probabilidad.
 :::
 :::cuenta En las tres aulas
@@ -95,7 +95,7 @@ Con $u=(1,1,-1)$ desde el centro, los dos lados miden $\tfrac12$. Vas a $(1,1,0)
 :::
 ### 2. Posición esperada al final
 Después de cada paso, la posición esperada es donde estabas. Entonces la esperada al final es donde empezaste, que es $\pi$. El aterrizaje decide las coordenadas que faltan respetando su valor como probabilidad. **Queda probado (a).**
-:::usa promedio-grupo
+:::usa promedio-grupo a
 El promedio de los promedios condicionales, paso a paso.
 :::
 :::cuenta En las tres aulas

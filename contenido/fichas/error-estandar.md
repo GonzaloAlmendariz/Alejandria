@@ -168,7 +168,7 @@ $$\n{1}{E(Z_i)}=P(Z_i=1)=\frac{{\n{2}{\binom{N-1}{n-1}}}}{\n{3}{\binom Nn}}=\fra
 3 abajo | todas las muestras
 :::
 
-:::usa esperanza
+:::usa esperanza b
 La esperanza de una variable que vale 0 o 1 es la probabilidad de que valga 1.
 :::
 
@@ -188,7 +188,7 @@ $$\begin{aligned}E(\bar y)&=\frac1n\sum_{i=1}^{N}{\n{1}{E(Z_i)\,y_i}}\\[16pt]&=\
 
 **Queda probado (a).**
 
-:::usa esperanza
+:::usa esperanza a
 La esperanza de una suma es la suma de las esperanzas, sean o no independientes.
 
 $$E(aX+bY)=aE(X)+bE(Y)$$
@@ -208,7 +208,7 @@ $$\begin{aligned}V(Z_i)&=\n{1}{E(Z_i^2)}-[E(Z_i)]^2\\[16pt]&=\frac nN-\n{2}{\Big
 3 derecha | salir, por no salir
 :::
 
-:::usa varianzas
+:::usa varianzas a
 $$V(X)=E(X^2)-[E(X)]^2$$
 :::
 
@@ -237,7 +237,7 @@ $$\begin{aligned}\operatorname{Cov}(Z_i,Z_j)&=\frac nN\cdot\frac{n-1}{N-1}-\n{1}
 
 Por eso, en el paso que sigue, las parejas entran restando.
 
-:::usa covarianza
+:::usa covarianza a
 $$\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$$
 :::
 
@@ -269,7 +269,7 @@ $$\begin{aligned}V(\bar y)&=\frac1{n^2}\cdot\n{1}{\frac nN\Bigl(1-\frac nN\Bigr)
 2 derecha | lo que sobró de la covarianza
 :::
 
-:::usa covarianza
+:::usa covarianza b
 La varianza de una suma lleva las varianzas y todas las covarianzas.
 
 $$\begin{aligned}V(aX+bY)&=a^2V(X)+b^2V(Y)\\[6pt]&\quad+2ab\operatorname{Cov}(X,Y)\end{aligned}$$
@@ -303,7 +303,7 @@ $$\begin{aligned}[\;\cdots]&=\frac{1}{N-1}\Bigl[\n{1}{N\sum_{i=1}^{N}y_i^2}-N^2\
 3 derecha | el corchete, entre $N-1$, es la varianza
 :::
 
-:::usa varianzas
+:::usa varianzas ficha
 La otra forma de escribir $S^2$, que sale al abrir el cuadrado de su definición:
 
 $$(N-1)S^2=\sum_{i=1}^{N}y_i^2-N\bar y_{\mathcal U}^2$$
@@ -326,7 +326,7 @@ $$\begin{aligned}V(\bar y)&=\frac1{n^2}\cdot\frac nN\Bigl(1-\frac nN\Bigr)\cdot 
 
 El factor $1-n/N$ viene de las indicadoras: está en su varianza y en su covarianza. El $N-1$ de la covarianza se fue con el de $S^2$. Por eso conviene definir $S^2$ dividiendo entre $N-1$: la fórmula queda limpia.
 
-:::usa fpc
+:::usa fpc ficha
 Solo álgebra.
 :::
 
@@ -366,7 +366,7 @@ $$\begin{aligned}&\frac{n(N-1)}{N}S^2-\frac{N-n}{N}S^2\\[6pt]&\quad=\frac{nN-n-N
 
 Al dividir entre $n-1$ queda $E(s^2)=S^2$. **Queda probado (c).** Si dividieras entre $n$, en promedio saldría corta, por un factor $(n-1)/n$.
 
-:::usa n-1
+:::usa n-1 c
 Los resultados (a) y (b).
 :::
 
@@ -435,7 +435,7 @@ $$\n{1}{14.2}\pm\n{2}{1.96\cdot0.458}\;\approx\;\n{3}{(13.3,\;15.1)}$$
 :::
 
 :::nota Justificación de cada línea
-La varianza estimada viene de (b) y (c). El 1.96 no: supone que la montaña de promedios ya parece una campana, y eso es el teorema central del límite, del capítulo 4.
+La varianza estimada viene de (b) y (c). El 1.96 no: supone que la montaña de promedios ya parece una campana, y eso es el [[limite-central|teorema central del límite]].
 :::
 
 :::nota Cálculo sin la corrección

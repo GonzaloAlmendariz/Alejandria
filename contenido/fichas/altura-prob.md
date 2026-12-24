@@ -80,7 +80,7 @@ Con altura 0.05 por minuto, un minuto tiene probabilidad 0.05. Un segundo, 0.000
 :::
 ### 2. Aproximación con un rectángulo
 En un tramo corto, $f$ casi no cambia y el área se parece a la de un rectángulo de altura $f(x)$. **Queda probado (b).**
-:::usa pedacitos
+:::usa pedacitos b
 Es un solo tramo de la suma.
 :::
 :::cuenta Dos minutos

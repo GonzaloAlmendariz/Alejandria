@@ -104,7 +104,7 @@ $$\n{1}{(1-\lambda)^2v+\lambda^2u}+\n{2}{(\lambda b)^2}$$
 :::
 
 Con $q=u+b^2$ es más corto: $(1-\lambda)^2v+\lambda^2q$.
-:::usa sesgo-varianza
+:::usa sesgo-varianza a
 Varianza más sesgo al cuadrado.
 :::
 :::cuenta Mitad y mitad
@@ -139,7 +139,7 @@ $$\bar y_c=\n{1}{\bar m_{\mathcal U}}+\n{2}{\bar e}$$
 :::
 
 La varianza es la de un promedio de $e$. **Queda probado (c).**
-:::usa error-estandar
+:::usa error-estandar b
 La fórmula de siempre, con $e_i$ en lugar de $y_i$.
 :::
 :::cuenta 400 entrevistas sorteadas

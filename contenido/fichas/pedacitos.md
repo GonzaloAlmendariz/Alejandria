@@ -84,7 +84,7 @@ $$\n{1}{F(x_i)-F(x_{i-1})}=\n{2}{f(x_{i-1})\,\Delta x}+\n{3}{\text{resto}_i}$$
 2 abajo | el rectángulo: altura por ancho
 3 arriba | la puntita que el rectángulo no cubre
 :::
-:::usa taylor
+:::usa taylor b
 La segunda derivada de $F$ es la derivada de $f$, que no pasa de $M$.
 :::
 :::cuenta Entre la hora 1 y la 1.5
@@ -98,7 +98,7 @@ $$\n{1}{F(b)-F(a)}=\n{2}{S_n}+\n{3}{\sum\text{resto}_i}$$
 2 abajo | los rectángulos
 3 arriba | todas las puntitas juntas
 :::
-:::usa altura
+:::usa altura b
 Sumar los cambios de cada tramo da el cambio total.
 :::
 :::cuenta Cuatro tramos de una hora

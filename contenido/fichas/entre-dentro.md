@@ -98,7 +98,7 @@ Dentro: $1+1+1+1=4$.
 Entre: $2\cdot4+2\cdot4=16$.
 :::
 ### 3. Cálculo con esperanzas
-Llama $m(G)=E(Y\mid G)$ y $R=Y-m(G)$. Entonces $Y=m(G)+R$ y, por la ficha anterior, las dos partes tienen covarianza cero:
+Llama $m(G)=E(Y\mid G)$ y $R=Y-m(G)$. Entonces $Y=m(G)+R$ y, por lo demostrado en [[promedio-grupo|Promedio por grupo]], las dos partes tienen covarianza cero:
 :::anota
 $$V(Y)=\n{1}{V\bigl[m(G)\bigr]}+\n{2}{V(R)}$$
 1 arriba | entre: ya está
@@ -111,7 +111,7 @@ $$E(R^2)=E\bigl[\n{1}{E(R^2\mid G)}\bigr]=E\bigl[\n{2}{V(Y\mid G)}\bigr]$$
 2 abajo | eso es la varianza del grupo
 :::
 **Queda probado (b).**
-:::usa promedio-grupo
+:::usa promedio-grupo c
 Lo que sobra al quitar el promedio del grupo no tiene covarianza con nada que dependa del grupo.
 :::
 :::casas

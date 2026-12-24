@@ -1,4 +1,4 @@
-export type Lado = { tipo: "usa" | "casas" | "nota" | "cuenta"; titulo: string; html: string; ficha?: string };
+export type Lado = { tipo: "usa" | "casas" | "nota" | "cuenta"; titulo: string; html: string; ficha?: string; /** El resultado de esa ficha que se usa, o "ficha" si no está enunciado allí. */ que?: string };
 export type Parte = { titulo: string; html: string; lados: Lado[] };
 export type Problema = {
   titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string; /** "%", "soles", "puntos"... Se ve dentro del campo. */ unidad?: string }; errores: { valor: number; dice: string; /** Nombre del error en un ejercicio con números que cambian. */ id?: string; /** Uno de src/ejercicios/familias.mjs. */ familia?: string }[];
@@ -18,7 +18,7 @@ export type Base = {
   borrador?: boolean; falta?: string; respuesta: string; respuestaLlana: string; figura?: string; calculadora?: string; ejercicios: string[]; lohr: string[];
 };
 export type Resumen = Base & { escrita: boolean; /** Las fichas que menciona su demostración. */ cita: string[]; /** Palabras para buscarla que no son su nombre. */ cotidianas: string[]; /** Cómo se escribe su fórmula en libros y en R. */ formas: string[]; /** Las funciones de su código de R. */ funciones: string[]; clases: number; /** De qué familia es cada error previsto: "agrupados-p1:1.48". */ familias?: Record<string, string>; partes: TipoSeccion[]; problemas: string[] };
-export type Ficha = Base & { formula: string; apuesta: { p: string; o: string[]; x: string } | null; confunde: { con: string; dice: string }[]; secciones: Seccion[] };
+export type Ficha = Base & { formula: string; apuesta: { p: string; o: string[]; x: string } | null; confunde: { con: string; dice: string }[]; /** Lo que otras fichas dicen de esta al compararse. */ comparada: { de: string; dice: string }[]; secciones: Seccion[] };
 export type Capitulo = {
   n: number; pregunta: string; texto: string; entrada: { ficha: string; p: string; o: string[]; x: string }[];
   secciones: ({ tipo: "texto"; titulo: string; html: string; margen: { titulo: string; html: string }[] } | { tipo: "figura"; titulo: string; figura: string; html: string; margen: [] })[];

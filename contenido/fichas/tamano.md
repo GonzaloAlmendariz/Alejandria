@@ -35,7 +35,7 @@ $$\n{1}{0.40}\pm\n{2}{0.03}$$
 - $z_\beta$ | **El valor del poder.** 0.84 para 80 %. |
 - $S^2$ | **La varianza** de lo que mides. En un sí o no, casi $p(1-p)$. | $\tfrac{20}3$
 - $n_0$ | **La muestra que haría falta** si la población fuera infinita. |
-- $\text{deff}$ | **El efecto de diseño:** por cuánto crece la varianza al no ser un sorteo simple. Se demuestra en el capítulo 6. | $1$
+- $\text{deff}$ | **El efecto de diseño:** por cuánto crece la varianza al no ser un sorteo simple. Se demuestra en [[deff|Efecto de diseño]]. | $1$
 - $p_1,\;p_2$ | **Los porcentajes de los dos grupos.** |
 - $V_1,\;V_2$ | **Sus varianzas,** $p_1(1-p_1)$ y $p_2(1-p_2)$. |
 - $h$ | **Cuánto se aparta el reparto de la mitad.** Solo aparece en el paso 3. |
@@ -99,7 +99,7 @@ $$\frac1n=\n{1}{\frac1{n_0}}+\n{2}{\frac1N}$$
 2 abajo | crece cuando la población es chica
 :::
 Junta las fracciones y dale la vuelta: $n=\dfrac{n_0}{1+n_0/N}$. **Queda probado (a).**
-:::usa error-estandar
+:::usa error-estandar b
 La varianza de un promedio en una población finita.
 :::
 :::cuenta En una ciudad de 900 hogares
@@ -113,7 +113,7 @@ $$\operatorname{SE}^2=\n{1}{\frac{p_1(1-p_1)}n}+\n{2}{\frac{p_2(1-p_2)}n}$$
 2 abajo | el otro
 :::
 Eleva $d$ al cuadrado, reemplaza y despeja $n$. **Queda probado (b).**
-:::usa poder
+:::usa poder c
 El 2.8 de esa ficha es $z+z_\beta$.
 :::
 :::cuenta De 40 a 50 %
@@ -142,7 +142,7 @@ $$\n{1}{\frac{S^2}{n/2}}+\n{2}{\frac{S^2}{n/2}}=\frac{{\n{3}{4}}S^2}n$$
 3 arriba | cuatro veces la varianza del total
 :::
 Cuatro veces la varianza es el doble del error estándar, y del margen. **Queda probado (d).** Para volver al margen del total hay que multiplicar $n$ por 4.
-:::usa covarianza
+:::usa covarianza b
 Las varianzas se suman, también al restar.
 :::
 :::cuenta 600 entrevistas

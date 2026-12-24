@@ -112,7 +112,7 @@ Para los momios basta un contraejemplo.
 Grupo 1: de 10 a 50 %. Grupo 2: de 50 a 90 %. En los dos, momios por 9. En el total, de 30 a 70 %: $\bigl(\tfrac73\bigr)^2=5.4$.
 :::
 **Queda probado (c).**
-:::usa promedio-grupo
+:::usa promedio-grupo a
 La proporción total es el promedio de las proporciones, con el peso de cada grupo.
 :::
 :::nota Comparación entre modelos

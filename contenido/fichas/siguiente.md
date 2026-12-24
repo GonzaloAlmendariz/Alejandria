@@ -77,7 +77,7 @@ De 4 a 5: $0.25-0.20=0.05$. La derivada dice $1/16=0.0625$. De 100 a 101: 0.0000
 :::
 ### 2. Cotas de la reducción
 Como $n<n+1$, $n\cdot n<n(n+1)<(n+1)(n+1)$. Al invertir, el orden se da vuelta. Los extremos son la derivada en $n$ y en $n+1$, sin el signo. La división entre $\tfrac1{n^2}$ y $\tfrac1{n(n+1)}$ da $\tfrac{n+1}n=1+\tfrac1n$. **Queda probado (b).**
-:::usa derivada
+:::usa derivada a
 La derivada de $1/n$ es $-1/n^2$.
 :::
 :::cuenta De 4 a 5

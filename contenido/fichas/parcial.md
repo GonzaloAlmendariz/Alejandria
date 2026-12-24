@@ -90,7 +90,7 @@ Con $500+80x+20z$. Mover primero la edad cambia $20\cdot(-2)=-40$. Después los 
 :::
 ### 2. Aproximación de cada paso
 Cada parte tiene una sola variable en movimiento, así que se aproxima con su derivada por el paso. La primera se mide en $z+\Delta z$ y no en $z$, pero como las derivadas son continuas, la diferencia se pierde al achicar los pasos. **Queda probado (a).**
-:::usa derivada
+:::usa derivada b
 Cerca de un punto, una curva es casi una recta.
 :::
 :::cuenta Con interacción
@@ -104,7 +104,7 @@ $z$ baja 2 por cada año de estudios. La derivada total es $80+20\cdot(-2)=40$.
 :::nota Relación con la variable omitida
 La regresión corta da la derivada total, y la larga, la parcial. La diferencia es lo que explica $z$ por cuánto se mueve $z$ con $x$.
 :::
-:::usa omitida
+:::usa omitida a
 Ahí se demuestra la misma fórmula con regresiones.
 :::
 ### 4. Derivada cruzada

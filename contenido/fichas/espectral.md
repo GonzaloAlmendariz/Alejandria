@@ -47,7 +47,7 @@ $$\mathbf u=\n{1}{\cos t}\,\mathbf v_1+\n{2}{\operatorname{sen}t}\,\mathbf w$$
 2 abajo | al empezar vale 0, y crece al girar
 :::
 La derivada en $t=0$ es $2\,\mathbf w'S\mathbf v_1$, y en un máximo vale cero. Entonces $S\mathbf v_1$ es perpendicular a toda $\mathbf w$ perpendicular a $\mathbf v_1$. Solo puede estar en la recta de $\mathbf v_1$: $S\mathbf v_1=\lambda_1\mathbf v_1$.
-:::usa minimo
+:::usa minimo a
 En un máximo de adentro, la pendiente es cero.
 :::
 ### Direcciones siguientes

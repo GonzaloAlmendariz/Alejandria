@@ -68,7 +68,7 @@ $$E(\text{DD})=(\n{1}{\text{ATT}+\Delta^0_1})-\n{2}{\Delta^0_0}$$
 2 abajo | cambio del otro: ya no se cancela
 :::
 **Queda probado (a).**
-:::usa did
+:::usa did a
 Paso 1: sumar y restar $Y_{i1}(0)$.
 :::
 :::cuenta Un caso con sesgo

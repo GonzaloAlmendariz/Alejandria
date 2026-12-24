@@ -45,7 +45,7 @@ $$V=\int_{\n{1}{-w/2}}^{w/2}\frac{\n{2}{x^2}}w\,dx=\frac1w\cdot\n{3}{\frac23\Big
 3 abajo | $x^3/3$ en los dos bordes, que suman igual
 :::
 **Queda probado.**
-:::usa pedacitos
+:::usa pedacitos ficha
 La antiderivada de $x^2$ es $x^3/3$.
 :::
 ### Fórmula corta de la varianza

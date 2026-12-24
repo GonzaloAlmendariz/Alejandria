@@ -101,7 +101,7 @@ $$\sum_{i=1}^n(\n{1}{x_i-\bar x})^2=\n{2}{(n-1)S^2}$$
 2 arriba | la varianza, sin dividir todavía
 :::
 por la definición de $S^2$. **Queda probado (b).**
-:::usa n-1
+:::usa n-1 ficha
 Se divide entre $n-1$ porque a esa flecha le falta una dirección.
 :::
 :::cuenta Con (1, 2, 3)

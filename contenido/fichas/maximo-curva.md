@@ -94,7 +94,7 @@ $$\begin{aligned}\n{1}{\frac kp}-\n{2}{\frac{n-k}{1-p}}&=0\\[16pt]\n{3}{k(1-p)}&
 4 derecha | síes entre entrevistas
 :::
 La segunda derivada, $-\tfrac k{p^2}-\tfrac{n-k}{(1-p)^2}$, es negativa: es una cumbre.
-:::usa minimo
+:::usa minimo a
 Pendiente cero y curvatura de un solo signo.
 :::
 :::cuenta Siete de diez
@@ -125,7 +125,7 @@ $$\ell(\theta+h)\approx\n{1}{\ell}+\n{2}{\ell'}h+\n{3}{\tfrac12\ell''}h^2$$
 3 arriba | lo que dobla
 :::
 La derivada respecto de $h$ es $\ell'+\ell''h$. Vale cero en $h=-\ell'/\ell''$. **Queda probado (c).**
-:::usa taylor
+:::usa taylor a
 La parábola que copia altura, pendiente y curvatura.
 :::
 :::cuenta El primer paso

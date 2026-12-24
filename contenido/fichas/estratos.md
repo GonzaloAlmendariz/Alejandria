@@ -96,7 +96,7 @@ $$E(\bar y_{\text{str}})=\sum_h\n{1}{W_h}\,\n{2}{\bar y_{\mathcal Uh}}=\bar y_{\
 2 abajo | el centro de $\bar y_h$ es el promedio real del estrato
 :::
 El último paso es el promedio de los promedios, con el tamaño de cada grupo. **Queda probado (a).**
-:::usa promedio-grupo
+:::usa promedio-grupo a
 El promedio total es la suma de los promedios de grupo por su parte de la población.
 :::
 :::cuenta En las cuatro casas
@@ -110,7 +110,7 @@ $$V\Bigl(\sum_h\n{1}{W_h}\bar y_h\Bigr)=\sum_h\n{2}{W_h^2}\,V(\bar y_h)$$
 2 abajo | sale de la varianza al cuadrado
 :::
 Y $V(\bar y_h)$ es la de una muestra simple de $n_h$ entre $N_h$. **Queda probado (b).**
-:::usa error-estandar
+:::usa error-estandar b
 La varianza del promedio en una población finita, aplicada a cada estrato.
 :::
 :::cuenta En las cuatro casas
@@ -148,7 +148,7 @@ $$\n{1}{(N_h-1)}-\n{2}{(N_h-W_h)}=W_h-1=\n{3}{-(1-W_h)}$$
 :::
 
 Divide entre $N-1$. **Queda probado (d).**
-:::usa entre-dentro
+:::usa entre-dentro a
 Partir la variación en entre y dentro.
 :::
 :::cuenta En las cuatro casas

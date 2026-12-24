@@ -70,7 +70,7 @@ $$E\Bigl[\Bigl(\n{1}{\sum_ia_iz_i}\Bigr)^2\Bigr]=E\Bigl[\n{2}{\sum_i\sum_ja_ia_j
 1 arriba | el desvío de la combinación
 2 abajo | cada uno por cada uno
 :::
-:::usa varianzas
+:::usa varianzas ficha
 La varianza es la esperanza del desvío al cuadrado.
 :::
 :::cuenta Con dos desvíos

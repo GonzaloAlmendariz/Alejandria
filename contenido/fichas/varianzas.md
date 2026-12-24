@@ -104,7 +104,7 @@ $$\begin{aligned}V(X)&=E\bigl[\n{1}{X^2-2\mu X+\mu^2}\bigr]\\[16pt]&=E(X^2)-2\mu
 :::
 
 **Queda probado (a).** De paso, como una varianza nunca es negativa, $E(X^2)$ nunca es menor que $[E(X)]^2$.
-:::usa esperanza
+:::usa esperanza a
 La esperanza de una suma es la suma de las esperanzas, y la de una constante es ella misma.
 :::
 :::casas
@@ -122,7 +122,7 @@ $$\begin{aligned}V(aX+b)&=E\bigl[(aX\n{1}{+b}-a\mu\n{1}{-b})^2\bigr]\\[16pt]&=E\
 :::
 
 **Queda probado (b).** Mover todos los datos no los separa. Estirarlos al doble cuadruplica la varianza y duplica la desviación estándar.
-:::usa esperanza
+:::usa esperanza a
 Una constante sale de la esperanza.
 :::
 :::casas

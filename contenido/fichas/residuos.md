@@ -85,7 +85,7 @@ $$\sum e_i^2-\n{1}{2t\sum e_iw_i}+\n{2}{t^2\sum w_i^2}$$
 :::
 
 Si $\sum e_iw_i$ no fuera cero, un $t$ chico con su mismo signo la bajaría. Como ya era la menor, **$\sum e_iw_i=0$ para cada variable incluida.**
-:::usa recta
+:::usa recta b
 Lo mismo que $\sum e_i=0$ y $\sum e_ix_i=0$ en la recta, ahora con más variables.
 :::
 :::cuenta Gasto y estudios, sin la zona
@@ -114,7 +114,7 @@ $\sum\tilde xy=-32+40-56+64=16$ y $\sum\tilde x^2=16$. Sale $\hat\beta=1$.
 :::
 ### 4. Caso de los grupos
 Si $z$ son variables de 0 y 1, una por grupo, la mejor predicción de $x$ dentro de un grupo es una constante, y la constante que da menos error al cuadrado es su promedio. **Queda probado (b).**
-:::usa entre-dentro
+:::usa entre-dentro ficha
 La desviación dentro del grupo.
 :::
 :::cuenta La zona de C y D

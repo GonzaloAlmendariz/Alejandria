@@ -1,0 +1,10 @@
+/* Atajos de teclado para practicar (src/comun/Atajos.tsx). Solo donde hay un puntero fino, que es donde suele haber teclado. */
+.atajos{display:none}
+@media (hover:hover) and (pointer:fine){
+.atajos{display:block;margin-top:32px;border-top:1px solid var(--linea);padding-top:12px}.atajos summary{font:var(--t-nota);cursor:pointer}
+.atajos dl{margin-top:12px}.atajos dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;padding:4px 0;font:var(--t-nota)}.atajos .menor{margin-top:8px}
+.atajos kbd{font:inherit;font-weight:500;border:1px solid var(--linea);border-radius:2px;padding:0 6px}
+.con-atajos .opciones{counter-reset:letra}.con-atajos .opciones .b{counter-increment:letra;display:flex;gap:16px;align-items:center}.con-atajos .opciones .b::before{content:counter(letra,upper-alpha);flex:none;width:16px;font-weight:500}
+.con-atajos .opciones .juicio{margin-left:auto}.con-atajos .linea{grid-template-columns:232px minmax(0,1fr)}.con-atajos .linea .cual{display:none}
+}
+@media print{.atajos{display:none}}

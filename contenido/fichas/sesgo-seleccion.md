@@ -81,7 +81,7 @@ $$\begin{aligned}&E[Y(1)\mid T=1]-E[Y(0)\mid T=0]\\[4pt]&\quad=E[Y(1)\mid T=1]\n
 2 derecha | y se vuelve a sumar aquí: no cambia nada
 :::
 La primera línea del resultado es $\tau_T$ y la segunda, el sesgo. **Queda probado (a).** El número que se sumó y se restó es justo el contrafactual.
-:::usa contrafactual
+:::usa contrafactual a
 Qué se observa en cada grupo.
 :::
 :::cuenta En las cuatro casas
@@ -95,7 +95,7 @@ $$\tau_T=\n{1}{\tau}+(1-p)(\n{2}{\tau_T-\tau_C})$$
 2 abajo | cuánto más les sirve a los que entraron
 :::
 Se pone en (a). **Queda probado (b).** Hay dos maneras de equivocarse sobre el efecto en todos: que los grupos fueran distintos desde antes, o que el programa le sirva más a quienes entraron.
-:::usa promedio-grupo
+:::usa promedio-grupo a
 Un promedio partido en dos grupos.
 :::
 :::cuenta En las cuatro casas
@@ -122,7 +122,7 @@ Hay seis maneras de entregar el programa a dos casas. Tapa las dos últimas colu
 | B y D | 3 | 1 | 2 |
 | C y D | 4.5 | 0.5 | 4 |
 
-En la primera fila el programa ayudó a las dos y parece que las perjudicó. En la última casi no hizo nada y parece que funcionó muy bien. La columna de lo que ves promedia 1.5, el efecto real. De ahí sale la ficha siguiente.
+En la primera fila el programa ayudó a las dos y parece que las perjudicó. En la última casi no hizo nada y parece que funcionó muy bien. La columna de lo que ves promedia 1.5, el efecto real. De ahí sale la [[sorteo|asignación por sorteo]].
 
 ## Un ejemplo resuelto
 Una capacitación laboral atrae a gente con más ganas de trabajar. Sin ella, el 50 % de los inscritos tendría empleo, contra el 40 % de los no inscritos. Un año después trabaja el 58 % de los inscritos y el 40 % de los demás.

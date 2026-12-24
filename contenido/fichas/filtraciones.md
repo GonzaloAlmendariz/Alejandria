@@ -92,11 +92,17 @@ La primera.
 
 ## En R
 ```r
-library(rdrobust)
-rdrobust(y, puntaje, c = 8, fuzzy = participa)      # hace la división y su error
+set.seed(1)                                    # datos inventados: una fila por escuela
+base <- data.frame(secciones = sample(2:14, 5000, TRUE))
+base$participa <- rbinom(5000, 1, ifelse(base$secciones >= 8, 0.6, 0.121))
+base$nota <- 0.24 * base$participa + rnorm(5000, sd = 0.2)
 
-salto_y / salto_d                                   # la misma idea, a mano
-0.116 / 0.479                                       # 0.24
+salto <- function(v) coef(lm(v ~ (secciones >= 8) * I(secciones - 8), base))[2]
+unname(salto(base$nota) / salto(base$participa))   # 0.27
+0.116 / 0.479                                  # 0.24, con los saltos del ejemplo
+
+library(rdrobust)                              # hace la división y calcula su error
+rdrobust(base$nota, base$secciones, c = 8, fuzzy = base$participa)
 ```
 
 ## Para el informe

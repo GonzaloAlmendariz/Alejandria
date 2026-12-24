@@ -46,10 +46,10 @@ $$\n{1}{1}=\operatorname{Cov}(\hat\theta,U)^2\le V(\hat\theta)\,\n{2}{V(U)}=V(\h
 2 abajo | la varianza de la pendiente es la información
 :::
 Divide entre $I(\theta)$. **Queda probado.**
-:::usa covarianza
+:::usa covarianza c
 El cuadrado de una covarianza no pasa del producto de las varianzas.
 :::
-:::usa curvatura
+:::usa curvatura a
 La varianza del puntaje es la información.
 :::
 

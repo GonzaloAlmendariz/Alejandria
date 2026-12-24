@@ -133,7 +133,7 @@ $$\n{1}{(1+\lambda_h)}\,\n{2}{\widehat N_h}=N_h$$
 2 abajo | lo que sumaban sus pesos
 :::
 Despeja el factor. **Queda probado (b).**
-:::usa estratos
+:::usa estratos a
 Dentro de cada grupo el promedio no cambia. Cambia cuánto pesa cada grupo.
 :::
 :::cuenta Solo por sexo

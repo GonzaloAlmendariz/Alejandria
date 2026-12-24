@@ -105,7 +105,7 @@ $$\frac{\sum\n{1}{\varphi_i}\,y_i}{\sum\varphi_i}\;\longrightarrow\;\frac{\sum\n
 2 arriba | aquí, en cuántas aulas está
 :::
 **Queda probado (b).**
-:::usa no-responde
+:::usa no-responde a
 El sesgo es la covarianza dividida entre el promedio.
 :::
 :::cuenta Con los tres alumnos

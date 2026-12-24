@@ -72,7 +72,7 @@ $$(a\mathbf u+b\mathbf v)+(c\mathbf u+d\mathbf v)=\n{1}{(a+c)}\mathbf u+\n{2}{(b
 :::
 $$k(a\mathbf u+b\mathbf v)=(ka)\mathbf u+(kb)\mathbf v$$
 Las dos tienen la misma forma. Con $a=b=0$ sale el cero. **Queda probado (a).**
-:::usa dos-maneras
+:::usa dos-maneras ficha
 Las sumas de flechas van persona por persona, así que se reordenan como números.
 :::
 :::cuenta Con las flechas de la figura

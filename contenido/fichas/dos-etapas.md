@@ -88,7 +88,7 @@ $$\n{1}{\frac{40}{100}\cdot\frac5{40}}=0.05=\n{2}{\frac{10}{100}\cdot\frac5{10}}
 2 abajo | aula de 10: sale poco, pero elige a la mitad
 :::
 **Queda probado (a).** Sin reemplazo es la probabilidad de inclusión, si ningún $cM_g/M$ pasa de 1.
-:::usa inclusion
+:::usa inclusion ficha
 Dos etapas: se multiplican las probabilidades.
 :::
 :::cuenta 5 alumnos de 100
@@ -103,7 +103,7 @@ $$E(\bar y_G)=\sum_g\n{1}{\frac{M_g}M}\,\n{2}{\bar y_{\mathcal Ug}}=\n{3}{\bar y
 3 arriba | cada aula pesa lo que mide
 :::
 $\bar y$ es el promedio de $c$ extracciones con esa misma esperanza. **Queda probado (b).**
-:::usa promedio-grupo
+:::usa promedio-grupo a
 El promedio de los promedios condicionales, con sus pesos, es el promedio total.
 :::
 :::cuenta Con promedios inventados
@@ -116,7 +116,7 @@ $$V(\bar y_G)=\n{1}{\sum_gp_g(\bar y_{\mathcal Ug}-\bar y_{\mathcal U})^2}+\n{2}
 1 arriba | $V_1$, qué aula sale: aquí no hay ninguna $b$
 2 abajo | $V_2$, qué alumnos salen: baja si encuestas a más en cada aula
 :::
-:::usa entre-dentro
+:::usa entre-dentro b
 $V(Y)=V[E(Y\mid G)]+E[V(Y\mid G)]$.
 :::
 :::cuenta Con los mismos promedios

@@ -82,7 +82,7 @@ $$g(\hat\theta)\approx\n{1}{g(\theta)}+\n{2}{g'(\theta)}(\n{3}{\hat\theta-\theta
 3 arriba | cuánto falló tu estimación
 :::
 Lo que sobra es del tamaño de $(\hat\theta-\theta)^2$. Si el error estándar baja como $1/\sqrt n$, lo que sobra baja como $1/n$: con muestras grandes no cuenta.
-:::usa taylor
+:::usa taylor b
 El error de la recta no pasa de $\tfrac12Mh^2$.
 :::
 :::cuenta El logit, cerca de 0.30
@@ -100,7 +100,7 @@ $$\n{1}{\frac1{0.3\cdot0.7}}\cdot\n{2}{0.0187}=\n{3}{0.0891}$$
 :::
 ### 3. Varios estimadores
 La recta es ahora $g(\boldsymbol\theta)+\nabla g'(\hat{\boldsymbol\theta}-\boldsymbol\theta)$. Es una combinación lineal de estimadores. **Queda probado (b).**
-:::usa var-combinacion
+:::usa var-combinacion a
 La varianza de una combinación es $\mathbf a'\Sigma\mathbf a$.
 :::
 :::cuenta Una diferencia

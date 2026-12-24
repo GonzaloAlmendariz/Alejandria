@@ -59,7 +59,7 @@ $u=6$ y $v=4$ crecen 0.5 y 0.3. Las dos franjas: $1.8+2=3.8$. La esquina: 0.15.
 :::
 ### Regla de la cadena
 Cerca de $x$, $g$ cambia en $g'(x)h$ más algo mucho menor. Ese cambio entra en $f$, que lo multiplica por $f'(g(x))$, más algo mucho menor. En total, $f'(g(x))\,g'(x)\,h$ más restos que desaparecen al dividir entre $h$. **Queda probado.**
-:::usa derivada
+:::usa derivada b
 La recta que mejor aproxima deja un resto mucho menor que el paso.
 :::
 :::cuenta El cuadrado de $2x+1$, en $x=1$

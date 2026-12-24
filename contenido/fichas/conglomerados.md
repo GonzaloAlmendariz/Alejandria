@@ -17,7 +17,7 @@ confunde:
 ## La idea
 Sorteas $c$ manzanas entre las $C$ que hay y encuestas a los $B$ hogares de cada una. Si todas miden lo mismo, el promedio de tu muestra es el promedio de los promedios de manzana.
 
-Para calcular el error, **trabaja con manzanas en lugar de hogares.** Tienes una muestra simple de $c$ números, uno por manzana. La fórmula del capítulo 1 vale sin cambios, con la varianza entre manzanas:
+Para calcular el error, **trabaja con manzanas en lugar de hogares.** Tienes una muestra simple de $c$ números, uno por manzana. La fórmula del [[error-estandar|error estándar]] vale sin cambios, con la varianza entre manzanas:
 :::anota
 $$S_b^2=\n{1}{\frac1{C-1}}\n{2}{\sum_{g=1}^C}(\n{3}{\bar y_{\mathcal Ug}}-\n{4}{\bar y_{\mathcal U}})^2$$
 1 abajo | al final repartes entre las manzanas menos una
