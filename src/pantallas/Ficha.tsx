@@ -25,6 +25,7 @@ import { Partes } from "./Partes";
 import { useReparto } from "./reparto";
 import { grupoDe, MismoCaso } from "./MismoCaso";
 import { nombre, UnaSeccion } from "./Secciones";
+import { Corregida } from "./Corregida";
 import { Cuenta } from "./Cuenta";
 import { Significado } from "./Significado";
 
@@ -61,6 +62,7 @@ export function Ficha({ id }: { id: string }) {
       {f.figura && <div className="escena"><Figura nombre={f.figura} cap={f.cap} /></div>}
       <div className="txt">{migas}
         {f.borrador && <div className="borrador"><b>Borrador</b><p className="aviso">{f.falta || "Falta terminarla y comprobarla."}</p></div>}
+        <Corregida id={id} />
         {modos}<h1>{f.titulo}</h1><p className="nombres"><span lang="en">{f.en}</span>{f.simbolos.length > 0 && `, se escribe ${f.simbolos.slice(0, 3).join(", ")}`}</p>
         <Html html={f.respuesta} como="p" clase="entrada" />
         {f.formula && <Html html={f.formula} clase="ec formula" />}{f.formula && f.figura && <Cuenta />}

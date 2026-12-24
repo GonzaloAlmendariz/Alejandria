@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { alDia, anota, useAvance } from "../avance/almacen";
 import { conocidas, dia, guardadas } from "../avance/eventos";
 import { avances, consultas, DE_GUIA, estudio, luzDe } from "../avance/inicio";
+import { corregidas } from "../avance/correcciones";
 import { deFuera, delObjetivo, objetivoElegido, OBJETIVOS } from "../avance/objetivo";
 import { sesionDe } from "../avance/repaso";
 import { pendientes as previas, sabidas, siguientes } from "../avance/siguiente";
@@ -27,6 +28,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
   const cuales = CAPITULOS.map((c) => luzDe(c.fichas.map((f) => estados.get(f.id)!.estado))).join(""), luces = useMemo(() => [...cuales].map(Number), [cuales]);
   const nuevas = useMemo(() => (listo && vistas ? new Set(luces.flatMap((l, i) => (l > vistas![i] ? [i + 1] : []))) : SIN_MARCAR), [luces, listo]);
   useEffect(() => { if (listo) vistas = luces; }, [luces, listo]);
+  const corrige = useMemo(() => corregidas(eventos), [eventos]);
   const objetivo = objetivoElegido(eventos), fuera = useMemo(() => deFuera(objetivo, fichas), [objetivo]);
   const m = useMemo(() => {
     const { curso, otra, visitas } = estudio(eventos, porId), va = curso && !curso.terminada && !conocidas(eventos).has(curso.f.id) ? curso : null;
@@ -54,6 +56,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
         : <>{antes && elRepaso}{elEstudio()}{!antes && elRepaso}</>}
     </div>
       <div className="cartel"><div className="marco"><Faro luces={luces} nuevas={nuevas} />{[["10%", "Laboratorio"], ["24%", "Evaluación de impacto"], ["38%", "Encuestas"], ["54.5%", "Estadística"], ["67%", "Matemática"]].map(([y, t]) => <p key={t} className="rot" style={{ top: y }}>{t === "Laboratorio" ? <a href="#/laboratorio">{t}</a> : t}</p>)}</div></div></div>
+    <Filas titulo="Fichas leídas que se corrigieron" n={4} todas="fichas" l={[...corrige].filter(([x]) => porId.has(x)).map(([x, c]) => <a key={x} href={`#/ficha/${x}`}><span><span data-titulo>{porId.get(x)!.titulo}</span><small className="menor">{[...new Set(c.map((y) => y.parte))].join(" y ")}</small></span></a>)} />
     <Filas titulo="Dudas anotadas" todas="dudas" l={dudas.map((e) => e.tipo === "nota" && <a key={e.id} href={`#/ficha/${e.ficha}`}><span><span className="port-corta">{e.texto}</span><small className="menor">{porId.get(e.ficha)!.titulo}</small></span></a>)} n={4} />
     {guias.length > 0 && <Filas titulo="Guías de trabajo" l={guias.map((g) => <a key={g.id} href={`#/guia/${g.id}`}>{g.titulo}</a>)} />}
     <Filas titulo="Fichas guardadas" todas="fichas" l={[...guardo].reverse().map((x) => <a key={x} href={`#/ficha/${x}`}><span><span data-titulo>{porId.get(x)!.titulo}</span><small className="menor">Capítulo {porId.get(x)!.cap}</small></span></a>)} n={8} />

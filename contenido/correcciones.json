@@ -1,0 +1,143 @@
+[
+ {
+  "id": "opcion-correcta",
+  "fecha": "2026-12-24",
+  "parte": "Problemas",
+  "fichas": [
+   "agrupados",
+   "aguanta",
+   "areas",
+   "boot-no",
+   "calibracion",
+   "coeficiente",
+   "combinar",
+   "conglomerados",
+   "cubo",
+   "cuotas",
+   "deff",
+   "did",
+   "dos-etapas",
+   "emparejar",
+   "estratos",
+   "eventos",
+   "fiabilidad",
+   "ficha-tecnica",
+   "filtraciones",
+   "horvitz",
+   "icc",
+   "intervalo",
+   "iv",
+   "likert",
+   "limite-central",
+   "mal-elegidos",
+   "malos",
+   "metodos",
+   "mita",
+   "modo",
+   "multinivel",
+   "no-responde",
+   "omitida",
+   "otro-lugar",
+   "panel",
+   "paralelas",
+   "pesos-regresion",
+   "poder",
+   "prohibidas",
+   "rao-scott",
+   "razon",
+   "rd",
+   "recorte",
+   "regresion-sombra",
+   "reparto",
+   "replicas",
+   "residuos",
+   "robusto",
+   "se-puede-sortear",
+   "segunda-visita",
+   "sesgo-varianza",
+   "si-no",
+   "sintetico",
+   "sistematico",
+   "subgrupos",
+   "t-no-z",
+   "valor-p",
+   "varias-aulas",
+   "verosimilitud"
+  ],
+  "antes": "En una pregunta con opciones, la solución nombraba una posición, por ejemplo \"La primera\". En pantalla, la opción correcta estaba en otro lugar.",
+  "ahora": "La solución repite el texto de la opción correcta.",
+  "motivo": "Las opciones cambian de orden en pantalla."
+ },
+ {
+  "id": "resultado-uno",
+  "fecha": "2026-12-24",
+  "parte": "Problemas",
+  "fichas": [
+   "altura",
+   "buen-estimador",
+   "curvatura",
+   "delta",
+   "determinante",
+   "dos-mandos",
+   "matriz",
+   "parcial",
+   "pedacitos",
+   "peso",
+   "producto",
+   "punto",
+   "rango",
+   "tcl-demo"
+  ],
+  "antes": "La solución de un problema mostraba un 1 donde iba el resultado.",
+  "ahora": "Muestra el resultado con su cuenta.",
+  "motivo": "El número se dibujaba como el comienzo de una lista."
+ },
+ {
+  "id": "r-pesos",
+  "fecha": "2026-12-24",
+  "parte": "Código en R",
+  "fichas": [
+   "replicas",
+   "segunda-visita"
+  ],
+  "antes": "El código no incluía los pesos de la encuesta.",
+  "ahora": "Los incluye al declarar el diseño.",
+  "motivo": "Sin pesos, el resultado describe a la muestra y no a la población."
+ },
+ {
+  "id": "r-deff",
+  "fecha": "2026-12-24",
+  "parte": "Código en R",
+  "fichas": [
+   "deff"
+  ],
+  "antes": "El código usaba `deff = TRUE`, que descuenta la parte de la población ya entrevistada.",
+  "ahora": "Usa `deff = \"replace\"`, que compara con una muestra simple de una población enorme, como la fórmula de la ficha.",
+  "motivo": "Con una población chica, los dos resultados son distintos."
+ },
+ {
+  "id": "r-mismas-personas",
+  "fecha": "2026-12-24",
+  "parte": "Código en R",
+  "fichas": [
+   "coeficiente",
+   "iv"
+  ],
+  "antes": "El código podía comparar regresiones hechas con personas distintas.",
+  "ahora": "Primero deja solo a quienes tienen todos los datos.",
+  "motivo": "Cada regresión descarta por su cuenta a quien le falta un dato."
+ },
+ {
+  "id": "calculadora-t",
+  "fecha": "2026-12-24",
+  "parte": "Calculadora",
+  "fichas": [
+   "emd",
+   "error-estandar",
+   "poder"
+  ],
+  "antes": "La calculadora usaba 1.96 con cualquier cantidad de casos.",
+  "ahora": "Usa la distribución t.",
+  "motivo": "Con pocos casos, 1.96 da un intervalo demasiado angosto y un poder demasiado alto."
+ }
+]
