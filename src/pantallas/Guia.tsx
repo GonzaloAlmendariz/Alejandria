@@ -1,3 +1,6 @@
+import { useEffect } from "react";
+import { anota, avanceActual } from "../avance/almacen";
+import { DE_GUIA } from "../avance/inicio";
 import { guias } from "../catalogo";
 import { NoEncontrada } from "../comun/Aviso";
 import { Copiable, Html } from "../comun/piezas";
@@ -13,6 +16,8 @@ export function Guia({ id }: { id: string }) {
 
 function UnaGuia({ g }: { g: GuiaT }) {
   const [v, pon] = useRecuerdo<Valores>("calculadoras", alAbrir(g)), [propio, ponPropio] = useRecuerdo("entrevistas-propias", false);
+  // La guía abierta queda entre las consultas de la Portada.
+  useEffect(() => { const ficha = DE_GUIA + g.id, u = avanceActual().eventos.findLast((e) => e.tipo === "abrio"); if (u?.tipo !== "abrio" || u.ficha !== ficha) anota({ tipo: "abrio", ficha }); }, [g.id]);
   const cambia = (cual: string, x: Record<string, string>, campo: string) => {
     // Manda lo último que se escribió: el margen, o un número de entrevistas propio.
     const p = cual === "deff" && campo === "n" ? Boolean(x.n.trim()) : cual === "cuanta-gente" ? false : propio;
