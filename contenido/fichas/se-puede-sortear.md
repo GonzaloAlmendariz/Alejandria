@@ -6,7 +6,7 @@ preguntas: ["¿Es justo sortear quién recibe ayuda?", "¿Cómo sorteo si al fin
 respuesta: "Sortear es razonable cuando no alcanza para todos y nadie queda peor. Quien lo necesita con urgencia no entra al sorteo."
 figura: se-puede-sortear
 confunde:
-  - [sorteo, "Esa ficha explica por qué funciona. Esta, cuándo corresponde hacerlo."]
+  - [sorteo, "**\"Sortear siempre es injusto, porque alguien se queda sin el programa.\"** Es falso cuando no alcanza para todos: alguien se iba a quedar sin él de todas formas, y el sorteo da a cada quien la misma oportunidad. La otra ficha explica por qué funciona. Esta, cuándo corresponde hacerlo."]
 ---
 ## La idea
 Hay 200 vacantes y 500 personas que cumplen los requisitos.

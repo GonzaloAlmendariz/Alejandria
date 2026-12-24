@@ -16,9 +16,9 @@ ejercicios: [c01-esperanza-01, c01-ee-03]
 apuesta:
   p: "En esta ciudad de 900 hogares pasas de entrevistar a 100 a entrevistar a 400. ¿Qué le pasa al error estándar?"
   o: [Baja a menos de la mitad, Baja justo a la mitad, Baja a un cuarto]
-  x: "Va de 0.85 a 0.34. El cuádruple de encuestas ya lo reduce a la mitad y, además, entrevistaste a casi la mitad de la ciudad, así que queda menos al azar. En una ciudad enorme bajaría justo a la mitad."
+  x: "Va de 0.85 a 0.34. El cuádruple de entrevistas ya lo reduce a la mitad y, además, entrevistaste a casi la mitad de la ciudad, así que queda menos al azar. En una ciudad enorme bajaría justo a la mitad."
 confunde:
-  - [varianzas, "La desviación estándar mide cuánto se diferencian los hogares entre sí. El error estándar mide cuánto se diferencian los promedios de distintas muestras."]
+  - [varianzas, "**\"Con un error estándar de 0.85, los hogares se diferencian en unos 0.85 soles.\"** Es falso. Eso lo mide la desviación estándar, que en La Ciudad es de 9.02. El error estándar mide cuánto se diferencian los promedios de distintas muestras."]
   - [cuanta-gente, "El margen de error es unas dos veces el error estándar, con 95 % de confianza."]
 ---
 ## Notación
@@ -42,6 +42,10 @@ En general, $N$ y $S^2$ son de la población; $n$ y $s^2$, de tu muestra. La úl
 - $s^2$ | **La varianza de la muestra.** Reemplaza a $S^2$ cuando solo tienes tus datos. $$s^2=\frac{1}{n-1}\sum_{i\in\mathcal S}(y_i-\bar y)^2$$ | con $\{A,D\}$: $18$
 - $Z_i$ | **La indicadora de inclusión.** Vale 1 si la unidad $i$ salió en la muestra y 0 si no salió. $$Z_i=\begin{cases}1&\text{si } i\in\mathcal S\\[2pt]0&\text{si no}\end{cases}$$ | con $\{A,D\}$: $Z_A=1,$ $Z_B=0,$ $Z_C=0,$ $Z_D=1$
 - $E,\;V$ $\operatorname{Cov}$ | **Esperanza, varianza y covarianza.** Aquí siempre se toman sobre todas las muestras posibles, no sobre los hogares. | sobre las 6 parejas
+- $\widehat V(\bar y)$ | **La varianza estimada de la media.** Usa $s^2$ en lugar de $S^2$. | con $\{A,D\}$: $4.5$
+
+### Símbolos de fichas anteriores
+- $A,\;B,\;C,\;D$ | **Las cuatro casas.** Gastan 2, 4, 6 y 8. |
 
 Los símbolos son los de la lista de Lohr (3.ª edición). Hay dos eses distintas: $\mathcal S$ es un conjunto de unidades y $S$ es una desviación estándar.
 
@@ -123,7 +127,9 @@ Que $\widehat V$ sea insesgado no hace insesgada a su raíz. El SE queda un poco
 :::
 
 ## Demostración
-La demostración escribe $\bar y$ con las indicadoras. Así toda la dificultad pasa a unas variables que solo valen 0 o 1. Al lado de cada paso está la regla que usa, la ficha que la explica y la misma cuenta con las cuatro casas.
+**El plan.** El promedio cambia de una muestra a otra porque cambia quién entra. Por eso $\bar y$ se escribe con las indicadoras: la dificultad pasa a unas variables que solo valen 0 o 1, y los gastos quedan fijos. Se calculan la esperanza, la varianza y la covarianza de esas variables, y con ellas las de $\bar y$.
+
+Al lado de cada paso está la regla que usa, la ficha que la explica y la misma cuenta con las cuatro casas.
 
 ### 1. Media con indicadoras
 :::anota

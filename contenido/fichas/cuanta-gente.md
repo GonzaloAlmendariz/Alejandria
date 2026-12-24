@@ -2,7 +2,7 @@
 en: sample size
 simbolos: [n, "n₀", MOE, e]
 alias: [tamaño de muestra, margen de error, número de encuestas, cantidad de casos, error máximo, precisión, margin of error, "385"]
-preguntas: ["¿Cuánta gente tengo que encuestar?", "¿A cuántas personas tengo que entrevistar?", "¿Cuántas encuestas necesito para un margen de 5 puntos?", "¿Qué margen de error pongo en la ficha técnica?"]
+preguntas: ["¿Cuánta gente tengo que encuestar?", "¿A cuántas personas tengo que entrevistar?", "¿Cuántas entrevistas necesito para un margen de 5 puntos?", "¿Qué margen de error pongo en la ficha técnica?"]
 respuesta: "Es la muestra con la que unas dos veces el error estándar iguala el margen que aceptas. Para la mitad del margen, hace falta el cuádruple."
 formula: |
   $$\n{1}{n_0}=\frac{{\n{2}{z^2\,}}{\n{3}{p(1-p)}}}{\n{4}{e^2}}$$
@@ -13,7 +13,7 @@ formula: |
 figura: margen
 calculadora: cuanta-gente
 confunde:
-  - [intervalo, "El margen de error es la mitad del ancho del intervalo."]
+  - [intervalo, "**\"Con el doble de entrevistas, el margen baja a la mitad.\"** Es falso. Baja 29 %. Para la mitad hace falta el cuádruple de entrevistas. El margen de error es la mitad del ancho del intervalo."]
   - [fpc, "La fórmula supone una población enorme. Si es chica, ajusta con la corrección."]
 ---
 ## La idea
@@ -93,7 +93,7 @@ $n_0=(zS/e)^2$.
 $(1.96\cdot12/2)^2=11.76^2=138.3$, que se redondea a 139.
 :::
 ### Ajuste por no respuesta
-Necesitas 400 encuestas completas y esperas que responda el 80 %. ¿A cuántas personas tienes que sortear?
+Necesitas 400 entrevistas completas y esperas que responda el 80 %. ¿A cuántas personas tienes que sortear?
 :::respuesta 500
 Correcto: 400/0.8.
 :::

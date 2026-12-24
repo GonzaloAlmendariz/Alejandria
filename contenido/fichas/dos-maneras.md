@@ -17,7 +17,7 @@ apuesta:
   o: ["3, uno por persona", "2, uno por variable", "6, uno por dato"]
   x: "La flecha de una variable tiene un número por persona. Cada número avanza por su propio eje."
 confunde:
-  - [punto, "Allá se comparan dos flechas por su ángulo. Aquí se aprende a ver una variable como flecha."]
+  - [punto, "**\"Una base solo se puede dibujar con un punto por persona.\"** Es falso. También se dibuja con una flecha por variable, en un espacio con un eje por persona. La otra ficha compara dos de esas flechas por su ángulo."]
 ---
 ## Notación
 :::anota
@@ -33,6 +33,7 @@ $$\n{1}{\mathbf x}=(1,2,3)\qquad\n{2}{\lVert\mathbf x\rVert}$$
 - $\lVert\mathbf x\rVert$ | **El largo** de la flecha. | 
 - $\bar x$ | **El promedio** de la columna. | $2$
 - $S^2$ | **La varianza,** con $n-1$. | $1$
+- $a$ | **Un número que multiplica a toda la flecha.** |
 
 ## Definición y supuestos
 Una base con $n$ personas y dos variables se puede dibujar de dos maneras.
@@ -72,10 +73,15 @@ $$\lVert\mathbf x\rVert^2=\n{1}{n\bar x^2}+\n{2}{(n-1)S^2}$$
 :::
 
 ## Demostración
+**El plan.** Una flecha con muchos ejes no se puede dibujar, pero su largo sí se calcula: cada persona agrega un eje perpendicular, y se usa Pitágoras cada vez. Eso da (a). Sin el promedio, ese largo al cuadrado es la varianza por $n-1$. (c) junta las dos partes, y el cruce vale cero porque las distancias al promedio suman cero.
+
 ### 1. Largo con dos personas
 :::boceto pitagoras 4 3
 
 La flecha $(x_1,x_2)$ avanza $x_1$ a la derecha y $x_2$ hacia arriba. Por Pitágoras, su largo al cuadrado es $x_1^2+x_2^2$.
+:::cuenta La flecha (4, 3)
+$16+9=25$. El largo es 5.
+:::
 ### 2. Largo con más personas
 Sobre ese piso, sube $x_3$. El piso y la subida forman otro ángulo recto:
 :::anota
@@ -98,6 +104,9 @@ por la definición de $S^2$. **Queda probado (b).**
 :::usa n-1
 Se divide entre $n-1$ porque a esa flecha le falta una dirección.
 :::
+:::cuenta Con (1, 2, 3)
+Sin el promedio queda $(-1,0,1)$. Su largo al cuadrado es 2, que es $(3-1)\cdot1$.
+:::
 ### 4. Suma de las dos partes
 Escribe $x_i=\bar x+(x_i-\bar x)$, eleva al cuadrado y suma:
 :::anota
@@ -109,6 +118,9 @@ $$\sum x_i^2=\n{1}{n\bar x^2}+2\bar x\n{2}{\sum(x_i-\bar x)}+\n{3}{\sum(x_i-\bar
 **Queda probado (c).**
 :::usa sumatorias
 Los desvíos respecto del promedio siempre suman cero.
+:::
+:::cuenta Con (1, 2, 3)
+$1+4+9=14$, y $3\cdot2^2+2\cdot1=14$.
 :::
 :::nota Relación con Pitágoras
 El promedio y lo que varía son dos flechas en ángulo recto. La columna original es el lado largo.

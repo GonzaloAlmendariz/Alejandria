@@ -11,6 +11,8 @@ formula: |
   3 arriba | termina en la última
   4 abajo | lo que sumas en cada vuelta
 figura: sumatoria
+confunde:
+  - [esperanza, "**\"La suma de los cuadrados es el cuadrado de la suma.\"** Es falso. Con 1 y 2, los cuadrados suman 5 y el cuadrado de la suma es 9. La esperanza también es una suma, y en ella cada valor se multiplica por su probabilidad."]
 ---
 ## La idea
 El signo $\sum$ es una S griega, de suma. Con las cuatro casas, que gastan 2, 4, 6 y 8:

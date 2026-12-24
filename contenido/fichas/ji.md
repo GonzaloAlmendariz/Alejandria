@@ -11,7 +11,7 @@ formula: |
 figura: ji
 calculadora: ji
 confunde:
-  - [independencia, "La independencia es la hipótesis. Chi cuadrado mide qué tan lejos quedaron tus datos."]
+  - [independencia, "**\"Un chi cuadrado grande indica una relación fuerte.\"** Es falso. También crece con la cantidad de casos: con el doble de gente y los mismos porcentajes, se duplica. La independencia es la hipótesis. Chi cuadrado mide qué tan lejos quedaron los datos."]
   - [rao-scott, "En una encuesta por manzanas o con pesos, el chi cuadrado común da demasiadas falsas alarmas."]
 ---
 ## La idea
@@ -58,7 +58,7 @@ $$\n{1}{0.30}\cdot\n{2}{120}=36$$
 2 abajo | jóvenes
 :::
 :::
-### Chi cuadrado con el doble de encuestas
+### Chi cuadrado con el doble de entrevistas
 Repites la encuesta con el doble de gente y obtienes exactamente los mismos porcentajes. ¿Qué pasa con $\chi^2$?
 :::opciones
 - Se duplica :: Correcto. Cada distancia se duplica y al cuadrado da 4. Lo esperado también se duplica, y $4/2=2$.

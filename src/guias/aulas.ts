@@ -6,7 +6,7 @@ export const aulas: Modelo = {
     n: { r: "Alumnos en total", de: "600" },
     b: { r: "Alumnos por aula", de: "10" },
     a: { r: "Costo por aula, S/", de: "60" },
-    q: { r: "Costo por encuesta, S/", de: "5" },
+    q: { r: "Costo por entrevista, S/", de: "5" },
   },
   hace: ({ r, n: total, b, a, q }) => {
     if (!(r >= 0 && r <= 1)) return "La correlación va de 0 a 1.";

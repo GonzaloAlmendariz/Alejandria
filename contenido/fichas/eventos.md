@@ -14,7 +14,7 @@ apuesta:
   o: ["No necesariamente: todos se miden contra el mismo período", "Sí, tres de tres no es azar", "Sí, y hay que descartar el estudio"]
   x: "Si el período de referencia salió bajo por azar, todos los demás suben juntos. Sus errores tienen correlación de 0.5."
 confunde:
-  - [did, "La doble resta es un solo punto de este gráfico."]
+  - [did, "**\"Cada punto muestra el cambio respecto del período anterior.\"** Es falso. Todos se miden contra un mismo período, el justo anterior al programa. La doble resta es un solo punto de este gráfico."]
   - [paralelas, "Los puntos previos en cero apoyan el supuesto. No lo prueban."]
 ---
 ## Notación
@@ -31,6 +31,7 @@ $$\n{1}{\theta}_{\n{2}{k}}=\n{3}{D_k}-\n{4}{D_{-1}}$$
 - $-1$ | **El período de referencia,** el último sin programa. | $\theta_{-1}=0$ siempre
 - $\theta_k=D_k-D_{-1}$ | **Cuánto cambió la brecha** desde la referencia. |
 - $s^2$ | **La varianza de cada $D_k$.** |
+- $K$ | **Cuántos períodos hay.** | $6$
 
 ## Definición y supuestos
 1. Todos los del grupo 1 empiezan **en la misma fecha**, y el grupo 0 no recibe nunca.
@@ -53,6 +54,8 @@ $$V(\hat\theta_k)=\n{1}{2}\,\n{2}{s^2}\quad\operatorname{Corr}(\hat\theta_j,\hat
 :::
 
 ## Demostración
+**El plan.** Cada punto del gráfico es una doble resta contra el mismo período de referencia, así que (a) ya está casi demostrada. Para (b) se cuentan promedios y parámetros: si hay tantos de unos como de otros, la regresión copia los promedios. Para (c) se mira qué comparten dos puntos, que es la referencia.
+
 ### 1. Doble resta en cada punto
 Es una doble resta:
 :::anota
@@ -63,6 +66,9 @@ $$\theta_k=\n{1}{D_k}-\n{2}{D_{-1}}$$
 Para $k\ge0$, da el efecto en ese período. Para $k<-1$ no hay programa en ninguno de los dos momentos: el efecto es cero y, con tendencias paralelas, también la resta. **Queda probado (a).**
 :::usa did
 $E(\text{DD})=\text{ATT}$.
+:::
+:::cuenta Con brechas inventadas
+Las brechas son 4, 4 y 6 en los períodos $-2$, $-1$ y $0$. Entonces $\theta_{-2}=0$ y $\theta_0=2$.
 :::
 ### 2. Coeficientes de la regresión
 Con $K$ períodos y dos grupos hay $2K$ promedios. Los parámetros son otros tantos:
@@ -76,6 +82,9 @@ La regresión reproduce los promedios sin error. En $-1$ la brecha es la constan
 :::usa interaccion
 Tantos coeficientes como promedios.
 :::
+:::cuenta De −3 a 2
+Son 6 períodos y 12 promedios. Los parámetros son $6+1+5=12$.
+:::
 ### 3. Referencia compartida
 $V(D_k-D_{-1})=2s^2$, por independencia. Para dos puntos distintos,
 :::anota
@@ -87,6 +96,9 @@ $$\operatorname{Cov}(\n{1}{D_j}-\n{2}{D_{-1}},\;\n{1}{D_k}-\n{2}{D_{-1}})=\n{3}{
 Divide entre $2s^2$. **Queda probado (c).**
 :::usa covarianza
 Solo la parte común aporta covarianza.
+:::
+:::cuenta Si cada brecha tiene varianza 1
+Cada punto tiene varianza 2 y dos puntos comparten 1: $\tfrac12$. Una referencia muy alta baja a todos los demás a la vez.
 :::
 :::nota Lectura del gráfico
 Todos los puntos previos arriba, planos, es lo que hace una referencia que salió baja. Lo preocupante es una **pendiente**: puntos previos que van subiendo y siguen subiendo después.

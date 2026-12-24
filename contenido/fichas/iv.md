@@ -16,8 +16,8 @@ apuesta:
   o: ["No, el vale tampoco debe actuar por otra vía", "Sí, el sorteo garantiza todo", "Sí, si la muestra es grande"]
   x: "Si el vale también trae un bono de pasaje, el ingreso cambia por otra vía. El sorteo no evita eso."
 confunde:
+  - [omitida, "**\"El mejor instrumento es el que más se relaciona con el resultado.\"** Es falso. Debe cambiar la participación, y llegar al resultado solo por esa vía. Un control corrige por una variable que mediste. Un instrumento sirve aunque no sepas qué falta."]
   - [ofrecido, "El mismo cálculo con dos grupos. Aquí el instrumento puede ser cualquier variable, y casi nunca la sorteaste tú."]
-  - [omitida, "Un control corrige por una variable que mediste. Un instrumento sirve aunque no sepas qué falta."]
 ---
 ## Notación
 :::anota
@@ -33,6 +33,12 @@ $$\n{1}{\operatorname{Cov}}(\n{2}{Z},\n{3}{Y})$$
 - $\pi$ | **Primera etapa.** Cuánto cambia $D$ con $Z$. | $0.6-0.2=0.4$
 - $\rho$ | **Forma reducida.** Cuánto cambia $Y$ con $Z$. | $60$ soles
 - $\beta$ | **El efecto de $D$.** | $60/0.4=150$
+- $\gamma$ | **Lo que $Z$ cambia en $Y$ por otra vía.** Se lee "gamma". | $10$ soles
+- $q$ | **La proporción con $Z=1$.** |
+- $\alpha$ | **El promedio de $Y$** cuando $D$ y $u$ valen cero. |
+
+### Símbolos de fichas anteriores
+- $Y$ | **El resultado** que quieres explicar. |
 
 En muestreo estas letras tienen otro uso: $Z$ es salir en la muestra, $\pi$ la probabilidad de inclusión y $\rho$ la correlación intraclase.
 
@@ -70,6 +76,8 @@ $$\n{1}{\beta}+\frac{\n{2}{\gamma}}{\n{3}{\pi}}$$
 :::
 
 ## Demostración
+**El plan.** La participación se relaciona con cosas que no mediste, y por eso la regresión común tiene sesgo. El instrumento no se relaciona con ellas. Si las covarianzas se toman con $Z$, esa parte vale cero y se despeja $\beta$. (b) es el caso de dos grupos, y (c) repite la cuenta cuando $Z$ también actúa por otra vía.
+
 ### 1. Covarianzas con $Z$
 :::anota
 $$\operatorname{Cov}(Z,Y)=\n{1}{\beta}\operatorname{Cov}(Z,D)+\n{2}{\operatorname{Cov}(Z,u)}$$
@@ -79,6 +87,9 @@ $$\operatorname{Cov}(Z,Y)=\n{1}{\beta}\operatorname{Cov}(Z,D)+\n{2}{\operatornam
 Divide, que por (1) se puede. **Queda probado (a).**
 :::usa covarianza
 La covarianza reparte sumas, y con una constante es cero.
+:::
+:::cuenta Los vales
+Si la mitad ganó el vale, $\operatorname{Cov}(Z,Y)=\tfrac14\cdot60=15$ y $\operatorname{Cov}(Z,D)=\tfrac14\cdot0.4=0.1$. El cociente es $150$.
 :::
 :::nota Comparación con la regresión común
 Con $D$ en lugar de $Z$ sale $\beta+\tfrac{\operatorname{Cov}(D,u)}{V(D)}$. El último término es el sesgo que el instrumento evita.

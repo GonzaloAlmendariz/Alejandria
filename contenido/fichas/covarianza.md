@@ -16,7 +16,7 @@ apuesta:
   o: [La suma de ingreso y gasto, La diferencia entre ingreso y gasto, Varían lo mismo]
   x: "Al sumar, las distancias al promedio se refuerzan. Al restar, se cancelan en parte. La diferencia entre las dos varianzas es cuatro veces la covarianza."
 confunde:
-  - [independencia, "Si son independientes, la covarianza es cero. Al revés no vale: puede ser cero y que una dependa por completo de la otra."]
+  - [independencia, "**\"Si la covarianza es cero, las variables no tienen relación.\"** Es falso. No tienen relación en línea recta, y aun así una puede depender por completo de la otra. En el otro sentido sí vale: si son independientes, la covarianza es cero."]
   - [varianzas, "La varianza es la covarianza de una variable consigo misma."]
 ---
 ## Notación
@@ -31,6 +31,13 @@ $$\operatorname{Cov}(\n{1}{X},\n{2}{Y})=\n{3}{-}\tfrac1{12}$$
 - $\operatorname{Cov}(X,Y)$ | **La covarianza.** Sus unidades son las de $X$ por las de $Y$. | $-\tfrac1{12}$
 - $S_{xy}$ | **La covarianza en una población,** con dos datos por unidad. $$S_{xy}=\frac1{N-1}\sum_{i=1}^{N}(x_i-\bar x_{\mathcal U})(y_i-\bar y_{\mathcal U})$$ | para una lista
 - $\operatorname{Corr}(X,Y)$ | **La correlación,** también $\rho$ o $r$. No tiene unidades y va de −1 a 1. $$\frac{\operatorname{Cov}(X,Y)}{\sqrt{V(X)\,V(Y)}}$$ | $-\tfrac13$
+- $\mu_X,\;\mu_Y$ | **Las dos esperanzas.** | $\tfrac12$ y $\tfrac12$
+- $\sigma_X,\;\sigma_Y$ | **Las dos desviaciones estándar.** | $\tfrac12$ y $\tfrac12$
+- $U,\;W$ | **Las distancias al centro,** $X-\mu_X$ e $Y-\mu_Y$. Solo aparecen en el paso 2. |
+
+### Símbolos de fichas anteriores
+- $a,\;b$ | **Constantes** que multiplican a $X$ y a $Y$. |
+- $Z_A,\;Z_B$ | **Si salieron la casa A y la casa B:** 1 si sí, 0 si no. |
 
 ## Figura recorrido-covarianza | Covarianza con rectángulos
 Cada hogar aporta un rectángulo. La fórmula suma sus áreas, resta las que van al revés y divide el resultado.
@@ -72,6 +79,8 @@ $$\n{1}{-1}\le\operatorname{Corr}(X,Y)\le\n{2}{1}$$
 :::
 
 ## Demostración
+**El plan.** Las tres partes salen de abrir un producto y reconocer lo que queda. En (a) es el de las dos distancias. En (b) es el cuadrado de una suma, y ahí aparece la covarianza. Para (c) se usa que una varianza nunca es negativa: aplicada a la suma y a la resta, deja a la correlación entre −1 y 1.
+
 Llama $\mu_X$ y $\mu_Y$ a las dos esperanzas, y $\sigma_X$ y $\sigma_Y$ a las dos desviaciones estándar.
 ### 1. Desarrollo del producto
 :::anota

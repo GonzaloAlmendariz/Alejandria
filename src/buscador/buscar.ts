@@ -36,7 +36,7 @@ export type Hallazgo = { id: string; /** Por qué salió, si no se ve en el tít
 export type Respuesta = { hallazgos: Hallazgo[]; firme: boolean; /** Lo escrito es el nombre o el símbolo de una ficha, o su comienzo. */ comienza: boolean };
 type Busca = (consulta: string) => Respuesta;
 const TOKENS = { tokenize: corta, processTerm: (t: string) => (VACIAS.has(t) ? null : raiz(t)) };
-const clave = (s: string) => corta(s).filter((t) => !VACIAS.has(t)).map(raiz).join(" ");
+export const clave = (s: string) => corta(s).filter((t) => !VACIAS.has(t)).map(raiz).join(" ");
 
 /** El pedazo de una nota donde está lo que se buscó. */
 function trozo(nota: string, palabras: string[]) {

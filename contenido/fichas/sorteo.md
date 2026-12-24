@@ -16,8 +16,8 @@ apuesta:
   o: [Nada raro. Puede pasar en un sorteo correcto, El sorteo falló y hay que repetirlo, El resultado ya no sirve]
   x: "El sorteo no garantiza grupos iguales. Garantiza que ninguna diferencia previa favorezca siempre a un lado. Repetirlo hasta obtener el resultado que prefieres anula esa garantía, salvo que lo planifiques y lo tomes en cuenta."
 confunde:
+  - [error-estandar, "**\"Un buen sorteo deja los dos grupos iguales.\"** Es falso. Los deja iguales en promedio, contando todos los sorteos posibles. Uno solo puede salir desparejo, y el error estándar mide cuánto afecta eso. Es la misma teoría, con la resta de dos promedios."]
   - [dos-sorteos, "Este sorteo decide quién recibe el programa. El otro decide a quién encuestas. Sirven para cosas distintas."]
-  - [error-estandar, "Es la misma teoría: una parte de la población, sacada al azar. Ahora se restan dos promedios."]
 ---
 ## Notación
 El numerito de abajo dice de qué grupo hablas:
@@ -35,6 +35,13 @@ $$\n{1}{\hat\tau}=\bar y_{\n{2}{1}}-\bar y_{\n{3}{0}}$$
 - $S_1^2,\;S_0^2$ | **Las varianzas de $Y(1)$ y de $Y(0)$** entre todas las unidades, con $N-1$ abajo. | $\tfrac53$ y $\tfrac{20}3$
 - $S_\tau^2$ | **La varianza de los efectos.** No se puede estimar. | $\tfrac53$
 - $s_1^2,\;s_0^2$ | **Las varianzas que ves** dentro de cada grupo. | con A y D: $4.5$ y $2$
+- $u_i=Y_i(1)+\tfrac{n_1}{n_0}Y_i(0)$ | **Los dos resultados de una unidad en un solo número.** Sirve para el paso 2. | $7,10,13,16$
+- $S_u^2$ | **La varianza de los $u_i$.** | $15$
+- $S_{10}$ | **La covarianza entre $Y(1)$ y $Y(0)$.** No se puede estimar. | $\tfrac{10}3$
+
+### Símbolos de fichas anteriores
+- $Y_i(1),\;Y_i(0)$ | **Lo que tendría $i$ con el programa y sin él.** | $5,6,7,8$ y $2,4,6,8$
+- $\bar Y(1),\;\bar Y(0)$ | **Sus promedios en todas las unidades.** | $6.5$ y $5$
 
 ## Definición y supuestos
 **Asignación aleatoria completa.** De las $N$ unidades del estudio se eligen $n_1$ por sorteo, de modo que cada conjunto de $n_1$ tenga la misma probabilidad. Es una muestra aleatoria simple. Lo que se sortea es quién muestra su $Y(1)$, y los demás muestran su $Y(0)$.
@@ -67,6 +74,8 @@ $$E\Bigl[\n{1}{\frac{s_1^2}{n_1}+\frac{s_0^2}{n_0}}\Bigr]=V(\hat\tau)+\n{2}{\fra
 :::
 
 ## Demostración
+**El plan.** Los dos promedios salen del mismo sorteo: quien cae en un grupo falta en el otro. No son independientes, y sus varianzas no se pueden sumar sin más. Por eso la resta se escribe como un solo promedio, el de una muestra simple, y se usa la varianza del capítulo 1. Queda un término que no se puede ver, y el paso 5 dice qué pasa al dejarlo fuera.
+
 ### 1. Dos muestras de una población
 El grupo con programa es una muestra aleatoria simple de los $Y_i(1)$. El de control lo es de los $Y_i(0)$. Por el capítulo 1, cada promedio es insesgado:
 :::anota

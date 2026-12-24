@@ -2,7 +2,7 @@
 en: design weight and weighted mean
 simbolos: [w, "1/π"]
 alias: [peso de diseño, media ponderada, ponderar, factor de elevación, sobremuestra, sobremuestreo, ponderación, weighted mean, design weight, base weight, factor de expansión básico, weighting, peso]
-preguntas: ["Hice más encuestas en una región, ¿cómo junto todo?", "¿Los pesos tienen que sumar la población?", "¿Cómo calculo el factor de expansión?"]
+preguntas: ["Hice más entrevistas en una región, ¿cómo junto todo?", "¿Los pesos tienen que sumar la población?", "¿Cómo calculo el factor de expansión?"]
 respuesta: "Es el inverso de la probabilidad de salir. Multiplicar por él devuelve a cada grupo el tamaño que tiene en la población."
 formula: |
   $$\n{1}{\bar y_w}=\frac{\n{2}{\sum_{\mathcal S}w_iy_i}}{\n{3}{\sum_{\mathcal S}w_i}},\quad \n{4}{w_i}=\frac1{\n{5}{\pi_i}}$$
@@ -19,8 +19,8 @@ apuesta:
   o: [Más que el gasto real, "El gasto real, porque hubo sorteo", Menos que el gasto real]
   x: "Siete de cada diez respuestas vienen del distrito que más gasta. Sale cerca de 27.7 y el real es 21.6. El sorteo fue justo dentro de cada distrito, no entre distritos."
 confunde:
+  - [calibracion, "**\"Si hubo sorteo, no hacen falta pesos.\"** Es falso si unos tenían más probabilidad de salir que otros: el promedio sin pesos se inclina hacia ellos. Calibrar es un paso posterior, que ajusta los pesos con datos de fuera, como un censo."]
   - [peso-idea, "Allí está la idea y el total. Aquí, el promedio ponderado, el sesgo de no ponderar y los pesos por etapas."]
-  - [calibracion, "Calibrar ajusta estos pesos con datos de fuera, como un censo."]
 ---
 ## Notación
 De las cuatro casas, D entra siempre y se sortea una de las otras tres.
@@ -37,6 +37,14 @@ $$\n{1}{w}_{\n{2}{A}}=\frac1{\n{3}{1/3}}=3$$
 - $\hat N=\sum_{\mathcal S}w_i$ | **La población estimada.** | $3+1=4$
 - $\bar y_w=\hat t/\hat N$ | **La media ponderada.** | $20/4=5$
 - $\bar y$ | **El promedio sin peso.** | $(4+8)/2=6$
+- $\bar\pi=n/N$ | **La probabilidad de salir, en promedio.** | $\tfrac12$
+- $\pi_g,\;\pi_{i\mid g}$ | **La probabilidad del grupo** y la de la persona si ya salió su grupo. |
+- $c$ | **Un número que multiplica a todos los pesos.** |
+
+### Símbolos de fichas anteriores
+- $n,\;N$ | **Cuántas casas salen y cuántas hay.** | $2$ y $4$
+- $Z_i$ | **Si salió:** 1 si sí, 0 si no. |
+- $\bar y_{\mathcal U}$ | **El promedio real.** | $5$
 
 ## Definición y supuestos
 El **peso de diseño** de una unidad es $w_i=1/\pi_i$. La **media ponderada** divide el total estimado entre la suma de los pesos.
@@ -81,6 +89,8 @@ $$w_i=\n{1}{w_{\text{grupo}}}\cdot\n{2}{w_{\text{persona en el grupo}}}$$
 Multiplicar todos los pesos por el mismo número no cambia $\bar y_w$.
 
 ## Demostración
+**El plan.** Quien tiene más probabilidad de salir aparece de más. Si su dato se divide entre esa probabilidad, al calcular la esperanza las dos se cancelan, y eso da (a). (b) muestra qué queda si no se divide: una covarianza. (c) y (d) son reglas de probabilidades y de fracciones.
+
 ### 1. Cancelación de las probabilidades
 Escribe la suma sobre toda la población, con las indicadoras, que son 1 si la casa salió y 0 si no:
 :::anota
@@ -120,6 +130,9 @@ $$w_i=\frac1{\pi_g\,\n{1}{\pi_{i\mid g}}}=\n{2}{\frac1{\pi_g}}\cdot\n{3}{\frac1{
 3 abajo | peso de la persona adentro
 :::
 **Queda probado (c).**
+:::cuenta Una manzana y un hogar
+La manzana sale con $\tfrac1{10}$ y el hogar, con $\tfrac15$. El peso es $10\cdot5=50$, que es $1$ entre $\tfrac1{50}$.
+:::
 ### 4. Cancelación del factor
 Con pesos $c\,w_i$, la $c$ sale de la suma de arriba y de la de abajo:
 :::anota
@@ -128,6 +141,9 @@ $$\frac{\sum \n{1}{c}\,w_iy_i}{\sum \n{2}{c}\,w_i}=\frac{\sum w_iy_i}{\sum w_i}$
 2 abajo | y todo lo de abajo: se cancelan
 :::
 **Queda probado (d).** Los totales sí cambian: para un total, los pesos tienen que sumar cerca de $N$.
+:::cuenta Pesos al doble
+Con B y D: $\dfrac{6\cdot4+2\cdot8}{6+2}=\dfrac{40}8=5$, igual que antes. El total pasa de 20 a 40.
+:::
 :::nota Sesgo de la media ponderada
 Es una división entre dos números que cambian con la muestra. En las cuatro casas da 3.5, 5 y 6.5, que promedian 5, porque ahí $\hat N$ siempre es 4. En general le queda un sesgo chico, que disminuye al crecer la muestra: ve [[razon|razón]].
 :::
@@ -219,9 +235,9 @@ $$\n{1}{\frac{30+70}2}=50\qquad \n{2}{0.8}\cdot30+\n{3}{0.2}\cdot70=38$$
 La diferencia es 12.
 :::
 ### Tamaño de muestra y suma de pesos
-Tu base tiene 1200 encuestas y los pesos suman 1 000 000. ¿Qué tamaño tiene tu muestra?
+Tu base tiene 1200 entrevistas y los pesos suman 1 000 000. ¿Qué tamaño tiene tu muestra?
 :::opciones
-- 1200 :: Correcto. Los pesos dicen a quién representa cada encuesta. No crean encuestas nuevas.
+- 1200 :: Correcto. Los pesos dicen a quién representa cada entrevista. No crean entrevistas nuevas.
 - 1 000 000 :: Con ese $n$, casi todo saldría significativo. Es un error frecuente al usar los pesos como si fueran frecuencias.
 - Entre 1200 y 1 000 000, según los pesos :: Puede equivaler a menos de 1200, si los pesos son muy desiguales, pero nunca más.
 :::
@@ -283,9 +299,9 @@ svymean(~aprueba, d)
 1. Por qué el total ponderado acierta en promedio, con cualquier diseño.
 1. Cuándo el promedio sin peso tiene sesgo y hacia dónde.
 1. Por qué los pesos de cada etapa se multiplican.
-1. Por qué pesos que suman un millón no dan un millón de encuestas.
+1. Por qué pesos que suman un millón no dan un millón de entrevistas.
 :::modelo Cuándo el promedio sin peso tiene sesgo y hacia dónde.
-Tiene sesgo cuando la probabilidad de salir está relacionada con lo que se mide. Si salen más quienes tienen valores altos, el promedio sale alto. Ejemplo: dos zonas de 800 000 y 200 000 personas, con 600 encuestas cada una, y 40 y 60 % de respuestas a favor. Sin peso sale 50 %. Con peso, 44 %.
+Tiene sesgo cuando la probabilidad de salir está relacionada con lo que se mide. Si salen más quienes tienen valores altos, el promedio sale alto. Ejemplo: dos zonas de 800 000 y 200 000 personas, con 600 entrevistas cada una, y 40 y 60 % de respuestas a favor. Sin peso sale 50 %. Con peso, 44 %.
 - No basta con que las probabilidades sean distintas.
 - Tienen que ir juntas con lo que se mide.
 - El sesgo va hacia el grupo que aparece de más.

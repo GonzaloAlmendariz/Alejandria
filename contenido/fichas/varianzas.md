@@ -16,7 +16,7 @@ apuesta:
   o: [La del promedio de la muestra, La de los hogares de la ciudad, Las dos]
   x: "Los hogares siguen siendo igual de distintos entre sí, entrevistes a cuantos entrevistes. Lo que se vuelve más estable es el promedio."
 confunde:
-  - [error-estandar, "La desviación estándar habla de hogares. El error estándar es la desviación estándar de un estimador: habla de promedios."]
+  - [error-estandar, "**\"Con más entrevistas, los hogares varían menos.\"** Es falso. Siguen siendo igual de distintos entre sí. Lo que varía menos es el promedio, y eso lo mide el error estándar, que es la desviación estándar de un estimador."]
   - [n-1, "Dividir entre N − 1, entre n − 1 o entre N son decisiones distintas. Esa ficha explica por qué."]
 ---
 ## Notación
@@ -33,6 +33,14 @@ $$\n{1}{\widehat V}(\n{2}{\bar y})$$
 - $\widehat V(\bar y)$ | **4. La varianza estimada del promedio.** El sombrero dice que la calculaste con tus datos. | con $\{A,D\}$: $4.5$
 - $\sigma^2$ | **La misma idea que $S^2$, dividiendo entre $N$.** Muchos libros la usan. $$\sigma^2=\frac1N\sum_{i=1}^{N}(y_i-\bar y_{\mathcal U})^2=\frac{N-1}N\,S^2$$ | $5$
 - $S,\;s$ | **Las raíces, o desviaciones estándar.** Vuelven a las unidades de los datos. | $S=2.58$
+- $\mu$ | **La esperanza de $X$,** escrita corta. Se lee "mu". | $5$
+- $Z,\;p$ | **Una variable que solo vale 0 o 1** y la probabilidad de que valga 1. | $Z_A$ y $\tfrac12$
+
+### Símbolos de fichas anteriores
+- $X,\;E(X)$ | **Una variable aleatoria y su esperanza.** | $\bar y$ y $5$
+- $a,\;b$ | **Constantes.** No dependen del azar. |
+- $y_i,\;N$ | **El gasto de la casa $i$** y cuántas casas hay. | $2,4,6,8$ y $4$
+- $\bar y_{\mathcal U}$ | **El promedio de todas las casas.** | $5$
 
 ## Figura recorrido-varianzas | De la distancia a la varianza
 El mismo cálculo se aplica a tres listas: las cuatro casas, tu muestra y los promedios posibles.
@@ -83,6 +91,8 @@ $$V(Z)=\n{1}{p}\,\n{2}{(1-p)}$$
 :::
 
 ## Demostración
+**El plan.** La varianza es el promedio de un cuadrado, y con el cuadrado cerrado no se puede separar nada. Al abrirlo quedan términos que la esperanza sabe sumar, y de ahí sale (a). (b) repite la cuenta con los datos estirados y corridos. (c) usa (a) con una variable que solo vale 0 o 1.
+
 Llama $\mu$ a $E(X)$ para escribir menos. Es una constante.
 ### 1. Desarrollo del cuadrado
 

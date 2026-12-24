@@ -2,7 +2,7 @@
 en: design effect
 simbolos: [deff, deft, EDIS, "n_ef"]
 alias: [efecto de diseño, efecto del diseño, DEFF, DEFT, EDIS, tamaño efectivo, design effect, moulton, muestra compleja, complex sample]
-preguntas: ["¿A cuántas encuestas equivalen las mías?", "¿Por qué el margen de la ficha técnica puede estar mal?", "¿Cómo uso el EDIS de la ENDES?"]
+preguntas: ["¿A cuántas entrevistas equivalen las mías?", "¿Por qué el margen de la ficha técnica puede estar mal?", "¿Cómo uso el EDIS de la ENDES?"]
 respuesta: "Es cuántas veces cambia la varianza por elegir la muestra como la elegiste, en vez de sortearla simple con la misma cantidad de entrevistas."
 formula: |
   $$\n{1}{\text{deff}}=\n{2}{1}+\n{3}{(b-1)}\,\n{4}{\text{ICC}}$$
@@ -18,7 +18,7 @@ apuesta:
   o: [A unas 410, "A unas 1080", "A casi 1200"]
   x: "El parecido es chico, pero se repite con las 19 personas que acompañan a cada una: $1+19\\cdot0.10=2.9$, y $1200/2.9\\approx414$."
 confunde:
-  - [icc, "La ICC es una propiedad de la población. El efecto de diseño también depende de cuántos entrevistas en cada grupo."]
+  - [icc, "**\"La precisión se recupera entrevistando a más gente en cada punto.\"** Es falso. Con 60 puntos y una correlación de 0.10, la muestra efectiva no pasa de 600, por más que alargues cada punto. La ICC es de la población. El efecto de diseño también depende de cuántos entrevistas en cada grupo."]
   - [desiguales, "Es solo la parte que viene de los pesos."]
 ---
 ## Notación
@@ -36,6 +36,12 @@ $$\n{1}{n}=\n{2}{c}\,\n{3}{b}$$
 - $\text{deff}$ | **Efecto de diseño:** cociente de varianzas. | $2.4$
 - $\text{deft}=\sqrt{\text{deff}}$ | **Cociente de errores estándar.** | $1.55$
 - $n_{\text{ef}}=n/\text{deff}$ | **Muestra efectiva.** | $0.83$
+- $S_b^2$ | **La varianza entre los promedios de los grupos,** entre $C-1$. | $8$
+
+### Símbolos de fichas anteriores
+- $S^2,\;\sigma^2$ | **La varianza de los datos,** entre $N-1$ y entre $N$. | $\tfrac{20}3$ y $5$
+- $N,\;f$ | **Cuántas unidades hay** y qué parte de ellas visitas. | $4$ y $\tfrac12$
+- $\text{SC}_{\text{entre}},\;\text{SC}_{\text{total}}$ | **Las sumas de cuadrados,** entre grupos y total. | $16$ y $20$
 
 ## Figura recorrido-deff | Efecto de diseño en una tabla
 Doce entrevistas y una tabla de doce por doce. El efecto de diseño es el largo de cada fila.
@@ -77,6 +83,8 @@ $$\n{1}{n_{\text{ef}}}=\frac{cb}{1+(b-1)\rho}<\n{2}{\frac c\rho}$$
 La desigualdad vale si $0<\rho<1$. Por más que alargues cada punto, no pasas de $c/\rho$.
 
 ## Demostración
+**El plan.** Se comparan dos varianzas con la misma cantidad de entrevistas: la de las manzanas y la de la muestra simple. Al dividirlas casi todo se cancela y queda la variación entre manzanas, que ya se sabe escribir con $\rho$. (b) cuenta las parejas de vecinos, y (c) alarga cada punto para ver hasta dónde se llega.
+
 ### 1. Las dos varianzas con manzanas completas
 Con $c$ manzanas de $C$, la fracción que visitas es la misma que con $cB$ hogares de $CB$: $f=c/C$. Entonces
 :::anota
@@ -88,6 +96,9 @@ $$V_{\text{cong}}=\n{1}{(1-f)}\frac{S_b^2}{\n{2}{c}},\qquad V_{\text{simple}}=(1
 y el cociente es $\text{deff}=B\,S_b^2/S^2$.
 :::usa conglomerados
 Con manzanas completas se trabaja con un número por manzana.
+:::
+:::cuenta En las cuatro casas
+Los promedios 3 y 7 dan $S_b^2=8$. Entonces $\text{deff}=2\cdot8\div\tfrac{20}3=2.4$.
 :::
 ### 2. Sustitución de la correlación
 $S_b^2=\dfrac{\text{SC}_{\text{entre}}}{B(C-1)}$ y $S^2=\dfrac{\text{SC}_{\text{total}}}{N-1}$. Al dividir, la $B$ de adelante se cancela con la de $S_b^2$:
@@ -117,6 +128,9 @@ $$\begin{aligned}V(\bar y)&=\frac1{n^2}\bigl[\n{1}{n\sigma^2}+\n{2}{n(b-1)\rho\s
 **Queda probado (b).**
 :::usa covarianza
 La varianza de una suma incluye dos veces la covarianza de cada pareja, una por cada orden.
+:::
+:::cuenta 20 entrevistas por manzana
+Con $\rho=0.10$, $1+19\cdot0.10=2.9$. La varianza es casi el triple.
 :::
 :::nota Efecto de una correlación baja
 Cada persona aporta 1 de su propia varianza y $\rho$ por cada compañero. Con 19 compañeros, un $\rho$ de 0.10 ya pesa 1.9.
@@ -202,10 +216,10 @@ $$\text{deff}=\n{1}{2^2}=4\qquad\frac{1000}{\n{2}{4}}=250$$
 ### Aumento de alumnos por colegio
 En rendimiento escolar, la ICC es 0.40. Encuestas a 50 colegios. ¿Cuántos alumnos efectivos ganas al pasar de 10 a 20 alumnos por colegio?
 :::respuesta 7.58 0.3
-Correcto: 500 encuestas más para ganar menos de 8.
+Correcto: 500 entrevistas más para ganar menos de 8.
 :::
 :::si 500 vecinos
-Esas son las encuestas nuevas. Falta calcular a cuántas equivalen.
+Esas son las entrevistas nuevas. Falta calcular a cuántas equivalen.
 :::
 :::pista
 Calcula $n_{\text{ef}}$ en los dos casos.

@@ -1,5 +1,5 @@
 ---
-orden: 8
+orden: 10
 titulo: Estrategias ante la falta de respuesta
 capitulo: 8
 fichas: [segunda-visita, no-responde]
@@ -11,6 +11,9 @@ apuesta:
   rangos:
     - [0, 0, "El promedio no queda centrado en el valor real, porque los hogares que no abren gastan más que los que abren."]
     - [3.6, 4, "El tamaño es correcto y el signo es el contrario. Responden más los hogares que gastan menos.", una]
+segunda:
+  - [[3], "Ahora son 200 puertas, con hasta tres visitas en cada una."]
+  - [[0], "Ahora son 400 puertas, con una sola visita en cada una."]
 ---
 En esta ciudad, quien gasta mucho casi nunca está en casa. Con una sola visita contesta cerca de la mitad de los hogares.
 
@@ -19,7 +22,7 @@ Hay varias estrategias para conseguir más respuestas. Elige una y calcula a qu�
 ## Después
 Visitar más hogares da más respuestas del mismo tipo de hogar. La montaña se angosta alrededor de un valor equivocado. Reemplazar por el vecino completa la muestra y conserva la mayor parte del error.
 
-Volver a la misma casa requiere menos visitas, da menos encuestas y se equivoca la mitad, porque incluye a quienes faltaban. El tamaño de la muestra no aparece en la fórmula del sesgo, que está en [[no-responde|sesgo por falta de respuesta]].
+Volver a la misma casa requiere menos visitas, da menos entrevistas y se equivoca la mitad, porque incluye a quienes faltaban. El tamaño de la muestra no aparece en la fórmula del sesgo, que está en [[no-responde|sesgo por falta de respuesta]].
 
 El modelo supone que cada visita tiene la misma probabilidad de éxito y que nadie rechaza de forma definitiva. En campo, la tercera visita suele dar menos respuestas.
 

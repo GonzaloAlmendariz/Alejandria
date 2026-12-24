@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, Phi, S2, suma, Sxy } from "../comun/numeros";
 import { distrito, DISTRITOS, ESTUDIOS, GASTO, TODOS } from "./ciudad3d";
-import { anima, apunta, boton, C, circ, dice, el, elige, fila, FIGURA, filete, lin, mando, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { anima, apunta, boton, C, circ, dice, el, elige, entre, fila, FIGURA, filete, lin, mando, quebrada, real, rec, svg, txt, viajes, type Figura, type P2 } from "./kit";
 
 /** Deja sitio arriba para las notas a mano. */
 const baja = (alto: number, d: string) => `<g transform="translate(0 ${alto})">${d}</g>`;
@@ -11,17 +11,18 @@ const pend = (x: number[], y: number[]) => Sxy(x, y) / S2(x);
 
 /** Promedio del gasto por años de estudio y su recta. */
 export const escalera: Figura = (c) => {
-  let ver = true, igual = false;
+  let ver = true, igual = false, z = 0;
+  const viaje = viajes(c);
   const V = [...new Set(ESTUDIOS)].sort((a, b) => a - b), G = V.map((x) => { const k = TODOS.filter((i) => ESTUDIOS[i] === x); return { x, n: k.length, m: media(k.map((i) => GASTO[i])) }; });
   const recta = (w: (g: (typeof G)[0]) => number) => { const W = suma(G.map(w)), mx = suma(G.map((g) => w(g) * g.x)) / W, my = suma(G.map((g) => w(g) * g.m)) / W, b = suma(G.map((g) => w(g) * (g.x - mx) * (g.m - my))) / suma(G.map((g) => w(g) * (g.x - mx) ** 2)); return [my - b * mx, b]; };
   const s = svg(c.raiz, "Gasto diario según años de estudio, con el promedio de cada nivel y la recta"), nota = dice(c.raiz), f = fila(c.raiz);
   boton(f, "Borrar o mostrar los hogares", () => { ver = !ver; pinta(); }, true);
-  boton(f, "Cambiar el peso de los niveles", () => { igual = !igual; pinta(); });
+  boton(f, "Cambiar el peso de los niveles", () => { igual = !igual; const de = z; viaje.va((u) => { z = entre(de, igual ? 1 : 0, u); pinta(); }); });
   const pinta = () => {
-    const W = s.ancho(), H = Math.min(360, W * 0.8), X = (v: number) => 30 + (v / 18) * (W - 46), Y = (v: number) => H - 30 - (v / 50) * (H - 44), [a, b] = recta(igual ? () => 1 : (g) => g.n), corta = W < 560, seis = G.find((g) => g.x === 6)!;
-    s.pon(W, H, (ver ? POCOS.map((k) => circ(X(ESTUDIOS[k]) + ((k * 13) % 9) - 4, Y(GASTO[k]), 2.6, C.poblacion, 'stroke="rgba(22,25,31,.55)" stroke-width="1"')).join("") : "") + lin([30, H - 30], [W - 6, H - 30]) + lin([X(0), Y(a)], [X(18), Y(a + 18 * b)], C.estimacion, 5) + G.map((g) => circ(X(g.x), Y(g.m), igual ? 6 : 2.5 + Math.sqrt(g.n) * 0.75, C.real, 'stroke="#fff" stroke-width="2.5"')).join("") + [0, 6, 12, 18].map((v) => txt(X(v), H - 9, v, { a: "middle" })).join("") + [10, 30, 50].map((v) => txt(0, Y(v) + 5, v)).join("")
+    const W = s.ancho(), H = Math.min(360, W * 0.8), X = (v: number) => 30 + (v / 18) * (W - 46), Y = (v: number) => H - 30 - (v / 50) * (H - 44), fin = recta(igual ? () => 1 : (g) => g.n)[1], prom = media(G.map((g) => g.n)), [a, b] = recta((g) => entre(g.n / prom, 1, z)), corta = W < 560, seis = G.find((g) => g.x === 6)!;
+    s.pon(W, H, (ver ? POCOS.map((k) => circ(X(ESTUDIOS[k]) + ((k * 13) % 9) - 4, Y(GASTO[k]), 2.6, C.poblacion, 'stroke="rgba(22,25,31,.55)" stroke-width="1"')).join("") : "") + lin([30, H - 30], [W - 6, H - 30]) + lin([X(0), Y(a)], [X(18), Y(a + 18 * b)], C.estimacion, 5) + G.map((g) => circ(X(g.x), Y(g.m), entre(2.5 + Math.sqrt(g.n) * 0.75, 6, z), C.real, 'stroke="#fff" stroke-width="2.5"')).join("") + [0, 6, 12, 18].map((v) => txt(X(v), H - 9, v, { a: "middle" })).join("") + [10, 30, 50].map((v) => txt(0, Y(v) + 5, v)).join("")
       + apunta([corta ? 34 : 60, 34], [X(6), Y(seis.m) - 12], corta ? ["el promedio", "de este nivel"] : ["el gasto promedio", "de quienes estudiaron 6 años"], { a: "start" }) + apunta([W - 4, H - (corta ? 46 : 62)], [X(corta ? 15.5 : 13), Y(a + (corta ? 15.5 : 13) * b) + 9], corta ? ["la recta"] : ["la recta pasa cerca", "de todos los promedios"], { a: "end", debajo: true, curva: 0.16 }));
-    nota.textContent = `Rojo: el gasto promedio de cada nivel de estudios. Azul: la recta, con pendiente ${fijo(b, 2)}. ${igual ? "Ahora los 19 niveles pesan igual, tengan 3 hogares o 80, y la recta se mueve." : ver ? "Los puntos blancos son uno de cada tres hogares. Bórralos." : "Los hogares ya no están, y la recta es la misma: solo usa los promedios y sus tamaños."}`;
+    nota.textContent = `Rojo: el gasto promedio de cada nivel de estudios. Azul: la recta, con pendiente ${fijo(fin, 2)}. ${igual ? "Ahora los 19 niveles pesan igual, tengan 3 hogares o 80, y la recta se mueve." : ver ? "Los puntos blancos son uno de cada tres hogares. Bórralos." : "Los hogares ya no están, y la recta es la misma: solo usa los promedios y sus tamaños."}`;
   };
   c.dibuja(pinta);
 };

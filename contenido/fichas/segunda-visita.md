@@ -13,7 +13,7 @@ formula: |
   lee | los que contestaron, con su parte, más los que faltaron, con la suya.
 figura: segunda-visita
 confunde:
-  - [no-responde, "El ajuste por celdas supone cómo son quienes faltan. Aquí les preguntas a algunos."]
+  - [no-responde, "**\"Si faltan cientos, no sirve insistir con unos pocos.\"** Es falso si esos pocos se sortean, porque representan a todos los que faltaron. El ajuste por celdas supone cómo son quienes faltan. Aquí les preguntas a algunos."]
 ---
 ## La idea
 Visitaste $n$ casas. Contestaron $n_1$ y faltaron $n_2$. En vez de salir a buscar casas nuevas, sortea $m$ de las $n_2$ y dedícales más esfuerzo: otro horario, otro encuestador, un incentivo.
@@ -65,8 +65,8 @@ $$\n{1}{0.7}\cdot24+\n{2}{0.3}\cdot34=27$$
 2 abajo | 150 de 500, aunque solo hablaste con 30
 :::
 :::
-### Encuestas nuevas o segunda visita
-Contestó la mitad. Te alcanza para 200 encuestas fáciles en casas nuevas o para conseguir a 50 de los que faltaron. ¿Qué conviene?
+### Entrevistas nuevas o segunda visita
+Contestó la mitad. Te alcanza para 200 entrevistas fáciles en casas nuevas o para conseguir a 50 de los que faltaron. ¿Qué conviene?
 :::opciones
 - Los 50 que faltaron, sorteados :: Correcto, salvo que tengas buenas razones para creer que son iguales a los demás. Es lo único que informa sobre la mitad que no conoces.
 - Las 200 nuevas, porque son más :: Traen más gente de la que sí contesta. El intervalo se angosta alrededor del valor equivocado.

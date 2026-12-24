@@ -16,7 +16,7 @@ apuesta:
   o: ["4", "10", "16"]
   x: "5 + 5 − 2 × 3. Lo que comparten se cancela al restar."
 confunde:
-  - [covarianza, "Allá son dos variables. Aquí, cualquier cantidad, y cualquier combinación, con una sola fórmula."]
+  - [covarianza, "**\"Al restar dos estimaciones, sus varianzas se restan.\"** Es falso. Se suman, y se quita dos veces la covarianza: con varianzas de 5 y covarianza de 3 da 4. En la otra ficha son dos variables. Aquí, cualquier cantidad, y cualquier combinación, con una sola fórmula."]
 ---
 ## Notación
 :::anota
@@ -31,6 +31,8 @@ $$\Sigma=\begin{pmatrix}\n{1}{5}&\n{2}{3}\\\n{3}{3}&5\end{pmatrix}$$
 - $\sigma_{ij}$ | **La covarianza** entre la $i$ y la $j$. Con $i=j$ es la varianza. | $3$
 - $\Sigma$ | **La matriz de covarianzas,** con todas en su lugar. | $\begin{pmatrix}5&3\\3&5\end{pmatrix}$
 - $A$ | **Varias combinaciones a la vez,** una por fila. |
+- $z_i=x_i-E(x_i)$ | **La distancia de $x_i$ a su promedio.** |
+- $\mathbf c$ | **Otra combinación,** para comparar con $\mathbf a$. |
 
 ## Definición y supuestos
 :::anota
@@ -59,6 +61,8 @@ $$V(\n{1}{A\mathbf x})=\n{2}{A\,\Sigma\,A'}$$
 :::
 
 ## Demostración
+**El plan.** El cuadrado de una combinación tiene un término por cada pareja de variables, y son muchos. Se abre una sola vez, con sumas, y la esperanza convierte cada producto en una covarianza. Después se reconoce que esa doble suma es una multiplicación de matrices. (c) repite lo mismo con dos combinaciones.
+
 ### 1. Desarrollo del cuadrado
 Llama $z_i=x_i-E(x_i)$ a cada desvío. El desvío de la combinación es $\sum a_iz_i$, y su varianza,
 :::anota
@@ -69,6 +73,9 @@ $$E\Bigl[\Bigl(\n{1}{\sum_ia_iz_i}\Bigr)^2\Bigr]=E\Bigl[\n{2}{\sum_i\sum_ja_ia_j
 :::usa varianzas
 La varianza es la esperanza del desvío al cuadrado.
 :::
+:::cuenta Con dos desvíos
+Si $z=(2,-1)$ y la combinación es la diferencia, su desvío es 3. Al cuadrado, $9=4+2+2+1$.
+:::
 ### 2. Esperanza de cada término
 La esperanza reparte sumas y deja afuera los números fijos:
 :::anota
@@ -76,6 +83,9 @@ $$\sum_i\sum_j\n{1}{a_ia_j}\,\n{2}{E(z_iz_j)}=\sum_i\sum_ja_ia_j\n{3}{\sigma_{ij
 1 arriba | fijos: salen afuera
 2 abajo | desvío por desvío, en promedio
 3 arriba | eso es la covarianza
+:::
+:::cuenta La diferencia
+$5-3-3+5=4$.
 :::
 ### 3. Forma matricial
 La lista $\Sigma\mathbf a$ tiene en su lugar $i$ el número $\sum_j\sigma_{ij}a_j$. Al multiplicarla por $\mathbf a'$ se suma $\sum_ia_i\sum_j\sigma_{ij}a_j$. Es lo mismo. **Queda probado (a).** Como es una varianza, no puede ser negativa. **Queda probado (b).**
@@ -86,6 +96,9 @@ $\Sigma\mathbf a=\begin{pmatrix}5-3\\3-5\end{pmatrix}=\begin{pmatrix}2\\-2\end{p
 Si $\mathbf a$ y $\mathbf c$ son dos filas de $A$, los mismos pasos 1 y 2 dan $\operatorname{Cov}(\mathbf a'\mathbf x,\mathbf c'\mathbf x)=\mathbf a'\Sigma\mathbf c$. Esa es justo la casilla de $A\Sigma A'$ en su fila y su columna. **Queda probado (c).**
 :::usa producto
 Una casilla del producto es fila por columna.
+:::
+:::cuenta Diferencia y suma
+Con $\mathbf a=(1,-1)$ y $\mathbf c=(1,1)$, $\Sigma\mathbf c=(8,8)$ y $\mathbf a'\Sigma\mathbf c=0$. No se mueven juntas.
 :::
 
 ## Un ejemplo resuelto

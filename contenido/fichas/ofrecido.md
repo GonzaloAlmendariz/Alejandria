@@ -15,7 +15,7 @@ apuesta:
   o: [Se rompe el sorteo, La comparación queda más limpia, Da igual]
   x: "Entre los que perdieron también hay gente que no la habría usado, y no sabes quiénes son. Los sacas de un lado y no del otro."
 confunde:
-  - [sorteo, "Allí todos reciben lo que les tocó. Aquí se sortea la oferta y cada quien decide."]
+  - [sorteo, "**\"Basta comparar a quienes usaron la beca con todos los demás.\"** Es falso. Usarla lo decidió cada quien, y pueden ser distintos desde antes. Se comparan completos los dos grupos sorteados, y después se divide. En la otra ficha todos reciben lo que les tocó."]
   - [iv, "Es el mismo cálculo, cuando lo que cambia la participación no es un sorteo que hiciste tú."]
 ---
 ## Notación
@@ -67,6 +67,8 @@ $$\begin{aligned}&\text{LATE}=\\&\;\frac{{\n{1}{E[Y\mid Z=1]-E[Y\mid Z=0]}}}{\n{
 :::
 
 ## Demostración
+**El plan.** No se sabe quién es cumplidor, así que no se le puede medir su efecto aparte. Pero la oferta solo cambia a los cumplidores, y el efecto de ofrecer es el de ellos repartido entre todos. Se halla qué proporción son, comparando la participación de los dos grupos, y se divide.
+
 ### 1. Efecto de ofrecer por tipo
 Como la oferta se sorteó, la diferencia entre los dos grupos es, en promedio, el efecto de ofrecer en todos. Sepáralo por tipos:
 - **Siempre y nunca:** la oferta no cambia si participan, y por la exclusión tampoco cambia su resultado. Su efecto es 0.

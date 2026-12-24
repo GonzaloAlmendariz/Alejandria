@@ -11,7 +11,7 @@ formula: |
   3 abajo | el sesgo, al cuadrado
 figura: recorte
 confunde:
-  - [desiguales, "Allí se mide cuánto aumentan la varianza los pesos desiguales. Aquí se decide si aceptar un sesgo para reducirla."]
+  - [desiguales, "**\"Recortar pesos siempre empeora el resultado, porque agrega sesgo.\"** Es falso si la varianza baja más de lo que sube el sesgo al cuadrado. En la otra ficha se mide cuánto aumentan la varianza los pesos desiguales. Aquí se decide si aceptar un sesgo para reducirla."]
 ---
 ## La idea
 Diez entrevistas que pesan 50 cada una pueden decidir el promedio de cien. Si una de esas diez personas tiene un valor extremo, tu resultado cambia mucho.

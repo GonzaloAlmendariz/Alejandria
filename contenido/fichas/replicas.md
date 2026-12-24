@@ -16,7 +16,7 @@ apuesta:
   o: ["No, hay que agrandar esos movimientos", "Sí, es exactamente ese movimiento", "No se puede saber sin otra encuesta"]
   x: "Quitar una de veinte cambia poco el promedio. La fórmula multiplica la suma de cuadrados por casi 1, en vez de dividirla entre 20."
 confunde:
-  - [boot-no, "El bootstrap común remuestrea personas. El de encuestas remuestrea unidades primarias, y una menos por estrato."]
+  - [boot-no, "**\"Con más réplicas, el error estándar baja.\"** Es falso. Las réplicas solo lo calculan, y su valor depende de cuántas unidades primarias se sortearon. El bootstrap común remuestrea personas. El de encuestas, unidades primarias, y una menos por estrato."]
 ---
 ## Notación
 Se sortearon $c=4$ aulas de 20, 30, 20 y 30 alumnos, y dijeron que sí 14, 15, 8 y 23.
@@ -33,6 +33,11 @@ $$\n{1}{\hat\theta}_{\n{2}{(3)}}=\frac{\n{3}{14+15+23}}{\n{4}{20+30+30}}=0.65$$
 - $s_z^2$ | **La varianza muestral de los $z_g$.** |
 - $R$ | **Cuántas réplicas** se hacen. | $4$
 - $\delta_h=\pm1$ | **Cuál de las dos UPM del estrato $h$** entra en una media muestra. |
+- $\bar z$ | **El promedio de los $z_g$.** |
+- $c,\;m$ | **Cuántas UPM hay en tu muestra** y cuántas se vuelven a sortear en el bootstrap. | $5$ y $4$
+- $h,\;H$ | **El estrato** y cuántos hay. |
+- $\hat\theta_r$ | **El resultado de la réplica $r$.** |
+- $d_h$ | **La mitad de la distancia** entre las dos UPM del estrato $h$. |
 
 ## Definición y supuestos
 Una **réplica** es tu mismo cálculo con otros pesos. Con cuatro aulas, los pesos de la réplica sin la primera son
@@ -73,6 +78,8 @@ $$V_{\text{boot}}=\n{1}{\frac{s_z^2}c}$$
 :::
 
 ## Demostración
+**El plan.** Para saber si un método de réplicas funciona, se prueba con un promedio, donde el error ya se conoce. Se calcula cuánto se mueve el resultado al quitar o repetir unidades, se elevan al cuadrado esos movimientos y se juntan. En cada método se busca qué hace falta para que den justo la varianza conocida.
+
 ### 1. Cambio al quitar una UPM
 Sin la UPM $g$, el promedio de las demás es
 :::anota
@@ -103,12 +110,18 @@ $$\sum_g(\hat\theta_{(g)}-\bar z)^2=\frac{\n{1}{(c-1)\,s_z^2}}{\n{2}{(c-1)^2}}=\
 :::usa ultimo
 $s_z^2/c$ es el estimador del conglomerado último.
 :::
+:::cuenta Con 18, 25, 21, 30 y 26
+Los cinco cambios al cuadrado suman $5.375$. Por $\tfrac45$ da $4.3$, igual que $s_z^2/c=21.5/5$.
+:::
 ### 3. Medias muestras en un estrato
 Con dos UPM, quedarse con una mueve el promedio en $\pm d_h$:
 :::anota
 $$d_h=\n{1}{\frac{z_{h1}-z_{h2}}2}\qquad d_h^2=\n{2}{\frac{s_{zh}^2}2}$$
 1 arriba | el promedio está justo a la mitad entre las dos
 2 abajo | la varianza de dos números es su diferencia al cuadrado, entre 2
+:::
+:::cuenta Con 18 y 25
+$d_h=\tfrac{18-25}2=-3.5$ y $d_h^2=12.25$. La varianza muestral es $24.5$, y su mitad, $12.25$.
 :::
 ### 4. Medias muestras en todos los estratos
 Los movimientos se suman: $\hat\theta_r-\hat\theta=\sum_h\delta_hd_h$. Al cuadrado:
@@ -118,6 +131,9 @@ $$(\hat\theta_r-\hat\theta)^2=\n{1}{\sum_hd_h^2}+\n{2}{\sum_{h\ne k}\delta_h\del
 2 abajo | la mitad de las veces suma y la otra resta: se cancela
 :::
 Queda $\sum_hd_h^2$. **Queda probado (b).**
+:::cuenta Con otro estrato de 21 y 30
+Los movimientos posibles son $\pm3.5\pm4.5$: $8$, $1$, $-1$ y $-8$. Sus cuadrados promedian $32.5=12.25+20.25$.
+:::
 :::nota Medias muestras balanceadas
 No hacen falta las $2^H$. Basta un grupo de medias muestras donde cada producto $\delta_h\delta_k$ sume cero. Por eso se llaman repetidas balanceadas.
 :::
@@ -131,6 +147,9 @@ $$V_{\text{boot}}=\frac{\n{1}{\tfrac{c-1}c\,s_z^2}}{\n{2}{m}}=\frac{s_z^2}c$$
 **Queda probado (c).** Con $m=c$ faltaría el factor $\tfrac{c-1}c$.
 :::usa boot-no
 Corrige el bootstrap que subestima el error.
+:::
+:::cuenta Con cinco UPM
+$\tfrac45\cdot21.5=17.2$. Entre $m=4$ da $4.3$, lo mismo que el jackknife.
 :::
 
 ## Un ejemplo resuelto

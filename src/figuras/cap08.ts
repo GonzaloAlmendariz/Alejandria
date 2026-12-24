@@ -1,6 +1,6 @@
 import { azar, fijo, media, num, sortea, suma, type Azar } from "../comun/numeros";
 import { ciudad3d, DISTRITOS, MU, PARADAS, TODOS } from "./ciudad3d";
-import { apunta, boton, C, casos, circ, dice, el, elige, fila, filete, lin, mando, montana, quebrada, real, rec, recuerda, svg, txt, type Figura, type P2 } from "./kit";
+import { apunta, boton, C, casos, circ, dice, el, elige, entre, fila, filete, lin, mando, montana, quebrada, real, rec, recuerda, svg, txt, viajes, type Figura, type P2 } from "./kit";
 
 const Y = PARADAS.mezclados;
 
@@ -41,22 +41,26 @@ export const noResponde: Figura = (c) => {
 /** Raking en una tabla de dos por dos. */
 export const calibracion: Figura = (c) => {
   const D = [400, 200, 300, 100], NOM = ["Mujeres, sede A", "Mujeres, sede B", "Hombres, sede A", "Hombres, sede B"];
-  let w = [...D], pasos = 0;
+  let w = [...D], ver = w, pasos = 0;
+  const viaje = viajes(c);
   const s = svg(c.raiz, "Cuatro grupos con área según lo que pesan"), nota = dice(c.raiz), f = fila(c.raiz);
-  const ajusta = (t: [number[], number][]) => { w = [...w]; for (const [k, meta] of t) { const a = meta / suma(k.map((i) => w[i])); k.forEach((i) => (w[i] *= a)); } pasos++; pinta(); };
+  const ajusta = (t: [number[], number][]) => { const antes = w, de = ver; w = [...w]; for (const [k, meta] of t) { const a = meta / suma(k.map((i) => w[i])); k.forEach((i) => (w[i] *= a)); } pasos++; viaje.va((u) => { ver = w.map((v, i) => entre(de[i], v, u)); pinta(antes); }); };
   boton(f, "Ajustar el sexo", () => ajusta([[[0, 1], 500], [[2, 3], 500]]), true);
   boton(f, "Ajustar la sede", () => ajusta([[[0, 2], 600], [[1, 3], 400]]), true);
-  const pinta = () => {
+  /** Los cuatro rectángulos para unos pesos: x, y, ancho y alto. */
+  const cajas = (v: number[], x0: number, T: number) => { const tot = suma(v), arriba = ((v[0] + v[1]) / tot) * T; return [[0, 1, 82, arriba], [2, 3, 82 + arriba, T - arriba]].flatMap(([a, b, y, h]) => { const l = (v[a] / (v[a] + v[b])) * T; return [[x0, y, l, h], [x0 + l, y, T - l, h]]; }); };
+  // El contorno cortado es el paso anterior. Lo que se ve va de un paso al otro; la frase ya da el resultado.
+  const pinta = (antes?: number[]) => {
     const W = s.ancho(), T = Math.min(300, W * 0.72), x0 = (W - T) / 2, tot = suma(w), ok = (a: number, b: number) => Math.abs(a - b) < 0.5;
-    let o = "";
-    [[0, 1], [2, 3]].forEach(([a, b], f) => { const y = f ? 82 + ((w[0] + w[1]) / tot) * T : 82, h = ((w[a] + w[b]) / tot) * T, wa = (w[a] / (w[a] + w[b])) * T; o += rec(x0, y, wa, h, f ? "#fff" : C.muestra, filete) + rec(x0 + wa, y, T - wa, h, f ? C.poblacion : "#4a4f59", filete) + txt(x0 + wa / 2, y + h / 2 + 5, Math.round(w[a]), { a: "middle", w: 600, color: f ? C.tinta : "#fff" }) + txt(x0 + wa + (T - wa) / 2, y + h / 2 + 5, Math.round(w[b]), { a: "middle", w: 600, color: f ? C.tinta : "#fff" }); });
+    const o = cajas(ver, x0, T).map(([x, y, l, h], i) => rec(x, y, l, h, [C.muestra, "#4a4f59", C.poblacion, C.poblacion][i], filete) + txt(x + l / 2, y + h / 2 + 5, Math.round(ver[i]), { a: "middle", w: 600, color: i > 1 ? C.tinta : "#fff" })).join("")
+      + (antes ? cajas(antes, x0, T).map(([x, y, l, h], i) => rec(x, y, l, h, "none", `stroke="${i > 1 ? C.tinta : C.escena}" stroke-width="1.5" stroke-dasharray="4 5"`)).join("") : "");
     const filaT = (i: number, t: string, v: number, m: number) => { const y = 110 + T + i * 26; return txt(0, y, t, { w: 600 }) + txt(W * 0.62, y, `suma ${Math.round(v)}`, { a: "end" }) + txt(W, y, ok(v, m) ? `coincide con ${m}` : `debe ser ${m}`, { a: "end", w: ok(v, m) ? 600 : 500 }); };
-    s.pon(W, T + 250, txt(x0, 18, "izquierda, sede A; derecha, sede B", { t: 14 }) + o + filaT(0, "Mujeres", w[0] + w[1], 500) + filaT(1, "Hombres", w[2] + w[3], 500) + filaT(2, "Sede A", w[0] + w[2], 600) + filaT(3, "Sede B", w[1] + w[3], 400)
+    s.pon(W, T + 250, txt(x0, 18, "izquierda, sede A; derecha, sede B", { t: 14 }) + o + filaT(0, "Mujeres", ver[0] + ver[1], 500) + filaT(1, "Hombres", ver[2] + ver[3], 500) + filaT(2, "Sede A", ver[0] + ver[2], 600) + filaT(3, "Sede B", ver[1] + ver[3], 400)
       + apunta([x0, 48], [x0 + T * 0.4, 78], W < 560 ? ["área: lo que pesa el grupo"] : ["mientras más grande, más pesa el grupo"], { a: "start", curva: -0.1 }) + apunta([W - 4, T + 240], [W - 34, T + 196], W < 560 ? ["las cuatro, a la vez"] : ["las cuatro tienen que coincidir a la vez"], { a: "end", debajo: true }));
     const n = [40, 20, 30, 10], ne = tot ** 2 / suma(w.map((v, i) => (v * v) / n[i])), listo = ok(w[0] + w[1], 500) && ok(w[0] + w[2], 600);
     nota.textContent = `${pasos === 0 ? "Son 100 encuestados que representan a 1000. Arriba, mujeres; abajo, hombres. Ningún total coincide." : listo ? `Los cuatro totales coinciden después de ${pasos} pasos.` : "Al ajustar un total, el otro se movió."} Peso por persona: ${NOM.map((t, i) => `${t}, ${fijo(w[i] / n[i], 1)}`).join("; ")}. Los 100 casos equivalen a ${Math.round(ne)}.`;
   };
-  c.dibuja(pinta);
+  c.dibuja(() => pinta());
 };
 
 /** Doce alumnos matriculados en una o más de seis aulas. */

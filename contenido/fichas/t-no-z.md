@@ -10,7 +10,7 @@ formula: |
   2 arriba | la desviación de tu muestra, que también es una estimación
 figura: t-no-z
 confunde:
-  - [n-1, "Ese $n-1$ corrige el tamaño de la varianza. Aquí el mismo $n-1$ dice qué tan insegura es."]
+  - [n-1, "**\"La t se usa porque los datos no son normales.\"** Es falso. Se usa porque la desviación también se estima, y con pocos casos esa estimación es insegura. En la otra ficha, $n-1$ corrige el tamaño de la varianza. Aquí dice qué tan insegura es."]
 ---
 ## La idea
 El 1.96 sale de una campana que supone conocida la desviación $S$. En una encuesta no la conoces: usas $s$, que también cambia de muestra a muestra.
@@ -65,7 +65,7 @@ $$2.776\cdot\frac{\n{1}{5}}{\n{2}{\sqrt5}}\approx6.21$$
 2 abajo | la raíz de cinco talleres
 :::
 :::
-### Uso de t o z con mil encuestas
+### Uso de t o z con mil entrevistas
 Con 1000 casos, ¿importa usar t o z?
 :::opciones
 - Casi nada, los multiplicadores son 1.962 y 1.960 :: Correcto. Usa siempre la t y no tendrás que decidir.
