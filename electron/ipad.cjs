@@ -11,11 +11,31 @@ const { execFile, spawn } = require("node:child_process");
 const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
+const zlib = require("node:zlib");
 
 const PUERTO = 5311;
 const PUERTOS_HTTPS = [443, 8443, 10443];
 const MAX_CUERPO = 20_000_000;
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json; charset=utf-8", ".webmanifest": "application/manifest+json; charset=utf-8" };
+
+// Las letras woff2 y las imágenes png ya vienen comprimidas.
+const COMPRIME = new Set([".html", ".js", ".css", ".svg", ".json", ".webmanifest", ".ttf", ".woff"]);
+
+/** Lee un archivo y lo comprime una sola vez: la app entera baja al iPad en la quinta parte de los datos. */
+function lector() {
+  const hechos = new Map();
+  return async (archivo, acepta) => {
+    if (!COMPRIME.has(path.extname(archivo)) || !/\bgzip\b/.test(acepta ?? "")) return { datos: await fs.promises.readFile(archivo) };
+    const { mtimeMs, size } = await fs.promises.stat(archivo), marca = `${mtimeMs} ${size}`;
+    let hecho = hechos.get(archivo);
+    if (hecho?.marca !== marca) {
+      const datos = fs.promises.readFile(archivo).then((d) => new Promise((listo, falla) => zlib.gzip(d, (e, x) => (e ? falla(e) : listo(x)))));
+      hechos.set(archivo, hecho = { marca, datos });
+      datos.catch(() => hechos.delete(archivo));
+    }
+    return { datos: await hecho.datos, comprimido: true };
+  };
+}
 
 /** Por qué no se atiende un pedido, o "" si se atiende. `acceso` es { anfitrion, dueno }. */
 function rechazo(cabeceras, acceso, esApi) {
@@ -29,7 +49,7 @@ function rechazo(cabeceras, acceso, esApi) {
 }
 
 function creaServidor({ raiz, almacen, acceso, alGuardar = () => {} }) {
-  const base = path.resolve(raiz);
+  const base = path.resolve(raiz), lee = lector();
   return http.createServer((pedido, respuesta) => {
     const manda = (codigo, cuerpo, tipo, extra = {}) => {
       respuesta.writeHead(codigo, { "Content-Type": tipo, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", ...extra });
@@ -55,7 +75,10 @@ function creaServidor({ raiz, almacen, acceso, alGuardar = () => {} }) {
     if (pedido.method !== "GET" && pedido.method !== "HEAD") return contesta(405, { ok: false, mensaje: "Operación no permitida." });
     const archivo = path.resolve(base, `.${ruta === "/" ? "/index.html" : ruta}`);
     if (!archivo.startsWith(base + path.sep)) return contesta(404, { ok: false, mensaje: "No existe." });
-    fs.readFile(archivo, (e, datos) => (e ? contesta(404, { ok: false, mensaje: "No existe." }) : manda(200, datos, TIPOS[path.extname(archivo)] ?? "application/octet-stream", { "Cache-Control": "no-cache" })));
+    lee(archivo, pedido.headers["accept-encoding"]).then(
+      ({ datos, comprimido }) => manda(200, datos, TIPOS[path.extname(archivo)] ?? "application/octet-stream", { "Cache-Control": "no-cache", Vary: "Accept-Encoding", "Content-Length": datos.length, ...(comprimido ? { "Content-Encoding": "gzip" } : {}) }),
+      () => contesta(404, { ok: false, mensaje: "No existe." }),
+    );
     return undefined;
   });
 }
