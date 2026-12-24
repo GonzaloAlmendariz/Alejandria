@@ -57,7 +57,8 @@ export function Significado({ f, modo }: { f: Ficha; modo: string }) {
   /** Una cita de esta ficha, o la regla que un paso toma de otra. */
   const muestra = async (e: HTMLElement) => {
     const { regla, cita } = e.dataset, otra = regla ? await traeFicha(regla).catch(() => null) : null, c = regla ? otra && enunciado(otra, cita) : citado(f, cita!);
-    if (c && e.isConnected) abre({ e, clave: "" }, c); else if (regla) ve(`/ficha/${regla}`);
+    if (!e.isConnected) return; // mientras llegaba, se pasó a otra página
+    if (c) abre({ e, clave: "" }, c); else if (regla) ve(`/ficha/${regla}`);
   };
 
   useEffect(() => {

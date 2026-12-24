@@ -235,14 +235,14 @@ $\sum w_ie_i^2$ es la suma de $e_i^2$ con cada persona repetida: la misma funci√
 ```r
 library(survey)
 # datos inventados: cuatro manzanas en cada zona
-base <- data.frame(zona = rep(c("norte", "sur"), each = 12), manzana = rep(1:8, each = 3),
+hogares <- data.frame(zona = rep(c("norte", "sur"), each = 12), manzana = rep(1:8, each = 3),
   w = rep(c(40, 10), each = 12), x = c(rep(2:4, 4), rep(c(1, 3, 5), 4)),
   y = c(6, 6, 6,   5, 7, 9,    6, 7, 8,    7, 8, 9,
         8, 12, 16, 6, 14, 22,  7, 13, 19,  9, 15, 21))
-d <- svydesign(ids = ~manzana, strata = ~zona, weights = ~w, data = base)
+d <- svydesign(ids = ~manzana, strata = ~zona, weights = ~w, data = hogares)
 m <- svyglm(y ~ x + zona, design = d)            # la recta del censo
 round(coef(summary(m))["x", ], 3)
-coef(lm(y ~ x + zona, data = base))["x"]         # 2.6: sin pesos
+coef(lm(y ~ x + zona, data = hogares))["x"]      # 2.6: sin pesos
 ```
 
 :::salida R 4.3.3 y survey 4.2.1

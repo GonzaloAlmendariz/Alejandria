@@ -38,7 +38,7 @@ const Bloque = ({ s }: { s: Seccion }) => <section id={`s-${s.tipo}`}><h2>{s.tit
 const TEORIA = ["idea", "notacion", "figura", "supuestos", "teorema", "demostracion", "amano", "ejemplo"];
 
 export function Ficha({ id }: { id: string }) {
-  const base = porId.get(id), [f, pon] = useState<F | null>(() => abiertas.get(id) ?? null), [modo, ponModo] = useRecuerdo<"consultar" | "estudiar">("modo", /\/estudiar$/.test(location.hash) ? "estudiar" : "consultar"), hoja = useRef<HTMLElement>(null), [falla, ponFalla] = useState(false), [vez, ponVez] = useState(0);
+  const base = porId.get(id), [f, pon] = useState<F | null>(() => abiertas.get(id) ?? null), [modo, ponModo] = useRecuerdo<"consultar" | "estudiar">("modo", /\/estudiar$/.test(location.hash) ? "estudiar" : "consultar"), hoja = useRef<HTMLElement>(null), [llegada] = useState(() => Date.now()), [falla, ponFalla] = useState(false), [vez, ponVez] = useState(0);
   const { eventos } = useAvance();
   useEffect(() => {
     let vale = true;
@@ -56,14 +56,14 @@ export function Ficha({ id }: { id: string }) {
   const s = (t: string) => f.secciones.find((x) => x.tipo === t), teoria = f.secciones.filter((x) => TEORIA.includes(x.tipo)), veces = eventos.filter((e) => e.tipo === "respuesta" && e.ficha === id).length;
   const seguir = modo === "consultar" && TITULO_DE_PASO[pasoGuardado(id, eventos)?.nombre ?? ""];
   const modos = <div className="fila modo" role="group" aria-label="Modo"><Boton aria-pressed={modo === "consultar"} onClick={() => ponModo("consultar")}>Consultar</Boton><Boton aria-pressed={modo === "estudiar"} onClick={() => ponModo("estudiar")}>{seguir ? `Seguir en ${seguir}` : "Estudiar"}</Boton></div>;
-  const grupo = grupoDe(id);
-  if (modo === "estudiar") return <><Camino id={id} /><Estudiar f={f} modos={modos} migas={migas} /><Significado f={f} modo={modo} /></>;
+  const grupo = grupoDe(id), aviso = <Corregida id={id} desde={llegada} />;
+  if (modo === "estudiar") return <><Camino id={id} /><Estudiar f={f} modos={modos} migas={<>{migas}{aviso}</>} /><Significado f={f} modo={modo} /></>;
   return <><Camino id={id} /><article data-ficha={id} data-por-partes="" ref={hoja}>
     <Entrada f={f}>
       {f.figura && <div className="escena"><Figura nombre={f.figura} cap={f.cap} /></div>}
       <div className="txt">{migas}
         {f.borrador && <div className="borrador"><b>Borrador</b><p className="aviso">{f.falta || "Falta terminarla y comprobarla."}</p></div>}
-        <Corregida id={id} />
+        {aviso}
         {modos}<h1>{f.titulo}</h1><p className="nombres"><span lang="en">{f.en}</span>{f.simbolos.length > 0 && `, se escribe ${f.simbolos.slice(0, 3).join(", ")}`}</p>
         <Html html={f.respuesta} como="p" clase="entrada" />
         {f.formula && <Html html={f.formula} clase="ec formula" />}{f.formula && f.figura && <Cuenta />}

@@ -8,8 +8,8 @@ const fecha = (d: number) => new Date((d + 0.5) * 86_400_000).toLocaleDateString
 const partes = (t: string) => t.split("`").map((x, i) => (i % 2 ? <code key={i}>{x}</code> : x));
 
 /** Qué se corrigió en esta ficha después de haberla leído. Los cambios de estilo no avisan. */
-export function Corregida({ id }: { id: string }) {
-  const { eventos } = useAvance(), [desde] = useState(() => Date.now()), [ver, ponVer] = useState(false), [hecho, ponHecho] = useState<string[]>([]);
+export function Corregida({ id, desde }: { id: string; /** Cuándo empezó esta visita, antes de anotarla. */ desde: number }) {
+  const { eventos } = useAvance(), [ver, ponVer] = useState(false), [hecho, ponHecho] = useState<string[]>([]);
   const l = useMemo(() => corregidas(eventos, desde).get(id) ?? [], [eventos, desde, id]), varias = l.length > 1;
   const marca = (claves: string[], valor: string) => claves.forEach((clave) => anota({ tipo: "ajuste", clave, valor }));
   if (!l.length) return hecho.length ? <div className="corregida leida fila" role="status"><p>{hecho.length > 1 ? "Correcciones leídas." : "Corrección leída."}</p><Boton autoFocus className="chico" onClick={() => { marca(hecho, ""); ponHecho([]); }}>Deshacer</Boton></div> : null;
