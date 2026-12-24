@@ -1,19 +1,8 @@
 /** Los saltos dentro de una página: a una sección, a un paso, y de vuelta al renglón que se leía. */
 import { quieto } from "./piezas";
-import { acabaPartes } from "./ritmo";
+import { acabaPartes, ponRenglon, renglon, type Lugar } from "./ritmo";
 
-/** De dónde se saltó: el primer renglón a la vista y a qué altura estaba. */
-export type Lugar = { e: HTMLElement; y: number };
-export type Salto = { de: Lugar; a: string; lejos: boolean };
-
-/** Debajo de las dos barras fijas. */
-const TOPE = 130;
-const RENGLON = "p,li,h1,h3,dt,tr,pre,.ec,.anota-ec,.escena";
-
-function lugar(): Lugar | null {
-  const e = [...document.querySelectorAll<HTMLElement>(RENGLON.split(",").map((x) => `main ${x}`).join())].find((x) => { const r = x.getBoundingClientRect(); return r.height > 0 && r.bottom > TOPE; });
-  return e ? { e, y: e.getBoundingClientRect().top } : null;
-}
+export type Salto = { /** El renglón que se leía. */ de: Lugar; a: string; lejos: boolean };
 
 /** El teclado sigue desde donde se llegó y no desde el botón. */
 function sigueDesde(e: HTMLElement) {
@@ -34,14 +23,13 @@ export function baja(id: string) {
   const e = document.getElementById(id);
   if (!e) return;
   acabaPartes();
-  const de = lugar(), lejos = Math.abs(e.getBoundingClientRect().top) > innerHeight;
+  const de = renglon(), lejos = Math.abs(e.getBoundingClientRect().top) > innerHeight;
   if (de) dispatchEvent(new CustomEvent<Salto>("salto", { detail: { de, a: id, lejos } }));
   llega(e);
 }
 
 /** Vuelve al mismo renglón, a la misma altura. */
-export function vuelve({ e, y }: Lugar) {
-  if (!e.isConnected) return;
-  scrollBy({ top: e.getBoundingClientRect().top - y, behavior: "instant" });
-  sigueDesde(e);
+export function vuelve(l: Lugar) {
+  ponRenglon(l);
+  if (l.e.isConnected) sigueDesde(l.e);
 }

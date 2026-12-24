@@ -41,6 +41,8 @@ lee | cuánto se diferencian los hogares, repartido entre la raíz de cuántos v
 - En el teléfono, la fórmula se achica hasta 18 px para verse entera. Si las flechas no caben, pasan a ser números.
 - **Tocar un símbolo muestra su significado,** tomado de los renglones de Notación. Sale en el margen, o abajo si no hay margen. Un símbolo sin renglón no responde.
 - **Una cita se lee sin subir a buscarla.** Al tocar "(b)" o "paso 4", o el botón de un cuadro "Usa", el resultado sale en el mismo lugar que el significado de un símbolo.
+- **De noche, la figura de una ficha es una lámina** con margen oscuro alrededor. De día llega hasta el borde.
+- **El renglón que se lee no se mueve** al girar el iPad ni al cambiar el ancho de la ventana. Con menos de 500 píxeles de alto solo queda fija la barra de partes.
 - **La barra de partes marca dónde se está.** A la derecha de la línea van Límites, Código en R y Texto para el informe. Si una ficha no tiene una de esas secciones, su nombre no aparece.
 - **Un salto se puede deshacer.** Hasta dos pantallas, la página se desplaza. Más lejos cambia de una vez y el título de llegada se dibuja. Durante medio minuto, un botón ofrece volver al mismo renglón.
 
