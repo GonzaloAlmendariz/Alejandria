@@ -71,6 +71,9 @@ Esa es la derivada respecto de $a$: los residuos $2,-2,0$ suman cero.
 Los residuos por $x$ dan $2-4+0=-2$, y se multiplica por $-2$.
 :::
 :::pista
+Calcula el error de cada hogar. Al derivar respecto de $b$, cada error se multiplica por su $x$.
+:::
+:::pista
 $-2\,(2\cdot1-2\cdot2+0\cdot3)$.
 :::
 :::solución
@@ -88,6 +91,9 @@ Correcto. La recta siempre pasa por los dos promedios.
 :::
 :::si 80
 Se resta: $a=\bar y-b\bar x$.
+:::
+:::pista
+La recta de mínimos cuadrados pasa por el punto de los dos promedios.
 :::
 :::pista
 $50-30$.

@@ -6,6 +6,7 @@ import katex from "katex";
 import MarkdownIt from "markdown-it";
 import { load as yaml } from "js-yaml";
 import { BANCO } from "../src/ejercicios/banco.mjs";
+import { FAMILIAS } from "../src/ejercicios/familias.mjs";
 import { simbolos } from "./indice-simbolos.mjs";
 
 const md = new MarkdownIt({ html: true, typographer: false });
@@ -124,7 +125,11 @@ function problema([titulo, cuerpo], donde) {
       const [, de, unidad] = arg.match(/^([-\d.\s]*)(.*)$/), [valor, tol] = de.trim().split(/\s+/).map(Number);
       if (!de.trim() || !Number.isFinite(valor)) throw new Error(`${donde}: respuesta sin número en "${titulo}"`);
       p.respuesta = { valor, tol: Number.isFinite(tol) ? tol : Math.max(0.0006, Math.abs(valor) * 0.004), dice: texto(dentro), ...(unidad && { unidad }) };
-    } else if (tipo === "si") p.errores.push({ valor: Number(arg), dice: texto(dentro) });
+    } else if (tipo === "si") {
+      const [valor, familia] = arg.split(/\s+/);
+      if (!Number.isFinite(Number(valor)) || (familia && !(familia in FAMILIAS))) throw new Error(`${donde}: error previsto "${arg}" en "${titulo}"`);
+      p.errores.push({ valor: Number(valor), dice: texto(dentro), ...(familia && { familia }) });
+    }
     else if (tipo === "opciones") {
       // La primera opción es la correcta; la app las mezcla. Después de " :: " va lo que se contesta.
       p.opciones = dentro.split("\n").filter(Boolean).map((l) => {
@@ -137,6 +142,13 @@ function problema([titulo, cuerpo], donde) {
   }
   if (!p.solucion) throw new Error(`${donde}: el problema "${titulo}" no tiene solución`);
   return p;
+}
+
+/** Una respuesta modelo: la pregunta, el texto, las ideas que lleva y la que más se suele omitir. */
+function compilaModelo({ arg, dentro }) {
+  const lineas = dentro.split("\n"), ideas = lineas.filter((l) => l.startsWith("- ")).map((l) => texto(l.slice(2), true)), falta = lineas.find((l) => l.startsWith("falta | "));
+  if (!arg || !ideas.length || !falta) throw new Error(`:::modelo necesita la pregunta, sus ideas y "falta |"`);
+  return { pregunta: texto(arg, true), html: texto(lineas.filter((l) => !/^(- |falta \| )/.test(l)).join("\n")), ideas, falta: texto(falta.slice(8), true) };
 }
 
 export function leeTemario(raiz) {
@@ -217,8 +229,9 @@ export function compilaFicha(archivo, temario) {
         s.html = texto(intro); s.problemas = ps.map((p) => problema(p, id));
       } else {
         const [intro, ps] = corta(dentro, "###");
-        const [t, l] = bloques(intro);
+        const [t, todos] = bloques(intro), l = todos.filter((x) => x.tipo !== "modelo"), modelo = todos.find((x) => x.tipo === "modelo");
         s.html = texto(t); s.lados = lados(l, id);
+        if (modelo) s.modelo = compilaModelo(modelo);
         s.partes = ps.map(([pt, pc]) => { const [a, b] = bloques(pc); return { titulo: texto(pt, true), html: texto(a), lados: lados(b, id) }; });
       }
       f.secciones.push(s);
@@ -233,7 +246,8 @@ export function compilaFicha(archivo, temario) {
 /** Lo que necesitan el índice, el buscador y las vistas breves. La teoría y la fórmula viajan con cada ficha. */
 export function resumen(f) {
   const { secciones, apuesta, confunde, formula: _, ...r } = f;
-  return { ...r, cotidianas: COTIDIANAS[f.id] ?? [], formas: FORMAS[f.id] ?? [], funciones: deR(secciones.find((s) => s.tipo === "r")?.html ?? ""), escrita: true, clases: clases(f), partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
+  const familias = Object.fromEntries(secciones.flatMap((s) => (s.problemas ?? []).flatMap((p, k) => p.errores.filter((e) => e.familia).map((e) => [`${f.id}-p${k + 1}:${e.valor}`, e.familia]))));
+  return { ...r, ...(Object.keys(familias).length && { familias }), cotidianas: COTIDIANAS[f.id] ?? [], formas: FORMAS[f.id] ?? [], funciones: deR(secciones.find((s) => s.tipo === "r")?.html ?? ""), escrita: true, clases: clases(f), partes: secciones.map((s) => s.tipo), problemas: secciones.flatMap((s) => (s.problemas ?? []).map((p) => p.titulo)) };
 }
 
 export function compilaCapitulo(archivo) {

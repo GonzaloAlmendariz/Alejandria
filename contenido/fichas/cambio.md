@@ -85,6 +85,9 @@ Correcto. Cerca de cero es mucho más alta.
 Falta el 2 del denominador: $1/(2\sqrt y)$.
 :::
 :::pista
+Primero halla qué valor de $X$ da ese valor de $Y$. Después mira qué tan rápido crece $x^2$ ahí.
+:::
+:::pista
 $1/(2\sqrt{0.25})$.
 :::
 :::solución

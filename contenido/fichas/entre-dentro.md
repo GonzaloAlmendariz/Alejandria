@@ -179,7 +179,7 @@ Correcto. Conocer el aula explica el 24 % de la variación.
 :::si 0.76
 Esa es la parte de dentro.
 :::
-:::si 0.316
+:::si 0.316 denominador
 Dividiste entre la parte de dentro. Va el total.
 :::
 :::pista

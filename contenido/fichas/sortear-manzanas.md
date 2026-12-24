@@ -56,10 +56,10 @@ Se sortean 40 comunidades, 20 y 20, con 25 hogares encuestados en cada una. La d
 :::respuesta 3.27 0.04
 Correcto.
 :::
-:::si 1.77
+:::si 1.77 vecinos
 Trataste a los 1000 hogares como si se hubieran sorteado uno por uno.
 :::
-:::si 6.02
+:::si 6.02 sin-raiz
 Multiplicaste por el efecto de diseño. Va su raíz.
 :::
 :::pista

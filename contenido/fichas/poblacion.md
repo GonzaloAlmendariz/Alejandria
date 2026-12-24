@@ -46,7 +46,7 @@ Es una estimación. El parámetro es la proporción entre los 12 000, y el estim
 ### Encuesta con teléfonos fijos
 Sorteas 500 números de una lista de teléfonos fijos para saber cuánta gente de la ciudad usa internet. Todos contestan. ¿Cuál es el problema principal?
 :::opciones
-- La lista deja fuera a quien no tiene teléfono fijo :: Correcto. Esa gente no podía salir, por más grande que sea la muestra.
+- La lista deja fuera a parte de la población :: Correcto. Falta quien no tiene teléfono fijo. Esa gente no podía salir, por más grande que sea la muestra.
 - 500 son pocos :: Con más números de la misma lista seguirías sin ver a los demás.
 - Faltó sortear dos veces :: Repetir el sorteo sobre la misma lista no agrega a quienes no están en ella.
 :::

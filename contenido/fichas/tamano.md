@@ -166,6 +166,9 @@ Usaste p = 0.5. Aquí ya sabes que ronda el 20 %.
 Usaste 8 puntos. El margen va a cada lado.
 :::
 :::pista
+Usa la fórmula de una proporción con el porcentaje que esperas, no con 50 %.
+:::
+:::pista
 $1.96^2\cdot0.2\cdot0.8/0.04^2$.
 :::
 :::solución
@@ -181,10 +184,10 @@ Haces 1200 entrevistas, 10 por manzana, y el efecto de diseño es 1.45. ¿Cuál 
 :::respuesta 3.41 0.03 puntos
 Correcto.
 :::
-:::si 2.83
+:::si 2.83 vecinos
 Ese es el de un sorteo simple.
 :::
-:::si 4.1
+:::si 4.1 sin-raiz
 Multiplicaste el margen por 1.45. El efecto de diseño multiplica la varianza, y su raíz multiplica el margen.
 :::
 :::pista
@@ -205,7 +208,7 @@ Correcto: el doble que el total.
 :::si 2.83
 Ese es el del total.
 :::
-:::si 11.32
+:::si 11.32 raiz-del-tamano
 El margen no se multiplica por 4, sino por la raíz de 4.
 :::
 :::pista

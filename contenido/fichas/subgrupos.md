@@ -54,7 +54,7 @@ Correcto, con los ceros adentro.
 :::si 0
 Eso sale al borrar los centros sin casos: quedan dos iguales y parece que no hubiera error.
 :::
-:::si 30
+:::si 30 n-menos-1
 Falta el factor $\tfrac c{c-1}$, que aquí es $\tfrac43$.
 :::
 :::pista

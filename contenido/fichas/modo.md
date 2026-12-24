@@ -43,8 +43,11 @@ Diez operadores hacen 150 llamadas completas cada uno, con $\rho_e=0.009$. ¿Cu�
 :::respuesta 2.341 0.01
 Correcto. Una correlación muy baja, multiplicada por muchas llamadas.
 :::
-:::si 1.009
+:::si 1.009 vecinos
 Falta multiplicar por los otros 149.
+:::
+:::pista
+Cada llamada se parece a las otras del mismo operador. ¿Cuántas son?
 :::
 :::pista
 $1+149\cdot0.009$.
@@ -57,10 +60,10 @@ $$1+\n{1}{149}\cdot\n{2}{0.009}=2.34\qquad\frac{1500}{2.34}\approx\n{3}{641}$$
 3 arriba | lo que valen las 1500
 :::
 :::
-### Cambio de modo entre dos años
+### Consumo de alcohol en 2024 y 2026
 En 2024 preguntaste cara a cara y 8 % dijo que consume alcohol todos los días. En 2026 pasaste a internet y sale 14 %. ¿Qué puedes concluir?
 :::opciones
-- No puedes separar el cambio de consumo del cambio de modo :: Correcto. Además, pueden haber contestado personas distintas.
+- No se separa el consumo del modo :: Correcto. Además, pueden haber contestado personas distintas.
 - El consumo subió 6 puntos :: Es posible, pero en una pantalla también se confiesa más.
 - La encuesta de 2024 estaba mal hecha :: Las dos tienen sus sesgos. El problema es compararlas.
 :::

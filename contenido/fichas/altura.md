@@ -152,6 +152,9 @@ Correcto.
 Ese es el cambio total. Falta dividir entre los años.
 :::
 :::pista
+Cuenta los años que pasan entre la primera medición y la última, no las mediciones.
+:::
+:::pista
 $(29-26)/2$.
 :::
 :::solución
@@ -166,6 +169,9 @@ Correcto.
 La primera pendiente es negativa.
 :::
 :::pista
+Calcula por separado cuánto cambia en cada tramo. Uno baja y el otro sube.
+:::
+:::pista
 $50-12+10$.
 :::
 :::solución
@@ -176,7 +182,7 @@ En ese mismo caso, ¿cuál fue la pendiente de los 8 meses?
 :::respuesta -0.25
 Correcto.
 :::
-:::si -1
+:::si -1 sin-pesos
 Promediaste $-4$ y $2$ sin mirar cuánto duró cada una.
 :::
 :::pista

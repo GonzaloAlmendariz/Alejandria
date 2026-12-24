@@ -140,7 +140,7 @@ El gasto promedio de una región es 50. La zona rural, que tiene el 30 % de los 
 :::respuesta 56
 Correcto.
 :::
-:::si 64
+:::si 64 sin-pesos
 Supusiste que cada zona pesa la mitad.
 :::
 :::si 82.67

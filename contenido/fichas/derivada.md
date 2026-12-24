@@ -169,6 +169,9 @@ Correcto. Se pasa de la derivada en exactamente $h$.
 Esa es la derivada, el valor al que se acerca.
 :::
 :::pista
+Una pendiente es lo que cambia la altura entre lo que avanza la base.
+:::
+:::pista
 $(26.01-25)/0.1$.
 :::
 :::solución
@@ -184,6 +187,9 @@ Esa es por cada entrevista. Multiplica por 100.
 :::
 :::si 3.27
 Ese es el margen, la altura.
+:::
+:::pista
+Escribe $1/\sqrt n$ como una potencia y derívala. Al final, cambia la unidad a cien encuestas.
 :::
 :::pista
 $-49/(900\cdot30)$, por 100.

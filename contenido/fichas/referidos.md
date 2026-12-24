@@ -51,7 +51,7 @@ Entrevistas a 40 personas con 4 contactos cada una y a 60 con 12. Usa el servici
 :::respuesta 40 %
 Correcto.
 :::
-:::si 32
+:::si 32 sin-pesos
 Eso es sin ponderar.
 :::
 :::si 25.5
@@ -73,7 +73,7 @@ Tienes 300 entrevistas por referidos y el efecto de diseño es 6. ¿Cuántas per
 :::respuesta 50
 Correcto. El margen de un porcentaje de 50 sería de ±14 puntos.
 :::
-:::si 300
+:::si 300 vecinos
 Falta el efecto de diseño: la cadena trae gente parecida.
 :::
 :::pista

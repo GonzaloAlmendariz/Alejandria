@@ -182,6 +182,9 @@ Correcto. Es positiva: la cumbre está a la derecha.
 Esa es la pendiente en la escala del logit.
 :::
 :::pista
+La derivada de $\ln p$ es $1/p$. La de $\ln(1-p)$ lleva signo menos.
+:::
+:::pista
 $7/0.5-3/0.5$.
 :::
 :::solución
@@ -198,6 +201,9 @@ Correcto.
 :::
 :::si 0.7
 Dos signos menos: se suma.
+:::
+:::pista
+El paso es la pendiente entre la curvatura. Mira hacia qué lado sube la función.
 :::
 :::pista
 $1+6/20$.
