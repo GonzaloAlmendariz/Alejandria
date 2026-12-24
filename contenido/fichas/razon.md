@@ -70,7 +70,7 @@ El valor real es 50. El error estándar baja de 12.5 a 1.0, y queda un sesgo de 
 ## Problemas
 ### Gasto por persona
 En tu muestra, tres hogares gastan 60, 90 y 50 soles y tienen 4, 5 y 1 personas. ¿Cuánto gastan por persona?
-:::respuesta 20
+:::respuesta 20 soles
 Correcto: 200 entre 10.
 :::
 :::si 27.67

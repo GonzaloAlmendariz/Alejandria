@@ -52,7 +52,7 @@ Si el salto de 0.116 tiene error de 0.04, el de 0.24 tiene cerca de $0.04/0.479=
 ## Problemas
 ### Efecto de participar
 En el corte, la participación pasa de 15 a 65 % y el ingreso sube 40 soles. ¿Cuál es el efecto de participar?
-:::respuesta 80
+:::respuesta 80 soles
 Correcto.
 :::
 :::si 61.5

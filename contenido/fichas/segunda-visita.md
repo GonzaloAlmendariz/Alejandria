@@ -43,7 +43,7 @@ Cada una de las 100 pesa por 4. Con solo los primeros habrías dicho 40, con un 
 ## Problemas
 ### Promedio con segunda visita
 De 500 sorteados contestan 350, con un gasto promedio de 24 soles. De los 150 que faltan sorteas 30 y los consigues: gastan 34. ¿Cuál es tu estimación?
-:::respuesta 27
+:::respuesta 27 soles
 Correcto.
 :::
 :::si 24.79

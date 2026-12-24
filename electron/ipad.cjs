@@ -48,7 +48,7 @@ function rechazo(cabeceras, acceso, esApi) {
   return "";
 }
 
-function creaServidor({ raiz, almacen, acceso, alGuardar = () => {} }) {
+function creaServidor({ raiz, almacen, acceso, alGuardar = () => {}, alEntrar = () => {} }) {
   const base = path.resolve(raiz), lee = lector();
   return http.createServer((pedido, respuesta) => {
     const manda = (codigo, cuerpo, tipo, extra = {}) => {
@@ -62,6 +62,7 @@ function creaServidor({ raiz, almacen, acceso, alGuardar = () => {} }) {
     if (no) return contesta(403, { ok: false, mensaje: no });
 
     if (esApi) {
+      alEntrar({ version: String(pedido.headers["x-alejandria-version"] ?? "").slice(0, 40), icono: pedido.headers["x-alejandria-modo"] === "icono" });
       const intenta = async (f) => { try { contesta(200, { ok: true, ...(await f()) }); } catch (e) { contesta(400, { ok: false, mensaje: e.message }); } };
       if (pedido.method === "GET") return intenta(() => almacen().leer());
       if (pedido.method !== "POST") return contesta(405, { ok: false, mensaje: "Operación no permitida." });

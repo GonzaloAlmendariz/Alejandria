@@ -47,7 +47,7 @@ El primero se queda corto en 27 %. La fórmula del error real se demuestra en [[
 ## Problemas
 ### Error con 5 casos
 Con 5 casos, ¿qué parte del error estándar usual obtiene el bootstrap? Responde en porcentaje.
-:::respuesta 89.4 0.5
+:::respuesta 89.4 0.5 %
 Correcto: falta más del 10 %.
 :::
 :::si 80

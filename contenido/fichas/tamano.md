@@ -180,7 +180,7 @@ Se redondea a 385.
 :::
 ### Margen con efecto de diseño
 Haces 1200 entrevistas, 10 por manzana, y el efecto de diseño es 1.45. ¿Cuál es el margen, en puntos, para un porcentaje cercano al 50 %?
-:::respuesta 3.41 0.03
+:::respuesta 3.41 0.03 puntos
 Correcto.
 :::
 :::si 2.83
@@ -201,7 +201,7 @@ $$\frac{\n{1}{98}}{\sqrt{\n{2}{828}}}\approx3.41$$
 :::
 ### Margen por región
 Repartes 1200 encuestas por igual en cuatro regiones, con sorteo simple. ¿Qué margen, en puntos, tiene cada región?
-:::respuesta 5.66 0.05
+:::respuesta 5.66 0.05 puntos
 Correcto: el doble que el total.
 :::
 :::si 2.83

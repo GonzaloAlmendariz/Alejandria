@@ -204,7 +204,7 @@ La primera. Por eso cada variable tiene su propio efecto de diseño.
 :::
 ### Variación entre grupos a partir de la ICC
 Con grupos de 10 y una ICC de 0.2, ¿qué porcentaje de la suma de cuadrados total está entre grupos?
-:::respuesta 28
+:::respuesta 28 %
 Correcto. Aunque la ICC fuera cero, sería 10 %: los promedios de grupos armados al azar también difieren.
 :::
 :::si 20

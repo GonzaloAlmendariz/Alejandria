@@ -52,7 +52,7 @@ Vale para cualquier población, y por eso da un límite tan alto.
 ## Problemas
 ### Cota sin suponer una distribución
 La desviación estándar es 12 y tienes 400 casos independientes. Según Chebyshev, ¿cuál es el máximo de muestras que fallan por 2 o más? Responde en porcentaje.
-:::respuesta 9
+:::respuesta 9 %
 Correcto: 144/(400 × 4) = 0.09.
 :::
 :::si 36

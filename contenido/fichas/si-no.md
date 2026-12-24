@@ -84,6 +84,9 @@ Eleva $e$ a los dos lados. **Queda probado (a).**
 :::usa log
 $\ln a-\ln b=\ln(a/b)$, y $e^{\ln c}=c$.
 :::
+:::cuenta De 10 a 50 %
+$\ln\tfrac{0.5}{0.5}-\ln\tfrac{0.1}{0.9}=0+2.197$. Entonces $\beta=2.197$ y $e^{2.197}=9$.
+:::
 ### 2. De momios a probabilidad
 Los nuevos momios son $r\,\dfrac{p_0}{1-p_0}$. La probabilidad es la parte de los sí entre todos:
 :::anota

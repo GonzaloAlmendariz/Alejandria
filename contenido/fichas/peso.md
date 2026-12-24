@@ -198,7 +198,7 @@ $$\n{1}{\frac{200}{40}}\cdot\n{2}{\frac{40}{10}}=5\cdot4=20$$
 :::
 ### Sesgo de no ponderar
 En una región vive el 80 % de la gente y el 30 % usa un servicio. En la otra vive el 20 % y lo usa el 70 %. Encuestaste al mismo número en cada una. ¿Cuántos puntos de sesgo tiene el promedio sin peso?
-:::respuesta 12
+:::respuesta 12 puntos
 Correcto: 50 en vez de 38.
 :::
 :::si 38

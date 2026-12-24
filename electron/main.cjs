@@ -72,8 +72,17 @@ function abreAlmacen() {
 let servidor = null;
 let activando = "";
 let problemaIpad = "";
+let vistoIpad = null;
+/** Cuándo entró el iPad por última vez. Se escribe una vez por minuto como mucho, o si cambia la versión o la forma de abrirla. */
+function anotaIpad(datos) {
+  const antes = vistoIpad ?? ajustes().ipadVisto;
+  vistoIpad = { ...datos, t: Date.now() };
+  if (antes && vistoIpad.t - antes.t < 60_000 && antes.version === datos.version && antes.icono === datos.icono) { vistoIpad.guardado = antes.guardado; if (vistoIpad.t - (antes.guardado ?? 0) < 60_000) return; }
+  vistoIpad.guardado = vistoIpad.t;
+  try { ajusta({ ipadVisto: vistoIpad }); } catch { /* solo se muestra en Ajustes: no detiene la copia */ }
+}
 const direccionAnterior = () => { const { ipad: a, ipadAnterior: b } = ajustes(); return a && b && b !== a.anfitrion ? `https://${b}/` : ""; };
-const estadoIpad = () => ({ hay: Boolean(ipad.buscaPrograma()), activo: Boolean(ajustes().ipad && servidor), activando, direccion: ajustes().ipad ? `https://${ajustes().ipad.anfitrion}/` : "", anterior: direccionAnterior(), dueno: ajustes().ipad?.dueno ?? "", problema: problemaIpad });
+const estadoIpad = () => ({ hay: Boolean(ipad.buscaPrograma()), activo: Boolean(ajustes().ipad && servidor), activando, direccion: ajustes().ipad ? `https://${ajustes().ipad.anfitrion}/` : "", anterior: direccionAnterior(), dueno: ajustes().ipad?.dueno ?? "", problema: problemaIpad, visto: vistoIpad ?? ajustes().ipadVisto ?? null });
 
 /** En la versión de desarrollo la ventana usa Vite, así que lo que recibe el iPad se construye aparte. */
 function construyeParaIpad() {
@@ -90,7 +99,7 @@ function construyeParaIpad() {
 async function enciendeIpad() {
   if (servidor) return;
   const raiz = await construyeParaIpad();
-  const s = ipad.creaServidor({ raiz, almacen: () => almacen, acceso: () => ajustes().ipad, alGuardar: () => ventana?.webContents.send("avance:cambio") });
+  const s = ipad.creaServidor({ raiz, almacen: () => almacen, acceso: () => ajustes().ipad, alGuardar: () => ventana?.webContents.send("avance:cambio"), alEntrar: anotaIpad });
   await new Promise((listo, falla) => {
     s.once("error", (e) => falla(e.code === "EADDRINUSE" ? new Error(`Otro programa usa el puerto ${ipad.PUERTO} de esta Mac.`) : e));
     s.listen(ipad.PUERTO, "127.0.0.1", listo);
@@ -144,7 +153,8 @@ function instalaPuentes() {
       const acceso = await ipad.publica(programa, (url) => { activando = "permiso"; afuera(url); });
       // Para el iPad, otra dirección es otra app y vacía. Lo que no se copió sigue en la anterior.
       const antes = ajustes().ipadUltimo ?? ajustes().ipad?.anfitrion;
-      ajusta({ ipad: acceso, ipadUltimo: acceso.anfitrion, ...(antes && antes !== acceso.anfitrion ? { ipadAnterior: antes } : {}) });
+      if (antes && antes !== acceso.anfitrion) vistoIpad = null; // la app de la dirección nueva todavía no ha entrado
+      ajusta({ ipad: acceso, ipadUltimo: acceso.anfitrion, ...(antes && antes !== acceso.anfitrion ? { ipadAnterior: antes, ipadVisto: null } : {}) });
       problemaIpad = "";
     } catch (e) { problemaIpad = e.message; if (!ajustes().ipad) apagaServidor(); throw e; } finally { activando = ""; }
     return estadoIpad();

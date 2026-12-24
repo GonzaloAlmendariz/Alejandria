@@ -81,6 +81,9 @@ Lo mayor que puede valer es el valor propio más grande, y eso pasa en su vector
 
 ### 1. Ecuación igualada a cero
 $A\mathbf v=\lambda\mathbf v$ es lo mismo que $(A-\lambda I)\mathbf v=\mathbf 0$. La $I$ hace falta porque a una matriz no se le puede restar un número.
+:::cuenta Con el ejemplo
+$S-8I=\begin{pmatrix}-3&3\\3&-3\end{pmatrix}$. Por $(1,1)$ da $(0,0)$.
+:::
 ### 2. Determinante igual a cero
 Eso pide una flecha que no sea cero y que $A-\lambda I$ mande al cero. Existe justo cuando la matriz aplasta, o sea, cuando su determinante es cero. En $\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$:
 :::anota
@@ -94,12 +97,18 @@ Las dos soluciones de esa ecuación suman $a+d$ y su producto es $ad-bc$. **Qued
 :::usa inversa
 Si el determinante no es cero, hay inversa, y lo único que va al cero es el cero.
 :::
+:::cuenta Con el ejemplo
+$\lambda^2-10\lambda+16=0$. Las soluciones son 8 y 2: suman 10 y multiplicadas dan 16.
+:::
 ### 3. Existencia
 Con $c=b$, al resolver la ecuación queda dentro de la raíz:
 :::anota
 $$(a+d)^2-4(ad-b^2)=\n{1}{(a-d)^2}+\n{2}{4b^2}$$
 1 arriba | un cuadrado nunca es negativo
 2 abajo | este tampoco: la raíz siempre existe
+:::
+:::cuenta Con el ejemplo
+$(5-5)^2+4\cdot3^2=36$. Un cuadrado más otro nunca es negativo, así que siempre hay raíz.
 :::
 ### 4. Ángulo recto
 Como $S$ es simétrica, $(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)$. Cada lado se estira con su propio valor:
@@ -112,6 +121,9 @@ $$\n{1}{\lambda_1}\,\n{2}{\mathbf v_1\cdot\mathbf v_2}=\n{3}{\lambda_2}\,\n{2}{\
 Si $\lambda_1\ne\lambda_2$, el producto punto tiene que ser cero. **Queda probado (b).**
 :::usa perpendicular
 Producto punto cero quiere decir ángulo recto.
+:::
+:::cuenta Con el ejemplo
+$(1,1)\cdot(1,-1)=1-1=0$. Las direcciones son 45° y 135°.
 :::
 ### 5. Varianza máxima
 Escribe $\mathbf u=c_1\mathbf v_1+c_2\mathbf v_2$, con $c_1^2+c_2^2=1$. Entonces

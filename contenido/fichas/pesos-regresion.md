@@ -98,6 +98,9 @@ Y abajo, lo mismo con $x$ en vez de $y$. Son totales ponderados. Cada uno estima
 :::usa peso
 Cada persona cuenta por $w_i$, y las sumas estiman totales.
 :::
+:::cuenta Tres personas
+Pesos 1, 1 y 2, $x$ de 0, 1 y 1, e $y$ de 1, 3 y 5. Arriba: $13-\tfrac{3\cdot14}4=2.5$. Abajo: $3-\tfrac{3^2}4=0.75$. La pendiente es 3.33.
+:::
 ### 2. Mezcla de zonas
 Controlar por zona es restar a cada quien el promedio de la suya. Dentro de la zona $g$,
 

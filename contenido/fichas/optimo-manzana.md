@@ -90,10 +90,16 @@ Reemplaza $A$ y $B$. **Queda probado (a).**
 :::usa reglas
 La derivada de $1/b$ es $-1/b^2$.
 :::
+:::cuenta Con $A=81$ y $B=1$
+$b^*=\sqrt{81/1}=9$. En 9, la pendiente es $-\tfrac{81}{81}+1=0$.
+:::
 ### 3. Comprobación del mínimo
 $g''(b)=2A/b^3>0$. La pendiente crece siempre y cruza el cero una sola vez. **Queda probado (b).**
 :::usa minimo
 Con segunda derivada positiva, basta la pendiente cero.
+:::
+:::cuenta A los dos lados de 9
+En $b=8$ la pendiente es $-\tfrac{81}{64}+1=-0.27$. En $b=10$ es $-\tfrac{81}{100}+1=0.19$.
 :::
 ### 4. Costo fuera del óptimo
 En $b^*$ los dos sumandos son iguales: $A/b^*=Bb^*=\sqrt{AB}$. Con $k$ veces más entrevistas:
@@ -169,7 +175,7 @@ $-9+1=-8$.
 :::
 ### Doble del óptimo
 Por logística haces el doble de entrevistas por manzana que el óptimo. ¿En qué porcentaje sube la parte del costo que depende de $b$?
-:::respuesta 25
+:::respuesta 25 %
 Correcto. Hacer la mitad cuesta lo mismo.
 :::
 :::si 100

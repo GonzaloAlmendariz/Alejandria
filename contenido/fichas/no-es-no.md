@@ -42,7 +42,7 @@ Cabe entre $-3$ y 3. Puedes escribir que, si hay diferencia, es menor de lo que 
 ## Problemas
 ### Límite superior del intervalo del 90 %
 Lo más chico que importa son 4 puntos. Encuentras 1.5, con error estándar de 1.8. ¿Hasta dónde llega por arriba el intervalo del 90 %?
-:::respuesta 4.461 0.02
+:::respuesta 4.461 0.02 puntos
 Correcto. Pasa de 4, así que no puedes descartar una diferencia que importa.
 :::
 :::si 5.028

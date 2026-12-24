@@ -140,7 +140,7 @@ Es la condicional al revés: de los anunciados, cuántos sirven.
 ## Problemas
 ### Poder con un efecto de 5 puntos
 El efecto que te importa es de 5 puntos y el error estándar de la diferencia será de 2. ¿Qué poder tienes? Responde en porcentaje.
-:::respuesta 70.5 0.7
+:::respuesta 70.5 0.7 %
 Correcto: Φ(2.5 − 1.96) = Φ(0.54).
 :::
 :::si 99.4
@@ -193,7 +193,7 @@ La primera. Lo útil es mirar el intervalo y ver qué efectos no quedan descarta
 :::
 ### Porcentaje de anuncios falsos
 De 500 ideas que se prueban, 50 son ciertas. Todos los estudios tienen poder de 60 % y usan 0.05. ¿Qué porcentaje de los anuncios es falso?
-:::respuesta 42.86 0.2
+:::respuesta 42.86 0.2 %
 Correcto: 22.5 de 52.5.
 :::
 :::si 5

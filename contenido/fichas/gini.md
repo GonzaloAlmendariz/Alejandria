@@ -83,6 +83,9 @@ La derivada de una integral respecto de su final es lo que está adentro: $L'(p)
 :::usa pedacitos
 Es el teorema fundamental, leído al revés.
 :::
+:::cuenta Los cuatro ingresos
+Divididos entre el promedio, 5, las pendientes son 0.4, 0.8, 1.2 y 1.6. La curva pasa por 0.1, 0.3, 0.6 y 1.
+:::
 :::nota Punto donde está el promedio
 La curva tiene pendiente 1 justo en quien gana el promedio. En ese punto está más lejos de la diagonal.
 :::
@@ -96,6 +99,9 @@ Al restarlo de 1, con $T=\sum x_i$:
 :::anota
 $$G=\frac1{nT}\sum_ix_i\,\n{1}{(2i-n-1)}$$
 1 arriba | negativo para los pobres, positivo para los ricos
+:::
+:::cuenta Los cuatro ingresos
+$2i-n-1$ vale $-3,-1,1$ y $3$. Entonces $\dfrac{-6-4+6+24}{4\cdot20}=\dfrac{20}{80}=0.25$.
 :::
 ### 3. Suma de las diferencias
 En la suma de $x_j-x_i$ sobre las parejas con $i<j$, el ingreso $x_i$ suma $i-1$ veces y resta $n-i$ veces: queda $x_i(2i-n-1)$. Cada pareja se cuenta dos veces en $\sum\sum|x_i-x_j|$. Entonces
@@ -116,6 +122,9 @@ $$G=\frac{\n{1}{2\cdot20}}{\n{2}{2\cdot16}\cdot\n{3}{5}}=0.25$$
 :::
 ### 4. Multiplicación y suma
 Si todo se multiplica por $k$, arriba y abajo salen multiplicados por $k$. Si a todos les sumas $c$, las diferencias no cambian y el promedio pasa a $\bar x+c$. **Queda probado (c).**
+:::cuenta Cinco soles para cada uno
+Los ingresos quedan en 7, 9, 11 y 13. Las diferencias son las mismas y el promedio sube a 10: $0.25\cdot\tfrac5{10}=0.125$.
+:::
 
 ## Un ejemplo resuelto
 **Cuatro casas** con 2, 4, 6 y 8.
@@ -168,7 +177,7 @@ $$\frac{\n{1}{2\,(1+1+2)}}{\n{2}{2\cdot9}\cdot\n{3}{2}}=\frac8{36}=0.222$$
 :::
 ### Ingreso de la mitad más rica
 Con $L(p)=p^2$, ¿qué porcentaje del ingreso tiene la mitad más rica?
-:::respuesta 75
+:::respuesta 75 %
 Correcto.
 :::
 :::si 25

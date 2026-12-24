@@ -81,6 +81,9 @@ con igualdad en $\mathbf a=\mathbf v_1$. Si pides que sea perpendicular a $\math
 :::usa espectral
 Ahí se demuestra que esas direcciones existen siempre.
 :::
+:::cuenta Los pesos de un índice simple
+Con los tres pesos iguales, la varianza es 1.80. Con los del primer componente llega a 1.82.
+:::
 ### 2. Varianzas y covarianzas
 :::anota
 $$\operatorname{Cov}(c_i,c_j)=\mathbf v_i'\n{1}{S\mathbf v_j}=\n{1}{\lambda_j}\,\n{2}{\mathbf v_i'\mathbf v_j}$$
@@ -93,10 +96,16 @@ La misma cuenta vale para la covarianza de dos combinaciones.
 :::
 ### 3. Varianza total
 El largo al cuadrado de $\mathbf z$ es $\sum z_j^2$ y también $\sum c_j^2$, porque girar los ejes no cambia los largos. En promedio, el primero da la suma de las varianzas y el segundo, $\sum\lambda_j$.
+:::cuenta Tres bienes
+Cada pregunta estandarizada tiene varianza 1. En total son 3, y $1.82+0.78+0.40=3$.
+:::
 ### 4. Varianza que se pierde
 Al quedarte con $m$ componentes, reemplazas cada hogar por su sombra en ese plano. Lo que falta es $c_{m+1}^2+\dots+c_k^2$, y en promedio, la suma de esos $\lambda$. **Queda probado (c).**
 :::usa proyeccion
 La sombra es el punto del plano más cercano.
+:::
+:::cuenta Un solo componente
+Si te quedas con el primero, se pierden $0.78+0.40=1.18$ de 3: el 39 %.
 :::
 
 ## Un ejemplo resuelto
@@ -131,7 +140,7 @@ Después se ordenan los hogares y se cortan en quintiles. El puntaje no tiene un
 ## Problemas
 ### Porcentaje del primer componente
 Los valores propios de cinco preguntas estandarizadas son 2.5, 1, 0.7, 0.5 y 0.3. ¿Qué porcentaje junta el primero?
-:::respuesta 50
+:::respuesta 50 %
 Correcto.
 :::
 :::si 2.5
@@ -145,7 +154,7 @@ $2.5/5=50\,\%$.
 :::
 ### Correlaciones iguales
 Cuatro preguntas tienen correlación de 0.4 entre todas. El primer valor propio es $1+3\cdot0.4$. ¿Qué porcentaje junta?
-:::respuesta 55
+:::respuesta 55 %
 Correcto. Los pesos son iguales: es casi el promedio simple.
 :::
 :::si 40

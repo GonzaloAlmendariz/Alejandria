@@ -46,7 +46,7 @@ Entre −7 y 23. Con estas pérdidas no se puede asegurar ni siquiera que ayudó
 ## Problemas
 ### Diferencia en el peor caso
 De 200 con programa encuentras a 180, y 90 terminaron la escuela. De 200 sin él encuentras a 190, y 76 terminaron. En el peor caso para el programa, ¿de cuántos puntos es la diferencia?
-:::respuesta 2
+:::respuesta 2 puntos
 Correcto. Aun en el peor caso queda 2 puntos a favor.
 :::
 :::si 10

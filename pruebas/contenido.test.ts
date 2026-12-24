@@ -7,6 +7,7 @@ import { contextoDe } from "../src/avance/repaso";
 import { CUENTAS } from "../src/pantallas/Calculadora";
 // @ts-expect-error módulo de construcción sin tipos
 import { todo } from "../scripts/contenido.mjs";
+import parecidos from "../contenido/parecidos.json";
 import type { Capitulo, Ficha } from "../src/tipos";
 
 const raiz = path.resolve(import.meta.dirname, "..");
@@ -65,6 +66,19 @@ it("lo que un problema da por sabido se puede mostrar fuera de su ficha", () => 
   }
   expect(faltan, "van en contenido/contexto.yml").toEqual([]);
   expect(dan, "los datos traen la respuesta").toEqual(["dos-etapas 1", "proyeccion 1"]); // en estos dos el número coincide y es otro dato
+});
+
+it("los conceptos parecidos en un mismo caso están completos y ninguna ficha tiene dos", () => {
+  const suyas = parecidos.flatMap((g) => g.fichas);
+  expect(new Set(suyas).size).toBe(suyas.length);
+  for (const g of parecidos) {
+    expect(g.fichas.every((id) => fichas.some((f) => f.id === id)), g.id).toBe(true);
+    expect(g.respuestas[g.bien], g.id).toBeTruthy();
+    for (const f of g.filas) {
+      expect([f.valores.length, f.de.length, f.a.length], f.nombre).toEqual(Array(3).fill(g.opciones.length));
+      expect(Math.min(...f.de) >= g.escala.desde && Math.max(...f.a) <= g.escala.hasta, f.nombre).toBe(true);
+    }
+  }
 });
 
 describe.each(fichas.map((f) => [f.id, f] as const))("%s", (_, f) => {

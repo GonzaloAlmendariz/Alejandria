@@ -64,7 +64,7 @@ $$2.8\cdot\frac{\n{1}{20}}{\sqrt{\n{2}{0.25\cdot400}}}=5.6$$
 :::
 ### Efecto mínimo con participación parcial
 Tu diseño puede detectar un efecto de 4 soles entre quienes tuvieron la oferta y quienes no. Solo participa la mitad, y sin oferta no participa nadie. ¿Cuál es el efecto más chico de recibir que puedes ver?
-:::respuesta 8
+:::respuesta 8 soles
 Correcto: 4/0.5.
 :::
 :::si 2

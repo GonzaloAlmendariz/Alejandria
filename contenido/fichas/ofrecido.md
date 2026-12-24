@@ -122,7 +122,7 @@ Los dos. Quien decide si financiar el servicio no puede obligar a nadie a usarlo
 ## Problemas
 ### Participación sin oferta
 Ofrecer un curso subió el ingreso en 1.8 soles en promedio. Lo tomó el 70 % de los que tuvieron la oferta y el 10 % de los que no. ¿Cuál es el efecto en los cumplidores?
-:::respuesta 3
+:::respuesta 3 soles
 Correcto: 1.8/0.6.
 :::
 :::si 2.571

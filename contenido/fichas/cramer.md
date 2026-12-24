@@ -81,7 +81,7 @@ $$\frac1{\n{1}{144}/\n{2}{36}}=\frac14$$
 :::
 ### Información aprovechada
 El piso es 2 y tu estimador insesgado tiene varianza de 2.5. ¿Qué porcentaje de la información aprovecha?
-:::respuesta 80
+:::respuesta 80 %
 Correcto.
 :::
 :::si 125

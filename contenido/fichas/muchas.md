@@ -54,7 +54,7 @@ $$0.05\cdot\frac{\n{1}{3}}{\n{2}{5}}=0.03$$
 ## Problemas
 ### Falsa alarma en diez cruces
 Haces 10 cruces independientes y no hay ninguna diferencia real. ¿Qué probabilidad hay de que alguno salga con p menor que 0.05? Responde en porcentaje.
-:::respuesta 40.1 0.3
+:::respuesta 40.1 0.3 %
 Correcto.
 :::
 :::si 50

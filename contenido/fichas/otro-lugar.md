@@ -33,7 +33,7 @@ Supone que dentro de cada grupo el efecto es el mismo en los dos lugares.
 ## Problemas
 ### Efecto en una región nueva
 En el estudio, el efecto fue de 6 puntos en zonas rurales y de 2 en urbanas. En la región nueva, el 25 % es rural. ¿Qué efecto promedio esperarías, si dentro de cada zona no cambia?
-:::respuesta 3
+:::respuesta 3 puntos
 Correcto.
 :::
 :::si 4
