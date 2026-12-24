@@ -24,6 +24,10 @@ confunde:
 - $\Delta x$ | **Un avance.** Se lee "delta equis". | 1 mes
 - $\Delta y$ | **Lo que cambió la altura** en ese avance. | $-3$ puntos
 - $m$ | **La pendiente:** $\Delta y/\Delta x$. | $-3$ puntos por mes
+- $a,\;b$ | **Dónde empieza y dónde termina el tramo.** | meses 0 y 3
+- $c$ | **La altura de una recta en $x=0$.** |
+- $x_0,\;x_K$ | **El comienzo y el final** de un recorrido de $K$ tramos. |
+- $m_k,\;\Delta x_k$ | **La pendiente y el ancho del tramo $k$.** |
 
 La $f$ con paréntesis se lee como una pregunta:
 :::anota

@@ -24,6 +24,14 @@ confunde:
 - $J=-\ell''(\hat\theta)$ | **La información observada:** la curvatura en la cumbre, con signo positivo. | $416.7$
 - $I(\theta)=E[-\ell'']$ | **La información de Fisher:** la curvatura promedio. | $n/[p(1-p)]$
 - $\theta_0$ | **El valor real.** |
+- $\hat\theta$ | **La cumbre,** el estimador de máxima verosimilitud. |
+- $f$ | **La probabilidad de un dato,** según $\theta$. $f'$ es su derivada. |
+- $i(\theta)$ | **La información que aporta un solo dato.** |
+
+### Símbolos de fichas anteriores
+- $n,\;k$ | **Cuántas respondieron y cuántas dijeron que sí.** | $100$ y $60$
+- $p,\;\hat p$ | **La proporción real y la calculada,** $k/n$. | $\hat p=0.6$
+- $y$ | **Uno de los datos posibles.** |
 
 ## Definición y supuestos
 La **información** mide cuánto se dobla el cerro. Con datos independientes, es la suma de lo que aporta cada uno:

@@ -33,6 +33,13 @@ $$\n{1}{\sigma}_{\n{2}{i}}^2$$
 - $n_1,\;n_0$ | **Tamaños de dos grupos,** cuando $x$ vale 1 o 0. | $40$ y $360$
 - $\sigma_1^2,\;\sigma_0^2$ | **La varianza dentro de cada grupo.** | $9$ y $1$
 - $\bar\sigma^2$ | **El promedio de las $\sigma_i^2$.** | $1.8$
+- $p$ | **La parte de los casos que está en el grupo 1,** $n_1/n$. | $0.10$
+- $s_1^2,\;s_0^2$ | **La varianza de cada grupo en tu muestra.** |
+
+### Símbolos de fichas anteriores
+- $\varepsilon_i$ | **El error del caso $i$:** lo que el modelo no explica. |
+- $b$ | **La pendiente calculada** con tus datos. Estima $\beta$. |
+- $x_i,\;n$ | **El valor de $x$ en cada caso y cuántos casos hay.** | $n=400$
 
 ## Definición y supuestos
 1. $E(\varepsilon_i)=0$ para cada caso, con las $x$ dadas.

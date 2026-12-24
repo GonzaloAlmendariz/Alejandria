@@ -35,6 +35,9 @@ $$\n{1}{X}=\n{2}{T}+\n{3}{E}$$
 - $X,\;X'$ | **Dos mediciones de lo mismo,** con ruidos distintos. |
 - $k$ | **Cuántas preguntas** promedias. | $4$
 - $\alpha$ | **Alfa de Cronbach,** calculada con las respuestas. | $0.73$
+- $X,\;Y$ | **Dos variables medidas,** cada una con su ruido. | dos índices
+- $T_x,\;T_y$ | **Sus valores verdaderos.** |
+- $r_x,\;r_y$ | **La fiabilidad de cada una.** |
 
 ## Definición y supuestos
 **Modelo clásico de medición.** $X=T+E$, donde:

@@ -33,6 +33,15 @@ $$\n{1}{\bar m}_{\n{2}{\mathcal U}}$$
 - $\bar m_{\mathcal U}$ | **El promedio de esa predicción en toda la población.** |
 - $e_i=y_i-m(x_i)$ | **Lo que falla la predicción** en la persona $i$. |
 - $S_e^2$ | **La varianza de esos errores** en la población. |
+- $v$ | **La varianza de la muestra sorteada.** | $6.25$
+- $u,\;b$ | **La varianza y el sesgo del panel.** | $0.25$ y $4$
+- $q=u+b^2$ | **El error cuadrático medio del panel.** | $16.25$
+- $C$ | **La mezcla** de los dos resultados. |
+- $\bar y_c$ | **El promedio corregido:** lo que predice la regla, más lo que falla en promedio en la muestra sorteada. |
+
+### Símbolos de fichas anteriores
+- $\bar y_{\mathcal U}$ | **El promedio real,** en toda la población. |
+- $n,\;f=n/N$ | **Tamaño de la muestra sorteada** y qué parte de la población es. |
 
 ## Definición y supuestos
 Hay dos maneras de combinar.

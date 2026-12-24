@@ -36,6 +36,12 @@ $$\n{1}{\bar y}_{\n{2}{\mathcal R}}$$
 - $\sigma$ | **La desviación de $y$ en la población,** entre $N$. | $2.24$
 - $\rho$ | **La correlación entre participar y responder,** en la población. | $0.89$
 - $n_{\text{ef}}$ | **Cuántas personas sorteadas darían un error así.** |
+- $y$ | **Lo que preguntas.** | $2,4,6,8$
+
+### Símbolos de fichas anteriores
+- $n,\;N$ | **Cuántos participan y cuántos hay en total.** | $2$ y $4$
+- $S^2$ | **La varianza de $y$ en la población,** entre $N-1$. |
+- $X,\;Y$ | **Dos variables cualesquiera,** en la regla de la covarianza. |
 
 ## Definición y supuestos
 No se supone casi nada. $R$ y $y$ son dos columnas de números en toda la población, y una muestra cualquiera, sorteada o no, es una columna $R$. Solo hace falta que $0<n<N$ y que $y$ no sea constante.
