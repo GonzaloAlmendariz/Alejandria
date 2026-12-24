@@ -156,7 +156,7 @@ try {
   });
   // La barra marca la parte tocada, el teclado sigue desde ahí y el botón de volver regresa al mismo renglón.
   if (!solo) trabajos.push(async (p) => {
-    await abre(p, "/ficha/deff", ".salta"); await p.evaluate(() => document.querySelector("#s-notacion").scrollIntoView({ behavior: "instant" })); await p.waitForTimeout(300);
+    await abre(p, "/ficha/deff", "[data-ficha=deff] .salta"); await p.evaluate(() => document.querySelector("#s-notacion").scrollIntoView({ behavior: "instant" })); await p.waitForTimeout(300);
     const salta = (t) => p.evaluate((t) => [...document.querySelectorAll(".salta button")].find((x) => x.textContent === t).click(), t), ve = () => p.evaluate(() => ({ y: scrollY, en: document.querySelector(".salta [aria-current]")?.textContent, foco: document.activeElement.textContent }));
     const antes = await ve(); if (antes.en !== "Notación") falla(p.donde, `la barra marca ${antes.en} al leer Notación`);
     for (const t of ["Problemas", "En R", "Para el informe"]) { await salta(t); await p.waitForTimeout(500); const v = await ve(); if (v.en !== t || v.foco !== t) falla(p.donde, `al saltar a ${t} la barra marca ${v.en} y el teclado queda en ${v.foco.slice(0, 30)}`); }
@@ -166,7 +166,7 @@ try {
   // Al final de la demostración, los pasos del margen suben junto con el título y no quedan encima.
   if (!solo) trabajos.push(async (p, tel) => {
     if (tel) return;
-    await abre(p, "/ficha/error-estandar", ".pasos");
+    await abre(p, "/ficha/error-estandar", "[data-ficha=error-estandar] .pasos");
     const junto = await p.evaluate(async () => { const s = document.querySelector("#s-demostracion"), y = s.getBoundingClientRect().bottom + scrollY; let m = Infinity; for (let d = 900; d > 0; d -= 60) { scrollTo({ top: y - d, behavior: "instant" }); await new Promise((r) => requestAnimationFrame(r)); m = Math.min(m, s.querySelector(".pasos").getBoundingClientRect().top - s.querySelector("h2").getBoundingClientRect().bottom); } return m; });
     if (junto < 8) falla(p.donde, `los pasos del margen quedan a ${junto} px del título`);
   });
