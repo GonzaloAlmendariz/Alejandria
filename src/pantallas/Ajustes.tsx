@@ -1,16 +1,13 @@
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState } from "react";
 import { alDia, anota, elige, enIpad, muestra, puedeElegir, trae, useAvance } from "../avance/almacen";
-import { asignadas, FUERA, quitadas } from "../avance/eventos";
+import { asignadas, FUERA, quitadas, SIN_ABRIR, sinAbrir } from "../avance/eventos";
 import { cuando, estadoDe, registros, type Estado } from "../avance/estado";
 import { notasEnTexto, tablaDeRespuestas } from "../avance/salidas";
 import { llano } from "../buscador/buscar";
 import { sinResultado } from "../buscador/filas";
 import { edicionLohr, fichas, porId } from "../catalogo";
 import { Boton, ve } from "../comun/piezas";
-import { EnLaMac, saca, sacaCopia, SinInternet, useIpad } from "./Ipad";
-
-/** Un dato o un ajuste por renglón, con su acción al final. */
-export const Renglon = ({ rotulo, dice, children }: { rotulo: ReactNode; dice?: ReactNode; children?: ReactNode }) => <div className="renglon"><div><p>{rotulo}</p>{dice && <p className="menor">{dice}</p>}</div>{children && <div className="fila">{children}</div>}</div>;
+import { EnLaMac, Renglon, saca, sacaCopia, SinInternet, useIpad } from "./Ipad";
 
 export function Ajustes() {
   const estado = useIpad();
@@ -66,23 +63,31 @@ function Acerca({ iPad }: { iPad?: string }) {
   </div></section>;
 }
 
-/** Las búsquedas que no encontraron nada, con la ficha abierta después en la misma visita. */
+/** Las búsquedas que no encontraron nada y las que se cerraron sin abrir ningún resultado. */
 function Busquedas() {
-  const { eventos } = useAvance(), con = asignadas(eventos), fuera = quitadas(eventos), [reciente, ponReciente] = useState<string[]>([]);
+  const { eventos } = useAvance(), fuera = quitadas(eventos), cerradas = sinAbrir(eventos);
   const anotadas = [...new Set(eventos.flatMap((e) => (e.tipo === "busqueda" ? [e.texto] : [])))].join("\n");
-  const todas = useMemo(() => (anotadas ? anotadas.split("\n").filter(sinResultado) : []), [anotadas]);
-  const quedan = todas.filter((t) => reciente.includes(t) || (!con.get(t) && !fuera.has(t))), hechas = todas.filter((t) => con.get(t) && !reciente.includes(t));
+  const vacias = useMemo(() => (anotadas ? anotadas.split("\n").filter(sinResultado) : []), [anotadas]);
+  return <><Grupo titulo="Búsquedas sin resultado" textos={vacias} fuera={(t) => fuera.has(t)} quita={(t, si) => anota({ tipo: "ajuste", clave: `${FUERA}${t}`, valor: si ? "1" : "" })} />
+    <Grupo titulo="Búsquedas sin ficha abierta" textos={cerradas.filter((t) => !vacias.includes(t))} fuera={(t) => !cerradas.includes(t)} quita={(t, si) => anota({ tipo: "ajuste", clave: `${SIN_ABRIR}${t}`, valor: si ? "" : "1" })} /></>;
+}
+
+function Grupo({ titulo, textos, fuera, quita }: { titulo: string; textos: string[]; fuera: (t: string) => boolean; quita: (t: string, si: boolean) => void }) {
+  const { eventos } = useAvance(), con = asignadas(eventos), [reciente, ponReciente] = useState<string[]>([]);
+  // Lo que se acaba de cambiar se queda a la vista, para poder deshacerlo.
+  const todas = [...new Set([...textos, ...reciente])], quedan = todas.filter((t) => reciente.includes(t) || (!con.get(t) && !fuera(t))), hechas = todas.filter((t) => con.get(t) && !reciente.includes(t));
   if (!quedan.length && !hechas.length) return null;
-  const pasa = (t: string) => ponReciente((r) => (r.includes(t) ? r : [...r, t]));
-  return <section><h2>Búsquedas sin resultado</h2>
-    {quedan.length > 0 ? <div>{quedan.map((t) => <Busqueda key={t} t={t} ficha={con.get(t)} quitada={fuera.has(t)} abierta={abiertaTras(t, eventos)} alCambiar={() => pasa(t)} />)}</div> : <p className="leer">No hay búsquedas pendientes.</p>}
-    {hechas.length > 0 && <details className="detalles"><summary>{hechas.length === 1 ? "1 búsqueda asignada" : `${hechas.length} búsquedas asignadas`}</summary>{hechas.map((t) => <Busqueda key={t} t={t} ficha={con.get(t)} quitada={false} alCambiar={() => pasa(t)} />)}</details>}
+  const una = (t: string) => <Busqueda key={t} t={t} ficha={con.get(t)} quitada={fuera(t)} abierta={abiertaTras(t, eventos)} quita={(si) => quita(t, si)} alCambiar={() => ponReciente((r) => (r.includes(t) ? r : [...r, t]))} />;
+  return <section><h2>{titulo}</h2>
+    {quedan.length > 0 ? <div>{quedan.map(una)}</div> : <p className="leer">No hay búsquedas pendientes.</p>}
+    {hechas.length > 0 && <details className="detalles"><summary>{hechas.length === 1 ? "1 búsqueda asignada" : `${hechas.length} búsquedas asignadas`}</summary>{hechas.map(una)}</details>}
   </section>;
 }
 
 /** La primera ficha que se abrió en los diez minutos siguientes, en el mismo equipo y antes de otra búsqueda. */
 function abiertaTras(t: string, eventos: ReturnType<typeof useAvance>["eventos"]) {
-  const i = eventos.findLastIndex((e) => e.tipo === "busqueda" && e.texto === t), b = eventos[i];
+  const i = eventos.findLastIndex((e) => (e.tipo === "busqueda" && e.texto === t) || (e.tipo === "ajuste" && e.clave === SIN_ABRIR + t && e.valor !== "")), b = eventos[i];
+  if (!b) return undefined;
   for (const e of eventos.slice(i + 1)) {
     if (e.aparato !== b.aparato) continue;
     if (e.t - b.t > 600_000 || e.tipo === "busqueda") return undefined;
@@ -91,10 +96,10 @@ function abiertaTras(t: string, eventos: ReturnType<typeof useAvance>["eventos"]
   return undefined;
 }
 
-function Busqueda({ t, ficha, quitada, abierta, alCambiar }: { t: string; ficha?: string; quitada: boolean; abierta?: (typeof fichas)[number]; alCambiar: () => void }) {
+function Busqueda({ t, ficha, quitada, abierta, quita: alQuitar, alCambiar }: { t: string; ficha?: string; quitada: boolean; abierta?: (typeof fichas)[number]; quita: (si: boolean) => void; alCambiar: () => void }) {
   const [q, pon] = useState(""), [elige, ponElige] = useState(false), campo = useRef<HTMLInputElement>(null);
   const da = (valor: string) => { alCambiar(); ponElige(false); pon(""); anota({ tipo: "ajuste", clave: `alias:${t}`, valor }); };
-  const quita = (si: boolean) => { alCambiar(); anota({ tipo: "ajuste", clave: `${FUERA}${t}`, valor: si ? "1" : "" }); };
+  const quita = (si: boolean) => { alCambiar(); alQuitar(si); };
   if (ficha) return <Renglon rotulo={`"${t}"`} dice={`Ficha asignada: ${porId.get(ficha)?.titulo ?? ficha}`}><Boton onClick={() => da("")}>Deshacer</Boton></Renglon>;
   if (quitada) return <Renglon rotulo={`"${t}"`} dice="Quitada de la lista."><Boton onClick={() => quita(false)}>Deshacer</Boton></Renglon>;
   const p = llano(q).split(/\s+/).filter(Boolean), hay = p.length ? fichas.filter((f) => { const n = llano(`${f.titulo} ${f.en}`); return p.every((x) => n.includes(x)); }).slice(0, 5) : [];

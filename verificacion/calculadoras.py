@@ -221,9 +221,11 @@ def _(y, e, m, a):
     return [(y * p + m * q) / (p + q), 100 * p / (p + q), math.sqrt(1 / (p + q))]
 
 
-@caso("did", a=30, b=45, c=40, d=48)
-def _(a, b, c, d):
-    return [ols([[1, 0, 0, 0], [1, 0, 1, 0], [1, 1, 0, 0], [1, 1, 1, 1]], [c, d, a, b])[3], b - a * d / c, b - a, d - c]
+@caso("did", a=30, b=45, c=40, d=48, ea=1.5, eb=2, ec=1, ed=1.2)
+def _(a, b, c, d, ea, eb, ec, ed):
+    y = ols([[1, 0, 0, 0], [1, 0, 1, 0], [1, 1, 0, 0], [1, 1, 1, 1]], [c, d, a, b])[3]
+    s = math.sqrt(sum(e * e for e in (ea, eb, ec, ed)))
+    return [y, b - a * d / c, b - a, d - c, y - Z * s, y + Z * s]
 
 
 @caso("prohibidas", a=3, b=8, c=1)
