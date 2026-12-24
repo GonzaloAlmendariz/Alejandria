@@ -159,7 +159,7 @@ Meng (2018) estudió las encuestas de la elección de 2016 en Estados Unidos. Un
 ## Problemas
 ### Encuesta en una universidad
 De 20 000 alumnos contestan 5000 una encuesta en línea. La correlación entre contestar y estar satisfecho es 0.05, y $\sigma=50$ puntos. ¿De cuántos puntos es el error?
-:::respuesta 4.33 0.03
+:::respuesta 4.33 0.03 puntos
 Correcto. Contestó la cuarta parte de la universidad y aun así el error pasa de 4 puntos.
 :::
 :::si 5

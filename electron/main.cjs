@@ -76,6 +76,8 @@ let vistoIpad = null;
 /** Cuándo entró el iPad por última vez. Se escribe una vez por minuto como mucho, o si cambia la versión o la forma de abrirla. */
 function anotaIpad(datos) {
   const antes = vistoIpad ?? ajustes().ipadVisto;
+  // Haber entrado una vez desde el ícono basta para dar por hecho ese paso, aunque después se abra en Safari.
+  datos = { ...datos, icono: datos.icono || Boolean(antes?.icono) };
   vistoIpad = { ...datos, t: Date.now() };
   if (antes && vistoIpad.t - antes.t < 60_000 && antes.version === datos.version && antes.icono === datos.icono) { vistoIpad.guardado = antes.guardado; if (vistoIpad.t - (antes.guardado ?? 0) < 60_000) return; }
   vistoIpad.guardado = vistoIpad.t;
@@ -141,7 +143,13 @@ function instalaPuentes() {
     return leido;
   });
   // Al abrir Ajustes se revisa otra vez: el problema de antes pudo arreglarse fuera de la app.
-  puente("ipad:estado", async () => { if (problemaIpad && ajustes().ipad && !activando) await retomaIpad(); return estadoIpad(); });
+  puente("ipad:estado", async () => {
+    if (problemaIpad && ajustes().ipad && !activando) await retomaIpad();
+    const programa = ipad.buscaPrograma();
+    const red = programa ? await ipad.mira(programa).catch((e) => ({ conectado: false, motivo: e.message, ipadEnRed: false })) : {};
+    return { ...estadoIpad(), ...red };
+  });
+  puente("ipad:tailscale", async () => { const no = await shell.openPath("/Applications/Tailscale.app"); if (no) throw new Error("No se encontró la app de Tailscale en Aplicaciones. Ábrela desde donde la instalaste."); return {}; });
   puente("ipad:activar", async () => {
     if (activando) return estadoIpad();
     const programa = ipad.buscaPrograma();

@@ -182,7 +182,7 @@ Si $Y$ vale 1 cuando pasa $A$ y 0 si no, $E(Y)=P(A)$ y $E(Y\mid G=g)=P(A\mid G=g
 :::
 ### Gasto esperado por vivienda
 Visitas viviendas elegidas al azar. El número de personas por vivienda, $M$, tiene esperanza 3.4. Cada persona gasta en promedio 12 soles, viva en una casa grande o chica. ¿Cuánto esperas que gaste una vivienda?
-:::respuesta 40.8
+:::respuesta 40.8 soles
 Correcto.
 :::
 :::si 15.4

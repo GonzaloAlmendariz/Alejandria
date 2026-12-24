@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { encode } from "uqr";
+import { pasoActual, pasos, TIENDA } from "../avance/activacion";
 import { alDia, copia, enIpad, instalada, ipad, useAvance, type EstadoIpad } from "../avance/almacen";
 import { pasaALaNueva, useDescarga, useSinInternet } from "../avance/sinInternet";
 import { registros } from "../avance/estado";
@@ -43,24 +45,45 @@ export function SinInternet() {
 /** El acceso del iPad visto desde la Mac. Fuera de la app de escritorio no hay nada que mostrar. */
 export function useIpad() {
   const [e, pon] = useState<EstadoIpad | null>(null), [fallo, ponFallo] = useState(""), [va, ponVa] = useState(false);
-  useEffect(() => { void ipad?.estado().then(pon); }, []);
-  const sigue = va || Boolean(e?.activando); // la activación continúa aunque se salga de Ajustes
-  useEffect(() => { if (!sigue) return; const r = setInterval(() => void ipad?.estado().then(pon), 1000); return () => clearInterval(r); }, [sigue]);
-  const haz = async (que: "activar" | "apagar") => { if (!ipad) return; ponVa(true); ponFallo(""); const r = await ipad[que](); if (!r.ok) ponFallo(r.mensaje ?? "No se pudo."); pon(await ipad.estado()); ponVa(false); };
+  const sigue = va || Boolean(e?.activando), falta = Boolean(e && pasoActual(pasos(e)) >= 0); // la activación continúa aunque se salga de Ajustes
+  // Mientras falte un paso se vuelve a mirar: casi todos se completan fuera de esta pantalla.
+  useEffect(() => {
+    let vivo = true, reloj = 0;
+    const mira = async () => { const r = await ipad?.estado(); if (!vivo || !r) return; pon(r); if (sigue || falta) reloj = window.setTimeout(() => void mira(), sigue ? 1000 : 3000); };
+    void mira();
+    return () => { vivo = false; clearTimeout(reloj); };
+  }, [sigue, falta]);
+  const haz = async (que: "activar" | "apagar" | "tailscale") => { if (!ipad) return; ponVa(true); ponFallo(""); const r = await ipad[que](); if (!r.ok) ponFallo(r.mensaje ?? "No se pudo."); pon(await ipad.estado()); ponVa(false); };
   return { e, fallo, sigue, haz };
 }
 
+/** Un código para la cámara. Va siempre en tinta sobre blanco: con los colores invertidos hay cámaras que no lo leen. */
+function Codigo({ texto, dice }: { texto: string; dice: string }) {
+  const { data, size } = useMemo(() => encode(texto, { ecc: "M", border: 4 }), [texto]);
+  return <svg className="qr" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={dice}><path d={data.flatMap((f, y) => f.flatMap((si, x) => (si ? [`M${x} ${y}h1v1h-1z`] : []))).join("")} /></svg>;
+}
+
+const Direccion = ({ e }: { e: EstadoIpad }) => <div className="con-qr"><Codigo texto={e.direccion!} dice="Código con la dirección de Alejandría" /><div><code>{e.direccion}</code><Copiable rotulo="Copiar la dirección" texto={e.direccion!} /></div></div>;
+
 export function EnLaMac({ e, fallo, sigue, haz }: ReturnType<typeof useIpad> & { e: EstadoIpad }) {
+  const p = pasos(e), k = pasoActual(p), paso = p[k], deshecho = k >= 0 && k < 3 && Boolean(e.visto);
+  const dicho = e.activando === "permiso" ? "Se abrió una página de Tailscale en tu navegador. Da el permiso ahí y vuelve aquí." : fallo || (k === 2 ? e.problema : "");
   return <section><h2>iPad y iPhone</h2>
-    {e.activo ? <>
-      <p className="leer">Abre esta dirección en Safari del iPad, con Tailscale conectado, y agrégala a la pantalla de inicio antes de estudiar. Desde ese ícono, la app funciona también sin internet.</p>
-      <p style={{ marginTop: 12 }}><code>{e.direccion}</code></p>
-      {e.anterior && <p className="leer" style={{ marginTop: 12 }}>La dirección anterior era <code>{e.anterior}</code>. El iPad trata la nueva como otra app. Si quedaron registros sin copiar, siguen en el ícono anterior: ábrelo, descarga una copia en Ajustes y cárgala en la app nueva antes de borrarlo.</p>}
-      <Copiable rotulo="Copiar la dirección" texto={e.direccion!} />
-      <p className="menor" style={{ marginTop: 12 }}>Solo entra la cuenta {e.dueno}. Alejandría tiene que estar abierta en la Mac para que el avance se sincronice.</p>
-    </> : <p className="leer">Permite usar Alejandría en el iPad con el mismo avance, por una red privada entre los dos equipos. La app no se publica en internet. Hace falta instalar Tailscale, que es gratuito, en la Mac y en el iPad.</p>}
-    {!e.hay && !e.activo && <p className="leer" style={{ marginTop: 12 }}>Falta Tailscale en esta Mac. <a href="https://tailscale.com/download" target="_blank" rel="noreferrer">Descargarlo</a></p>}
-    <div className="fila">{(!e.activo || e.problema) && <Boton disabled={sigue || !e.hay} onClick={() => void haz("activar")}>{sigue ? "Activando" : e.activo ? "Volver a activar" : "Activar"}</Boton>}{e.activo && <Boton disabled={sigue} onClick={() => void haz("apagar")}>Desactivar</Boton>}</div>
-    <p className="aviso" aria-live="polite">{e.activando === "permiso" ? "Se abrió una página de Tailscale en tu navegador. Da el permiso ahí y vuelve aquí." : fallo || e.problema}</p>
+    {paso ? <div className="activacion">
+      <svg className="octagono" viewBox="0 0 48 48" aria-hidden="true"><polygon points="14,1 34,1 47,14 47,34 34,47 14,47 1,34 1,14" /><text x="24" y="31">{k + 1}</text></svg>
+      <div><h3>{paso.titulo}</h3><p className="menor">Paso {k + 1} de {p.length}</p><p className="leer">{paso.dice}</p>
+        {paso.id === "tailscale-mac" && <div className="fila"><a className="b" href="https://tailscale.com/download" target="_blank" rel="noreferrer">Descargar Tailscale</a></div>}
+        {paso.id === "cuenta" && <div className="fila"><Boton principal disabled={sigue} onClick={() => void haz("tailscale")}>Abrir Tailscale</Boton></div>}
+        {paso.id === "permiso" && <div className="fila"><Boton principal disabled={sigue} onClick={() => void haz("activar")}>{sigue ? "Activando" : e.activo ? "Volver a activar" : "Activar"}</Boton></div>}
+        {paso.id === "tailscale-ipad" && <div className="con-qr"><Codigo texto={TIENDA} dice="Código con la página de Tailscale en el App Store" /></div>}
+        {paso.id === "abrir" && <Direccion e={e} />}
+        <p className="aviso" aria-live="polite">{dicho}</p>
+      </div></div>
+      : <p className="leer">El iPad copia el avance cuando los dos equipos están conectados a Tailscale. Puedes cerrar la ventana de Alejandría en la Mac, pero no salir de la app.</p>}
+    {e.anterior && <p className="leer" style={{ marginTop: 12 }}>La dirección anterior era <code>{e.anterior}</code>. El iPad trata la nueva como otra app. Si quedaron registros sin copiar, siguen en el ícono anterior: ábrelo, descarga una copia en Ajustes y cárgala en la app nueva antes de borrarlo.</p>}
+    {paso ? <details className="detalles" key={String(deshecho)} open={deshecho}><summary>Pasos de la activación</summary><ol className="activacion-lista">{p.map((x) => <li key={x.id}><span>{x.titulo}</span><span className="menor">{x.hecho ? "Hecho" : x === paso ? "Paso actual" : "Pendiente"}</span></li>)}</ol></details>
+      : <details className="detalles"><summary>Código para otro equipo</summary><Direccion e={e} /></details>}
+    {e.activo && <div className="fila" style={{ alignItems: "center" }}><Boton disabled={sigue} onClick={() => void haz("apagar")}>Desactivar</Boton><span className="menor">Solo entra la cuenta {e.dueno}.</span></div>}
+    {!paso && <p className="aviso" aria-live="polite">{fallo}</p>}
   </section>;
 }

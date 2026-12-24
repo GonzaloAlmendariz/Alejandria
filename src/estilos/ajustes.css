@@ -11,6 +11,11 @@
 .detalles{margin-top:24px;border-block:1px solid var(--linea)}.detalles summary{padding:12px 0;min-height:var(--toque);font:var(--t-control);cursor:pointer}.detalles .renglon:last-child{border-bottom:0}
 .descargas{margin-top:16px;border-top:var(--filete) solid var(--tinta)}
 .busqueda .elige-ficha{padding:16px 0 24px;border-bottom:1px solid var(--linea);max-width:var(--columna)}.elige-ficha .campo{margin-top:8px}
+.activacion{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 24px}.activacion .octagono text{fill:var(--tinta);stroke:none;font:500 20px var(--lectura);text-anchor:middle}
+.activacion .leer{margin-top:12px}.con-qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 24px;align-items:center;margin-block:16px}.con-qr code{overflow-wrap:anywhere}
+.qr{width:196px;height:196px;background:#fff;border:1px solid var(--linea)}.qr path{fill:black;shape-rendering:crispEdges}
+.activacion-lista{list-style:none;margin:0;padding:0}.activacion-lista li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--linea);font:var(--t-lectura)}
+@media (max-width:560px){.con-qr{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){.renglon{grid-template-columns:minmax(0,1fr)}.ajustes .renglon>.fila{justify-content:flex-start}}
 
 @media screen{

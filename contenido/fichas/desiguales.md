@@ -86,7 +86,7 @@ $$\frac{\n{1}{(1+1+1+5)^2}}{\n{2}{1+1+1+25}}=\frac{64}{28}\approx2.29$$
 :::
 ### Margen con pesos desiguales
 Haces 1000 encuestas y el efecto de los pesos es 1.6. ¿Cuál es el margen, en puntos, para un porcentaje cercano al 50 %?
-:::respuesta 3.92 0.03
+:::respuesta 3.92 0.03 puntos
 Correcto. Sin contar los pesos habrías publicado 3.1.
 :::
 :::si 3.1

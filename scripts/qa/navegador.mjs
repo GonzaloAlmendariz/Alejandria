@@ -95,8 +95,8 @@ try {
     const ps = f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? [];
     for (const [i, x] of ps.entries()) {
       const li = p.locator("#s-problemas .pro > li").nth(i);
-      if (x.respuesta) { await li.locator("input").fill(String(x.respuesta.valor)); await li.locator("form button").click(); if ((await li.locator(".dicho b").innerText()) !== "Bien") falla(p.donde, `no acepta la respuesta de "${x.titulo}"`); }
-      if (x.opciones) { const h = await li.locator(".opciones button").evaluateAll((l, bien) => { const t = document.createElement("div"); t.innerHTML = bien; const k = l.findIndex((e) => e.innerHTML === t.innerHTML); l[k]?.click(); return k; }, x.opciones[0].html); if (h < 0 || (await li.locator(".dicho b").innerText()) !== "Bien") falla(p.donde, `no acepta la opción correcta de "${x.titulo}"`); }
+      if (x.respuesta) { await li.locator("input").fill(String(x.respuesta.valor)); await li.locator("form button:not(.dos)").click(); if ((await li.locator(".dicho b").innerText()) !== "Correcto") falla(p.donde, `no acepta la respuesta de "${x.titulo}"`); }
+      if (x.opciones) { const h = await li.locator(".opciones button .o").evaluateAll((l, bien) => { const t = document.createElement("div"); t.innerHTML = bien; const k = l.findIndex((e) => e.innerHTML === t.innerHTML); l[k]?.closest("button").click(); return k; }, x.opciones[0].html); if (h < 0 || (await li.locator(".dicho b").innerText()) !== "Correcto") falla(p.donde, `no acepta la opción correcta de "${x.titulo}"`); }
       await li.getByText("Ver la solución").click();
     }
     await p.locator(".modo button").nth(1).click();
@@ -136,7 +136,7 @@ try {
       await p.locator("#frase").fill("Porque el azar se compensa.");
       await p.getByText("Guardar y comparar").click();
       await p.getByText("Resolverlo ahora").click();
-      if (d.gemelo.respuesta) { await p.locator(".resp input").fill(String(d.gemelo.respuesta.valor)); await p.locator(".resp button").click(); if ((await p.locator(".dicho b").innerText()) !== "Bien") falla(p.donde, "no acepta la respuesta del gemelo"); }
+      if (d.gemelo.respuesta) { await p.locator(".resp input").fill(String(d.gemelo.respuesta.valor)); await p.locator(".resp button:not(.dos)").click(); if ((await p.locator(".dicho b").innerText()) !== "Correcto") falla(p.donde, "no acepta la respuesta del gemelo"); }
       await mide(p);
     });
   }

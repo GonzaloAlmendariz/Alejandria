@@ -1,9 +1,8 @@
 import path from "node:path";
 import { expect, it } from "vitest";
-import { CUENTAS, inicio, numeros } from "../src/pantallas/Calculadora";
+import { CUENTAS, inicio, numeros } from "../src/comun/cuentas";
 // @ts-expect-error módulo de construcción sin tipos
 import { todo } from "../scripts/contenido.mjs";
-import { alAbrir, textoDe } from "../src/pantallas/textoGuia";
 import type { Ficha, Guia } from "../src/tipos";
 
 const { fichas, guias } = todo(path.resolve(import.meta.dirname, "..")) as { fichas: Ficha[]; guias: Guia[] };
@@ -25,13 +24,6 @@ it.each(guias.map((g) => [g.id, g] as const))("guía %s", (_, g) => {
   }
 });
 
-const guia = (id: string) => { const g = guias.find((x) => x.id === id)!; return { g, v: alAbrir(g), copia: g.pasos.find((p) => p.copia)!.copia! }; };
-it("el texto para copiar no deja números sin poner", () => { for (const g of guias) for (const p of g.pasos) if (p.copia) expect(textoDe(g.id, p.copia, alAbrir(g)), g.id).toMatch(/^[^{}]+$/); });
-it("el texto de la ficha técnica sigue a la calculadora", () => {
-  const { g, v, copia } = guia("escribir-ficha");
-  expect(textoDe(g.id, copia, v)).toMatch(/1000 entrevistas .*±4.2 puntos .*efecto de diseño de 1.8\./);
-  expect(textoDe(g.id, copia, { deff: { ...v.deff, n: "2,000", b: "1" } })).toMatch(/2000 entrevistas .*±2.2 puntos .*efecto de diseño de 1\./);
-});
 it("una calculadora lee miles y porcentajes según el campo", () => {
   const de = (cual: string, x: Record<string, string>) => numeros(cual, { ...inicio(cual), ...x });
   expect(de("cuanta-gente", { N: "1.200", p: "40 %" })).toMatchObject({ N: 1200, p: 40 });

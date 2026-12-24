@@ -1,7 +1,7 @@
 export type Lado = { tipo: "usa" | "casas" | "nota" | "cuenta"; titulo: string; html: string; ficha?: string };
 export type Parte = { titulo: string; html: string; lados: Lado[] };
 export type Problema = {
-  titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string }; errores: { valor: number; dice: string }[];
+  titulo: string; html: string; respuesta?: { valor: number; tol: number; dice: string; /** "%", "soles", "puntos"... Se ve dentro del campo. */ unidad?: string }; errores: { valor: number; dice: string; /** Nombre del error en un ejercicio con números que cambian. */ id?: string }[];
   opciones?: { html: string; dice: string }[]; pistas: string[]; solucion: string;
   /** De dónde salen los datos que el enunciado da por sabidos: "p1", "ejemplo"... */
   /** Los datos que el problema da por sabidos. */ datos?: string; contexto?: string[];
@@ -12,16 +12,18 @@ export type Base = {
   id: string; cap: number; completa: boolean; titulo: string; necesita: string[]; mejor: string[]; en: string; simbolos: string[]; alias: string[]; preguntas: string[];
   borrador?: boolean; falta?: string; respuesta: string; respuestaLlana: string; figura?: string; calculadora?: string; ejercicios: string[]; lohr: string[];
 };
-export type Resumen = Base & { escrita: boolean; /** Palabras para buscarla que no son su nombre. */ cotidianas: string[]; clases: number; partes: TipoSeccion[]; problemas: string[] };
+export type Resumen = Base & { escrita: boolean; /** Palabras para buscarla que no son su nombre. */ cotidianas: string[]; /** Cómo se escribe su fórmula en libros y en R. */ formas: string[]; /** Las funciones de su código de R. */ funciones: string[]; clases: number; partes: TipoSeccion[]; problemas: string[] };
 export type Ficha = Base & { formula: string; apuesta: { p: string; o: string[]; x: string } | null; confunde: { con: string; dice: string }[]; secciones: Seccion[] };
 export type Capitulo = {
   n: number; pregunta: string; texto: string; entrada: { ficha: string; p: string; o: string[]; x: string }[];
   secciones: ({ tipo: "texto"; titulo: string; html: string; margen: { titulo: string; html: string }[] } | { tipo: "figura"; titulo: string; figura: string; html: string; margen: [] })[];
 };
+/** Una palabra que nombra varias cosas, con la ficha de cada una. */
+export type Sentidos = { palabras: string[]; sentidos: { ficha: string; dice: string }[] };
 export type Guia = { id: string; titulo: string; preguntas: string[]; html: string; pasos: { titulo: string; html: string; calculadora?: { cual: string; datos: Record<string, string> }; copia?: string; /** Los campos de la guía que se llenan en este paso. */ campos?: string[] }[] };
 export type Historia = { id: string; titulo: string; anio: number; cuando: string; lugar: string; capitulos: number[]; fichas: string[]; linea: string; html: string; queda: string; duda: { titulo: string; html: string }; fuentes: string };
 export type Dinamica = {
   id: string; titulo: string; capitulo: number; fichas: string[]; linea: string; html: string; despues: string; senal: string; gemelo: Problema;
   /** Con `o`, se elige una opción y la primera es la correcta. Sin `o`, se escribe un número. */
-  apuesta: { p: string; unidad: string; o?: string[]; min: number; max?: number; rangos: { de: number; a: number; dice: string }[] };
+  apuesta: { p: string; unidad: string; o?: string[]; min: number; max?: number; rangos: { de: number; a: number; dice: string; /** Con qué decisiones vale. Si falta, con todas. */ solo?: string[] }[] };
 };

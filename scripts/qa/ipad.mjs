@@ -12,10 +12,14 @@ import electron from "electron";
 
 const pide = createRequire(import.meta.url), { chromium, _electron } = pide("playwright"), { PUERTO } = pide("../../electron/ipad.cjs");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-ipad-")), datos = path.join(tmp, "datos"), carpeta = path.join(tmp, "carpeta"), fotos = process.argv[2];
-const HTTPS = 5392, nombre = "mac.red-de-prueba.ts.net", anfitrion = `${nombre}:${HTTPS}`, url = `https://${anfitrion}/`, dueno = "ana@ejemplo.com";
+const HTTPS = 8443, nombre = "mac.red-de-prueba.ts.net", anfitrion = `${nombre}:${HTTPS}`, url = `https://${anfitrion}/`, dueno = "ana@ejemplo.com";
 fs.mkdirSync(datos);
 fs.writeFileSync(path.join(datos, "ajustes.json"), JSON.stringify({ ipad: { anfitrion, dueno } }));
 execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", `/CN=${nombre}`, "-keyout", path.join(tmp, "llave"), "-out", path.join(tmp, "cert")], { stdio: "ignore" });
+
+// El programa de Tailscale, que Ajustes consulta para saber qué paso de la activación toca.
+const programa = path.join(tmp, "tailscale"), enRed = { BackendState: "Running", Self: { DNSName: `${nombre}.`, UserID: 7 }, User: { 7: { LoginName: dueno } }, Peer: { ipad: { OS: "iOS", UserID: 7 } } };
+fs.writeFileSync(programa, `#!/bin/sh\nif [ "$1" = status ]; then echo '${JSON.stringify(enRed)}'; else echo '${JSON.stringify({ Web: { [anfitrion]: { Handlers: { "/": { Proxy: `http://127.0.0.1:${PUERTO}` } } } } })}'; fi\n`, { mode: 0o755 });
 
 let cuenta = dueno, red = true, pierde = 0;
 const tailscale = https.createServer({ key: fs.readFileSync(path.join(tmp, "llave")), cert: fs.readFileSync(path.join(tmp, "cert")) }, (q, r) => {
@@ -28,7 +32,7 @@ const tailscale = https.createServer({ key: fs.readFileSync(path.join(tmp, "llav
   q.pipe(p);
 }).listen(HTTPS, "127.0.0.1");
 
-const abreMac = async () => { const a = await _electron.launch({ executablePath: electron, args: [".", ...(process.getuid?.() === 0 ? ["--no-sandbox"] : [])], env: { ...process.env, ALEJANDRIA_DATOS: datos, ALEJANDRIA_CARPETA: carpeta } }); const p = await a.firstWindow(); await p.waitForSelector("main h1"); return [a, p]; };
+const abreMac = async () => { const a = await _electron.launch({ executablePath: electron, args: [".", ...(process.getuid?.() === 0 ? ["--no-sandbox"] : [])], env: { ...process.env, ALEJANDRIA_DATOS: datos, ALEJANDRIA_CARPETA: carpeta, ALEJANDRIA_TAILSCALE: programa } }); const p = await a.firstWindow(); await p.waitForSelector("main h1"); return [a, p]; };
 const lineas = () => fs.readdirSync(carpeta).flatMap((a) => fs.readFileSync(path.join(carpeta, a), "utf8").trim().split("\n")).map((l) => JSON.parse(l));
 const nota = async (p, t) => { await p.locator(".notas textarea").fill(t); await p.getByText("Guardar la nota").click(); await p.locator(".notas li", { hasText: t }).waitFor(); };
 const ficha = (p) => p.evaluate(() => { location.hash = "/ficha/error-estandar"; });
@@ -88,7 +92,10 @@ try {
   } finally { fs.writeFileSync(sw, antes); }
   console.log("7. Una versión nueva se ofrece, se instala con un toque y no toca el avance");
 
-  await m.evaluate(() => { location.hash = "/ajustes"; }); await m.getByRole("button", { name: "Copiar la dirección" }).click(); await m.getByText("Copiado.").waitFor();
+  await m.evaluate(() => { location.hash = "/ajustes"; });
+  await m.getByRole("heading", { name: "Primera copia" }).waitFor(); // el iPad de esta prueba entra por el navegador, sin ícono
+  await new Promise((r) => { http.get({ host: "127.0.0.1", port: PUERTO, path: "/api/avance", headers: { Host: anfitrion, "Tailscale-User-Login": dueno, "X-Alejandria": "1", "X-Alejandria-Modo": "icono" } }, (x) => { x.resume(); x.on("end", r); }); });
+  await m.getByText("Código para otro equipo").click(); await m.getByRole("button", { name: "Copiar la dirección" }).click(); await m.getByText("Copiado.").waitFor();
 
   const todas = lineas(), ids = new Set(todas.map((e) => e.id)), notas = todas.filter((e) => e.tipo === "nota").map((e) => e.texto).sort();
   assert.equal(ids.size, todas.length);

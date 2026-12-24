@@ -48,7 +48,7 @@ def cerca(a, b, tol=1e-9):
 
 def respuestas(ficha):
     texto = (FICHAS / f"{ficha}.md").read_text(encoding="utf8")
-    return [tuple(float(x) for x in m.split()) for m in re.findall(r"^:::respuesta (.+)$", texto, re.M)]
+    return [tuple(float(x) for x in m.split()) for m in re.findall(r"^:::respuesta ([-\d. ]*\d)", texto, re.M)]
 
 
 def comprueba(ficha, *valores):

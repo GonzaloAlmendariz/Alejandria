@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { asignadas, avanceDe, dia, masParaHoy, paraHoy, reconoce, une, vigentes, type Evento } from "../src/avance/eventos";
+import { asignadas, avanceDe, dia, masParaHoy, paraHoy, reconoce, sinAbrir, une, vigentes, type Evento } from "../src/avance/eventos";
 import { preguntaDe } from "../src/avance/repaso";
 import type { Problema } from "../src/tipos";
 
@@ -167,4 +167,9 @@ describe("fechas, copias y límite del día", () => {
     expect(preguntaDe("error-estandar", ["var"], ps, [r("var@3", false)])).toMatchObject({ e: "var", semilla: 3 });
     expect(preguntaDe("error-estandar", [], ps, [r("error-estandar-p2", false), r("error-estandar-p2", true)])).toMatchObject({ k: 2 });
   });
+});
+it("las búsquedas cerradas sin abrir nada salen una vez, la última primero, y se pueden quitar", () => {
+  const aj = (q: string, valor: string, t: number): Evento => ({ v: 1, id: `ajuste-cerrada-${t}`, t, aparato: "eq-prueba", tipo: "ajuste", clave: `sin-abrir:${q}`, valor });
+  expect(sinAbrir([aj("uno", "1", 1), aj("dos", "1", 2), aj("uno", "1", 3)])).toEqual(["uno", "dos"]);
+  expect(sinAbrir([aj("uno", "1", 1), aj("dos", "1", 2), aj("uno", "", 3)])).toEqual(["dos"]);
 });

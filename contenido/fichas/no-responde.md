@@ -152,7 +152,7 @@ El sesgo no tiene $n$. Con más encuestas, el intervalo se angosta alrededor de 
 ## Problemas
 ### Sesgo de quedarse con quienes contestaron
 Contesta el 70 % de una muestra, y de ellos usa el servicio el 40 %. Una visita especial muestra que, entre quienes no contestaron, lo usa el 20 %. ¿De cuántos puntos es el sesgo de quedarse con los primeros?
-:::respuesta 6
+:::respuesta 6 puntos
 Correcto: 40 contra 34.
 :::
 :::si 20
@@ -174,7 +174,7 @@ El valor real es $0.7\cdot40+0.3\cdot20=34$.
 :::
 ### Porcentaje mínimo posible
 Contesta el 80 % y el 50 % de ellos dice que sí. Sin suponer nada de los demás, ¿cuál es el porcentaje más bajo que podría tener toda la población?
-:::respuesta 40
+:::respuesta 40 %
 Correcto. El más alto es 60. Con los que faltan se puede mover 10 puntos hacia cada lado.
 :::
 :::si 30

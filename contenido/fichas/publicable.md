@@ -56,7 +56,7 @@ El intervalo del primero va de 2.9 a 7.1 %. Eso informa más que la palabra "ref
 ## Problemas
 ### Coeficiente de variación de un 8 %
 Un porcentaje de 8 % tiene error estándar de 1.4 puntos. ¿Cuál es su coeficiente de variación, en porcentaje?
-:::respuesta 17.5
+:::respuesta 17.5 %
 Correcto. Con la regla del INEI es referencial.
 :::
 :::si 5.71

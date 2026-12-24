@@ -12,7 +12,7 @@ type Uno = { ficha: string; p?: Problema; f?: Ficha; k: number; e?: string };
 
 /** Problemas del capítulo y de lo que ese capítulo usa, sin decir de qué tema son. Reconocer el tema es parte del ejercicio. */
 export function Mezcla({ cap }: { cap: number }) {
-  const [vuelta, pon] = useState(0), [cola, ponCola] = useState<Uno[]>([]), [i, ponI] = useState(0), [hecho, ponHecho] = useState(false), [sinAbrir, ponSinAbrir] = useState(false);
+  const [vuelta, pon] = useState(0), [cola, ponCola] = useState<Uno[]>([]), [i, ponI] = useState(0), [hecho, ponHecho] = useState(false), [sinAbrir, ponSinAbrir] = useState(false), [solas, ponSolas] = useState<Record<string, boolean>>({});
   const antes = useMemo(() => [...new Set(fichas.filter((f) => f.cap === cap).flatMap((f) => [...f.necesita, ...f.mejor]))].filter((x) => porId.get(x)!.cap < cap), [cap]);
   useEffect(() => {
     if (!vuelta) return;
@@ -26,16 +26,18 @@ export function Mezcla({ cap }: { cap: number }) {
       const f = (await cargas[id]()).default, ps = (f.secciones.find((s) => s.tipo === "problemas")?.problemas ?? []).map((p, k) => ({ ficha: id, p, f, k })).filter((x) => x.p.respuesta || x.p.opciones);
       const todos: Uno[] = [...ps, ...f.ejercicios.filter(seMuestra).map((e, k) => ({ ficha: id, e, k }))];
       return todos.length ? sortea(todos, 1, r) : [];
-    })).then((l) => { if (vale) { ponCola(l.flat()); ponSinAbrir(l.flat().some((x) => !vistas.has(x.ficha))); ponI(0); ponHecho(false); } });
+    })).then((l) => { if (vale) { ponCola(l.flat()); ponSinAbrir(l.flat().some((x) => !vistas.has(x.ficha))); ponI(0); ponHecho(false); ponSolas({}); } });
     return () => { vale = false; };
   }, [vuelta, cap, antes]);
   const foco = useFoco<HTMLParagraphElement>(cola.length ? `${vuelta}-${i}` : "");
-  const x = cola[i], alResponder = () => ponHecho(true);
+  const x = cola[i], alResponder = (r: { bien: boolean; ayuda: boolean }) => { ponHecho(true); ponSolas((y) => (x.ficha in y ? y : { ...y, [x.ficha]: r.bien && !r.ayuda })); }; // cuenta la primera respuesta
   return <section className="prob" id="mezcla"><div className="banda"><div className="ancho"><h2>Problemas mezclados</h2>
     <p className="leer" style={{ marginTop: 12 }}>Hasta seis problemas del capítulo{antes.length ? " y de capítulos anteriores" : ""}. La ficha de origen aparece al responder, para practicar también cómo reconocer el tema.</p>
     {!cola.length ? <Boton principal style={{ marginTop: 20 }} onClick={() => pon(1)}>Empezar los problemas</Boton>
       : x ? <><p ref={foco} className="menor" style={{ marginTop: 24 }}>Problema {i + 1} de {cola.length}.{sinAbrir ? " Incluye fichas sin abrir." : ""}</p><ol className="pro">{x.e ? <ConVariantes key={`${vuelta}-${i}`} id={x.e} ficha={x.ficha} n={i + 1} semilla={vuelta * 10 + i + 3} alResponder={alResponder} /> : <UnProblema key={`${vuelta}-${i}`} de={x.f} p={x.p!} n={i + 1} ficha={x.ficha} clave={`${x.ficha}-p${x.k + 1}`} alResponder={alResponder} />}</ol>
         {hecho && <div className="fila"><Boton principal onClick={() => { ponI(i + 1); ponHecho(false); }}>{i + 1 < cola.length ? "Siguiente problema" : "Terminar"}</Boton><Boton onClick={() => ve(`/ficha/${x.ficha}`)}>Ficha: {porId.get(x.ficha)!.titulo}</Boton></div>}</>
-        : <div style={{ marginTop: 24 }}><p className="leer">Problemas terminados. Es normal acertar menos que en las fichas, porque aquí también hay que reconocer el tema.</p><div className="fila" style={{ marginTop: 16 }}><Boton principal onClick={() => { ponCola([]); pon(vuelta + 1); }}>Mezclar de nuevo</Boton></div></div>}
+        : <div style={{ marginTop: 24 }}><p ref={foco} className="leer">Resueltos sin ayuda: {cola.filter((y) => solas[y.ficha]).length} de {cola.length}.</p>
+          {([[false, "Fichas para estudiar con más detalle"], [true, "Fichas resueltas"]] as const).map(([v, t]) => { const l = cola.filter((y) => solas[y.ficha] === v); return l.length > 0 && <div key={t} style={{ marginTop: 20 }}><p className="rotulo">{t}</p><div className="fila" style={{ marginTop: 8 }}>{l.map((y) => <Boton key={y.ficha} principal={!v} onClick={() => ve(`/ficha/${y.ficha}`)}>{porId.get(y.ficha)!.titulo}</Boton>)}</div></div>; })}
+          <div className="fila" style={{ marginTop: 24 }}><Boton onClick={() => { ponCola([]); pon(vuelta + 1); }}>Mezclar de nuevo</Boton></div></div>}
   </div></div></section>;
 }

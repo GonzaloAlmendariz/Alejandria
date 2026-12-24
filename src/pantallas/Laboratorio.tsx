@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { anota, useAvance } from "../avance/almacen";
 import type { Seguridad } from "../avance/eventos";
 import { CAPITULOS, dinamicas, porId } from "../catalogo";
@@ -8,7 +9,7 @@ import { Boton, Html, quieto, ve } from "../comun/piezas";
 import { useRecuerdo } from "../comun/ritmo";
 import { monta } from "../figuras";
 import { el } from "../figuras/kit";
-import { apuestas, calibra, cerca, claveGemelo, compara, frenteAlTercero, SEGURIDAD, seCalifica, sinResultado } from "../laboratorio/apuestas";
+import { apuestas, calibra, cerca, claveGemelo, compara, explica, frenteAlTercero, SEGURIDAD, seCalifica, sinResultado } from "../laboratorio/apuestas";
 import type { Dinamica } from "../tipos";
 import { UnProblema } from "./Problemas";
 
@@ -50,6 +51,7 @@ function Mesa({ d, vuelta, otra }: { d: Dinamica; vuelta: number; otra: () => vo
   const ref = useRef<HTMLDivElement>(null), juego = useRef<{ alApostar(v: number): void; previo?(v: number): void } | null>(null), mandos = useRef<HTMLFieldSetElement | null>(null), apostado = useRef<Fase>(queda);
   const [listo, ponListo] = useState(true), [fase, ponFase] = useRecuerdo<Fase>(`fase-${vuelta}`, queda), [real, ponReal] = useRecuerdo<number | null>(`real-${vuelta}`, null), [t, ponT] = useState(""), [op, ponOp] = useState(-1), [falta, ponFalta] = useState("");
   const [frase, ponFrase] = useRecuerdo(`frase-${vuelta}`, ""), [leyo, ponLeyo] = useRecuerdo(`leyo-${vuelta}`, false), [gemelo, ponGemelo] = useRecuerdo(`gemelo-${vuelta}`, false);
+  const [decidio, ponDecidio] = useRecuerdo(`decision-${vuelta}`, ""), [tras, ponTras] = useState<HTMLElement | null>(null); // tras: donde se lee el resultado, junto a la figura
   const [vista, ponVista] = useRecuerdo<{ semilla: number; mandos: ReturnType<typeof leeMandos> } | null>(`mesa-${vuelta}`, null), [volvio] = useState(real !== null ? fase : null); // ya vio el resultado, fue a una ficha y volvió
   const semilla = useMemo(() => queda?.semilla ?? (volvio ? vista?.semilla : undefined) ?? 100 + vuelta * 7919 + (Date.now() % 100_000), [queda, volvio, vuelta]), { o, unidad, min, max = Infinity } = d.apuesta, leeApuesta = (x: string) => lee(x, { enPorcentaje: /puntos|de cada 100/.test(unidad) }), ap = o ? op : leeApuesta(t);
   const orden = useMemo(() => (o ?? []).map((_, i) => i).sort((a, b) => ((a * 3 + 2) % 5) - ((b * 3 + 2) % 5)), [o]);
@@ -61,15 +63,18 @@ function Mesa({ d, vuelta, otra }: { d: Dinamica; vuelta: number; otra: () => vo
         const f = el("fieldset", "decision", "", caja.raiz);
         f.setAttribute("aria-label", "Decisiones");
         mandos.current = f;
+        const t = el("div", "tras");
+        ponTras(t);
         juego.current = m.JUEGOS[d.id]({ ...caja, semilla, mandos: f, listo: ponListo, revela: ({ real: r, decision = "" }) => {
           const a = apostado.current;
           if (!a) return;
           apostado.current = null; // solo cuenta la primera vez
           ponVista({ semilla, mandos: leeMandos(f) });
           f.disabled = false; f.hidden = f.childElementCount === 0;
-          ponReal(r);
+          ponDecidio(decision); ponReal(r);
           anota({ tipo: "dinamica", dinamica: d.id, apuesta: a.apuesta, seguridad: a.seguridad, real: r, cerca: !seCalifica(d.id) ? undefined : o ? a.apuesta === r : d.id === "sube-baja" ? Math.abs(a.apuesta - r) <= 1 : cerca(a.apuesta, r, deCien(d)), decision, semilla });
         } });
+        caja.raiz.append(t);
         if (queda) { ponMandos(f, queda.mandos); f.disabled = true; juego.current.alApostar(queda.apuesta); }
         else if (volvio) { if (vista) ponMandos(f, vista.mandos); f.hidden = f.childElementCount === 0; juego.current.alApostar(volvio.apuesta); }
       });
@@ -83,16 +88,21 @@ function Mesa({ d, vuelta, otra }: { d: Dinamica; vuelta: number; otra: () => vo
     apostado.current = a; ponFase(a); ponFalta("");
     anota({ tipo: "apuesta", dinamica: d.id, ...a, semilla, mandos: mandos.current ? leeMandos(mandos.current) : [] });
     if (mandos.current) mandos.current.disabled = true;
+    ref.current?.classList.add("jugada");
     juego.current?.alApostar(ap);
     ref.current?.querySelector<HTMLElement>(":scope > .fila button, :scope > .caso button")?.focus({ preventScroll: true }); // el botón de la seguridad ya no está
-    ref.current?.querySelector(":scope > .fila, :scope > .caso")?.scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "center" });
+    ref.current?.scrollIntoView({ behavior: quieto() ? "auto" : "smooth", block: "start" });
   };
   const multa = !seCalifica(d.id), bien = fase && real !== null && (o ? fase.apuesta === real : d.id === "sube-baja" ? Math.abs(fase.apuesta - real) <= 1 : cerca(fase.apuesta, real, deCien(d)));
-  const mensaje = fase && real !== null && !bien ? d.apuesta.rangos.find((x) => fase.apuesta >= x.de && fase.apuesta <= x.a)?.dice : undefined;
+  const mensaje = fase && real !== null ? explica(d.apuesta.rangos, fase.apuesta, decidio, !!bien) : undefined;
   return <article data-dinamica={d.id}>
     <div className="banda" style={{ paddingBottom: 40 }}><div className="ancho"><p className="migas"><a href="#/laboratorio">Laboratorio</a><a href={`#/capitulo/${d.capitulo}`}>Capítulo {d.capitulo}: {CAPITULOS[d.capitulo - 1].titulo}</a></p><h1>{d.titulo}</h1><div className="intro" style={{ marginTop: 20 }}><Html html={d.html} /></div></div></div>
     <section className="escena" id="mesa"><div className="banda"><div className="ancho">
-      <div className="figura" ref={ref} />
+      <div className={`figura${fase ? " jugada" : ""}`} ref={ref} />
+      {tras && createPortal(<div aria-live="polite">{fase && real !== null && <>
+        <p><b>{multa ? `Apuesta: ${valor(d, fase.apuesta)}. Tercer estudio: 1.2 puntos.` : d.id === "sube-baja" ? `Apuesta: ${num(fase.apuesta)}. Aciertos: ${real}.` : o ? `Apuesta: ${o[fase.apuesta].split(":")[0]}. Resultado: ${o[real].split(":")[0]}.` : `Apuesta: ${num(fase.apuesta, 2)}. Resultado: ${num(real, Math.abs(real) < 5 ? 2 : 1)}.`}</b> {multa ? frenteAlTercero(fase.apuesta) : o || d.id === "sube-baja" ? "" : compara(fase.apuesta, real, deCien(d))} {!multa && !bien && fase.seguridad === "seguro" ? "La marcaste con mucha seguridad: conviene leer la explicación con detalle." : ""}</p>
+        {mensaje && <Html html={mensaje} como="p" />}
+        <div className="fila"><Boton principal onClick={() => document.getElementById("despues")?.scrollIntoView({ behavior: quieto() ? "auto" : "smooth" })}>{leyo ? "Ver la explicación" : "Ir a la explicación"}</Boton></div></>}</div>, tras)}
       <div className="apuesta" aria-live="polite">{fase ? <p className="rotulo">Apuesta: {valor(d, fase.apuesta)}. {SEGURIDAD.find(([k]) => k === fase.seguridad)![1]}.</p> : <>
         <Html html={d.apuesta.p} como="h3" clase="" />
         {o ? <div className="fila" style={{ marginTop: 16 }}>{orden.map((i) => <Boton key={i} aria-pressed={op === i} onClick={() => ponOp(i)}>{o[i]}</Boton>)}</div>
@@ -103,11 +113,9 @@ function Mesa({ d, vuelta, otra }: { d: Dinamica; vuelta: number; otra: () => vo
       </div>
     </div></div></section>
     {fase && real !== null && <div className="banda" id="despues"><div className="ancho">
-      <section aria-live="polite"><h2>{multa ? `Apuesta: ${valor(d, fase.apuesta)}. Tercer estudio: 1.2 puntos` : d.id === "sube-baja" ? `Apuesta: ${num(fase.apuesta)}. Aciertos: ${real}` : o ? `Apuesta: ${o[fase.apuesta].split(":")[0]}. Resultado: ${o[real].split(":")[0]}` : `Apuesta: ${num(fase.apuesta, 2)}. Resultado: ${num(real, Math.abs(real) < 5 ? 2 : 1)}`}</h2>
-        <p className="leer" style={{ marginTop: 12 }}>{multa ? frenteAlTercero(fase.apuesta) : o || d.id === "sube-baja" ? "" : compara(fase.apuesta, real, deCien(d))} {!multa && !bien && fase.seguridad === "seguro" ? "La marcaste con mucha seguridad: conviene leer la explicación con detalle." : ""}</p>{mensaje && <Html html={mensaje} como="p" />}</section>
-      {!leyo ? <section style={{ marginTop: 40, maxWidth: 720 }}><h3>¿Por qué salió así?</h3><label className="aviso" htmlFor="frase" style={{ display: "block", margin: "8px 0 12px" }}>Escribe tu explicación antes de leer la de la app. Se guarda en la ficha.</label><textarea id="frase" value={frase} onChange={(e) => ponFrase(e.target.value)} />
+      {!leyo ? <section style={{ maxWidth: 720 }}><h2>¿Por qué salió así?</h2><label className="aviso" htmlFor="frase" style={{ display: "block", margin: "8px 0 12px" }}>Escribe tu explicación antes de leer la de la app. Se guarda en la ficha.</label><textarea id="frase" value={frase} onChange={(e) => ponFrase(e.target.value)} />
         <div className="fila" style={{ marginTop: 12 }}><Boton principal onClick={() => { if (frase.trim()) anota({ tipo: "nota", ficha: d.fichas[0], clase: "explicacion", texto: frase.trim() }); ponLeyo(true); }}>{frase.trim() ? "Guardar y comparar" : "Leer sin escribir"}</Boton></div></section>
-        : <section style={{ marginTop: 40 }}><h2>Explicación</h2><div className="sec"><Html html={d.despues} /><div style={{ display: "grid", gap: 24, alignContent: "start" }}>{frase.trim() && <aside className="margen"><h4>Explicación propia</h4><p style={{ whiteSpace: "pre-wrap" }}>{frase}</p></aside>}<aside className="margen"><h4>Señal de aprendizaje</h4><Html html={d.senal} clase="" /></aside></div></div>
+        : <section><h2>Explicación</h2><div className="sec"><Html html={d.despues} /><div style={{ display: "grid", gap: 24, alignContent: "start" }}>{frase.trim() && <aside className="margen"><h4>Explicación propia</h4><p style={{ whiteSpace: "pre-wrap" }}>{frase}</p></aside>}<aside className="margen"><h4>Señal de aprendizaje</h4><Html html={d.senal} clase="" /></aside></div></div>
           <div className="fila" style={{ marginTop: 32 }}>{d.fichas.map((x) => <Boton key={x} principal onClick={() => ve(`/ficha/${x}`)}>{porId.get(x)!.titulo}</Boton>)}<Boton onClick={otra}>Repetir la dinámica</Boton><Boton onClick={() => ve("/laboratorio")}>Volver al laboratorio</Boton></div></section>}
     </div></div>}
     {(leyo || (!fase && vuelta === 0)) && <Gemelo d={d} abierto={gemelo} abre={() => ponGemelo(true)} leyo={leyo} />}
