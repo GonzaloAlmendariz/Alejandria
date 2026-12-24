@@ -1,0 +1,13 @@
+/* Formulario para imprimir (src/pantallas/Formulario.tsx). La hoja se ve como saldrá en papel. */
+.formulario .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 32px;max-width:760px;margin-top:24px}
+.formulario .campo{width:100%;margin-top:8px}.formulario .elige>.fila{margin-top:16px}.formulario .elige>.menor{margin-top:16px}.pie-de-eleccion{align-items:center}
+.hoja{margin-top:32px;max-width:760px;border:var(--filete) solid var(--tinta);padding:32px 36px}.formulario>.ancho>.intro{margin-top:32px}
+.nombre-hoja{font:500 28px/32px var(--lectura);border-bottom:3px solid var(--tinta);padding-bottom:12px;margin-bottom:16px}
+.hoja .columnas{columns:2;column-gap:36px}
+.hoja article{break-inside:avoid;border-bottom:1px solid var(--linea);padding:0 0 16px;margin-bottom:16px;font:400 16px/23px var(--lectura)}
+.hoja h2{font:500 20px/26px var(--lectura);margin:0 0 4px}.hoja h2 a{color:inherit;text-decoration:none}.hoja h2 a:hover{text-decoration:underline}
+.hoja .ec{font-size:18px;margin:12px 0}.hoja .ec .anota-lee{display:none}.hoja .ec nota-formula{margin:0}.hoja .anota-notas>li{font-size:16px;line-height:20px}.hoja .limite{margin-top:8px}.hoja .limite b{font:600 14px/20px var(--interfaz)}.hoja article>.b{margin-top:12px}
+@media (max-width:760px){.hoja{padding:20px 16px}.hoja .columnas{columns:1}}
+@media (min-width:1160px){.formulario>.ancho{display:grid;grid-template-columns:minmax(0,1fr) 760px;gap:48px;align-items:start}.formulario .elige{position:sticky;top:101px}.formulario .campos{grid-template-columns:1fr}.hoja,.formulario>.ancho>.intro{margin-top:0}}
+@media print{.formulario>.ancho{display:block}.aviso-guardado{display:none}.formulario .elige,.hoja article>.b{display:none!important}
+.hoja{border:0;padding:0;margin:0;max-width:none}.hoja .columnas{columns:2!important;column-gap:28px;column-fill:auto}.hoja article{font-size:15px;line-height:20px;padding-bottom:10px;margin-bottom:10px}.hoja .ec{margin:8px 0}}

@@ -304,6 +304,14 @@ try {
     await p.reload(); await p.locator("[data-ficha=deff]").waitFor(); await p.evaluate(() => scrollTo(0, 0)); await c.getByText("Cuatro varianzas").click(); await p.locator("[data-ficha=varianzas]").waitFor(); await p.goBack(); await p.locator("[data-ficha=icc]").waitFor(); await ir("fpc"); assert.equal(await dice(), "Efecto de diseño, Correlación intraclase, Corrección por población finita");
     await p.keyboard.press("Control+k"); await p.locator(".buscador input").fill("poder"); await p.locator("#hall button").first().waitFor(); await p.waitForTimeout(300); await p.keyboard.press("Enter"); await p.locator("[data-ficha]:not([data-ficha=fpc])").waitFor(); assert.equal(await c.count(), 0);
   });
+  await paso("el formulario agrega, quita, deshace y conserva la hoja, y en papel solo sale la hoja", async () => {
+    await va("/formulario"); await p.locator(".formulario h1").waitFor(); const n = p.locator(".hoja article"), antes = await n.count();
+    for (const x of ["Error estándar", "Peso muestral"]) { await p.getByLabel("Buscar una ficha").fill(x); const b = p.getByRole("button", { name: `Agregar ${x}`, exact: true }); if (await b.count()) await b.click(); }
+    await n.filter({ hasText: "Límite" }).nth(1).waitFor(); const van = await n.count(); assert(van >= 2 && van >= antes);
+    await p.getByRole("button", { name: "Quitar Peso muestral" }).click(); assert.equal(await n.count(), van - 1); await p.getByRole("button", { name: "Deshacer" }).click(); assert.equal(await n.count(), van);
+    await p.evaluate(() => { location.hash = "/indice"; }); await p.locator(".indice").waitFor(); await p.evaluate(() => { location.hash = "/formulario"; }); await n.first().waitFor(); assert.equal(await n.count(), van);
+    await p.emulateMedia({ media: "print" }); assert(!(await p.locator(".formulario .elige").isVisible()) && !(await p.getByRole("button", { name: /^Quitar/ }).first().isVisible()) && await n.first().isVisible()); await p.emulateMedia({ media: "screen" });
+  });
   await paso("la prueba de entrada se conserva, dice su alcance y el teclado sigue en la pregunta", async () => {
     await va("/capitulo/7"); await p.locator("#entrada .opciones button").first().focus(); await p.keyboard.press("Enter"); await p.locator("#entrada .dicho").waitFor();
     assert(await p.evaluate(() => document.activeElement.className === "dicho"), "el foco no pasó a la explicación");

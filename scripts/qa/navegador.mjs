@@ -170,7 +170,7 @@ try {
       if (!/^Aciertos: \d de \d$/.test(await p.locator("#metodo p.leer").innerText())) falla(p.donde, "los casos no terminan"); await mide(p);
     }
   });
-  if (!solo) for (const r of ["/", "/indice", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .listas button")) { await t.click(); await p.waitForSelector("#lista-indice li"); await mide(p); for (const c of await p.$$("#lista-indice .chico")) { await c.click(); await mide(p); await c.click(); } } });
+  if (!solo) for (const r of ["/", "/indice", "/formulario", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .listas button")) { await t.click(); await p.waitForSelector("#lista-indice li"); await mide(p); for (const c of await p.$$("#lista-indice .chico")) { await c.click(); await mide(p); await c.click(); } } });
   // Un símbolo tocado muestra su significado, también con el teclado, y Escape lo cierra.
   if (!solo) trabajos.push(async (p, tel) => {
     await abre(p, "/ficha/error-estandar", "[data-ficha=error-estandar]"); await p.waitForSelector("#s-demostracion .definido", { state: "attached" });

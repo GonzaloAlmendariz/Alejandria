@@ -45,7 +45,7 @@ export function Indice() {
         : ver === "letras" ? <Letras hallo={r?.hallo ?? null} coincide={r?.coincide ?? (() => true)} />
         : ver === "simbolos" ? (signos ? <Simbolos l={simbolos} filtrado={Boolean(r)} /> : falla ? <Aviso titulo="No se pudo abrir la lista de símbolos" causa="Las demás listas están disponibles."><Boton principal onClick={() => ponFalla(falla + 1)}>Reintentar</Boton></Aviso> : <Espera>Abriendo los símbolos.</Espera>)
         : ver === "libro" ? <Lohr l={secciones} filtrado={Boolean(r)} />
-        : ver === "hacer" ? <ul className="lista" style={{ marginTop: 24 }}>{gs.map((g) => <li key={g.id}><a className="item" href={`#/guia/${g.id}`}><b>{g.titulo}</b><span className="r">{g.preguntas[0]}</span><span className="menor">{g.pasos.length} pasos</span></a></li>)}</ul>
+        : ver === "hacer" ? <ul className="lista" style={{ marginTop: 24 }}>{gs.map((g) => <li key={g.id}><a className="item" href={`#/guia/${g.id}`}><b>{g.titulo}</b><span className="r">{g.preguntas[0]}</span><span className="menor">{g.pasos.length} pasos</span></a></li>)}{!r && <li><a className="item" href="#/formulario"><b>Formulario para imprimir</b><span className="r">Nombre, fórmula y límite principal de las fichas elegidas</span><span className="menor">Hoja A4</span></a></li>}</ul>
         : <ul className="lista" style={{ marginTop: 24 }}>{hs.map((h) => <li key={h.id}><a className="item" href={`#/historia/${h.id}`}><b>{h.titulo}</b><span className="r">{h.linea}</span><span className="menor">{h.cuando}<br />{h.lugar}</span></a></li>)}</ul>}
     </div>
   </div></div>;
