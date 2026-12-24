@@ -108,7 +108,7 @@ export const publicable: Figura = (c) => {
   const juicio = (cv: number) => (cv < 5 ? "muy buena" : cv < 10 ? "buena" : cv < 15 ? "aceptable" : "referencial");
   const pinta = () => {
     const e = Math.sqrt((p * (100 - p)) / n), W = s.ancho(), X = (v: number) => 14 + (Math.max(0, Math.min(100, v)) / 100) * (W - 28), una = (v: number, y: number, t: string) => { const cv = (100 * e) / v; return txt(0, y, `${t}: ${v} %`, { w: 600 }) + rec(14, y + 14, W - 28, 16, C.poblacion) + rec(X(v - 1.96 * e), y + 14, X(v + 1.96 * e) - X(v - 1.96 * e), 16, C.estimacion) + lin([X(v), y + 8], [X(v), y + 36], C.tinta, 3) + txt(W, y, `CV ${num(cv, 1)} %, ${juicio(cv)}`, { a: "end", w: 600 }); };
-    s.pon(W, 208, una(p, 20, "Sí") + una(100 - p, 136, "No") + apunta([Math.min(X(p) + (W < 560 ? 20 : 60), W * 0.55), 96], [X(p) + 4, 52], W < 560 ? ["el error es casi el dato"].map((l) => (100 * e / p > 15 ? l : "poco error para el dato")) : [100 * e / p > 15 ? "el azul es ancho comparado con el dato" : "el azul es angosto comparado con el dato"], { a: "start", debajo: true, curva: 0.06 }) + [0, 25, 50, 75, 100].map((v) => txt(X(v), 200, v, { a: v === 0 ? "start" : v === 100 ? "end" : "middle" })).join(""));
+    s.pon(W, 208, una(p, 20, "Sí") + una(100 - p, 136, "No") + apunta([Math.min(X(p) + (W < 560 ? 20 : 60), W * (W < 560 ? 0.42 : 0.38)), 96], [X(p) + 4, 52], W < 560 ? ["el error es casi el dato"].map((l) => (100 * e / p > 15 ? l : "poco error para el dato")) : [100 * e / p > 15 ? "el azul es ancho comparado con el dato" : "el azul es angosto comparado con el dato"], { a: "start", debajo: true, curva: 0.06 }) + [0, 25, 50, 75, 100].map((v) => txt(X(v), 200, v, { a: v === 0 ? "start" : v === 100 ? "end" : "middle" })).join(""));
     nota.textContent = `Los dos tienen el mismo error estándar, ${fijo(e, 1)} puntos. El coeficiente de variación lo divide entre el dato, y por eso castiga al más chico. Las palabras son las de la ENDES 2022. La cuenta supone muestra simple.`;
   };
   c.dibuja(pinta);
@@ -120,7 +120,7 @@ export const fichaTecnica: Figura = (c) => {
     ["Población", "Personas de 18 a más años, zona urbana", "No habla del campo. En el Perú, cerca de una de cada cinco personas vive ahí. El titular dirá \"los peruanos\"."],
     ["Marco", "Manzanas del último censo", "Es una lista completa de lugares. Le faltan los barrios nuevos, que crecieron después del censo."],
     ["Selección", "Manzanas al azar; en la vivienda, por cuotas de sexo y edad", "Hay sorteo de manzanas, pero no de personas. El encuestador entrevista a quien encuentra y completa la cuota. La probabilidad de cada persona no se conoce."],
-    ["Muestra", "1200 entrevistas en 120 manzanas", "Son 10 por manzana. Con una correlación intraclase de 0.08, el efecto de diseño es 1.72 y valen por 698."],
+    ["Muestra", "1200 entrevistas en 120 manzanas", "Son 10 por manzana. Con una correlación intraclase de 0.08, el efecto de diseño es 1.72 y equivalen a 698."],
     ["Margen", "±2.8 puntos, 95 % de confianza", "98 entre la raíz de 1200 da 2.83: es el de una muestra simple. Con el efecto de diseño de 1.72 sería ±3.7, y eso sin contar las cuotas."],
     ["Respuesta", "No se informa", "Es lo que más falta. Si tocaron 4000 puertas para lograr 1200 entrevistas, quienes abrieron pueden ser distintos."],
     ["Ponderación", "Por región, sexo y edad", "Hace coincidir esos tres totales. No corrige lo que no está en la lista, como la educación o las ganas de contestar."],

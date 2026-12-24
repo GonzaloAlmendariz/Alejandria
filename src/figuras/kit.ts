@@ -114,6 +114,7 @@ export const NOMBRE = {
   otraMuestra: "Otra muestra",
   vista: "Vista inicial",
   reinicia: "Reiniciar la figura",
+  copia: "Copiar la figura",
 };
 
 /** Con el dedo, un mando responde en toda su línea: un toque lo lleva a ese punto y un gesto de lado lo arrastra.
