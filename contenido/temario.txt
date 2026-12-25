@@ -924,3 +924,14 @@ precio-carbono|300|B|Precio social del carbono|valor-presente|precio-social
 pesos-ingreso|300|B|Pesos distributivos|costo-beneficio|focalizar-o-todos
 umbral-costo|300|B|Umbral y alternativas dominadas|costo-efectividad|punto-equilibrio
 costo-anual|300|B|Costo anual equivalente|valor-presente|costo-encargo
+valor-cliente|301|B|Valor de un cliente|valor-presente|retencion-clientes
+embudo-ventas|301|B|Embudo de ventas|condicional|cuello-botella
+canasta-compra|301|B|Canasta de compra|condicional,independencia|muchas
+grupos-desiguales|301|B|Grupos que no salen iguales|sorteo,binomial|balance,prueba-rapida
+publicidad-ventas|301|B|Ventas que trae la publicidad|contrafactual,adicionalidad|evaluar-campana
+reparto-canales|301|B|Reparto del mérito entre canales|publicidad-ventas|contribucion
+canibalizacion|301|B|Canibalización|adicionalidad|locales-comparables
+descuento-volumen|301|B|Ventas que pagan un descuento|punto-equilibrio|elasticidad-precio
+locales-comparables|301|B|Ventas en los mismos locales|cambio-composicion|deflactar
+pedido-optimo|301|B|Tamaño de un pedido|minimo|cuanto-pedir
+cuanto-pedir|301|B|Cantidad para una sola temporada|normal,esperanza|pedido-optimo

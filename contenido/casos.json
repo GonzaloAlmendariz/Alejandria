@@ -4498,5 +4498,85 @@
         "dice": "Sirve de anexo. No es lo que se pidió."
       }
     ]
+  },
+  {
+    "id": "anuncio-buscador",
+    "caps": [
+      301
+    ],
+    "caso": "Una tienda paga por aparecer primera cuando alguien escribe su nombre en el buscador, y pregunta [si esas ventas las trae el anuncio].",
+    "metodo": "Ventas que trae la publicidad",
+    "ficha": "publicidad-ventas",
+    "porque": "Se apaga el anuncio en unas zonas al azar y se compara. Quien escribe el nombre de la tienda ya la buscaba.",
+    "otros": [
+      {
+        "metodo": "Embudo de ventas",
+        "dice": "Dice en qué paso se va la gente, no si habría llegado sin el anuncio."
+      },
+      {
+        "metodo": "Evaluación de una campaña",
+        "dice": "Mide si la gente vio el mensaje y cambió de idea."
+      }
+    ]
+  },
+  {
+    "id": "cadena-crece",
+    "caps": [
+      301
+    ],
+    "caso": "Una cadena de farmacias vende 30 % más y abrió doce locales. El cliente pregunta [si a los locales de antes les va mejor].",
+    "metodo": "Ventas en los mismos locales",
+    "ficha": "locales-comparables",
+    "porque": "Se comparan solo los que estaban abiertos los dos años, y se quita la inflación.",
+    "otros": [
+      {
+        "metodo": "Canibalización",
+        "dice": "Mide cuánto le quita un local nuevo a otro. Es el paso siguiente si los de antes bajan."
+      },
+      {
+        "metodo": "Concentración del mercado",
+        "dice": "Compara a la cadena con sus rivales."
+      }
+    ]
+  },
+  {
+    "id": "oferta-aniversario",
+    "caps": [
+      301
+    ],
+    "caso": "Una zapatería que gana 35 de cada 100 soles quiere rebajar 15 % por su aniversario y pregunta [cuánto más tiene que vender].",
+    "metodo": "Ventas que pagan un descuento",
+    "ficha": "descuento-volumen",
+    "porque": "El descuento sale completo de la ganancia, que baja de 35 a 20 por cada 100. Con esos dos números sale el volumen.",
+    "otros": [
+      {
+        "metodo": "Elasticidad del precio",
+        "dice": "Predice cuánto subirán las ventas. Se compara con lo que hace falta."
+      },
+      {
+        "metodo": "Disposición a pagar",
+        "dice": "Pregunta el precio máximo de cada persona."
+      }
+    ]
+  },
+  {
+    "id": "raciones-comedor",
+    "caps": [
+      301
+    ],
+    "caso": "Un comedor popular no sabe cuántas personas vendrán y pregunta [cuántas raciones preparar cada día].",
+    "metodo": "Cantidad para una sola temporada",
+    "ficha": "cuanto-pedir",
+    "porque": "Pesa lo que cuesta que falte contra lo que cuesta que sobre, y de ahí sale con qué frecuencia debe alcanzar.",
+    "otros": [
+      {
+        "metodo": "Tamaño de un pedido",
+        "dice": "Sirve para lo que se guarda, como el arroz. La comida hecha no se guarda."
+      },
+      {
+        "metodo": "Punto de equilibrio",
+        "dice": "Dice desde cuántas ventas se cubre un costo fijo."
+      }
+    ]
   }
 ]

@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-avance-")), carpeta = path.join(tmp, "carpeta"), port = 5391, url = `http://127.0.0.1:${port}/`;
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-avance-")), carpeta = path.join(tmp, "carpeta"), port = 5396, url = `http://127.0.0.1:${port}/`;
 const enciende = async () => { const s = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview"], { env: { ...process.env, PORT: String(port), ALEJANDRIA_CARPETA: carpeta, ALEJANDRIA_ESPEJO: path.join(tmp, "espejo") }, stdio: ["ignore", "ignore", "inherit"] }); for (let i = 0; i < 100; i++) { try { await fetch(url); return s; } catch { await new Promise((r) => setTimeout(r, 100)); } } throw new Error("no abrió"); };
 const lineas = () => fs.readdirSync(carpeta).flatMap((a) => fs.readFileSync(path.join(carpeta, a), "utf8").trim().split("\n")).map((l) => JSON.parse(l));
 let s = await enciende();
@@ -19,9 +19,7 @@ try {
   await li.locator("input").fill("2.1"); await li.locator("form button:not(.dos)").click();
   await p.locator(".notas textarea").fill("Mi nota de prueba"); await p.getByText("Guardar la nota").click();
   await p.waitForFunction(() => document.querySelector(".notas li"));
-  // Con la máquina cargada, la nota tarda en llegar al disco.
-  const llego = () => { try { return lineas().some((e) => e.tipo === "nota"); } catch { return false; } };
-  for (let i = 0; i < 100 && !llego(); i++) await p.waitForTimeout(100);
+  await p.waitForTimeout(400);
   const antes = lineas();
   assert(antes.some((e) => e.tipo === "respuesta" && e.bien) && antes.some((e) => e.tipo === "nota"));
   console.log(`1. ${antes.length} registros llegaron a la carpeta`);
