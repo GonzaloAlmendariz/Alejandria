@@ -2820,6 +2820,66 @@
     ]
   },
   {
+    "id": "vacuna-vecinas",
+    "caps": [
+      110
+    ],
+    "caso": "En un distrito casi todas las madres dicen en privado que quieren vacunar a sus hijas. [Muchas no lo hacen y dicen que \"las demás lo verían mal\".]",
+    "metodo": "Preguntar qué aprueba cada una y qué cree que aprueban las demás",
+    "ficha": "normas-sociales",
+    "porque": "Si la mayoría aprueba y cree que está sola, comunicar la cifra real puede bastar.",
+    "otros": [
+      {
+        "metodo": "Una prueba de conocimientos sobre la vacuna",
+        "dice": "Ya quieren vacunar. El freno está en lo que imaginan de las otras."
+      },
+      {
+        "metodo": "Una escala de deseabilidad social",
+        "dice": "Diría quién contesta para quedar bien. No dice qué cree cada una de las demás."
+      }
+    ]
+  },
+  {
+    "id": "satisfaccion-regiones",
+    "caps": [
+      110
+    ],
+    "caso": "Una empresa compara la satisfacción de seis regiones. [En dos de ellas la gente marca 1 o 5 en casi todas las preguntas, sea cual sea el tema.]",
+    "metodo": "Medir el uso de extremos y comparar la suma de las dos respuestas positivas",
+    "ficha": "estilos-respuesta",
+    "porque": "La costumbre de irse a los extremos cambia el \"muy satisfecho\" sin cambiar la opinión.",
+    "otros": [
+      {
+        "metodo": "Comparar solo el \"muy satisfecho\"",
+        "dice": "Es la cifra que más depende de la costumbre."
+      },
+      {
+        "metodo": "Aumentar la muestra en esas dos regiones",
+        "dice": "Mediría con más precisión la misma diferencia engañosa."
+      }
+    ]
+  },
+  {
+    "id": "capacitacion-puestos",
+    "caps": [
+      110
+    ],
+    "caso": "Una capacitación mide conocimientos antes y después con preguntas de cuatro opciones. [Antes dejaban muchas en blanco. Después contestan todo.]",
+    "metodo": "Puntaje corregido por adivinar, junto con las respuestas en blanco",
+    "ficha": "puntaje-corregido",
+    "porque": "Parte de la mejora puede ser que ahora se animan a contestar.",
+    "otros": [
+      {
+        "metodo": "Porcentaje de respuestas buenas",
+        "dice": "Sube con solo contestar al azar lo que antes quedaba en blanco."
+      },
+      {
+        "metodo": "Una escala de autoeficacia",
+        "dice": "Mide si se sienten capaces, y no cuánto saben."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
