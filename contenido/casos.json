@@ -2498,5 +2498,85 @@
         "dice": "Describe a alguien que quizá no existe, y da otro número."
       }
     ]
+  },
+  {
+    "id": "empleo-esperado",
+    "caps": [
+      49
+    ],
+    "caso": "Se va a evaluar un curso de empleo y [el cliente espera 10 puntos; cursos parecidos lograron 2]. Hay que decirle qué tan probable es que el estudio salga claro.",
+    "metodo": "Efecto que se puede esperar",
+    "ficha": "efecto-esperable",
+    "porque": "Promedia el poder sobre los efectos que lograron programas parecidos, no solo sobre el que se desea.",
+    "otros": [
+      {
+        "metodo": "Cálculo de poder con 10 puntos",
+        "dice": "Dice qué pasa si el efecto es 10. No dice qué tan probable es que lo sea."
+      },
+      {
+        "metodo": "Valor de una evaluación",
+        "dice": "Dice si conviene pagar el estudio. Antes hace falta esta probabilidad."
+      }
+    ]
+  },
+  {
+    "id": "dos-estudios-opuestos",
+    "caps": [
+      49
+    ],
+    "caso": "Un piloto fue significativo y su repetición no. Alguien dice que [los dos estudios se contradicen].",
+    "metodo": "Comparación de dos estudios",
+    "ficha": "funciona-informar",
+    "porque": "Se prueba la diferencia entre los dos efectos, con el error de ambos.",
+    "otros": [
+      {
+        "metodo": "Comparar los dos valores p",
+        "dice": "Un valor p de 0.03 y otro de 0.12 pueden venir de efectos casi iguales."
+      },
+      {
+        "metodo": "Quedarse con el primero",
+        "dice": "Suele ser el más inflado, porque se conoció por su resultado."
+      }
+    ]
+  },
+  {
+    "id": "medico-de-mas",
+    "caps": [
+      70
+    ],
+    "caso": "Un centro contrató a otro médico y [atiende a la misma cantidad de gente por hora].",
+    "metodo": "Cuello de botella",
+    "ficha": "cuello-botella",
+    "porque": "Calcula la capacidad de cada etapa. Si manda otra, un médico más no cambia lo que sale.",
+    "otros": [
+      {
+        "metodo": "Carga de trabajo",
+        "dice": "Dice cuánto personal pide el trabajo de un año. No dice en qué etapa se detiene la gente."
+      },
+      {
+        "metodo": "Doble resta",
+        "dice": "Diría si el cambio tuvo efecto. Ya se sabe que no, y se busca por qué."
+      }
+    ]
+  },
+  {
+    "id": "cola-con-tiempo-libre",
+    "caps": [
+      70
+    ],
+    "caso": "El personal alcanza en promedio y sobra 10 % del tiempo. Aun así [se espera hora y media].",
+    "metodo": "Espera y ocupación",
+    "ficha": "colas",
+    "porque": "Con el servicio ocupado al 90 %, lo que varían las llegadas basta para formar esa cola.",
+    "otros": [
+      {
+        "metodo": "Ley de Little",
+        "dice": "Calcula cuánto se espera hoy contando gente. No dice qué pasaría con otra ocupación."
+      },
+      {
+        "metodo": "Gráfico de control",
+        "dice": "Dice si este mes es raro. Aquí la espera es la de siempre."
+      }
+    ]
   }
 ]

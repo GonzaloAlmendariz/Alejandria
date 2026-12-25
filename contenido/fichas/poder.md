@@ -245,6 +245,7 @@ $p=0.05$ quiere decir $|\hat\delta|=1.96\operatorname{SE}$. Si pones ese valor c
 
 ## Cuándo no vale
 - **El poder no se calcula después con lo que salió.** Se calcula con el efecto más chico que te importaría.
+- **No es la probabilidad de que tu estudio salga significativo.** Para eso falta saber qué tan probable es ese efecto: ve [[efecto-esperable|efecto que se puede esperar]].
 - **Con sorteo por manzanas,** el error estándar es otro, más grande. Usarlo mal infla el poder.
 - **No protege del sesgo.** Un estudio enorme y mal comparado detecta con mucho poder algo que no es el efecto.
 - **Un resultado significativo de un estudio con poco poder suele exagerar el efecto.** Al juntar varios se nota: ve [[sesgo-publicacion|sesgo de publicación]].
