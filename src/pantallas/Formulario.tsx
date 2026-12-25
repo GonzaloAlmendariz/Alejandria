@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAvance } from "../avance/almacen";
 import { guardadas } from "../avance/eventos";
 import { creaFiltro } from "../buscador/filtro";
-import { abiertas, CAPITULOS, fichas, traeFicha } from "../catalogo";
+import { abiertas, CAPITULOS, capituloDe, fichas, traeFicha } from "../catalogo";
 import { ajustaFormulas } from "../comun/cabe";
 import { Boton, Html } from "../comun/piezas";
 import { useRecuerdo } from "../comun/ritmo";
@@ -16,7 +16,7 @@ export function Formulario() {
   const { eventos } = useAvance(), [van, ponVan] = useRecuerdo<string[] | null>("formulario", null, true), [q, ponQ] = useRecuerdo("busca", ""), [quitada, ponQuitada] = useState(""), [, llegaron] = useState(0), hoja = useRef<HTMLDivElement>(null), campo = useRef<HTMLInputElement>(null);
   const guardo = guardadas(eventos).filter((x) => ORDEN.has(x)), ids = [...(van ?? guardo)].filter((x) => ORDEN.has(x)).sort((a, b) => ORDEN.get(a)! - ORDEN.get(b)!), clave = ids.join(" ");
   const filtra = useMemo(() => creaFiltro(LISTAS), []), [cap, ponCap] = useState("");
-  const halla = (q.trim() ? filtra(q).map((x) => x.id) : cap ? CAPITULOS[Number(cap) - 1].fichas.map((f) => f.id) : []).filter((x) => ORDEN.has(x) && !ids.includes(x));
+  const halla = (q.trim() ? filtra(q).map((x) => x.id) : cap ? capituloDe(Number(cap)).fichas.map((f) => f.id) : []).filter((x) => ORDEN.has(x) && !ids.includes(x));
   useEffect(() => { let vale = true; void Promise.allSettled(clave.split(" ").filter((x) => x && !abiertas.has(x)).map(traeFicha)).then((l) => { if (vale && l.length) llegaron((n) => n + 1); }); return () => { vale = false; }; }, [clave]);
   useEffect(() => (hoja.current ? ajustaFormulas(hoja.current) : undefined), [clave]);
   const agrega = (l: string[]) => { ponQuitada(""); ponVan([...ids, ...l]); if (l.length === halla.length) campo.current?.focus(); };

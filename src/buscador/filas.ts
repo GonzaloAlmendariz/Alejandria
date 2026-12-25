@@ -1,4 +1,4 @@
-import { CAPITULOS, dinamicas, fichas, guias, historias, porId, sentidos } from "../catalogo";
+import { capituloDe, dinamicas, fichas, guias, historias, porId, sentidos } from "../catalogo";
 import { creaBuscador, creaBuscaGuia, creaSentidos, llano, type Respuesta } from "./buscar";
 
 /** Un renglón de los resultados. `lado` va a la derecha: el capítulo o la clase. `dice` puede traer HTML de la propia ficha. */
@@ -23,7 +23,7 @@ const buscaGuia = creaBuscaGuia(guias), significados = creaSentidos(sentidos);
 
 const deFicha = (id: string, motivo?: string): Fila => {
   const f = porId.get(id)!;
-  return { ruta: `/ficha/${id}`, titulo: f.titulo, en: f.en, lado: `Capítulo ${f.cap}`, dice: f.escrita ? f.respuesta : `Por escribir. Es del capítulo ${escapa(CAPITULOS[f.cap - 1].titulo)}.`, motivo };
+  return { ruta: `/ficha/${id}`, titulo: f.titulo, en: f.en, lado: `Capítulo ${f.cap}`, dice: f.escrita ? f.respuesta : `Por escribir. Es del capítulo ${escapa(capituloDe(f.cap).titulo)}.`, motivo };
 };
 
 /** Lo que se ve para una búsqueda. Los significados se piden solo después de una pausa, para que la lista no salte al escribir. */

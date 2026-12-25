@@ -85,7 +85,9 @@ Una nota propia guarda la sección y el título del paso donde se escribió. Si 
 Cuando se corrige un error de una ficha (un número, una explicación, un código o una calculadora), se agrega una entrada: `id`, `fecha` del PR, `parte` con el nombre que se ve en pantalla, `fichas`, `antes`, `ahora` y `motivo`. Quien ya leyó esa ficha ve el aviso al abrirla y en la Portada. Los cambios de estilo no llevan entrada. El `id` no se cambia después: con él se anota que la corrección se leyó.
 
 ## Capítulos, `contenido/capitulos/NN.md`
-Cabecera: `pregunta` (va bajo el título), `entrada` (la prueba de entrada) y `texto: |`, los párrafos que presentan el tema. Salen antes de la lista de fichas, con el título "Presentación". Son obligatorios, con dos párrafos o más: una prueba lo revisa. El cuerpo son secciones con `##`.
+Cabecera: `titulo`, `parte` (`estadistica`, `muestreo`, `impacto` o `matematica`), `pregunta` (va bajo el título), `entrada` (la prueba de entrada) y `texto: |`, los párrafos que presentan el tema. Salen antes de la lista de fichas, con el título "Presentación". Son obligatorios, con dos párrafos o más: una prueba lo revisa. El cuerpo son secciones con `##`.
+
+Un capítulo nuevo lleva cuatro archivos con su número: `contenido/capitulos/NN.md`, `src/figuras/portadas/NN.svg` (el dibujo de 400 por 283, sin la etiqueta `<svg>`), `src/figuras/capNN.ts` y `verificacion/capNN.py`. Sus fichas van en `contenido/temario.txt`. La numeración puede tener huecos.
 
 ## Notas a mano con flechas
 Las reglas de estilo están en `contenido/diseno.md`. El modelo completo es `contenido/fichas/varianzas.md`. Sirven en cualquier parte del texto: secciones, pasos de una demostración, soluciones, guías y capítulos.

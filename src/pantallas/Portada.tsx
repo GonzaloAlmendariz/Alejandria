@@ -6,7 +6,7 @@ import { corregidas } from "../avance/correcciones";
 import { deFuera, delObjetivo, objetivoElegido, OBJETIVOS } from "../avance/objetivo";
 import { sesionDe } from "../avance/repaso";
 import { pendientes as previas, sabidas, siguientes } from "../avance/siguiente";
-import { CAPITULOS, dinamicas, fichas, guias, lista, PARTES, porId } from "../catalogo";
+import { CAPITULOS, capituloDe, dinamicas, fichas, guias, lista, PARTES, porId } from "../catalogo";
 import { Aviso, Espera } from "../comun/Aviso";
 import { Faro } from "../comun/faro";
 import { useHoy } from "../comun/ritmo";
@@ -14,7 +14,7 @@ import { Boton, Html, Portada as Lamina, ve } from "../comun/piezas";
 
 const SIN_MARCAR: ReadonlySet<number> = new Set();
 /** Las luces de la última vez que se vio la Portada. Solo sirve para encender una vez las que se ganaron desde entonces. */
-let vistas: number[] | null = null;
+let vistas: Map<number, number> | null = null;
 
 const leidas = fichas.filter((f) => f.escrita);
 /** Con diez o más fichas pendientes, el repaso va antes que una ficha nueva. */
@@ -25,8 +25,8 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
   const { eventos, listo, sinLeer } = useAvance(), hoy = useHoy();
   const guardo = guardadas(eventos).filter((x) => porId.has(x)), dudas = eventos.filter((e) => e.tipo === "nota" && e.clase === "duda" && porId.has(e.ficha)).reverse();
   const estados = useMemo(() => avances(eventos, fichas), [eventos]), repaso = useMemo(() => sesionDe(leidas, dinamicas, eventos, hoy), [eventos, hoy]);
-  const cuales = CAPITULOS.map((c) => luzDe(c.fichas.map((f) => estados.get(f.id)!.estado))).join(""), luces = useMemo(() => [...cuales].map(Number), [cuales]);
-  const nuevas = useMemo(() => (listo && vistas ? new Set(luces.flatMap((l, i) => (l > vistas![i] ? [i + 1] : []))) : SIN_MARCAR), [luces, listo]);
+  const cuales = CAPITULOS.map((c) => luzDe(c.fichas.map((f) => estados.get(f.id)!.estado))).join(""), luces = useMemo(() => new Map(CAPITULOS.map((c, i) => [c.n, Number(cuales[i])])), [cuales]);
+  const nuevas = useMemo(() => (listo && vistas ? new Set([...luces].flatMap(([n, l]) => (l > vistas!.get(n)! ? [n] : []))) : SIN_MARCAR), [luces, listo]);
   useEffect(() => { if (listo) vistas = luces; }, [luces, listo]);
   const corrige = useMemo(() => corregidas(eventos), [eventos]);
   const objetivo = objetivoElegido(eventos), fuera = useMemo(() => deFuera(objetivo, fichas), [objetivo]);
@@ -36,7 +36,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
     // Una previa de otro capítulo dice para qué ficha del objetivo hace falta.
     const para = f && prefiere && !objetivo.caps.includes(f.cap) && fichas.find((x) => objetivo.caps.includes(x.cap) && !sabe.has(x.id) && previas(x.id, fichas, sabe).includes(f));
     const sigue = f && { f, motivo: para ? `Hace falta para ${para.titulo}.` : s.motivos[0] };
-    const cierra = curso && !va && CAPITULOS[curso.f.cap - 1].fichas.every((x) => sabe.has(x.id)) ? curso.f.cap : 0;
+    const cierra = curso && !va && capituloDe(curso.f.cap).fichas.every((x) => sabe.has(x.id)) ? curso.f.cap : 0;
     // Debajo de la ficha en curso queda otra a medias o, si ya va por la mitad, la siguiente.
     const aparte = otra ? { f: otra.f, dice: otra.paso ? `También en curso. Paso ${otra.paso.va} de ${otra.paso.de}` : "También en curso" } : va && sigue && va.hechos * 2 >= va.total ? { f: sigue.f, dice: "Ficha siguiente" } : null;
     return { curso, va, sigue, cierra, aparte, vio: consultas(new Map([...visitas].filter(([x]) => porId.has(x) || guiaDe(x))), [va?.f.id, aparte?.f.id], hoy) };
@@ -49,7 +49,7 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
 
   return <>
     <div className="port"><div className="txt">
-      <div><h1>Alejandría</h1>{!eventos.length && <p className="entrada">Encuestas, evaluación de impacto y la matemática que usan, en veinte capítulos.</p>}</div>
+      <div><h1>Alejandría</h1>{!eventos.length && <p className="entrada">Encuestas, evaluación de impacto y la matemática que usan, en {CAPITULOS.length} capítulos.</p>}</div>
       <div><button type="button" className="campo" aria-label="Buscar un concepto, un símbolo o una pregunta" onClick={abreBuscador}><span>Concepto, símbolo o pregunta</span></button>
         {m.vio.length > 0 && <section className="consultas"><h2 className="rotulo">Consultas</h2><div className="pares">{m.vio.map((x) => <Consulta key={x} id={x} />)}</div></section>}</div>
       {sinAvance ? sinLeer ? <Aviso titulo="No se pudo leer el avance" causa="El temario, las guías y el buscador están disponibles."><Boton principal onClick={() => void alDia()}>Reintentar</Boton></Aviso> : <Espera>Leyendo el avance.</Espera>
@@ -62,8 +62,8 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
     <Filas titulo="Fichas guardadas" todas="fichas" l={[...guardo].reverse().map((x) => <a key={x} href={`#/ficha/${x}`}><span><span data-titulo>{porId.get(x)!.titulo}</span><small className="menor">Capítulo {porId.get(x)!.cap}</small></span></a>)} n={8} pie={<Boton onClick={() => ve("/formulario")}>Formulario para imprimir</Boton>} />
     <div className="banda" id="temario"><div className="ancho"><h2>Temario</h2>
       <div className="objetivo"><div className="fila" role="group" aria-label="Objetivo de estudio">{OBJETIVOS.map((o) => <Boton key={o.clave} className="dos" aria-pressed={o === objetivo} onClick={() => { if (o !== objetivo) anota({ tipo: "ajuste", clave: "objetivo", valor: o.clave }); }}>{o.titulo}</Boton>)}</div>
-        <p className="menor" aria-live="polite">{objetivo.caps.length ? `${objetivo.caps.length} capítulos${fuera.length ? ` y ${fuera.length} ${fuera.length === 1 ? "ficha" : "fichas"} de otros capítulos` : ""}.` : "Veinte capítulos. Los tres últimos son opcionales."}{luces.some(Boolean) && " Ventana a medias: capítulo con respuestas. Ventana entera: la mitad de sus fichas dominadas."}</p></div>
-      <div className="partes">{PARTES.map((p) => <article key={p.clave}><Lamina n={p.caps[0]} /><h3 style={{ marginTop: 16 }}>{p.titulo}</h3><ol className="caps">{p.caps.map((n) => <Capitulo key={n} n={n} luz={luces[n - 1]} va={!objetivo.caps.length || objetivo.caps.includes(n)} faltan={fuera.filter((f) => f.cap === n).map((f) => f.titulo)} />)}</ol></article>)}</div>
+        <p className="menor" aria-live="polite">{objetivo.caps.length ? `${objetivo.caps.length} capítulos${fuera.length ? ` y ${fuera.length} ${fuera.length === 1 ? "ficha" : "fichas"} de otros capítulos` : ""}.` : `${CAPITULOS.length} capítulos. Los capítulos 18, 19 y 20 son opcionales.`}{[...luces.values()].some(Boolean) && " Ventana a medias: capítulo con respuestas. Ventana entera: la mitad de sus fichas dominadas."}</p></div>
+      <div className="partes">{PARTES.map((p) => <article key={p.clave}><Lamina n={p.caps[0]} /><h3 style={{ marginTop: 16 }}>{p.titulo}</h3><ol className="caps">{p.caps.map((n) => <Capitulo key={n} n={n} luz={luces.get(n)!} va={!objetivo.caps.length || objetivo.caps.includes(n)} faltan={fuera.filter((f) => f.cap === n).map((f) => f.titulo)} />)}</ol></article>)}</div>
     </div></div>
   </>;
 
@@ -76,9 +76,9 @@ export function Portada({ abreBuscador }: { abreBuscador: () => void }) {
     }
     if (!curso && m.vio.length > 2) {
       const g = guardo.map((x) => porId.get(x)!).find((x) => x.escrita), x = g ?? f;
-      return <Renglon rotulo={g ? "Guardada para estudiar" : "Primera ficha para estudiar"} boton={<Boton onClick={() => abreFicha(x.id)}>Abrir la ficha</Boton>}><h3><Titulo f={x} /></h3><p className="menor">Capítulo {x.cap}: {CAPITULOS[x.cap - 1].titulo}</p></Renglon>;
+      return <Renglon rotulo={g ? "Guardada para estudiar" : "Primera ficha para estudiar"} boton={<Boton onClick={() => abreFicha(x.id)}>Abrir la ficha</Boton>}><h3><Titulo f={x} /></h3><p className="menor">Capítulo {x.cap}: {capituloDe(x.cap).titulo}</p></Renglon>;
     }
-    const lugar = va ? (va.hechos ? `. Problemas respondidos: ${va.hechos} de ${va.total}` : va.paso ? `. Paso ${va.paso.va} de ${va.paso.de}` : "") : curso && !sigue!.motivo.startsWith("Sigue en el capítulo") ? `. ${sigue!.motivo.replace(/\.$/, "")}` : `: ${CAPITULOS[f.cap - 1].titulo}`;
+    const lugar = va ? (va.hechos ? `. Problemas respondidos: ${va.hechos} de ${va.total}` : va.paso ? `. Paso ${va.paso.va} de ${va.paso.de}` : "") : curso && !sigue!.motivo.startsWith("Sigue en el capítulo") ? `. ${sigue!.motivo.replace(/\.$/, "")}` : `: ${capituloDe(f.cap).titulo}`;
     const suyas = dudas.filter((e) => e.tipo === "nota" && e.ficha === f.id).length;
     return <div className="sigue"><Lamina n={f.cap} /><div><h2 className="rotulo">{va ? "Estudio en curso" : curso ? "Ficha siguiente" : "Primera ficha"}</h2><h3><Titulo f={f} /></h3>
       {va && hoy - dia(va.ultimo) > 7 && <Html html={f.respuesta} como="p" />}
@@ -102,7 +102,7 @@ function Consulta({ id }: { id: string }) {
 const LUZ = ["Sin respuestas", "Con respuestas", "La mitad de sus fichas, dominada"];
 /** Un capítulo del temario. Fuera del objetivo queda en gris, y dice qué fichas suyas hacen falta. */
 function Capitulo({ n, luz, va, faltan }: { n: number; luz: number; va: boolean; faltan: string[] }) {
-  const c = CAPITULOS[n - 1], h = c.fichas.filter((f) => f.escrita && !f.borrador).length;
+  const c = capituloDe(n), h = c.fichas.filter((f) => f.escrita && !f.borrador).length;
   return <li className={va ? undefined : "fuera"}><a href={`#/capitulo/${n}`}><span className="n">{n}</span><span>{c.titulo}{faltan.length > 0 && <small className="menor">{faltan.length > 3 ? `${faltan.length} fichas necesarias` : faltan.join(", ")}</small>}</span>
     {!lista(c) && <span className="et">{h ? `${h} de ${c.fichas.length}` : "Por escribir"}</span>}{va && <i className={`luz l${luz}`} role="img" aria-label={LUZ[luz]} title={LUZ[luz]} />}</a></li>;
 }
