@@ -1,6 +1,6 @@
 ---
 en: adjusted standardized residuals
-simbolos: ["r_{ij}", "O_{ij}", "E_{ij}"]
+simbolos: ["r_ij", "O_ij", "E_ij"]
 alias: [residuos ajustados, adjusted residuals, residuos estandarizados de una tabla, qué casilla se diferencia, post hoc de chi cuadrado, residuos corregidos de SPSS]
 preguntas: ["El chi cuadrado salió significativo. ¿Dónde está la diferencia?", "¿Qué casilla de la tabla es la distinta?"]
 respuesta: "El chi cuadrado dice que hay alguna relación, y no dónde. El residuo ajustado de cada casilla dice cuántos errores estándar se aleja de lo esperado."
@@ -34,6 +34,9 @@ confunde:
 - $E_{ij}$ | **Lo esperado si no hubiera relación.** | $100$
 - $R_i,\;C_j$ | **El total de la fila y el de la columna.** | $200$ y $200$
 - $r_{ij}$ | **El residuo ajustado de la casilla.** | $4$
+- $\hat p_1,\;\hat p_2$ | **El porcentaje de la columna** en la fila y en las demás filas juntas. | $60\,\%$ y $40\,\%$
+- $\hat p$ | **El porcentaje de la columna en toda la tabla.** | $50\,\%$
+- $k$ | **Las casillas que se miran.** | $9$
 
 ### Símbolos de fichas anteriores
 - $N$ | **El total de la tabla.** | $400$

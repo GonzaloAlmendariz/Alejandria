@@ -1,6 +1,6 @@
 ---
 en: latent class analysis, conditional independence
-simbolos: ["\\pi_k", "p_{jk}", "Y_j"]
+simbolos: ["π_k", "p_jk", "Y_j"]
 alias: [clases latentes, análisis de clases latentes, LCA, latent class analysis, poLCA, segmentar con preguntas de sí o no, perfiles, tipología]
 preguntas: ["¿Hay tipos de personas según sus respuestas de sí o no?", "¿Cómo formo segmentos con preguntas de categorías?"]
 respuesta: "Supone unos pocos tipos de personas que no se ven, con respuestas sin relación dentro de cada tipo. Da a cada persona la probabilidad de ser de cada uno."

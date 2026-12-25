@@ -1,6 +1,6 @@
 ---
 en: common statistical tests are linear models
-simbolos: ["g_i", "\\hat b", "s_p"]
+simbolos: ["g_i", "b̂", "s_p"]
 alias: [las pruebas son modelos lineales, common tests are linear models, prueba t como regresión, anova como regresión, variable indicadora, variable dummy]
 preguntas: ["¿La prueba t y la regresión son lo mismo?", "¿Tengo que aprender todas las pruebas de memoria?"]
 respuesta: "La prueba t es una regresión con una variable que vale 0 o 1. El análisis de varianza, una regresión con varias. Sale el mismo número."
@@ -31,6 +31,7 @@ Cuatro personas, dos en cada grupo. Son datos inventados.
 - $g_i$ | **El grupo de la persona $i$:** 1 si tomó el taller, 0 si no. | $0,\,0,\,1,\,1$
 - $\bar y_0,\;\bar y_1$ | **El promedio de cada grupo.** | $3$ y $7$
 - $n_0,\;n_1$ | **Las personas de cada grupo.** | $2$ y $2$
+- $\bar g$ | **El promedio de $g$:** la parte que tomó el taller. | $0.5$
 - $\hat a,\;\hat b$ | **La altura y la pendiente de la recta.** | $3$ y $4$
 - $s_p$ | **La desviación conjunta:** la que se calcula dentro de los grupos, juntando los dos. | $1.41$
 

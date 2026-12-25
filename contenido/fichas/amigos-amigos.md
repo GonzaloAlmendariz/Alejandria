@@ -1,6 +1,6 @@
 ---
 en: friendship paradox
-simbolos: ["d_i", "\\bar d"]
+simbolos: ["d_i", "d̄"]
 alias: [paradoja de la amistad, friendship paradox, mis amigos tienen más amigos, contactos de mis contactos, vacunar a un conocido]
 preguntas: ["¿Por qué mis contactos tienen más contactos que yo?", "¿Cómo encuentro a la gente más conectada sin conocer la red?"]
 respuesta: "Quien tiene muchos contactos aparece en muchas listas. Por eso el contacto promedio está más conectado que la persona promedio, salvo que todas tengan igual número."

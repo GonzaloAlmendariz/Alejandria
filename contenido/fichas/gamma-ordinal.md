@@ -1,6 +1,6 @@
 ---
 en: Goodman and Kruskal's gamma, Kendall's tau-b
-simbolos: ["\\gamma"]
+simbolos: ["γ"]
 alias: [gamma de Goodman y Kruskal, Goodman-Kruskal gamma, tau b de Kendall, tau-b, asociación ordinal, ordinal association, pares concordantes, concordant pairs]
 preguntas: ["¿Cómo mido la relación entre dos preguntas con orden?", "Las dos preguntas van de nada a mucho. ¿Uso correlación?"]
 respuesta: "Se toman todas las parejas de personas. En unas, quien está más arriba en una pregunta también lo está en la otra; en otras, al revés. Gamma compara esos conteos."

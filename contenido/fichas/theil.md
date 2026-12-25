@@ -1,6 +1,6 @@
 ---
 en: Theil index, generalized entropy
-simbolos: ["T", "s_i", "s_g", "T_g", "\\mu_g"]
+simbolos: ["T", "s_i", "s_g", "T_g", "μ_g"]
 alias: [theil, índice de theil, entropía, entropía generalizada, desigualdad entre grupos, desigualdad dentro de los grupos, descomposición de la desigualdad, mean log deviation, within, between]
 preguntas: ["¿La desigualdad está entre regiones o dentro de ellas?", "¿Qué parte de la desigualdad explica el campo y la ciudad?"]
 respuesta: "Mide la desigualdad y se parte en dos sumandos exactos: lo que hay entre los grupos y lo que hay dentro de cada uno. El Gini no lo permite."

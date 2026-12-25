@@ -1,6 +1,6 @@
 ---
 en: post hoc comparisons, Holm and Tukey
-simbolos: ["p_{(k)}", "m_0", "q"]
+simbolos: ["p_(k)", "m_0", "q"]
 alias: [comparaciones post hoc, post hoc, prueba de Tukey, Tukey HSD, método de Holm, Holm-Bonferroni, prueba de Dunnett, comparar grupos de a dos, comparaciones por pares, Scheffé]
 preguntas: ["El análisis de varianza salió significativo. ¿Qué grupos son distintos?", "¿Uso Tukey, Bonferroni o Holm?"]
 respuesta: "Con cuatro grupos hay seis parejas, y alguna sale distinta por azar. Holm, Tukey y Dunnett piden más a cada una para que el conjunto siga siendo confiable."

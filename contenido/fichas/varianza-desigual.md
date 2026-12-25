@@ -1,6 +1,6 @@
 ---
 en: weighted least squares, heteroscedasticity
-simbolos: ["w_i", "\\bar x_w", "\\bar y_w", "\\hat\\beta_w"]
+simbolos: ["w_i", "x̄_w", "ȳ_w", "β̂_w"]
 alias: [mínimos cuadrados ponderados, weighted least squares, WLS, heterocedasticidad, heteroscedasticity, heteroscedasticidad, varianza no constante, puntos con distinta precisión, regresión con promedios de distrito, forma de abanico]
 preguntas: ["Mis datos son promedios de distritos con muestras muy distintas. ¿Pesan igual?", "¿Qué hago si los residuos se abren como un abanico?"]
 respuesta: "Si unos puntos son más precisos que otros, deben pesar más en la recta. Sin pesos, la recta acierta en promedio, pero su error estándar está mal."

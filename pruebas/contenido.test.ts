@@ -88,6 +88,10 @@ it("los conceptos parecidos en un mismo caso están completos y ninguna ficha ti
   }
 });
 
+it("los símbolos de la cabecera se escriben con letras, no con órdenes de LaTeX", () => {
+  for (const f of fichas) expect(f.simbolos.filter((x) => /[\\{}$]/.test(x) && !x.includes("e^{")), f.id).toEqual([]);
+});
+
 it("cada caso para elegir el método tiene un dato que decide, tres métodos y una explicación por respuesta", () => {
   expect(new Set(casos.map((c) => c.id)).size).toBe(casos.length);
   for (const c of casos) {

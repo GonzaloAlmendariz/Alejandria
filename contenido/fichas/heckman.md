@@ -1,6 +1,6 @@
 ---
 en: Heckman sample selection model, inverse Mills ratio
-simbolos: ["c", "\\lambda(c)", "\\varphi", "\\Phi", "\\rho", "\\sigma"]
+simbolos: ["c", "λ(c)", "φ", "Φ", "ρ", "σ"]
 alias: [Heckman, corrección de Heckman, Heckman correction, modelo de selección, sample selection model, razón inversa de Mills, inverse Mills ratio, Heckit, sueldo de los que trabajan]
 preguntas: ["Solo veo el sueldo de quienes trabajan. ¿Cómo comparo?", "¿Qué hace la corrección de Heckman?"]
 respuesta: "El resultado solo se ve en algunos, y esos no son cualquiera. Heckman estima cuánto cambia el promedio por esa selección y lo resta."

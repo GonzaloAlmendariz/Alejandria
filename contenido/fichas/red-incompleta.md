@@ -1,6 +1,6 @@
 ---
 en: sampled networks, missing nodes
-simbolos: ["\\psi", "\\bar d", "L"]
+simbolos: ["ψ", "d̄", "L"]
 alias: [red incompleta, sampled network, missing nodes, faltan respuestas en una red, no respuesta en una red, muestra de una red, nodos faltantes, tasa de respuesta en redes]
 preguntas: ["Respondió el 70 %. ¿Sirve la red?", "¿Puedo sacar una muestra de una red?"]
 respuesta: "Un vínculo se ve solo si se ve a sus dos personas. Con 70 % de respuesta queda alrededor de la mitad de los vínculos, aunque la densidad salga parecida."

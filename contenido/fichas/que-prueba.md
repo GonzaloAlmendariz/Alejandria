@@ -5,7 +5,7 @@ alias: [elegir una prueba estadística, choosing a statistical test, árbol de d
 preguntas: ["¿Qué prueba estadística uso?", "¿Qué prueba corresponde a mis datos?"]
 respuesta: "Se elige con tres preguntas: de qué tipo es el resultado, cuántos grupos hay y si son las mismas personas. La forma de los datos viene después."
 formula: |
-  $$\n{1}{\text{resultado}}+\n{2}{\text{grupos}}+\n{3}{\text{¿las mismas?}}$$
+  $$\n{1}{\text{resultado}}+\n{2}{\text{grupos}}+\n{3}{\text{personas}}$$
   1 arriba | número, orden o categoría
   2 abajo | dos, varios o una escala
   3 arriba | si cada persona aparece una vez

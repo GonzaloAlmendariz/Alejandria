@@ -1,6 +1,6 @@
 ---
 en: Cochran-Armitage trend test
-simbolos: ["x_g", "\\bar x", "r"]
+simbolos: ["x_g", "x̄", "r"]
 alias: [prueba de tendencia, Cochran-Armitage, prueba de tendencia de Cochran-Armitage, trend test, tendencia lineal en proporciones, linear trend in proportions, chi cuadrado de tendencia]
 preguntas: ["El porcentaje sube con la edad, pero el chi cuadrado no sale. ¿Qué hago?", "¿Cómo pruebo que un porcentaje crece grupo a grupo?"]
 respuesta: "Si los grupos tienen orden, se pregunta si el porcentaje sube o baja paso a paso. Esa pregunta más precisa encuentra tendencias que el chi cuadrado común deja pasar."
