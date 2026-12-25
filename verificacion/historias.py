@@ -65,3 +65,9 @@ cerca(icc, 0.26, 0.005)
 por_clase = 950 / 37
 assert round(por_clase) == 26 and round(950 / (1 + (por_clase - 1) * icc)) == 128
 dice("estilos", "0.26", "unos 26", "unos 128")
+
+# 2016: el error nacional frente al usual, y la suma de votos de los tres estados.
+assert 2.2 / 4.4 == 0.5 and 77744 < 78000
+dice("encuestas-2016", "2.2 puntos", "la mitad de lo usual", "78 000", "59 a 30")
+dice("dewey", "6 puntos de ventaja, Crossley, 5, y Roper, 15", "4.4")
+assert (50 - 44, 50 - 45, 53 - 38) == (6, 5, 15)
