@@ -431,6 +431,15 @@ multiplicador|59|B|Registro y encuesta|condicional|captura
 conteo-calle|59|B|Conteo de personas en la calle|captura|multiplicador
 mortalidad-encuesta|59|B|Mortalidad en una emergencia|incidencia|campamento
 campamento|59|B|Muestra en un campamento|sistematico,tamano-campo|mortalidad-encuesta
+pesos-participacion|80|C|Pesos por probabilidad de participar|horvitz,calibracion,mal-elegidos|doble-robustez,combinar
+muestra-emparejada|80|B|Muestra emparejada|pesos-participacion|emparejar
+imputacion-masiva|80|B|Imputación desde otra encuesta|pesos-participacion|combinar
+mrp|80|B|Muestras desiguales y casillas|multinivel,calibracion|areas
+cobertura-registro|80|B|Cobertura de un padrón|marco|enlazar-registros
+respuesta-registro|80|B|Respuestas comparadas con un registro|error-total|corregir-clasificacion
+permiso-enlace|80|B|Permiso para unir con registros|no-responde,datos-personales|respuesta-registro
+huella-digital|80|B|Datos de celulares y buscadores|mal-elegidos|cobertura-registro
+satelite|80|B|Pobreza vista desde un satélite|pobreza|areas
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
