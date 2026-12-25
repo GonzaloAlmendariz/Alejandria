@@ -3000,6 +3000,66 @@
     ]
   },
   {
+    "id": "adultos-mayores-tope",
+    "caps": [
+      113
+    ],
+    "caso": "Un programa atiende a mayores de 65 años. [En su padrón hay el triple de personas de 65 que de 64, y las edades fueron dichas, sin documento.]",
+    "metodo": "Medir el redondeo de las edades y pedir el DNI a los que están cerca del corte",
+    "ficha": "edad-redonda",
+    "porque": "Un montón justo en una edad que termina en 5 casi siempre es redondeo.",
+    "otros": [
+      {
+        "metodo": "Quitar a todos los de 65",
+        "dice": "Muchos sí los tienen."
+      },
+      {
+        "metodo": "Comparar el promedio de edad con el censo",
+        "dice": "El promedio casi no cambia aunque la mitad redondee."
+      }
+    ]
+  },
+  {
+    "id": "meta-maternas",
+    "caps": [
+      113
+    ],
+    "caso": "Un proyecto de tres años en dos provincias quiere salvar vidas en el parto. [Le piden un indicador que muestre su efecto, y hay unas cuatro muertes maternas al año.]",
+    "metodo": "Medir la atención del parto y las emergencias resueltas",
+    "ficha": "muerte-materna",
+    "porque": "Con cuatro muertes al año, pasar de cuatro a dos puede ser azar.",
+    "otros": [
+      {
+        "metodo": "La razón de muerte materna por el método de las hermanas",
+        "dice": "Habla de unos diez años antes del proyecto."
+      },
+      {
+        "metodo": "El número de muertes, antes y después",
+        "dice": "Es demasiado chico para distinguir un cambio."
+      }
+    ]
+  },
+  {
+    "id": "agua-estiaje",
+    "caps": [
+      113
+    ],
+    "caso": "Una ONG instaló filtros de agua. [Midió la diarrea infantil en enero, antes, y la quiere medir otra vez en julio.]",
+    "metodo": "Medir en enero otra vez, o a un grupo sin filtros en las dos fechas",
+    "ficha": "diarrea-semanas",
+    "porque": "La diarrea cambia con la época del año, con filtros o sin ellos.",
+    "otros": [
+      {
+        "metodo": "Medir en julio y restar",
+        "dice": "Mezcla el efecto del filtro con el del clima."
+      },
+      {
+        "metodo": "Ampliar la pregunta a los últimos tres meses",
+        "dice": "Se olvidaría la mayor parte de los casos."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
