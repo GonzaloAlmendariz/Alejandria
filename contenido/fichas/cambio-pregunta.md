@@ -5,7 +5,7 @@ alias: [cambio de pregunta, cambiar la redacción en una serie, dos versiones de
 preguntas: ["¿Puedo mejorar una pregunta sin perder la serie?", "¿El salto es real o es por la pregunta?"]
 respuesta: "Cambiar una pregunta puede mover el resultado sin que nada haya cambiado. Se hacen las dos versiones a la vez, repartidas por sorteo, y se separa el cambio real."
 formula: |
-  $$\n{1}{p_{\text{nueva},2}-p_{\text{vieja},1}}=\n{2}{(p_{\text{vieja},2}-p_{\text{vieja},1})}+\n{3}{(p_{\text{nueva},2}-p_{\text{vieja},2})}$$
+  $$\n{1}{b-a_0}=\n{2}{(a-a_0)}+\n{3}{(b-a)}$$
   1 abajo | salto que se ve
   2 arriba | cambio real
   3 abajo | efecto de la redacción
@@ -20,6 +20,8 @@ Una municipalidad pregunta cada año si la gente está satisfecha con la limpiez
 **Con una sola versión no se puede saber.** El año y la pregunta cambiaron juntos.
 
 **La salida es repartir las dos versiones.** A la mitad de la gente, elegida por sorteo, se le hace la pregunta vieja. A la otra mitad, la nueva. En inglés se llama *split ballot*.
+
+El porcentaje con la pregunta vieja es $a_0$ el año pasado y $a$ este año. Con la nueva es $b$.
 
 - La vieja de este año contra la vieja del año pasado da el **cambio real**.
 - La nueva contra la vieja, las dos de este año, da el **efecto de la redacción**.

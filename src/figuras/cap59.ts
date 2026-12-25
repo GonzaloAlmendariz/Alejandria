@@ -9,6 +9,7 @@ const pon = (s: Lienzo, W: number, H: number, d: string, o: Parameters<typeof co
 const rotulo = (W: number, y: number, t: string, z: string) => txt(0, y - 8, t, { w: 600 }) + txt(W, y - 8, z, { a: "end", w: 600 });
 /** Barra de 0 a `max` con su rótulo y su cifra arriba. */
 const barra = (W: number, y: number, v: number, max: number, t: string, z: string, color: string) => rotulo(W, y, t, z) + rec(0, y, W, 22, C.poblacion, filete) + rec(0, y, W * Math.min(1, Math.max(0, v / max)), 22, color);
+const f1 = (v: number) => fijo(v, Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1);
 const redondo = (v: number) => num(Math.round(v));
 
 /** Doscientos habitantes y doscientos conocidos: el grupo en cada lado. */
@@ -21,12 +22,12 @@ export const redContactos: Figura = (c) => {
   const pinta = () => {
     const est = 20 * t * q, W = s.ancho(), hay = Math.round(20 * q), ven = Math.round(est), u = W / 25, r = Math.min(6, u * 0.36);
     // El grupo va repartido: cada persona del grupo ocupa un lugar fijo.
-    const orden = Array.from({ length: 200 }, (_, i) => (i * 67 + 11) % 200), lugar = new Map(orden.map((z, i) => [z, i]));
+    const orden = Array.from({ length: 200 }, (_, i) => (i * 61 + 11) % 200), lugar = new Map(orden.map((z, i) => [z, i]));
     const bloque = (y: number, col: (i: number) => string) => Array.from({ length: 200 }, (_, i) => circ(((i % 25) + 0.5) * u, y + Math.floor(i / 25) * 16 + 8, r, col(lugar.get(i)!), TINTA)).join("");
     const ley = (X: number, y: number, z: string, w: string) => circ(X + 7, y - 5, 7, z, TINTA) + txt(X + 20, y, w, { t: 14 });
     pon(s, W, 344, rotulo(W, 22, "200 habitantes", "20 del grupo") + bloque(22, (i) => (i < 20 ? C.real : C.poblacion)) + rotulo(W, 192, "200 conocidos", `${ven} mencionados`) + bloque(192, (i) => (i < ven ? C.estimacion : i < hay ? C.claro : C.poblacion)) + ley(0, 338, C.estimacion, "mencionado") + ley(118, 338, C.claro, "nadie lo sabe"));
     cuenta(c.raiz, `= 20 × ${dato(m1, fijo(t, 2))} × ${dato(m2, fijo(q, 1))} = <b>${fijo(est, 1)}</b>`);
-    nota.textContent = Math.abs(est - 20) < 0.05 ? (t === 1 ? "La parte del grupo es la misma en los dos lados, y la cifra acierta." : "Los dos errores se compensan, y la cifra acierta por suerte.") : est < 20 ? `El método da ${fijo(est, 1)} y son 20. La cifra es un mínimo.` : `El método da ${fijo(est, 1)} y son 20. A este grupo lo conoce demasiada gente.`;
+    nota.textContent = Math.abs(est - 20) < 0.05 ? (t === 1 ? "La parte del grupo es la misma en los dos lados, y la cifra acierta." : "Los dos errores se compensan, y la cifra acierta por suerte.") : est < 20 ? `El método da ${f1(est)} y son 20. La cifra es un mínimo.` : `El método da ${f1(est)} y son 20. A este grupo lo conoce demasiada gente.`;
   };
   c.dibuja(pinta);
 };
