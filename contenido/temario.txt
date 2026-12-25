@@ -396,6 +396,28 @@ zonas-calientes|42|B|Zonas calientes|moran,muchas|distritos-chicos
 interpolar|42|B|Estimación entre puntos medidos|coordenadas|vecinos
 regresion-espacial|42|B|Regresión con datos de zonas|moran,agrupados|omitida
 acceso-servicios|42|B|Distancia a un servicio|coordenadas|
+clave-base|43|B|Clave de una base||marco
+formato-largo|43|B|Formato ancho y formato largo|clave-base,centro|entre-dentro
+unir-bases|43|C|Unión de dos bases|clave-base,sumatorias|formato-largo
+duplicados|43|B|Casos duplicados|clave-base|contar-muestras
+enlazar-registros|43|C|Enlace de registros sin clave|condicional,independencia,esperanza,duplicados|captura
+fechas-textos|43|B|Fechas y textos mal leídos|clave-base|
+codigos-especiales|43|B|Códigos de no respuesta|centro|faltantes
+reglas-base|43|B|Reglas de consistencia|codigos-especiales|atipicos
+digitacion|43|B|Errores de digitación|independencia|reglas-base
+diccionario-base|43|B|Diccionario de una base|codigos-especiales|evaluar-base
+analisis-reproducible|43|B|Análisis reproducible|reglas-base|plan-analisis
+tabla-informe|60|B|Tabla de un informe|grafico|tabla-cruzada
+redondeo-total|60|B|Porcentajes que no suman 100|cuanta-gente|tabla-informe
+textos-grafico|60|B|Título, base y nota de un gráfico|grafico|tabla-informe
+intervalos-cruzados|60|C|Intervalos que se cruzan|intervalo,var-combinacion,normal|diferencia-opciones
+areas-dibujo|60|B|Áreas y dibujos en un gráfico|grafico|
+doble-eje|60|B|Gráficos con dos ejes|grafico|correlacion
+escala-log|60|B|Escala logarítmica en un gráfico|grafico|log
+graficos-repetidos|60|B|Gráficos pequeños repetidos|grafico|doble-eje
+puntos-encimados|60|B|Nubes con puntos encimados|correlacion|graficos-repetidos
+acuerdo-grafico|60|B|Gráfico de una escala de acuerdo|grafico,si-no|likert
+color-grafico|60|B|Color y contraste|grafico|mapas-coropletas
 puntaje-propuesta|46|C|Puntaje de una propuesta|terminos-referencia,razon|costo-encargo
 costo-encargo|46|B|Costo de un encargo|presupuesto|puntaje-propuesta
 ruta-critica|46|B|Ruta crítica|presupuesto|terminos-referencia

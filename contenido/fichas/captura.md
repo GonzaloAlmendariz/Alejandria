@@ -200,6 +200,7 @@ La primera. Por eso los conteos se hacen con pocos días de diferencia.
 - **Con tres listas o más** se puede medir parte de la dependencia con modelos. Con dos no hay manera de comprobarla.
 - **Cruzar mal los nombres** cambia $m$. Si dejas de reconocer a uno de cada diez repetidos, el resultado sube 11 %.
 - **Con poblaciones vulnerables** una lista con nombres puede hacer daño. Se usa un código que la persona arma y que no la identifica.
+- **Si no hay un código común en las dos listas,** los errores al cruzar cambian la estimación. Mira [[enlazar-registros]].
 
 ## En R
 ```r

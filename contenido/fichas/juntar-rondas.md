@@ -73,6 +73,7 @@ La primera.
 - **Comparar 2022-2023 con 2023-2024** usa dos veces el año 2023. La diferencia sale achicada y el margen común ya no sirve.
 - **Si cambió la pregunta,** se analiza cada versión por separado.
 - **Los márgenes se calculan con el diseño de todas las rondas,** no con la fórmula simple del ejemplo.
+- **Si en realidad quieres agregar datos a las mismas personas,** la operación es otra: [[unir-bases]].
 
 ## En R
 ```r

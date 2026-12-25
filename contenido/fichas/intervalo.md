@@ -124,6 +124,7 @@ $$\frac{\n{1}{2.576}}{\n{2}{1.96}}=1.314$$
 - **Con proporciones muy cercanas a 0 o a 100 %** la forma de campana deja de servir y el intervalo puede dar valores imposibles. Se usa el [[wilson|intervalo de Wilson]].
 - **Para una sola persona** es demasiado angosto. Ahí va el [[prediccion|intervalo de predicción]].
 - **Si la muestra está mal elegida,** todos los intervalos quedan lejos del valor real. El intervalo mide el azar del sorteo y no los demás errores.
+- **Para comparar dos grupos** no basta con ver si sus intervalos se cruzan: [[intervalos-cruzados]].
 
 ## En R
 ```r
