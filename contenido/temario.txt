@@ -426,6 +426,17 @@ palabras-grupos|61|B|Palabras que distinguen a dos grupos|contar-palabras,dos-pr
 diccionario-tono|61|B|Tono con un diccionario de palabras|contar-palabras|clasificacion
 clasificar-texto|61|B|Clasificación automática de respuestas|clasificacion,codificacion-temas|codificacion-automatica
 corregir-clasificacion|61|C|Porcentaje corregido por errores de clasificación|clasificacion,condicional|delta
+valor-esperado|62|B|Valor esperado de una decisión|esperanza|valor-informacion
+arbol-etapas|62|B|Árbol para decidir por etapas|valor-esperado|arboles
+arrepentimiento|62|B|Decisión sin probabilidades|valor-esperado|criterios-multiples
+punto-equilibrio|62|B|Punto de equilibrio|valor-esperado|costo-beneficio
+sensibilidad-supuestos|62|B|Sensibilidad a los supuestos|punto-equilibrio|aguanta
+simulacion-montecarlo|62|C|Simulación de Monte Carlo|varianzas,covarianza,var-combinacion|sensibilidad-supuestos
+promedio-enganoso|62|B|Cálculo con promedios|esperanza|simulacion-montecarlo
+rangos-expertos|62|B|Estimación con personas expertas|valor-esperado|simulacion-montecarlo
+casos-parecidos|62|B|Estimación con casos parecidos|cuantiles|regresion-media
+palabras-probabilidad|62|B|Probabilidad en palabras|intervalo|presentar-efecto
+acierto-pronosticos|62|B|Acierto de un pronóstico de probabilidad|valor-esperado|error-pronostico
 temas-automaticos|61|B|Modelo de temas|contar-palabras|clasificar-texto
 color-grafico|60|B|Color y contraste|grafico|mapas-coropletas
 puntaje-propuesta|46|C|Puntaje de una propuesta|terminos-referencia,razon|costo-encargo

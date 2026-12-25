@@ -1758,5 +1758,65 @@
         "dice": "\"Agua\" no es una palabra vacía. Solo es común a todos."
       }
     ]
+  },
+  {
+    "id": "presupuesto-que-alcance",
+    "caps": [
+      62
+    ],
+    "caso": "Un presupuesto depende de [seis datos inciertos a la vez] y la gerencia pregunta qué probabilidad hay de pasarse.",
+    "metodo": "Simulación de Monte Carlo",
+    "ficha": "simulacion-montecarlo",
+    "porque": "Mueve los seis juntos, cada uno en su rango, y cuenta en cuántos futuros se pasa.",
+    "otros": [
+      {
+        "metodo": "Análisis de sensibilidad",
+        "dice": "Mueve un dato por vez y dice cuál pesa más. No da una probabilidad."
+      },
+      {
+        "metodo": "Sumar el peor caso de cada dato",
+        "dice": "Que los seis salgan mal a la vez es muy raro. Da un monto exagerado."
+      }
+    ]
+  },
+  {
+    "id": "hasta-donde-bajar",
+    "caps": [
+      62
+    ],
+    "caso": "Nadie sabe cuántas personas se inscribirán en un taller. Se quiere saber [cuántas como mínimo] hacen falta para no perder.",
+    "metodo": "Punto de equilibrio",
+    "ficha": "punto-equilibrio",
+    "porque": "No hace falta adivinar la demanda. Basta con saber si pasará de ese número.",
+    "otros": [
+      {
+        "metodo": "Valor esperado",
+        "dice": "Pide la probabilidad de cada cantidad de inscritos, y no se tiene."
+      },
+      {
+        "metodo": "Promedio de talleres anteriores",
+        "dice": "Dice cuántos suelen ir. No dice cuántos pagan los gastos."
+      }
+    ]
+  },
+  {
+    "id": "plazo-de-siempre",
+    "caps": [
+      62
+    ],
+    "caso": "El equipo calcula 10 semanas sumando tareas. Los [últimos doce estudios] también se calcularon así y casi todos se atrasaron.",
+    "metodo": "Estimación con casos parecidos",
+    "ficha": "casos-parecidos",
+    "porque": "Los atrasos anteriores incluyen lo que nadie escribió en la lista de tareas.",
+    "otros": [
+      {
+        "metodo": "Revisar otra vez la lista de tareas",
+        "dice": "Se revisa con el mismo optimismo con que se escribió."
+      },
+      {
+        "metodo": "Preguntar a cada persona si llegará a tiempo",
+        "dice": "Casi siempre se dice que sí. Para usar opiniones hace falta un procedimiento."
+      }
+    ]
   }
 ]

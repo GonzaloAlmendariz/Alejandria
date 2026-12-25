@@ -530,6 +530,18 @@ export const CUENTAS: Record<string, Cuenta> = {
     const d = (a - b) / n, p = q + 100 * d, e = 100 * Z * Math.sqrt(((a + b) / n - d * d) / n);
     return { valor: `${num(p)} %`, dice: p < 0 || p > 100 ? "Es un porcentaje imposible: se revisaron muy pocas respuestas." : `La corrección es de ${num(100 * d)} puntos y el margen, de ${num(e)}. Coinciden en el ${num(100 * (1 - (a + b) / n))} % de las revisadas.` };
   } },
+  "punto-equilibrio": { campos: [["F", "Costos fijos, en soles", "12000"], ["p", "Precio por persona", "250"], ["v", "Costo por persona", "50"], ["n", "Personas que se esperan", "90"]], hace: ({ F, p, v, n }) => {
+    if (!(F > 0 && v >= 0 && n >= 0)) return "Los costos y las personas no pueden ser negativos.";
+    if (!(p > v)) return "Cada persona cuesta lo mismo o más de lo que paga: no hay punto de equilibrio.";
+    const e = F / (p - v), g = n * (p - v) - F;
+    return { valor: `${num(Math.ceil(e - 1e-9))} personas`, dice: `Cada una deja ${num(p - v)} soles. Con ${num(n)} se ${g >= 0 ? "ganan" : "pierden"} ${num(Math.abs(g))} soles.` };
+  } },
+  "acierto-pronosticos": { campos: [["p", "Probabilidad que diste, de 0 a 1", "0.9 0.7 0.6 0.2"], ["y", "Ocurrió: 1 sí, 0 no", "1 1 0 0"]], listas: ["p", "y"], hace: (_, { p, y }) => {
+    if (!p.length || p.length !== y.length) return "Escribe una probabilidad y un resultado por pronóstico.";
+    if (p.some((v) => !(v >= 0 && v <= 1)) || y.some((v) => v !== 0 && v !== 1)) return "Las probabilidades van de 0 a 1, y el resultado es 1 o 0.";
+    const n = p.length, m = y.reduce((s, v) => s + v, 0) / n, b = p.reduce((s, v, i) => s + (v - y[i]) ** 2, 0) / n, r = m * (1 - m);
+    return { valor: num(b), dice: r > 0 ? `Decir siempre ${num(100 * m)} %, que es lo que ocurrió, daría ${num(r)}. ${b < r ? `Mejora ${num(100 * (1 - b / r))} %.` : "Tus pronósticos no mejoran eso."}` : "Siempre ocurrió lo mismo, así que no hay con qué compararlo." };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */

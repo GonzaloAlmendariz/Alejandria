@@ -801,6 +801,25 @@ def _(q, n, a, b):
     return [q + 100 * m, 100 * m, 100 * 1.959964 * e, 100 * d.count(0) / n]
 
 
+@caso("punto-equilibrio", F=12000, p=250, v=50, n=90)
+@caso("punto-equilibrio", F=7600, p=180, v=30, n=40)
+def _(F, p, v, n):
+    # Se suma de una en una hasta cubrir los fijos.
+    k = 0
+    while k * (p - v) < F:
+        k += 1
+    return [k, p - v, n, abs(n * p - n * v - F)]
+
+
+@caso("acierto-pronosticos", p="0.9 0.7 0.6 0.2", y="1 1 0 0")
+@caso("acierto-pronosticos", p="0.8 0.4 0.3", y="1 0 0")
+def _(p, y):
+    n, m = len(p), sum(y) / len(y)
+    b = sum(a * a - 2 * a * o + o for a, o in zip(p, y)) / n
+    r = sum((m - o) ** 2 for o in y) / n
+    return [b, 100 * m, r, 100 * (r - b) / r]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)
