@@ -1070,3 +1070,25 @@ brecha-sueldos|304|B|Brecha de sueldos|centro|oaxaca
 accidentes-trabajo|304|B|Índices de accidentes de trabajo|incidencia|muertes-transito
 nota-jefe|304|B|Notas de distintos jefes|puntajes|evaluador-azar
 trabajo-casa|304|B|Experimento de trabajo desde casa|sorteo|otro-lugar
+un-postor|305|B|Procesos con un solo postor||bajo-umbral
+postores-precio|305|B|Número de postores y precio|un-postor|puntaje-propuesta
+ganador-optimista|305|B|Maldición del ganador|postores-precio|efecto-inflado
+bajo-umbral|305|B|Compras justo debajo del límite||trampas-meta
+compras-partidas|305|B|Compras divididas en partes|bajo-umbral|un-postor
+ofertas-parejas|305|B|Señales de ofertas coordinadas|un-postor|postores-precio
+gasto-evitable|305|B|Pago de más por el mismo producto||ahorro-compra
+ahorro-compra|305|B|Ahorro en una compra|gasto-evitable|trampas-meta
+costo-final|305|B|Adicionales de un contrato|ahorro-compra|casos-parecidos
+avance-presupuesto|305|B|Avance del presupuesto||gasto-diciembre
+gasto-diciembre|305|B|Compras de fin de año|avance-presupuesto|trampas-meta
+efecto-auditoria|305|B|Efecto de una auditoría|sorteo|supervision
+politica-tutoria|306|B|Tutorías escolares|metaanalisis|duracion-efecto
+politica-bono-docente|306|B|Bonos a docentes|valor-esperado|pago-resultados
+politica-vacuna|306|B|Incentivos para vacunar|contrafactual|barreras-conducta
+politica-celular|306|B|Dinero por celular|contrafactual|exposicion-choque
+politica-radar|306|B|Cámaras de velocidad|did|regresion-media
+politica-tabaco|306|B|Impuesto al tabaco||politica-bebidas
+politica-concurso|306|B|Concursos de planes de negocio|contrafactual|funciona-formalizar
+politica-alcaldesa|306|B|Mujeres en cargos de autoridad|contrafactual|factores-decision
+politica-permiso|306|B|Permisos para migrantes|rd|peru-migracion
+politica-riesgo|306|B|Charlas de prevención|contrafactual|factores-decision
