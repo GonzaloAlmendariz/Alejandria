@@ -491,6 +491,14 @@ corte-cosecha|86|B|Cuadros de cosecha|medir-parcela|superficie-puntos,encuesta-a
 residuos-hogar|86|B|Residuos por habitante|razon|consumo-hogar
 auditoria-votos|86|B|Auditoría de votos|conteo-rapido|mirar-antes
 promedio-persona|86|B|Promedio por grupo y por persona|varianzas|estadia-visitantes,amigos-amigos
+cuantos-encuestadores|87|C|Número de encuestadores|deff,covarianza,optimo-manzana|modo
+reparto-encuestadores|87|B|Reparto cruzado de encuestadores|icc,cuantos-encuestadores|anova
+seleccion-encuestadores|87|B|Selección y práctica de encuestadores|presupuesto|evaluar-capacitacion
+repregunta-neutral|87|B|Aclaraciones y repreguntas|cognitiva|entrevista-profunda
+pago-encuestador|87|B|Pago a encuestadores|presupuesto,inventadas|trampas-meta
+sexo-encuestador|87|B|Sexo de quien entrevista|complacencia|kitagawa,violencia-encuesta
+listado-viviendas|87|B|Cobertura del listado de viviendas|marco,segmentos|captura,cobertura-registro
+paradatos|87|B|Paradatos|supervision|inventadas,respuestas-apuradas
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
