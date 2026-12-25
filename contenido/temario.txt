@@ -484,6 +484,13 @@ grupos-en-linea|85|B|Grupos y entrevistas a distancia|grupos-focales|encuesta-in
 fotovoz|85|B|Fotos de los participantes|entrevista-profunda|calidad-cualitativa
 revision-documentos|85|B|Revisión de documentos|estratos|semana-construida,codificacion-automatica
 mapa-comunidad|85|B|Mapa con la comunidad|observacion|segmentos,satelite
+numeros-serie|86|C|Números de serie|contar-muestras,esperanza,varianzas|captura
+temas-no-vistos|86|B|Temas que faltan|saturacion|captura,listado-libre
+segunda-revision|86|B|Segunda revisión|captura|cobertura-registro
+corte-cosecha|86|B|Cuadros de cosecha|medir-parcela|superficie-puntos,encuesta-agropecuaria
+residuos-hogar|86|B|Residuos por habitante|razon|consumo-hogar
+auditoria-votos|86|B|Auditoría de votos|conteo-rapido|mirar-antes
+promedio-persona|86|B|Promedio por grupo y por persona|varianzas|estadia-visitantes,amigos-amigos
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -623,6 +630,19 @@ kruskal|90|B|Prueba de Kruskal-Wallis|mann-whitney,anova|rangos
 friedman|90|B|Prueba de Friedman|rangos,pareadas|kruskal
 medidas-repetidas|90|B|Más de dos mediciones por persona|pareadas,anova|multinivel
 kolmogorov|90|B|Comparación de dos distribuciones|cuantiles|ajuste-distribucion
+mezcla-distancia|91|B|Parecido entre personas|varianzas,tipos-variable|k-medias
+arbol-grupos|91|C|Árbol de grupos|entre-dentro,k-medias|mezcla-distancia
+cuantos-grupos|91|B|Número de grupos|k-medias|arbol-grupos
+grupos-estables|91|B|Grupos que se repiten|cuantos-grupos,boot-no|k-medias
+describir-grupos|91|B|Perfil de cada segmento|k-medias|discriminante
+mahalanobis|91|C|Combinaciones raras|correlacion,var-combinacion,ji-t-f|atipicos
+mapa-distancias|91|C|Mapa hecho con distancias|componentes,espectral|correspondencias
+correspondencias-multiples|91|B|Mapa de muchas preguntas de opciones|correspondencias|indice-riqueza
+mapa-enganoso|91|B|Lectura de un mapa de t-SNE o UMAP|mapa-distancias|cuantos-grupos
+discriminante|91|C|Análisis discriminante|mahalanobis,clasificacion|si-no
+cuantos-factores|91|B|Número de factores|factorial|componentes
+girar-factores|91|B|Rotación de factores|factorial|cuantos-factores
+policorica|91|B|Correlación entre preguntas de pocas opciones|correlacion,normal|factorial
 probar-normalidad|90|B|Pruebas de normalidad|limite-central,ajuste-distribucion|dos-medias
 seleccion-por-pasos|69|B|Selección automática de variables|valor-p,coeficiente|muchas,contraccion
 probabilidad-al-reves|68|B|Probabilidad al revés|condicional|clasificacion

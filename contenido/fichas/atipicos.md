@@ -116,6 +116,7 @@ Es un valor real. Se conserva. Un modo de mostrar su efecto es dar la media con 
 - **Un dato puede ser normal en cada columna y raro en el conjunto:** una persona de 14 años con tres hijos. Las reglas de una sola variable no lo ven. En una regresión se revisa [[influencia|cuánto cambia la recta al quitarlo]].
 - **Si se decide excluir después de ver el resultado,** la exclusión deja de ser neutral. La regla se escribe antes.
 - **Un valor imposible no es atípico.** Una edad de 200 años se encuentra con una regla: [[reglas-base]].
+- **Para medir qué tan rara es una combinación** está la distancia de [[mahalanobis]].
 
 ## En R
 ```r

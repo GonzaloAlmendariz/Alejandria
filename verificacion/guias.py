@@ -46,3 +46,13 @@ cerca(m(1200, 1), 2.8, 0.05)
 cerca(m(200, 1), 6.9, 0.05)
 dice("propuesta-encuesta", "Con 400 entrevistas por región, un efecto de diseño de 1.5", "el margen es de 6 puntos")
 cerca(m(400, 1.5), 6, 0.05)
+
+# Pregunta delicada: lista con 500 por versión y desviación 1, frente a la pregunta directa.
+cerca(100 * z * sqrt(1 / 500 + 1 / 500), 12.4, 0.05)
+cerca(m(1000, 1), 3.1, 0.05)
+dice("pregunta-delicada", "±12.4", "±3.1", "1000 entrevistas")
+
+# Revisión de gastos: la regla de 3 entre n, frente al límite exacto.
+for n, lim in ((60, 5), (150, 2)):
+    assert 300 / n == lim and abs(100 * (1 - 0.05 ** (1 / n)) - lim) < 0.2
+dice("revisar-gastos", "Con 60 expedientes sin errores, el límite es 5 %", "Para llegar a 2 % hacen falta 150")

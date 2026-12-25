@@ -228,6 +228,7 @@ Se usa al comparar dos mediciones: el promedio y la diferencia dan información 
 - **Una correlación alta no dice que dos medidas den lo mismo.** Para eso se miran las diferencias: [[limites-acuerdo]].
 - **Entre dos series de años** sale alta casi siempre: [[dos-tendencias]].
 - **Para quitar lo que explica una tercera variable** está la [[correlacion-parcial]].
+- **Con preguntas de pocas opciones** sale más baja que la relación entre las opiniones: [[policorica]].
 
 ## En R
 ```r

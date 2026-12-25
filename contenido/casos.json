@@ -1980,6 +1980,66 @@
     ]
   },
   {
+    "id": "licencias-sin-registro",
+    "caps": [
+      86
+    ],
+    "caso": "Un municipio dice que entregó 300 licencias numeradas en orden. En la calle se anotan [veinte, y la más alta es la 512].",
+    "metodo": "Números de serie",
+    "ficha": "numeros-serie",
+    "porque": "El número más alto ya pasa de 300, y con el espacio promedio se estima el total.",
+    "otros": [
+      {
+        "metodo": "Promedio de los veinte números",
+        "dice": "El doble del promedio puede dar menos que un número que ya se vio."
+      },
+      {
+        "metodo": "Una encuesta a vendedores",
+        "dice": "Diría cuántos venden hoy, y no cuántas licencias se dieron."
+      }
+    ]
+  },
+  {
+    "id": "padron-con-omisiones",
+    "caps": [
+      86
+    ],
+    "caso": "Se corrige un padrón de beneficiarios. La primera revisión halló 80 omisiones y la segunda, igual de cuidadosa, 20. Hace falta saber [cuántas quedan].",
+    "metodo": "Segunda revisión",
+    "ficha": "segunda-revision",
+    "porque": "Lo que baja de una pasada a otra dice qué parte halla cada una.",
+    "otros": [
+      {
+        "metodo": "Sumar las dos revisiones",
+        "dice": "Da lo encontrado y deja fuera lo que ninguna vio."
+      },
+      {
+        "metodo": "Suponer que ya no queda nada",
+        "dice": "La segunda todavía halló 20."
+      }
+    ]
+  },
+  {
+    "id": "camiones-de-basura",
+    "caps": [
+      86
+    ],
+    "caso": "Un municipio de 40 000 habitantes necesita saber [cuántos kilos de basura salen de las casas cada día].",
+    "metodo": "Residuos por habitante",
+    "ficha": "residuos-hogar",
+    "porque": "Se pesa una semana en hogares sorteados y se lleva a la población.",
+    "otros": [
+      {
+        "metodo": "Preguntar a cada hogar cuánta basura bota",
+        "dice": "Casi nadie lo sabe."
+      },
+      {
+        "metodo": "Pesar un camión un lunes",
+        "dice": "Trae lo del fin de semana y lo de los negocios."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -3376,6 +3436,66 @@
       {
         "metodo": "Prueba de McNemar",
         "dice": "Es para las mismas personas medidas dos veces."
+      }
+    ]
+  },
+  {
+    "id": "tipos-hogar",
+    "caps": [
+      91
+    ],
+    "caso": "Se quiere agrupar hogares por [ingreso en soles, zona, tipo de techo y si tienen internet], todo a la vez.",
+    "metodo": "Distancia de Gower y medoides",
+    "ficha": "mezcla-distancia",
+    "porque": "Hay números y categorías mezclados. Gower los lleva a una escala de 0 a 1 y los medoides no necesitan promedios.",
+    "otros": [
+      {
+        "metodo": "K medias",
+        "dice": "Necesita promediar, y no hay promedio entre techo de calamina y de concreto."
+      },
+      {
+        "metodo": "Correlación entre los hogares",
+        "dice": "Mide si dos preguntas van juntas, no si dos hogares se parecen."
+      }
+    ]
+  },
+  {
+    "id": "mapa-marcas",
+    "caps": [
+      91
+    ],
+    "caso": "Se pidió a la gente decir [qué tan parecidas son ocho marcas entre sí, de a dos], y se quiere dibujar un mapa.",
+    "metodo": "Escalamiento multidimensional",
+    "ficha": "mapa-distancias",
+    "porque": "Solo se tienen parecidos entre pares. Ese método arma el mapa sin necesitar variables.",
+    "otros": [
+      {
+        "metodo": "Componentes principales",
+        "dice": "Necesitan variables medidas en cada marca."
+      },
+      {
+        "metodo": "Análisis factorial",
+        "dice": "Agrupa preguntas que comparten una causa. Aquí no hay preguntas por marca."
+      }
+    ]
+  },
+  {
+    "id": "escala-factores",
+    "caps": [
+      91
+    ],
+    "caso": "Una escala nueva tiene doce preguntas y [no se sabe cuántos temas mide]. Hay 400 respuestas.",
+    "metodo": "Análisis paralelo",
+    "ficha": "cuantos-factores",
+    "porque": "Compara los factores de la escala con los que saldrían de respuestas al azar.",
+    "otros": [
+      {
+        "metodo": "Dejar los factores mayores que 1",
+        "dice": "Con datos al azar varios pasan de 1, así que sobran factores."
+      },
+      {
+        "metodo": "Análisis factorial confirmatorio",
+        "dice": "Pide fijar antes cuántos factores hay y qué pregunta va en cada uno."
       }
     ]
   },
