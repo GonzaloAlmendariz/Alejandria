@@ -523,6 +523,15 @@ seleccion-controlada|100|B|Selección controlada|estratos,varianza-parejas|cubo
 posestratos|100|B|Estratos aplicados después del campo|estratos,calibracion|no-responde
 vecinos-sistematico|100|B|Error del muestreo sistemático|sistematico,n-1|replicas
 partes-diseno|100|B|Partes del efecto de diseño|deff,desiguales|cuantos-manzana
+exceso-muertes|101|C|Exceso de muertes|esperanza,varianzas,var-combinacion,sumatorias|ajuste-edad,series-interrumpidas
+enapres|101|B|ENAPRES|enaho,factor-expansion|victimizacion,endes
+epen|101|B|EPEN|enaho,empleo|trimestre-movil,deff
+sisfoh|101|B|SISFOH|pobreza|cobertura,cobertura-registro
+censo-educativo|101|B|Censo educativo|marco|asistencia-escolar,codigos-especiales
+evaluacion-escolar|101|B|Evaluación nacional de aprendizajes|normal|valores-plausibles,comparar-centros
+barometro-americas|101|B|Barómetro de las Américas|deff|ficha-tecnica,invarianza
+registro-municipal|101|B|Registro de municipalidades|persona-hogar|verificar-registros,encuesta-empresas
+poblacion-distrito|101|B|Población proyectada de un distrito|crecimiento|distritos-chicos,cobertura-registro
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -714,6 +723,23 @@ ningun-caso|94|B|Ningún caso encontrado|independencia,intervalo|wilson,prueba-p
 desviacion-piloto|94|B|Desviación tomada de un piloto|tamano,prueba-piloto|ji-t-f
 una-cola|94|B|Pruebas de una cola|valor-p,poder|equivalencia
 muestra-precision|94|B|Muestra según la precisión|tamano-comparar,emd|cuanta-gente
+leer-formula|95|B|Lectura de una fórmula|poblacion|sumatorias
+letras-simbolos|95|B|Letras, sombreros y subíndices|poblacion|sumatorias
+despejar|95|B|Despeje de una fórmula|leer-formula|cuanta-gente
+regla-de-tres|95|B|Regla de tres y sus límites|leer-formula|recta
+porcentajes-cadena|95|B|Porcentajes en cadena|leer-formula|log
+cuadrados-raices|95|B|Cuadrados y raíces|varianzas|cuanta-gente
+desigualdades|95|B|Desigualdades y valor absoluto|despejar,intervalo|chebyshev
+funcion|95|B|Función y tasa de cambio|leer-formula|altura
+crece-porcentaje|95|C|Crecimiento por porcentajes y el número e|porcentajes-cadena,pedacitos|crecimiento
+logaritmos|95|C|Logaritmo desde cero|despejar|log,escala-log
+tres-medias|95|C|Medias aritmética, geométrica y armónica|desigualdades,porcentajes-cadena|jensen
+conjuntos|95|B|Conjuntos, unión e intersección|condicional|independencia
+suma-doble|95|B|Sumas dobles|sumatorias|promedio-grupo
+tiende-a|95|B|Significado de tender a un valor|desigualdades|limite-central
+cifras-redondeo|95|B|Redondeo y número de decimales|error-estandar|redondeo-total
+si-entonces|95|B|Condición necesaria y suficiente|condicional|probabilidad-al-reves
+demostrar|95|C|Maneras de demostrar|si-entonces,sumatorias|jensen
 rango-casi-todos|94|B|Rango que contiene a casi todos|normal,prediccion|intervalo-conforme
 quiebre-serie|93|B|Búsqueda de un quiebre|muchas,dos-medias|series-interrumpidas
 reemplazar-estimacion|92|B|Uso de un valor estimado|error-estandar,grandes-numeros|t-no-z

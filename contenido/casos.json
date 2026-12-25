@@ -2280,6 +2280,66 @@
     ]
   },
   {
+    "id": "empleo-ciudad",
+    "caps": [
+      101
+    ],
+    "caso": "Un cliente quiere la tasa de desempleo [de Trujillo], cada trimestre. No le interesa la pobreza.",
+    "metodo": "EPEN",
+    "ficha": "epen",
+    "porque": "Solo pregunta por empleo y tiene muestra para dar resultados por ciudad.",
+    "otros": [
+      {
+        "metodo": "ENAHO",
+        "dice": "Llega a departamento y su muestra es más chica."
+      },
+      {
+        "metodo": "ENAPRES",
+        "dice": "Mide programas del Estado, como agua y seguridad."
+      }
+    ]
+  },
+  {
+    "id": "robos-departamento",
+    "caps": [
+      101
+    ],
+    "caso": "Se necesita [qué parte de la población urbana sufrió un robo] en cada departamento durante el último año.",
+    "metodo": "ENAPRES",
+    "ficha": "enapres",
+    "porque": "Pregunta por la victimización y da resultados por departamento.",
+    "otros": [
+      {
+        "metodo": "Denuncias de la policía",
+        "dice": "Solo una parte de las víctimas denuncia."
+      },
+      {
+        "metodo": "ENDES",
+        "dice": "Mide salud, fecundidad y violencia en el hogar."
+      }
+    ]
+  },
+  {
+    "id": "muertes-sin-prueba",
+    "caps": [
+      101
+    ],
+    "caso": "Durante una epidemia murió mucha gente [sin que le hicieran la prueba]. Se quiere saber el tamaño real del golpe.",
+    "metodo": "Exceso de muertes",
+    "ficha": "exceso-muertes",
+    "porque": "Compara todas las muertes con las esperadas. No depende de que se registre la causa.",
+    "otros": [
+      {
+        "metodo": "Muertes confirmadas por laboratorio",
+        "dice": "Deja fuera a quienes no tuvieron prueba."
+      },
+      {
+        "metodo": "Encuesta a hogares",
+        "dice": "Haría falta una muestra enorme para captar pocas muertes."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -4116,6 +4176,66 @@
       {
         "metodo": "El tiempo promedio",
         "dice": "La gente que tarda más quedaría fuera del anuncio."
+      }
+    ]
+  },
+  {
+    "id": "ventas-tres-anios",
+    "caps": [
+      95
+    ],
+    "caso": "Las ventas de una feria cambiaron +30 %, -20 % y +10 % en tres años. El informe pide [el crecimiento promedio por año].",
+    "metodo": "Media geométrica de los factores",
+    "ficha": "tres-medias",
+    "porque": "Los cambios se multiplican. Se busca el factor que, repetido tres veces, da el mismo resultado: 4.6 % por año.",
+    "otros": [
+      {
+        "metodo": "Promedio de los tres porcentajes",
+        "dice": "Da 6.7 %. Repetido tres veces llega más arriba que las ventas reales."
+      },
+      {
+        "metodo": "Cambio total dividido entre tres",
+        "dice": "Da 4.8 %. Olvida que cada año parte de una base distinta."
+      }
+    ]
+  },
+  {
+    "id": "precio-por-encuesta",
+    "caps": [
+      95
+    ],
+    "caso": "Un estudio de 400 encuestas costó 38 000 soles. El cliente pide cotizar [el mismo estudio con 1200 encuestas].",
+    "metodo": "Costo fijo más costo por encuesta",
+    "ficha": "regla-de-tres",
+    "porque": "El diseño, la programación y el análisis se pagan una vez. Solo la parte por encuesta se triplica.",
+    "otros": [
+      {
+        "metodo": "Regla de tres",
+        "dice": "Triplica también los costos fijos y encarece la propuesta."
+      },
+      {
+        "metodo": "El mismo costo",
+        "dice": "Las encuestas que se agregan también cuestan."
+      }
+    ]
+  },
+  {
+    "id": "radio-o-television",
+    "caps": [
+      95
+    ],
+    "caso": "Una campaña irá por radio y televisión. Se conoce qué porcentaje usa cada medio y se quiere saber [a cuántos llega al menos uno].",
+    "metodo": "Unión de dos grupos",
+    "ficha": "conjuntos",
+    "porque": "Se suman los dos porcentajes y se resta el cruce. Hay que medir cuántos usan los dos.",
+    "otros": [
+      {
+        "metodo": "Sumar los dos porcentajes",
+        "dice": "Cuenta dos veces a quien usa los dos medios."
+      },
+      {
+        "metodo": "Multiplicar los dos porcentajes",
+        "dice": "Eso estima a quienes usan ambos, y solo si fueran independientes."
       }
     ]
   },

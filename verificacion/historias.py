@@ -115,3 +115,24 @@ dice("susto", "94 %"), dice("patrullas", "608", "unas 32")
 assert 320 + 186 == 506
 dice("progresa", "506 comunidades, 320", "186")
 assert 8506 + 8102 == 16608 and 164 > 122
+# Encuestas y censos que fallaron.
+assert 17 / 4.2 > 4
+dice("vacunas-2021", "250 000", "17 puntos de más", "14", "4.2", "menos de 10")
+cerca(37.8 - 31.2, 6.6, 1e-9)
+dice("reino-unido-2015", "37.8 a 31.2", "casi 7 puntos")
+cerca(22 - 1.1, 21, 0.2)
+dice("doble-negacion", "22 %", "1.1 %", "fue de 21", "91 %", "65 %")
+si, no = 6382901, 6438552
+assert no - si == 55651
+cerca(100 * si / (si + no), 49.78, 0.005), cerca(100 * 13062917 / 34899945, 37.4, 0.05), cerca(62 - 49.8, 12, 0.3)
+dice("plebiscito-colombia", "55 651 votos", "49.78 %", "37.4 %", "de 12")
+cerca(100 * (1 - 15758929 / 17382005), 9.3, 0.05)
+dice("censo-chile", "15 758 929", "17 382 005", "9.3 %")
+assert 4567 - 3439 == 1128 and 0.24 < 1128 / 4567 < 0.26 and 100 - 6.5 == 93.5
+dice("censo-voluntario", "4567", "3439", "1128", "68.6 %", "97.8 %")
+cerca(601027 / 151000, 4, 0.05), cerca(100 * 501 / 545, 92, 0.1)
+assert 223000 < 426369 and 47 * 40 == 1880
+dice("muertes-irak", "601 027", "426 369 a 793 663", "104 000 a 223 000", "92 %")
+assert 31237385 - 29381884 == 1855501
+cerca(100 * 1855501 / 31237385, 5.9, 0.05)
+dice("censo-peru-2017", "29 381 884", "31 237 385", "5.9 %", "más de 1.8 millones")

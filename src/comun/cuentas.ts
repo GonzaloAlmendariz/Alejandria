@@ -734,10 +734,20 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (!(n >= 1 && m > 0 && m < 100)) return "Hace falta al menos un caso revisado y un porcentaje entre 0 y 100.";
     return { valor: `${num(100 * (1 - 0.05 ** (1 / n)))} %`, dice: `Es el porcentaje más alto que todavía es creíble, con 95 % de confianza. Para descartar que sea ${num(m)} % o más hay que revisar ${cant(Math.ceil(Math.log(0.05) / Math.log(1 - m / 100)))} sin encontrar ninguno.` };
   } },
+  "crece-porcentaje": { campos: [["v", "Valor inicial", "100000"], ["r", "Crece por periodo, en porcentaje", "5"], ["t", "Periodos", "14"]], hace: ({ v, r, t }) => {
+    if (!(v > 0 && r > -100 && r !== 0 && t >= 0)) return "El valor inicial es mayor que cero. El crecimiento no puede ser cero ni bajar 100 % o más.";
+    const f = 1 + r / 100, d = Math.log(r > 0 ? 2 : 0.5) / Math.log(f);
+    if (v * f ** t > 1e15) return "El valor final es demasiado grande. Prueba con menos periodos o un crecimiento menor.";
+    return { valor: num(v * f ** t), dice: `Es el valor al final. En total cambia ${num(100 * (f ** t - 1))} %. ${r > 0 ? "Se duplica" : "Se reduce a la mitad"} cada ${num(d)} periodos, sin importar de dónde parta.` };
+  } },
+  "tres-medias": { campos: [["a", "Primer número", "40"], ["b", "Segundo número", "60"]], hace: ({ a, b }) => {
+    if (!(a > 0 && b > 0)) return "Los dos números son mayores que cero. Para un crecimiento de -40 % se escribe 0.6.";
+    return { valor: num((2 * a * b) / (a + b)), dice: `Es la media armónica, para dos velocidades con el mismo recorrido. La geométrica es ${num(Math.sqrt(a * b))}, para lo que se multiplica. La aritmética es ${num((a + b) / 2)}, para lo que se suma.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico|coordenadas|interpolar|varianza-desigual|error-en-x|correlacion-parcial|heckman|arbol-grupos|mahalanobis|discriminante|chebyshev|normal-dos|maximos-anuales)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico|coordenadas|interpolar|varianza-desigual|error-en-x|correlacion-parcial|heckman|arbol-grupos|mahalanobis|discriminante|chebyshev|normal-dos|maximos-anuales|crece-porcentaje)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),
