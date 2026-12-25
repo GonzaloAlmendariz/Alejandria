@@ -116,6 +116,7 @@ La primera.
 - **Varios factores pequeños** pueden sumar la fuerza de uno grande.
 - **Se calcula también para el extremo del intervalo** más cercano a "sin efecto". Si el intervalo ya incluye el 1, ese valor E es 1: no hace falta ningún factor.
 - **No cubre otros errores,** como medir mal el resultado o perder gente.
+- **El cálculo es un indicio entre otros.** Los demás que conviene mirar están en [[senales-causa]].
 
 ## En R
 ```r

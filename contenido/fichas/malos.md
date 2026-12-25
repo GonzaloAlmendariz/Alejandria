@@ -213,6 +213,7 @@ Sea $z$ previa, consecuencia de $u_1$ y $u_2$. $u_1$ también mueve a $x$, y $u_
 - **Restar para "medir la vía" es frágil.** $\hat\beta$ con $m$ incluida solo es el efecto directo si nada más relaciona $m$ con $y$. Los supuestos completos están en [[mediacion|mediación]].
 - **Ni el valor p ni el $R^2$ detectan un mal control.** Suele mejorar los dos.
 - **Elegir entre muchas variables permitidas** se puede dejar a un algoritmo: ve [[aprendizaje-controles|controles con aprendizaje automático]].
+- **También pasa sin regresión,** cuando solo se estudia a pacientes o usuarios: [[controles-hospital]].
 
 ## En R
 ```r

@@ -111,6 +111,7 @@ La primera.
 - **Un efecto chico puede valer mucho** si el programa es barato o llega a millones. Un efecto grande puede no convenir si cuesta demasiado: ve [[costo-efectividad|costo-efectividad]].
 - **Las comparaciones con otros estudios** solo sirven si midieron algo parecido. Las pruebas hechas por los propios autores dan efectos mucho mayores que las pruebas generales.
 - **Palabras como "probable"** necesitan su número al lado: [[palabras-probabilidad]].
+- **Para saber cuántos casos evitaría un programa en toda la población** hace falta también cuánta gente está expuesta: [[fraccion-atribuible]].
 
 ## En R
 ```r

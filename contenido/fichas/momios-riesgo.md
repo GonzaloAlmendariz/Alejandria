@@ -188,6 +188,7 @@ Por (a), $\mathrm{RM}=\mathrm{RP}\cdot(1-p_0)/(1-p_1)$. Si las dos probabilidade
 - **La fórmula de la parte (b) es para dos grupos sin más variables.** Con un modelo con controles, se calculan las probabilidades de cada persona y se promedian: [[efecto-promedio]].
 - **"Tres veces más" y "tres veces" confunden.** Se escribe "se multiplica por 3", o mejor, las dos probabilidades.
 - **Ninguna razón dice cuánta gente es.** El doble de 0.1 % sigue siendo muy poco.
+- **Si se eligieron casos y controles,** la razón de probabilidades no se puede calcular y la de momios sí: [[casos-controles]].
 
 ## En R
 ```r

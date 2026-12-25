@@ -812,6 +812,19 @@ caso-factores|97|B|Caso resuelto: qué mejorar primero|colinealidad,coeficiente-
 caso-escala|97|B|Caso resuelto: puntaje de confianza|fiabilidad,analisis-items|indice-escala
 caso-abandono|97|B|Caso resuelto: clientes que se van|si-no,calibrar-modelo|a-quien-sirve
 caso-mensual|97|B|Caso resuelto: reclamos por trimestre|descomposicion-serie,contrafactual|series-interrumpidas
+tasa-ataque|200|B|Tasa de ataque en un brote|dos-proporciones|condicional
+curva-brote|200|B|Curva epidémica|tasa-ataque|exceso-muertes
+casos-controles|200|C|Casos y controles|momios-riesgo,sesgo-seleccion|dos-proporciones
+pares-casos|200|B|Casos y controles en pares|casos-controles|mcnemar
+controles-hospital|200|B|Sesgo de admisión|casos-controles,condicional|malos
+error-exposicion|200|B|Errores al recordar la exposición|casos-controles,clasificacion|recuerdo
+mantel-haenszel|200|C|Razón común entre estratos|momios-riesgo,promedio-grupo|ajuste-edad
+fraccion-atribuible|200|C|Fracción atribuible|dos-proporciones,promedio-grupo|presentar-efecto
+senales-causa|200|B|Indicios de una causa|causas,omitida|no-medido
+letalidad|200|B|Letalidad|incidencia,crecimiento|exceso-muertes
+reproduccion|200|C|Número de reproducción|esperanza,crecimiento|independencia
+efectividad-vacuna|200|B|Efectividad de una vacuna|dos-proporciones,condicional|fraccion-atribuible
+notificacion|200|B|Casos registrados y casos reales|condicional|captura,victimizacion
 caso-brecha|97|B|Caso resuelto: brecha de sueldos|kitagawa,promedio-grupo|oaxaca
 errores-r|96|B|Mensajes de error en R|leer-codigo|analisis-reproducible
 demostrar|95|C|Maneras de demostrar|si-entonces,sumatorias|jensen

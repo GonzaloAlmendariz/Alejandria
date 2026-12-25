@@ -89,6 +89,7 @@ La prevalencia sirve para saber cuánta atención hace falta. Para saber si se e
 - **Una persona-año no siempre vale igual.** Seguir a 100 personas un año o a 10 durante diez da 100 en los dos casos, y el riesgo puede crecer con los años.
 - **Una encuesta ve más los casos largos.** Quienes consiguieron trabajo en una semana casi no aparecen. Por eso la espera promedio de los que buscan hoy no es la espera promedio de todos.
 - **El denominador es gente en riesgo.** En una tasa de deserción no van los que ya terminaron.
+- **Un aumento de casos registrados puede ser de búsqueda,** no de enfermedad: [[notificacion]].
 
 ## En R
 ```r
