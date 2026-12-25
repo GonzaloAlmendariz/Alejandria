@@ -2340,6 +2340,66 @@
     ]
   },
   {
+    "id": "cita-aeropuerto",
+    "caps": [
+      102
+    ],
+    "caso": "Un hotel quiere decir a sus huéspedes con cuánto tiempo salir al aeropuerto [para no perder el vuelo]. Tiene los minutos de 200 viajes.",
+    "metodo": "Tiempo de viaje confiable",
+    "ficha": "tiempo-confiable",
+    "porque": "Se informa el percentil 95: solo uno de cada veinte viajes toma más.",
+    "otros": [
+      {
+        "metodo": "El promedio",
+        "dice": "Cerca de la mitad de los viajes toma más."
+      },
+      {
+        "metodo": "El viaje más largo",
+        "dice": "Lo decide un solo día raro."
+      }
+    ]
+  },
+  {
+    "id": "puente-encuesta",
+    "caps": [
+      102
+    ],
+    "caso": "Una encuesta a hogares dice que 80 mil viajes cruzan un río. Quieren saber [si la encuesta se quedó corta].",
+    "metodo": "Comprobación con un conteo en los puentes",
+    "ficha": "origen-destino",
+    "porque": "Se cuentan los cruces y se dividen entre los de la encuesta.",
+    "otros": [
+      {
+        "metodo": "Aumentar la muestra",
+        "dice": "Baja el azar, y los viajes olvidados siguen faltando."
+      },
+      {
+        "metodo": "Preguntar por un día normal",
+        "dice": "La gente olvida todavía más."
+      }
+    ]
+  },
+  {
+    "id": "moto-auto",
+    "caps": [
+      102
+    ],
+    "caso": "En una región mueren al año 120 personas en auto y 90 en moto. Se pregunta [en qué es más peligroso ir].",
+    "metodo": "Muertes por kilómetro recorrido",
+    "ficha": "muertes-transito",
+    "porque": "Se divide entre los kilómetros de cada medio. La moto recorre muchos menos.",
+    "otros": [
+      {
+        "metodo": "Comparar las muertes",
+        "dice": "No cuenta cuánto se usa cada uno."
+      },
+      {
+        "metodo": "Muertes por habitante",
+        "dice": "La gente es la misma para los dos medios."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38

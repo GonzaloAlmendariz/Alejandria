@@ -532,6 +532,14 @@ evaluacion-escolar|101|B|Evaluación nacional de aprendizajes|normal|valores-pla
 barometro-americas|101|B|Barómetro de las Américas|deff|ficha-tecnica,invarianza
 registro-municipal|101|B|Registro de municipalidades|persona-hogar|verificar-registros,encuesta-empresas
 poblacion-distrito|101|B|Población proyectada de un distrito|crecimiento|distritos-chicos,cobertura-registro
+velocidad-media|102|C|Velocidad media de los autos|promedio-grupo,varianzas,sumatorias|inspeccion
+trafico-diario|102|B|Tráfico diario de una carretera|promedio-grupo|conteo-peatones
+conteo-peatones|102|B|Conteo de peatones|sistematico|conteo-asistentes
+pasajeros-km|102|B|Pasajeros de un bus por tramo|razon|no-responde
+origen-destino|102|B|Viajes entre zonas|viajes-dia,factor-expansion|pasajeros-km
+rating-share|102|B|Rating y share|independencia|presion-publicitaria,rondas
+tiempo-confiable|102|B|Tiempo de viaje confiable|cuantiles|colas
+muertes-transito|102|B|Muertes en las pistas|incidencia|regresion-media,distritos-chicos
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
