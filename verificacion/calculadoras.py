@@ -643,6 +643,46 @@ def _(c, t, k, u):
     return [todo, todo - mezcla, mezcla]
 
 
+@caso("media-bayes", m=120, s=10, y=150, e=20, k=110)
+@caso("media-bayes", m=0, s=3, y=5, e=3, k=1)
+def _(m, s, y, e, k):
+    # Producto de las dos curvas en una rejilla.
+    de, a, N_ = min(m, y) - 8 * max(s, e), max(m, y) + 8 * max(s, e), 40000
+    paso = (a - de) / N_
+    xs = [de + (i + .5) * paso for i in range(N_)]
+    d = [math.exp(-((x - m) / s) ** 2 / 2 - ((x - y) / e) ** 2 / 2) for x in xs]
+    T = sum(d)
+    c = sum(x * v for x, v in zip(xs, d)) / T
+    r = math.sqrt(sum((x - c) ** 2 * v for x, v in zip(xs, d)) / T)
+    return [c, r, c - Z * r, c + Z * r, 100 * (y - c) / (y - m), sum(v for x, v in zip(xs, d) if x > k) / T]
+
+
+@caso("comparar-bayes", a=40, n=200, b=56, m=200)
+@caso("comparar-bayes", a=9, n=30, b=6, m=40)
+def _(a, n, b, m):
+    # Integral en una rejilla: densidad de B por la parte acumulada de A.
+    M = 20000
+    fa, fb = ([((i + .5) / M) for i in range(M)] for _ in range(2))
+    ln = lambda p, k, t: k * math.log(p) + (t - k) * math.log(1 - p)
+    ca, cb = max(ln(p, a, n) for p in fa), max(ln(p, b, m) for p in fb)
+    fa, fb = [math.exp(ln(p, a, n) - ca) for p in fa], [math.exp(ln(p, b, m) - cb) for p in fb]
+    acum = gana = 0
+    for u, v in zip(fa, fb):
+        gana += v * (acum + u / 2)
+        acum += u
+    return [gana / (sum(fa) * sum(fb)), 100 * a / n, 100 * b / m]
+
+
+@caso("factor-bayes", k=60, n=100, q=0.5)
+@caso("factor-bayes", k=65, n=100, q=0.2)
+def _(k, n, q):
+    # La alternativa se integra en una rejilla en lugar de usar 1/(n+1).
+    c, M = math.comb(n, k), 20000
+    h1 = sum(c * ((i + .5) / M) ** k * (1 - (i + .5) / M) ** (n - k) for i in range(M)) / M
+    h0 = c / 2 ** n
+    return [max(h0 / h1, h1 / h0), q, q * h1 / (q * h1 + (1 - q) * h0)]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

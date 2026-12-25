@@ -433,10 +433,28 @@ export const CUENTAS: Record<string, Cuenta> = {
     const a = c.reduce((s, v, i) => s + ((v + k[i]) / 200) * (t[i] - u[i]), 0), b = c.reduce((s, v, i) => s + ((t[i] + u[i]) / 2) * ((v - k[i]) / 100), 0);
     return { valor: num(a + b), dice: `Es la diferencia entre los dos lugares. ${num(a)} por tasas distintas dentro de los grupos y ${num(b)} por tener otra mezcla de gente.` };
   } },
+  "media-bayes": { campos: [["m", "Lo que sabías", "120"], ["s", "Su error", "10"], ["y", "Lo que mediste", "150"], ["e", "Su error estándar", "20"], ["k", "Valor de interés", "110"]], opcionales: ["k"], hace: ({ m, s, y, e, k }) => {
+    if (!(s > 0 && e > 0)) return "Los dos errores deben ser mayores que cero.";
+    const a = 1 / s ** 2, b = 1 / e ** 2, c = (m * a + y * b) / (a + b), d = 1 / Math.sqrt(a + b), lejos = Math.abs(m - y) / Math.hypot(s, e);
+    return { valor: num(c), dice: `Su error es ${num(d)} y el intervalo creíble al 95 % va de ${num(c - Z * d)} a ${num(c + Z * d)}. Lo que sabías pesa ${num((100 * a) / (a + b))} %.${Number.isFinite(k) ? ` La probabilidad de que pase de ${cant(k)} es ${num(Phi((c - k) / d))}.` : ""}${lejos > 2 ? " Las dos fuentes están muy lejos una de otra. Conviene saber por qué antes de mezclarlas." : ""}` };
+  } },
+  "comparar-bayes": { campos: [["a", "Casos con la opción A", "40"], ["n", "Personas con la opción A", "200"], ["b", "Casos con la opción B", "56"], ["m", "Personas con la opción B", "200"]], hace: ({ a, n, b, m }) => {
+    if ([a, n, b, m].some((v) => !Number.isInteger(v) || v < 0) || !(n > 0 && m > 0) || a > n || b > m) return "Son cantidades enteras, y los casos no pueden pasar de las personas.";
+    const lb = (x: number, y: number) => lnGamma(x) + lnGamma(y) - lnGamma(x + y), A = a + 1, B = n - a + 1, C = b + 1, D = m - b + 1;
+    let p = 0;
+    for (let i = 0; i < C; i++) p += Math.exp(lb(A + i, B + D) - Math.log(D + i) - lb(1 + i, D) - lb(A, B));
+    return { valor: num(Math.min(1, p)), dice: `Es la probabilidad de que B sea mejor, con previas planas. En los datos, A tiene ${num((100 * a) / n)} % y B, ${num((100 * b) / m)} %.` };
+  } },
+  "factor-bayes": { campos: [["k", "Casos a favor", "60"], ["n", "Casos en total", "100"], ["q", "Lo que creías: probabilidad de que haya diferencia", "0.5"]], hace: ({ k, n, q }) => {
+    if (!Number.isInteger(k) || !Number.isInteger(n) || k < 0 || !(n > 0) || k > n) return "Son cantidades enteras, y los casos a favor no pueden pasar del total.";
+    if (!(q > 0 && q < 1)) return "La probabilidad de antes va entre 0 y 1, sin llegar a ninguno de los dos.";
+    const l = lnGamma(n + 1) - lnGamma(k + 1) - lnGamma(n - k + 1) - n * Math.LN2 + Math.log(n + 1), d = l > 0, f = Math.exp(Math.abs(l)), p = 1 / (1 + ((1 - q) / q) * Math.exp(l));
+    return { valor: f >= 1e6 ? "más de un millón" : num(f), dice: `a favor de que ${d ? "da igual (50 %)" : "hay una diferencia"}, con previa plana para la alternativa. ${f < 3 ? "Está cerca de 1: los datos casi no distinguen. " : ""}La probabilidad de que haya diferencia pasa de ${num(q)} a ${num(p)}.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),

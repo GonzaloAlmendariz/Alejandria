@@ -295,3 +295,12 @@ dependencia|38|B|Razón de dependencia|empleo|crecimiento
 kitagawa|38|C|Descomposición de una diferencia|ajuste-edad,sumatorias|
 oaxaca|38|B|Descomposición de una brecha con regresión|kitagawa,recta|omitida
 edad-cohorte|38|B|Edad, periodo y generación|recta,colinealidad|
+elegir-previa|39|B|Elección de una previa|conjugados|
+media-bayes|39|C|Estimación bayesiana de un promedio|conjugados,normal|combinar,elegir-previa
+regresion-bayes|39|B|Regresión con previas|media-bayes,recta|contraccion
+comparar-bayes|39|B|Probabilidad de ser mejor|conjugados,dos-proporciones|
+predecir-bayes|39|B|Predicción con una distribución|conjugados,prediccion|
+factor-bayes|39|B|Factor de Bayes|condicional,valor-p|equivalencia
+cadenas|39|C|Cadenas de Markov para estimar|condicional,verosimilitud|autocorrelacion
+comprobar-modelo|39|B|Comprobación con datos simulados|binomial-negativa|diagnostico
+informe-bayes|39|B|Informe de un análisis bayesiano|elegir-previa,conjugados|comparar-bayes
