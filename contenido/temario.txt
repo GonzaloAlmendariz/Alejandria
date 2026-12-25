@@ -556,6 +556,14 @@ actividad-fisica|104|B|Actividad física|uso-tiempo|centro
 consumo-alcohol|104|B|Consumo de alcohol|consumo-ventas|sensible
 salud-eq5d|104|B|Calidad de vida en salud|promedio-grupo|avad
 aviso-riesgo|104|B|Respuestas que piden ayuda|datos-personales|entrevista-menores,violencia-encuesta
+usuarios-prueba|105|C|Número de usuarios en una prueba|independencia,esperanza|jensen,observacion
+exito-tarea|105|B|Tareas completadas|wilson|usuarios-prueba
+tiempo-tarea|105|B|Tiempo en una tarea|log,centro|volver-logaritmo,tres-medias
+escala-sus|105|B|Escala de usabilidad SUS|likert|exito-tarea
+prueba-arbol|105|B|Prueba de un menú|tarjetas-grupos|exito-tarea
+embudo-pasos|105|B|Embudo de un trámite en línea|condicional|cuello-botella,camino-usuario
+encuesta-emergente|105|B|Encuesta dentro de una página|puntos,promedio-grupo|embudo-pasos
+satisfaccion-caja|105|B|Porcentaje de satisfechos|likert|nps
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -965,3 +973,13 @@ descuento-volumen|301|B|Ventas que pagan un descuento|punto-equilibrio|elasticid
 locales-comparables|301|B|Ventas en los mismos locales|cambio-composicion|deflactar
 pedido-optimo|301|B|Tamaño de un pedido|minimo|cuanto-pedir
 cuanto-pedir|301|B|Cantidad para una sola temporada|normal,esperanza|pedido-optimo
+brecha-oferta|302|B|Brecha entre oferta y demanda|con-sin|cuello-botella
+presupuesto-limitado|302|B|Proyectos cuando el dinero no alcanza|costo-beneficio|pesos-ingreso
+momento-inicio|302|B|Momento de empezar una obra|valor-presente|presupuesto-limitado
+tir-engano|302|B|Trampas de la tasa interna|valor-presente|presupuesto-limitado
+valor-ganado|302|B|Costo final de una obra en marcha|costo-encargo|casos-parecidos
+costo-escala|302|B|Costo según el tamaño|brecha-oferta|costo-anual
+cobertura-lugares|302|B|Lugares para un servicio|cobertura|brecha-oferta
+comparador-publico|302|B|Obra pública o concesión|valor-presente,valor-esperado|casos-parecidos
+cobertura-costos|302|B|Dinero para operar y mantener|costo-anual|brecha-oferta
+largo-plazo|302|B|Tasa para plazos largos|valor-presente|precio-carbono

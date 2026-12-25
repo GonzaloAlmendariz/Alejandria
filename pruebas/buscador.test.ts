@@ -80,7 +80,7 @@ it("la guía sale con una tarea y no con el nombre de una ficha", () => {
   const guia = creaBuscaGuia(guias), arriba = (q: string) => { const g = guia(q)?.id; return g && !completo(q).comienza ? g : undefined; };
   expect(arriba("cuantos alumnos entrevisto por aula")).toBe("alumnos-aula"); expect(arriba("que metodo de evaluacion uso")).toBe("funciono");
   for (const f of resumidas) for (let i = 2; i <= f.titulo.length; i += 1) expect(arriba(f.titulo.slice(0, i)), f.titulo.slice(0, i)).toBeUndefined();
-});
+}, 20000); // Busca el comienzo de todos los títulos: tarda más con cada ficha nueva.
 
 const calcula = creaCalcula(resumidas, CUENTAS);
 it.each([
