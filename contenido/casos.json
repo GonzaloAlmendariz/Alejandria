@@ -1800,6 +1800,66 @@
     ]
   },
   {
+    "id": "rendicion-de-gastos",
+    "caps": [
+      83
+    ],
+    "caso": "Un proyecto rinde [3000 pagos y veinte de ellos suman la mitad del dinero]. Hay tiempo para revisar 80.",
+    "metodo": "Sorteo de pagos por monto",
+    "ficha": "unidad-monetaria",
+    "porque": "Los grandes salen casi seguro, y el error se lleva al total del dinero.",
+    "otros": [
+      {
+        "metodo": "Ochenta pagos con la misma probabilidad",
+        "dice": "Casi todos serían chicos y la mitad del dinero quedaría sin revisar."
+      },
+      {
+        "metodo": "Los 80 más grandes",
+        "dice": "No se sabe nada de los demás."
+      }
+    ]
+  },
+  {
+    "id": "inspeccion-de-talleres",
+    "caps": [
+      83
+    ],
+    "caso": "Un ministerio visitó una vez 300 talleres y en el 20 % vio menores trabajando. [Sospecha que en otros los escondieron].",
+    "metodo": "Volver a una parte de los talleres",
+    "ficha": "deteccion-visitas",
+    "porque": "Con visitas repetidas se sabe qué tan seguido se los ve donde sí hay, y se corrige.",
+    "otros": [
+      {
+        "metodo": "Visitar 300 talleres más, una vez",
+        "dice": "Repite el mismo problema con más talleres."
+      },
+      {
+        "metodo": "Preguntar al dueño",
+        "dice": "Es quien los esconde."
+      }
+    ]
+  },
+  {
+    "id": "feria-sin-entradas",
+    "caps": [
+      83
+    ],
+    "caso": "Una feria gratuita duró diez horas. [A las tres se contaron 2400 personas]. Se quiere saber cuántas fueron.",
+    "metodo": "Conteo y encuesta a la salida",
+    "ficha": "conteo-asistentes",
+    "porque": "La encuesta dice qué parte estaba a las tres, y con eso se pasa de los presentes al total.",
+    "otros": [
+      {
+        "metodo": "Multiplicar por diez horas",
+        "dice": "Cuenta varias veces a quien se quedó más de una hora."
+      },
+      {
+        "metodo": "Informar 2400",
+        "dice": "Son los que había en un momento."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38

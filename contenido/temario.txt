@@ -458,6 +458,15 @@ deslizador|82|B|Barra para contestar|escalas|modo
 rangos-respuesta|82|B|Rangos de una pregunta de frecuencia|respuesta-pasos|recuerdo
 ingreso-tramos|82|B|Ingreso por tramos|rangos-respuesta|faltantes,ricos-encuesta
 pregunta-control|82|B|Pregunta de control|condicional|respuestas-apuradas
+unidad-monetaria|83|C|Sorteo de pagos por monto|horvitz,inclusion,independencia|verificar-registros
+semana-construida|83|B|Muestra de noticias|estratos|kappa
+conteo-asistentes|83|B|Asistentes a un evento|puntos|razon
+presencia-visitas|83|B|Ausencia del personal|observacion|supervision
+momentos-azar|83|B|Avisos en momentos sorteados|deff|uso-tiempo
+conteo-recorrido|83|B|Conteo desde un recorrido|captura|muestra-adaptativa
+deteccion-visitas|83|B|Presencia difícil de ver|condicional|visitas-contacto
+pruebas-grupo|83|B|Pruebas en grupo|independencia|prevalencia-tamizaje
+superficie-puntos|83|B|Superficie con puntos|error-estandar|medir-parcela,satelite
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
