@@ -572,6 +572,15 @@ encuesta-migrantes|106|B|Encuestas a migrantes|busqueda-grupo|puntos,emigracion-
 encuesta-carceles|106|B|Encuestas en cárceles|tasas,limites-respuesta|politica-carcel
 encuesta-directivos|106|B|Encuestas a directivos|fpc,tasas|encuesta-empresas,informantes-clave
 encuesta-profesionales|106|B|Encuestas a médicos y otros profesionales|no-responde,peso|incentivos
+plan-aceptacion|107|C|Plan de aceptación de un lote|binomial|lotes,hipergeometrica
+riesgos-plan|107|B|Riesgos de quien vende y de quien compra|plan-aceptacion,poder|
+muestra-porcentaje|107|B|Muestra del 10 %|independencia|cuanta-gente,fpc
+doble-muestra|107|B|Plan con segunda muestra|plan-aceptacion|dos-fases
+muestra-secuencial|107|B|Revisión de uno en uno|riesgos-plan|mirar-antes
+contenido-neto|107|B|Peso neto de un producto|t-no-z,fpc|plan-aceptacion
+muestra-deteccion|107|B|Muestra para detectar una plaga|log,independencia|ningun-caso
+exactitud-inventario|107|B|Exactitud de un inventario|cuanta-gente|verificar-registros
+valor-inventario|107|B|Valor de un inventario|estimador-regresion,estratos|unidad-monetaria
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
