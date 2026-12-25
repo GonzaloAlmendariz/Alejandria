@@ -91,7 +91,7 @@ Hace falta que el riesgo sea el mismo en todo momento. En las otras dos, el tiem
 :::
 
 ## Cuándo no vale
-- **Si el riesgo cambia con el tiempo.** Dejar un programa es más probable en las primeras semanas. Se usan curvas de supervivencia, que no suponen una forma.
+- **Si el riesgo cambia con el tiempo.** Dejar un programa es más probable en las primeras semanas. Se usan [[supervivencia|curvas de supervivencia]], que no suponen una forma.
 - **Si algunos casos todavía no terminan** al cerrar el estudio, promediar solo los que terminaron da una espera demasiado corta.
 - **Si la tasa sube y baja en el día,** como en una central con hora punta, se analiza cada tramo aparte.
 

@@ -232,6 +232,7 @@ $b_{\text{corta}}=\hat\beta+\hat\gamma_1\hat\delta_1+\hat\gamma_2\hat\delta_2$. 
 ## Cuándo no vale
 - **La igualdad vale con las mismas personas** en las dos regresiones. Si agregar $z$ te hace perder casos, cambian dos cosas a la vez.
 - **Larga no quiere decir causal.** Solo descuenta $z$. Puede faltar otra.
+- **Si $z$ se parece mucho a $x$,** agregarla quita el sesgo y vuelve impreciso el coeficiente: [[colinealidad]].
 - **No todo lo que se puede agregar conviene.** Mira [[malos|los malos controles]].
 
 ## En R

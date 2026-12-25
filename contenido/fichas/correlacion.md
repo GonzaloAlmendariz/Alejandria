@@ -221,6 +221,7 @@ Se usa al comparar dos mediciones: el promedio y la diferencia dan información 
 ## Cuándo no vale
 - **Mira siempre la nube de puntos.** Una curva, dos grupos separados o un solo punto lejano pueden dar cualquier correlación.
 - **No hay una escala de "alta" y "baja" que valga para todo.** Entre dos preguntas de actitud, 0.3 es común. Entre dos mediciones de lo mismo, 0.7 es poco.
+- **Un grupo elegido por su valor extremo** suele salir menos extremo la segunda vez: [[regresion-media|regresión a la media]].
 - **La medición imprecisa la reduce.** Si las dos variables se miden con error, la correlación observada es menor que la real: [[fiabilidad|fiabilidad]].
 - **En una muestra por conglomerados,** el intervalo de Fisher sale demasiado angosto.
 

@@ -252,6 +252,7 @@ Los dos errores se compensaban y corregiste uno. Es raro, y por eso conviene com
 ## Cuándo no vale
 - **La fórmula es para muestras grandes.** Con pocas respuestas el promedio también cambia por azar.
 - **Ninguna tasa de respuesta garantiza que no haya sesgo.** Una de 80 % solo limita cuánto puede ser.
+- **Si la persona respondió y dejó preguntas en blanco,** el problema es otro: [[faltantes|datos faltantes]].
 - **Un supuesto que no se puede comprobar.** "Dentro de la celda da igual quién contesta" se defiende con argumentos, no con una prueba.
 
 ## En R

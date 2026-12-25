@@ -358,5 +358,285 @@
         "dice": "Trata igual a un estudio grande y a uno chico, y confunde no significativo con sin efecto."
       }
     ]
+  },
+  {
+    "id": "nota-antes-despues",
+    "caps": [
+      27
+    ],
+    "caso": "Los [mismos 60 docentes] dan una prueba antes y después de un curso. Se quiere saber cuánto cambió el puntaje.",
+    "metodo": "Diferencias dentro de cada persona",
+    "ficha": "pareadas",
+    "porque": "Cada docente se compara consigo mismo. Lo que distingue a un docente de otro se cancela en la resta.",
+    "otros": [
+      {
+        "metodo": "t de dos grupos",
+        "dice": "Trata a los 120 puntajes como si fueran de personas distintas y el error suele salir más grande."
+      },
+      {
+        "metodo": "Mann-Whitney",
+        "dice": "También supone dos grupos separados."
+      }
+    ]
+  },
+  {
+    "id": "fraudes-raros",
+    "caps": [
+      27
+    ],
+    "caso": "En una región hubo [2 casos entre 40] y en otra, 9 entre 45. Se pregunta si la diferencia puede ser azar.",
+    "metodo": "Prueba exacta de Fisher",
+    "ficha": "fisher",
+    "porque": "Se esperan pocos casos en una casilla. La cuenta exacta no necesita la aproximación de campana.",
+    "otros": [
+      {
+        "metodo": "z de dos proporciones",
+        "dice": "Usa una aproximación que falla con tan pocos casos."
+      },
+      {
+        "metodo": "Análisis de varianza",
+        "dice": "Compara promedios de varios grupos. Aquí son dos partes."
+      }
+    ]
+  },
+  {
+    "id": "tres-metodos",
+    "caps": [
+      27
+    ],
+    "caso": "Se compara el puntaje promedio de alumnos de [cuatro métodos de enseñanza], sorteados entre ellos.",
+    "metodo": "Análisis de varianza",
+    "ficha": "anova",
+    "porque": "Hace una sola pregunta sobre los cuatro promedios. Seis comparaciones de a dos subirían las falsas alarmas.",
+    "otros": [
+      {
+        "metodo": "t de dos grupos",
+        "dice": "Habría que hacer seis pruebas, y cada una puede dar una falsa alarma."
+      },
+      {
+        "metodo": "Ji cuadrado",
+        "dice": "Sirve para conteos por categoría, no para promedios."
+      }
+    ]
+  },
+  {
+    "id": "version-barata",
+    "caps": [
+      27
+    ],
+    "caso": "Una encuesta por teléfono cuesta la mitad que en persona. Se quiere mostrar que [dan casi lo mismo], con una diferencia menor a 3 puntos.",
+    "metodo": "Prueba de equivalencia",
+    "ficha": "equivalencia",
+    "porque": "Se quiere probar parecido. Hay que rechazar que la diferencia pase de 3 puntos, hacia cualquier lado.",
+    "otros": [
+      {
+        "metodo": "t de dos grupos",
+        "dice": "Si no sale significativa, puede ser por falta de casos. Eso no prueba que sean iguales."
+      },
+      {
+        "metodo": "Tamaño del efecto",
+        "dice": "Dice cuánto se diferencian en la muestra, sin su margen."
+      }
+    ]
+  },
+  {
+    "id": "nota-de-un-alumno",
+    "caps": [
+      28
+    ],
+    "caso": "Una regresión estima la nota con las horas de estudio. Una madre pregunta [entre qué notas estará su hija].",
+    "metodo": "Intervalo de predicción",
+    "ficha": "prediccion",
+    "porque": "Es una sola persona. Al margen de la recta se le suma lo que varían las personas entre sí.",
+    "otros": [
+      {
+        "metodo": "Intervalo de confianza",
+        "dice": "Es para el promedio de todas las alumnas con esas horas. Sale demasiado angosto."
+      },
+      {
+        "metodo": "Validación cruzada",
+        "dice": "Dice cuánto se equivoca el modelo en general, no da un rango para ella."
+      }
+    ]
+  },
+  {
+    "id": "ochenta-variables",
+    "caps": [
+      28
+    ],
+    "caso": "Se quiere predecir quién dejará la escuela, con [80 variables y 300 alumnos].",
+    "metodo": "Lasso",
+    "ficha": "contraccion",
+    "porque": "Hay muchas variables para tan pocos casos. Lasso achica los coeficientes y deja fuera a la mayoría.",
+    "otros": [
+      {
+        "metodo": "Regresión con todas",
+        "dice": "Seguiría el azar de esos 300 alumnos y fallaría con otros."
+      },
+      {
+        "metodo": "Regresión por pasos",
+        "dice": "Elige mirando el resultado, y sus valores p ya no valen."
+      }
+    ]
+  },
+  {
+    "id": "controles-parecidos",
+    "caps": [
+      28
+    ],
+    "caso": "Al incluir ingreso y gasto, los dos coeficientes salen con errores enormes. [Su correlación es 0.95].",
+    "metodo": "Factor de inflación de la varianza",
+    "ficha": "colinealidad",
+    "porque": "Dice cuánto crece el error de cada coeficiente por parecerse al otro.",
+    "otros": [
+      {
+        "metodo": "Prueba de normalidad",
+        "dice": "No tiene relación con el problema. El error crece porque las variables se parecen."
+      },
+      {
+        "metodo": "Distancia de Cook",
+        "dice": "Busca casos que mueven la recta, no variables repetidas."
+      }
+    ]
+  },
+  {
+    "id": "denuncias-por-distrito",
+    "caps": [
+      29
+    ],
+    "caso": "Se compara el [número de denuncias] de distritos con y sin comisaría. Los distritos tienen distinta población.",
+    "metodo": "Regresión de Poisson",
+    "ficha": "regresion-conteos",
+    "porque": "Es un conteo, y la población entra como exposición. Se comparan tasas.",
+    "otros": [
+      {
+        "metodo": "Regresión lineal del total",
+        "dice": "Compararía sobre todo el tamaño de los distritos."
+      },
+      {
+        "metodo": "Regresión logística",
+        "dice": "Sirve para un sí o un no por persona. Aquí hay un total por distrito."
+      }
+    ]
+  },
+  {
+    "id": "meses-en-el-empleo",
+    "caps": [
+      29
+    ],
+    "caso": "Se quiere saber cuánto duran los jóvenes en su primer empleo. [Al cerrar el estudio, muchos siguen en él].",
+    "metodo": "Kaplan-Meier",
+    "ficha": "supervivencia",
+    "porque": "Usa también a los que siguen: se sabe que duraron al menos hasta hoy.",
+    "otros": [
+      {
+        "metodo": "Promedio de los que salieron",
+        "dice": "Deja fuera a los que duran más y da un tiempo demasiado corto."
+      },
+      {
+        "metodo": "Proporción que salió",
+        "dice": "No distingue a quien entró hace un mes de quien entró hace un año."
+      }
+    ]
+  },
+  {
+    "id": "ingreso-en-blanco",
+    "caps": [
+      29
+    ],
+    "caso": "El 25 % [no declaró su ingreso], más en zona urbana. El ingreso es un control de la regresión.",
+    "metodo": "Imputación múltiple",
+    "ficha": "imputacion-multiple",
+    "porque": "Se conoce lo que explica quién falta. Se llena varias veces y el error incluye lo que no se sabe.",
+    "otros": [
+      {
+        "metodo": "Borrar las filas incompletas",
+        "dice": "Pierde la cuarta parte de la muestra y deja menos hogares urbanos."
+      },
+      {
+        "metodo": "Llenar con el promedio",
+        "dice": "Mantiene el sesgo y hace creer que hay más precisión."
+      }
+    ]
+  },
+  {
+    "id": "transporte",
+    "caps": [
+      29
+    ],
+    "caso": "Se quiere explicar si una persona va al trabajo [en bus, en auto o a pie].",
+    "metodo": "Regresión multinomial",
+    "ficha": "multinomial",
+    "porque": "Son tres opciones sin orden. El modelo da la probabilidad de cada una.",
+    "otros": [
+      {
+        "metodo": "Regresión logística",
+        "dice": "Solo admite dos opciones."
+      },
+      {
+        "metodo": "Regresión lineal",
+        "dice": "Numerarlas 1, 2 y 3 inventa un orden y una distancia entre ellas."
+      }
+    ]
+  },
+  {
+    "id": "dos-cuadernillos",
+    "caps": [
+      30
+    ],
+    "caso": "La mitad de los alumnos respondió una prueba y la otra mitad, otra. [Comparten 10 preguntas]. Se quieren puntajes comparables.",
+    "metodo": "Teoría de respuesta al ítem",
+    "ficha": "respuesta-item",
+    "porque": "Las preguntas en común ponen las dos pruebas en la misma escala.",
+    "otros": [
+      {
+        "metodo": "Porcentaje de aciertos",
+        "dice": "Un 60 % en la prueba fácil no vale lo mismo que en la difícil."
+      },
+      {
+        "metodo": "Puntaje estandarizado por prueba",
+        "dice": "Supone que los dos grupos de alumnos son iguales."
+      }
+    ]
+  },
+  {
+    "id": "doce-preguntas",
+    "caps": [
+      30
+    ],
+    "caso": "Una encuesta tiene doce preguntas de confianza. Se quiere saber [cuántas cosas distintas miden].",
+    "metodo": "Análisis factorial",
+    "ficha": "factorial",
+    "porque": "Agrupa las preguntas por lo que comparten y muestra cuánto depende cada una de cada factor.",
+    "otros": [
+      {
+        "metodo": "K medias",
+        "dice": "Agrupa personas, no preguntas."
+      },
+      {
+        "metodo": "Alfa de Cronbach",
+        "dice": "Sube con muchas preguntas, aunque midan dos temas."
+      }
+    ]
+  },
+  {
+    "id": "tipos-de-hogar",
+    "caps": [
+      30
+    ],
+    "caso": "Se quiere [repartir a los hogares en unos pocos perfiles] según ingreso, tamaño y edad, sin un resultado que predecir.",
+    "metodo": "K medias",
+    "ficha": "k-medias",
+    "porque": "Junta los hogares parecidos entre sí. Después hay que comprobar que los perfiles se repitan.",
+    "otros": [
+      {
+        "metodo": "Árbol de decisión",
+        "dice": "Necesita un resultado que predecir, como dejar el programa."
+      },
+      {
+        "metodo": "Análisis factorial",
+        "dice": "Agrupa variables, no hogares."
+      }
+    ]
   }
 ]

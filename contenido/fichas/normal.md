@@ -212,6 +212,7 @@ La raíz es $3/\sqrt2=2.12$ cm. Si los errores son normales, su promedio tambié
 - **En ingresos, gastos, tiempos y conteos,** que tienen cola a la derecha y no bajan de cero.
 - **En las colas.** Aunque el centro se parezca a una normal, los valores muy lejanos suelen aparecer más de lo que ella dice.
 - **En escalas con pocos valores,** como una de 1 a 5, o con muchos casos en el tope.
+- **Con datos propios** se compara primero la forma: [[ajuste-distribucion|ajuste a una distribución]].
 - **Un puntaje z no dice si los datos son normales.** Restar y dividir no cambia la forma. Lo que depende de la forma es pasar de z a un porcentaje.
 
 ## En R
