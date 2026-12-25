@@ -213,8 +213,8 @@ try {
     await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter"); await p.waitForURL(/ficha\/error-estandar/);
     assert.match(await busca("s/sqrt(n)"), /Error estándar[\s\S]*Usa esta fórmula/); assert.match(await busca("svychisq"), /Rao-Scott/); assert.match(await busca("svyratio"), /Usa svyratio en su código de R/);
     assert.match(await busca("cuantos alumnos por aula"), /pasos[\s\S]*Responde/); await foto(p.locator(".buscador"), "busca-guia");
-    await busca("machine learning"); await p.getByText("Ninguna ficha coincide con toda la búsqueda").waitFor(); await foto(p.locator(".buscador"), "busca-cercanos"); await p.keyboard.press("Escape");
-    await espera(() => lineas().some((e) => e.clave === "sin-abrir:machine learning" && e.valor === "1"), "no se anotó");
+    await busca("redes neuronales"); await p.getByText("Ninguna ficha coincide con toda la búsqueda").waitFor(); await foto(p.locator(".buscador"), "busca-cercanos"); await p.keyboard.press("Escape");
+    await espera(() => lineas().some((e) => e.clave === "sin-abrir:redes neuronales" && e.valor === "1"), "no se anotó");
     await busca("varianza"); await p.keyboard.press("Escape"); await p.waitForTimeout(400); assert(!lineas().some((e) => e.clave === "sin-abrir:varianza"), "se anotó el nombre de una ficha");
   });
   await paso("buscador: calcula, pregunta lo que falta y lleva los números a la ficha", async () => {

@@ -95,6 +95,7 @@ La primera.
 - **Pocas personas seguidas** muestran qué pasa, no cada cuánto pasa. Para eso hace falta una muestra.
 - **Acompañar cambia el trato.** Con alguien mirando, se atiende mejor. Un [[cliente-incognito|cliente incógnito]] ayuda a comparar.
 - **Más rápido no siempre es mejor.** Una consulta de 2 minutos quizá deba durar más.
+- **No dice cuánto le cuesta a todo el país.** Esa cuenta es la del [[costo-tramite|costo de un trámite]].
 
 ## Para el informe
 :::anota

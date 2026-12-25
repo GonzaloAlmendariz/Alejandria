@@ -106,6 +106,7 @@ La primera. Se usa uno de los dos y se explica cuál.
 - **La TIR falla** cuando los flujos cambian de signo más de una vez, porque puede haber dos o ninguna. También cuando se comparan proyectos de tamaño distinto.
 - **El MVPF no dice a quién ayudar.** Un valor bajo no descarta un programa para personas que la sociedad quiere proteger.
 - **Un solo resultado esconde los supuestos.** Se dice cuánto pueden fallar antes de cambiar la decisión: [[punto-equilibrio]].
+- **Una norma tiene además a quien no la cumple.** Cómo contarlo está en [[impacto-regulatorio|impacto de una norma]].
 
 ## En R
 ```r

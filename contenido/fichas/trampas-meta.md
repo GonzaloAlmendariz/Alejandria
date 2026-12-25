@@ -90,6 +90,7 @@ La primera.
 - **No todo aumento es trampa.** En Inglaterra, varias esperas bajaron de verdad. Se comprueba antes de acusar.
 - **Quitar todas las metas tampoco es la salida.** Sin ninguna, nadie sabe qué importa.
 - **Agregar indicadores para cerrar cada hueco** termina en un sistema que nadie puede leer.
+- **Si de la meta depende un contrato,** cuenta también el error de la medición: ve [[pago-resultados|pago por resultados]].
 
 ## Para el informe
 :::anota

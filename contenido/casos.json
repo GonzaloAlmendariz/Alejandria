@@ -2578,5 +2578,125 @@
         "dice": "Dice si este mes es raro. Aquí la espera es la de siempre."
       }
     ]
+  },
+  {
+    "id": "un-solo-distrito",
+    "caps": [
+      71
+    ],
+    "caso": "El programa funcionó [en un solo distrito] y hay datos de otros 25, antes y después.",
+    "metodo": "Pocos lugares con programa",
+    "ficha": "pocos-tratados",
+    "porque": "El error estándar usual sale demasiado chico con un solo tratado. Se mira en qué puesto queda su cambio entre los 26.",
+    "otros": [
+      {
+        "metodo": "Errores por conglomerado",
+        "dice": "Necesita muchos lugares de los dos lados. Con uno tratado subestima el error."
+      },
+      {
+        "metodo": "Prueba de permutación entre personas",
+        "dice": "Baraja personas, pero el programa se dio a un distrito completo."
+      }
+    ]
+  },
+  {
+    "id": "empleos-ajenos",
+    "caps": [
+      71
+    ],
+    "caso": "Quieren saber si un curso crea empleo o [si sus alumnos ocupan los puestos de otros].",
+    "metodo": "Sorteo en dos niveles",
+    "ficha": "sorteo-dos-niveles",
+    "porque": "Se sortean ciudades y, dentro, personas. Los que no tomaron el curso se comparan con ciudades sin curso.",
+    "otros": [
+      {
+        "metodo": "Sorteo entre personas",
+        "dice": "Muestra una diferencia, y no si viene de que unos ganan o de que otros pierden."
+      },
+      {
+        "metodo": "Análisis por subgrupos",
+        "dice": "Dice a quién le sirve más. No mira a los que no participaron."
+      }
+    ]
+  },
+  {
+    "id": "sin-nadie-afuera",
+    "caps": [
+      71
+    ],
+    "caso": "Un programa de alimentación escolar [ya llega a todo el país], con más cobertura en unas provincias que en otras.",
+    "metodo": "Programa que ya llega a todos",
+    "ficha": "programa-universal",
+    "porque": "Se compara el cambio donde hay más cobertura con el cambio donde hay menos, y se divide entre la diferencia.",
+    "otros": [
+      {
+        "metodo": "Entrada por fases",
+        "dice": "Sirve si todavía se puede decidir quién empieza primero. Aquí ya empezaron todos."
+      },
+      {
+        "metodo": "Antes y después",
+        "dice": "Le atribuye al programa todo lo que cambió en esos años."
+      }
+    ]
+  },
+  {
+    "id": "seis-semanas",
+    "caps": [
+      72
+    ],
+    "caso": "Hay [seis semanas] para decir qué está fallando en la entrega de un programa, y corregirlo.",
+    "metodo": "Evaluación rápida",
+    "ficha": "evaluacion-rapida",
+    "porque": "Unas pocas visitas al azar encuentran los problemas frecuentes. No miden el efecto ni cuántos centros los tienen.",
+    "otros": [
+      {
+        "metodo": "Sorteo del programa",
+        "dice": "Mide el efecto y toma meses o años. Aquí se pregunta qué se traba."
+      },
+      {
+        "metodo": "Evaluación de desarrollo",
+        "dice": "Acompaña un año o más a un programa que todavía se inventa. Este ya funciona."
+      }
+    ]
+  },
+  {
+    "id": "no-llega-el-fondo",
+    "caps": [
+      72
+    ],
+    "caso": "El fondo de mantenimiento se ejecuta al 98 % y [las escuelas dicen que no reciben nada].",
+    "metodo": "Rastreo del gasto",
+    "ficha": "rastreo-gasto",
+    "porque": "Se compara lo que entregó cada nivel con lo que anotó el siguiente. Así se ve en qué tramo se queda.",
+    "otros": [
+      {
+        "metodo": "Verificación de registros",
+        "dice": "Comprueba si un número es cierto. No sigue el dinero de una oficina a la siguiente."
+      },
+      {
+        "metodo": "Costo-efectividad",
+        "dice": "Compara resultados por sol gastado. Primero hay que saber si el sol llegó."
+      }
+    ]
+  },
+  {
+    "id": "ley-del-chaleco",
+    "caps": [
+      72
+    ],
+    "caso": "El Congreso discute una norma y quieren saber [si conviene más que no hacer nada].",
+    "metodo": "Impacto de una norma",
+    "ficha": "impacto-regulatorio",
+    "porque": "Se comparan varias salidas con la de no hacer nada, contando cuánta gente cumpliría.",
+    "otros": [
+      {
+        "metodo": "Costo de un trámite",
+        "dice": "Suma lo que cuesta cumplir. No dice qué se gana."
+      },
+      {
+        "metodo": "Mapa de actores",
+        "dice": "Dice quién la apoya o la frena, no si conviene."
+      }
+    ]
   }
 ]
