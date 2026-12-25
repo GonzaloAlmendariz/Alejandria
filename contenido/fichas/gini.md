@@ -231,6 +231,7 @@ Los hogares muy ricos son pocos, contestan menos y declaran de menos. Como tiene
 - **Compara lo comparable.** El Gini del consumo suele ser menor que el del ingreso, y el de personas no es el de hogares.
 - **Con pesos,** cada persona entra con el suyo. Y su error estándar necesita linealización o réplicas.
 - **Con muestras chicas** la fórmula subestima un poco. Se corrige con $\tfrac n{n-1}$.
+- **No se parte en "entre regiones" y "dentro de ellas".** Para eso está el [[theil]]. Y si falta el 1 % más rico, se puede calcular cuánto cambia: [[ricos-encuesta]].
 
 ## En R
 ```r

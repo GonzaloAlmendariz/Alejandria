@@ -1900,6 +1900,186 @@
     ]
   },
   {
+    "id": "programa-tema-raro",
+    "caps": [
+      61
+    ],
+    "caso": "Un programa que [acierta en 90 de cada 100] dice que el 12 % de los reclamos habla de maltrato. A mano se leyeron 400.",
+    "metodo": "Porcentaje corregido con la sensibilidad y la especificidad",
+    "ficha": "corregir-clasificacion",
+    "porque": "Con un tema raro, los marcados por error pueden ser más que los verdaderos. Las 400 leídas dicen cuánto quitar.",
+    "otros": [
+      {
+        "metodo": "Informar 12 % con su margen",
+        "dice": "El margen mide el azar de la muestra y no los errores del programa."
+      },
+      {
+        "metodo": "Clasificar el doble de reclamos",
+        "dice": "El programa repite el mismo error con más casos."
+      }
+    ]
+  },
+  {
+    "id": "sumar-dos-problemas",
+    "caps": [
+      61
+    ],
+    "caso": "Podían elegir varias opciones. El 45 % eligió agua y el 20 %, limpieza. Quieren saber cuántos [eligieron al menos una].",
+    "metodo": "Conteo de personas con al menos una de las dos",
+    "ficha": "varias-menciones",
+    "porque": "Quien eligió las dos cuenta una sola vez. El resultado está entre 45 y 65 %.",
+    "otros": [
+      {
+        "metodo": "Suma de los dos porcentajes",
+        "dice": "Cuenta dos veces a quien eligió las dos."
+      },
+      {
+        "metodo": "Promedio de los dos porcentajes",
+        "dice": "No responde cuántas personas eligieron alguna."
+      }
+    ]
+  },
+  {
+    "id": "palabras-de-una-region",
+    "caps": [
+      61
+    ],
+    "caso": "Hay [diez grupos focales] y las palabras más repetidas son las mismas en todos. Quieren saber qué tiene de propio cada uno.",
+    "metodo": "tf-idf",
+    "ficha": "tf-idf",
+    "porque": "Baja a cero lo que está en todos los grupos y sube lo que solo se dice en uno.",
+    "otros": [
+      {
+        "metodo": "Una nube de palabras por grupo",
+        "dice": "Mostraría las mismas palabras grandes en las diez."
+      },
+      {
+        "metodo": "Quitar más palabras vacías",
+        "dice": "\"Agua\" no es una palabra vacía. Solo es común a todos."
+      }
+    ]
+  },
+  {
+    "id": "presupuesto-que-alcance",
+    "caps": [
+      62
+    ],
+    "caso": "Un presupuesto depende de [seis datos inciertos a la vez] y la gerencia pregunta qué probabilidad hay de pasarse.",
+    "metodo": "Simulación de Monte Carlo",
+    "ficha": "simulacion-montecarlo",
+    "porque": "Mueve los seis juntos, cada uno en su rango, y cuenta en cuántos futuros se pasa.",
+    "otros": [
+      {
+        "metodo": "Análisis de sensibilidad",
+        "dice": "Mueve un dato por vez y dice cuál pesa más. No da una probabilidad."
+      },
+      {
+        "metodo": "Sumar el peor caso de cada dato",
+        "dice": "Que los seis salgan mal a la vez es muy raro. Da un monto exagerado."
+      }
+    ]
+  },
+  {
+    "id": "hasta-donde-bajar",
+    "caps": [
+      62
+    ],
+    "caso": "Nadie sabe cuántas personas se inscribirán en un taller. Se quiere saber [cuántas como mínimo] hacen falta para no perder.",
+    "metodo": "Punto de equilibrio",
+    "ficha": "punto-equilibrio",
+    "porque": "No hace falta adivinar la demanda. Basta con saber si pasará de ese número.",
+    "otros": [
+      {
+        "metodo": "Valor esperado",
+        "dice": "Pide la probabilidad de cada cantidad de inscritos, y no se tiene."
+      },
+      {
+        "metodo": "Promedio de talleres anteriores",
+        "dice": "Dice cuántos suelen ir. No dice cuántos pagan los gastos."
+      }
+    ]
+  },
+  {
+    "id": "plazo-de-siempre",
+    "caps": [
+      62
+    ],
+    "caso": "El equipo calcula 10 semanas sumando tareas. Los [últimos doce estudios] también se calcularon así y casi todos se atrasaron.",
+    "metodo": "Estimación con casos parecidos",
+    "ficha": "casos-parecidos",
+    "porque": "Los atrasos anteriores incluyen lo que nadie escribió en la lista de tareas.",
+    "otros": [
+      {
+        "metodo": "Revisar otra vez la lista de tareas",
+        "dice": "Se revisa con el mismo optimismo con que se escribió."
+      },
+      {
+        "metodo": "Preguntar a cada persona si llegará a tiempo",
+        "dice": "Casi siempre se dice que sí. Para usar opiniones hace falta un procedimiento."
+      }
+    ]
+  },
+  {
+    "id": "desigualdad-entre-regiones",
+    "caps": [
+      63
+    ],
+    "caso": "Un gobierno quiere saber si la desigualdad del país está [entre las regiones o dentro de cada una].",
+    "metodo": "Índice de Theil",
+    "ficha": "theil",
+    "porque": "Se parte en dos sumandos exactos: entre los grupos y dentro de ellos.",
+    "otros": [
+      {
+        "metodo": "Gini",
+        "dice": "Mide el total y no se deja partir en esas dos partes."
+      },
+      {
+        "metodo": "Comparar el ingreso promedio de cada región",
+        "dice": "Muestra las diferencias entre regiones. No dice cuánta desigualdad queda dentro."
+      }
+    ]
+  },
+  {
+    "id": "subsidio-a-quien-llega",
+    "caps": [
+      63
+    ],
+    "caso": "Se conoce cuántos soles de un subsidio recibe cada quintil. Se pregunta si [reduce la desigualdad].",
+    "metodo": "Curva de concentración",
+    "ficha": "curva-concentracion",
+    "porque": "Compara cómo se reparte el subsidio con cómo se reparte el ingreso.",
+    "otros": [
+      {
+        "metodo": "Cobertura",
+        "dice": "Cuenta cuántas personas reciben. No dice cuánto dinero le toca a cada grupo."
+      },
+      {
+        "metodo": "Gini del subsidio",
+        "dice": "Ordena a la gente por lo que recibe, no por su ingreso. No sabe quién es pobre."
+      }
+    ]
+  },
+  {
+    "id": "mismos-pobres",
+    "caps": [
+      63
+    ],
+    "caso": "La pobreza fue de 20 % hace tres años y es de 20 % hoy. Se quiere saber si [son las mismas familias].",
+    "metodo": "Matriz de transición",
+    "ficha": "matriz-transicion",
+    "porque": "Sigue a cada familia y cuenta cuántas entraron y cuántas salieron.",
+    "otros": [
+      {
+        "metodo": "Comparar la pobreza de los dos años",
+        "dice": "Da el mismo 20 % aunque todas las familias hayan cambiado."
+      },
+      {
+        "metodo": "Crecimiento por grupo de ingreso",
+        "dice": "Compara lugares de la fila, y en cada año puede haber familias distintas."
+      }
+    ]
+  },
+  {
     "id": "empleo-esperado",
     "caps": [
       49

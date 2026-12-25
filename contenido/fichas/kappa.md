@@ -228,6 +228,7 @@ La primera. Con $p=0.04$, $2p(1-p)=0.077$: cada punto de desacuerdo resta 13 pun
 - **Con categorías raras o proporciones muy distintas** kappa puede ser bajo aunque casi siempre coincidan. Informa los dos números y la tabla.
 - **Acuerdo no es acierto.** Dos personas mal capacitadas de la misma forma coinciden siempre.
 - **Con más de dos personas o datos faltantes** se usan otras medidas, como el kappa de Fleiss o el alfa de Krippendorff.
+- **Con tres personas o más,** o si alguna no marcó todo, se usa otra medida: [[acuerdo-varios]].
 
 ## En R
 ```r

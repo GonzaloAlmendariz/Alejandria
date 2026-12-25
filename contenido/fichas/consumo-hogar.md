@@ -95,6 +95,7 @@ La primera.
 - **Dividir entre personas** trata igual a un bebé y a un adulto, y no cuenta lo que se ahorra al vivir juntos. Hay escalas que lo corrigen. Conviene ver si el resultado cambia.
 - **El alquiler imputado es débil** donde casi nadie alquila: no hay con qué comparar.
 - **El consumo es del hogar.** No dice quién comió menos dentro de la casa.
+- **Entre cuántos se divide** cambia quién sale pobre: [[tamano-hogar]].
 
 ## En R
 ```r

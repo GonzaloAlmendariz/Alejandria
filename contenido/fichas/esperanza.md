@@ -262,6 +262,7 @@ $$\n{1}{E(\sqrt X)}=1\qquad\n{2}{\sqrt{E(X)}}=1.41$$
 :::
 - **Insesgado no quiere decir preciso.** Quedarse con el primer entrevistado es insesgado y casi inútil.
 - **Una esperanza no es una predicción para un caso.** Es un promedio sobre muchos.
+- **Para decidir,** el promedio de muchas repeticiones puede no alcanzar: [[valor-esperado]].
 
 ## En R
 ```r

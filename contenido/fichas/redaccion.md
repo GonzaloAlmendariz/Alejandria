@@ -99,6 +99,7 @@ La primera.
 - **Esta lista no reemplaza una prueba.** Una pregunta que pasa las siete revisiones puede entenderse mal igual. Se prueba con [[cognitiva|entrevistas cognitivas]].
 - **Cambiar una pregunta rompe la serie.** Si la necesitas para comparar con años anteriores, sortea las dos versiones en la misma encuesta antes de reemplazarla.
 - **Una redacción cuidada no resuelve un tema delicado.** Para eso están las [[sensible|técnicas de privacidad]].
+- **Leer opciones o dejar que la persona responda con sus palabras** da resultados distintos: [[abierta-cerrada]].
 
 ## Para el informe
 :::anota
