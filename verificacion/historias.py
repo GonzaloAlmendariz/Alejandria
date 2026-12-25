@@ -1,6 +1,6 @@
 """Rehace las cuentas que aparecen en las historias."""
 from itertools import combinations
-from math import comb, erf, sqrt
+from math import comb, erf, exp, sqrt
 
 from comun import RAIZ, S2, F, cerca, media
 
@@ -154,7 +154,7 @@ cerca(q0, 0.85, 0.005)
 dice("bombarderos", "320 sin impactos, 32 con uno, 20 con dos y 8 con tres o más", "0.85")
 dice("tabaco", "709", "nueve veces")
 assert [round((f - 32) / 1.8) for f in (31, 53, 63, 66)] == [-1, 12, 17, 19] and 20 + 4 == 24
-cerca(1 / (1 + math.exp(-(5.085 - 0.1156 * 31))), 0.82, 0.005)
+cerca(1 / (1 + exp(-(5.085 - 0.1156 * 31))), 0.82, 0.005)
 dice("transbordador", "3 de 20", "12 °C", "0.96", "0.82", "24 vuelos")
 # Tres puertas: la que se elige y la del auto, todas las combinaciones.
 juegos = [(e, a) for e in range(3) for a in range(3)]
