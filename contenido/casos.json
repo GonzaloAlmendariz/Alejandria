@@ -1080,6 +1080,186 @@
     ]
   },
   {
+    "id": "subio-con-internet",
+    "caps": [
+      51
+    ],
+    "caso": "Una encuesta anual pasó de teléfono a [dejar que cada persona elija entre teléfono e internet], y un resultado subió 3 puntos.",
+    "metodo": "Prueba con el modo sorteado",
+    "ficha": "separar-modo",
+    "porque": "En una parte de la muestra se sortea el medio. Así se sabe cuánto sube la respuesta solo por usar internet, y se descuenta.",
+    "otros": [
+      {
+        "metodo": "Comparar a los de internet con los de teléfono",
+        "dice": "Mezcla el medio con quiénes lo eligieron."
+      },
+      {
+        "metodo": "Más entrevistas en los dos medios",
+        "dice": "Baja el azar y deja la misma mezcla."
+      }
+    ]
+  },
+  {
+    "id": "cinco-mil-comentarios",
+    "caps": [
+      51
+    ],
+    "caso": "Hay [5000 comentarios abiertos], tres días y dos personas que pueden leer 400.",
+    "metodo": "Modelo con una parte revisada al azar",
+    "ficha": "codificacion-automatica",
+    "porque": "El modelo clasifica todo, y las 400 sorteadas dicen cuánto se equivoca y hacia dónde. Con eso se corrige el porcentaje.",
+    "otros": [
+      {
+        "metodo": "Modelo solo",
+        "dice": "Si falla más hacia un lado, el porcentaje sale desviado y nadie se entera."
+      },
+      {
+        "metodo": "Revisar los 400 más dudosos",
+        "dice": "No dice nada de los errores en que el modelo estaba muy seguro."
+      }
+    ]
+  },
+  {
+    "id": "jovenes-que-no-siguieron",
+    "caps": [
+      51
+    ],
+    "caso": "En la segunda ronda de un panel [siguió la mitad de los jóvenes y casi todos los mayores]. Quieres el empleo de toda la población.",
+    "metodo": "Peso por la probabilidad de seguir",
+    "ficha": "perdidas-panel",
+    "porque": "Cada joven que siguió representa también a los que se fueron. La cifra vuelve a tener la mezcla de edades del inicio.",
+    "otros": [
+      {
+        "metodo": "Solo los que contestaron, sin pesos",
+        "dice": "Hay más mayores que en la población, y el empleo sale más alto."
+      },
+      {
+        "metodo": "Reemplazar a los que faltan por otros",
+        "dice": "Los nuevos no tienen primera ronda, y ya no es un panel."
+      }
+    ]
+  },
+  {
+    "id": "chacra-partida",
+    "caps": [
+      52
+    ],
+    "caso": "En el pedazo de terreno sorteado trabaja un productor con [2 de sus 10 hectáreas adentro]. Quieres el total de vacas de la región.",
+    "metodo": "Contar según la parte de su tierra",
+    "ficha": "encuesta-agropecuaria",
+    "porque": "Ese productor podía salir por cualquiera de los terrenos que trabaja. Contar la quinta parte evita sumarlo varias veces.",
+    "otros": [
+      {
+        "metodo": "Contar todas sus vacas",
+        "dice": "Quienes tienen tierra en muchos lugares se contarían de más."
+      },
+      {
+        "metodo": "Contar solo si vive adentro",
+        "dice": "Quedarían fuera los que viven lejos de su chacra."
+      }
+    ]
+  },
+  {
+    "id": "turistas-en-la-plaza",
+    "caps": [
+      52
+    ],
+    "caso": "Encuestas a turistas [en la plaza, un día cualquiera], y quieres saber cuántos días se queda quien llega a la ciudad.",
+    "metodo": "Peso de uno entre los días de estadía",
+    "ficha": "estadia-visitantes",
+    "porque": "Quien se queda nueve días tenía nueve oportunidades de salir. Al dividir entre sus días, cada llegada cuenta una vez.",
+    "otros": [
+      {
+        "metodo": "Promedio directo de los encuestados",
+        "dice": "Describe a los que están hoy. Sale más largo que la estadía de quienes llegan."
+      },
+      {
+        "metodo": "Más encuestas en la misma plaza",
+        "dice": "Repite el mismo desvío con menos azar."
+      }
+    ]
+  },
+  {
+    "id": "mas-aulas-o-colegios",
+    "caps": [
+      52
+    ],
+    "caso": "Una prueba en 100 colegios, un aula en cada uno, quedó con [un margen muy ancho, y los alumnos de un colegio se parecen mucho]. Hay dinero para 40 aulas más.",
+    "metodo": "Más colegios, con un aula cada uno",
+    "ficha": "muestra-colegios",
+    "porque": "Lo que falta es ver colegios distintos. La muestra efectiva no pasa del número de colegios entre la correlación.",
+    "otros": [
+      {
+        "metodo": "Segunda aula en los mismos colegios",
+        "dice": "Repite mucho de lo que ya se sabía de esos colegios."
+      },
+      {
+        "metodo": "Más alumnos por aula",
+        "dice": "El aula ya se evalúa completa."
+      }
+    ]
+  },
+  {
+    "id": "cuestionario-de-una-hora",
+    "caps": [
+      53
+    ],
+    "caso": "Un cuestionario dura una hora y [ninguna área acepta quitar preguntas]. Se entrevistará a 3000 personas.",
+    "metodo": "Cuestionario por bloques sorteados",
+    "ficha": "cuestionario-dividido",
+    "porque": "Con 3000 personas alcanza para que cada pregunta la contesten solo algunas. La entrevista se acorta y no se pierde ninguna pregunta.",
+    "otros": [
+      {
+        "metodo": "Más entrevistas con el cuestionario completo",
+        "dice": "La gente se cansaría igual, y costaría más."
+      },
+      {
+        "metodo": "Dejar las preguntas difíciles para el final",
+        "dice": "Son las que se contestan peor cuando ya hay cansancio."
+      }
+    ]
+  },
+  {
+    "id": "mismas-empresas-cansadas",
+    "caps": [
+      53
+    ],
+    "caso": "Una consultora hace seis encuestas al año con el mismo directorio, y [las mismas empresas reciben varias]. Quiere repartir la carga.",
+    "metodo": "Números al azar permanentes",
+    "ficha": "muestras-coordinadas",
+    "porque": "Cada empresa conserva su número y cada estudio toma un tramo distinto. Sigue siendo un sorteo y nadie repite antes de tiempo.",
+    "otros": [
+      {
+        "metodo": "Sorteo nuevo para cada encuesta",
+        "dice": "Algunas volverían a salir por casualidad."
+      },
+      {
+        "metodo": "Sacar del directorio a las que ya contestaron",
+        "dice": "El directorio dejaría de tener a todas, y las muestras siguientes no las representarían."
+      }
+    ]
+  },
+  {
+    "id": "intervalos-que-se-cruzan",
+    "caps": [
+      53
+    ],
+    "caso": "Una encuesta por manzanas da 60 % en mujeres y 52 % en hombres. [Los intervalos de cada grupo se cruzan], y el cliente pregunta si hay diferencia.",
+    "metodo": "Intervalo de la diferencia, con covarianza",
+    "ficha": "grupos-encuesta",
+    "porque": "Los dos grupos viven en las mismas manzanas y se mueven juntos. El margen de la diferencia es menor de lo que sugieren los dos intervalos.",
+    "otros": [
+      {
+        "metodo": "Comparar si los intervalos se tocan",
+        "dice": "No es una prueba válida: puede haber diferencia aunque se crucen."
+      },
+      {
+        "metodo": "Prueba para dos encuestas independientes",
+        "dice": "Ignora lo que comparten y suele dar un margen de más."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
