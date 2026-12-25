@@ -35,6 +35,9 @@ const sinNotas = (html: string) => { const b = new DOMParser().parseFromString(h
 
 const Bloque = ({ s }: { s: Seccion }) => <section id={`s-${s.tipo}`}><h2>{s.titulo}</h2><Html html={s.html} />{s.tipo === "informe" && <Copiable rotulo="Copiar el texto" texto={sinNotas(s.html)} />}</section>;
 
+/** Un símbolo de la cabecera, con sus subíndices: "x_g" se ve como x con una g abajo. */
+const Signo = ({ texto }: { texto: string }) => <>{texto.split(/_(\(\w+\)|[\p{L}\d]+)/u).map((t, i) => (i % 2 ? <sub key={i}>{t}</sub> : t))}</>;
+
 const TEORIA = ["idea", "notacion", "figura", "supuestos", "teorema", "demostracion", "amano", "ejemplo"];
 
 export function Ficha({ id }: { id: string }) {
@@ -64,7 +67,7 @@ export function Ficha({ id }: { id: string }) {
       <div className="txt">{migas}
         {f.borrador && <div className="borrador"><b>Borrador</b><p className="aviso">{f.falta || "Falta terminarla y comprobarla."}</p></div>}
         {aviso}
-        {modos}<h1>{f.titulo}</h1><p className="nombres"><span lang="en">{f.en}</span>{f.simbolos.length > 0 && `, se escribe ${f.simbolos.slice(0, 3).join(", ")}`}</p>
+        {modos}<h1>{f.titulo}</h1><p className="nombres"><span lang="en">{f.en}</span>{f.simbolos.length > 0 && <>, se escribe {f.simbolos.slice(0, 3).map((x, i) => <span key={x}>{i > 0 && ", "}<Signo texto={x} /></span>)}</>}</p>
         <Html html={f.respuesta} como="p" clase="entrada" />
         {f.formula && <Html html={f.formula} clase="ec formula" />}{f.formula && f.figura && <Cuenta />}
         <div className="fila acciones">{teoria.length > 0 && <Boton principal onClick={() => baja(`s-${teoria[0].tipo}`)}>Ver la teoría</Boton>}{s("problemas") && <Boton onClick={() => baja("s-problemas")}>Ir a los problemas</Boton>}<Boton aria-pressed={guardadas(eventos).includes(id)} onClick={() => anota({ tipo: "ajuste", clave: `guardada:${id}`, valor: guardadas(eventos).includes(id) ? "" : "si" })}>{guardadas(eventos).includes(id) ? "Guardada para estudiar" : "Guardar para estudiar"}</Boton><Boton onClick={() => print()}>Imprimir</Boton></div>

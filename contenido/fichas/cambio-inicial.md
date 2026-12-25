@@ -1,6 +1,6 @@
 ---
 en: change versus baseline, mathematical coupling
-simbolos: ["X_1", "X_2", "\\rho", "\\sigma"]
+simbolos: ["X_1", "X_2", "ρ", "σ"]
 alias: [cambio y valor inicial, los que empezaron peor mejoraron más, change versus baseline, mathematical coupling, acoplamiento matemático, método de Oldham, Oldham, avanzaron más los rezagados, convergencia]
 preguntas: ["¿El programa sirvió más a los que empezaron peor?", "¿Puedo correlacionar el avance con la nota inicial?"]
 respuesta: "La nota inicial está dentro del cambio, con signo menos. Por eso los que empiezan abajo casi siempre parecen avanzar más, aunque nadie haya recibido nada."

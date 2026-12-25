@@ -104,6 +104,7 @@ Ninguna variable real es exactamente normal, y con suficientes casos cualquier p
 - **Con pesos de encuesta,** el gráfico simple describe a la muestra, no a la población.
 - **Las casillas con menos de 5 casos esperados** hacen poco confiable la chi cuadrado. Se juntan.
 - **Que dos distribuciones se parezcan en el centro** no dice nada de las colas, que es donde están los casos más caros.
+- **Para comparar dos muestras entre sí** está [[kolmogorov]]. Antes de una prueba t, esta revisión no hace falta: [[probar-normalidad]].
 
 ## En R
 ```r

@@ -1,6 +1,6 @@
 ---
 en: random forest, bagging, ensemble
-simbolos: ["\\rho", "B"]
+simbolos: ["ρ", "B"]
 alias: [bosque aleatorio, random forest, bagging, ensamble, promedio de modelos, muchos árboles, ranger, fuera de bolsa, out of bag]
 preguntas: ["¿Por qué mil árboles predicen mejor que uno?", "¿Cuántos árboles hacen falta?"]
 respuesta: "Promedia muchos árboles hechos con muestras repetidas. Cada uno se equivoca distinto, y al promediar se cancela una parte de los errores."

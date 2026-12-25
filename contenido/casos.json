@@ -1860,6 +1860,126 @@
     ]
   },
   {
+    "id": "apellido-y-llamadas",
+    "caps": [
+      84
+    ],
+    "caso": "Una defensoría quiere saber si las empresas [llaman menos a quien tiene apellido quechua]. Ninguna lo va a admitir.",
+    "metodo": "Currículos ficticios",
+    "ficha": "postulaciones-ficticias",
+    "porque": "Los dos currículos son iguales y el apellido se sortea, así que la diferencia en llamadas viene de él.",
+    "otros": [
+      {
+        "metodo": "Encuesta a las empresas",
+        "dice": "Dirán lo que queda bien decir."
+      },
+      {
+        "metodo": "Comparar sueldos por apellido",
+        "dice": "Mezcla estudios, experiencia y zona con el apellido."
+      }
+    ]
+  },
+  {
+    "id": "impuesto-al-licor",
+    "caps": [
+      84
+    ],
+    "caso": "Un ministerio quiere saber [cuánto alcohol se toma en total] y qué grupos toman más. Tiene una encuesta y los datos de impuestos.",
+    "metodo": "Ventas para el total y encuesta para los grupos",
+    "ficha": "consumo-ventas",
+    "porque": "La encuesta suele ver menos de la mitad. Las ventas dan el total y no dicen quién lo toma.",
+    "otros": [
+      {
+        "metodo": "Solo la encuesta",
+        "dice": "El total saldría muy bajo."
+      },
+      {
+        "metodo": "Solo las ventas",
+        "dice": "No distinguen a jóvenes de mayores."
+      }
+    ]
+  },
+  {
+    "id": "tramites-y-pagos",
+    "caps": [
+      84
+    ],
+    "caso": "Dos ciudades quieren comparar sus sobornos. En una, [casi todos hacen trámites; en la otra, muy pocos].",
+    "metodo": "Porcentaje entre quienes trataron con un funcionario",
+    "ficha": "soborno",
+    "porque": "A quien no hizo trámites nadie pudo pedirle nada.",
+    "otros": [
+      {
+        "metodo": "Porcentaje entre todos",
+        "dice": "Donde se hacen pocos trámites parecería más limpio."
+      },
+      {
+        "metodo": "Preguntar cuánta corrupción cree que hay",
+        "dice": "Mide la opinión, que se mueve con las noticias."
+      }
+    ]
+  },
+  {
+    "id": "palabras-del-barrio",
+    "caps": [
+      85
+    ],
+    "caso": "Se va a escribir una encuesta sobre problemas de un barrio que [el equipo no conoce]. Hace falta saber qué opciones poner.",
+    "metodo": "Listado libre",
+    "ficha": "listado-libre",
+    "porque": "La gente dice qué cosas existen y con qué palabras, antes de cerrar las opciones.",
+    "otros": [
+      {
+        "metodo": "Opciones de una encuesta de otro distrito",
+        "dice": "Pueden faltar los problemas de este."
+      },
+      {
+        "metodo": "Una pregunta cerrada con la opción \"otros\"",
+        "dice": "Casi todos marcan lo que ya está escrito."
+      }
+    ]
+  },
+  {
+    "id": "empleos-de-diez-anos",
+    "caps": [
+      85
+    ],
+    "caso": "Un estudio quiere reconstruir [diez años de trabajos y mudanzas] de cada persona.",
+    "metodo": "Calendario de vida",
+    "ficha": "calendario-vida",
+    "porque": "Las fechas que se recuerdan bien, como un nacimiento, ayudan a ubicar las demás.",
+    "otros": [
+      {
+        "metodo": "Preguntar por cada año en orden",
+        "dice": "Nadie recuerda qué hacía en un año suelto."
+      },
+      {
+        "metodo": "Preguntar solo por el último mes",
+        "dice": "No responde la pregunta del estudio."
+      }
+    ]
+  },
+  {
+    "id": "hogares-con-ganado",
+    "caps": [
+      85
+    ],
+    "caso": "Un proyecto necesita [el porcentaje de hogares con ganado] en doce comunidades. Hay presupuesto para poco.",
+    "metodo": "Una encuesta corta",
+    "ficha": "informantes-clave",
+    "porque": "Los informantes describen bien los servicios y el calendario, y fallan en los porcentajes.",
+    "otros": [
+      {
+        "metodo": "Preguntar a tres autoridades por comunidad",
+        "dice": "Suelen exagerar todas en el mismo sentido."
+      },
+      {
+        "metodo": "Preguntar a treinta autoridades",
+        "dice": "Baja la dispersión y no lo que exageran todas."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -3216,6 +3336,46 @@
       {
         "metodo": "Costo de un trámite",
         "dice": "Cuenta lo que gasta el vecino, no lo que recauda el distrito."
+      }
+    ]
+  },
+  {
+    "id": "basura-dos-veces",
+    "caps": [
+      90
+    ],
+    "caso": "Se pregunta a 300 hogares si separan su basura, y [a los mismos hogares seis meses después].",
+    "metodo": "Prueba de McNemar",
+    "ficha": "mcnemar",
+    "porque": "La respuesta es sí o no y son los mismos hogares. Informan los que cambiaron.",
+    "otros": [
+      {
+        "metodo": "Chi cuadrado de una tabla",
+        "dice": "Trata las dos rondas como 600 hogares distintos."
+      },
+      {
+        "metodo": "Prueba t pareada",
+        "dice": "Es para un número con unidades. Aquí hay solo sí o no."
+      }
+    ]
+  },
+  {
+    "id": "apoyo-edad",
+    "caps": [
+      90
+    ],
+    "caso": "El apoyo a una ley [sube en cada uno de cuatro grupos de edad], y se quiere probar esa subida.",
+    "metodo": "Prueba de tendencia",
+    "ficha": "tendencia-proporcion",
+    "porque": "Los grupos tienen orden y la pregunta es si el porcentaje crece paso a paso.",
+    "otros": [
+      {
+        "metodo": "Chi cuadrado de una tabla",
+        "dice": "No usa el orden de los grupos y puede dejar pasar la subida."
+      },
+      {
+        "metodo": "Prueba de McNemar",
+        "dice": "Es para las mismas personas medidas dos veces."
       }
     ]
   },

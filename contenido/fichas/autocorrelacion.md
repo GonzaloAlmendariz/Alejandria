@@ -1,6 +1,6 @@
 ---
 en: autocorrelation, effective sample size, seasonality, spurious regression
-simbolos: ["r_1", "n_{ef}"]
+simbolos: ["r_1", "n_ef"]
 alias: [autocorrelación, series de tiempo, datos en el tiempo, estacionalidad, regresión espuria, correlación espuria, número efectivo de casos, tendencia]
 preguntas: ["Tengo 60 meses de datos. ¿Son 60 casos?", "¿Por qué dos series que suben juntas siempre salen relacionadas?"]
 respuesta: "En una serie, cada mes se parece al anterior. Por eso 60 meses informan como muchos menos, y un error estándar que lo ignora sale demasiado chico."

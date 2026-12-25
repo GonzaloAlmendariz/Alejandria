@@ -106,6 +106,7 @@ $$(\n{1}{4-1})(\n{2}{3-1})=6$$
 - **Con casillas donde esperas menos de 5,** la aproximación no es buena. Junta categorías o baraja las etiquetas.
 - **En una encuesta por manzanas o con pesos,** el estadístico sale demasiado grande. Se corrige con [[rao-scott|Rao-Scott]].
 - **No dice cuál casilla es distinta** ni qué tan fuerte es la relación. Con una tabla grande ayuda un [[correspondencias|mapa de correspondencias]].
+- **Para saber qué casilla se diferencia** están los [[residuos-ajustados]]. Para la fuerza de la relación, [[v-cramer]]. Si los grupos tienen orden, [[tendencia-proporcion]].
 
 ## En R
 ```r

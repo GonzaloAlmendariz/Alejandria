@@ -1,6 +1,6 @@
 ---
 en: Will Rogers phenomenon, stage migration
-simbolos: ["n_A", "n_B", "\\bar a", "\\bar b", "x"]
+simbolos: ["n_A", "n_B", "ā", "b̄", "x"]
 alias: [fenómeno de Will Rogers, Will Rogers, stage migration, migración de etapa, reclasificación, cambio de definición de una categoría, mejoraron los dos grupos, los dos promedios suben]
 preguntas: ["¿Cómo suben los dos promedios si nadie mejoró?", "Cambiamos la definición de una categoría, ¿puedo comparar con el año pasado?"]
 respuesta: "Si alguien pasa de un grupo a otro, los dos promedios pueden subir sin que nadie cambie. Ocurre cuando su valor está entre los dos promedios."

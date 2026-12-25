@@ -1,6 +1,6 @@
 ---
 en: residual confounding, measurement error in covariates
-simbolos: ["\\rho", "r"]
+simbolos: ["ρ", "r"]
 alias: [residual confounding, confusión residual, control con error de medición, controlar a medias, validez incremental, incremental validity]
 preguntas: ["Controlé por nivel socioeconómico y el efecto sigue. ¿Es real?", "¿Basta con incluir la variable en la regresión?"]
 respuesta: "Un control mal medido controla solo una parte. Lo que no logra quitar se queda en el coeficiente de la otra variable, que parece tener un efecto propio."

@@ -1,6 +1,6 @@
 ---
 en: Bland-Altman analysis, limits of agreement
-simbolos: ["D", "\\bar d", "s_d"]
+simbolos: ["D", "d̄", "s_d"]
 alias: [bland altman, bland-altman, límites de acuerdo, concordancia, acuerdo entre dos métodos, comparar dos instrumentos, comparar dos balanzas, limits of agreement]
 preguntas: ["¿Puedo reemplazar un método caro por uno barato?", "Dos medidas tienen correlación 0.97. ¿Dan lo mismo?"]
 respuesta: "Se resta una medida de la otra en cada caso. El promedio de las restas es el sesgo, y su dispersión dice cuánto pueden diferir en un caso cualquiera."
