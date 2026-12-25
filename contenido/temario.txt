@@ -192,3 +192,12 @@ no-medido|31|B|Sensibilidad a un factor no medido|omitida,emparejar|aguanta
 mediacion|31|B|Mediación|sorteo,malos,omitida|varias-versiones
 contribucion|31|B|Análisis de contribución|teoria-cambio,contrafactual|
 rastreo-procesos|31|B|Rastreo de procesos|condicional,contribucion|
+valor-presente|32|B|Valor presente||
+costo-efectividad|32|B|Costo-efectividad|indicadores,contrafactual,intervalo|valor-presente
+costo-beneficio|32|B|Costo-beneficio|valor-presente,costo-efectividad|
+metaanalisis|32|C|Metaanálisis|error-estandar,covarianza,intervalo|poder
+heterogeneidad|32|B|Diferencias entre estudios|metaanalisis|otro-lugar
+sesgo-publicacion|32|B|Sesgo de publicación|metaanalisis,poder|plan-analisis
+escala|32|B|Paso de un piloto a gran escala|heterogeneidad,otro-lugar,regresion-media|condicional
+presentar-efecto|32|B|Presentación de un efecto|contrafactual,intervalo|emd,costo-efectividad
+revisar-evaluacion|32|B|Revisión de una evaluación ajena|metodos,perdidos,balance,agrupados|plan-analisis
