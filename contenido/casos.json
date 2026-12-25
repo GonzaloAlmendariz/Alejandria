@@ -5998,5 +5998,165 @@
         "dice": "Busca un precio que convenga a dos partes."
       }
     ]
+  },
+  {
+    "id": "riego-lluvia",
+    "caps": [
+      308
+    ],
+    "caso": "Los distritos con un programa de riego cosecharon más. Un revisor pregunta [si en ellos llovió mejor que de costumbre].",
+    "metodo": "Lluvia en un lugar",
+    "ficha": "lluvia-lugar",
+    "porque": "Compara la lluvia del año con lo que suele llover en cada distrito.",
+    "otros": [
+      {
+        "metodo": "Luces de noche",
+        "dice": "Sigue a la economía de las ciudades. No dice nada del agua ni de la cosecha."
+      },
+      {
+        "metodo": "Gasto público en un lugar",
+        "dice": "Dice cuánto se invirtió, no cómo estuvo el tiempo."
+      }
+    ]
+  },
+  {
+    "id": "empleo-sector",
+    "caps": [
+      308
+    ],
+    "caso": "Un gremio quiere ver [mes a mes cuántos puestos formales hay en su sector], sin hacer una encuesta.",
+    "metodo": "Planilla Electrónica",
+    "ficha": "planilla-puestos",
+    "porque": "Reúne lo que todas las empresas formales declaran cada mes, por sector.",
+    "otros": [
+      {
+        "metodo": "Datos de contratos del Estado",
+        "dice": "Muestra a quién le compra el Estado, no a quién contratan las empresas."
+      },
+      {
+        "metodo": "Datos electorales",
+        "dice": "Trae candidatos y votos."
+      }
+    ]
+  },
+  {
+    "id": "panel-distritos",
+    "caps": [
+      308
+    ],
+    "caso": "Un estudio sigue la anemia de cada distrito de 2015 a 2025. En esos años [varios distritos se partieron en dos].",
+    "metodo": "Distritos que se dividen",
+    "ficha": "distritos-nuevos",
+    "porque": "Junta otra vez las partes para comparar el mismo territorio todos los años.",
+    "otros": [
+      {
+        "metodo": "Registro de nacimientos",
+        "dice": "Da datos por distrito, y también sufre cuando cambian los límites."
+      },
+      {
+        "metodo": "Obras paralizadas",
+        "dice": "Cuenta obras y su dinero."
+      }
+    ]
+  },
+  {
+    "id": "proveedor-grande",
+    "caps": [
+      308
+    ],
+    "caso": "Un periodista suma los contratos de una empresa y obtiene el triple de lo que ella declara. Quiere saber [si la suma está repetida].",
+    "metodo": "Datos de contratos del Estado",
+    "ficha": "compras-abiertas",
+    "porque": "Revisa si cada contrato ocupa una fila por producto y lo cuenta una sola vez.",
+    "otros": [
+      {
+        "metodo": "Gasto público en un lugar",
+        "dice": "Suma lo que pagan las entidades en un lugar, no lo que gana una empresa."
+      },
+      {
+        "metodo": "Planilla Electrónica",
+        "dice": "Cuenta puestos de trabajo."
+      }
+    ]
+  },
+  {
+    "id": "festival-ciudad",
+    "caps": [
+      309
+    ],
+    "caso": "Una alcaldía dice que su festival dejó 40 millones, contando lo que gastaron [todos los asistentes, vecinos incluidos]. Se pide revisar la cifra.",
+    "metodo": "Dinero que deja un evento",
+    "ficha": "impacto-evento",
+    "porque": "Cuenta solo a quienes vinieron de fuera por el evento.",
+    "otros": [
+      {
+        "metodo": "Reparto del precio final",
+        "dice": "Divide el precio de un producto entre quienes lo trabajan."
+      },
+      {
+        "metodo": "Horas sin servicio",
+        "dice": "Mide cuánto tiempo falló un servicio."
+      }
+    ]
+  },
+  {
+    "id": "caja-crece",
+    "caps": [
+      309
+    ],
+    "caso": "Una caja rural baja su mora de 9 a 5 % el mismo año en que [duplicó sus préstamos]. Un inversionista pregunta si cobra mejor.",
+    "metodo": "Morosidad de una cartera",
+    "ficha": "mora-cartera",
+    "porque": "Separa el pago de los clientes del crecimiento de la cartera y de los créditos castigados.",
+    "otros": [
+      {
+        "metodo": "Medida de la reincidencia",
+        "dice": "Sigue a personas que salen de un servicio y vuelven."
+      },
+      {
+        "metodo": "Agua no facturada",
+        "dice": "Compara lo que se produce con lo que se cobra, en agua."
+      }
+    ]
+  },
+  {
+    "id": "hospital-cuarenta",
+    "caps": [
+      309
+    ],
+    "caso": "Un hospital pide 40 camas más. Se quiere saber [si las que tiene se usan bien] y cuánto se queda cada paciente.",
+    "metodo": "Ocupación de camas",
+    "ficha": "camas-ocupadas",
+    "porque": "Compara los días de cama usados con los disponibles y separa ingresos de estancia.",
+    "otros": [
+      {
+        "metodo": "Mortalidad materna",
+        "dice": "Cuenta muertes por embarazo o parto, muy pocas en un solo hospital."
+      },
+      {
+        "metodo": "Horas sin servicio",
+        "dice": "Sirve para cortes de luz o de agua."
+      }
+    ]
+  },
+  {
+    "id": "red-sin-cloro",
+    "caps": [
+      309
+    ],
+    "caso": "Un distrito informa 95 % de cobertura de agua y tiene [muchos casos de diarrea]. Se sospecha de lo que sale por el caño.",
+    "metodo": "Agua con cloro suficiente",
+    "ficha": "agua-segura",
+    "porque": "Multiplica la cobertura por la parte que de verdad recibe cloro.",
+    "otros": [
+      {
+        "metodo": "Agua no facturada",
+        "dice": "Dice cuánta agua no se cobra, no si está limpia."
+      },
+      {
+        "metodo": "Basura por persona",
+        "dice": "Calcula kilos de residuos."
+      }
+    ]
   }
 ]
