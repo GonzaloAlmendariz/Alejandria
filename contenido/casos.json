@@ -6398,5 +6398,65 @@
         "dice": "Usa dos años de los doce."
       }
     ]
+  },
+  {
+    "id": "refuerzo-escuelas",
+    "caps": [
+      208
+    ],
+    "caso": "Un refuerzo funcionó en promedio en 60 escuelas. La jefa pregunta [en cuántas escuelas no sirvió].",
+    "metodo": "Pendientes por grupo",
+    "ficha": "pendientes-grupo",
+    "porque": "Estima cuánto se aparta el efecto de cada escuela y qué parte queda por debajo de cero.",
+    "otros": [
+      {
+        "metodo": "Regresión con errores agrupados",
+        "dice": "Da bien el efecto promedio y no dice cuánto cambia entre escuelas."
+      },
+      {
+        "metodo": "Una regresión por escuela",
+        "dice": "Con pocos alumnos, casi todas las diferencias serían azar."
+      }
+    ]
+  },
+  {
+    "id": "ranking-regiones",
+    "caps": [
+      208
+    ],
+    "caso": "Se piden los puestos de 24 hospitales según satisfacción, [con 60 encuestas en cada uno]. El informe será público.",
+    "metodo": "Puestos con su rango",
+    "ficha": "puestos-inciertos",
+    "porque": "Muestra entre qué puestos podría estar cada hospital y evita señalar a uno por azar.",
+    "otros": [
+      {
+        "metodo": "Lista ordenada por promedio",
+        "dice": "Presenta diferencias de medio punto como si fueran seguras."
+      },
+      {
+        "metodo": "Prueba de cada hospital contra el promedio",
+        "dice": "No dice qué pares se distinguen."
+      }
+    ]
+  },
+  {
+    "id": "encuestador-distrito",
+    "caps": [
+      208
+    ],
+    "caso": "En una encuesta, cada encuestador trabajó en varios distritos y [cada distrito tuvo varios encuestadores]. Se quiere saber cuánto depende la respuesta de quién preguntó.",
+    "metodo": "Grupos que se cruzan",
+    "ficha": "niveles-cruzados",
+    "porque": "Separa las dos fuentes porque hay cruces entre ellas.",
+    "otros": [
+      {
+        "metodo": "Distritos dentro de encuestadores",
+        "dice": "Supone que cada distrito tuvo un solo encuestador."
+      },
+      {
+        "metodo": "Promedio por encuestador",
+        "dice": "Mezcla a quien pregunta con los lugares que le tocaron."
+      }
+    ]
   }
 ]

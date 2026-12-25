@@ -223,6 +223,7 @@ La chica: $60+0.357\cdot25=68.9$. La grande: $60+0.735\cdot13=69.6$. Sí, el ord
 - **Con modelos de varios niveles más complejos** no hay fórmula exacta. Se estiman con [[cadenas|cadenas de Markov]], y hay que revisar que se hayan mezclado.
 - **Con varias mediciones de la misma persona,** el mismo modelo describe su avance: [[trayectorias]].
 - **Para el porcentaje de la población** con respuestas de sí o no, el número es otro: [[efecto-poblacion]].
+- **El efecto cambia de un grupo a otro.** Aquí las rectas son paralelas. Para rectas propias está [[pendientes-grupo]], y para leer la salida, [[tabla-multinivel]].
 
 ## En R
 ```r
