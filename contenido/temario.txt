@@ -621,6 +621,15 @@ visita-museo|111|B|Seguimiento de visitantes en un museo|sistematico|conteo-peat
 habito-lectura|111|B|Hábitos de lectura|cuantiles|promedio-persona
 participacion-cultural|111|B|Participación cultural|condicional|habito-lectura
 uso-parque|111|B|Uso de un parque|sistematico|conteo-asistentes,personas-distintas
+concentracion-azar|112|C|Concentración por azar|independencia,esperanza|regresion-media,concentracion-mercado
+revictimizacion|112|B|Revictimización|victimizacion|concentracion-azar
+delitos-serie|112|B|Hechos que se repiten en serie|victimizacion,atipicos|revictimizacion
+alguna-vez|112|B|Alguna vez y último año|independencia,incidencia|violencia-encuesta
+temor-noche|112|B|Temor a caminar de noche|victimizacion|escalas
+periodo-frecuencia|112|B|Periodo de una pregunta de frecuencia|recuerdo|rangos-respuesta
+acoso-escolar|112|B|Acoso escolar|escalas|entrevista-menores,aviso-riesgo
+discriminacion-percibida|112|B|Discriminación percibida|condicional|postulaciones-ficticias,autoidentificacion
+acceso-justicia|112|B|Acceso a la justicia|condicional|soborno
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -933,6 +942,19 @@ ruta-corta|205|B|Recorrido de visitas|sumatorias|ruta-critica
 varios-objetivos|205|B|Planes con dos metas|reparto-lineal|criterios-multiples
 eficiencia-relativa|205|B|Eficiencia comparada|reparto-lineal,varios-objetivos|comparar-centros
 reparto-restos|205|B|Reparto proporcional en enteros|sumatorias|reparto
+riesgo-base|206|C|Riesgo de una base completa|anonimizar,independencia|mahalanobis
+respuestas-iguales|206|B|Grupo donde todos contestan igual|anonimizar|falacia-ecologica
+celda-pequena|206|B|Celdas con muy pocos casos|anonimizar,publicable|tabla-informe
+dato-restado|206|B|Dato que sale por una resta|celda-pequena|cuentas-imposibles
+total-dominado|206|B|Total dominado por una empresa|celda-pequena|encuesta-empresas
+redondeo-azar|206|C|Redondeo al azar|celda-pequena,var-combinacion|reparto-restos
+privacidad-diferencial|206|C|Privacidad diferencial|exponencial,anonimizar|sensible
+gasto-privacidad|206|B|Presupuesto de privacidad|privacidad-diferencial|muchas
+mezclar-valores|206|B|Valores cambiados para proteger|varianzas,anonimizar|imputar-donante
+datos-sinteticos|206|B|Datos sintéticos|riesgo-base|comprobar-modelo
+citas-anonimas|206|B|Citas sin identificar a la persona|anonimizar|entrevista-profunda
+utilidad-base|206|B|Utilidad de una base protegida|riesgo-base,intervalo|
+acceso-datos|206|B|Condiciones para compartir una base|datos-personales,anonimizar|utilidad-base
 reparto-justo|205|B|Equidad y mayor alcance|varios-objetivos|pesos-ingreso
 precede-granger|204|B|Serie que anticipa a otra|autocorrelacion,contrafactual|rezagos
 capacidad-proceso|203|B|Capacidad de un proceso|normal|grafico-control

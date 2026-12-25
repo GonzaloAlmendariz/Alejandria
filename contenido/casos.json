@@ -2940,6 +2940,66 @@
     ]
   },
   {
+    "id": "mapa-serenazgo",
+    "caps": [
+      112
+    ],
+    "caso": "Un distrito tiene 1500 tramos de calle y 90 asaltos en el año. [Le dicen que \"todos ocurren en el 5 % de las calles\" y quiere saber si eso ya es una señal.]",
+    "metodo": "Comparar con 90 asaltos repartidos al azar en los mismos tramos",
+    "ficha": "concentracion-azar",
+    "porque": "Con más calles que asaltos, siempre caen en pocas. Importa lo que pasa del azar.",
+    "otros": [
+      {
+        "metodo": "Patrullar ese 5 % y ver si baja",
+        "dice": "Bajaría en parte solo, porque algunas calles están arriba por suerte."
+      },
+      {
+        "metodo": "Un índice de concentración, como el de un mercado",
+        "dice": "Con tantas calles en cero sale altísimo aunque no haya nada especial."
+      }
+    ]
+  },
+  {
+    "id": "trabajo-nocturno",
+    "caps": [
+      112
+    ],
+    "caso": "Un programa de tres años contra la violencia en el trabajo necesita un indicador de avance. [Ya hay una encuesta que pregunta si pasó alguna vez y si pasó en los últimos doce meses.]",
+    "metodo": "El porcentaje en los últimos doce meses",
+    "ficha": "alguna-vez",
+    "porque": "Puede bajar dentro del programa. \"Alguna vez\" solo sube en las mismas personas.",
+    "otros": [
+      {
+        "metodo": "El porcentaje de alguna vez en la vida",
+        "dice": "Seguiría casi igual aunque no hubiera un caso más."
+      },
+      {
+        "metodo": "El número de denuncias",
+        "dice": "Puede subir porque la gente se anima a contarlo."
+      }
+    ]
+  },
+  {
+    "id": "trato-posta",
+    "caps": [
+      112
+    ],
+    "caso": "Una defensoría quiere saber cuánta gente es maltratada en las postas y por qué. [Le interesan todos los motivos: lengua, sexo, edad, pobreza.]",
+    "metodo": "Preguntar primero por el trato y después por las razones, con varias a la vez",
+    "ficha": "discriminacion-percibida",
+    "porque": "Recoge todos los motivos y deja ver cuándo se juntan dos.",
+    "otros": [
+      {
+        "metodo": "Preguntar solo por el maltrato debido a la lengua",
+        "dice": "Da más casos de ese motivo y ninguno de los demás."
+      },
+      {
+        "metodo": "Currículos ficticios",
+        "dice": "Miden el trato en una contratación, no en una posta."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -5996,6 +6056,66 @@
       {
         "metodo": "Zona de acuerdo en una negociación",
         "dice": "Busca un precio que convenga a dos partes."
+      }
+    ]
+  },
+  {
+    "id": "clima-gerencias",
+    "caps": [
+      206
+    ],
+    "caso": "Una encuesta de clima se entrega por gerencia. Un tablero deja [combinar todos los filtros] y oculta los grupos con menos de 5 personas.",
+    "metodo": "Revisión de datos que salen por resta",
+    "ficha": "dato-restado",
+    "porque": "Dos filtros que se diferencian en una persona revelan su respuesta, aunque los dos grupos sean grandes.",
+    "otros": [
+      {
+        "metodo": "Subir el mínimo a 10 personas",
+        "dice": "La resta entre 30 y 29 sigue funcionando."
+      },
+      {
+        "metodo": "Quitar los nombres de la base",
+        "dice": "El tablero nunca los mostró."
+      }
+    ]
+  },
+  {
+    "id": "ventas-cemento",
+    "caps": [
+      206
+    ],
+    "caso": "Un informe quiere publicar las ventas de cada sector. En uno hay 30 empresas, pero [una vende casi todo].",
+    "metodo": "Regla del p por ciento",
+    "ficha": "total-dominado",
+    "porque": "Mide cuánto podría acertar la segunda empresa al restar sus propias ventas.",
+    "otros": [
+      {
+        "metodo": "Mínimo de casos por celda",
+        "dice": "Con 30 empresas se cumple, y el total delata igual a la mayor."
+      },
+      {
+        "metodo": "Redondear a millones",
+        "dice": "El redondeo es chico frente a la cifra de la mayor."
+      }
+    ]
+  },
+  {
+    "id": "tablas-tablero",
+    "caps": [
+      206
+    ],
+    "caso": "Un ministerio publicará cada mes cientos de tablas con registros de salud y necesita [una garantía que no dependa de qué otras bases existan].",
+    "metodo": "Privacidad diferencial",
+    "ficha": "privacidad-diferencial",
+    "porque": "Es la única de las tres que da un límite para cualquier cruce, a cambio de error en los conteos chicos.",
+    "otros": [
+      {
+        "metodo": "Cinco personas por grupo",
+        "dice": "Protege esa tabla. No dice nada de lo que pasa al cruzarla con otra."
+      },
+      {
+        "metodo": "Datos sintéticos",
+        "dice": "Por sí solos no dan una garantía."
       }
     ]
   },

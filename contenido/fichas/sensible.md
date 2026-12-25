@@ -116,6 +116,7 @@ Si la conducta la tiene el 20 %, los que dicen que sí son $\tfrac16+\tfrac46\cd
 - **En la lista, si alguien marca todas las frases,** su secreto se descubre. Elige frases que casi nadie tenga todas a la vez.
 - **Casi no sirve para saber quiénes son.** Se puede comparar grupos, con mucho error.
 - **Si interesa entender el tema y no contar cuántos,** conviene una [[entrevista-profunda|entrevista en profundidad]].
+- **La gente ya respondió la verdad** y lo que falta es publicar sin exponerla. Ahí el azar se agrega al resultado: [[privacidad-diferencial]].
 
 ## En R
 ```r

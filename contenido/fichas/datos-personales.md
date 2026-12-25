@@ -70,6 +70,7 @@ La primera. Conviene tener escrito desde antes quién avisa y con qué datos.
 - **Otros países tienen otras reglas.** Un financiador europeo puede pedir también las suyas.
 - **Un aviso de dos páginas no informa.** Se lee en un minuto, y el texto completo queda a mano.
 - **Las grabaciones y las fotos identifican.** La voz también.
+- **Hay permiso para compartir y falta decidir cómo.** Las opciones están en [[acceso-datos]].
 
 ## En R
 ```r
