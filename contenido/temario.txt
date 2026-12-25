@@ -184,3 +184,11 @@ tabla-cruzada|25|B|Tabla cruzada|tipos-variable|condicional
 correlacion|25|C|Correlación|covarianza,recta|
 rangos|25|B|Correlación por rangos|correlacion|tipos-variable
 grafico|25|B|Elección del gráfico|tipos-variable|cuantiles,tabla-cruzada
+regresion-media|31|C|Regresión a la media|promedio-grupo,covarianza,recta,linea-base|
+series-interrumpidas|31|B|Series de tiempo interrumpidas|recta,contrafactual|did,rd
+triple-diferencia|31|B|Triple diferencia|paralelas|efectos-grupo
+doble-robustez|31|C|Doble robustez|emparejar,promedio-grupo|recta
+no-medido|31|B|Sensibilidad a un factor no medido|omitida,emparejar|aguanta
+mediacion|31|B|Mediación|sorteo,malos,omitida|varias-versiones
+contribucion|31|B|Análisis de contribución|teoria-cambio,contrafactual|
+rastreo-procesos|31|B|Rastreo de procesos|condicional,contribucion|
