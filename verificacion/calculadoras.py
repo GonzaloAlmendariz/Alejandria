@@ -517,6 +517,95 @@ def _(n, p, k):
     return [float(x) for x in (uno[int(k)], sum(uno[: int(k) + 1]), sum(uno[int(k):]), n * q, math.sqrt(n * q * (1 - q)))]
 
 
+@caso("dos-medias", a=62, s=10, n=40, b=57, t=14, m=60)
+@caso("dos-medias", a=3.1, s=2, n=12, b=4.5, t=0.8, m=30)
+def _(a, s, n, b, t, m):
+    # Los grados de libertad son los de una chi cuadrado que varía igual que el error estimado.
+    va, vb = s * s / n, t * t / m
+    gl = 2 * (va + vb) ** 2 / (2 * va**2 / (n - 1) + 2 * vb**2 / (m - 1))
+    e, k = math.hypot(s / math.sqrt(n), t / math.sqrt(m)), t975(gl)
+    return [a - b, e, a - b - k * e, a - b + k * e, gl, (a - b) / e]
+
+
+@caso("dos-proporciones", x=60, n=200, y=40, m=200)
+@caso("dos-proporciones", x=30, n=400, y=55, m=350)
+def _(x, n, y, m):
+    p, q, h = x / n, y / m, 1e-6
+    vp, vq = p * (1 - p) / n, q * (1 - q) / m
+    pend = lambda r: (math.log(r + h) - math.log(r - h)) / (2 * h)  # método delta, con la pendiente medida
+    e, u = Z * math.sqrt(vp + vq), Z * math.sqrt(vp * pend(p) ** 2 + vq * pend(q) ** 2)
+    return [100 * (p - q), 100 * (p - q - e), 100 * (p - q + e), p / q, math.exp(math.log(p / q) - u), math.exp(math.log(p / q) + u), x * (m - y) / ((n - x) * y)]
+
+
+@caso("wilson", x=2, n=20)
+@caso("wilson", x=0, n=50)
+@caso("wilson", x=390, n=400)
+def _(x, n):
+    # Los valores reales que quedan a un margen del observado, buscados de a poco.
+    p = x / n
+    f = lambda r: (r - p) - Z * math.sqrt(r * (1 - r) / n)
+    g = lambda r: (r - p) + Z * math.sqrt(r * (1 - r) / n)
+    return [0 if x == 0 else 100 * raiz(g, 0, p), 100 * raiz(f, p, 1), 100 * p]
+
+
+@caso("equivalencia", d=0.8, e=0.9, m=3)
+@caso("equivalencia", d=-1.5, e=0.5, m=3)
+@caso("equivalencia", d=0.8, e=2, m=3)
+def _(d, e, m):
+    k = raiz(lambda z: NORMAL.cdf(z) - 0.95, 0, 5)
+    return [d - k * e, d + k * e, max(1 - NORMAL.cdf((d + m) / e), NORMAL.cdf((d - m) / e))]
+
+
+@caso("colinealidad", r=0.9, e=0.103)
+@caso("colinealidad", r=-0.5, e=2)
+def _(r, e):
+    # Varianza del coeficiente con la matriz inversa de (X'X), y con las variables sin relación.
+    con = 1 / (1 - r * r) if abs(r) < 1 else None
+    a, b = ols([[1, r], [r, 1]], [1, 0])
+    assert abs(a - con) < 1e-9 and abs(b + r * con) < 1e-9
+    return [a, math.sqrt(a), e / math.sqrt(a)]
+
+
+@caso("prediccion", p=64, s=8, n=100, x=12, m=10, d=2.01)
+@caso("prediccion", p=-3, s=1.5, n=12, x=1, m=4, d=2)
+def _(p, s, n, x, m, d):
+    # Varianza de la altura en el centro, más la de la pendiente por la distancia.
+    altura, pendiente = s * s / n, s * s / ((n - 1) * d * d)
+    v = altura + pendiente * (x - m) ** 2
+    t = t975(n - 2)
+    return [p - t * math.sqrt(s * s + v), p + t * math.sqrt(s * s + v), p - t * math.sqrt(v), p + t * math.sqrt(v)]
+
+
+@caso("regresion-conteos", a=120, s=60000, b=180, t=60000, f=4)
+@caso("regresion-conteos", a=30, s=5, b=12, t=4, f=1)
+def _(a, s, b, t, f):
+    # La información de la verosimilitud: matriz de 2 por 2 con los conteos ajustados, invertida.
+    ybb, y11 = a + b, a
+    v = f * ybb / (ybb * y11 - y11 * y11)
+    r = (a * t) / (b * s)
+    e = math.sqrt(v)
+    return [r, r / math.exp(Z * e), r * math.exp(Z * e), e]
+
+
+@caso("imputacion-multiple", q="4.2 5.1 4.6 5.4 4.7", e="1 1 1 1 1")
+@caso("imputacion-multiple", q="-0.3 0.1 0.4", e="0.5 0.6 0.4")
+def _(q, e):
+    m = len(q)
+    entre = sum((a - b) ** 2 for a in q for b in q) / (2 * m * (m - 1))  # varianza por parejas
+    dentro = sum(v * v for v in e) / m
+    total = dentro + entre + entre / m
+    return [sum(q) / m, math.sqrt(total), math.sqrt(dentro), 100 * (1 - dentro / total)]
+
+
+@caso("clasificacion", a=0.8, b=0.9, p=0.2)
+@caso("clasificacion", a=0.8, b=0.9, p=0.05)
+def _(a, b, p):
+    # Un millón de casos repartidos en las cuatro casillas.
+    si, no = 1e6 * p, 1e6 * (1 - p)
+    va, fa = si * a, no * (1 - b)
+    return [va / (va + fa), 100 * (no - fa) / (no - fa + si - va), 100 * (va + fa) / 1e6]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

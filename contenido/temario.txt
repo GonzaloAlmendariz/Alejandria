@@ -161,6 +161,15 @@ traduccion|21|B|Traducción de un cuestionario|cognitiva,sorteo|validez
 conjunto|21|B|Análisis conjunto|sorteo,agrupados|
 kappa|21|C|Acuerdo entre codificadores|covarianza,independencia,fiabilidad|
 nps|21|C|Índice de recomendación (NPS)|covarianza,cuanta-gente|var-combinacion
+marco|22|B|Marco muestral|inclusion,no-responde|
+segmentos|22|B|Listado y segmentos|dos-etapas,marco|sistematico
+persona-hogar|22|C|Selección de una persona por hogar|condicional,covarianza,desiguales|
+dos-fases|22|C|Muestreo en dos fases|estratos,fpc,segunda-visita|lagrange
+marco-doble|22|C|Marcos superpuestos|marco,horvitz|var-combinacion
+rondas|22|C|Cambio entre dos rondas|covarianza,deff|var-combinacion
+puntos|22|B|Encuestas en lugares|persona-hogar|
+lotes|22|B|Clasificación por lotes|poder,intervalo|
+captura|22|C|Captura y recaptura|contar-muestras,sorteado,marco|
 teoria-cambio|23|B|Teoría del cambio|contrafactual|
 marco-logico|23|B|Marco lógico|teoria-cambio|
 indicadores|23|B|Indicadores y metas|teoria-cambio|validez
@@ -193,6 +202,36 @@ lognormal|26|B|Distribución lognormal|normal|log,centro
 exponencial|26|B|Distribución exponencial|poisson|
 ji-t-f|26|B|Chi cuadrado, t y F|normal|t-no-z,ji
 ajuste-distribucion|26|B|Comparación con una distribución|normal,cuantiles|ji
+dos-medias|27|C|Comparación de dos promedios|error-estandar,t-no-z|ji-t-f
+pareadas|27|B|Mediciones pareadas|dos-medias,covarianza|
+dos-proporciones|27|C|Comparación de dos porcentajes|dos-medias|delta,log
+wilson|27|B|Intervalo de Wilson|intervalo|binomial
+fisher|27|B|Prueba exacta de Fisher|hipergeometrica|ji
+anova|27|C|Análisis de varianza|dos-medias,entre-dentro|ji-t-f
+tamano-efecto|27|B|Tamaño del efecto|dos-medias|normal
+mann-whitney|27|B|Prueba de Mann-Whitney|dos-medias|rangos
+permutacion|27|B|Prueba de permutación|valor-p,contar-muestras|
+equivalencia|27|B|Prueba de equivalencia|intervalo,no-es-no|emd
+r-cuadrado|28|B|Coeficiente de determinación|recta|correlacion
+diagnostico|28|B|Diagnóstico de una regresión|recta,robusto|ajuste-distribucion
+influencia|28|B|Casos influyentes|diagnostico|atipicos
+colinealidad|28|C|Colinealidad|residuos,omitida|correlacion
+categoricas|28|B|Variables categóricas en una regresión|recta|anova
+curvas|28|B|Relaciones curvas|recta|log
+prediccion|28|C|Intervalo de predicción|recta,intervalo|robusto
+sobreajuste|28|B|Sobreajuste|r-cuadrado|muchas
+validacion-cruzada|28|B|Validación cruzada|sobreajuste|influencia
+criterios|28|B|AIC y BIC|verosimilitud,sobreajuste|validacion-cruzada
+contraccion|28|C|Ridge y lasso|sobreajuste,minimo|colinealidad,validacion-cruzada
+regresion-conteos|29|C|Regresión de Poisson|poisson,si-no|binomial-negativa,delta
+multinomial|29|B|Regresión con varias categorías|si-no|likert
+cuantilica|29|B|Regresión por cuantiles|recta,cuantiles|efectos-grupo
+supervivencia|29|C|Curva de Kaplan-Meier|condicional,delta|exponencial
+cox|29|B|Modelo de Cox|supervivencia|regresion-conteos
+faltantes|29|B|Datos faltantes|no-responde|perdidos
+imputacion-multiple|29|C|Imputación múltiple|faltantes,promedio-grupo|varias-aulas
+clasificacion|29|B|Aciertos y errores al clasificar|condicional|mann-whitney,validacion-cruzada
+autocorrelacion|29|B|Datos en el tiempo|error-estandar,correlacion|icc
 regresion-media|31|C|Regresión a la media|promedio-grupo,covarianza,recta,linea-base|
 series-interrumpidas|31|B|Series de tiempo interrumpidas|recta,contrafactual|did,rd
 triple-diferencia|31|B|Triple diferencia|paralelas|efectos-grupo
@@ -210,15 +249,6 @@ sesgo-publicacion|32|B|Sesgo de publicación|metaanalisis,poder|plan-analisis
 escala|32|B|Paso de un piloto a gran escala|heterogeneidad,otro-lugar,regresion-media|condicional
 presentar-efecto|32|B|Presentación de un efecto|contrafactual,intervalo|emd,costo-efectividad
 revisar-evaluacion|32|B|Revisión de una evaluación ajena|metodos,perdidos,balance,agrupados|plan-analisis
-marco|22|B|Marco muestral|inclusion,no-responde|
-segmentos|22|B|Listado y segmentos|dos-etapas,marco|sistematico
-persona-hogar|22|C|Selección de una persona por hogar|condicional,covarianza,desiguales|
-dos-fases|22|C|Muestreo en dos fases|estratos,fpc,segunda-visita|lagrange
-marco-doble|22|C|Marcos superpuestos|marco,horvitz|var-combinacion
-rondas|22|C|Cambio entre dos rondas|covarianza,deff|var-combinacion
-puntos|22|B|Encuestas en lugares|persona-hogar|
-lotes|22|B|Clasificación por lotes|poder,intervalo|
-captura|22|C|Captura y recaptura|contar-muestras,sorteado,marco|
 tamano-campo|33|B|Viviendas a visitar|cuanta-gente,deff,prueba-piloto|
 tasas|33|B|Tasa de respuesta|no-responde|
 reemplazos|33|B|Reemplazos|no-responde,tamano-campo|segunda-visita
