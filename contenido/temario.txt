@@ -449,6 +449,15 @@ propension-respuesta|81|B|Propensión a responder|no-responde|pesos-participacio
 respuestas-tardias|81|B|Respuestas tardías|no-responde|segunda-visita
 opcion-no-sabe|81|B|Opción "No sabe"|redaccion|cambio-pregunta
 duracion-cuestionario|81|B|Duración de un cuestionario|prueba-piloto|cuestionario-dividido
+comparacion-pares|82|C|Comparación por parejas|si-no,verosimilitud,derivada|mejor-peor
+ordenar-opciones|82|B|Preguntas de ordenar|orden-preguntas|comparacion-pares
+matriz-preguntas|82|B|Preguntas en cuadro|escalas|respuestas-apuradas
+preguntas-filtro|82|B|Preguntas filtro|respuesta-pasos|duracion-cuestionario
+lista-si-no|82|B|Lista con sí o no en cada opción|redaccion|varias-menciones
+deslizador|82|B|Barra para contestar|escalas|modo
+rangos-respuesta|82|B|Rangos de una pregunta de frecuencia|respuesta-pasos|recuerdo
+ingreso-tramos|82|B|Ingreso por tramos|rangos-respuesta|faltantes,ricos-encuesta
+pregunta-control|82|B|Pregunta de control|condicional|respuestas-apuradas
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
