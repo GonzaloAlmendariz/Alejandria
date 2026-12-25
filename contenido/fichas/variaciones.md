@@ -92,6 +92,7 @@ Es una confusión muy común en las encuestas de opinión. Un cuestionario debe 
 - **Con bases muy chicas.** De 2 casos a 6 es un alza de 200 %. Se dan los números.
 - **Si el año anterior fue anormal,** como 2020, la variación anual habla más de ese año que de este. Se compara también con uno normal.
 - **En una encuesta,** la variación tiene su propio margen: [[rondas|cambio entre dos rondas]].
+- **El crecimiento de un año depende de cómo terminó el anterior.** Cuánto se hereda está en [[arrastre]].
 
 ## En R
 ```r

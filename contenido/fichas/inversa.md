@@ -139,6 +139,7 @@ $$\n{1}{2\cdot2}-\n{2}{4\cdot1}=0$$
 - **Solo para matrices cuadradas.** Tu base no tiene inversa. $X'X$ sí, si ninguna columna sobra.
 - **El VIF supone lo demás igual.** Agregar una variable que explica mucho de $y$ baja $\sigma^2$, y puede compensar.
 - **En un programa, no calcules la inversa para resolver.** Usa `solve(A, b)`.
+- **Un uso con dinero:** cuánto debe producir cada sector para cumplir con una demanda, en [[insumo-producto]].
 
 ## En R
 ```r

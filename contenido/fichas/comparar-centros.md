@@ -95,6 +95,7 @@ La primera.
 - **Con pocos centros y muchos productos** casi todos salen eficientes, cada uno en lo suyo. Suele pedirse que haya al menos tres centros por cada recurso y producto.
 - **Cuenta cantidad, no calidad.** Un centro que atiende en dos minutos sale muy bien.
 - **No trae margen de error.** Una diferencia de pocos puntos puede ser de un mes a otro.
+- **La pregunta es quién aprovecha mejor su personal,** y no quién atiende mejor. Para eso está [[eficiencia-relativa]].
 
 ## En R
 ```r

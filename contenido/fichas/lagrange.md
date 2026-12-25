@@ -244,6 +244,7 @@ $0.1975+0.5267=0.724$, menos de 2 % más. Como en todo mínimo suave, un error c
 - **Si pide más hogares de los que hay,** se toman todos en esa zona y el resto se reparte de nuevo.
 - **Sirve para una variable.** El reparto óptimo para ingresos puede ser malo para voto.
 - **Los números se redondean,** y hay que volver a sumar el costo.
+- **Todo es proporcional y hay varios límites.** Entonces no hay curva que toque el límite y se usa [[reparto-lineal]].
 
 ## En R
 ```r

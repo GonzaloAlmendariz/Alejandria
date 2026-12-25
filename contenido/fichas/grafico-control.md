@@ -193,6 +193,7 @@ Las bajas eran parte de lo usual y se habrían ido solas. Cada cambio de horario
 - **Si cada mes depende del anterior,** los cambios son chicos y los límites salen demasiado estrechos: ve [[autocorrelacion|autocorrelación]].
 - **Con meses de tamaño muy distinto.** Un porcentaje sobre 20 casos varía más que uno sobre 500, y sus límites se calculan mes a mes.
 - **Estar dentro de los límites no es estar bien.** Un servicio puede ser malo de manera muy estable.
+- **Un cambio pequeño que dura** puede tardar años en sacar un punto. Para eso está la [[suma-acumulada|suma acumulada]].
 
 ## En R
 ```r
