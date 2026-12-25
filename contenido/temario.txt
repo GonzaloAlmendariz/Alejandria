@@ -210,3 +210,12 @@ sesgo-publicacion|32|B|Sesgo de publicación|metaanalisis,poder|plan-analisis
 escala|32|B|Paso de un piloto a gran escala|heterogeneidad,otro-lugar,regresion-media|condicional
 presentar-efecto|32|B|Presentación de un efecto|contrafactual,intervalo|emd,costo-efectividad
 revisar-evaluacion|32|B|Revisión de una evaluación ajena|metodos,perdidos,balance,agrupados|plan-analisis
+reglas-operacion|35|B|Reglas de operación y método|se-puede-sortear,metodos|evaluabilidad
+por-fases|35|B|Entrada por fases|sorteo,did|sortear-manzanas,prohibidas
+invitacion|35|B|Sorteo de una invitación|ofrecido,emd|iv,debil
+fidelidad|35|B|Evaluación de la implementación|teoria-cambio,indicadores|ofrecido
+etica-evaluacion|35|B|Ética de una evaluación|se-puede-sortear|
+matriz-evaluacion|35|B|Matriz de evaluación|criterios-evaluacion,indicadores|marco-logico
+indice-resultados|35|C|Índice de varios resultados|covarianza,muchas,balance|plan-analisis
+efecto-cuantiles|35|B|Efecto en la distribución|contrafactual,sorteo,cuantiles|efectos-grupo
+hallazgos|35|B|Hallazgos, conclusiones y recomendaciones|matriz-evaluacion,presentar-efecto|

@@ -358,5 +358,45 @@
         "dice": "Trata igual a un estudio grande y a uno chico, y confunde no significativo con sin efecto."
       }
     ]
+  },
+  {
+    "id": "agua-tres-anios",
+    "caps": [
+      35
+    ],
+    "caso": "Un programa de agua llegará a los 90 distritos de una región, [30 por año, en un orden que todavía no se decide].",
+    "metodo": "Entrada por fases sorteada",
+    "ficha": "por-fases",
+    "porque": "Todos lo recibirán y no se le niega a nadie. Al sortear el orden, los que esperan muestran qué habría pasado sin el programa.",
+    "otros": [
+      {
+        "metodo": "Sorteo de una invitación",
+        "dice": "Sirve cuando cada quien decide si entra. Aquí el agua llega al distrito completo."
+      },
+      {
+        "metodo": "Sorteo de los cupos",
+        "dice": "Dejaría distritos sin programa para siempre, y el plan es llegar a todos."
+      }
+    ]
+  },
+  {
+    "id": "linea-gratuita",
+    "caps": [
+      35
+    ],
+    "caso": "Una línea telefónica de orientación [atiende a cualquiera que llame]. Pocos la conocen.",
+    "metodo": "Sorteo de una invitación",
+    "ficha": "invitacion",
+    "porque": "No se puede negar la atención. Se sortea quién recibe un mensaje que la explica, y se compara a todos los que lo recibieron con todos los que no.",
+    "otros": [
+      {
+        "metodo": "Sorteo de los cupos",
+        "dice": "No hay cupos que repartir: la línea atiende a todos."
+      },
+      {
+        "metodo": "Entrada por fases sorteada",
+        "dice": "La línea ya funciona para todos. No hay etapas que ordenar."
+      }
+    ]
   }
 ]
