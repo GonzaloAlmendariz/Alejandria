@@ -1260,6 +1260,66 @@
     ]
   },
   {
+    "id": "dos-sabores-mas",
+    "caps": [
+      54
+    ],
+    "caso": "Una heladería tiene sitio para tres sabores nuevos. [Tiene lo que cada persona compraría de una lista de diez], y quiere que casi todos encuentren uno.",
+    "metodo": "Alcance combinado",
+    "ficha": "alcance-combinado",
+    "porque": "Importa a cuántas personas distintas se llega. Los más votados pueden gustar a la misma gente.",
+    "otros": [
+      {
+        "metodo": "Mejor y peor",
+        "dice": "Ordena los sabores. No dice qué grupo de tres llega a más personas."
+      },
+      {
+        "metodo": "Porcentaje que elige cada sabor",
+        "dice": "Cuenta dos veces a quienes les gustan varios."
+      }
+    ]
+  },
+  {
+    "id": "receta-mas-barata",
+    "caps": [
+      54
+    ],
+    "caso": "Una fábrica cambió un ingrediente por otro más barato. [Quiere saber si los clientes sienten la diferencia], antes de preguntar cuál prefieren.",
+    "metodo": "Prueba triangular",
+    "ficha": "prueba-triangular",
+    "porque": "Se prueban tres vasos y se señala el distinto. Se conoce cuántos aciertan por suerte y se descuenta.",
+    "otros": [
+      {
+        "metodo": "Preguntar si notó algo distinto",
+        "dice": "Muchos dicen que sí por quedar bien, y no se sabe cuántos."
+      },
+      {
+        "metodo": "Prueba de preferencia",
+        "dice": "Dice cuál gusta más. Quien no nota nada también elige una."
+      }
+    ]
+  },
+  {
+    "id": "clientes-antiguos-fieles",
+    "caps": [
+      54
+    ],
+    "caso": "Una empresa de internet ve que los clientes de más de un año casi no se van. [Quiere saber si su servicio mejoró] o si pasaría igual.",
+    "metodo": "Retención por grupo de entrada",
+    "ficha": "retencion-clientes",
+    "porque": "Los menos fieles se van primero y la retención sube sola. Se comparan grupos que entraron en fechas distintas, a la misma antigüedad.",
+    "otros": [
+      {
+        "metodo": "Comparar clientes nuevos y antiguos",
+        "dice": "Los antiguos son los que se quedaron. No son comparables."
+      },
+      {
+        "metodo": "Retención total de cada mes",
+        "dice": "Cambia cuando entran más clientes nuevos, aunque el servicio sea igual."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
