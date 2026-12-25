@@ -115,6 +115,7 @@ Si la conducta la tiene el 20 %, los que dicen que sí son $\tfrac16+\tfrac46\cd
 - **Si la gente no entiende o no confía en la moneda,** muchos dirán que no igual, y el resultado sale bajo o hasta negativo.
 - **En la lista, si alguien marca todas las frases,** su secreto se descubre. Elige frases que casi nadie tenga todas a la vez.
 - **Casi no sirve para saber quiénes son.** Se puede comparar grupos, con mucho error.
+- **Si interesa entender el tema y no contar cuántos,** conviene una [[entrevista-profunda|entrevista en profundidad]].
 
 ## En R
 ```r

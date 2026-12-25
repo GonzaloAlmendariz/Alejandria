@@ -538,5 +538,65 @@
         "dice": "Dice quién es pobre según un corte. Aquí se quiere un orden de todos."
       }
     ]
+  },
+  {
+    "id": "por-que-no-van",
+    "caps": [
+      36
+    ],
+    "caso": "Se sabe que el 40 % dejó de ir a los controles. El cliente quiere saber [cómo tomaron esa decisión], y algunas razones dan vergüenza.",
+    "metodo": "Entrevista en profundidad",
+    "ficha": "entrevista-profunda",
+    "porque": "Cada persona cuenta su historia, en privado y en su propio orden.",
+    "otros": [
+      {
+        "metodo": "Grupos focales",
+        "dice": "Delante de otros, lo que da vergüenza no se cuenta."
+      },
+      {
+        "metodo": "Observación de campo",
+        "dice": "Muestra quién va. No muestra por qué alguien decidió no ir."
+      }
+    ]
+  },
+  {
+    "id": "mensaje-de-campana",
+    "caps": [
+      36
+    ],
+    "caso": "Hay tres afiches para una campaña y se quiere ver [cómo los discuten entre vecinos] y qué palabras usan.",
+    "metodo": "Grupos focales",
+    "ficha": "grupos-focales",
+    "porque": "La discusión entre personas parecidas es justo lo que se quiere escuchar.",
+    "otros": [
+      {
+        "metodo": "Entrevista en profundidad",
+        "dice": "Da la opinión de cada uno por separado. Falta cómo se convencen entre ellos."
+      },
+      {
+        "metodo": "Observación de campo",
+        "dice": "Sirve cuando el afiche ya está puesto, para ver quién se detiene a leerlo."
+      }
+    ]
+  },
+  {
+    "id": "usan-el-material",
+    "caps": [
+      36
+    ],
+    "caso": "Todos los docentes dicen que usan el material. Se quiere saber [si lo usan de verdad en clase].",
+    "metodo": "Observación de campo",
+    "ficha": "observacion",
+    "porque": "Mira la clase, con turnos sorteados y una regla de qué cuenta como uso.",
+    "otros": [
+      {
+        "metodo": "Entrevista en profundidad",
+        "dice": "Volvería a recoger lo que dicen que hacen."
+      },
+      {
+        "metodo": "Grupos focales",
+        "dice": "Delante de sus colegas es todavía más difícil admitir que no lo usan."
+      }
+    ]
   }
 ]
