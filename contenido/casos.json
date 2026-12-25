@@ -1980,6 +1980,66 @@
     ]
   },
   {
+    "id": "licencias-sin-registro",
+    "caps": [
+      86
+    ],
+    "caso": "Un municipio dice que entregó 300 licencias numeradas en orden. En la calle se anotan [veinte, y la más alta es la 512].",
+    "metodo": "Números de serie",
+    "ficha": "numeros-serie",
+    "porque": "El número más alto ya pasa de 300, y con el espacio promedio se estima el total.",
+    "otros": [
+      {
+        "metodo": "Promedio de los veinte números",
+        "dice": "El doble del promedio puede dar menos que un número que ya se vio."
+      },
+      {
+        "metodo": "Una encuesta a vendedores",
+        "dice": "Diría cuántos venden hoy, y no cuántas licencias se dieron."
+      }
+    ]
+  },
+  {
+    "id": "padron-con-omisiones",
+    "caps": [
+      86
+    ],
+    "caso": "Se corrige un padrón de beneficiarios. La primera revisión halló 80 omisiones y la segunda, igual de cuidadosa, 20. Hace falta saber [cuántas quedan].",
+    "metodo": "Segunda revisión",
+    "ficha": "segunda-revision",
+    "porque": "Lo que baja de una pasada a otra dice qué parte halla cada una.",
+    "otros": [
+      {
+        "metodo": "Sumar las dos revisiones",
+        "dice": "Da lo encontrado y deja fuera lo que ninguna vio."
+      },
+      {
+        "metodo": "Suponer que ya no queda nada",
+        "dice": "La segunda todavía halló 20."
+      }
+    ]
+  },
+  {
+    "id": "camiones-de-basura",
+    "caps": [
+      86
+    ],
+    "caso": "Un municipio de 40 000 habitantes necesita saber [cuántos kilos de basura salen de las casas cada día].",
+    "metodo": "Residuos por habitante",
+    "ficha": "residuos-hogar",
+    "porque": "Se pesa una semana en hogares sorteados y se lleva a la población.",
+    "otros": [
+      {
+        "metodo": "Preguntar a cada hogar cuánta basura bota",
+        "dice": "Casi nadie lo sabe."
+      },
+      {
+        "metodo": "Pesar un camión un lunes",
+        "dice": "Trae lo del fin de semana y lo de los negocios."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
