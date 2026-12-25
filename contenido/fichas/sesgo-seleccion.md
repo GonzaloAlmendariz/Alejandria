@@ -216,6 +216,7 @@ Ese $-2$ es el efecto, 2, menos los 4 que ya los separaban.
 - **La descomposición vale siempre, pero no se puede calcular.** Uno de sus números no se observa nunca.
 - **Que los grupos se parezcan en edad e ingreso no prueba que se parezcan en todo.** Las ganas o el apoyo de la familia casi nunca se miden.
 - **Quitar gente también selecciona.** Analizar solo a quienes terminaron el programa crea un sesgo nuevo.
+- **¿Hay sesgo o no?** Una manera de descubrirlo es mirar un resultado que el programa no podía cambiar: ve [[control-negativo|control negativo]].
 
 ## En R
 ```r

@@ -254,6 +254,7 @@ El error está en el efecto del programa. La diferencia final, 7, incluye los 2 
 - **Si el programa llegó en fechas distintas.** La regresión habitual puede dar un resultado muy equivocado. Mira [[prohibidas|comparaciones prohibidas]].
 - **Con pocos grupos.** Dos distritos son dos datos, aunque encuestes a muchas personas en ellos.
 - **Si en el lugar del programa ocurrió otra cosa en esas fechas.** Un grupo del mismo lugar que no podía recibirlo permite descontarla: ve [[triple-diferencia|triple diferencia]].
+- **Si entre una ronda y otra cambió la gente,** la resta mezcla el efecto con ese cambio: ve [[cambio-composicion|cambio de composición]].
 
 ## En R
 ```r

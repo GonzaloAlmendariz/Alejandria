@@ -82,6 +82,7 @@ La primera. Ayuda haber tenido desde el inicio a más de una persona como usuari
 - **No todos los usuarios deben decidir el método.** Ayudan con las preguntas. Lo que hace falta para responderlas lo sostiene el equipo.
 - **El mapa es una opinión.** Se hace entre varios y se revisa, porque el poder y el interés cambian.
 - **Trabajar cerca puede costar independencia.** Los hallazgos no se negocian: ve [[presion-resultados|presión sobre los resultados]].
+- **Quien usa el informe no es siempre quien puede frenar la decisión.** Para eso está el [[mapa-actores|mapa de actores]].
 
 ## Para el informe
 :::anota

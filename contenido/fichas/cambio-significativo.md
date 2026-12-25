@@ -84,6 +84,7 @@ La primera. También se busca a quienes dejaron el programa.
 - **Favorece a quien cuenta bien** y a los cambios que gusta oír.
 - **Toma tiempo de mucha gente,** sobre todo en las reuniones para elegir. Si se omiten, quedan anécdotas sueltas.
 - **Funciona mejor junto a otro método:** una encuesta para saber cuántos y un [[rastreo-procesos|rastreo de procesos]] para saber si fue por el programa.
+- **Para contar el camino completo,** y no solo los cambios, se hace una [[sistematizacion|sistematización]].
 
 ## Para el informe
 :::anota

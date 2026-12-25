@@ -615,3 +615,22 @@ comparar-centros|70|B|Comparación entre centros|indicadores|verificar-registros
 arbol-problemas|70|B|Árbol de problemas|teoria-cambio|marco-logico
 diagnostico-organizacion|70|B|Diagnóstico de una organización|matriz-evaluacion|entrevista-profunda
 ciclo-mejora|70|B|Ciclos de mejora|grafico-control|prueba-rapida
+pocos-tratados|71|C|Pocos lugares con programa|valor-p,did,var-combinacion|permutacion
+sorteo-dos-niveles|71|C|Sorteo en dos niveles|derrames,sorteo|escala
+control-negativo|71|B|Control negativo|sesgo-seleccion|no-medido
+regresion-quiebre|71|B|Regresión con quiebre|rd|filtraciones
+exposicion-choque|71|B|Exposición a un choque|iv,paralelas|series-interrumpidas
+cambio-composicion|71|B|Cambio de composición|did|kitagawa
+aprendizaje-controles|71|B|Controles con aprendizaje automático|residuos,malos|doble-robustez
+duracion-efecto|71|B|Duración de un efecto|contrafactual|valor-presente
+programa-universal|71|B|Programa que ya llega a todos|did|sintetico
+evaluacion-diseno|72|B|Evaluación de diseño|teoria-cambio,arbol-problemas|marco-logico
+evaluacion-rapida|72|B|Evaluación rápida|independencia|saturacion
+evaluacion-desarrollo|72|B|Evaluación de desarrollo|teoria-cambio|ciclo-mejora
+sistematizacion|72|B|Sistematización de experiencias|entrevista-profunda|contribucion
+mapa-actores|72|B|Mapa de actores|usuarios-estudio|criterios-multiples
+delphi|72|B|Método Delphi|escalas|rangos-expertos
+rastreo-gasto|72|B|Rastreo del gasto|indicadores|verificar-registros
+costo-tramite|72|B|Costo de un trámite|camino-usuario|impacto-regulatorio
+impacto-regulatorio|72|B|Impacto de una norma|costo-beneficio|costo-tramite
+pago-resultados|72|C|Pago por resultados|poder,normal|trampas-meta

@@ -205,6 +205,7 @@ No hay casos entre 7 y 8, así que los límites de (a) no se pueden mirar: hay q
 - **El resultado no vale lejos del corte.**
 - **Si en el mismo corte empieza otro programa,** el salto es la suma de los dos. En el Perú, un mismo puntaje de pobreza abre varios.
 - **Curvas de grado alto con toda la muestra** pueden crear un salto donde no lo hay. Usa rectas y una ventana.
+- **Si en el corte cambia la pendiente y no hay salto,** se usa una [[regresion-quiebre|regresión con quiebre]].
 
 ## En R
 ```r

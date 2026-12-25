@@ -83,6 +83,7 @@ La primera. Quien tiene más autoridad opina al final, o no opina.
 - **La experiencia tiene que ser sobre esa pregunta.** Saber mucho de salud no ayuda a estimar costos de transporte.
 - **Con intereses de por medio,** quien se beneficia de un número alto no es una fuente neutral.
 - **Estirar en proporción** es una convención sencilla. Puede dar un mínimo imposible, como un costo negativo.
+- **Si se busca un acuerdo y no un número,** se usan rondas: ve [[delphi|método Delphi]].
 
 ## En R
 ```r

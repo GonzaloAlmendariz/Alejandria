@@ -67,6 +67,7 @@ El control empeora, y la diferencia crece por los dos lados. El curso puede no c
 ## Cuándo no vale
 - **Un sorteo por persona no detecta derrames.** Hace falta un grupo lejano que no pudo recibirlos.
 - **Separar no siempre alcanza.** La información y los precios llegan más lejos que un contagio.
+- **Para medirlo y no solo evitarlo** se hace un [[sorteo-dos-niveles|sorteo en dos niveles]].
 - **Si interesa por dónde pasa el efecto,** se mide la red: [[umbral-red]] y [[contagio-parecido]].
 
 ## Dónde leerlo
