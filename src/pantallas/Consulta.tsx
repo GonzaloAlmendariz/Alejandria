@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { alDia } from "../avance/almacen";
 import { Buscador } from "../buscador/Buscador";
-import { CAPITULOS, porId, traeFicha } from "../catalogo";
+import { capituloDe, porId, traeFicha } from "../catalogo";
 import type { Ficha } from "../tipos";
 import { Boton, Copiable, Html } from "../comun/piezas";
 import { datosDados } from "./Calculadora";
@@ -27,7 +27,7 @@ export function Consulta() {
   const f = ficha && porId.get(ficha.id);
   return <div className="consulta"><Buscador abierto={abierto} cierra={() => { if (abierto) cierra(); }} />
     {ficha && f && <div className="vista" ref={boton}>
-      <p className="menor">Capítulo {f.cap}, {CAPITULOS[f.cap - 1].titulo}</p>
+      <p className="menor">Capítulo {f.cap}, {capituloDe(f.cap).titulo}</p>
       <h1>{f.titulo}</h1>
       <Html html={f.respuesta} />
       {ficha.formula && <Html html={ficha.formula} clase="ec" />}

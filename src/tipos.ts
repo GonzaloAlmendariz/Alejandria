@@ -19,8 +19,10 @@ export type Base = {
 };
 export type Resumen = Base & { escrita: boolean; /** Las fichas que menciona su demostración. */ cita: string[]; /** Palabras para buscarla que no son su nombre. */ cotidianas: string[]; /** Cómo se escribe su fórmula en libros y en R. */ formas: string[]; /** Las funciones de su código de R. */ funciones: string[]; clases: number; /** De qué familia es cada error previsto: "agrupados-p1:1.48". */ familias?: Record<string, string>; partes: TipoSeccion[]; problemas: string[] };
 export type Ficha = Base & { formula: string; apuesta: { p: string; o: string[]; x: string } | null; confunde: { con: string; dice: string }[]; /** Lo que otras fichas dicen de esta al compararse. */ comparada: { de: string; dice: string }[]; secciones: Seccion[] };
+/** Las cuatro partes del temario. Cada capítulo dice en su archivo a cuál pertenece. */
+export type ClaveParte = "estadistica" | "muestreo" | "impacto" | "matematica";
 export type Capitulo = {
-  n: number; pregunta: string; texto: string; entrada: { ficha: string; p: string; o: string[]; x: string }[];
+  n: number; titulo: string; parte: ClaveParte; pregunta: string; texto: string; entrada: { ficha: string; p: string; o: string[]; x: string }[];
   secciones: ({ tipo: "texto"; titulo: string; html: string; margen: { titulo: string; html: string }[] } | { tipo: "figura"; titulo: string; figura: string; html: string; margen: [] })[];
 };
 /** Una palabra que nombra varias cosas, con la ficha de cada una. */

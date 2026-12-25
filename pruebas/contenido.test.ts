@@ -21,17 +21,19 @@ const ids = new Set(temario.map((t) => t.id)), llano = (h: string) => h.replace(
 const figuras = (cap: number) => { const r = path.join(raiz, `src/figuras/cap${String(cap).padStart(2, "0")}.ts`); return fs.existsSync(r) ? [...fs.readFileSync(r, "utf8").matchAll(/export const (\w+): Figura/g)].map((m) => m[1].replace(/[A-Z]/g, (l) => `-${l.toLowerCase()}`)) : []; };
 
 describe("temario", () => {
-  it("tiene 20 capítulos y ninguna ficha pide algo de más adelante", () => {
-    expect(new Set(temario.map((t) => t.cap)).size).toBe(20);
+  it("cada capítulo tiene su archivo y su dibujo, y ninguna ficha pide algo de más adelante", () => {
+    const nums = [...new Set(temario.map((t) => t.cap))].sort((a, b) => a - b);
+    expect(capitulos.map((c) => c.n).sort((a, b) => a - b)).toEqual(nums);
+    expect(nums.slice(0, 20)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+    for (const n of nums) expect(fs.existsSync(path.join(raiz, `src/figuras/portadas/${String(n).padStart(2, "0")}.svg`)), `dibujo del capítulo ${n}`).toBe(true);
     const orden = new Map(temario.map((t, i) => [t.id, i]));
     for (const t of temario) for (const n of t.necesita) { expect(ids.has(n), `${t.id} pide ${n}`).toBe(true); expect(orden.get(n)!, `${t.id} pide ${n}`).toBeLessThan(orden.get(t.id)!); }
     for (const t of temario) for (const n of t.mejor) expect(ids.has(n), `${t.id} menciona ${n}`).toBe(true);
   });
 });
 
-it("los 20 capítulos abren con párrafos que presentan el tema", () => {
+it("los capítulos abren con párrafos que presentan el tema", () => {
   const breves = capitulos.filter((c) => (c.texto?.match(/<p>/g) ?? []).length < 2).map((c) => c.n);
-  expect(capitulos.length).toBe(20);
   expect(breves).toEqual([]);
 });
 

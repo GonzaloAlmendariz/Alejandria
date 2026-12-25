@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type KeyboardEvent } from "react";
-import { CAPITULOS, dinamicas, historias, parteDe, porId } from "../catalogo";
+import { capituloDe, dinamicas, historias, parteDe, porId } from "../catalogo";
 import { NoEncontrada } from "../comun/Aviso";
 import { Boton, Html, ve } from "../comun/piezas";
 import { monta } from "../figuras";
@@ -55,7 +55,7 @@ function Relato({ h }: { h: Datos }) {
       <aside className="margen"><h4>Idea principal</h4><Html html={h.queda} clase="" /></aside>
       <aside className="margen"><h4>{h.duda.titulo}</h4><Html html={h.duda.html} clase="" /></aside>
       <aside className="margen fuentes"><h4>Fuentes</h4><Html html={h.fuentes} clase="" /></aside></div></div>
-      <div className="fila" style={{ marginTop: 40 }}>{h.fichas.map((x) => <Boton key={x} principal onClick={() => ve(`/ficha/${x}`)}>{porId.get(x)!.titulo}</Boton>)}{h.capitulos.map((c) => <Boton key={c} onClick={() => ve(`/capitulo/${c}`)}>Capítulo {c}: {CAPITULOS[c - 1].titulo}</Boton>)}<Boton onClick={() => ve(`/historia/${sigue.id}`)}>Historia siguiente: {sigue.titulo}</Boton></div>
+      <div className="fila" style={{ marginTop: 40 }}>{h.fichas.map((x) => <Boton key={x} principal onClick={() => ve(`/ficha/${x}`)}>{porId.get(x)!.titulo}</Boton>)}{h.capitulos.map((c) => <Boton key={c} onClick={() => ve(`/capitulo/${c}`)}>Capítulo {c}: {capituloDe(c).titulo}</Boton>)}<Boton onClick={() => ve(`/historia/${sigue.id}`)}>Historia siguiente: {sigue.titulo}</Boton></div>
     </div></div>
   </article>;
 }

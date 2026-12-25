@@ -338,8 +338,9 @@ export function resumen(f) {
 export function compilaCapitulo(archivo) {
   const [c, cuerpo] = cabecera(archivo);
   const [, partes] = corta(cuerpo, "##");
+  if (!c.titulo || !["estadistica", "muestreo", "impacto", "matematica"].includes(c.parte)) throw new Error(`${archivo}: la cabecera necesita "titulo" y "parte" (estadistica, muestreo, impacto o matematica)`);
   return {
-    n: Number(path.basename(archivo, ".md")), pregunta: c.pregunta, texto: c.texto ? texto(c.texto) : "",
+    n: Number(path.basename(archivo, ".md")), titulo: c.titulo, parte: c.parte, pregunta: c.pregunta, texto: c.texto ? texto(c.texto) : "",
     entrada: (c.entrada ?? []).map((q) => ({ ficha: q.ficha, p: texto(q.p, true), o: q.o.map((o) => texto(o, true)), x: texto(q.x, true) })),
     secciones: partes.map(([titulo, dentro]) => {
       const fig = titulo.match(/^Figura ([a-z0-9-]+) \| (.+)$/);

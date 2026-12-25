@@ -1,7 +1,7 @@
 import { EnRepaso } from "../comun/EnRepaso";
 import { useEffect, useRef, useState } from "react";
 import { anota, avanceActual, useAvance } from "../avance/almacen";
-import { abiertas, CAPITULOS, dinamicas, fichas, guiasDe, historias, porId, traeFicha } from "../catalogo";
+import { abiertas, capituloDe, dinamicas, fichas, guiasDe, historias, porId, traeFicha } from "../catalogo";
 import { pasoGuardado } from "../avance/estudio";
 import { guardadas } from "../avance/eventos";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
@@ -48,7 +48,7 @@ export function Ficha({ id }: { id: string }) {
   usePorPartes(hoja, modo + Boolean(f));
   useEffect(() => (hoja.current ? ajustaFormulas(hoja.current) : undefined), [modo, f]);
   if (!base) return <NoEncontrada titulo="Ficha no encontrada" causa="Ninguna ficha tiene esta dirección. Es posible que haya cambiado de nombre." />;
-  const cap = CAPITULOS[base.cap - 1], despues = fichas.filter((x) => x.necesita.includes(id));
+  const cap = capituloDe(base.cap), despues = fichas.filter((x) => x.necesita.includes(id));
   const migas = <nav className="migas" aria-label="Ubicación"><a href={`#/capitulo/${cap.n}`}>Capítulo {cap.n}: {cap.titulo}</a></nav>;
   if (!base.escrita) return <div className="banda"><div className="ancho">{migas}<h1>{base.titulo}</h1><div className="borrador" style={{ marginTop: 24, maxWidth: 592 }}><b>Ficha sin escribir</b><p className="aviso">Está en el temario y todavía no tiene contenido.</p></div>{base.necesita.length > 0 && <><p className="rotulo" style={{ marginBottom: 8 }}>Fichas previas</p><div className="fila">{base.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div></>}</div></div>;
   if (!f && falla) return <Aviso pagina titulo={base.titulo} causa="No se pudo abrir la ficha."><Boton principal onClick={() => { ponFalla(false); ponVez(vez + 1); }}>Reintentar</Boton><Boton onClick={abreBuscador}>Buscar</Boton></Aviso>;

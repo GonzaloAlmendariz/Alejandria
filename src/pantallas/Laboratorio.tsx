@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { anota, useAvance } from "../avance/almacen";
 import type { Seguridad } from "../avance/eventos";
-import { CAPITULOS, dinamicas, porId } from "../catalogo";
+import { capituloDe, dinamicas, porId } from "../catalogo";
 import { lee, num } from "../comun/numeros";
 import { NoEncontrada } from "../comun/Aviso";
 import { Boton, Html, quieto, ve } from "../comun/piezas";
@@ -112,7 +112,7 @@ function Mesa({ d, vuelta, segunda, otra }: { d: Dinamica; vuelta: number; segun
   const sinCalificar = SIN_CALIFICAR[d.id], bien = fase && real !== null && (o ? fase.apuesta === real : d.id === "sube-baja" ? Math.abs(fase.apuesta - real) <= 1 : cerca(fase.apuesta, real, deCien(d)));
   const mensaje = fase && real !== null ? explica(d.apuesta.rangos, fase.apuesta, decidio, !!bien) : undefined;
   return <article data-dinamica={d.id}>
-    <div className="banda" style={{ paddingBottom: 40 }}><div className="ancho"><p className="migas"><a href="#/laboratorio">Laboratorio</a><a href={`#/capitulo/${d.capitulo}`}>Capítulo {d.capitulo}: {CAPITULOS[d.capitulo - 1].titulo}</a></p><h1>{d.titulo}</h1><div className="intro" style={{ marginTop: 20 }}><Html html={d.html} /></div></div></div>
+    <div className="banda" style={{ paddingBottom: 40 }}><div className="ancho"><p className="migas"><a href="#/laboratorio">Laboratorio</a><a href={`#/capitulo/${d.capitulo}`}>Capítulo {d.capitulo}: {capituloDe(d.capitulo).titulo}</a></p><h1>{d.titulo}</h1><div className="intro" style={{ marginTop: 20 }}><Html html={d.html} /></div></div></div>
     <section className="escena" id="mesa"><div className="banda"><div className="ancho">
       <div className={`figura${fase ? " jugada" : ""}`} ref={ref} />
       {tras && createPortal(<div aria-live="polite">{fase && real !== null && <>
