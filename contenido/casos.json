@@ -5198,5 +5198,85 @@
         "dice": "Trata las notas como categorías y no dice cuántos correctores hacen falta."
       }
     ]
+  },
+  {
+    "id": "examen-inutil",
+    "caps": [
+      304
+    ],
+    "caso": "Una empresa solo contrata a quienes pasan de 90 puntos en un examen. Entre ellos, el puntaje [no se relaciona con el desempeño], y quieren eliminarlo.",
+    "metodo": "Validez entre los contratados",
+    "ficha": "rango-recortado",
+    "porque": "Entre los elegidos los puntajes casi no varían y la correlación baja. Se corrige con la dispersión de todos los postulantes.",
+    "otros": [
+      {
+        "metodo": "Notas de distintos jefes",
+        "dice": "Ajusta la nota de desempeño, no el puntaje de ingreso."
+      },
+      {
+        "metodo": "Regla de los cuatro quintos",
+        "dice": "Revisa si un grupo pasa menos, no si el examen predice."
+      }
+    ]
+  },
+  {
+    "id": "bono-desempeno",
+    "caps": [
+      304
+    ],
+    "caso": "El bono anual va a las mejores notas. Un jefe [pone 17 a casi todos y otra, 13], y los equipos se quejan.",
+    "metodo": "Notas de distintos jefes",
+    "ficha": "nota-jefe",
+    "porque": "Compara a cada persona con las demás de su mismo jefe, en desviaciones.",
+    "otros": [
+      {
+        "metodo": "Validez de una forma de contratar",
+        "dice": "Mira si un puntaje anuncia el desempeño futuro."
+      },
+      {
+        "metodo": "Respuestas para agradar",
+        "dice": "Trata de quien contesta lo que cree que se espera."
+      }
+    ]
+  },
+  {
+    "id": "obras-accidentes",
+    "caps": [
+      304
+    ],
+    "caso": "Una constructora tiene una obra con 500 personas y otra con 40. Quiere saber [en cuál hay más accidentes], sin que gane la chica por ser chica.",
+    "metodo": "Índices de accidentes de trabajo",
+    "ficha": "accidentes-trabajo",
+    "porque": "Divide entre las horas trabajadas, que es el tiempo en que alguien pudo accidentarse.",
+    "otros": [
+      {
+        "metodo": "Ausencias del personal",
+        "dice": "Cuenta días de falta por cualquier motivo."
+      },
+      {
+        "metodo": "Rotación de personal",
+        "dice": "Cuenta quiénes se fueron."
+      }
+    ]
+  },
+  {
+    "id": "mujeres-sueldo",
+    "caps": [
+      304
+    ],
+    "caso": "En cada puesto se paga lo mismo a hombres y mujeres. Aun así el directorio pide saber [cuánto menos gana la mujer del medio y en qué niveles faltan mujeres].",
+    "metodo": "Brecha de sueldos",
+    "ficha": "brecha-sueldos",
+    "porque": "Compara las medianas del pago por hora y muestra cuántas mujeres hay en cada cuarto de la planilla.",
+    "otros": [
+      {
+        "metodo": "Regla de los cuatro quintos",
+        "dice": "Revisa contrataciones o ascensos, no sueldos."
+      },
+      {
+        "metodo": "Prueba t para dos promedios",
+        "dice": "Un promedio se mueve con un solo gerente."
+      }
+    ]
   }
 ]

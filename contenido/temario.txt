@@ -1038,3 +1038,13 @@ desarmar-rentabilidad|303|B|Partes de la rentabilidad|margen-unidad|palanca-oper
 costo-capital|303|B|Costo del capital|valor-presente|largo-plazo
 curva-experiencia|303|B|Curva de experiencia|costo-escala|costo-escala
 nivel-reposicion|303|B|Nivel de reposición|pedido-optimo|cuanto-pedir
+rotacion-personal|304|B|Rotación de personal||retencion-clientes
+costo-reemplazo|304|B|Costo de una renuncia|rotacion-personal|punto-equilibrio
+ausencias-personal|304|B|Ausencias del personal|rotacion-personal|presencia-visitas
+validez-seleccion|304|B|Validez de una forma de contratar|correlacion|punto-corte
+rango-recortado|304|B|Validez entre los contratados|validez-seleccion|sesgo-seleccion
+cuatro-quintos|304|B|Regla de los cuatro quintos||equidad-modelo
+brecha-sueldos|304|B|Brecha de sueldos|centro|oaxaca
+accidentes-trabajo|304|B|Índices de accidentes de trabajo|incidencia|muertes-transito
+nota-jefe|304|B|Notas de distintos jefes|puntajes|evaluador-azar
+trabajo-casa|304|B|Experimento de trabajo desde casa|sorteo|otro-lugar
