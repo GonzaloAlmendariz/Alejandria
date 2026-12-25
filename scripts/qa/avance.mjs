@@ -10,6 +10,8 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-avance-")), carpeta = path.join(tmp, "carpeta"), port = 5396, url = `http://127.0.0.1:${port}/`;
 const enciende = async () => { const s = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview"], { env: { ...process.env, PORT: String(port), ALEJANDRIA_CARPETA: carpeta, ALEJANDRIA_ESPEJO: path.join(tmp, "espejo") }, stdio: ["ignore", "ignore", "inherit"] }); for (let i = 0; i < 100; i++) { try { await fetch(url); return s; } catch { await new Promise((r) => setTimeout(r, 100)); } } throw new Error("no abrió"); };
 const lineas = () => fs.readdirSync(carpeta).flatMap((a) => fs.readFileSync(path.join(carpeta, a), "utf8").trim().split("\n")).map((l) => JSON.parse(l));
+/** Espera a que algo llegue a la carpeta, hasta diez segundos: con la máquina ocupada, medio segundo no alcanza. */
+const llega = async (que, cumple) => { for (let i = 0; i < 100; i++) { try { if (cumple()) return; } catch { /* la carpeta todavía no existe */ } await new Promise((r) => setTimeout(r, 100)); } assert(cumple(), `no llegó a la carpeta: ${que}`); };
 let s = await enciende();
 const b = await chromium.launch();
 try {
@@ -19,7 +21,7 @@ try {
   await li.locator("input").fill("2.1"); await li.locator("form button:not(.dos)").click();
   await p.locator(".notas textarea").fill("Mi nota de prueba"); await p.getByText("Guardar la nota").click();
   await p.waitForFunction(() => document.querySelector(".notas li"));
-  await p.waitForTimeout(400);
+  await llega("la respuesta y la nota", () => lineas().some((e) => e.tipo === "respuesta") && lineas().some((e) => e.tipo === "nota"));
   const antes = lineas();
   assert(antes.some((e) => e.tipo === "respuesta" && e.bien) && antes.some((e) => e.tipo === "nota"));
   console.log(`1. ${antes.length} registros llegaron a la carpeta`);
@@ -36,13 +38,13 @@ try {
   await p.locator(".notas textarea").fill("Escrita sin servidor"); await p.getByText("Guardar la nota").click();
   await p.getByText("no se pudo copiar a la carpeta").waitFor();
   s = await enciende();
-  await p.reload(); await p.getByText("Escrita sin servidor").waitFor(); await p.waitForTimeout(500);
-  assert(lineas().some((e) => e.texto === "Escrita sin servidor"));
+  await p.reload(); await p.getByText("Escrita sin servidor").waitFor();
+  await llega("la nota escrita sin servidor", () => lineas().some((e) => e.texto === "Escrita sin servidor"));
   console.log("3. Con la carpeta caída avisó, guardó en el navegador y la copió al volver");
 
   fs.rmSync(carpeta, { recursive: true });
   await p.reload(); await p.getByText("Mi nota de prueba").waitFor();
-  assert(lineas().length >= antes.length + 1);
+  await llega("lo que había antes", () => lineas().length >= antes.length + 1);
   console.log("4. Carpeta borrada: se repuso desde la copia local");
 
   // iCloud Drive falla un momento: en el lugar de la carpeta hay un archivo y no se puede escribir. La copia local sí guarda.

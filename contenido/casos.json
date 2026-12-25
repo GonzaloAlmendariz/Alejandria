@@ -2580,6 +2580,66 @@
     ]
   },
   {
+    "id": "persona-enferma",
+    "caps": [
+      106
+    ],
+    "caso": "Una encuesta de salud elige a una señora que está en cama y no puede hablar. [La pregunta es si puede caminar sola.]",
+    "metodo": "Aceptar a la hija que la cuida, y anotarlo",
+    "ficha": "respuesta-por-otro",
+    "porque": "Es algo que se ve desde fuera, y sin ella el resultado diría que la gente camina mejor.",
+    "otros": [
+      {
+        "metodo": "Reemplazar por otra persona de la casa",
+        "dice": "Las personas más enfermas desaparecerían de la encuesta."
+      },
+      {
+        "metodo": "Volver otro día",
+        "dice": "Sirve con quien está ausente. Ella no podrá contestar tampoco la próxima semana."
+      }
+    ]
+  },
+  {
+    "id": "gerentes-sector",
+    "caps": [
+      106
+    ],
+    "caso": "Un gremio tiene 180 empresas afiliadas. [Quiere la opinión de sus gerentes generales.]",
+    "metodo": "Invitar a todos, por medio de alguien del gremio, y usar la corrección",
+    "ficha": "encuesta-directivos",
+    "porque": "Son pocos, y uno de su círculo consigue más respuestas.",
+    "otros": [
+      {
+        "metodo": "Sortear 60 gerentes",
+        "dice": "Contestaría un tercio, unos veinte. Con tan pocos se invita a todos."
+      },
+      {
+        "metodo": "Encuesta a empresas por tamaño",
+        "dice": "Sirve para ventas o empleo. Aquí se busca una opinión por persona."
+      }
+    ]
+  },
+  {
+    "id": "especialidades-medicas",
+    "caps": [
+      106
+    ],
+    "caso": "Contestó el 45 % de los pediatras y el 15 % de los cirujanos. [Se tiene el padrón con la especialidad de cada uno.]",
+    "metodo": "Pesar cada especialidad por los que se invitó",
+    "ficha": "encuesta-profesionales",
+    "porque": "Sin pesos, el resultado hablaría sobre todo de los pediatras.",
+    "otros": [
+      {
+        "metodo": "Insistir solo con los pediatras",
+        "dice": "Son los que más contestaron. Se insiste con los cirujanos."
+      },
+      {
+        "metodo": "Informar el promedio simple",
+        "dice": "Se inclina hacia la especialidad que contestó más."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -4876,6 +4936,86 @@
       {
         "metodo": "Quedarse con la muestra más grande",
         "dice": "Una muestra grande de otra población no contesta la pregunta."
+      }
+    ]
+  },
+  {
+    "id": "ventas-bajan-mezcla",
+    "caps": [
+      303
+    ],
+    "caso": "Una cadena vendió más unidades que el año pasado y recibió menos dinero. Ningún precio bajó. El gerente pregunta [de dónde sale la diferencia].",
+    "metodo": "Precio, cantidad y mezcla",
+    "ficha": "precio-volumen",
+    "porque": "Separa cuánto se vendió, qué se vendió y a qué precio. Aquí pesa que se venda más del producto barato.",
+    "otros": [
+      {
+        "metodo": "Ventas en los mismos locales",
+        "dice": "Separa las tiendas nuevas. No explica un cambio de productos."
+      },
+      {
+        "metodo": "Punto de equilibrio",
+        "dice": "Dice cuánto hay que vender para no perder."
+      }
+    ]
+  },
+  {
+    "id": "consultora-sin-dinero",
+    "caps": [
+      303
+    ],
+    "caso": "Una consultora gana dinero cada mes según su contadora. Aun así [no le alcanza para pagar la planilla], y sus clientes pagan a los 90 días.",
+    "metodo": "Ganancia y dinero en caja",
+    "ficha": "ganancia-caja",
+    "porque": "La ganancia cuenta ventas que todavía no se cobran. La cuenta de caja muestra cuánto dinero falta y en qué mes.",
+    "otros": [
+      {
+        "metodo": "Margen de una venta",
+        "dice": "El margen está bien. El problema es cuándo entra el dinero."
+      },
+      {
+        "metodo": "Partes de la rentabilidad",
+        "dice": "Explica cuánto ganan los dueños en un año."
+      }
+    ]
+  },
+  {
+    "id": "ong-pierde-proyectos",
+    "caps": [
+      303
+    ],
+    "caso": "Una ONG gana cada vez más proyectos y termina el año sin dinero para la oficina. Quiere saber [qué parte de sus gastos debe pedir a cada donante].",
+    "metodo": "Gastos comunes de una organización",
+    "ficha": "costos-indirectos",
+    "porque": "Se divide lo común entre el gasto directo y esa tasa se agrega a cada presupuesto.",
+    "otros": [
+      {
+        "metodo": "Días de reserva de efectivo",
+        "dice": "Dice cuánto resistiría sin ingresos, no qué cobrar."
+      },
+      {
+        "metodo": "Costo por minuto de trabajo",
+        "dice": "Sirve si unos proyectos usan mucho más la oficina que otros."
+      }
+    ]
+  },
+  {
+    "id": "posta-sin-vacunas",
+    "caps": [
+      303
+    ],
+    "caso": "Una posta pide vacunas cuando se terminan y pasa nueve días sin ninguna. Quiere saber [con cuántas en el almacén debe hacer el pedido].",
+    "metodo": "Nivel de reposición",
+    "ficha": "nivel-reposicion",
+    "porque": "Suma lo que se usa mientras llega el pedido y una reserva por si se usa más.",
+    "otros": [
+      {
+        "metodo": "Tamaño de un pedido",
+        "dice": "Dice cuántas pedir cada vez, no cuándo."
+      },
+      {
+        "metodo": "Cantidad para una sola temporada",
+        "dice": "Es para lo que se compra una sola vez."
       }
     ]
   },
