@@ -229,3 +229,12 @@ factor-expansion|33|B|Factor de expansión paso a paso|calibracion,persona-hogar
 imputar-donante|33|C|Imputación por donante|no-responde,n-1,entre-dentro|replicas
 juntar-rondas|33|B|Unión de varias rondas|rondas,subgrupos|
 anonimizar|33|B|Anonimización de una base|peso,publicable|
+evaluar-base|34|B|Evaluación de una base ajena|deff,subgrupos|
+enaho|34|B|ENAHO|factor-expansion,persona-hogar|
+endes|34|B|ENDES|enaho|
+empleo|34|B|Tasas de empleo y desempleo|poblacion|
+pobreza|34|C|Pobreza monetaria|promedio-grupo,error-estandar|
+pobreza-multidimensional|34|B|Pobreza multidimensional|pobreza|
+indice-riqueza|34|B|Quintiles de riqueza|enaho|componentes
+valores-plausibles|34|C|Valores plausibles|entre-dentro,var-combinacion,replicas|
+talla-edad|34|B|Talla para la edad|normal,var-combinacion|
