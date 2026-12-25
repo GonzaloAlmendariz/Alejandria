@@ -900,6 +900,19 @@ insumo-producto|204|C|Insumo-producto|inversa,producto-interno|costo-beneficio
 rezagos|204|B|Efecto que dura varios meses|autocorrelacion,recta|suavizamiento
 paseo-azar|204|C|Paseo al azar|var-combinacion,autocorrelacion|dos-tendencias,arima
 cointegracion|204|B|Series que no se separan|paseo-azar,recta|dos-tendencias
+reparto-lineal|205|C|Programación lineal|sistemas,desigualdades|lagrange,presupuesto-limitado
+precio-sombra|205|C|Precio sombra|reparto-lineal|lagrange
+orden-atencion|205|C|Orden de atención|sumatorias,promedio-grupo|colas
+reparto-bodegas|205|B|Envío desde varios almacenes|reparto-lineal,precio-sombra|pedido-optimo
+asignar-tareas|205|B|Asignación de personas a tareas|reparto-lineal|carga-trabajo
+turnos-personal|205|B|Turnos de personal|reparto-lineal|carga-trabajo,colas
+solucion-entera|205|B|Plan con cantidades enteras|reparto-lineal,precio-sombra|presupuesto-limitado
+cubrir-zonas|205|B|Ubicación de un local|promedio-grupo|cobertura
+ruta-corta|205|B|Recorrido de visitas|sumatorias|ruta-critica
+varios-objetivos|205|B|Planes con dos metas|reparto-lineal|criterios-multiples
+eficiencia-relativa|205|B|Eficiencia comparada|reparto-lineal,varios-objetivos|comparar-centros
+reparto-restos|205|B|Reparto proporcional en enteros|sumatorias|reparto
+reparto-justo|205|B|Equidad y mayor alcance|varios-objetivos|pesos-ingreso
 precede-granger|204|B|Serie que anticipa a otra|autocorrelacion,contrafactual|rezagos
 capacidad-proceso|203|B|Capacidad de un proceso|normal|grafico-control
 potencia-meta|202|B|Número de estudios|poder,heterogeneidad|cuantos-grupos

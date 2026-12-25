@@ -95,6 +95,7 @@ La primera.
 - **Si un proyecto necesita a otro,** se evalúan juntos.
 - **Si lo escaso es otra cosa,** como ingenieros o meses, se divide entre eso.
 - **Las zonas pobres ganan menos en soles.** Un orden solo por rendimiento las deja al final. Se usan [[pesos-ingreso|pesos distributivos]] o un mínimo por zona.
+- **Faltan varias cosas a la vez,** como dinero y personal. Está en [[solucion-entera]].
 
 ## Para el informe
 :::anota

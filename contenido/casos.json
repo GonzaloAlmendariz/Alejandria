@@ -5738,5 +5738,65 @@
         "dice": "Sirve para comparar años dentro de un país."
       }
     ]
+  },
+  {
+    "id": "talleres-visitas",
+    "caps": [
+      205
+    ],
+    "caso": "Un programa puede hacer talleres, visitas y llamadas. Cada actividad usa [horas de personal, vehículos y dinero], y las tres cosas son escasas.",
+    "metodo": "Programación lineal",
+    "ficha": "reparto-lineal",
+    "porque": "Decide cuánto hacer de cada actividad sin pasarse de ningún límite.",
+    "otros": [
+      {
+        "metodo": "Ordenar por personas alcanzadas por sol",
+        "dice": "Mira un solo recurso. Se pueden acabar antes los vehículos."
+      },
+      {
+        "metodo": "Repartir en partes iguales",
+        "dice": "Ignora que unas actividades rinden más que otras."
+      }
+    ]
+  },
+  {
+    "id": "postas-costa",
+    "caps": [
+      205
+    ],
+    "caso": "Un gobierno regional abrirá tres postas y quiere que [la mayor cantidad de gente quede a menos de una hora].",
+    "metodo": "Ubicación con meta de cobertura",
+    "ficha": "cubrir-zonas",
+    "porque": "La meta ya está dicha: gente dentro de un tiempo. Se prueban combinaciones de tres lugares.",
+    "otros": [
+      {
+        "metodo": "Las tres ciudades más pobladas",
+        "dice": "Pueden estar juntas y cubrir a la misma gente."
+      },
+      {
+        "metodo": "Zonas con más enfermos",
+        "dice": "Muestra dónde hay casos, no cuánto tarda la gente en llegar."
+      }
+    ]
+  },
+  {
+    "id": "sedes-personal",
+    "caps": [
+      205
+    ],
+    "caso": "Una red compara 40 sedes que hacen [consultas, vacunas y talleres en proporciones distintas], para saber cuáles aprovechan mejor a su personal.",
+    "metodo": "Eficiencia comparada",
+    "ficha": "eficiencia-relativa",
+    "porque": "Compara a cada sede con las mejores que hacen una mezcla parecida.",
+    "otros": [
+      {
+        "metodo": "Consultas por trabajador",
+        "dice": "Castiga a las sedes que se dedican a vacunar."
+      },
+      {
+        "metodo": "Costo por atención",
+        "dice": "Trata igual una vacuna que un taller de una tarde."
+      }
+    ]
   }
 ]
