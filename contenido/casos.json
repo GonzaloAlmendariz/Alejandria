@@ -1680,6 +1680,66 @@
     ]
   },
   {
+    "id": "censo-sin-cruce",
+    "caps": [
+      81
+    ],
+    "caso": "Una encuesta tiene pocos hombres y pocos mayores. [Se conocen los totales por sexo y los totales por edad, pero no el cruce].",
+    "metodo": "Ajuste de pesos por rondas",
+    "ficha": "raking",
+    "porque": "Usa cada total por separado y repite hasta que los dos coincidan.",
+    "otros": [
+      {
+        "metodo": "Un peso por cada grupo de sexo y edad",
+        "dice": "Necesita el cruce, y no lo hay."
+      },
+      {
+        "metodo": "Quitar entrevistas de mujeres jóvenes",
+        "dice": "Tira datos buenos."
+      }
+    ]
+  },
+  {
+    "id": "mayoria-con-ausentes",
+    "caps": [
+      81
+    ],
+    "caso": "Contestó el 85 % de los trabajadores de una empresa y el 62 % de ellos apoya el horario nuevo. [La gerencia dice que los que faltan están en contra].",
+    "metodo": "Límites por falta de respuesta",
+    "ficha": "limites-respuesta",
+    "porque": "Aun si todos los que faltan están en contra, el apoyo es 53 % de los invitados.",
+    "otros": [
+      {
+        "metodo": "Margen de error",
+        "dice": "No habla de los que no contestaron."
+      },
+      {
+        "metodo": "Volver a hacer la encuesta",
+        "dice": "Cuesta más y puede tener las mismas ausencias."
+      }
+    ]
+  },
+  {
+    "id": "ultima-semana-de-campo",
+    "caps": [
+      81
+    ],
+    "caso": "Queda una semana. [En un barrio contestó el 65 % y en otro, el 30 %]. El presupuesto alcanza para 300 visitas.",
+    "metodo": "Esfuerzo en el barrio con menos respuesta",
+    "ficha": "esfuerzo-dirigido",
+    "porque": "Deja los dos barrios más parejos, aunque la tasa total suba menos.",
+    "otros": [
+      {
+        "metodo": "Visitas donde contestan más",
+        "dice": "Sube la tasa con más gente de la que ya hay."
+      },
+      {
+        "metodo": "Reemplazos en el primer barrio",
+        "dice": "Agrega gente del barrio que ya está completo."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
