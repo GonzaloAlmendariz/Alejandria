@@ -1918,5 +1918,65 @@
         "dice": "Casi siempre se dice que sí. Para usar opiniones hace falta un procedimiento."
       }
     ]
+  },
+  {
+    "id": "desigualdad-entre-regiones",
+    "caps": [
+      63
+    ],
+    "caso": "Un gobierno quiere saber si la desigualdad del país está [entre las regiones o dentro de cada una].",
+    "metodo": "Índice de Theil",
+    "ficha": "theil",
+    "porque": "Se parte en dos sumandos exactos: entre los grupos y dentro de ellos.",
+    "otros": [
+      {
+        "metodo": "Gini",
+        "dice": "Mide el total y no se deja partir en esas dos partes."
+      },
+      {
+        "metodo": "Comparar el ingreso promedio de cada región",
+        "dice": "Muestra las diferencias entre regiones. No dice cuánta desigualdad queda dentro."
+      }
+    ]
+  },
+  {
+    "id": "subsidio-a-quien-llega",
+    "caps": [
+      63
+    ],
+    "caso": "Se conoce cuántos soles de un subsidio recibe cada quintil. Se pregunta si [reduce la desigualdad].",
+    "metodo": "Curva de concentración",
+    "ficha": "curva-concentracion",
+    "porque": "Compara cómo se reparte el subsidio con cómo se reparte el ingreso.",
+    "otros": [
+      {
+        "metodo": "Cobertura",
+        "dice": "Cuenta cuántas personas reciben. No dice cuánto dinero le toca a cada grupo."
+      },
+      {
+        "metodo": "Gini del subsidio",
+        "dice": "Ordena a la gente por lo que recibe, no por su ingreso. No sabe quién es pobre."
+      }
+    ]
+  },
+  {
+    "id": "mismos-pobres",
+    "caps": [
+      63
+    ],
+    "caso": "La pobreza fue de 20 % hace tres años y es de 20 % hoy. Se quiere saber si [son las mismas familias].",
+    "metodo": "Matriz de transición",
+    "ficha": "matriz-transicion",
+    "porque": "Sigue a cada familia y cuenta cuántas entraron y cuántas salieron.",
+    "otros": [
+      {
+        "metodo": "Comparar la pobreza de los dos años",
+        "dice": "Da el mismo 20 % aunque todas las familias hayan cambiado."
+      },
+      {
+        "metodo": "Crecimiento por grupo de ingreso",
+        "dice": "Compara lugares de la fila, y en cada año puede haber familias distintas."
+      }
+    ]
   }
 ]

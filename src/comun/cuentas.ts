@@ -542,6 +542,19 @@ export const CUENTAS: Record<string, Cuenta> = {
     const n = p.length, m = y.reduce((s, v) => s + v, 0) / n, b = p.reduce((s, v, i) => s + (v - y[i]) ** 2, 0) / n, r = m * (1 - m);
     return { valor: num(b), dice: r > 0 ? `Decir siempre ${num(100 * m)} %, que es lo que ocurrió, daría ${num(r)}. ${b < r ? `Mejora ${num(100 * (1 - b / r))} %.` : "Tus pronósticos no mejoran eso."}` : "Siempre ocurrió lo mismo, así que no hay con qué compararlo." };
   } },
+  theil: { campos: [["x", "Ingresos", "2 4 6 8"], ["g", "Grupo de cada uno, con números", "1 1 2 2"]], listas: ["x", "g"], hace: (_, { x, g }) => {
+    if (x.length < 2 || x.length !== g.length) return "Escribe dos ingresos o más, y un grupo para cada uno.";
+    if (x.some((v) => !(v > 0))) return "Los ingresos tienen que ser mayores que cero.";
+    const T = x.reduce((s, v) => s + v), n = x.length, t = x.reduce((s, v) => s + (v / T) * Math.log((n * v) / T), 0);
+    const e = [...new Set(g)].reduce((s, k) => { const d = x.filter((_v, i) => g[i] === k), a = d.reduce((q, v) => q + v) / T; return s + a * Math.log((a * n) / d.length); }, 0);
+    return t < 1e-12 ? { valor: "0", dice: "Todos ganan igual." } : { valor: num(t), dice: `Entre los grupos hay ${num(e)}, el ${num((100 * e) / t)} %. Dentro queda ${num(Math.abs(t - e))}.` };
+  } },
+  "concentracion-mercado": { campos: [["s", "Ventas o cuota de cada empresa", "40 25 20 15"]], listas: ["s"], hace: (_, { s }) => {
+    const T = s.reduce((a, v) => a + v, 0);
+    if (!s.length || !(T > 0) || s.some((v) => v < 0)) return "Escribe las ventas de cada empresa, sin negativos.";
+    const h = s.reduce((a, v) => a + ((100 * v) / T) ** 2, 0);
+    return { valor: num(h), dice: `Equivale a ${num(10000 / h)} empresas iguales. La mayor tiene ${num((100 * Math.max(...s)) / T)} %.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */

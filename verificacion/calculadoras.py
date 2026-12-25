@@ -820,6 +820,26 @@ def _(p, y):
     return [b, 100 * m, r, 100 * (r - b) / r]
 
 
+@caso("theil", x="2 4 6 8", g="1 1 2 2")
+@caso("theil", x="500 900 1500 700 3000", g="1 1 1 2 2")
+def _(x, g):
+    # Con ingresos relativos al promedio, y lo de dentro calculado aparte.
+    def t(v):
+        m = sum(v) / len(v)
+        return sum(a / m * math.log(a / m) for a in v) / len(v)
+    total, dentro = t(x), sum(sum(d) / sum(x) * t(d) for d in ([a for a, k in zip(x, g) if k == h] for h in set(g)))
+    return [total, total - dentro, 100 * (total - dentro) / total, dentro]
+
+
+@caso("concentracion-mercado", s="40 25 20 15")
+@caso("concentracion-mercado", s="900 300 300 120 60")
+def _(s):
+    # El cuadrado de la suma, menos los productos de cada pareja.
+    c = [100 * v / sum(s) for v in s]
+    h = 100 ** 2 - 2 * sum(c[i] * c[j] for i in range(len(c)) for j in range(i))
+    return [h, 10000 / h, max(c)]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

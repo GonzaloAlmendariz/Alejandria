@@ -443,6 +443,16 @@ promedio-enganoso|62|B|Cálculo con promedios|esperanza|simulacion-montecarlo
 rangos-expertos|62|B|Estimación con personas expertas|valor-esperado|simulacion-montecarlo
 casos-parecidos|62|B|Estimación con casos parecidos|cuantiles|regresion-media
 palabras-probabilidad|62|B|Probabilidad en palabras|intervalo|presentar-efecto
+cocientes-ingreso|63|B|Cocientes de desigualdad|cuantiles|gini,theil
+theil|63|C|Índice de Theil|log,gini|entre-dentro
+atkinson|63|B|Índice de Atkinson|gini,log|theil
+incidencia-crecimiento|63|B|Crecimiento por grupo de ingreso|cuantiles,deflactar|matriz-transicion
+crecimiento-reparto|63|B|Crecimiento y reparto en la pobreza|pobreza|kitagawa
+curva-concentracion|63|B|Curva de concentración de un gasto|gini|cobertura
+matriz-transicion|63|B|Movilidad entre grupos de ingreso|condicional,tabla-cruzada|perdidas-panel
+ricos-encuesta|63|B|Ingresos altos en una encuesta|gini|atipicos,no-responde
+tamano-hogar|63|B|Ingreso y tamaño del hogar|pobreza|consumo-hogar
+concentracion-mercado|63|B|Concentración de un mercado|varianzas|gini
 acierto-pronosticos|62|B|Acierto de un pronóstico de probabilidad|valor-esperado|error-pronostico
 temas-automaticos|61|B|Modelo de temas|contar-palabras|clasificar-texto
 color-grafico|60|B|Color y contraste|grafico|mapas-coropletas

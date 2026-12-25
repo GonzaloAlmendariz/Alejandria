@@ -203,6 +203,7 @@ La primera. Un indicador mal elegido empuja a dejar fuera a quien más lo necesi
 - **El margen también cuenta.** Una baja de 1 punto con un margen de 1.2 puede ser solo la muestra.
 - **$P_2$ es difícil de explicar.** Sirve para ordenar regiones y no para un titular.
 - **Al comparar años,** los montos se pasan antes a soles de una misma fecha: [[deflactar|montos en soles de un mismo año]].
+- **El porcentaje de pobres no dice si son las mismas personas** de un año a otro. Eso se ve en la [[matriz-transicion]]. Por qué bajó o subió, en [[crecimiento-reparto]].
 
 ## En R
 ```r

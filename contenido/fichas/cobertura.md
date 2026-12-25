@@ -98,6 +98,7 @@ La primera. Por eso las dos cifras se informan juntas.
 - **No dice cuánto recibió cada uno.** Dos programas con la misma cobertura pueden entregar montos muy distintos.
 - **Depende de cómo se mida la pobreza.** Si la encuesta usa el gasto y el programa usa un puntaje, parte del error es de la medida y no del programa.
 - **Llegar no es servir.** Una cobertura completa puede no tener ningún efecto.
+- **Cuenta personas, no soles.** Cuánto dinero llega a cada grupo se ve en la [[curva-concentracion]].
 
 ## Para el informe
 :::anota
