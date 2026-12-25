@@ -710,6 +710,23 @@ def _(y, f, b):
     return [mae, rmse, 100 / n * sum(abs(1 - c / a) for a, c in zip(y, f)), abs(sum(y) - sum(f)) / n, mae / b]
 
 
+@caso("coordenadas", a=-12.05, b=-77.04, c=-12.08, d=-77.08, f=1.4)
+@caso("coordenadas", a=-3.7, b=-73.2, c=-16.4, d=-71.5, f=1)
+def _(a, b, c, d, f):
+    # Ángulo entre los dos puntos como vectores en el espacio.
+    v = lambda x, y: (math.cos(x) * math.cos(y), math.cos(x) * math.sin(y), math.sin(x))
+    p, q = v(math.radians(a), math.radians(b)), v(math.radians(c), math.radians(d))
+    km = 2 * 6371 * math.asin(math.dist(p, q) / 2)
+    return [km, km * f, round(15 * km * f)]
+
+
+@caso("interpolar", y="10 20 40", d="1 2 4", p=2)
+@caso("interpolar", y="-5 8", d="3 0.5", p=1)
+def _(y, d, p):
+    w = [math.exp(-p * math.log(v)) for v in d]
+    return [sum(a * b for a, b in zip(w, y)) / sum(w), 100 * max(w) / sum(w), sum(y) / len(y)]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

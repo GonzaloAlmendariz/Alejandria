@@ -231,6 +231,7 @@ porque $E[R\,d(G)]=0$. El segundo término se hace cero con $h(G)=E(Y\mid G)$, y
 ## Cuándo no vale
 - **Con una muestra, los promedios de los grupos traen su propio error.** La variación entre grupos se sobrestima, sobre todo con grupos chicos. Aunque los grupos fueran iguales, no daría cero.
 - **Que el grupo explique mucho no dice por qué.** Un aula puede tener mejores notas por su docente o porque ahí pusieron a los mejores alumnos.
+- **Si los grupos son zonas de un mapa,** alguien trazó sus límites. Con otros, la parte de entre grupos cambia: [[zonas-trazadas|efecto del trazado]].
 
 ## En R
 ```r

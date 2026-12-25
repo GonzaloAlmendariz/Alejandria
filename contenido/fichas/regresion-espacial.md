@@ -3,7 +3,7 @@ en: spatial regression, spatial error model, spatial lag model, spillovers
 simbolos: ["ρ"]
 alias: [regresión espacial, modelo de rezago espacial, modelo de error espacial, SAR, efectos espaciales, errores de Conley, econometría espacial, spatial lag]
 preguntas: ["Mis datos son distritos. ¿Puedo usar una regresión común?", "¿Cómo mido si lo de un distrito afecta al vecino?"]
-respuesta: "Si los residuos de distritos vecinos se parecen, los errores estándar salen chicos. Primero se busca qué variable falta. Después se corrige el error o se modela la influencia entre vecinos."
+respuesta: "Si los residuos de distritos vecinos se parecen, los errores estándar salen chicos. Se busca qué variable falta, y después se corrige el error o se modela la influencia."
 formula: |
   $$y=\n{1}{\rho\,\tilde y}+x\beta+e\;\Rightarrow\;\text{efecto total}=\frac{\beta}{\n{2}{1-\rho}}$$
   1 arriba | lo que llega de los vecinos

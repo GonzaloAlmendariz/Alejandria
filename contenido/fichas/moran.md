@@ -33,7 +33,9 @@ Las cuatro casas están en fila, con 1, 3, 4 y 8 personas. Su promedio es 4.
 
 ## Definición y supuestos
 :::anota
-$$I=\frac{\sum_i z_i\,\tilde z_i}{\sum_i z_i^2}$$
+$$I=\frac{\n{1}{\sum_i z_i\,\tilde z_i}}{\n{2}{\sum_i z_i^2}}$$
+1 arriba | positivo si altos con altos y bajos con bajos
+2 abajo | para que no dependa de las unidades
 :::
 
 Para saber si es mayor que lo que da el azar se supone que:

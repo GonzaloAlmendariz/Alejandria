@@ -355,3 +355,13 @@ agua-saneamiento|50|B|Agua y saneamiento|persona-hogar|
 violencia-encuesta|50|B|Encuestas sobre violencia|persona-hogar,sensible|
 bienestar|50|B|Satisfacción con la vida|orden-preguntas,escalas|
 autoidentificacion|50|B|Autoidentificación étnica|redaccion|validez
+coordenadas|42|B|Coordenadas y distancias||anonimizar
+mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
+zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
+falacia-ecologica|42|B|Falacia ecológica|correlacion,zonas-trazadas|multinivel
+vecinos|42|B|Vecinos en un mapa|sumatorias|conglomerados
+moran|42|C|Autocorrelación espacial|vecinos,recta,valor-p|autocorrelacion
+zonas-calientes|42|B|Zonas calientes|moran,muchas|distritos-chicos
+interpolar|42|B|Estimación entre puntos medidos|coordenadas|vecinos
+regresion-espacial|42|B|Regresión con datos de zonas|moran,agrupados|omitida
+acceso-servicios|42|B|Distancia a un servicio|coordenadas|

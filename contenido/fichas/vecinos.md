@@ -3,7 +3,7 @@ en: spatial neighbours, spatial weights matrix, contiguity
 simbolos: ["w_ij"]
 alias: [vecinos espaciales, matriz de pesos espaciales, contigüidad, reina y torre, k vecinos más cercanos, distancia umbral, spatial weights]
 preguntas: ["¿Quién es vecino de quién en un mapa?", "¿Cómo se resume lo que pasa alrededor de un distrito?"]
-respuesta: "Antes de medir si los lugares cercanos se parecen hay que decidir qué es cercano: los que se tocan, los más próximos o los que están a menos de cierta distancia."
+respuesta: "Antes de medir si los lugares cercanos se parecen se decide qué es cercano: los que se tocan, los más próximos o los que están a cierta distancia."
 formula: |
   $$\tilde z_i=\sum_j\n{1}{w_{ij}}\,\n{2}{z_j}$$
   1 abajo | uno entre el número de vecinos de i

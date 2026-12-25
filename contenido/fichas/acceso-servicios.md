@@ -36,7 +36,7 @@ Tres caseríos inventados y una posta. En diez trayectos medidos, el camino fue 
 
 **A menos de una hora** vive $1200/2500=48$ % de la gente. A menos de dos horas, $2000/2500=80$ %.
 
-**¿Dónde poner otra posta?** En Medio, la cobertura a una hora pasa a 80 %. En Bajo, a 68 %. Pero en Bajo están quienes hoy caminan más de tres horas. La cuenta no decide sola: hay que decir si se busca llegar a más personas o a las que están peor.
+**¿Dónde poner otra posta?** Los caseríos están lejos entre sí. En Medio, la cobertura a una hora pasa a 80 %. En Bajo, a 68 %. Pero en Bajo están quienes hoy caminan más de tres horas. La cuenta no decide sola: hay que decir si se busca llegar a más personas o a las que están peor.
 
 ## Problemas
 ### Tiempo de caminata

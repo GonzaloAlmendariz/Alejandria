@@ -32,7 +32,7 @@ confunde:
 ## Un ejemplo resuelto
 Ocho distritos inventados tienen tasas de 2, 3, 4, 5, 6, 8, 12 y 50 %. Se quieren tres colores.
 - **Iguales:** el ancho es $(50-2)/3=16$. Los cortes van en 18 y 34. Siete distritos quedan en el primer color, ninguno en el segundo y uno en el tercero.
-- **Por cuantiles:** quedan 2, 3 y 4 en el primero, 5, 6 y 8 en el segundo, 12 y 50 en el tercero. El 12 y el 50 se ven iguales.
+- **Por cuantiles:** quedan 2, 3 y 4 en el primero, 5 y 6 en el segundo, y 8, 12 y 50 en el tercero. El 8 y el 50 se ven iguales.
 - **Con sentido propio:** si la meta es 5 % y el doble de la meta es una alerta, los cortes van en 5 y 10.
 
 El primer mapa dice "hay un distrito terrible". El segundo dice "hay una zona mala y una buena". Los dos salen de los mismos ocho números.
@@ -92,7 +92,7 @@ table(cut(x, seq(2, 50, length.out = 4), include.lowest = TRUE))         # 7 0 1
 table(cut(x, quantile(x, 0:3 / 3), include.lowest = TRUE))               # 3 2 3
 table(cut(x, c(0, 5, 10, 100)))                                          # 4 2 2
 ```
-Con `sf` y `ggplot2`: `ggplot(mapa) + geom_sf(aes(fill = tasa_corte))`. Cada programa parte los empates de los cuantiles a su manera; se mira cuántos distritos quedaron en cada color.
+Con `sf` y `ggplot2`: `ggplot(mapa) + geom_sf(aes(fill = tasa_corte))`.
 
 ## Para el informe
 "Porcentaje de hogares sin agua, por distrito. Los cortes son la meta (5 %) y el doble (10 %), iguales en los dos años. En gris, los distritos con menos de 30 entrevistas."
