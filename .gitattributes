@@ -1,0 +1,4 @@
+# Listas que crecen por el final: al unir ramas se conservan las líneas de las dos.
+contenido/temario.txt merge=union
+contenido/cotidianas.yml merge=union
+verificacion/errores.txt merge=union

@@ -175,3 +175,12 @@ varias-versiones|24|B|Varias versiones de un programa|sorteo,emd|muchas
 efectos-grupo|24|B|Efectos distintos por grupo|sorteo,valor-p,emd|interaccion
 cotas-lee|24|B|Cotas de Lee|perdidos|
 plan-analisis|24|B|Plan de análisis previo|muchas,emd|efectos-grupo
+tipos-variable|25|B|Tipos de variable||
+centro|25|C|Media y mediana|varianzas|tipos-variable
+cuantiles|25|B|Cuantiles y diagrama de caja|centro|
+forma-datos|25|B|Forma de una distribución|centro|cuantiles
+atipicos|25|B|Valores atípicos|cuantiles,varianzas|forma-datos
+tabla-cruzada|25|B|Tabla cruzada|tipos-variable|condicional
+correlacion|25|C|Correlación|covarianza,recta|
+rangos|25|B|Correlación por rangos|correlacion|tipos-variable
+grafico|25|B|Elección del gráfico|tipos-variable|cuantiles,tabla-cruzada
