@@ -201,6 +201,7 @@ Las ganas están relacionadas con participar y suben el ingreso: el efecto sale 
 - **No reemplaza un sorteo.** Dos métodos modernos que coinciden pueden estar igual de sesgados.
 - **Emparejar por el puntaje y descartar a muchos** puede dejar a los grupos menos parecidos. King y Nielsen lo muestran. El puntaje sigue sirviendo para ponderar.
 - **No uses variables que el programa pudo cambiar.** Son [[malos|malos controles]].
+- **Si falla el modelo de los pesos, falla el resultado.** Se puede combinar con un modelo del resultado para tener otra oportunidad: ve [[doble-robustez|doble robustez]].
 
 ## En R
 ```r

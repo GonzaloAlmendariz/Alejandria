@@ -80,7 +80,7 @@ Que los porcentajes coincidan es buena señal, pero no basta. Compara a los que 
 :::
 
 ## Cuándo no vale
-- **Las cotas del peor caso suelen ser muy anchas.** Hay otras más angostas, como las de Lee, que suponen que el programa afecta la pérdida en una sola dirección.
+- **Las cotas del peor caso suelen ser muy anchas.** Hay otras más angostas, como las [[cotas-lee|cotas de Lee]], que suponen que el programa afecta la pérdida en una sola dirección.
 - **Ponderar por lo que mediste al inicio** ayuda solo si eso explica por qué se fueron.
 
 ## Para el informe

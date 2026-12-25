@@ -210,7 +210,7 @@ Sea $z$ previa, consecuencia de $u_1$ y $u_2$. $u_1$ también mueve a $x$, y $u_
 
 ## Cuándo no vale
 - **La lista depende de la pregunta.** Un control puede ser malo para el efecto total y necesario para otra cosa.
-- **Restar para "medir la vía" es frágil.** $\hat\beta$ con $m$ incluida solo es el efecto directo si nada más relaciona $m$ con $y$.
+- **Restar para "medir la vía" es frágil.** $\hat\beta$ con $m$ incluida solo es el efecto directo si nada más relaciona $m$ con $y$. Los supuestos completos están en [[mediacion|mediación]].
 - **Ni el valor p ni el $R^2$ detectan un mal control.** Suele mejorar los dos.
 
 ## En R

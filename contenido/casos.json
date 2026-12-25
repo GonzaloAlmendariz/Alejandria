@@ -238,5 +238,125 @@
         "dice": "Hacen falta datos de antes y de después. Aquí el azar de la invitación ya da un grupo de comparación."
       }
     ]
+  },
+  {
+    "id": "ley-nacional",
+    "caps": [
+      31
+    ],
+    "caso": "Una ley empezó a regir [en todo el país el mismo mes]. Hay datos mensuales de accidentes de seis años antes y dos después.",
+    "metodo": "Serie de tiempo interrumpida",
+    "ficha": "series-interrumpidas",
+    "porque": "No hay ningún lugar sin la ley. La tendencia de los seis años previos dice qué se esperaba sin ella.",
+    "otros": [
+      {
+        "metodo": "Diferencias en diferencias",
+        "dice": "Hace falta un grupo que no haya recibido la ley. Aquí la recibieron todos a la vez."
+      },
+      {
+        "metodo": "Triple diferencia",
+        "dice": "Necesita un lugar con la medida y otro sin ella, y dos grupos de personas en cada uno."
+      }
+    ]
+  },
+  {
+    "id": "bono-y-cosecha",
+    "caps": [
+      31
+    ],
+    "caso": "Un bono para mayores de 65 empezó solo en el Norte. [Ese año el Norte tuvo además una gran cosecha], que subió el gasto de personas de todas las edades. En el Sur no hubo bono ni cosecha.",
+    "metodo": "Triple diferencia",
+    "ficha": "triple-diferencia",
+    "porque": "Las personas más jóvenes del Norte vivieron la cosecha y no recibieron el bono. Su cambio dice cuánto se debe descontar.",
+    "otros": [
+      {
+        "metodo": "Diferencias en diferencias",
+        "dice": "Compararía a los mayores del Norte con los del Sur, y le atribuiría al bono lo que hizo la cosecha."
+      },
+      {
+        "metodo": "Serie de tiempo interrumpida",
+        "dice": "Extendería la tendencia de los mayores del Norte. La cosecha ocurrió en la misma fecha y también quedaría dentro del efecto."
+      }
+    ]
+  },
+  {
+    "id": "cierre-fabrica",
+    "caps": [
+      31
+    ],
+    "caso": "Una organización dice que su informe hizo cerrar [una fábrica]. Hay actas, correos y entrevistas de ese caso.",
+    "metodo": "Rastreo de procesos",
+    "ficha": "rastreo-procesos",
+    "porque": "Es un solo caso y hay pistas para revisar. Se juzga cada una por lo probable que sería encontrarla si la explicación fuera falsa.",
+    "otros": [
+      {
+        "metodo": "Serie de tiempo interrumpida",
+        "dice": "Pide muchas mediciones a lo largo del tiempo. El cierre ocurrió una sola vez."
+      },
+      {
+        "metodo": "Diferencias en diferencias",
+        "dice": "Pide otro grupo de casos y mediciones antes y después de cada uno."
+      }
+    ]
+  },
+  {
+    "id": "mismo-objetivo",
+    "caps": [
+      32
+    ],
+    "caso": "Tres programas evaluados reducen [los días de clase perdidos]. Hay dinero para uno.",
+    "metodo": "Costo-efectividad",
+    "ficha": "costo-efectividad",
+    "porque": "Los tres buscan lo mismo. Se compara cuánto cuesta cada día de clase ganado.",
+    "otros": [
+      {
+        "metodo": "Costo-beneficio",
+        "dice": "Se puede hacer, pero obliga a ponerle precio a un día de clase sin necesidad: los tres se miden en la misma unidad."
+      },
+      {
+        "metodo": "Metaanálisis",
+        "dice": "Junta varios estudios de un mismo programa. No dice cuál conviene pagar."
+      }
+    ]
+  },
+  {
+    "id": "carretera-o-posta",
+    "caps": [
+      32
+    ],
+    "caso": "Un gobierno regional tiene que elegir entre [una carretera y una posta de salud].",
+    "metodo": "Costo-beneficio",
+    "ficha": "costo-beneficio",
+    "porque": "Los resultados son distintos: horas de viaje y enfermedades evitadas. Para compararlos se pasan los dos a dinero.",
+    "otros": [
+      {
+        "metodo": "Costo-efectividad",
+        "dice": "Divide el costo entre un mismo resultado. Horas y enfermedades no se pueden dividir igual."
+      },
+      {
+        "metodo": "Metaanálisis",
+        "dice": "Promedia efectos de un mismo tipo de programa, y aquí hay dos distintos."
+      }
+    ]
+  },
+  {
+    "id": "cinco-estudios",
+    "caps": [
+      32
+    ],
+    "caso": "Hay [cinco evaluaciones del mismo programa] en cinco regiones, cada una con su error estándar. Se quiere un solo resultado con su margen.",
+    "metodo": "Metaanálisis",
+    "ficha": "metaanalisis",
+    "porque": "Los cinco estudios miden lo mismo. Se promedian dando más peso a los más precisos, y se revisa cuánto difieren.",
+    "otros": [
+      {
+        "metodo": "Costo-efectividad",
+        "dice": "Falta el costo, y la pregunta es sobre el efecto."
+      },
+      {
+        "metodo": "Conteo de estudios significativos",
+        "dice": "Trata igual a un estudio grande y a uno chico, y confunde no significativo con sin efecto."
+      }
+    ]
   }
 ]
