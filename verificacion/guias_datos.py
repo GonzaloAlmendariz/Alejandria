@@ -202,7 +202,8 @@ CAMINOS = {
     "Diferencias en diferencias": dict(entrada="inscripcion", datos="ambos", lugares="muchos"),
     "Variable instrumental": dict(entrada="inscripcion", datos="grupo", impulso="si"),
     "Emparejamiento y ponderación": dict(entrada="inscripcion", datos="grupo", impulso="no"),
-    "Sin grupo de comparación": dict(entrada="todos"),
+    "Sin grupo de comparación": dict(entrada="todos", serie="no"),
+    "Serie de tiempo interrumpida": dict(entrada="todos", serie="si"),
 }
 for titulo, camino in CAMINOS.items():
     # Lo respondido antes en otro camino no debe cambiar el resultado.
@@ -226,6 +227,59 @@ for datos in (dict(), dict(p=8, cubre=30, dif=25), dict(p=70, cubre="85", dif=10
     lo, hi = min(valores), max(valores)
     caso("sin-sorteo", [f"{limpio(lo)} a {limpio(hi)}", limpio(max(p - lo, hi - p))], ["no lleva margen de error", f"entre {limpio(lo)} % y {limpio(hi)} %"], avisos=int(lo < 50 < hi), **datos)
 assert CASOS["sin-sorteo"][0]["cifras"][0] == "47.0 a 63.0"
+
+# Comparación por costo: se prueba cada programa contra todos los demás.
+def en_soles(x):
+    return str(round(x)) if x >= 100 else f"{x:.1f}".removesuffix(".0")
+
+
+PROGRAMAS = [("Desayuno", 120, 8), ("Tutoría", 300, 10), ("Kits escolares", 80, 4)]
+for programas, P, s in ((PROGRAMAS, 60000, 25), (PROGRAMAS, 60000, 5), ([("A", 50, 5), ("B", 60, 5), ("C", 200, 8)], 10000, 25)):
+    mejor = min(programas, key=lambda f: F(f[1], f[2]))
+    peores = [f for f in programas if any(g != f and g[1] <= f[1] and g[2] >= f[2] for g in programas)]
+    siguen = [(F(f[1] - mejor[1], f[2] - mejor[2]), f[0]) for f in programas if f[2] > mejor[2] and f not in peores]
+    # El orden es seguro si el primero gana en todas las esquinas: el suyo bajo y el de otro alto.
+    seguro = all(mejor[1] / (mejor[2] * (100 - s)) <= f[1] / (f[2] * (100 + s)) for f in programas if f != mejor)
+    gente = P // mejor[1]
+    caso("comparar-costos", [f"S/ {en_soles(mejor[1] / mejor[2])}", gente, en_soles(gente * mejor[2])] + ([f"S/ {en_soles(float(min(siguen)[0]))}"] if siguen else []),
+         [f"{mejor[0]} tiene el menor costo", "se mantiene" if seguro else "podría cambiar"], avisos=int(not seguro) + int(bool(peores)), P=P, s=s, t="\n".join("|".join(map(str, f)) for f in programas))
+    CASOS["comparar-costos"][-1].update(titulo=mejor[0], filas=[[en_soles(c / e), str(P // c)] for _, c, e in programas])
+assert CASOS["comparar-costos"][0]["cifras"] == ["S/ 15", 500, "4000", "S/ 90"]
+
+
+# Síntesis: el promedio se busca como el punto con menor suma de cuadrados, y la variación, igualando Q a lo que se espera.
+def minimo(E, tau2):
+    a, b = min(y for y, _ in E), max(y for y, _ in E)
+    for _ in range(200):
+        c, d = a + (b - a) / 3, b - (b - a) / 3
+        a, b = (a, d) if sum((y - c) ** 2 / (e * e + tau2) for y, e in E) < sum((y - d) ** 2 / (e * e + tau2) for y, e in E) else (c, b)
+    return (a + b) / 2
+
+
+for E in ([(12, 4), (5, 2), (3, 1), (9, 3)], [(4, 2), (5, 2), (4.5, 1.5), (5, 1), (4, 1)], [(-4, 1), (0, 1), (2, 1), (4, 1), (8, 1), (14, 1)], [(0.2, 0.1), (-0.1, 0.1), (0.05, 0.05)]):
+    w = [1 / e**2 for _, e in E]
+    Q = sum((y - minimo(E, 0)) ** 2 / e**2 for y, e in E)
+    # Si los efectos varían con varianza t, Q vale en promedio k - 1 + t por la suma de w(1 - w/S).
+    tau2 = max(0, (Q - len(E) + 1) / sum(a * (1 - a / sum(w)) for a in w))
+    m, v = minimo(E, tau2), [1 / (e * e + tau2) for _, e in E]
+    ee, I = 1 / sqrt(sum(v)), max(0, 100 * (Q - len(E) + 1) / Q) if Q > 1e-9 else 0
+    d = 2 if max(abs(m), ee) < 1 else 1
+    x = lambda z: f"{0 if abs(z) < 0.5 / 10**d else z:.{d}f}".replace("-", "−")
+    lo, hi = m - Z * ee, m + Z * ee
+    caso("juntar-estudios", [x(m), f"{x(lo)} a {x(hi)}", x(sqrt(tau2)), f"{round(I)} %"], [f"{len(E)} estudios", "no incluye el cero" if lo > 0 or hi < 0 else "incluye el cero:"], avisos=int(len(E) < 5) + int(I > 75), t="\n".join(f"E{i}|{y}|{e}" for i, (y, e) in enumerate(E)))
+    CASOS["juntar-estudios"][-1]["filas"] = [[f"{round(100 * a / sum(v))} %", f"±{x(Z * e)}"] for a, (_, e) in zip(v, E)]
+
+# Revisión de un informe: cuántas observaciones salen y si alguna impide atribuir el resultado.
+BIEN = dict(grupo="sorteo", perdida="poca", margen="si", unidad="persona", plan="antes", tamano="si", alcance="medido")
+for cambios, titulo in ((dict(), "Sin observaciones en lo revisado"), (dict(margen="no"), "Se puede usar con reservas"), (dict(grupo="voluntario", perdida="pareja", unidad="calla", plan="despues"), "No permite atribuir el resultado al programa"), (dict(perdida="calla", unidad="mal", tamano="no"), "Se puede usar con reservas"),
+                        (dict(grupo="antes"), "No permite atribuir el resultado al programa"), (dict(perdida="distinta", unidad="mal"), "No permite atribuir el resultado al programa"), (dict(grupo="metodo", unidad="bien"), "Sin observaciones en lo revisado")):
+    quedan = [k for k, v in cambios.items() if v not in ("metodo", "bien")]
+    caso("revisar-informe", [len(quedan)], [f"{len(quedan)}) "] if quedan else ["no tiene observaciones"], [f"{len(quedan) + 1}) "], **{**BIEN, **cambios})
+    CASOS["revisar-informe"][-1]["titulo"] = titulo
+caso("revisar-informe", [4], ["1) una tabla que compare", "4) a quiénes representa"], ["5) "])
+CASOS["revisar-informe"][-1]["titulo"] = "No permite atribuir el resultado al programa"
+caso("revisar-informe", [7], ["1) datos de un grupo parecido", "7) a quiénes representa"], grupo="antes", perdida="calla", margen="no", unidad="calla", plan="calla", tamano="no", alcance="todos")
+CASOS["revisar-informe"][-1]["titulo"] = "No permite atribuir el resultado al programa"
 
 if __name__ == "__main__":
     print(json.dumps(CASOS, ensure_ascii=False))
