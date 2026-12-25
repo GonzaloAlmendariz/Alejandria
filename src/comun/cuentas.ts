@@ -1,5 +1,5 @@
 import { propios } from "./algebra";
-import { cuantil, fijo, lee, leeLista, media, Phi, S2, Sxy, tCuantil } from "./numeros";
+import { cuantil, fijo, lee, leeLista, lnGamma, media, Phi, S2, Sxy, tCuantil } from "./numeros";
 
 type Campo = [clave: string, rotulo: string, inicial: string];
 /** En los campos de `listas` se escriben varios números; llegan en el segundo argumento. Los de `opcionales` pueden quedar vacíos. */
@@ -337,6 +337,26 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (!(n > 3)) return "Hacen falta más de tres casos.";
     const e = Z / Math.sqrt(n - 3), a = Math.tanh(Math.atanh(r) - e), b = Math.tanh(Math.atanh(r) + e);
     return { valor: `${fijo(a, 2)} a ${fijo(b, 2)}`, dice: `Es el intervalo al 95 %, con muestra aleatoria simple. La correlación al cuadrado es ${fijo(r * r, 2)}: esa parte de la variación de una variable va con la otra.` };
+  } },
+  binomial: { campos: [["n", "Intentos, n", "10"], ["p", "Probabilidad de sí, en %", "30"], ["k", "Síes observados, k", "1"]], hace: ({ n, p, k }) => {
+    if (!(n >= 1 && n <= 100000 && Number.isInteger(n))) return "Los intentos son un número entero, de 1 a 100 000.";
+    if (!(p > 0 && p < 100)) return "La probabilidad va entre 0 y 100 %, sin llegar a ellos.";
+    if (!(k >= 0 && k <= n && Number.isInteger(k))) return "Los síes son un número entero, de 0 al total de intentos.";
+    const q = p / 100, uno = (j: number) => Math.exp(lnGamma(n + 1) - lnGamma(j + 1) - lnGamma(n - j + 1) + j * Math.log(q) + (n - j) * Math.log(1 - q));
+    let bajo = 0, alto = 0;
+    for (let j = 0; j <= k; j++) bajo += uno(j);
+    for (let j = k; j <= n; j++) alto += uno(j);
+    return { valor: fijo(uno(k), 3), dice: `Es la probabilidad de exactamente ${cant(k)}. La de ${cant(k)} o menos es ${fijo(Math.min(1, bajo), 3)} y la de ${cant(k)} o más, ${fijo(Math.min(1, alto), 3)}. Se esperan ${cant(n * q)}, con desviación ${num(Math.sqrt(n * q * (1 - q)))}.` };
+  } },
+  poisson: { campos: [["k", "Casos observados", "12"], ["T", "Personas, o tiempo observado", "4000"], ["u", "Tasa por cada", "1000"]], hace: ({ k, T, u }) => {
+    if (!(k >= 0 && Number.isInteger(k))) return "Los casos son un número entero, de 0 en adelante.";
+    if (!(T > 0 && u > 0)) return "Las personas y la base de la tasa son mayores que 0.";
+    // Con miles de casos se usa la aproximación de Byar, que ahí ya coincide con la exacta.
+    const hasta = (l: number, m: number) => { let s = 0; for (let j = 0; j <= m; j++) s += Math.exp(j * Math.log(l) - l - lnGamma(j + 1)); return s; };
+    const busca = (f: (l: number) => boolean) => { let a = 1e-9, b = k + 10 * Math.sqrt(k + 1) + 10; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (f(m)) a = m; else b = m; } return (a + b) / 2; };
+    const byar = (m: number, z: number) => m * (1 - 1 / (9 * m) + z / (3 * Math.sqrt(m))) ** 3;
+    const [a, b] = k > 2000 ? [byar(k, -Z), byar(k + 1, Z)] : [k ? busca((l) => 1 - hasta(l, k - 1) < 0.025) : 0, busca((l) => hasta(l, k) > 0.025)];
+    return { valor: `${num((k / T) * u)} por cada ${cant(u)}`, dice: `Intervalo al 95 %: de ${num((a / T) * u)} a ${num((b / T) * u)}. Un conteo de ${cant(k)} es compatible con una media de ${num(a)} a ${num(b)} casos.` };
   } },
 };
 
