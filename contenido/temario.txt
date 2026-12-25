@@ -985,6 +985,19 @@ recta-medianas|207|B|Recta de la pendiente mediana|recta,quiebre-estimador|influ
 comparar-recortadas|207|B|Comparación de medias recortadas|media-recortada,dos-medias|diferencia-tipica
 densidad-suave|207|C|Curva de densidad estimada|densidad,binomial,taylor|curva-suave
 ancho-ventana|207|B|Ancho de la ventana|densidad-suave|validacion-cruzada
+reparto-niveles|208|C|Variación de cada nivel|entre-dentro,multinivel|icc
+pendientes-grupo|208|C|Un efecto distinto en cada grupo|multinivel,var-combinacion|interaccion
+centrar-variable|208|B|Centrado de una variable|dentro-entre|multinivel
+variable-del-grupo|208|B|Variables que son del grupo|reparto-niveles|unidad-experimento
+pocos-grupos|208|B|Modelo con pocos grupos|reparto-niveles,t-no-z|cuantos-manzana
+tabla-multinivel|208|B|Salida de un modelo multinivel|multinivel,tabla|reparto-niveles
+varianza-explicada|208|B|Variación explicada en cada nivel|reparto-niveles,r-cuadrado|
+momios-mediana|208|C|Razón de momios mediana|momios-riesgo,multinivel|icc
+nivel-omitido|208|B|Un nivel que falta en el modelo|reparto-niveles|niveles-cruzados
+niveles-cruzados|208|B|Grupos que se cruzan|reparto-niveles|modo
+puestos-inciertos|208|B|Ranking y sus márgenes|multinivel,intervalos-cruzados|
+varianza-cero|208|B|Prueba de una varianza entre grupos|reparto-niveles,tres-pruebas|una-cola
+pesos-niveles|208|B|Pesos en un modelo multinivel|multinivel,peso|pesos-regresion
 quitar-uno|207|B|Error al quitar un caso cada vez|error-estandar,razon|replicas
 acceso-datos|206|B|Condiciones para compartir una base|datos-personales,anonimizar|utilidad-base
 reparto-justo|205|B|Equidad y mayor alcance|varios-objetivos|pesos-ingreso

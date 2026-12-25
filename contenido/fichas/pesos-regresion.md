@@ -230,6 +230,7 @@ $\sum w_ie_i^2$ es la suma de $e_i^2$ con cada persona repetida: la misma funci�
 - **El peso de la encuesta no es el "weights" de cualquier función.** En `lm` se interpreta como precisión, y los errores salen mal. Usa `svyglm`.
 - **Un coeficiente ponderado describe a la población. No por eso es causal.**
 - **Con pesos muy desiguales,** pocos casos deciden la recta. Mira cuáles.
+- **El modelo es multinivel.** Hace falta un peso por nivel: [[pesos-niveles]].
 
 ## En R
 ```r

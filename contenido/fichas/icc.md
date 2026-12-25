@@ -258,6 +258,7 @@ $\text{SC}_{\text{total}}$ usa los datos y su promedio general, sin mirar en qu�
 - **Con pocos grupos se estima con mucho error.** Con 10 manzanas puede salir 0.02 o 0.20 por casualidad.
 - **Con mediciones repetidas,** los vecinos son los meses: [[autocorrelacion|datos en el tiempo]].
 - **Cambia de un país a otro,** y de una variable a otra.
+- **El resultado es de sí o no.** La diferencia entre grupos se lee mejor con la [[momios-mediana]].
 
 :::anota
 $$\text{ICC con 10 manzanas}:\;\n{1}{0.02}\;\text{o}\;\n{2}{0.20}$$
