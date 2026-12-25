@@ -386,6 +386,13 @@ grupos-encuesta|53|B|Diferencia entre dos grupos de una encuesta|subgrupos,covar
 cuestionario-dividido|53|B|Cuestionario por bloques|sorteado,faltantes|imputacion-multiple
 muestras-coordinadas|53|B|Números al azar permanentes|marco,sistematico|rondas
 diseno-modelo|53|B|Inferencia por diseño y por modelo|esperanza,recta|calibracion
+retencion-clientes|54|C|Retención de clientes|varianzas,esperanza,promedio-grupo|supervivencia,tabla-vida
+prueba-triangular|54|B|Prueba triangular|binomial|equivalencia
+alcance-combinado|54|B|Alcance combinado|sumatorias|mejor-peor,conjunto
+intencion-compra|54|B|Intención de compra|promedio-grupo|disposicion-pagar
+conocimiento-marca|54|B|Conocimiento de marca|aquiescencia|penetracion-marca
+penetracion-marca|54|B|Penetración y frecuencia de compra|recuerdo|retencion-clientes
+tamano-mercado|54|B|Tamaño de un mercado|delta|penetracion-marca
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
