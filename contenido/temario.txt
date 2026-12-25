@@ -393,6 +393,13 @@ intencion-compra|54|B|Intención de compra|promedio-grupo|disposicion-pagar
 conocimiento-marca|54|B|Conocimiento de marca|aquiescencia|penetracion-marca
 penetracion-marca|54|B|Penetración y frecuencia de compra|recuerdo|retencion-clientes
 tamano-mercado|54|B|Tamaño de un mercado|delta|penetracion-marca
+varianza-parejas|55|C|Varianza por parejas|inclusion,horvitz,covarianza|sistematico
+con-reemplazo|55|C|Sorteo con reemplazo|esperanza,covarianza,n-1|ultimo
+muestreo-poisson|55|B|Sorteo por separado|inclusion,razon|horvitz
+sesgo-razon|55|B|Sesgo de un cociente|razon,covarianza|delta
+razon-estratos|55|B|Razón con estratos|razon,estratos,sesgo-razon|calibracion
+varianza-inversa|55|B|Combinación de dos encuestas|var-combinacion|metaanalisis,combinar
+conjuntos-ordenados|55|B|Conjuntos ordenados|varianzas,sorteado|dos-fases
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
