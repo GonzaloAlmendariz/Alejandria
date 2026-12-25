@@ -499,6 +499,14 @@ pago-encuestador|87|B|Pago a encuestadores|presupuesto,inventadas|trampas-meta
 sexo-encuestador|87|B|Sexo de quien entrevista|complacencia|kitagawa,violencia-encuesta
 listado-viviendas|87|B|Cobertura del listado de viviendas|marco,segmentos|captura,cobertura-registro
 paradatos|87|B|Paradatos|supervision|inventadas,respuestas-apuradas
+elasticidad-precio|88|C|Elasticidad del precio|log,reglas,minimo|disposicion-pagar,por-turnos
+kano|88|B|Modelo de Kano|escalas|importancia-desempeno,mejor-peor
+gasto-cliente|88|B|Parte del gasto de un cliente|nps|penetracion-marca
+presencia-tiendas|88|B|Presencia en tiendas|marco|penetracion-marca,tamano-mercado
+clientes-compartidos|88|B|Clientes compartidos entre marcas|penetracion-marca|presencia-tiendas
+presion-publicitaria|88|B|Alcance y frecuencia de una campaña|independencia|evaluar-campana,alcance-combinado
+brecha-servicio|88|B|Brecha entre lo esperado y lo recibido|fiabilidad|importancia-desempeno,nps
+prueba-conceptos|88|B|Prueba de conceptos|orden-preguntas|conjunto,intencion-compra
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
