@@ -94,6 +94,7 @@ La pregunta decide la prueba, no la forma de los datos. Con cientos de hogares, 
 - **Con muchos empates,** como en una escala de 1 a 5, sirve, y hay que usar la versión que corrige por empates.
 - **Si las variaciones son muy distintas,** el valor p puede fallar aunque la probabilidad sea un medio.
 - **En una encuesta compleja,** se usa `svyranktest`, que toma en cuenta el diseño.
+- **Con tres o más grupos** está [[kruskal]].
 
 ## En R
 ```r

@@ -3118,5 +3118,65 @@
         "dice": "Nadie se eligió por haber reclamado."
       }
     ]
+  },
+  {
+    "id": "basura-dos-veces",
+    "caps": [
+      90
+    ],
+    "caso": "Se pregunta a 300 hogares si separan su basura, y [a los mismos hogares seis meses después].",
+    "metodo": "Prueba de McNemar",
+    "ficha": "mcnemar",
+    "porque": "La respuesta es sí o no y son los mismos hogares. Informan los que cambiaron.",
+    "otros": [
+      {
+        "metodo": "Chi cuadrado de una tabla",
+        "dice": "Trata las dos rondas como 600 hogares distintos."
+      },
+      {
+        "metodo": "Prueba t pareada",
+        "dice": "Es para un número con unidades. Aquí hay solo sí o no."
+      }
+    ]
+  },
+  {
+    "id": "apoyo-edad",
+    "caps": [
+      90
+    ],
+    "caso": "El apoyo a una ley [sube en cada uno de cuatro grupos de edad], y se quiere probar esa subida.",
+    "metodo": "Prueba de tendencia",
+    "ficha": "tendencia-proporcion",
+    "porque": "Los grupos tienen orden y la pregunta es si el porcentaje crece paso a paso.",
+    "otros": [
+      {
+        "metodo": "Chi cuadrado de una tabla",
+        "dice": "No usa el orden de los grupos y puede dejar pasar la subida."
+      },
+      {
+        "metodo": "Prueba de McNemar",
+        "dice": "Es para las mismas personas medidas dos veces."
+      }
+    ]
+  },
+  {
+    "id": "tres-programas",
+    "caps": [
+      90
+    ],
+    "caso": "Se comparan [tres programas contra un mismo grupo de control], con el puntaje promedio.",
+    "metodo": "Comparaciones de Dunnett",
+    "ficha": "comparar-grupos",
+    "porque": "Solo interesan tres comparaciones, todas contra el control. Dunnett corrige por esas y por ninguna más.",
+    "otros": [
+      {
+        "metodo": "Todas las parejas con Tukey",
+        "dice": "Corrige por seis comparaciones cuando interesan tres."
+      },
+      {
+        "metodo": "Tres pruebas t sin corregir",
+        "dice": "Con tres oportunidades, la falsa alarma pasa de 5 %."
+      }
+    ]
   }
 ]

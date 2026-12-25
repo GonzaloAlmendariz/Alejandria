@@ -583,6 +583,21 @@ heckman|69|C|Corrección de Heckman|normal,recta|cotas-lee
 curva-suave|69|B|Curvas suaves|curvas|sobreajuste
 efecto-poblacion|69|B|Efecto en la persona y en la población|si-no|multinivel
 riesgos-competidores|69|C|Eventos que se excluyen|condicional,supervivencia|cox
+que-prueba|90|B|Elección de una prueba|valor-p|metodos
+pruebas-modelo|90|C|Las pruebas como regresiones|dos-medias,recta|anova
+residuos-ajustados|90|C|Casillas que se diferencian|ji,dos-proporciones|muchas
+v-cramer|90|B|Fuerza de una relación entre categorías|ji|residuos-ajustados
+gamma-ordinal|90|B|Relación entre dos preguntas con orden|rangos|v-cramer
+tendencia-proporcion|90|C|Tendencia de un porcentaje entre grupos|ji,recta|si-no
+mcnemar|90|C|Cambio en respuestas de sí o no|pareadas,binomial|dos-proporciones
+prueba-signos|90|B|Prueba de los signos|binomial,pareadas|mcnemar
+varianzas-distintas|90|B|Grupos que varían distinto|anova|dos-medias
+comparar-grupos|90|C|Comparación de grupos de a dos|muchas,anova|intervalos-cruzados
+kruskal|90|B|Prueba de Kruskal-Wallis|mann-whitney,anova|rangos
+friedman|90|B|Prueba de Friedman|rangos,pareadas|kruskal
+medidas-repetidas|90|B|Más de dos mediciones por persona|pareadas,anova|multinivel
+kolmogorov|90|B|Comparación de dos distribuciones|cuantiles|ajuste-distribucion
+probar-normalidad|90|B|Pruebas de normalidad|limite-central,ajuste-distribucion|dos-medias
 seleccion-por-pasos|69|B|Selección automática de variables|valor-p,coeficiente|muchas,contraccion
 probabilidad-al-reves|68|B|Probabilidad al revés|condicional|clasificacion
 prueba-red|67|B|Prueba con una red|permutacion,parecido-red|agrupados

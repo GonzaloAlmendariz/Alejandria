@@ -644,6 +644,27 @@ export const CUENTAS: Record<string, Cuenta> = {
     const a = h / 100, q = k / 100, s = (1 - a - q) ** t, i = (a / (a + q)) * (1 - s);
     return { valor: `${num(100 * i)} %`, dice: `Es la parte que tendrá el evento, si los riesgos no cambian. El otro ocurre en el ${num((100 * (1 - s) * q) / (a + q))} %. Tratar al otro como un dato que falta daría ${num(100 * (1 - (1 - a) ** t))} %.` };
   } },
+  "mcnemar": { campos: [["b", "Pasaron de no a sí", "64"], ["c", "Pasaron de sí a no", "36"], ["n", "Personas en total", "400"]], hace: ({ b, c, n }) => {
+    if (!(b >= 0 && c >= 0 && b + c > 0 && n >= b + c)) return "Los que cambiaron no pueden ser más que el total, y tiene que haber alguno.";
+    const d = (b - c) / n, e = Math.sqrt(b + c - n * d * d) / n, x = (b - c) ** 2 / (b + c);
+    return { valor: `${num(100 * d)} puntos`, dice: `Es lo que cambió el porcentaje de síes. Su intervalo va de ${num(100 * (d - 1.96 * e))} a ${num(100 * (d + 1.96 * e))} puntos. La prueba de McNemar da ${num(x)}, con un valor p de ${num(2 * (1 - Phi(Math.sqrt(x))))}.` };
+  } },
+  "residuos-ajustados": { campos: [["o", "Contados en la casilla", "120"], ["r", "Total de la fila", "200"], ["c", "Total de la columna", "200"], ["n", "Total de la tabla", "400"]], hace: ({ o, r, c, n }) => {
+    if (!(o >= 0 && o <= Math.min(r, c) && r > 0 && c > 0 && r < n && c < n)) return "La casilla no puede pasar de su fila ni de su columna, y las dos son menores que el total.";
+    const e = (r * c) / n, k = Math.sqrt(e * (1 - r / n) * (1 - c / n));
+    return { valor: num((o - e) / k), dice: `Es el residuo ajustado, en errores estándar. Se esperaban ${num(e)}, con un error estándar de ${num(k)}. Sin ajustar sería ${num((o - e) / Math.sqrt(e))}.` };
+  } },
+  "tendencia-proporcion": { campos: [["a", "Síes en el primer grupo", "30"], ["b", "Síes en el segundo", "39"], ["c", "Síes en el tercero", "45"], ["n", "Personas en cada grupo", "100"]], hace: ({ a, b, c, n }) => {
+    const s = a + b + c;
+    if (!(a >= 0 && b >= 0 && c >= 0 && n > 0 && Math.max(a, b, c) <= n && s > 0 && s < 3 * n)) return "Los síes de cada grupo no pueden pasar de sus personas, y no pueden ser todos ni ninguno.";
+    const p = s / (3 * n), v = p * (1 - p), m = (c - a) / (2 * n), t = (2 * n * m * m) / v, x = [a, b, c].reduce((q, k) => q + n * (k / n - p) ** 2, 0) / v;
+    return { valor: num(t), dice: `Es el chi cuadrado de tendencia, y su corte es 3.84. El porcentaje cambia ${num(100 * m)} puntos por grupo. El chi cuadrado común da ${num(x)}, con un corte de 5.99.` };
+  } },
+  "comparar-grupos": { campos: [["g", "Grupos", "4"], ["k", "Puesto del valor p, de menor a mayor", "2"]], hace: ({ g, k }) => {
+    const m = (g * (g - 1)) / 2;
+    if (!(Number.isInteger(g) && Number.isInteger(k) && g >= 2 && g <= 1000 && k >= 1 && k <= m)) return "Los grupos son dos o más, y el puesto no pasa del número de parejas.";
+    return { valor: num(0.05 / (m - k + 1)), dice: `Es el corte de Holm para ese puesto, con 5 % para el conjunto. Hay ${num(m)} parejas. Bonferroni usaría ${num(0.05 / m)} en todas.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */

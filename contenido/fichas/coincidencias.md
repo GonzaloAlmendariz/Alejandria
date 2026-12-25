@@ -1,6 +1,6 @@
 ---
 en: birthday problem, coincidences
-simbolos: ["N", "n"]
+simbolos: ["N"]
 alias: [paradoja del cumpleaños, birthday problem, birthday paradox, coincidencias, probabilidad de coincidencia, códigos repetidos, colisiones, ley de los números muy grandes]
 preguntas: ["¿Es raro que dos personas cumplan años el mismo día?", "¿Cuántos códigos necesito para que no se repitan?"]
 respuesta: "Entre muchas personas hay muchísimas parejas, y cada pareja es una oportunidad de coincidir. Por eso las coincidencias aparecen mucho antes de lo que parece."
