@@ -576,6 +576,36 @@ def _(p, s, n, x, m, d):
     return [p - t * math.sqrt(s * s + v), p + t * math.sqrt(s * s + v), p - t * math.sqrt(v), p + t * math.sqrt(v)]
 
 
+@caso("regresion-conteos", a=120, s=60000, b=180, t=60000, f=4)
+@caso("regresion-conteos", a=30, s=5, b=12, t=4, f=1)
+def _(a, s, b, t, f):
+    # La información de la verosimilitud: matriz de 2 por 2 con los conteos ajustados, invertida.
+    ybb, y11 = a + b, a
+    v = f * ybb / (ybb * y11 - y11 * y11)
+    r = (a * t) / (b * s)
+    e = math.sqrt(v)
+    return [r, r / math.exp(Z * e), r * math.exp(Z * e), e]
+
+
+@caso("imputacion-multiple", q="4.2 5.1 4.6 5.4 4.7", e="1 1 1 1 1")
+@caso("imputacion-multiple", q="-0.3 0.1 0.4", e="0.5 0.6 0.4")
+def _(q, e):
+    m = len(q)
+    entre = sum((a - b) ** 2 for a in q for b in q) / (2 * m * (m - 1))  # varianza por parejas
+    dentro = sum(v * v for v in e) / m
+    total = dentro + entre + entre / m
+    return [sum(q) / m, math.sqrt(total), math.sqrt(dentro), 100 * (1 - dentro / total)]
+
+
+@caso("clasificacion", a=0.8, b=0.9, p=0.2)
+@caso("clasificacion", a=0.8, b=0.9, p=0.05)
+def _(a, b, p):
+    # Un millón de casos repartidos en las cuatro casillas.
+    si, no = 1e6 * p, 1e6 * (1 - p)
+    va, fa = si * a, no * (1 - b)
+    return [va / (va + fa), 100 * (no - fa) / (no - fa + si - va), 100 * (va + fa) / 1e6]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

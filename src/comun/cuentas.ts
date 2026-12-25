@@ -391,10 +391,29 @@ export const CUENTAS: Record<string, Cuenta> = {
     const h = 1 / n + (x - m) ** 2 / ((n - 1) * d * d), t = critico(n - 2), a = t * s * Math.sqrt(h), b = t * s * Math.sqrt(1 + h);
     return { valor: `${num(p - b)} a ${num(p + b)}`, dice: `Es el intervalo al 95 % para una persona. Para el promedio de quienes tienen ese valor de X va de ${num(p - a)} a ${num(p + a)}.${Math.abs(x - m) > 3 * d ? " Ese valor de X está a más de 3 desviaciones del promedio. Puede quedar fuera del rango de los datos, y ahí la recta no está comprobada." : ""}` };
   } },
+  "regresion-conteos": { campos: [["a", "Hechos con X = 1", "120"], ["s", "Personas o tiempo con X = 1", "60000"], ["b", "Hechos con X = 0", "180"], ["t", "Personas o tiempo con X = 0", "60000"], ["f", "Dispersión", "4"]], opcionales: ["f"], hace: ({ a, s, b, t, f }) => {
+    if (!(a > 0 && b > 0)) return "Hace falta al menos un hecho en cada grupo.";
+    if (!(s > 0 && t > 0)) return "La exposición de cada grupo debe ser mayor que cero.";
+    if (f <= 0) return "La dispersión debe ser mayor que cero. En una Poisson es 1.";
+    const r = a / s / (b / t), k = Number.isFinite(f) ? f : 1, e = Math.sqrt(k * (1 / a + 1 / b));
+    return { valor: num(r), dice: `Es la razón de tasas. El intervalo al 95 % va de ${num(r * Math.exp(-Z * e))} a ${num(r * Math.exp(Z * e))}, con un error de ${num(e)} en el logaritmo.${k === 1 ? " Supone que la varianza es igual a la media. Con distritos o personas casi nunca se cumple." : ""}${Math.min(a, b) < 10 ? " Con menos de 10 hechos en un grupo, el intervalo es poco confiable." : ""}` };
+  } },
+  "imputacion-multiple": { campos: [["q", "Resultado en cada base", "4.2 5.1 4.6 5.4 4.7"], ["e", "Error estándar en cada base", "1 1 1 1 1"]], listas: ["q", "e"], hace: (_, { q, e }) => {
+    if (q.length < 2 || q.length !== e.length) return "Escribe la misma cantidad de valores en las dos listas, al menos dos.";
+    if (e.some((v) => !(v > 0))) return "Cada error estándar debe ser mayor que cero.";
+    const m = q.length, U = media(e.map((v) => v * v)), B = S2(q), T = U + (1 + 1 / m) * B;
+    return { valor: num(media(q)), dice: `El error estándar es ${num(Math.sqrt(T))}. Sin contar los vacíos sería ${num(Math.sqrt(U))}. El ${num((100 * (T - U)) / T)} % de la varianza viene de los datos que faltan.` };
+  } },
+  clasificacion: { campos: [["a", "Sensibilidad", "0.80"], ["b", "Especificidad", "0.90"], ["p", "Proporción que cumple", "0.20"]], hace: ({ a, b, p }) => {
+    if ([a, b, p].some((v) => !(v >= 0 && v <= 1))) return "Las tres son proporciones: van de 0 a 1.";
+    const s = a * p + (1 - b) * (1 - p);
+    if (s === 0 || s === 1) return "Con esos valores todos quedan del mismo lado del corte y no hay nada que comparar.";
+    return { valor: num((a * p) / s), dice: `De los elegidos, esa parte cumple de verdad. De los no elegidos, no cumple el ${num((100 * b * (1 - p)) / (1 - s))} %. Se elige al ${num(100 * s)} % de la población.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),

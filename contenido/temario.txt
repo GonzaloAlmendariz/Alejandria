@@ -214,6 +214,15 @@ sobreajuste|28|B|Sobreajuste|r-cuadrado|muchas
 validacion-cruzada|28|B|Validación cruzada|sobreajuste|influencia
 criterios|28|B|AIC y BIC|verosimilitud,sobreajuste|validacion-cruzada
 contraccion|28|C|Ridge y lasso|sobreajuste,minimo|colinealidad,validacion-cruzada
+regresion-conteos|29|C|Regresión de Poisson|poisson,si-no|binomial-negativa,delta
+multinomial|29|B|Regresión con varias categorías|si-no|likert
+cuantilica|29|B|Regresión por cuantiles|recta,cuantiles|efectos-grupo
+supervivencia|29|C|Curva de Kaplan-Meier|condicional,delta|exponencial
+cox|29|B|Modelo de Cox|supervivencia|regresion-conteos
+faltantes|29|B|Datos faltantes|no-responde|perdidos
+imputacion-multiple|29|C|Imputación múltiple|faltantes,promedio-grupo|varias-aulas
+clasificacion|29|B|Aciertos y errores al clasificar|condicional|mann-whitney,validacion-cruzada
+autocorrelacion|29|B|Datos en el tiempo|error-estandar,correlacion|icc
 regresion-media|31|C|Regresión a la media|promedio-grupo,covarianza,recta,linea-base|
 series-interrumpidas|31|B|Series de tiempo interrumpidas|recta,contrafactual|did,rd
 triple-diferencia|31|B|Triple diferencia|paralelas|efectos-grupo

@@ -97,7 +97,7 @@ Se cambia la referencia a la Selva y se lee el coeficiente de la Sierra. Es un e
 ## Cuándo no vale
 - **Con categorías de muy pocos casos,** el coeficiente es puro ruido. Se juntan con otra que tenga sentido, antes de ver el resultado.
 - **Si las categorías tienen orden,** como el nivel educativo, tratarlas como sueltas es seguro y desperdicia el orden.
-- **"No sabe" y "no responde"** no son una categoría más si se quiere describir a la población. Son datos que faltan.
+- **"No sabe" y "no responde"** no son una categoría más si se quiere describir a la población. Son [[faltantes|datos faltantes]].
 - **Con cientos de categorías,** como distritos, conviene un [[multinivel|modelo multinivel]].
 
 ## En R
