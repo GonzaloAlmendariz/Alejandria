@@ -935,3 +935,13 @@ descuento-volumen|301|B|Ventas que pagan un descuento|punto-equilibrio|elasticid
 locales-comparables|301|B|Ventas en los mismos locales|cambio-composicion|deflactar
 pedido-optimo|301|B|Tamaño de un pedido|minimo|cuanto-pedir
 cuanto-pedir|301|B|Cantidad para una sola temporada|normal,esperanza|pedido-optimo
+brecha-oferta|302|B|Brecha entre oferta y demanda|con-sin|cuello-botella
+presupuesto-limitado|302|B|Proyectos cuando el dinero no alcanza|costo-beneficio|pesos-ingreso
+momento-inicio|302|B|Momento de empezar una obra|valor-presente|presupuesto-limitado
+tir-engano|302|B|Trampas de la tasa interna|valor-presente|presupuesto-limitado
+valor-ganado|302|B|Costo final de una obra en marcha|costo-encargo|casos-parecidos
+costo-escala|302|B|Costo según el tamaño|brecha-oferta|costo-anual
+cobertura-lugares|302|B|Lugares para un servicio|cobertura|brecha-oferta
+comparador-publico|302|B|Obra pública o concesión|valor-presente,valor-esperado|casos-parecidos
+cobertura-costos|302|B|Dinero para operar y mantener|costo-anual|brecha-oferta
+largo-plazo|302|B|Tasa para plazos largos|valor-presente|precio-carbono
