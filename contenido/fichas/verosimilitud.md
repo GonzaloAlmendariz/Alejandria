@@ -228,6 +228,7 @@ $p^7(1-p)^3\cdot p^{12}(1-p)^{18}=p^{19}(1-p)^{21}$. Es la verosimilitud de 19 s
 ## Cuándo no vale
 - **En una muestra por manzanas,** las respuestas no son independientes. La curva sale más angosta de lo que debería.
 - **Con pesos** se usa una pseudoverosimilitud, y su error se calcula de otra manera: [[si-no|regresión con sí o no]].
+- **Para elegir entre modelos,** la verosimilitud sola prefiere siempre al más grande: [[criterios|AIC y BIC]].
 - **Si el modelo está mal,** encuentra el mejor valor de un modelo equivocado, y nada en el resultado lo indica.
 - **Con muy pocos datos,** la cumbre se va al borde.
 

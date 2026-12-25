@@ -52,6 +52,7 @@
     - [conglomerados, Grupos sorteados enteros en una encuesta]
     - [agrupados, Errores por conglomerado en una regresión]
     - [sortear-manzanas, Programa asignado por grupos]
+    - [k-medias, Grupos de casos parecidos que forma un método]
 - palabras: [p]
   sentidos:
     - [valor-p, Valor p de una prueba]
@@ -74,3 +75,15 @@
     - [propios, Valor propio de una matriz]
     - [lagrange, Precio sombra de una restricción]
     - [multinivel, Peso del grupo en un modelo multinivel]
+- palabras: [gini]
+  sentidos:
+    - [gini, Desigualdad de un ingreso]
+    - [arboles, Mezcla de un grupo en un árbol de decisión]
+- palabras: [discriminación]
+  sentidos:
+    - [analisis-items, Cuánto separa una pregunta a quienes saben]
+    - [clasificacion, Cuánto separa un puntaje a dos grupos]
+- palabras: [predicción, prediccion]
+  sentidos:
+    - [prediccion, Rango para una persona]
+    - [validacion-cruzada, Error de un modelo en datos nuevos]

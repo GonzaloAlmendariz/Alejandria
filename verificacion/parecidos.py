@@ -64,4 +64,14 @@ sin = [(prom(U, x) + prom(R, x)) / 2 for x in q]
 pon = [.8 * prom(U, x) + .2 * prom(R, x) for x in q]
 for i, v in enumerate((sin, pon, [54] * 3)):
     fila("pesos", i, [(x, x, [x]) for x in v], 1e-9)
-print("Conceptos parecidos: cinco casos, sin diferencias.")
+# Razón de riesgos y de momios: el programa multiplica la proporción por 1.5.
+momios = [(1.5 * x / (1 - 1.5 * x)) / (x / (1 - x)) for x in (.05, .2, .5)]
+fila("momios", 0, [(1, 1.5, [1.5])] * 3, 1e-9)
+fila("momios", 1, [(1, m, [m]) for m in momios], .005)
+
+# Confianza y predicción: promedio 64 y desviación conocida de 8.
+for i, extra in enumerate((0, 1)):
+    m = [1.96 * 8 * sqrt(extra + 1 / n) for n in (25, 100, 400)]
+    fila("prediccion", i, [(64 - x, 64 + x, [64 - x, 64 + x]) for x in m], .005)
+
+print("Conceptos parecidos: siete casos, sin diferencias.")

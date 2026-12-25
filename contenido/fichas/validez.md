@@ -84,6 +84,7 @@ La validez.
 ## Cuándo no vale
 - **Una medida puede servir en un grupo y no en otro.** "¿Tiene computadora?" separaba hogares mejor hace veinte años.
 - **Validar con otra pregunta de la misma encuesta** infla la correlación: comparten el encuestador, el día y el ánimo.
+- **Una pregunta puede perjudicar a un grupo** aunque la prueba sea válida en general: [[item-sesgado|funcionamiento diferencial]].
 - **Traducir no es validar.** Una escala hecha en otro país se vuelve a probar.
 
 ## En R

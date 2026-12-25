@@ -248,6 +248,7 @@ $$\frac{{\n{1}{3\cdot2\cdot1}}}{\n{2}{N(N-1)(N-2)}}=\frac1{\binom N3}$$
 ## Cuándo no vale
 - **Con $P(B)=0$ no está definida.** No se puede dividir entre cero.
 - **No dice qué causa qué.** Que entre los que participaron haya menos pobres no prueba que participar reduzca la pobreza. Ve [[sesgo-seleccion|sesgo de selección]].
+- **Para evaluar un puntaje que elige beneficiarios,** la misma cuenta da la [[clasificacion|parte de elegidos que correspondía]].
 - **Si la encuesta tiene pesos,** los conteos de la tabla son sumas de pesos y no de personas.
 
 ## En R

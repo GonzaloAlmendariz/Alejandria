@@ -214,6 +214,7 @@ El primer componente puede estar midiendo urbanización. Un hogar rural con tier
 ## Cuándo no vale
 - **Se pensó para variables continuas.** Con bienes de sí o no funciona, pero las correlaciones quedan limitadas. Hay versiones que usan correlaciones policóricas.
 - **La varianza no indica importancia.** El método ordena por cuánto diferencia a la gente.
+- **Si se busca un concepto que causa las respuestas,** como la confianza, va el [[factorial|análisis factorial]].
 - **No compara años ni países** si calculas pesos nuevos en cada uno.
 - **En una encuesta con pesos,** las correlaciones se calculan con ellos.
 
