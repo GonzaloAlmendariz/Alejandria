@@ -574,3 +574,23 @@ trampas-meta|48|B|Efectos de premiar una meta|fijar-meta|acumulacion
 verificar-registros|48|B|Verificación de registros|razon|dos-etapas,supervision
 focalizar-o-todos|48|C|Focalizar o dar a todos|cobertura,clasificacion|pobreza
 reunion-decidir|48|B|Reuniones para decidir|que-seguir,fidelidad|grafico-control
+funciona-aprendizaje|49|B|Programas de aprendizaje escolar|tamano-efecto,costo-efectividad|revision-estudios
+funciona-transferencias|49|B|Transferencias de dinero|contrafactual,presentar-efecto|focalizar-o-todos
+funciona-infancia|49|B|Visitas en la primera infancia|ofrecido,fidelidad|otro-lugar
+funciona-empleo|49|B|Programas de empleo|contrafactual,costo-efectividad|emd
+funciona-credito|49|B|Microcrédito y graduación|ofrecido,emd|efecto-cuantiles
+funciona-prevencion|49|B|Precio de la prevención en salud|costo-efectividad|barreras-conducta
+funciona-violencia|49|B|Programas contra la violencia de pareja|intervalo,presentar-efecto|sensible
+funciona-campo|49|B|Asistencia a pequeños productores|contrafactual,presentar-efecto|otro-lugar
+funciona-informar|49|B|Información y vigilancia ciudadana|error-estandar,no-es-no|metaanalisis
+efecto-esperable|49|C|Efecto que se puede esperar|poder,heterogeneidad|emd
+ley-little|70|C|Ley de Little|promedio-grupo|colas
+colas|70|C|Espera y ocupación|ley-little,exponencial|poisson
+cuello-botella|70|B|Cuello de botella|ley-little|ruta-critica
+camino-usuario|70|B|Recorrido de un usuario|cuello-botella|cliente-incognito
+carga-trabajo|70|B|Carga de trabajo y personal|ley-little|colas
+citas-perdidas|70|B|Citas perdidas|binomial|barreras-conducta
+comparar-centros|70|B|Comparación entre centros|indicadores|verificar-registros
+arbol-problemas|70|B|Árbol de problemas|teoria-cambio|marco-logico
+diagnostico-organizacion|70|B|Diagnóstico de una organización|matriz-evaluacion|entrevista-profunda
+ciclo-mejora|70|B|Ciclos de mejora|grafico-control|prueba-rapida

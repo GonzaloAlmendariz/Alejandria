@@ -102,6 +102,7 @@ La primera. El campo viene después de las dos cadenas, así que acortarlo 3 dí
 - **Las duraciones son estimaciones.** Un plazo con la suma exacta de la ruta crítica se cumple pocas veces. Se deja una reserva al final, a la vista, y no escondida en cada actividad.
 - **Supone que alcanza la gente.** Si la misma persona hace el cuestionario y tramita los permisos, no pueden ir a la vez.
 - **Las esperas también son actividades.** La revisión del cliente, los feriados y las vacaciones escolares llevan sus días.
+- **Vale para algo que se hace una vez.** En un servicio que atiende gente todos los días, lo que manda es la etapa con menos capacidad: ve [[cuello-botella|cuello de botella]].
 
 ## Para el informe
 :::anota

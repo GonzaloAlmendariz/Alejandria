@@ -101,12 +101,14 @@ async function mueve(p) {
     // La cuenta bajo la fórmula se rehace con los números que muestra, y la letra del mando está en la fórmula.
     const cuentas = await f.evaluate((e) => {
       const r = new Set(), formula = document.querySelector(".fic .formula");
+      // El área de la campana a la izquierda de z, sumando franjas.
+      const area = (z) => { let t = 0; for (let i = 0; i < 4000; i++) { const x = -9 + ((i + 0.5) * (z + 9)) / 4000; t += Math.exp(-x * x / 2); } return (t * (z + 9)) / 4000 / Math.sqrt(2 * Math.PI); };
       if (!e.dataset.cuenta || !location.hash.startsWith("#/ficha/")) return [];
       if (!formula?.querySelector(".con-numeros")) return ["la fórmula no muestra la cuenta"];
       for (const i of e.querySelectorAll(".regla[data-letra]>input")) { const antes = i.value; for (const v of [i.min, (Number(i.min) + 3 * Number(i.max)) / 4, i.max, antes]) {
         i.value = v; i.dispatchEvent(new Event("input", { bubbles: true }));
         const letra = i.closest(".regla").dataset.letra, [, ex, res] = e.dataset.cuenta.replace(/<sup>(.*?)<\/sup>/g, "**($1)").replace(/<[^>]+>/g, "").replace(/(\d) (?=\d{3})/g, "$1").split(/[=≈]/), q = parseFloat(res) / (res.includes("%") ? 100 : 1);
-        const sale = Function(`return ${ex.replace(/×/g, "*").replace(/−/g, "-").replace(/√/g, "Math.sqrt")}`)(), dec = (res.match(/\.(\d+)/)?.[1].length ?? 0) + (res.includes("%") ? 2 : 0);
+        const sale = Function("Φ", `return ${ex.replace(/×/g, "*").replace(/−/g, "-").replace(/√/g, "Math.sqrt")}`)(area), dec = (res.match(/\.(\d+)/)?.[1].length ?? 0) + (res.includes("%") ? 2 : 0);
         if (Math.abs(sale - q) > Math.max(0.6 * 10 ** -dec, Math.abs(sale) * 0.004)) r.add(`la cuenta dice ${res} y da ${sale}: ${ex}`);
         if (!formula.querySelector(".katex-html .movido")) r.add(`la letra ${letra} no está en la fórmula`);
         if (!formula.querySelector(".dato.movido")) r.add(`${letra} no tiene número en la cuenta`);

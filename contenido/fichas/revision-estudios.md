@@ -94,6 +94,7 @@ La primera. Después, en las celdas con muchos estudios, puede encargar una revi
 - **No mejora los estudios que encuentra.** Doce estudios con el mismo defecto dan una conclusión con ese defecto.
 - **Una revisión rápida no es una lista de lo que salió primero.** También lleva reglas escritas y dice qué recortó.
 - **Lo que funcionó en otro lugar** puede no funcionar en el tuyo: ve [[otro-lugar|validez externa]].
+- **Antes de empezar una, mira si ya existe.** Hay resúmenes de [[funciona-aprendizaje|educación]], [[funciona-transferencias|transferencias]], [[funciona-empleo|empleo]] y otros temas.
 - **Envejece.** Se informa la fecha de la última búsqueda.
 
 ## Para el informe

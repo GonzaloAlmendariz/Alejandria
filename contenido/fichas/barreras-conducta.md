@@ -95,6 +95,7 @@ La primera.
 
 ## Cuándo no vale
 - **Un mensaje no reemplaza un servicio.** Si no hay vacunas o el centro queda a tres horas, ninguna carta lo arregla.
+- **Un precio chico es una barrera grande** cuando se trata de prevención: ve [[funciona-prevencion|cobrar o regalar]].
 - **El efecto suele ser chico y puede irse.** Se mide también unos meses después.
 - **Decir que muchos incumplen puede empeorarlo.** Presenta el incumplimiento como lo normal.
 - **Dejar hecha una opción compromete.** Tiene que convenirle a la persona y ser fácil de cambiar.
