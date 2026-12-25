@@ -135,6 +135,7 @@ $1/32=3.1\,\%$.
 - **La información previa se justifica,** y conviene mostrar qué pasa con otras opciones razonables. Si el resultado cambia mucho, los datos aportan poco.
 - **Beta(0, 0) no es "no saber nada".** No es una densidad: su área no es finita.
 - **Con conglomerados,** $k$ de $n$ exagera la precisión. Una salida es usar el tamaño efectivo.
+- **La previa es una decisión y se defiende.** Cómo se elige está en [[elegir-previa]], y qué se escribe, en [[informe-bayes]].
 
 ## En R
 ```r

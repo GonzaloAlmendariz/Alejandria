@@ -108,6 +108,7 @@ La primera.
 - **La tasa cambia la conclusión.** Una tasa alta favorece lo que da frutos pronto. Un programa para niños de tres años sale perjudicado frente a uno para adultos.
 - **No se descuenta lo que no se valora en dinero sin decirlo.** Descontar vidas o años de escuela es una decisión que se discute y se informa.
 - **Si dos alternativas duran distinto,** sus valores presentes no se comparan directamente. Se pasa cada una a un costo igual por año.
+- **Primero la inflación, después el descuento.** Montos de años distintos se pasan a [[deflactar|soles de un mismo año]] y se descuentan con una tasa real.
 
 ## En R
 ```r

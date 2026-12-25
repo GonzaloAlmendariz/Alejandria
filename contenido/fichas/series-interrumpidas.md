@@ -109,6 +109,7 @@ La primera. A esa segunda serie se le llama **control**. Con ella el diseño se 
 - **Si la medida se anunció antes,** la gente pudo adelantarse y la tendencia previa ya está contaminada.
 - **Si se aplicó de a pocos,** no hay una fecha clara. Se puede dejar fuera el periodo de transición, siempre que se diga.
 - **Muy lejos de la fecha** la recta extendida deja de ser creíble. El efecto a 5 años con 2 años previos depende casi solo de la recta.
+- **Si la serie sube y baja con la época del año,** primero se separa esa parte: [[descomposicion-serie|tendencia y estación del año]].
 
 ## En R
 ```r

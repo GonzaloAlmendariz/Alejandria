@@ -91,6 +91,7 @@ La primera.
 - **Un distrito atípico queda subestimado o sobrestimado.** Si pasa algo que el modelo no conoce, la mezcla lo acerca a los demás. Por eso se publican también los directos y se avisa cuáles dependen casi por completo del modelo.
 - **Los errores $v_d$ se suponen conocidos.** Con 10 entrevistas, el error estándar también es una estimación muy mala.
 - **Ajusta los totales.** La suma de los distritos debe coincidir con el dato nacional que sí es confiable.
+- **Con conteos de casos raros,** como muertes por distrito, el peso de cada uno sale de su número esperado: [[distritos-chicos|tasas en distritos chicos]].
 
 ## En R
 ```r

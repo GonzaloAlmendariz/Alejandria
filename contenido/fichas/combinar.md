@@ -251,6 +251,7 @@ El error de la diferencia es $\sqrt{0.25+9}=3.04$, y $6/3.04=1.97$: apenas pasa 
 - **Si aprendes $m$ con la propia muestra sorteada,** (c) es solo aproximado, y con muchas variables el error estándar sale chico.
 - **Con conglomerados y pesos,** el promedio de los errores se pondera y su error estándar se calcula con el diseño.
 - **Si las dos muestras son sorteadas y sus listas se cruzan,** el método es otro: [[marco-doble|marcos superpuestos]].
+- **Si la primera fuente es algo que ya sabías** y no otra muestra del mismo estudio, la cuenta es la misma y la lectura cambia: [[media-bayes|estimación bayesiana de un promedio]].
 
 ## En R
 ```r

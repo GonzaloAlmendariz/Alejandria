@@ -595,5 +595,81 @@
       }
     ],
     "explica": "Más alumnos ubican mejor el promedio. Lo que varía un alumno de otro no cambia, y esa variación es casi todo el ancho del segundo intervalo."
+  },
+  {
+    "id": "tasas",
+    "titulo": "Tasa cruda y tasa ajustada",
+    "fichas": [
+      "incidencia",
+      "ajuste-edad"
+    ],
+    "caso": "En una región inventada mueren al año 2 de cada 1000 jóvenes y 20 de cada 1000 mayores. La población de referencia tiene 30 % de mayores.",
+    "mando": "Mayores en la región",
+    "opciones": [
+      "20 %",
+      "40 %",
+      "60 %"
+    ],
+    "pregunta": "Si la región pasa de 20 a 60 % de mayores y nadie corre más riesgo, ¿qué tasa sube?",
+    "respuestas": [
+      "La cruda",
+      "La ajustada por edad",
+      "Las dos por igual"
+    ],
+    "bien": 0,
+    "escala": {
+      "desde": 0,
+      "hasta": 15,
+      "marcas": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "de": "muertes por mil"
+    },
+    "filas": [
+      {
+        "nombre": "Tasa cruda",
+        "color": "muestra",
+        "dice": "Muertes entre habitantes, con la gente que hay.",
+        "valores": [
+          "5.6",
+          "9.2",
+          "12.8"
+        ],
+        "de": [
+          0,
+          0,
+          0
+        ],
+        "a": [
+          5.6,
+          9.2,
+          12.8
+        ]
+      },
+      {
+        "nombre": "Tasa ajustada",
+        "color": "estimacion",
+        "dice": "La que habría con 30 % de mayores.",
+        "valores": [
+          "7.4",
+          "7.4",
+          "7.4"
+        ],
+        "de": [
+          0,
+          0,
+          0
+        ],
+        "a": [
+          7.4,
+          7.4,
+          7.4
+        ]
+      }
+    ],
+    "explica": "La cruda dice cuántas muertes atender y cambia con la edad de la gente. La ajustada quita esa parte y sirve para comparar riesgos."
   }
 ]

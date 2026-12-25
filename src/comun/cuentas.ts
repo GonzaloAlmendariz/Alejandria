@@ -433,10 +433,48 @@ export const CUENTAS: Record<string, Cuenta> = {
     const a = c.reduce((s, v, i) => s + ((v + k[i]) / 200) * (t[i] - u[i]), 0), b = c.reduce((s, v, i) => s + ((t[i] + u[i]) / 2) * ((v - k[i]) / 100), 0);
     return { valor: num(a + b), dice: `Es la diferencia entre los dos lugares. ${num(a)} por tasas distintas dentro de los grupos y ${num(b)} por tener otra mezcla de gente.` };
   } },
+  "media-bayes": { campos: [["m", "Lo que sabías", "120"], ["s", "Su error", "10"], ["y", "Lo que mediste", "150"], ["e", "Su error estándar", "20"], ["k", "Valor de interés", "110"]], opcionales: ["k"], hace: ({ m, s, y, e, k }) => {
+    if (!(s > 0 && e > 0)) return "Los dos errores deben ser mayores que cero.";
+    const a = 1 / s ** 2, b = 1 / e ** 2, c = (m * a + y * b) / (a + b), d = 1 / Math.sqrt(a + b), lejos = Math.abs(m - y) / Math.hypot(s, e);
+    return { valor: num(c), dice: `Su error es ${num(d)} y el intervalo creíble al 95 % va de ${num(c - Z * d)} a ${num(c + Z * d)}. Lo que sabías pesa ${num((100 * a) / (a + b))} %.${Number.isFinite(k) ? ` La probabilidad de que pase de ${cant(k)} es ${num(Phi((c - k) / d))}.` : ""}${lejos > 2 ? " Las dos fuentes están muy lejos una de otra. Conviene saber por qué antes de mezclarlas." : ""}` };
+  } },
+  "comparar-bayes": { campos: [["a", "Casos con la opción A", "40"], ["n", "Personas con la opción A", "200"], ["b", "Casos con la opción B", "56"], ["m", "Personas con la opción B", "200"]], hace: ({ a, n, b, m }) => {
+    if ([a, n, b, m].some((v) => !Number.isInteger(v) || v < 0) || !(n > 0 && m > 0) || a > n || b > m) return "Son cantidades enteras, y los casos no pueden pasar de las personas.";
+    const lb = (x: number, y: number) => lnGamma(x) + lnGamma(y) - lnGamma(x + y), A = a + 1, B = n - a + 1, C = b + 1, D = m - b + 1;
+    let p = 0;
+    for (let i = 0; i < C; i++) p += Math.exp(lb(A + i, B + D) - Math.log(D + i) - lb(1 + i, D) - lb(A, B));
+    return { valor: num(Math.min(1, p)), dice: `Es la probabilidad de que B sea mejor, con previas planas. En los datos, A tiene ${num((100 * a) / n)} % y B, ${num((100 * b) / m)} %.` };
+  } },
+  "factor-bayes": { campos: [["k", "Casos a favor", "60"], ["n", "Casos en total", "100"], ["q", "Lo que creías: probabilidad de que haya diferencia", "0.5"]], hace: ({ k, n, q }) => {
+    if (!Number.isInteger(k) || !Number.isInteger(n) || k < 0 || !(n > 0) || k > n) return "Son cantidades enteras, y los casos a favor no pueden pasar del total.";
+    if (!(q > 0 && q < 1)) return "La probabilidad de antes va entre 0 y 1, sin llegar a ninguno de los dos.";
+    const l = lnGamma(n + 1) - lnGamma(k + 1) - lnGamma(n - k + 1) - n * Math.LN2 + Math.log(n + 1), d = l > 0, f = Math.exp(Math.abs(l)), p = 1 / (1 + ((1 - q) / q) * Math.exp(l));
+    return { valor: f >= 1e6 ? "más de un millón" : num(f), dice: `a favor de que ${d ? "da igual (50 %)" : "hay una diferencia"}, con previa plana para la alternativa. ${f < 3 ? "Está cerca de 1: los datos casi no distinguen. " : ""}La probabilidad de que haya diferencia pasa de ${num(q)} a ${num(p)}.` };
+  } },
+  deflactar: { campos: [["m", "Monto", "1500"], ["a", "Índice de la fecha del monto", "95"], ["b", "Índice de la fecha de referencia", "114"], ["r", "Monto en la fecha de referencia", "1650"]], opcionales: ["r"], hace: ({ m, a, b, r }) => {
+    if (!(a > 0 && b > 0 && m > 0)) return "El monto y los dos índices deben ser mayores que cero.";
+    const x = (m * b) / a;
+    return { valor: num(x), dice: `Es el monto en soles de la fecha de referencia. Los precios cambiaron ${num(100 * (b / a - 1))} % entre las dos.${Number.isFinite(r) ? ` En esos soles, el cambio de un monto al otro es de ${num(100 * (r / x - 1))} %.` : ""}` };
+  } },
+  suavizamiento: { campos: [["y", "Datos, del más antiguo al más reciente", "50 47 55 52 60"], ["a", "Alfa", "0.3"], ["h", "Periodos adelante", "1"]], listas: ["y"], hace: ({ a, h }, { y }) => {
+    if (y.length < 3) return "Hacen falta al menos tres datos.";
+    if (!(a >= 0 && a <= 1)) return "Alfa va de 0 a 1.";
+    if (!Number.isInteger(h) || h < 1) return "Los periodos adelante son un número entero, desde 1.";
+    let l = y[0], e = 0;
+    y.slice(1).forEach((v) => { e += (v - l) ** 2; l += a * (v - l); });
+    const s = Math.sqrt(e / (y.length - 1)) * Math.sqrt(1 + (h - 1) * a * a);
+    return { valor: num(l), dice: `Parte del primer dato. La desviación del pronóstico es ${num(s)} y su margen al 95 %, ${num(Z * s)}.${y.length < 20 ? " Con tan pocos datos, el margen es solo una idea." : ""}` };
+  } },
+  "error-pronostico": { campos: [["y", "Datos reales, en orden", "100 110 90 120"], ["f", "Pronósticos, en el mismo orden", "104 105 98 110"], ["b", "Error medio de repetir el dato anterior", "9"]], listas: ["y", "f"], opcionales: ["b"], hace: ({ b }, { y, f }) => {
+    if (y.length !== f.length || !y.length) return "Escribe un pronóstico por cada dato.";
+    const e = y.map((v, i) => v - f[i]), n = e.length, prom = (d: number[]) => d.reduce((s, v) => s + v, 0) / n, mae = prom(e.map(Math.abs)), sesgo = prom(e);
+    if (Number.isFinite(b) && !(b > 0)) return "El error medio de repetir el dato anterior debe ser mayor que cero.";
+    return { valor: num(mae), dice: `Es el error medio sin signo. El RMSE es ${num(Math.sqrt(prom(e.map((v) => v * v))))}${y.every((v) => v > 0) ? ` y el MAPE, ${num(100 * prom(e.map((v, i) => Math.abs(v / y[i]))))} %` : ""}.${sesgo === 0 ? "" : ` En promedio, el pronóstico queda ${num(Math.abs(sesgo))} ${sesgo > 0 ? "por debajo" : "por encima"} del dato.`}${Number.isFinite(b) ? ` El MASE es ${num(mae / b)}: ${mae < b ? "falla menos" : mae > b ? "falla más" : "falla lo mismo"} que repetir el dato anterior.` : ""}` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),
