@@ -440,6 +440,15 @@ respuesta-registro|80|B|Respuestas comparadas con un registro|error-total|correg
 permiso-enlace|80|B|Permiso para unir con registros|no-responde,datos-personales|respuesta-registro
 huella-digital|80|B|Datos de celulares y buscadores|mal-elegidos|cobertura-registro
 satelite|80|B|Pobreza vista desde un satélite|pobreza|areas
+raking|81|C|Ajuste de pesos por rondas|calibracion,log|recorte
+limites-respuesta|81|B|Límites por falta de respuesta|no-responde|cotas-lee
+visitas-contacto|81|B|Visitas para hallar a alguien|tasas|reemplazos
+presentacion-puerta|81|B|Presentación en la puerta|tasas|incentivos
+esfuerzo-dirigido|81|B|Esfuerzo donde falta respuesta|tasas,no-responde|segunda-visita
+propension-respuesta|81|B|Propensión a responder|no-responde|pesos-participacion
+respuestas-tardias|81|B|Respuestas tardías|no-responde|segunda-visita
+opcion-no-sabe|81|B|Opción "No sabe"|redaccion|cambio-pregunta
+duracion-cuestionario|81|B|Duración de un cuestionario|prueba-piloto|cuestionario-dividido
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
