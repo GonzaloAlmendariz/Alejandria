@@ -2878,5 +2878,65 @@
         "dice": "Dice quién la apoya o la frena, no si conviene."
       }
     ]
+  },
+  {
+    "id": "mil-contratos",
+    "caps": [
+      73
+    ],
+    "caso": "Un subsidio reporta 1000 contratos y se quiere saber [cuántos no existirían sin él].",
+    "metodo": "Adicionalidad",
+    "ficha": "adicionalidad",
+    "porque": "Se quita lo que habría ocurrido igual, lo que fue a otros y lo que desplazó.",
+    "otros": [
+      {
+        "metodo": "Costo-efectividad",
+        "dice": "Divide el costo entre el efecto. Primero hay que saber cuánto es el efecto."
+      },
+      {
+        "metodo": "Verificación de registros",
+        "dice": "Comprueba que los contratos existan, no que se deban al subsidio."
+      }
+    ]
+  },
+  {
+    "id": "anuncio-en-la-radio",
+    "caps": [
+      73
+    ],
+    "caso": "Un anuncio salió en unas radios locales y en otras no, y el cliente pregunta [cuánta gente lo oyó y si cambió algo].",
+    "metodo": "Evaluación de una campaña",
+    "ficha": "evaluar-campana",
+    "porque": "Se comparan zonas con y sin el anuncio, y se descuenta a quienes dicen reconocerlo sin haberlo oído.",
+    "otros": [
+      {
+        "metodo": "Alcance combinado",
+        "dice": "Dice a cuántos llega sumando medios. No dice si cambiaron."
+      },
+      {
+        "metodo": "Series de tiempo interrumpidas",
+        "dice": "Sirve cuando el anuncio sale en todas partes y no hay con quién comparar."
+      }
+    ]
+  },
+  {
+    "id": "tres-anos-despues",
+    "caps": [
+      73
+    ],
+    "caso": "El proyecto cerró hace tres años y el donante quiere saber [qué sigue funcionando de lo que dejó].",
+    "metodo": "Lo que queda después de un proyecto",
+    "ficha": "despues-proyecto",
+    "porque": "Se visita lo que se construyó y se compara lo que sigue con lo que tenía al cierre: recursos, capacidad y motivación.",
+    "otros": [
+      {
+        "metodo": "Duración de un efecto",
+        "dice": "Sigue a las personas atendidas, no a los comités ni a las obras."
+      },
+      {
+        "metodo": "Sistematización de experiencias",
+        "dice": "Reconstruye cómo se hizo. No cuenta qué sigue en pie."
+      }
+    ]
   }
 ]

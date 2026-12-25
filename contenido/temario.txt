@@ -622,3 +622,14 @@ rastreo-gasto|72|B|Rastreo del gasto|indicadores|verificar-registros
 costo-tramite|72|B|Costo de un trámite|camino-usuario|impacto-regulatorio
 impacto-regulatorio|72|B|Impacto de una norma|costo-beneficio|costo-tramite
 pago-resultados|72|C|Pago por resultados|poder,normal|trampas-meta
+adicionalidad|73|C|Adicionalidad|contrafactual|sroi,sorteo-dos-niveles
+evaluar-capacitacion|73|B|Evaluación de una capacitación|correlacion|barreras-conducta
+antes-recordado|73|B|El antes recordado|linea-base|complacencia
+evaluar-campana|73|B|Evaluación de una campaña|contrafactual,mal-elegidos|series-interrumpidas
+incidencia-politica|73|B|Incidencia en una política|contribucion|mapa-actores
+red-organizaciones|73|B|Trabajo conjunto entre organizaciones|densidad-red|centralidad,mapa-actores
+despues-proyecto|73|B|Lo que queda después de un proyecto|criterios-evaluacion|duracion-efecto
+enfoque-genero|73|B|Enfoque de género en una evaluación|efectos-grupo|empoderamiento
+evaluacion-participativa|73|B|Evaluación participativa|etica-evaluacion|cambio-significativo
+matriz-riesgos|73|B|Riesgos de un proyecto|valor-esperado|simulacion-montecarlo
+dinero-especie|73|B|Ayuda en dinero o en alimentos|costo-efectividad|funciona-transferencias

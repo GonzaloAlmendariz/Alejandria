@@ -7,6 +7,7 @@ figura: cambio-significativo
 confunde:
   - [cosecha-alcances, "La cosecha de alcances redacta cambios comprobables y los verifica con alguien de fuera. Aquí lo principal es la selección: discutir en grupo cuál importa más y dejar escrito por qué."]
   - [entrevista-profunda, "**\"Si elegimos las diez mejores historias, sabemos cómo le fue al programa.\"** Es falso. Se eligieron por ser las más importantes, no por ser las más comunes. Sobre lo común responde una muestra al azar."]
+  - [evaluacion-participativa, "Esa dice en qué etapas de una evaluación decide la gente. Esta es una de las técnicas."]
 ---
 ## La idea
 Una organización tiene quince indicadores y nadie se entusiasma con ninguno. Alguien cuenta que una señora del taller de costura se postuló a la junta vecinal. Ese cambio no estaba en la lista.

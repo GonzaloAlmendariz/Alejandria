@@ -14,6 +14,7 @@ formula: |
 figura: sroi
 confunde:
   - [costo-beneficio, "**\"Un SROI de 3 es mejor que un proyecto con SROI de 2.\"** Es falso si cada uno eligió sus valores y sus descuentos. El costo-beneficio también pasa todo a dinero, con reglas más comunes entre estudios. En los dos, lo más frágil es el efecto que se supone."]
+  - [adicionalidad, "Esa quita lo que habría ocurrido igual, lo que fue a otros y lo que desplazó. Esta pone en soles lo que queda."]
 ---
 ## La idea
 Una fundación capacitó a jóvenes y 50 consiguieron empleo. Dice que cada empleo vale 4000 soles para la sociedad y que invirtió 60 000. Según esa cuenta, cada sol generó $200\,000/60\,000=3.33$. Pero algunos habrían conseguido trabajo sin el curso.
