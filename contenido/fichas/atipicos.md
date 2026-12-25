@@ -117,6 +117,7 @@ Es un valor real. Se conserva. Un modo de mostrar su efecto es dar la media con 
 - **Si se decide excluir después de ver el resultado,** la exclusión deja de ser neutral. La regla se escribe antes.
 - **Un valor imposible no es atípico.** Una edad de 200 años se encuentra con una regla: [[reglas-base]].
 - **Para medir qué tan rara es una combinación** está la distancia de [[mahalanobis]].
+- **No se sabe si el dato raro es un error.** En vez de decidir, se puede usar una medida que lo resista: [[media-recortada]] o [[peso-huber]].
 
 ## En R
 ```r

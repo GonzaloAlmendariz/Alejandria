@@ -229,6 +229,7 @@ Por (c), $\lvert1800-\text{Me}\rvert\le900$. La mediana está entre 900 y 2700. 
 - **La mediana cambia a saltos con datos repetidos.** En una escala de 1 a 5, dos grupos con distribuciones muy distintas pueden tener la misma mediana, 4. Ahí informa porcentajes.
 - **Con dos grupos muy separados, ninguna describe a alguien.** Si la mitad gana 10 y la otra mitad 50, la media de 30 cae donde no hay nadie. Mira la [[forma-datos|forma]].
 - **En una encuesta con pesos,** las dos llevan pesos. El error estándar de la mediana sale con [[replicas|réplicas]] u otro método propio, no con $s/\sqrt n$.
+- **Hay errores que no se pudieron corregir.** Cuántos resiste cada medida está en [[quiebre-estimador]].
 
 ## En R
 ```r

@@ -945,6 +945,18 @@ mezclar-valores|206|B|Valores cambiados para proteger|varianzas,anonimizar|imput
 datos-sinteticos|206|B|Datos sintéticos|riesgo-base|comprobar-modelo
 citas-anonimas|206|B|Citas sin identificar a la persona|anonimizar|entrevista-profunda
 utilidad-base|206|B|Utilidad de una base protegida|riesgo-base,intervalo|
+quiebre-estimador|207|C|Punto de quiebre|centro|atipicos
+media-recortada|207|B|Media recortada|centro,quiebre-estimador|atipicos
+dispersion-resistente|207|B|Medidas de variación que resisten errores|varianzas,atipicos|quiebre-estimador
+peso-huber|207|B|Pesos según la distancia al centro|quiebre-estimador,dispersion-resistente|influencia
+intervalo-mediana|207|C|Margen de una mediana|centro,binomial|mediana-pesos
+intervalo-cuantil|207|B|Margen de un percentil|cuantiles,intervalo-mediana|rango-casi-todos
+diferencia-tipica|207|B|Diferencia típica entre dos grupos|mann-whitney|comparar-recortadas
+recta-medianas|207|B|Recta de la pendiente mediana|recta,quiebre-estimador|influencia
+comparar-recortadas|207|B|Comparación de medias recortadas|media-recortada,dos-medias|diferencia-tipica
+densidad-suave|207|C|Curva de densidad estimada|densidad,binomial,taylor|curva-suave
+ancho-ventana|207|B|Ancho de la ventana|densidad-suave|validacion-cruzada
+quitar-uno|207|B|Error al quitar un caso cada vez|error-estandar,razon|replicas
 acceso-datos|206|B|Condiciones para compartir una base|datos-personales,anonimizar|utilidad-base
 reparto-justo|205|B|Equidad y mayor alcance|varios-objetivos|pesos-ingreso
 precede-granger|204|B|Serie que anticipa a otra|autocorrelacion,contrafactual|rezagos
