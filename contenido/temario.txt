@@ -321,3 +321,10 @@ indicador-r|40|B|Indicador R de la respuesta|tasas,no-responde|
 encuesta-internet|40|B|Encuestas por internet|mal-elegidos|combinar
 mejor-peor|40|B|Mejor y peor|escalas|conjunto
 disposicion-pagar|40|B|Disposición a pagar|conjunto|
+tamano-comparar|44|B|Muestra para comparar dos grupos|tamano,emd|rondas
+encuesta-telefonica|44|B|Encuestas telefónicas|marco,tasas|marco-doble
+encuesta-empresas|44|B|Encuestas a empresas|estratos,reparto|desiguales
+mapa-celdas|44|B|Muestras con mapas de población|marco,dos-etapas|segmentos
+muestra-adaptativa|44|C|Muestreo adaptativo|error-estandar,entre-dentro|captura
+cliente-incognito|44|B|Cliente incógnito|dos-etapas|kappa
+importancia-desempeno|44|B|Importancia y desempeño|escalas,correlacion|mejor-peor
