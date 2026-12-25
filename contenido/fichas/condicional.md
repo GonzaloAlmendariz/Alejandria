@@ -250,6 +250,7 @@ $$\frac{{\n{1}{3\cdot2\cdot1}}}{\n{2}{N(N-1)(N-2)}}=\frac1{\binom N3}$$
 - **No dice qué causa qué.** Que entre los que participaron haya menos pobres no prueba que participar reduzca la pobreza. Ve [[sesgo-seleccion|sesgo de selección]].
 - **Para evaluar un puntaje que elige beneficiarios,** la misma cuenta da la [[clasificacion|parte de elegidos que correspondía]].
 - **Si la encuesta tiene pesos,** los conteos de la tabla son sumas de pesos y no de personas.
+- **Dar vuelta la condición** es el error más común con una alerta o una prueba: [[probabilidad-al-reves]].
 
 ## En R
 ```r

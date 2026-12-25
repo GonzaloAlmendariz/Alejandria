@@ -235,6 +235,7 @@ La pendiente se acerca a cero. Si el ruido está solo en $Y$, el numerador y el 
 - **Si el ruido se repite entre preguntas,** por ejemplo por contestar siempre "de acuerdo", alfa sale más alto de lo debido.
 - **Si quien pone el dato es una persona que clasifica respuestas,** se mide el [[kappa|acuerdo entre codificadores]].
 - **Para saber si una persona cambió,** la fiabilidad se convierte en puntos: [[cambio-detectable]]. Y en un índice de carencias el alfa no corresponde: [[indice-escala]].
+- **En una regresión** el error de la variable explicativa achica su pendiente: [[error-en-x]].
 
 ## En R
 ```r

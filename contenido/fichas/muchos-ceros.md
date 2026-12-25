@@ -106,6 +106,7 @@ Los ceros se quedan. Si se quiere describir a los que gastan, se dice así y se 
 - **Si solo se pide el promedio de cada grupo,** no hace falta ningún modelo: el promedio simple, con sus ceros, ya está bien.
 - **La segunda parte no es causal,** ni con sorteo. El total sí lo es.
 - **Las dos partes pueden ir juntas.** Quien tiene más probabilidad de gastar suele gastar más. El error del total se calcula repitiendo la muestra completa, no cada parte por su lado.
+- **Si el número tapa un valor que sigue más allá,** como el puntaje máximo, está [[valor-tope]].
 
 ## En R
 ```r

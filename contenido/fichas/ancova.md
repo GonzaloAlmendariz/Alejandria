@@ -220,6 +220,7 @@ Si $\rho$ es chica, $1-\rho^2$ es casi 1 y la medición inicial aporta poco. Con
 - **Con muchos ajustes y poca gente** se pierde lo ganado. Con 20 personas por grupo, uno o dos datos bastan.
 - **Quien falta en la medición inicial** no se descarta. Se le pone un valor fijo y se agrega una indicadora de que faltaba.
 - **Con dinero para dos encuestas y resultados que saltan de mes a mes,** puede ser mejor medir dos veces al final: ve [[varias-mediciones|varias mediciones por persona]].
+- **Sin sorteo,** ajustar y restar pueden dar resultados opuestos: [[paradoja-lord]].
 
 ## En R
 ```r

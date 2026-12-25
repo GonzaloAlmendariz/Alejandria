@@ -207,6 +207,7 @@ Un gran día y un mal día son valores extremos. El siguiente tiende a parecerse
 - **Si el nivel habitual cambia,** por ejemplo por una sequía, ese cambio se suma al de la fórmula.
 - **Si la medición inicial se repite antes de empezar,** se usa la segunda como punto de partida: ya no tiene el valor extremo con el que se eligió.
 - **Con el corte de un puntaje** se puede usar [[rd|regresión discontinua]]: a cada lado del corte la recuperación es casi igual.
+- **En todo el grupo, y no solo en los elegidos,** se ve como una correlación negativa entre inicio y cambio: [[cambio-inicial]].
 
 ## En R
 ```r
