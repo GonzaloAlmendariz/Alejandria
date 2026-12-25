@@ -933,6 +933,19 @@ ruta-corta|205|B|Recorrido de visitas|sumatorias|ruta-critica
 varios-objetivos|205|B|Planes con dos metas|reparto-lineal|criterios-multiples
 eficiencia-relativa|205|B|Eficiencia comparada|reparto-lineal,varios-objetivos|comparar-centros
 reparto-restos|205|B|Reparto proporcional en enteros|sumatorias|reparto
+riesgo-base|206|C|Riesgo de una base completa|anonimizar,independencia|mahalanobis
+respuestas-iguales|206|B|Grupo donde todos contestan igual|anonimizar|falacia-ecologica
+celda-pequena|206|B|Celdas con muy pocos casos|anonimizar,publicable|tabla-informe
+dato-restado|206|B|Dato que sale por una resta|celda-pequena|cuentas-imposibles
+total-dominado|206|B|Total dominado por una empresa|celda-pequena|encuesta-empresas
+redondeo-azar|206|C|Redondeo al azar|celda-pequena,var-combinacion|reparto-restos
+privacidad-diferencial|206|C|Privacidad diferencial|exponencial,anonimizar|sensible
+gasto-privacidad|206|B|Presupuesto de privacidad|privacidad-diferencial|muchas
+mezclar-valores|206|B|Valores cambiados para proteger|varianzas,anonimizar|imputar-donante
+datos-sinteticos|206|B|Datos sintéticos|riesgo-base|comprobar-modelo
+citas-anonimas|206|B|Citas sin identificar a la persona|anonimizar|entrevista-profunda
+utilidad-base|206|B|Utilidad de una base protegida|riesgo-base,intervalo|
+acceso-datos|206|B|Condiciones para compartir una base|datos-personales,anonimizar|utilidad-base
 reparto-justo|205|B|Equidad y mayor alcance|varios-objetivos|pesos-ingreso
 precede-granger|204|B|Serie que anticipa a otra|autocorrelacion,contrafactual|rezagos
 capacidad-proceso|203|B|Capacidad de un proceso|normal|grafico-control

@@ -80,6 +80,7 @@ La primera.
 - **Anonimizar cambia los resultados.** Se comparan las tablas principales antes y después.
 - **Las leyes de protección de datos** ponen sus propias condiciones, y conviene revisarlas con quien conoce el tema.
 - **Las coordenadas de la vivienda** identifican más que el nombre. Qué son y cómo se usan está en [[coordenadas]].
+- **Hay que decidir sobre la base entera,** y no sobre una persona. El riesgo sumado está en [[riesgo-base]].
 
 ## En R
 ```r

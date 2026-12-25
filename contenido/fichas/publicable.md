@@ -114,6 +114,7 @@ Norte: $10/40=0.25$. Sur: $40/400=0.10$.
 - **Un CV bajo no dice que el dato sea correcto.** No mide los sesgos: [[error-total|error total]].
 - **Un dato que no pasa el corte también se puede publicar.** Se marca y se muestra el intervalo, salvo que ponga en riesgo la reserva de alguien.
 - **Si faltan casos,** a veces se pueden [[juntar-rondas|unir varias rondas]] y describir el período completo.
+- **El dato es preciso y aun así señala a alguien.** Eso no lo arregla una muestra mayor: [[celda-pequena]].
 
 :::anota
 $$\text{CV}=\frac{\n{1}{1.5}}{\n{2}{0.1}}=1500\,\%$$

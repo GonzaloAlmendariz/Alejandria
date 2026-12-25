@@ -76,6 +76,7 @@ La primera. La regla se fija y se comunica antes de aplicar la encuesta.
 - **Preguntar y no hacer nada** es peor que no preguntar. Se eligen dos o tres temas, y se cuenta qué cambió.
 - **Usar el resultado para premiar jefes** arruina la medida. Empiezan a pedir buenas notas.
 - **Comparar con "la industria"** depende de que hayan preguntado lo mismo, del mismo modo.
+- **Se piden cortes por área, sexo y antigüedad.** Dos cortes casi iguales pueden revelar a una persona: [[dato-restado]].
 
 ## En R
 ```r
