@@ -163,3 +163,11 @@ varias-versiones|24|B|Varias versiones de un programa|sorteo,emd|muchas
 efectos-grupo|24|B|Efectos distintos por grupo|sorteo,valor-p,emd|interaccion
 cotas-lee|24|B|Cotas de Lee|perdidos|
 plan-analisis|24|B|Plan de análisis previo|muchas,emd|efectos-grupo
+regresion-media|31|C|Regresión a la media|promedio-grupo,covarianza,recta,linea-base|
+series-interrumpidas|31|B|Series de tiempo interrumpidas|recta,contrafactual|did,rd
+triple-diferencia|31|B|Triple diferencia|paralelas|efectos-grupo
+doble-robustez|31|C|Doble robustez|emparejar,promedio-grupo|recta
+no-medido|31|B|Sensibilidad a un factor no medido|omitida,emparejar|aguanta
+mediacion|31|B|Mediación|sorteo,malos,omitida|varias-versiones
+contribucion|31|B|Análisis de contribución|teoria-cambio,contrafactual|
+rastreo-procesos|31|B|Rastreo de procesos|condicional,contribucion|
