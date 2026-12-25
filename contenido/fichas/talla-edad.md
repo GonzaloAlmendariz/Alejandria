@@ -96,6 +96,7 @@ La primera.
 - **Una desviación de los $z$ muy por encima de 1** puede venir de error o de mucha desigualdad. Por sí sola no lo distingue.
 - **Señales en la base:** tallas que terminan casi siempre en 0 o en 5, y edades amontonadas en 12, 24 o 36 meses.
 - **No se comparan resultados con referencias distintas.** El patrón de 2006 de la OMS da más casos de desnutrición crónica que el que se usaba antes.
+- **Antes del campo se prueba a quienes miden,** para saber cuánto error viene de cada uno: [[repetir-reproducir]].
 
 ## En R
 ```r

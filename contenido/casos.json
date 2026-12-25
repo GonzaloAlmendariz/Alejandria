@@ -2460,6 +2460,66 @@
     ]
   },
   {
+    "id": "presion-region",
+    "caps": [
+      104
+    ],
+    "caso": "Una región quiere saber qué parte de sus adultos tiene presión elevada. [Se visitará cada casa una sola vez.]",
+    "metodo": "Tres tomas y promedio de las dos últimas",
+    "ficha": "presion-tomas",
+    "porque": "La presión de una persona varía entre tomas. Promediar evita contar de más.",
+    "otros": [
+      {
+        "metodo": "Una toma por persona, con más personas",
+        "dice": "Más gente achica el error, y el porcentaje sigue exagerado."
+      },
+      {
+        "metodo": "Preguntar si le dijeron que es hipertenso",
+        "dice": "Deja fuera a quienes nunca se midieron."
+      }
+    ]
+  },
+  {
+    "id": "obesidad-barata",
+    "caps": [
+      104
+    ],
+    "caso": "Hay dinero para llevar balanza a [la quinta parte de las casas]. En todas se puede preguntar el peso. Se quiere el porcentaje con obesidad.",
+    "metodo": "Preguntar a todos y medir a una parte sorteada",
+    "ficha": "peso-declarado",
+    "porque": "La parte medida dice cuánto se equivoca la pregunta, y con eso se corrige el total.",
+    "otros": [
+      {
+        "metodo": "Preguntar a todos y publicar eso",
+        "dice": "Sale de menos, porque la gente se quita kilos."
+      },
+      {
+        "metodo": "Medir solo a quienes digan que pesan mucho",
+        "dice": "Los que se quitaron kilos quedarían sin medir."
+      }
+    ]
+  },
+  {
+    "id": "dos-reglas-anemia",
+    "caps": [
+      104
+    ],
+    "caso": "Un gobierno regional compara la anemia de 2021 con la de 2025. [Entre las dos cambió la norma.]",
+    "metodo": "Recalcular las dos con la misma regla",
+    "ficha": "anemia-altitud",
+    "porque": "La hemoglobina medida está en la base. Se aplica el mismo ajuste y el mismo límite a los dos años.",
+    "otros": [
+      {
+        "metodo": "Restar las dos cifras publicadas",
+        "dice": "Mezcla el cambio de regla con el de los niños."
+      },
+      {
+        "metodo": "Corregir la segunda con el cambio promedio del país",
+        "dice": "El efecto de la regla depende de la altura de cada lugar."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -4576,6 +4636,66 @@
       {
         "metodo": "Punto de equilibrio",
         "dice": "Dice desde cuántas ventas se cubre un costo fijo."
+      }
+    ]
+  },
+  {
+    "id": "tres-exhibidores",
+    "caps": [
+      98
+    ],
+    "caso": "Se comparan tres exhibidores en 12 tiendas. Unas venden diez veces más que otras, y [cada tienda puede usar los tres], uno por semana.",
+    "metodo": "Experimento en bloques, con la tienda como bloque",
+    "ficha": "bloques",
+    "porque": "Cada exhibidor se compara dentro de la misma tienda. Lo que vende una tienda más que otra sale de la cuenta.",
+    "otros": [
+      {
+        "metodo": "Cuatro tiendas para cada exhibidor",
+        "dice": "La diferencia entre tiendas taparía la de los exhibidores."
+      },
+      {
+        "metodo": "Una tienda por exhibidor durante tres meses",
+        "dice": "Hay una tienda por versión. Más semanas no agregan tiendas."
+      }
+    ]
+  },
+  {
+    "id": "siete-ideas",
+    "caps": [
+      98
+    ],
+    "caso": "Hay [siete ideas para mejorar una carta] y presupuesto para imprimir ocho versiones. Se cree que solo dos o tres sirven.",
+    "metodo": "Fracción de un experimento",
+    "ficha": "fraccion",
+    "porque": "Ocho versiones bien elegidas dan una primera señal de los siete cambios. Después se confirma con los que quedan.",
+    "otros": [
+      {
+        "metodo": "Las 128 combinaciones",
+        "dice": "No hay presupuesto, y casi todo ese detalle no hace falta."
+      },
+      {
+        "metodo": "Una carta con las siete ideas contra la actual",
+        "dice": "Diría si el conjunto sirve, sin saber cuál idea."
+      }
+    ]
+  },
+  {
+    "id": "monto-ideal",
+    "caps": [
+      98
+    ],
+    "caso": "Ya se sabe que un incentivo aumenta la respuesta. Ahora se quiere [el monto que más conviene], entre S/ 5 y S/ 40.",
+    "metodo": "Una curva con al menos tres montos",
+    "ficha": "mejor-punto",
+    "porque": "Con tres o más valores se ajusta la curva y se ve dónde deja de crecer.",
+    "otros": [
+      {
+        "metodo": "Comparar S/ 5 con S/ 40",
+        "dice": "Con dos valores no se ve si lo mejor está en el medio."
+      },
+      {
+        "metodo": "Preguntar cuánto quisieran recibir",
+        "dice": "La gente pide más de lo que la haría responder."
       }
     ]
   },
