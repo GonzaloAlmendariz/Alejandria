@@ -423,6 +423,14 @@ cambios-situacion|58|B|Cambios de situación entre rondas|rondas,clasificacion|c
 efecto-costura|58|B|Efecto costura|recuerdo|cambios-situacion
 costumbre-panel|58|B|Costumbre en un panel|perdidas-panel|rotacion-muestra
 peso-compartido|58|B|Peso compartido en un hogar|peso,perdidas-panel|persona-hogar
+red-contactos|59|C|Tamaño por red de contactos|sumatorias,razon,condicional|conocidos-nombres
+conocidos-nombres|59|B|Número de conocidos|proporcion|red-contactos
+multiplicidad|59|B|Informes sobre parientes|peso|peso-compartido
+busqueda-grupo|59|B|Búsqueda de un grupo pequeño|tamano-campo,estratos|multiplicidad
+multiplicador|59|B|Registro y encuesta|proporcion|captura
+conteo-calle|59|B|Conteo de personas en la calle|captura|multiplicador
+mortalidad-encuesta|59|B|Mortalidad en una emergencia|incidencia|campamento
+campamento|59|B|Muestra en un campamento|sistematico,tamano-campo|mortalidad-encuesta
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas

@@ -1560,6 +1560,66 @@
     ]
   },
   {
+    "id": "trabajo-que-se-oculta",
+    "caps": [
+      59
+    ],
+    "caso": "Un ministerio quiere saber [cuántas personas trabajan en minería ilegal]. Casi nadie lo admite en una encuesta. Hay una encuesta nacional donde caben tres preguntas más.",
+    "metodo": "Tamaño por red de contactos",
+    "ficha": "red-contactos",
+    "porque": "Pregunta a gente cualquiera a cuántos conoce en ese trabajo. Nadie tiene que hablar de sí mismo.",
+    "otros": [
+      {
+        "metodo": "Pregunta directa",
+        "dice": "Cuenta solo a los que lo admiten."
+      },
+      {
+        "metodo": "Muestreo por referidos",
+        "dice": "Dice cómo son, pero no cuántos son."
+      }
+    ]
+  },
+  {
+    "id": "migrantes-del-ultimo-ano",
+    "caps": [
+      59
+    ],
+    "caso": "Una encuesta de 2000 hogares halló [solo diez personas que emigraron]. Se quiere un total mejor sin hacer más entrevistas.",
+    "metodo": "Informes sobre hermanos, divididos entre los que podían informar",
+    "ficha": "multiplicidad",
+    "porque": "Cada entrevistado informa de varias personas. La división evita contar de más a las familias grandes.",
+    "otros": [
+      {
+        "metodo": "Más hogares",
+        "dice": "También sirve, pero cuesta cada entrevista."
+      },
+      {
+        "metodo": "Sumar todas las menciones",
+        "dice": "Los que tienen muchos hermanos aparecerían más veces."
+      }
+    ]
+  },
+  {
+    "id": "noche-de-conteo",
+    "caps": [
+      59
+    ],
+    "caso": "Un municipio contó en una noche a 320 personas durmiendo en la calle. Necesita saber [cuántas camas faltan, incluidas las personas que nadie vio].",
+    "metodo": "Conteo con colaboradores",
+    "ficha": "conteo-calle",
+    "porque": "La parte de colaboradores que fue contada indica qué parte de la gente se vio.",
+    "otros": [
+      {
+        "metodo": "El número contado",
+        "dice": "Es un mínimo."
+      },
+      {
+        "metodo": "Encuesta de hogares",
+        "dice": "No llega a quien no tiene casa."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
