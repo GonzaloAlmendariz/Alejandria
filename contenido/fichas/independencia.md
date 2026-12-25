@@ -84,6 +84,7 @@ No lo son. Con una lista de 10 000 la diferencia sería tan chica que se puede i
 ## Cuándo no vale
 - **Vecinos, alumnos de una misma aula o respuestas de una misma persona** casi nunca son independientes. Tratarlas como si lo fueran da errores estándar demasiado chicos: ve [[icc|correlación intraclase]].
 - **De dos en dos no alcanza.** Tres sucesos pueden ser independientes por parejas y no serlo los tres juntos.
+- **Qué quieren decir los signos $\cap$ y $\cup$** está en [[conjuntos]].
 
 ## En R
 ```r

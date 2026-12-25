@@ -96,6 +96,7 @@ $e^{2.7}=14.9$. Las proyecciones serias trabajan por edades, con supuestos sobre
 - **Si cambió el límite del distrito** o la forma de contar entre los dos censos.
 - **Si el conteo tuvo omisión,** y sobre todo si fue distinta en cada censo. Dos puntos de omisión en un censo mueven la tasa de diez años en 0.2 puntos.
 - **Con pérdidas de golpe,** como un desastre. No hay una tasa que describa eso.
+- **De dónde sale el tiempo de duplicación** está en [[crece-porcentaje]].
 
 ## En R
 ```r

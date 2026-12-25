@@ -102,6 +102,7 @@ La cifra se calculó suponiendo que no es él. La frase tiene que empezar por ah
 - **Si ya había otras razones para sospechar,** la persona no es una entre 51. La coincidencia se suma a lo demás y puede ser decisiva.
 - **Si el señalado no salió de una búsqueda** sino de una sola comparación, hay muchas menos oportunidades de error.
 - **También existe el error contrario:** decir "hay 50 personas así, por tanto la prueba no vale nada". Bajó de 500 000 sospechosos a 51.
+- **Con frases y sin porcentajes,** el mismo error está en [[si-entonces]].
 
 ## En R
 ```r

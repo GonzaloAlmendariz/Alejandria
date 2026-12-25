@@ -223,6 +223,7 @@ Las dos unidades. 0.04 puntos por entrevista, 0.04 soles por año y 0.04 de prop
 - **La pendiente de un tramo no dice qué pasó adentro.** Pudo subir y bajar.
 - **Seguir la recta más allá de los datos** supone que nada cambia. La aprobación del ejemplo llegaría a cero en 20 meses.
 - **En una encuesta,** las dos alturas tienen error. La pendiente entre ellas también, y suele ser grande.
+- **Qué es una función y cómo se lee su gráfico** está explicado desde el comienzo en [[funcion]].
 
 ## En R
 ```r

@@ -151,6 +151,7 @@ $E(X^2)-E(X)^2=V(X)$, que es un promedio de cuadrados y no puede ser negativo. S
 - **Si los casos casi no varían,** la diferencia es mínima y se puede ignorar.
 - **La mediana es distinta.** Con una función que solo sube o solo baja, la mediana del resultado es el resultado de la mediana, salvo por el redondeo entre dos casos.
 - **Para una razón de promedios,** como el gasto total entre las personas, no se promedian razones: [[razon]].
+- **El caso de dos números,** con las tres medias que más se usan, está en [[tres-medias]].
 
 ## En R
 ```r

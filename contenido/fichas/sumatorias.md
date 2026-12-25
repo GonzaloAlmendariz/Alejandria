@@ -124,6 +124,7 @@ Con las casas: $120-4\cdot25=20$, igual que $9+1+1+9$.
 ## Cuándo no vale
 - Las reglas 1 y 3 piden que $c$ no dependa del índice. En $\sum x_iy_i$ no puedes sacar $x_i$, porque cambia en cada vuelta.
 - $\sum x_iy_i$ no es $\sum x_i\cdot\sum y_i$. Con 1, 2 y 3, 4 da 11 contra 21.
+- **Una suma dentro de otra** se practica en [[suma-doble]]. Si la notación completa es nueva, conviene empezar por [[leer-formula]] y [[letras-simbolos]].
 
 ## En R
 ```r
