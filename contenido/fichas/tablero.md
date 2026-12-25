@@ -96,6 +96,7 @@ La primera.
 - **Un tablero no explica.** Dice dónde mirar. El porqué sale de conversar, visitar o analizar.
 - **Si el dato llega tarde,** un tablero que se actualiza cada minuto muestra cada minuto lo mismo.
 - **Comparar lugares sin ajustar** castiga al que atiende casos más difíciles. Y en lugares chicos, los extremos son [[distritos-chicos|puro azar]].
+- **Un solo cociente por lugar** deja fuera lo demás que hace. Con varios productos se usa la [[comparar-centros|comparación entre centros]].
 
 ## Para el informe
 :::anota

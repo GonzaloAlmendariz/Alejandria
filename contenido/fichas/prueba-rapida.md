@@ -90,6 +90,7 @@ La primera. Se fija la cantidad de gente antes y se mira una vez, o se usa un m�
 - **Los resultados rápidos pueden engañar.** Un mensaje alarmante puede llevar más gente hoy y menos la próxima vez.
 - **Si las personas se hablan entre sí,** las que recibieron A se enteran de B: ve [[derrames|derrames]].
 - **La regla del 16 es aproximada.** Vale para dos grupos iguales, poder de 80 % y prueba al 5 %. Con lugares sorteados completos hace falta más.
+- **Si solo hay un centro donde probar,** no hay a quién sortear. Se empieza con [[ciclo-mejora|ciclos de mejora]].
 
 ## En R
 ```r
