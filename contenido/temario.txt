@@ -476,6 +476,14 @@ emigracion-hogar|84|B|Emigrantes según su familia|marco|multiplicidad,captura
 viajes-dia|84|B|Viajes de un día|recuerdo|uso-tiempo
 consumo-ventas|84|B|Consumo declarado y ventas|recuerdo|sensible
 postulaciones-ficticias|84|B|Currículos ficticios|pareadas,sorteo|diseno-factorial
+listado-libre|85|C|Listado libre|sumatorias,promedio-grupo|codificacion-temas
+tarjetas-grupos|85|B|Tarjetas en montones|listado-libre|correlacion
+calendario-vida|85|B|Calendario de vida|recuerdo|efecto-costura
+informantes-clave|85|B|Informantes clave|sesgo-varianza,seleccion-casos|entrevista-profunda
+grupos-en-linea|85|B|Grupos y entrevistas a distancia|grupos-focales|encuesta-internet
+fotovoz|85|B|Fotos de los participantes|entrevista-profunda|calidad-cualitativa
+revision-documentos|85|B|Revisión de documentos|estratos|semana-construida,codificacion-automatica
+mapa-comunidad|85|B|Mapa con la comunidad|observacion|segmentos,satelite
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas

@@ -1920,6 +1920,66 @@
     ]
   },
   {
+    "id": "palabras-del-barrio",
+    "caps": [
+      85
+    ],
+    "caso": "Se va a escribir una encuesta sobre problemas de un barrio que [el equipo no conoce]. Hace falta saber qué opciones poner.",
+    "metodo": "Listado libre",
+    "ficha": "listado-libre",
+    "porque": "La gente dice qué cosas existen y con qué palabras, antes de cerrar las opciones.",
+    "otros": [
+      {
+        "metodo": "Opciones de una encuesta de otro distrito",
+        "dice": "Pueden faltar los problemas de este."
+      },
+      {
+        "metodo": "Una pregunta cerrada con la opción \"otros\"",
+        "dice": "Casi todos marcan lo que ya está escrito."
+      }
+    ]
+  },
+  {
+    "id": "empleos-de-diez-anos",
+    "caps": [
+      85
+    ],
+    "caso": "Un estudio quiere reconstruir [diez años de trabajos y mudanzas] de cada persona.",
+    "metodo": "Calendario de vida",
+    "ficha": "calendario-vida",
+    "porque": "Las fechas que se recuerdan bien, como un nacimiento, ayudan a ubicar las demás.",
+    "otros": [
+      {
+        "metodo": "Preguntar por cada año en orden",
+        "dice": "Nadie recuerda qué hacía en un año suelto."
+      },
+      {
+        "metodo": "Preguntar solo por el último mes",
+        "dice": "No responde la pregunta del estudio."
+      }
+    ]
+  },
+  {
+    "id": "hogares-con-ganado",
+    "caps": [
+      85
+    ],
+    "caso": "Un proyecto necesita [el porcentaje de hogares con ganado] en doce comunidades. Hay presupuesto para poco.",
+    "metodo": "Una encuesta corta",
+    "ficha": "informantes-clave",
+    "porque": "Los informantes describen bien los servicios y el calendario, y fallan en los porcentajes.",
+    "otros": [
+      {
+        "metodo": "Preguntar a tres autoridades por comunidad",
+        "dice": "Suelen exagerar todas en el mismo sentido."
+      },
+      {
+        "metodo": "Preguntar a treinta autoridades",
+        "dice": "Baja la dispersión y no lo que exageran todas."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
