@@ -17,7 +17,7 @@ confunde:
 ## La idea
 Un programa de crédito sube el ingreso promedio en 110 soles. ¿Subió 110 el de todos, o mucho el de unos pocos? El promedio no lo dice.
 
-Con sorteo, los dos grupos eran iguales antes. Entonces se ordena a cada uno de menor a mayor y se comparan **puestos**: el que está a la cuarta parte, el del medio, el que está cerca del final. Esa diferencia en cada puesto es el **efecto por cuantiles** (*quantile treatment effect*).
+Con sorteo, los dos grupos eran iguales antes. Entonces se ordena a cada uno de menor a mayor y se comparan **puestos**: el que está a la cuarta parte, el del medio, el que está cerca del final. Esa diferencia en cada puesto es el **efecto por cuantiles** (*quantile treatment effect*). Cuando hay que descontar otras variables se usa la [[cuantilica|regresión cuantílica]], que responde otra pregunta.
 
 **Lo que no dice.** No sigue a una misma persona. El quinto lugar con programa puede ser alguien que sin programa habría sido el octavo. Para leerlo como el cambio de la gente hace falta suponer que **nadie cambió de puesto** (*rank invariance*), y casi nunca se puede comprobar.
 

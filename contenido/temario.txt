@@ -258,15 +258,6 @@ matriz-evaluacion|35|B|Matriz de evaluación|criterios-evaluacion,indicadores|ma
 indice-resultados|35|C|Índice de varios resultados|covarianza,muchas,balance|plan-analisis
 efecto-cuantiles|35|B|Efecto en la distribución|contrafactual,sorteo,cuantiles|efectos-grupo
 hallazgos|35|B|Hallazgos, conclusiones y recomendaciones|matriz-evaluacion,presentar-efecto|
-marco|22|B|Marco muestral|inclusion,no-responde|
-segmentos|22|B|Listado y segmentos|dos-etapas,marco|sistematico
-persona-hogar|22|C|Selección de una persona por hogar|condicional,covarianza,desiguales|
-dos-fases|22|C|Muestreo en dos fases|estratos,fpc,segunda-visita|lagrange
-marco-doble|22|C|Marcos superpuestos|marco,horvitz|var-combinacion
-rondas|22|C|Cambio entre dos rondas|covarianza,deff|var-combinacion
-puntos|22|B|Encuestas en lugares|persona-hogar|
-lotes|22|B|Clasificación por lotes|poder,intervalo|
-captura|22|C|Captura y recaptura|contar-muestras,sorteado,marco|
 tamano-campo|33|B|Viviendas a visitar|cuanta-gente,deff,prueba-piloto|
 tasas|33|B|Tasa de respuesta|no-responde|
 reemplazos|33|B|Reemplazos|no-responde,tamano-campo|segunda-visita
