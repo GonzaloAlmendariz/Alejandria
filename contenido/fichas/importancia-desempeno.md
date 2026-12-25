@@ -91,6 +91,7 @@ La primera. Mientras tanto, se puede comparar con la importancia derivada.
 - **El promedio esconde grupos.** El estacionamiento no importa en promedio, y puede impedir el acceso a quien usa silla de ruedas.
 - **La lista la pone quien pregunta.** Un aspecto que no está en el cuestionario no saldrá. Antes conviene conversar con usuarios, en [[grupos-focales|grupos focales]].
 - **La derivada no es causa.** Que dos notas suban juntas no asegura que mejorar una suba la otra.
+- **El recorrido completo,** desde las correlaciones hasta qué mejorar primero, está en [[caso-factores]].
 
 ## En R
 ```r

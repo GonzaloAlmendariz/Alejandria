@@ -4838,5 +4838,45 @@
         "dice": "Compara quién ejecuta, no si alcanza para mantener."
       }
     ]
+  },
+  {
+    "id": "ventas-diciembre",
+    "caps": [
+      97
+    ],
+    "caso": "Las ventas de diciembre fueron mayores que las de noviembre, justo después de una campaña. Se quiere saber [si la campaña ayudó].",
+    "metodo": "Comparar con lo esperable en diciembre",
+    "ficha": "caso-mensual",
+    "porque": "Diciembre siempre vende más. Hay que saber cuánto más que otros diciembres.",
+    "otros": [
+      {
+        "metodo": "Diciembre contra noviembre",
+        "dice": "Mezcla la campaña con la época del año."
+      },
+      {
+        "metodo": "Una correlación entre gasto y ventas",
+        "dice": "Con una sola campaña no hay qué relacionar."
+      }
+    ]
+  },
+  {
+    "id": "dos-institutos",
+    "caps": [
+      97
+    ],
+    "caso": "Dos institutos publican cuánta gente usa bicicleta: [uno dice 12 % y el otro, 21 %]. El cliente pregunta cuál está mal.",
+    "metodo": "Comparar por partes: población, pregunta y margen",
+    "ficha": "caso-dos-cifras",
+    "porque": "Antes de buscar un error se ve si miden lo mismo. Muchas veces cada uno habla de otra gente.",
+    "otros": [
+      {
+        "metodo": "Promediar las dos cifras",
+        "dice": "El promedio no describe a ninguna de las dos poblaciones."
+      },
+      {
+        "metodo": "Quedarse con la muestra más grande",
+        "dice": "Una muestra grande de otra población no contesta la pregunta."
+      }
+    ]
   }
 ]

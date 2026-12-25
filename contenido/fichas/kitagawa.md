@@ -188,6 +188,7 @@ Hace falta que $\sum\bar t_k\Delta c_k$ sea mayor que lo que bajan las tasas. An
 - **Depende de los grupos que se elijan.** Con urbano y rural sale una composición. Con edad y educación sale otra.
 - **Las partes de cada categoría no se leen sueltas,** solo el total de la composición.
 - **Con una encuesta, cada parte tiene error.** Se calcula con réplicas o con remuestreo. Una parte de 2 puntos puede ser azar.
+- **En una planilla,** la misma cuenta separa la brecha de sueldos: [[caso-brecha]].
 
 ## En R
 ```r

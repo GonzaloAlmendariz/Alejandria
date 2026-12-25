@@ -101,6 +101,7 @@ En la primera hay 1.5 no pobres por pobre. En la segunda, 19. El mismo porcentaj
 - **La regla necesita probabilidades bien calibradas.** Si el puntaje dice 25 % y en realidad es 40 %, el corte queda mal: [[acierto-pronosticos]].
 - **Un corte elegido con los mismos datos** se ve mejor de lo que es. Se comprueba en otros: [[validacion-cruzada]].
 - **En un corte exacto,** dos hogares casi iguales reciben un trato distinto. Conviene prever reclamos.
+- **Un corte elegido por costos,** con un modelo de clientes que se van, está en [[caso-abandono]].
 
 ## En R
 ```r
