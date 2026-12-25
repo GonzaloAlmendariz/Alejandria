@@ -99,6 +99,7 @@ Los dos errores se miden en los mismos meses, y en meses que el modelo no usó: 
 - **La deriva depende de dos datos.** Si el primero o el último fue raro, la línea también.
 - **Muy lejos,** la deriva da valores imposibles: porcentajes sobre 100 o ventas negativas.
 - **El margen supone errores sin relación.** Si un mes alto suele seguir a otro alto, se queda corto.
+- **Con varios pronósticos a la mano** conviene promediarlos: [[combinar-pronosticos]]. Si deben sumar un total, [[pronosticos-suman]].
 
 ## En R
 ```r

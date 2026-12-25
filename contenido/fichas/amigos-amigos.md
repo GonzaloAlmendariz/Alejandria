@@ -159,6 +159,7 @@ Un número positivo más su inverso suma al menos 2, porque $(a-b)^2\ge0$ da $a/
 - **Más contactos no significa que convenza mejor.** Para difundir hacen falta también confianza e interés.
 - **Si cada persona da un solo nombre,** suele dar el más cercano, no uno al azar. El resultado cambia.
 - **Para estimar un porcentaje,** esta ventaja es un sesgo. Se corrige con el peso $1/d_i$, como en [[referidos]].
+- **Con duraciones pasa lo mismo:** [[inspeccion]].
 
 ## En R
 ```r

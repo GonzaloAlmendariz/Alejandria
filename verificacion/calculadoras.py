@@ -1097,6 +1097,42 @@ def _(z, r, m, s):
     return [c, d, c - 1.96 * d, c + 1.96 * d]
 
 
+@caso("inspeccion", m=8, s=6)
+@caso("inspeccion", m=10, s=5)
+def _(m, s):
+    # Dos duraciones igual de comunes con ese promedio y esa desviación.
+    a, b = m - s, m + s
+    v = (a * a + b * b) / (a + b)
+    return [v, v / 2, m / 2]
+
+
+@caso("periodo-retorno", t=100, n=30, r=10)
+@caso("periodo-retorno", t=50, n=25, r=20)
+def _(t, n, r):
+    # Se suma la probabilidad de que la primera llegue en cada año.
+    si, libre = 0, 1
+    for _k in range(int(n)):
+        si, libre = si + libre / t, libre * (1 - 1 / t)
+    a, b = 1.0, 1e6
+    for _k in range(200):
+        c = (a + b) / 2
+        a, b = (c, b) if 1 - (1 - 1 / c) ** n > r / 100 else (a, c)
+    return [100 * si, r, a]
+
+
+@caso("maximos-anuales", m=80, s=20, t=50)
+@caso("maximos-anuales", m=-5, s=3, t=2)
+def _(m, s, t):
+    # Se busca el nivel por partes, con la probabilidad acumulada de Gumbel.
+    b = s * math.sqrt(6) / math.pi
+    u = m - 0.5772156649 * b
+    x, y = m - 20 * s, m + 60 * s
+    for _k in range(200):
+        c = (x + y) / 2
+        x, y = (c, y) if math.exp(-math.exp(-(c - u) / b)) < 1 - 1 / t else (x, c)
+    return [x, (x - m) / s, 100 / t]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

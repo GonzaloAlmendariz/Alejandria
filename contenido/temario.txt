@@ -666,6 +666,20 @@ benford|92|B|Primer dígito|log,ji|duplicados
 normal-dos|92|C|Dos campanas relacionadas|normal,correlacion,var-combinacion|recta
 estado-estable|92|C|Nivel al que llegan entradas y salidas|condicional,intentos,matriz-transicion|incidencia
 suficiente|92|B|Resumen sin pérdida|verosimilitud,contar-muestras|buen-estimador
+comparar-curvas|93|B|Comparación de dos curvas de duración|supervivencia,ji|cox
+tiempo-restringido|93|B|Tiempo promedio dentro de un plazo|supervivencia|cox
+duracion-periodos|93|B|Duración contada por años|condicional,si-no|supervivencia
+hecho-repetido|93|B|Hechos que se repiten|supervivencia|regresion-conteos
+entrada-tardia|93|B|Casos que entran tarde|supervivencia|solo-quedan
+llegadas|93|C|Llegadas al azar|poisson,exponencial|colas
+inspeccion|93|C|Duración que ve quien llega|varianzas,esperanza-cont|amigos-amigos
+periodo-retorno|93|B|Periodo de retorno|independencia|intentos
+maximos-anuales|93|B|Máximo de cada año|periodo-retorno,cuantiles|minimo-maximo
+combinar-pronosticos|93|C|Promedio de varios pronósticos|varianzas,var-combinacion|error-pronostico,bosque
+pronosticos-suman|93|B|Pronósticos que deben sumar|pronostico-simple,varianza-inversa|combinar-pronosticos
+demanda-intermitente|93|B|Pedidos con muchos ceros|suavizamiento,error-pronostico|muchos-ceros
+efecto-repartido|93|B|Efecto repartido en varios meses|recta|series-interrumpidas
+quiebre-serie|93|B|Búsqueda de un quiebre|muchas,dos-medias|series-interrumpidas
 reemplazar-estimacion|92|B|Uso de un valor estimado|error-estandar,grandes-numeros|t-no-z
 policorica|91|B|Correlación entre preguntas de pocas opciones|correlacion,normal|factorial
 probar-normalidad|90|B|Pruebas de normalidad|limite-central,ajuste-distribucion|dos-medias

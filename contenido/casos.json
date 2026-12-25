@@ -3738,5 +3738,65 @@
         "dice": "Con una cola así acierta mucho menos que 95 %."
       }
     ]
+  },
+  {
+    "id": "padron-activos",
+    "caps": [
+      93
+    ],
+    "caso": "Se quiere saber cuánto permanece la gente en un programa, y [el padrón solo tiene a los que siguen activos hoy].",
+    "metodo": "Curva de duración con entrada tardía",
+    "ficha": "entrada-tardia",
+    "porque": "Quien duró poco ya no está en el padrón. Cada persona cuenta solo desde que se la empezó a observar.",
+    "otros": [
+      {
+        "metodo": "Promedio del tiempo que llevan",
+        "dice": "Mide a los que se quedaron, y ninguno ha terminado."
+      },
+      {
+        "metodo": "Curva de Kaplan-Meier desde el ingreso",
+        "dice": "Cuenta a personas en meses en que no se las podía ver salir."
+      }
+    ]
+  },
+  {
+    "id": "episodios-diarrea",
+    "caps": [
+      93
+    ],
+    "caso": "Se sigue a niños durante un año y [cada uno puede tener varios episodios]. A algunos se los siguió menos meses.",
+    "metodo": "Promedio acumulado de hechos",
+    "ficha": "hecho-repetido",
+    "porque": "Suma cada episodio entre los niños que se estaban observando. Usa todos los episodios y respeta el tiempo de cada uno.",
+    "otros": [
+      {
+        "metodo": "Curva de Kaplan-Meier",
+        "dice": "Solo usa el primer episodio de cada niño."
+      },
+      {
+        "metodo": "Dividir los episodios entre los niños",
+        "dice": "Trata igual a quien se siguió seis meses y a quien se siguió doce."
+      }
+    ]
+  },
+  {
+    "id": "canal-lluvia",
+    "caps": [
+      93
+    ],
+    "caso": "Se diseña un canal que debe resistir [la lluvia más fuerte de los próximos 50 años], con 40 años de registro.",
+    "metodo": "Distribución de los máximos anuales",
+    "ficha": "maximos-anuales",
+    "porque": "Interesa el peor día de cada año, no el día común. Sus máximos tienen una forma propia, inclinada hacia arriba.",
+    "otros": [
+      {
+        "metodo": "Promedio más dos desviaciones de la lluvia diaria",
+        "dice": "Describe un día cualquiera. El peor de miles de días queda mucho más arriba."
+      },
+      {
+        "metodo": "El máximo del registro",
+        "dice": "Se pasará más o menos una vez cada 41 años, y depende de un solo dato."
+      }
+    ]
   }
 ]

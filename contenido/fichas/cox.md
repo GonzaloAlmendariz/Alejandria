@@ -102,6 +102,7 @@ El supuesto de razón constante no se cumple. Se informa la parte que sigue en m
 - **Con una variable medida después de empezar,** como "asistió a 10 sesiones": para asistir a 10 hay que haber seguido hasta ahí. Eso fabrica un efecto.
 - **Con censura que da información,** falla igual que la [[supervivencia|curva de Kaplan-Meier]].
 - **Con pocos hechos.** Cuentan los hechos, no las personas. Una guía es tener al menos 10 o 15 por variable.
+- **Si la razón cambia con el tiempo** se puede informar la diferencia en meses: [[tiempo-restringido]].
 
 ## En R
 ```r
