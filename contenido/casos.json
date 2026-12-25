@@ -920,6 +920,166 @@
     ]
   },
   {
+    "id": "quien-va-primero",
+    "caps": [
+      40
+    ],
+    "caso": "En 1200 entrevistas, una marca tiene 34 % y la otra 29 %. El cliente quiere saber [si la primera va adelante].",
+    "metodo": "Margen de la diferencia",
+    "ficha": "diferencia-opciones",
+    "porque": "Los dos porcentajes salen de las mismas personas: lo que sube uno suele bajar el otro. La ventaja tiene su propio margen, casi el doble del publicado.",
+    "otros": [
+      {
+        "metodo": "Ver si se cruzan los dos márgenes",
+        "dice": "Se puede declarar un empate donde no lo hay, o lo contrario. No responde la pregunta."
+      },
+      {
+        "metodo": "Muestra para comparar dos grupos",
+        "dice": "Es para dos muestras de personas distintas. Aquí es una sola."
+      }
+    ]
+  },
+  {
+    "id": "ocho-beneficios",
+    "caps": [
+      40
+    ],
+    "caso": "Una tienda quiere ordenar [ocho beneficios según cuánto importan], y en la prueba piloto todos salieron \"muy importantes\".",
+    "metodo": "Mejor y peor",
+    "ficha": "mejor-peor",
+    "porque": "Se muestran de a pocos y la persona elige el que más le importa y el que menos. Está obligada a comparar.",
+    "otros": [
+      {
+        "metodo": "Importancia y desempeño",
+        "dice": "Usa notas de importancia, y aquí las notas salieron todas iguales."
+      },
+      {
+        "metodo": "Disposición a pagar",
+        "dice": "Busca un precio, no un orden entre beneficios."
+      }
+    ]
+  },
+  {
+    "id": "pocas-grandes",
+    "caps": [
+      44
+    ],
+    "caso": "Quieres el total de ventas de 500 negocios. [Veinte venden casi todo] y los demás, muy poco.",
+    "metodo": "Todas las grandes y una muestra de las demás",
+    "ficha": "encuesta-empresas",
+    "porque": "Si una grande queda fuera o entra por suerte, el total cambia mucho. Al visitarlas todas, esa parte deja de depender del azar.",
+    "otros": [
+      {
+        "metodo": "Sorteo simple",
+        "dice": "A unos les tocarían tres grandes y a otros ninguna. El total saltaría de una muestra a otra."
+      },
+      {
+        "metodo": "Muestreo adaptativo",
+        "dice": "Sirve cuando no se sabe dónde están. Aquí hay una lista."
+      }
+    ]
+  },
+  {
+    "id": "talleres-juntos",
+    "caps": [
+      44
+    ],
+    "caso": "Buscas talleres informales de reciclaje. Son raros, y [donde hay uno suele haber más alrededor]. No existe una lista.",
+    "metodo": "Muestreo adaptativo",
+    "ficha": "muestra-adaptativa",
+    "porque": "Cuando una manzana sorteada tiene un taller, se revisan las vecinas. Cada red se promedia para no contar de más.",
+    "otros": [
+      {
+        "metodo": "Muestras con mapas de población",
+        "dice": "Reparte según cuánta gente vive, y los talleres no siguen a la gente."
+      },
+      {
+        "metodo": "Todas las grandes y una muestra de las demás",
+        "dice": "Pide una lista con el tamaño de cada una, y no la hay."
+      }
+    ]
+  },
+  {
+    "id": "sin-censo-reciente",
+    "caps": [
+      44
+    ],
+    "caso": "El último censo tiene ocho años y [la zona creció con barrios que no figuran en él].",
+    "metodo": "Muestras con mapas de población",
+    "ficha": "mapa-celdas",
+    "porque": "Se sortean celdas de un mapa hecho con imágenes, y en las elegidas se cuentan las viviendas que hay hoy.",
+    "otros": [
+      {
+        "metodo": "Sorteo con las manzanas del censo",
+        "dice": "Los barrios nuevos no tendrían ninguna probabilidad de salir."
+      },
+      {
+        "metodo": "Encuestas telefónicas",
+        "dice": "Cambia a quién se llega y no resuelve cuánta gente hay en cada zona."
+      }
+    ]
+  },
+  {
+    "id": "ingreso-por-cosecha",
+    "caps": [
+      50
+    ],
+    "caso": "Un proyecto quiere comparar el nivel de vida de familias que [ganan casi todo en dos meses del año y comen de su chacra].",
+    "metodo": "Consumo del hogar",
+    "ficha": "consumo-hogar",
+    "porque": "El consumo cambia menos de un mes a otro que el ingreso, y cuenta lo que producen y comen sin pagarlo.",
+    "otros": [
+      {
+        "metodo": "Ingreso del último mes",
+        "dice": "Según el mes, la misma familia parecería rica o sin nada."
+      },
+      {
+        "metodo": "Gasto pagado en el mes",
+        "dice": "Deja fuera lo de la chacra y el uso de la casa propia."
+      }
+    ]
+  },
+  {
+    "id": "horas-de-cuidado",
+    "caps": [
+      50
+    ],
+    "caso": "Un ministerio pregunta [cuántas horas al día cuidan las mujeres a otras personas]. Lo hacen por ratos y junto con otras tareas.",
+    "metodo": "Diario del día anterior",
+    "ficha": "uso-tiempo",
+    "porque": "Va tramo por tramo y permite anotar dos actividades a la vez. Un día por persona, sorteado, basta para el promedio del grupo.",
+    "otros": [
+      {
+        "metodo": "Pregunta por las horas de una semana normal",
+        "dice": "Obliga a sumar de memoria muchos ratos sueltos, y el cuidado simultáneo se olvida."
+      },
+      {
+        "metodo": "Observación de unas pocas casas",
+        "dice": "Muestra cómo ocurre y no da un promedio de la población."
+      }
+    ]
+  },
+  {
+    "id": "acceso-real",
+    "caps": [
+      50
+    ],
+    "caso": "El 80 % de los hogares tiene agua, y te piden [qué porcentaje de la población] la tiene.",
+    "metodo": "Hogares ponderados por sus miembros",
+    "ficha": "agua-saneamiento",
+    "porque": "Los hogares sin agua suelen ser más grandes. Cada uno se cuenta tantas veces como personas viven en él.",
+    "otros": [
+      {
+        "metodo": "El mismo 80 %",
+        "dice": "Solo coincide si todos los hogares tienen el mismo tamaño."
+      },
+      {
+        "metodo": "Una persona sorteada por hogar",
+        "dice": "Es para lo que solo puede contestar cada persona. El agua es igual para toda la casa."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38

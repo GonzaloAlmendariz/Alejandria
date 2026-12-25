@@ -347,3 +347,11 @@ mapa-celdas|44|B|Muestras con mapas de población|marco,dos-etapas|segmentos
 muestra-adaptativa|44|C|Muestreo adaptativo|error-estandar,entre-dentro|captura
 cliente-incognito|44|B|Cliente incógnito|dos-etapas|kappa
 importancia-desempeno|44|B|Importancia y desempeño|escalas,correlacion|mejor-peor
+consumo-hogar|50|B|Consumo del hogar|recuerdo|pobreza
+uso-tiempo|50|C|Uso del tiempo|promedio-grupo,entre-dentro,recuerdo|
+hambre|50|B|Inseguridad alimentaria|escalas|respuesta-item
+discapacidad|50|B|Discapacidad|redaccion|
+agua-saneamiento|50|B|Agua y saneamiento|persona-hogar|
+violencia-encuesta|50|B|Encuestas sobre violencia|persona-hogar,sensible|
+bienestar|50|B|Satisfacción con la vida|orden-preguntas,escalas|
+autoidentificacion|50|B|Autoidentificación étnica|redaccion|validez
