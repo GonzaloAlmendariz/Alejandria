@@ -4238,5 +4238,85 @@
         "dice": "Eso estima a quienes usan ambos, y solo si fueran independientes."
       }
     ]
+  },
+  {
+    "id": "obra-paralizada",
+    "caps": [
+      300
+    ],
+    "caso": "Un hospital quedó a medio construir y ya se gastaron 40 millones. Piden saber [si conviene terminarlo].",
+    "metodo": "Con y sin proyecto",
+    "ficha": "con-sin",
+    "porque": "Se compara lo que falta gastar con lo que se ganará al terminarlo. Los 40 millones se perdieron en los dos casos.",
+    "otros": [
+      {
+        "metodo": "Costo-beneficio de la obra completa",
+        "dice": "Dice si fue buena idea empezarla. Hoy la decisión es otra."
+      },
+      {
+        "metodo": "Costo anual equivalente",
+        "dice": "Sirve para comparar equipos que duran distinto."
+      }
+    ]
+  },
+  {
+    "id": "valor-humedal",
+    "caps": [
+      300
+    ],
+    "caso": "Una municipalidad quiere saber [cuánto vale para sus visitantes un humedal donde no se cobra entrada].",
+    "metodo": "Costo de viaje",
+    "ficha": "costo-viaje",
+    "porque": "Lo que cada visitante gasta en llegar, y cuántos vienen desde cada distancia, muestra cuánto pagarían.",
+    "otros": [
+      {
+        "metodo": "Precios hedónicos",
+        "dice": "Mide cuánto suma a las casas cercanas, no a quien va de visita."
+      },
+      {
+        "metodo": "Estadía y gasto de visitantes",
+        "dice": "Dice cuánto dinero dejan en la zona, no cuánto vale el lugar para ellos."
+      }
+    ]
+  },
+  {
+    "id": "dos-enfermedades",
+    "caps": [
+      300
+    ],
+    "caso": "Una región debe elegir entre un programa contra la anemia y otro contra el cáncer, y pide [una misma unidad para comparar el daño que evitan].",
+    "metodo": "Años de vida ajustados",
+    "ficha": "avad",
+    "porque": "Suma los años perdidos por morir antes y los vividos con mala salud. La anemia casi no aparece si se cuentan solo muertes.",
+    "otros": [
+      {
+        "metodo": "Valor estadístico de una vida",
+        "dice": "Pone en soles las muertes evitadas y deja fuera a quienes viven enfermos."
+      },
+      {
+        "metodo": "Tabla de vida",
+        "dice": "Dice cuántos años quedan a cada edad. Es un insumo de esta cuenta."
+      }
+    ]
+  },
+  {
+    "id": "dos-bombas",
+    "caps": [
+      300
+    ],
+    "caso": "Una empresa de agua compara [una bomba barata que dura cinco años y una cara que dura diez].",
+    "metodo": "Costo anual equivalente",
+    "ficha": "costo-anual",
+    "porque": "Reparte cada inversión entre los años que sirve, con la tasa de descuento, y le suma el mantenimiento.",
+    "otros": [
+      {
+        "metodo": "Valor presente",
+        "dice": "Compara bien si las dos duran lo mismo. Aquí esconde que la barata se compra dos veces."
+      },
+      {
+        "metodo": "Costo-efectividad",
+        "dice": "Sirve si las bombas dan resultados distintos."
+      }
+    ]
   }
 ]

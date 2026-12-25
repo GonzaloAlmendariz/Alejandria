@@ -19,7 +19,9 @@ try {
   await li.locator("input").fill("2.1"); await li.locator("form button:not(.dos)").click();
   await p.locator(".notas textarea").fill("Mi nota de prueba"); await p.getByText("Guardar la nota").click();
   await p.waitForFunction(() => document.querySelector(".notas li"));
-  await p.waitForTimeout(400);
+  // Con la máquina cargada, la nota tarda en llegar al disco.
+  const llego = () => { try { return lineas().some((e) => e.tipo === "nota"); } catch { return false; } };
+  for (let i = 0; i < 100 && !llego(); i++) await p.waitForTimeout(100);
   const antes = lineas();
   assert(antes.some((e) => e.tipo === "respuesta" && e.bien) && antes.some((e) => e.tipo === "nota"));
   console.log(`1. ${antes.length} registros llegaron a la carpeta`);

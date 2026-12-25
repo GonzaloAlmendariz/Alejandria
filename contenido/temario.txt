@@ -883,3 +883,15 @@ politica-aula|79|B|Alumnos por aula|rd|reanalisis
 politica-participativo|79|B|Presupuesto participativo|contrafactual|metaanalisis
 politica-carcel|79|B|Prisión y reincidencia|contrafactual|evaluador-azar
 politica-seguro-campo|79|B|Seguro para la cosecha|contrafactual|valor-esperado
+con-sin|300|B|Con y sin proyecto|contrafactual|linea-base,adicionalidad
+precio-social|300|B|Precios sociales|costo-beneficio|valor-presente
+excedente|300|B|Excedente del consumidor|costo-beneficio|disposicion-pagar
+valor-tiempo|300|B|Valor del tiempo|costo-beneficio|costo-tramite
+valor-vida|300|B|Valor estadístico de una vida|disposicion-pagar|tabla-vida
+avad|300|B|Años de vida ajustados|tabla-vida|costo-efectividad
+costo-viaje|300|B|Costo de viaje|excedente|estadia-visitantes
+precio-atributo|300|B|Precios hedónicos|omitida|conjunto
+precio-carbono|300|B|Precio social del carbono|valor-presente|precio-social
+pesos-ingreso|300|B|Pesos distributivos|costo-beneficio|focalizar-o-todos
+umbral-costo|300|B|Umbral y alternativas dominadas|costo-efectividad|punto-equilibrio
+costo-anual|300|B|Costo anual equivalente|valor-presente|costo-encargo

@@ -206,3 +206,81 @@ de_mas = (con_mas[2] - con_mas[1]) - (sin[2] - sin[1])
 assert de_mas == 2 and paralelo + de_mas == 21 and con[3] - paralelo - de_mas == 1
 dice("sin-programa", "da 7", "da −2", "llegado a 19 y el efecto es 3", "llegado a 21 y el efecto es 1")
 gemelo("sin-programa", (41 - 30) - (33 - 26))
+
+# Los veinte peores centros: se simulan otra vez, con cien centros y la misma parte estable.
+def peores(parte):
+    sube = lejos = 0
+    for _ in range(3000):
+        firme = [azar.gauss(0, sqrt(parte)) for _ in range(100)]
+        antes = [x + azar.gauss(0, sqrt(1 - parte)) for x in firme]
+        van = sorted(range(100), key=antes.__getitem__)[:20]
+        lejos -= media([antes[i] for i in van])
+        sube += media([firme[i] - antes[i] for i in van])
+    return 10 * sube / 3000, 10 * lejos / 3000
+
+
+sube, lejos = peores(0.5)
+cerca(sube, 7, 0.2)
+cerca(lejos, 13.9, 0.2)
+cerca(peores(0.8)[0], 2.8, 0.2)
+cerca(peores(0.2)[0], 11.1, 0.2)
+dice("peores", "unos 14 puntos por debajo", "suben solos unos 7 puntos", "suben cerca de 3 puntos", "Con 20 %, cerca de 11")
+gemelo("peores", 0.25 * 12)
+
+# Beneficio para los vecinos.
+assert 10 - 6 == 4 and 40 * 50 == 2000
+cerca(1.96 * sqrt(2 * (6**2 / 20 + 30**2 / 1000)), 4.6, 0.05)
+cerca(1.96 * sqrt(2 * 30**2 / 1000), 2.6, 0.05)
+dice("vecinos", "La resta da 4", "a unos 4.6 soles", "a unos 2.6")
+gemelo("vecinos", 30 - -10)
+
+
+# Personas que faltan: la mitad baja y la mitad alta quedan a 0.798 desviaciones del promedio.
+def falta(baja, alta):
+    return 200 * sqrt(2 / pi) * ((1 - alta) - (1 - baja)) / ((1 - alta) + (1 - baja))
+
+
+cerca(falta(0.5, 0.1), 46, 0.5)
+cerca(falta(0.18, 0.02), 14, 0.5)
+assert (50 + 10) / 2 == 30 and (18 + 2) / 2 == 10
+dice("sin-encontrar", "unos 46 soles", "unos 14 soles")
+gemelo("sin-encontrar", (20 * 800 + 50 * 1200) / 70, 0.5)
+cerca((50 * 800 + 20 * 1200) / 70, 914, 0.5)  # quitar a las que ganan más
+
+# Subgrupos.
+cerca(100 * (1 - 0.95**10), 40, 0.5)
+cerca(100 * (1 - 0.95**20), 64, 0.5)
+cerca(100 * (1 - 0.995**10), 5, 0.2)
+dice("subgrupos", "en las otras 40", "son 64 de cada 100")
+gemelo("subgrupos", 100 * (1 - 0.9**3))
+
+
+# Mirar antes de tiempo: la suma de los datos se sigue sobre una rejilla, sin simular.
+def alarma(k, paso=0.05):
+    n = 400
+    dens = [exp(-((i * paso) ** 2) / 2) / sqrt(2 * pi) for i in range(-n, n + 1)]
+    nucleo = [exp(-((j * paso) ** 2) / 2) / sqrt(2 * pi) * paso for j in range(-100, 101)]
+    cruzo = 0
+    for etapa in range(1, k + 1):
+        if etapa > 1:
+            dentro = [i for i, d in enumerate(dens) if d]
+            nueva = [0.0] * (2 * n + 1)
+            for i in dentro:
+                d = dens[i]
+                for j, w in enumerate(nucleo):
+                    q = i + j - 100
+                    if 0 <= q <= 2 * n:
+                        nueva[q] += d * w
+            dens = nueva
+        tope = 1.96 * sqrt(etapa) / paso
+        for i in range(2 * n + 1):
+            if abs(i - n) > tope:
+                cruzo += dens[i] * paso
+                dens[i] = 0.0
+    return 100 * cruzo
+
+
+for k, v in ((1, 5), (2, 8.3), (5, 14.2), (10, 19.3)):
+    cerca(alarma(k), v, 0.4)
+dice("mirar-antes", "unos 19 de cada 100", "Con dos ya son 8", "casi cuatro veces")
+gemelo("mirar-antes", 100 * (1 - 0.95**2))
