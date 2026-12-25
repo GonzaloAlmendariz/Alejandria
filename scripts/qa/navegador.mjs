@@ -1,7 +1,7 @@
 // Recorre la app en Chromium: cada ficha escrita, cada capítulo, en escritorio y teléfono, de día y de noche.
 // Toca todos los botones y mandos de cada figura y responde los problemas. Falla si hay un error en consola,
 // si la página se desborda, si algo se sale del borde común, si queda un hueco grande junto a la figura, si una fórmula se sale o si una respuesta correcta no se acepta.
-// Uso: npm run qa:navegador  |  node scripts/qa/navegador.mjs --solo=cap01 (o el id de una ficha)  |  --letra=grande o --letra=muy-grande
+// Uso: npm run qa:navegador  |  node scripts/qa/navegador.mjs --solo=cap01 (o el id de una ficha, o "comunes": lo que no es ficha ni capítulo)  |  --letra=grande o --letra=muy-grande
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -170,9 +170,9 @@ try {
       if (!/^Aciertos: \d de \d$/.test(await p.locator("#metodo p.leer").innerText())) falla(p.donde, "los casos no terminan"); await mide(p);
     }
   });
-  if (!solo) for (const r of ["/", "/indice", "/formulario", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .listas button")) { await t.click(); await p.waitForSelector("#lista-indice li"); await mide(p); for (const c of await p.$$("#lista-indice .chico")) { await c.click(); await mide(p); await c.click(); } } });
+  if (!solo || solo === "comunes") for (const r of ["/", "/indice", "/formulario", "/repaso", "/ajustes", "/diseno", ...guias.map((g) => `/guia/${g.id}`), ...historias.map((h) => `/historia/${h.id}`)]) trabajos.push(async (p) => { await abre(p, r, "main h1"); await mide(p); if (r === "/indice") for (const t of await p.$$("main .listas button")) { await t.click(); await p.waitForSelector("#lista-indice li"); await mide(p); for (const c of await p.$$("#lista-indice .chico")) { await c.click(); await mide(p); await c.click(); } } });
   // Un símbolo tocado muestra su significado, también con el teclado, y Escape lo cierra.
-  if (!solo) trabajos.push(async (p, tel) => {
+  if (!solo || solo === "comunes") trabajos.push(async (p, tel) => {
     await abre(p, "/ficha/error-estandar", "[data-ficha=error-estandar]"); await p.waitForSelector("#s-demostracion .definido", { state: "attached" });
     const paso = p.locator("#s-demostracion .paso").nth(3), hay = () => p.locator(".significado").count(), s = paso.locator(".anota-ec .definido").first();
     await s.scrollIntoViewIfNeeded(); const q = await s.boundingBox(), x = q.x + q.width / 2, y = q.y + q.height / 2;
@@ -185,7 +185,7 @@ try {
     if (!tel) { await p.locator(".pasos button").nth(5).click(); await p.waitForTimeout(200); if ((await p.locator(".pasos [aria-current]").innerText()).trim()[0] !== "6") falla(p.donde, "los pasos del margen no marcan el actual"); }
   });
   // La barra marca la parte tocada, el teclado sigue desde ahí y el botón de volver regresa al mismo renglón.
-  if (!solo) trabajos.push(async (p) => {
+  if (!solo || solo === "comunes") trabajos.push(async (p) => {
     await abre(p, "/ficha/deff", "[data-ficha=deff] .salta"); await p.evaluate(() => document.querySelector("#s-notacion").scrollIntoView({ behavior: "instant" })); await p.waitForTimeout(300);
     const salta = (t) => p.evaluate((t) => [...document.querySelectorAll(".salta button")].find((x) => x.textContent === t).click(), t), ve = () => p.evaluate(() => ({ y: scrollY, en: document.querySelector(".salta [aria-current]")?.textContent, foco: document.activeElement.textContent }));
     const antes = await ve(); if (antes.en !== "Notación") falla(p.donde, `la barra marca ${antes.en} al leer Notación`);
@@ -194,14 +194,14 @@ try {
     const v = await ve(); if (Math.abs(v.y - antes.y) > 3 || v.en !== "Notación") falla(p.donde, `volver del salto dejó la página en ${v.y} y estaba en ${antes.y}; marca ${v.en}`);
   });
   // Al final de la demostración, los pasos del margen suben junto con el título y no quedan encima.
-  if (!solo) trabajos.push(async (p, tel) => {
+  if (!solo || solo === "comunes") trabajos.push(async (p, tel) => {
     if (tel) return;
     await abre(p, "/ficha/error-estandar", "[data-ficha=error-estandar] .pasos");
     const junto = await p.evaluate(async () => { const s = document.querySelector("#s-demostracion"), y = s.getBoundingClientRect().bottom + scrollY; let m = Infinity; for (let d = 900; d > 0; d -= 60) { scrollTo({ top: y - d, behavior: "instant" }); await new Promise((r) => requestAnimationFrame(r)); m = Math.min(m, s.querySelector(".pasos").getBoundingClientRect().top - s.querySelector("h2").getBoundingClientRect().bottom); } return m; });
     if (junto < 8) falla(p.donde, `los pasos del margen quedan a ${junto} px del título`);
   });
   // Una cita y la regla de otra ficha se leen sin moverse del renglón, y al cerrar el teclado vuelve.
-  if (!solo) trabajos.push(async (p) => {
+  if (!solo || solo === "comunes") trabajos.push(async (p) => {
     await abre(p, "/ficha/error-estandar", "[data-ficha=error-estandar] #s-demostracion .cita");
     for (const [q, dice] of [["#s-demostracion .cita[data-cita='2']", "2. "], ["#s-demostracion [data-regla=covarianza]", "Covarianza"]]) {
       await p.locator(q).first().focus(); await p.keyboard.press("Enter"); await p.waitForSelector(".significado .resultado");
@@ -211,7 +211,7 @@ try {
     }
   });
   // Al girar, el renglón que se lee sigue en su sitio. En una ventana baja solo queda fija la barra de partes.
-  if (!solo) trabajos.push(async (p) => {
+  if (!solo || solo === "comunes") trabajos.push(async (p) => {
     const v = p.viewportSize(); await p.setViewportSize({ width: 820, height: 1180 });
     try {
       await abre(p, "/ficha/icc", "[data-ficha=icc] #s-uso"); await p.evaluate(() => scrollTo({ top: document.body.scrollHeight * 0.5, behavior: "instant" })); await p.waitForTimeout(500);
@@ -224,7 +224,7 @@ try {
     } finally { await p.setViewportSize(v); }
   });
   // Volver atrás deja la página donde estaba, y saltar a una sección recién abierta la ficha cae en su sitio.
-  if (!solo) trabajos.push(async (p) => {
+  if (!solo || solo === "comunes") trabajos.push(async (p) => {
     await abre(p, "/indice", "main h1"); await p.waitForSelector("#lista-indice li"); await p.getByRole("button", { name: "Capítulos", exact: true }).click(); await p.waitForTimeout(300); await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(100);
     const antes = await p.evaluate(() => scrollY); if (antes !== 3000) falla(p.donde, `el índice no se quedó en 3000 antes de salir: ${antes}`);
     await p.evaluate(() => { location.hash = "/ficha/varianzas"; }); await p.waitForSelector("[data-ficha=varianzas]"); await p.getByText("Ir a los problemas").click(); await p.waitForTimeout(800);
