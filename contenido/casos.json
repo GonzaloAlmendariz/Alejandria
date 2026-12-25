@@ -1500,6 +1500,66 @@
     ]
   },
   {
+    "id": "titular-del-desempleo",
+    "caps": [
+      58
+    ],
+    "caso": "El desempleo publicado pasó de 6.5 % a 6.2 %. [Cada cifra junta tres meses y comparten dos]. Un diario quiere titular que el empleo mejoró este mes.",
+    "metodo": "Comparación con el mismo trimestre del año anterior",
+    "ficha": "trimestre-movil",
+    "porque": "La diferencia entre dos cifras seguidas compara el mes que entra con el que sale, y nada más.",
+    "otros": [
+      {
+        "metodo": "Diferencia con el mes pasado",
+        "dice": "Puede bajar solo porque salió un mes alto."
+      },
+      {
+        "metodo": "Margen de cada cifra",
+        "dice": "Dice cuánto puede variar cada una. No arregla que compartan meses."
+      }
+    ]
+  },
+  {
+    "id": "salidas-de-la-pobreza",
+    "caps": [
+      58
+    ],
+    "caso": "Un panel muestra que [el 15 % salió de la pobreza y el 14 % entró] en un año. El gasto se mide con error en cada ronda.",
+    "metodo": "Cambios corregidos por error de clasificación",
+    "ficha": "cambios-situacion",
+    "porque": "Un error pequeño en cualquiera de las dos rondas crea un cambio falso. Se corrige con una reentrevista.",
+    "otros": [
+      {
+        "metodo": "Diferencia de porcentajes",
+        "dice": "Dice que la pobreza bajó un punto. No dice cuántos hogares se movieron."
+      },
+      {
+        "metodo": "Contar los cambios de la base",
+        "dice": "Suma los verdaderos y los falsos."
+      }
+    ]
+  },
+  {
+    "id": "encuesta-mensual-de-empleo",
+    "caps": [
+      58
+    ],
+    "caso": "Una región hará una encuesta mensual con mil personas. Quiere [el dato de cada mes y también saber si cambió].",
+    "metodo": "Rotación de una parte de la muestra",
+    "ficha": "rotacion-muestra",
+    "porque": "Los que repiten ayudan a medir el cambio y conectan con el mes pasado. Los nuevos traen información para el nivel.",
+    "otros": [
+      {
+        "metodo": "Las mismas personas siempre",
+        "dice": "Mide bien el cambio. Para el nivel no gana nada, y la gente se cansa."
+      },
+      {
+        "metodo": "Otra muestra cada mes",
+        "dice": "Mide bien el nivel. El cambio sale con más error."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38

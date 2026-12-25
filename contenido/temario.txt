@@ -415,6 +415,14 @@ cambio-pregunta|57|B|Cambio de una pregunta en una serie|redaccion,rondas|separa
 atencion-antes|57|B|Atención en un experimento|sorteo,malos|respuestas-apuradas
 medir-dos-veces|57|B|Medición antes y después en una encuesta|ancova|complacencia
 pesos-experimento|57|B|Pesos en un experimento|dos-sorteos,desiguales|otro-lugar
+rotacion-muestra|58|C|Rotación de la muestra|rondas,estimador-regresion,varianza-inversa,minimo|muestra-maestra
+muestra-maestra|58|B|Muestra maestra|marco,dos-etapas|muestras-coordinadas
+campo-anual|58|B|Campo repartido en el año|consumo-hogar,promedio-grupo|descomposicion-serie
+trimestre-movil|58|B|Trimestre móvil|rondas|empleo
+cambios-situacion|58|B|Cambios de situación entre rondas|rondas,clasificacion|corregir-clasificacion
+efecto-costura|58|B|Efecto costura|recuerdo|cambios-situacion
+costumbre-panel|58|B|Costumbre en un panel|perdidas-panel|rotacion-muestra
+peso-compartido|58|B|Peso compartido en un hogar|peso,perdidas-panel|persona-hogar
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
