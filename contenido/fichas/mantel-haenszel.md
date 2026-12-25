@@ -163,6 +163,7 @@ Si nadie estuvo expuesto, $a_k=0$ y $b_k=0$. El término de arriba es $a_kd_k/n_
 - **Solo quita lo que se usó para separar.** Lo que no se midió sigue adentro: [[no-medido]].
 - **No se separa por algo que la exposición causa,** porque borra parte del efecto: [[malos]].
 - **No hay prueba que diga si un factor confunde.** Se compara la cifra junta con la separada y se juzga si la diferencia importa.
+- **Para juntar estudios con muy pocos casos** se usa la misma fórmula: [[sucesos-raros-meta]].
 
 ## En R
 ```r

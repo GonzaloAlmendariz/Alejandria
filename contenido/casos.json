@@ -2700,6 +2700,66 @@
     ]
   },
   {
+    "id": "aves-dos-lagunas",
+    "caps": [
+      108
+    ],
+    "caso": "En una laguna se identificaron 900 aves de 32 especies y en otra, 150 de 21. [Se quiere saber cuál es más variada.]",
+    "metodo": "Calcular las especies esperadas en 150 aves de la primera",
+    "ficha": "especies-comparables",
+    "porque": "Quien mira más encuentra más. Se comparan a igual número de aves.",
+    "otros": [
+      {
+        "metodo": "Comparar 32 con 21",
+        "dice": "La primera se miró seis veces más."
+      },
+      {
+        "metodo": "Dividir especies entre aves",
+        "dice": "Las especies no crecen en proporción, y la laguna menos vista saldría favorecida."
+      }
+    ]
+  },
+  {
+    "id": "operativos-frontera",
+    "caps": [
+      108
+    ],
+    "caso": "Las incautaciones subieron 40 % en un año. [El área quiere saber si el contrabando creció o si hubo más operativos.]",
+    "metodo": "Incautaciones por operativo, con los mismos puntos de control",
+    "ficha": "captura-esfuerzo",
+    "porque": "Lo hallado depende de cuánto se busca. Se divide y se revisa si cambió la manera de buscar.",
+    "otros": [
+      {
+        "metodo": "Comparar los totales de los dos años",
+        "dice": "Mezcla el contrabando con el número de operativos."
+      },
+      {
+        "metodo": "Captura y recaptura",
+        "dice": "Pide reconocer los mismos casos en dos conteos separados, y aquí no se repiten."
+      }
+    ]
+  },
+  {
+    "id": "errores-quedan",
+    "caps": [
+      108
+    ],
+    "caso": "Una persona corrigió 90 errores en una base y, al revisarla otra vez igual, 30. [Hay que decir cuántos quedan antes de entregarla.]",
+    "metodo": "Remoción con dos pasadas",
+    "ficha": "remocion",
+    "porque": "La baja de 90 a 30 dice qué parte se encuentra en cada pasada, y con eso se estima el total.",
+    "otros": [
+      {
+        "metodo": "Decir que quedan cero, porque ya se revisó dos veces",
+        "dice": "La segunda pasada todavía halló 30. Algunos se le escaparon también."
+      },
+      {
+        "metodo": "Muestra del 10 % de la base",
+        "dice": "Sirve para una base sin revisar. Aquí ya se tienen dos pasadas completas y dicen más."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -5276,6 +5336,66 @@
       {
         "metodo": "Prueba t para dos promedios",
         "dice": "Un promedio se mueve con un solo gerente."
+      }
+    ]
+  },
+  {
+    "id": "dos-programas-separados",
+    "caps": [
+      202
+    ],
+    "caso": "Un ministerio duda entre tutorías y becas. Hay estudios con sorteo de cada programa [contra ningún programa], y ninguno los compara entre sí.",
+    "metodo": "Comparación indirecta",
+    "ficha": "comparacion-indirecta",
+    "porque": "Se restan los dos efectos medidos contra la misma comparación. El error es mayor que el de cada uno.",
+    "otros": [
+      {
+        "metodo": "Comparar los promedios de los grupos con programa",
+        "dice": "Mezcla el efecto con el punto de partida de cada lugar."
+      },
+      {
+        "metodo": "Elegir el que salió significativo",
+        "dice": "Uno puede ser significativo y el otro no sin que haya diferencia entre ellos."
+      }
+    ]
+  },
+  {
+    "id": "programa-nueve-paises",
+    "caps": [
+      202
+    ],
+    "caso": "Nueve estudios de un mismo programa dan efectos [que van de 0.02 a 0.45]. Uno tiene 40 veces más gente que los otros. Se quiere saber qué esperar en un país nuevo.",
+    "metodo": "Efectos aleatorios",
+    "ficha": "pesos-aleatorios",
+    "porque": "El efecto cambia entre países. El estudio enorme mide muy bien uno solo y no debe dominar el promedio.",
+    "otros": [
+      {
+        "metodo": "Promedio de efecto común",
+        "dice": "Daría casi el resultado del estudio más grande."
+      },
+      {
+        "metodo": "Usar solo el estudio más grande",
+        "dice": "Es el mejor dato sobre su país, no sobre los demás."
+      }
+    ]
+  },
+  {
+    "id": "un-estudio-cinco-resultados",
+    "caps": [
+      202
+    ],
+    "caso": "Una revisión junta 12 estudios. Uno de ellos midió [cinco pruebas en los mismos alumnos] y las cinco están en la base.",
+    "metodo": "Tratar los resultados como parte de un mismo estudio",
+    "ficha": "efectos-repetidos",
+    "porque": "Las cinco pruebas repiten en buena parte la misma información. Contadas aparte, ese estudio pesaría de más.",
+    "otros": [
+      {
+        "metodo": "Metaanálisis con 16 filas independientes",
+        "dice": "Da un error estándar demasiado chico."
+      },
+      {
+        "metodo": "Quedarse con la prueba de mayor efecto",
+        "dice": "Infla el promedio. La regla para elegir se escribe antes."
       }
     ]
   },

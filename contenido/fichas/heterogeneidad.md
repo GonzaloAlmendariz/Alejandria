@@ -110,6 +110,7 @@ La primera. $\tau$ es de unos 0.4 puntos.
 - **Con pocos estudios** $\tau$ se estima muy mal. Con tres, un $\tau$ de cero no prueba que los lugares sean iguales. El manual Cochrane pide al menos diez estudios para buscar qué explica las diferencias.
 - **El lugar nuevo tiene que parecerse a los estudiados.** El intervalo supone que es uno más del mismo conjunto.
 - **Los efectos aleatorios no arreglan estudios sesgados.** Les dan más peso a los estudios chicos que el modelo de efecto común, y esos suelen exagerar.
+- **Saber que el efecto cambia no dice de qué depende.** Para buscarlo, con cautela, está la [[metarregresion|metarregresión]].
 
 ## En R
 ```r

@@ -211,6 +211,7 @@ Si el control salió bajo por azar, los tres efectos salen altos a la vez. No so
 - **Si los estudios son malos,** el promedio de resultados sesgados es un resultado sesgado, y con un intervalo angosto que da falsa confianza.
 - **Si solo se publicaron los que salieron bien,** el promedio exagera. Ve [[sesgo-publicacion|sesgo de publicación]].
 - **Si $Q$ es mucho mayor que $k-1$,** los efectos difieren de verdad y este error estándar es demasiado chico.
+- **Si un estudio trae varios resultados,** no cuentan como estudios distintos: [[efectos-repetidos]].
 
 ## En R
 ```r
