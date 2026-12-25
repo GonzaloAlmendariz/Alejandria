@@ -12,7 +12,8 @@ it.each(guias.map((g) => [g.id, g] as const))("guía %s", (_, g) => {
   expect(g.pasos.length).toBeGreaterThanOrEqual(3);
   expect(g.pasos.length).toBeLessThanOrEqual(5);
   expect(g.preguntas.length).toBeGreaterThan(0);
-  const t = JSON.stringify(g);
+  // Los trazos de un signo de raíz llevan comas entre números: no son texto.
+  const t = JSON.stringify(g).replace(/<path d=\\"[^"]*"/g, "");
   expect(t).not.toMatch(/:::|·|—|“|”|\d,\d/);
   const van = [...t.matchAll(/data-termino=\\"([^"\\]+)/g)].map((m) => m[1]);
   expect(van.length).toBeGreaterThan(0);

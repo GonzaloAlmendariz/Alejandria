@@ -1,4 +1,5 @@
 """Rehace los números que usan las guías de trabajo."""
+from statistics import NormalDist
 from math import ceil, sqrt
 
 from comun import RAIZ, cerca
@@ -56,3 +57,18 @@ dice("pregunta-delicada", "±12.4", "±3.1", "1000 entrevistas")
 for n, lim in ((60, 5), (150, 2)):
     assert 300 / n == lim and abs(100 * (1 - 0.05 ** (1 / n)) - lim) < 0.2
 dice("revisar-gastos", "Con 60 expedientes sin errores, el límite es 5 %", "Para llegar a 2 % hacen falta 150")
+
+# Programa en marcha: lo que sigue en cada paso, y lo que queda al final.
+pasos = (1000, 800, 600, 240, 180)
+assert [100 * b // a for a, b in zip(pasos, pasos[1:])] == [80, 75, 40, 75] and pasos[-1] / pasos[0] == 0.18
+dice("evaluar-en-marcha", "| Van a la primera sesión | 240 | 40 % |", "Terminan 18 de cada 100")
+
+# Un encargo completo: 40 escuelas por grupo, 25 alumnos y correlación 0.20.
+multiplo = NormalDist().inv_cdf(0.975) + NormalDist().inv_cdf(0.80)
+simple = multiplo * sqrt(2 * (0.20 + 0.80 / 25) / 40)
+cerca(multiplo, 2.8, 0.005), cerca(simple, 0.30, 0.005), cerca(simple * sqrt(0.5), 0.21, 0.005)
+error = (0.32 - 0.04) / 2 / z
+cerca(0.18 - z * error, 0.04, 0.001), cerca(error, simple * sqrt(0.5) / multiplo, 0.006)
+cerca(100 * 0.18 / 240, 0.075), cerca(100 * 0.04 / 240, 0.017, 0.0005)
+assert 80 * 25 == 2000
+dice("encargo-completo", "=0.30$$", "**0.21**", "de 0.04 a 0.32", "0.075 desviaciones por cada 100 soles", "rinde 0.017")
