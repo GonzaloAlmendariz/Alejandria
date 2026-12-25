@@ -1,6 +1,6 @@
 ---
 en: intercoder agreement, Cohen's kappa
-simbolos: ["κ", "p_o", "p_e"]
+simbolos: ["κ", "pₒ", "pₑ"]
 alias: [kappa, kappa de Cohen, acuerdo entre codificadores, acuerdo entre jueces, concordancia, confiabilidad entre evaluadores, inter-rater reliability, intercoder reliability, codificación de respuestas abiertas, doble codificación]
 preguntas: ["¿Mis codificadores están de acuerdo?", "¿Por qué no basta con el porcentaje de acuerdo?", "¿Qué kappa es aceptable?"]
 respuesta: "Es el acuerdo entre dos personas que clasifican lo mismo, descontando el que saldría por azar. Vale 1 si coinciden siempre y 0 si coinciden como al azar."

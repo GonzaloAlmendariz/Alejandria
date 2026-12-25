@@ -67,8 +67,8 @@ export const aquiescencia: Figura = (c) => {
   const m2 = mando(g, { rotulo: "Opinión favorable entre los demás", min: 0, max: 1, paso: 0.01, valor: t, formato: (v) => pct(v), alMover: (v) => { t = v; pinta(); } });
   casos([m1, m2], [["Nadie asiente por costumbre", [0, 0.57]], ["Caso del ejemplo", [0.16, 0.57]], ["Pregunta difícil", [0.35, 0.57]]]);
   const pinta = () => {
-    const W = s.ancho(), H = 176, P = a + (1 - a) * t, M = a + (1 - a) * (1 - t), X = (v: number) => v * W, fil = (y: number, v: number, n: string) => txt(0, y - 8, n, { w: 600 }) + rec(0, y, W, 34, C.poblacion, filete) + rec(0, y, X(v), 34, C.muestra) + rec(0, y, X(a), 34, C.estimacion) + txt(Math.max(X(v) - 8, 60), y + 23, pct(v), { a: "end", color: "#fff", w: 600 });
-    pon(s, W, H, fil(26, P, '"Atiende bien"') + fil(104, M, '"Atiende mal"') + real([X(t), 18], [X(t), 64], 3) + txt(0, 166, "personas de acuerdo", { t: 14 }), { arriba: [{ q: [X(t), 18], t: "lo que piensa quien sí decide" }], abajo: a > 0.02 ? [{ q: [X(a / 2), 138], t: "en azul, dicen que sí a las dos" }] : undefined });
+    const W = s.ancho(), H = 142, P = a + (1 - a) * t, M = a + (1 - a) * (1 - t), X = (v: number) => v * W, fil = (y: number, v: number, n: string) => txt(0, y - 8, n, { w: 600 }) + rec(0, y, W, 34, C.poblacion, filete) + rec(0, y, X(v), 34, C.muestra) + rec(0, y, X(a), 34, C.estimacion) + txt(W, y - 8, pct(v), { a: "end", w: 600 });
+    pon(s, W, H, fil(26, P, '"Atiende bien"') + fil(104, M, '"Atiende mal"') + real([X(t), 18], [X(t), 64], 3), { arriba: [{ q: [X(t), 18], t: "lo que piensa quien sí decide" }], abajo: a > 0.02 ? [{ q: [X(a / 2), 138], t: "en azul, dicen que sí a las dos" }] : undefined });
     nota.textContent = `Los dos porcentajes suman ${pct(P + M)}. ${a > 0 ? `Lo que pasa de 100 es la gente que asiente a todo: ${pct(a)}.` : "Nadie asiente por costumbre, y los dos porcentajes suman 100."} Con una sola versión se publicaría ${pct(P)}, y entre quienes deciden es ${pct(t)}.`;
   };
   c.dibuja(pinta);
@@ -101,7 +101,7 @@ export const recuerdo: Figura = (c) => {
   const pinta = () => {
     const W = s.ancho(), H = 270, izq = 44, f = (x: number) => t / x - (o * x) / 2, X = (x: number) => izq + ((x - 3) / 27) * (W - izq - 8), Y = (v: number) => 118 - Math.max(-0.5, Math.min(0.7, v)) * 160, b = f(d), xs = [...Array(82).keys()].map((i) => 3 + i / 3), cero = t && o ? Math.sqrt((2 * t) / o) : 0;
     const dib = [-0.4, -0.2, 0, 0.2, 0.4, 0.6].map((v) => lin([izq, Y(v)], [W - 8, Y(v)], v ? "rgba(22,25,31,.2)" : C.real, v ? 1 : 3) + txt(izq - 6, Y(v) + 5, `${v > 0 ? "+" : ""}${num(100 * v)}`, { a: "end", t: 14 })).join("") + quebrada(xs.map((x) => [X(x), Y(t / x)] as P2), C.tinta, 2, CORTADA) + quebrada(xs.map((x) => [X(x), Y((-o * x) / 2)] as P2), C.tinta, 2, CORTADA) + quebrada(xs.map((x) => [X(x), Y(f(x))] as P2), C.estimacion, 5) + lin([X(d), Y(0)], [X(d), Y(b)], C.muestra, 3) + circ(X(d), Y(b), 8, C.muestra, 'stroke="#fff" stroke-width="2"') + [3, 7, 14, 21, 30].map((v) => txt(X(v), H - 32, v, { a: v === 30 ? "end" : "middle" })).join("") + txt((izq + W) / 2, H - 10, "días por los que se pregunta", { a: "middle", t: 14 });
-    pon(s, W, H, dib, { ry: "error, en % del valor real", izq, arriba: [t > 0.3 && { q: [X(5), Y(t / 5)], t: "lo que se cuela" }, cero > 3 && cero < 30 && { q: [X(cero), Y(0)], t: "aquí se compensan" }], abajo: [o > 0.004 && { q: [X(24), Y(-o * 12)], t: "lo que se olvida" }] });
+    pon(s, W, H, dib, { ry: "error, en % del valor real", izq, arriba: [t > 0.3 && { q: [X(5), Y(t / 5)], t: "lo que se cuela" }, cero > 3 && cero < 30 && { q: [X(cero), Y(0)], t: "aquí se compensan" }], abajo: [o > 0.004 && { x: W - 62, q: [X(28), Y(-o * 14)], t: "lo que se olvida" }] });
     cuenta(c.raiz, `= ${dato(m2, fijo(t, 1))}/${dato(m1, d)} − ${dato(m3, num(o, 3))} × ${dato(m1, d)}/2 = <b>${fijo(b, 3)}</b>`);
     nota.textContent = `Con ${d} días se cuela ${fijo((100 * t) / d, 1)} % y se olvida ${fijo(50 * o * d, 1)} %. ${Math.abs(b) < 0.0005 ? "Los dos errores se compensan." : `Por cada 100 soles reales, la encuesta dice ${fijo(100 * (1 + b), 0)}.`} ${cero ? `El período que los compensa es de ${num(cero, 1)} días.` : "Falta uno de los dos errores, así que nada lo compensa."}`;
   };
@@ -173,7 +173,7 @@ export const nps: Figura = (c) => {
     const dib = rec(0, 4, W * d, 40, C.muestra) + rec(W * d, 4, W * (1 - p - d), 40, C.poblacion) + rec(W * (1 - p), 4, W * p, 40, C.estimacion) + rec(0, 4, W, 40, "none", filete) + txt(8, 30, pct(d), { color: "#fff", w: 600 }) + txt(W - 8, 30, pct(p), { color: "#fff", w: 600, a: "end" }) + (1 - p - d > 0.12 ? txt(W * (d + (1 - p - d) / 2), 30, pct(1 - p - d), { a: "middle", w: 600 }) : "")
       + txt(0, 82, `Índice ${num(x)}, margen ±${fijo(mg, 1)}`, { w: 600 }) + lin([0, 134], [W, 134], C.tinta, 1.5) + rec(X(x - mg), 100, X(x + mg) - X(x - mg), 24, C.estimacion) + lin([X(x), 94], [X(x), 132], C.muestra, 3) + lin([X(x - m0), 96], [X(x - m0), 128], C.tinta, 2) + lin([X(x + m0), 96], [X(x + m0), 128], C.tinta, 2) + [-100, -50, 0, 50, 100].map((a) => txt(X(a), 156, num(a), { a: a === -100 ? "start" : a === 100 ? "end" : "middle" })).join("");
     pon(s, W, 164, dib, { arriba: [{ q: [(W * d) / 2, 2], t: "detractores" }, { q: [W * (1 - p / 2), 2], t: "promotores" }], abajo: [{ q: [X(x + m0), 134], t: "entre marcas, el margen de un solo porcentaje" }] });
-    nota.textContent = `Índice de ${num(x)} con ${n} encuestas: el intervalo va de ${num(Math.max(-100, x - mg))} a ${num(Math.min(100, x + mg))}. El porcentaje de promotores tiene un margen de ±${fijo(m0, 1)}, y el índice, ±${fijo(mg, 1)}. ${p + d > 0.95 ? "Sin pasivos, el índice varía más." : p + d < 0.45 ? "Con muchos pasivos varía menos." : ""}`;
+    nota.textContent = `Índice de ${num(x)} con ${n} encuestas: el intervalo va de ${num(Math.max(-100, x - mg), 0)} a ${num(Math.min(100, x + mg), 0)}. El porcentaje de promotores tiene un margen de ±${fijo(m0, 1)}, y el índice, ±${fijo(mg, 1)}. ${p + d > 0.95 ? "Sin pasivos, el índice varía más." : p + d < 0.45 ? "Con muchos pasivos varía menos." : ""}`;
   };
   c.dibuja(pinta);
 };
@@ -181,7 +181,7 @@ export const nps: Figura = (c) => {
 /** Efectos de cuatro atributos en una muestra de elecciones. */
 export const conjunto: Figura = (c) => {
   let i = 3, sem = 5;
-  const NN = [50, 100, 300, 600, 1500], N = ["A 10 minutos", "Medicinas siempre", "Espera corta", "Trato amable"], B = [0.86, 1.3, 1.01, 0.56], s = svg(c.raiz, "Efecto estimado de cada característica, con su intervalo"), nota = dice(c.raiz);
+  const NN = [50, 100, 300, 600, 1500], N = ["A 10 minutos", "Medicinas siempre", "Espera corta", "Trato amable"], B = [1.06, 1.49, 1.22, 0.71], s = svg(c.raiz, "Efecto estimado de cada característica, con su intervalo"), nota = dice(c.raiz);
   mando(el("div", "mandos", "", c.raiz), { rotulo: "Personas, con cinco elecciones cada una", min: 0, max: 4, paso: 1, valor: i, formato: (v) => String(NN[v]), alMover: (v) => { i = v; pinta(); } });
   boton(fila(c.raiz), "Otra encuesta", () => { sem++; pinta(); }, true);
   const prob = (z: number) => 1 / (1 + Math.exp(-z));

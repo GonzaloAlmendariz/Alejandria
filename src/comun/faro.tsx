@@ -11,7 +11,7 @@ function vanos(clave: string, n: number): Vano[] {
   const pisos = [606, 542, 478];
   if (clave === "matematica") return por([300, 362, 470, 532, 594], [712], 26, 14, 12, 9);
   if (clave === "estadistica") return n <= 6 ? por([396, 456], pisos, 20, 32, 12, 9) : [...por([396, 456], pisos, 20, 32, 5, 9), ...por([426], pisos, 20, 32, 5, 9), ...por([510], pisos, 14, 32, 8, 9)];
-  if (clave === "muestreo") return n <= 6 ? por([432, 460], [382, 342, 302], 13, 24, 12, 9) : por([432, 460], [390, 360, 330, 300], 13, 18, 7, 6);
+  if (clave === "muestreo") return n <= 6 ? por([432, 460], [382, 342, 302], 13, 24, 12, 9) : por([432, 460], [390, 360, 330, 300], 13, 18, 7.5, 6);
   return n <= 3 ? por([438], [248, 224, 200], 14, 16, 12, 9) : por([437, 459], [252, 235, 218, 201], 10, 11);
 }
 

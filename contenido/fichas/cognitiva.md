@@ -81,7 +81,7 @@ La primera.
 ```r
 ver <- function(n, p, d = 1) 1 - (1 - d * p)^n
 ver(15, .20, .5)                       # 0.794
-ver(15, .20, .9)                       # 0.951
+ver(15, .20, .9)                       # 0.949
 ceiling(log(1 - .80) / log(1 - .10))   # 16 entrevistas para ver, con 80 %, una falla del 10 %
 ```
 
