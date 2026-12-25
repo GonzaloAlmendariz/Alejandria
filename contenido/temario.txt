@@ -247,3 +247,11 @@ pobreza-multidimensional|34|B|Pobreza multidimensional|pobreza|
 indice-riqueza|34|B|Quintiles de riqueza|enaho|componentes
 valores-plausibles|34|C|Valores plausibles|entre-dentro,var-combinacion,replicas|
 talla-edad|34|B|Talla para la edad|normal,var-combinacion|
+cobertura|37|B|Cobertura y focalización|indicadores|criterios-evaluacion
+evaluacion-publica|37|B|Evaluaciones del presupuesto público|criterios-evaluacion,terminos-referencia|marco-logico
+sroi|37|B|Retorno social de la inversión|costo-beneficio,contrafactual|valor-presente
+cosecha-alcances|37|B|Cosecha de alcances|contribucion|rastreo-procesos
+prueba-rapida|37|B|Pruebas rápidas|sorteo,poder|muchas,varias-versiones
+ensayo-emulado|37|B|Ensayo emulado con registros|sesgo-seleccion,emparejar|perdidos
+acumulacion|37|B|Acumulación en un corte|rd|contrafactual
+did-sintetico|37|C|Doble resta sintética|paralelas,sintetico|prohibidas
