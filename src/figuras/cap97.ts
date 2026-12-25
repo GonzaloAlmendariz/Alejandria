@@ -8,7 +8,7 @@ const AGENCIAS = [88, 76, 60, 92, 72, 80, 56, 76, 96, 64, 80, 72];
 /** Doce agencias, su promedio y la meta. */
 export const casoSatisfaccion: Figura = (c) => {
   const s = svg(c.raiz, "Porcentaje de satisfechos en doce agencias, con el intervalo y la meta"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
-  const m = mando(g, { rotulo: "Agencias visitadas", min: 4, max: 60, paso: 4, valor: 12, alMover: () => pinta() }), d = mando(g, { rotulo: "Diferencias entre agencias", min: 4, max: 16, paso: 0.1, valor: 12.3, formato: (v) => `${num(v, 1)} puntos`, alMover: () => pinta() });
+  const m = mando(g, { rotulo: "Agencias visitadas", min: 4, max: 60, paso: 4, valor: 12, alMover: () => pinta() }), d = mando(g, { rotulo: "Desviación entre agencias", min: 4, max: 16, paso: 0.1, valor: 12.3, formato: (v) => num(v, 1), alMover: () => pinta() });
   casos([m, d], [["El ejemplo", [12, 12.3]], ["40 agencias", [40, 12.3]], ["Agencias parecidas", [12, 5]]]);
   const pinta = () => {
     const k = m.valor(), de = d.valor(), e = (tCuantil(0.975, k - 1) * de) / Math.sqrt(k), W = s.ancho(), H = 196, X = (v: number) => 10 + ((Math.max(40, Math.min(100, v)) - 40) / 60) * (W - 20), a = 76 - e, b = 76 + e;
