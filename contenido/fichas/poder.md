@@ -249,6 +249,7 @@ $p=0.05$ quiere decir $|\hat\delta|=1.96\operatorname{SE}$. Si pones ese valor c
 - **Con sorteo por manzanas,** el error estándar es otro, más grande. Usarlo mal infla el poder.
 - **No protege del sesgo.** Un estudio enorme y mal comparado detecta con mucho poder algo que no es el efecto.
 - **Un resultado significativo de un estudio con poco poder suele exagerar el efecto.** Al juntar varios se nota: ve [[sesgo-publicacion|sesgo de publicación]].
+- **Para un diseño sin fórmula** se ensaya el estudio en la computadora: [[poder-simulacion]].
 
 ## En R
 ```r
