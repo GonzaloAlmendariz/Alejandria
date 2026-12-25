@@ -1380,6 +1380,306 @@
     ]
   },
   {
+    "id": "depresion-en-docentes",
+    "caps": [
+      56
+    ],
+    "caso": "Una encuesta a docentes usó un cuestionario corto de depresión. [Salió positivo el 26 %], y el cliente quiere escribir que la cuarta parte tiene depresión.",
+    "metodo": "Lectura de un cuestionario corto",
+    "ficha": "prevalencia-tamizaje",
+    "porque": "Entre muchos sanos, un error chico da muchos positivos falsos. Se informa como síntomas, o se corrige con los errores de la prueba.",
+    "otros": [
+      {
+        "metodo": "Valor predictivo",
+        "dice": "Dice qué tan probable es que un docente positivo tenga depresión. No da el porcentaje de todos."
+      },
+      {
+        "metodo": "Intervalo del 26 %",
+        "dice": "Da el margen por muestreo. No corrige los falsos positivos."
+      }
+    ]
+  },
+  {
+    "id": "mas-denuncias",
+    "caps": [
+      56
+    ],
+    "caso": "Un municipio abrió una comisaría y [las denuncias subieron un tercio]. Quiere saber si aumentó el delito.",
+    "metodo": "Encuesta de victimización",
+    "ficha": "victimizacion",
+    "porque": "La encuesta mide cuántos fueron víctimas y cuántos denunciaron. Así se separa un aumento del delito de un cambio en la costumbre de denunciar.",
+    "otros": [
+      {
+        "metodo": "Serie de denuncias",
+        "dice": "Mezcla las dos cosas."
+      },
+      {
+        "metodo": "Percepción de inseguridad",
+        "dice": "Mide el temor. Puede subir aunque haya menos víctimas."
+      }
+    ]
+  },
+  {
+    "id": "ninos-en-la-cosecha",
+    "caps": [
+      56
+    ],
+    "caso": "Un estudio en una zona cafetalera necesita saber cuántos niños trabajan más de lo que corresponde. [Las familias dicen que solo ayudan].",
+    "metodo": "Indicador de trabajo infantil por edad y horas",
+    "ficha": "trabajo-infantil",
+    "porque": "Se pregunta por cada actividad y por las horas, y se compara con el límite de cada edad. Ayudar en la chacra cuenta.",
+    "otros": [
+      {
+        "metodo": "Una pregunta: si el niño trabaja",
+        "dice": "Se queda corta, porque la familia no lo llama trabajo."
+      },
+      {
+        "metodo": "Tasa de empleo",
+        "dice": "Se mide desde los 14 años y no pone límites de horas."
+      }
+    ]
+  },
+  {
+    "id": "pregunta-mejorada",
+    "caps": [
+      57
+    ],
+    "caso": "Un ministerio quiere [corregir una pregunta confusa que lleva ocho años haciendo], y también seguir comparando con los años anteriores.",
+    "metodo": "Dos versiones repartidas por sorteo",
+    "ficha": "cambio-pregunta",
+    "porque": "La vieja sigue la serie un año más y la nueva muestra cuánto cambia el resultado por la redacción.",
+    "otros": [
+      {
+        "metodo": "Usar la nueva con todos",
+        "dice": "El salto mezcla lo que cambió en el año con lo que cambió en la pregunta."
+      },
+      {
+        "metodo": "Entrevistas cognitivas",
+        "dice": "Dicen cuál se entiende mejor. No dicen cuántos puntos se mueve la serie."
+      }
+    ]
+  },
+  {
+    "id": "mensaje-en-panel",
+    "caps": [
+      57
+    ],
+    "caso": "Se prueba un mensaje en un panel de internet con el doble de jóvenes que en el país. [El mensaje funciona mucho más con ellos].",
+    "metodo": "Efecto ponderado por la población",
+    "ficha": "pesos-experimento",
+    "porque": "El efecto cambia con la edad y la edad está mal repartida. Sin pesos se exageraría el resultado para el país.",
+    "otros": [
+      {
+        "metodo": "Efecto sin pesos",
+        "dice": "Vale para quienes participaron. Para el país, sale alto."
+      },
+      {
+        "metodo": "Más entrevistas en el mismo panel",
+        "dice": "Baja el error estándar. La mezcla de edades sigue igual."
+      }
+    ]
+  },
+  {
+    "id": "coima-con-pocos-casos",
+    "caps": [
+      57
+    ],
+    "caso": "Con [600 entrevistas] se quiere saber cuánta gente pagó una coima. En un piloto, casi todos aceptaron contestarlo a solas en una pantalla.",
+    "metodo": "Pregunta directa contestada a solas",
+    "ficha": "lista-directa",
+    "porque": "Con 600 personas, el azar de una lista es de varios puntos. Contestar a solas protege la respuesta sin agregar ese azar.",
+    "otros": [
+      {
+        "metodo": "Experimento de lista",
+        "dice": "Quita el sesgo de callar. Con esta muestra, su error sería mayor que lo que se calla."
+      },
+      {
+        "metodo": "Modelo cruzado",
+        "dice": "También agrega azar, y cuenta de más si alguien contesta sin leer."
+      }
+    ]
+  },
+  {
+    "id": "titular-del-desempleo",
+    "caps": [
+      58
+    ],
+    "caso": "El desempleo publicado pasó de 6.5 % a 6.2 %. [Cada cifra junta tres meses y comparten dos]. Un diario quiere titular que el empleo mejoró este mes.",
+    "metodo": "Comparación con el mismo trimestre del año anterior",
+    "ficha": "trimestre-movil",
+    "porque": "La diferencia entre dos cifras seguidas compara el mes que entra con el que sale, y nada más.",
+    "otros": [
+      {
+        "metodo": "Diferencia con el mes pasado",
+        "dice": "Puede bajar solo porque salió un mes alto."
+      },
+      {
+        "metodo": "Margen de cada cifra",
+        "dice": "Dice cuánto puede variar cada una. No arregla que compartan meses."
+      }
+    ]
+  },
+  {
+    "id": "salidas-de-la-pobreza",
+    "caps": [
+      58
+    ],
+    "caso": "Un panel muestra que [el 15 % salió de la pobreza y el 14 % entró] en un año. El gasto se mide con error en cada ronda.",
+    "metodo": "Cambios corregidos por error de clasificación",
+    "ficha": "cambios-situacion",
+    "porque": "Un error pequeño en cualquiera de las dos rondas crea un cambio falso. Se corrige con una reentrevista.",
+    "otros": [
+      {
+        "metodo": "Diferencia de porcentajes",
+        "dice": "Dice que la pobreza bajó un punto. No dice cuántos hogares se movieron."
+      },
+      {
+        "metodo": "Contar los cambios de la base",
+        "dice": "Suma los verdaderos y los falsos."
+      }
+    ]
+  },
+  {
+    "id": "encuesta-mensual-de-empleo",
+    "caps": [
+      58
+    ],
+    "caso": "Una región hará una encuesta mensual con mil personas. Quiere [el dato de cada mes y también saber si cambió].",
+    "metodo": "Rotación de una parte de la muestra",
+    "ficha": "rotacion-muestra",
+    "porque": "Los que repiten ayudan a medir el cambio y conectan con el mes pasado. Los nuevos traen información para el nivel.",
+    "otros": [
+      {
+        "metodo": "Las mismas personas siempre",
+        "dice": "Mide bien el cambio. Para el nivel no gana nada, y la gente se cansa."
+      },
+      {
+        "metodo": "Otra muestra cada mes",
+        "dice": "Mide bien el nivel. El cambio sale con más error."
+      }
+    ]
+  },
+  {
+    "id": "trabajo-que-se-oculta",
+    "caps": [
+      59
+    ],
+    "caso": "Un ministerio quiere saber [cuántas personas trabajan en minería ilegal]. Casi nadie lo admite en una encuesta. Hay una encuesta nacional donde caben tres preguntas más.",
+    "metodo": "Tamaño por red de contactos",
+    "ficha": "red-contactos",
+    "porque": "Pregunta a gente cualquiera a cuántos conoce en ese trabajo. Nadie tiene que hablar de sí mismo.",
+    "otros": [
+      {
+        "metodo": "Pregunta directa",
+        "dice": "Cuenta solo a los que lo admiten."
+      },
+      {
+        "metodo": "Muestreo por referidos",
+        "dice": "Dice cómo son, pero no cuántos son."
+      }
+    ]
+  },
+  {
+    "id": "migrantes-del-ultimo-ano",
+    "caps": [
+      59
+    ],
+    "caso": "Una encuesta de 2000 hogares halló [solo diez personas que emigraron]. Se quiere un total mejor sin hacer más entrevistas.",
+    "metodo": "Informes sobre hermanos, divididos entre los que podían informar",
+    "ficha": "multiplicidad",
+    "porque": "Cada entrevistado informa de varias personas. La división evita contar de más a las familias grandes.",
+    "otros": [
+      {
+        "metodo": "Más hogares",
+        "dice": "También sirve, pero cuesta cada entrevista."
+      },
+      {
+        "metodo": "Sumar todas las menciones",
+        "dice": "Los que tienen muchos hermanos aparecerían más veces."
+      }
+    ]
+  },
+  {
+    "id": "noche-de-conteo",
+    "caps": [
+      59
+    ],
+    "caso": "Un municipio contó en una noche a 320 personas durmiendo en la calle. Necesita saber [cuántas camas faltan, incluidas las personas que nadie vio].",
+    "metodo": "Conteo con colaboradores",
+    "ficha": "conteo-calle",
+    "porque": "La parte de colaboradores que fue contada indica qué parte de la gente se vio.",
+    "otros": [
+      {
+        "metodo": "El número contado",
+        "dice": "Es un mínimo."
+      },
+      {
+        "metodo": "Encuesta de hogares",
+        "dice": "No llega a quien no tiene casa."
+      }
+    ]
+  },
+  {
+    "id": "formulario-en-redes",
+    "caps": [
+      80
+    ],
+    "caso": "Una organización recibió 4000 respuestas de un formulario en redes. [Casi todas son de jóvenes de Lima] y una encuesta nacional preguntó edad, región y uso de internet.",
+    "metodo": "Pesos por probabilidad de participar",
+    "ficha": "pesos-participacion",
+    "porque": "Cada grupo toma el tamaño que tiene en la encuesta nacional. Se avisa que el sesgo de dentro del grupo queda.",
+    "otros": [
+      {
+        "metodo": "Promedio de las 4000",
+        "dice": "Describe a quienes vieron el formulario."
+      },
+      {
+        "metodo": "Margen de error de una muestra simple",
+        "dice": "Supone un sorteo que no hubo."
+      }
+    ]
+  },
+  {
+    "id": "vacunas-con-un-padron",
+    "caps": [
+      80
+    ],
+    "caso": "Una red de salud pedirá vacunas según su padrón de niños. [El total coincide con el censo], pero en algunas zonas faltan dosis.",
+    "metodo": "Revisión del padrón en las dos direcciones",
+    "ficha": "cobertura-registro",
+    "porque": "Los que se mudaron tapan a los recién nacidos que no figuran. Hay que medir los que sobran y los que faltan, por zona.",
+    "otros": [
+      {
+        "metodo": "Comparar los totales",
+        "dice": "Ya coinciden, y el problema sigue."
+      },
+      {
+        "metodo": "Pedir 10 % más a todas las zonas",
+        "dice": "Sobra en unas y falta en otras."
+      }
+    ]
+  },
+  {
+    "id": "bono-que-no-aparece",
+    "caps": [
+      80
+    ],
+    "caso": "La encuesta nacional estima que 500 000 hogares reciben un bono. [La planilla tiene 700 000 pagos]. Hay documento de identidad en las dos fuentes.",
+    "metodo": "Unión de la encuesta con la planilla",
+    "ficha": "respuesta-registro",
+    "porque": "Muestra, persona por persona, quién lo recibe y no lo dijo.",
+    "otros": [
+      {
+        "metodo": "Más entrevistas",
+        "dice": "La misma parte de la gente seguiría sin decirlo."
+      },
+      {
+        "metodo": "Usar solo la planilla",
+        "dice": "Dice cuántos son, pero no cómo viven."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38

@@ -1,7 +1,7 @@
 ---
 en: small area estimation, Fay-Herriot
 simbolos: ["γ"]
-alias: [estimación en áreas pequeñas, small area estimation, sae, fay herriot, mapa de pobreza, estimador compuesto, estimar por distrito, estimador sintético, dominios pequeños, mrp, post-estratificación con regresión multinivel]
+alias: [estimación en áreas pequeñas, small area estimation, sae, fay herriot, mapa de pobreza, estimador compuesto, estimar por distrito, estimador sintético, dominios pequeños]
 preguntas: ["¿Cómo doy resultados por distrito si tengo pocas entrevistas?", "¿Cómo se hace un mapa de pobreza?"]
 respuesta: "Combina la encuesta de cada distrito con lo que predice un modelo. Pesa más la fuente que tiene menos error."
 formula: |
