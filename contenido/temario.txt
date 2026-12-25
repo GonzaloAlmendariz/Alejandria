@@ -640,6 +640,16 @@ bajo-peso-nacer|113|B|Bajo peso al nacer|recuerdo|peso-declarado
 desarrollo-infantil|113|B|Desarrollo infantil temprano|talla-edad|punto-corte
 crianza-violenta|113|B|Crianza violenta|condicional|violencia-encuesta,aviso-riesgo
 diarrea-semanas|113|B|Diarrea en las últimas semanas|incidencia,recuerdo|periodo-frecuencia
+parcela-chica|114|C|Rendimiento de las parcelas chicas|covarianza,recta,log,medir-parcela|error-en-x
+jornales-recuerdo|114|B|Trabajo familiar en la chacra|recuerdo|uso-tiempo,encuesta-agropecuaria
+variedad-sembrada|114|B|Variedad sembrada y semilla mejorada|dos-fases|prevalencia-tamizaje
+unidades-locales|114|B|Atados, costales y otras medidas|peso-idea|consumo-hogar
+unidades-ganaderas|114|B|Unidades ganaderas|sumatorias|encuesta-agropecuaria
+desembarque-pesca|114|B|Pesca desembarcada|razon|captura-esfuerzo
+perdida-cosecha|114|B|Pérdidas después de la cosecha|condicional|corte-cosecha
+tierra-mujeres|114|B|Tierra de las mujeres|condicional|empoderamiento
+combustible-cocina|114|B|Combustible para cocinar|condicional|niveles-electricidad,funciona-cocinas
+pobreza-energetica|114|B|Pobreza energética|centro,pobreza|niveles-electricidad
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
