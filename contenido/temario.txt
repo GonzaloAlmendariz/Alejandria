@@ -630,6 +630,16 @@ periodo-frecuencia|112|B|Periodo de una pregunta de frecuencia|recuerdo|rangos-r
 acoso-escolar|112|B|Acoso escolar|escalas|entrevista-menores,aviso-riesgo
 discriminacion-percibida|112|B|Discriminación percibida|condicional|postulaciones-ficticias,autoidentificacion
 acceso-justicia|112|B|Acceso a la justicia|condicional|soborno
+edad-redonda|113|C|Edades redondas e índice de Whipple|centro,sumatorias|fechas-textos,inventadas
+nacimientos-corridos|113|B|Nacimientos corridos de fecha|edad-redonda|fecundidad,paradatos
+demanda-planificacion|113|B|Demanda de planificación familiar|condicional|cobertura
+embarazo-adolescente|113|B|Embarazo adolescente|condicional|fecundidad,ajuste-edad
+muerte-materna|113|B|Muerte materna por las hermanas|independencia,mortalidad-encuesta|multiplicidad
+recuerdo-parto|113|B|Recuerdo de la atención del parto|recuerdo|prevalencia-tamizaje
+bajo-peso-nacer|113|B|Bajo peso al nacer|recuerdo|peso-declarado
+desarrollo-infantil|113|B|Desarrollo infantil temprano|talla-edad|punto-corte
+crianza-violenta|113|B|Crianza violenta|condicional|violencia-encuesta,aviso-riesgo
+diarrea-semanas|113|B|Diarrea en las últimas semanas|incidencia,recuerdo|periodo-frecuencia
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas

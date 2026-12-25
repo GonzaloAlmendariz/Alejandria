@@ -106,7 +106,7 @@ it("el filtro del Índice deja la ficha buscada, con pocas fichas de más", () =
     cuantas.push(l.length);
   }
   expect(cuantas.sort((a, b) => a - b)[Math.floor(cuantas.length / 2)]).toBeLessThanOrEqual(2);
-});
+}, 20000); // Filtra todas las consultas: también tarda más con cada ficha nueva.
 it("cada símbolo sale una vez, con sus significados", () => {
   const l = simbolos(fichas) as Simbolo[], de = (q: string) => filtraSimbolos(l, q);
   expect(new Set(l.map((x) => x.k)).size).toBe(l.length);
