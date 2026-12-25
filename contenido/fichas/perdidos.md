@@ -1,7 +1,7 @@
 ---
 en: attrition
 simbolos: []
-alias: [atrición, deserción del estudio, pérdida de casos, casos perdidos, pérdida de seguimiento, cotas, bounds, desgaste, datos faltantes, valores perdidos]
+alias: [atrición, deserción del estudio, pérdida de casos, casos perdidos, pérdida de seguimiento, cotas, bounds, desgaste]
 preguntas: ["Perdí a parte de la gente en la segunda encuesta, ¿qué hago?", "¿Cuánta pérdida es demasiada?"]
 respuesta: "Son quienes estaban al inicio y no al final. También se llama desgaste. Importa quiénes se fueron de cada grupo, además de cuántos."
 figura: perdidos

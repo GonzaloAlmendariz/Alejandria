@@ -358,10 +358,62 @@ export const CUENTAS: Record<string, Cuenta> = {
     const [a, b] = k > 2000 ? [byar(k, -Z), byar(k + 1, Z)] : [k ? busca((l) => 1 - hasta(l, k - 1) < 0.025) : 0, busca((l) => hasta(l, k) > 0.025)];
     return { valor: `${num((k / T) * u)} por cada ${cant(u)}`, dice: `Intervalo al 95 %: de ${num((a / T) * u)} a ${num((b / T) * u)}. Un conteo de ${cant(k)} es compatible con una media de ${num(a)} a ${num(b)} casos.` };
   } },
+  "dos-medias": { campos: [["a", "Promedio, grupo 1", "62"], ["s", "Desviación, grupo 1", "10"], ["n", "Casos, grupo 1", "40"], ["b", "Promedio, grupo 2", "57"], ["t", "Desviación, grupo 2", "14"], ["m", "Casos, grupo 2", "60"]], hace: ({ a, s, n, b, t, m }) => {
+    if (!(n >= 2 && m >= 2)) return "Cada grupo necesita al menos dos casos.";
+    if (!(s >= 0 && t >= 0) || s + t === 0) return "Las desviaciones no pueden ser negativas, ni ser cero las dos.";
+    const u = (s * s) / n, v = (t * t) / m, e = Math.sqrt(u + v), gl = (u + v) ** 2 / ((u * u) / (n - 1) + (v * v) / (m - 1)), k = critico(gl), d = a - b, cero = d - k * e <= 0 && d + k * e >= 0;
+    return { valor: num(d), dice: `Es la diferencia de los promedios, con error estándar ${num(e)}. El intervalo al 95 % va de ${num(d - k * e)} a ${num(d + k * e)}${cero ? " e incluye el cero" : ""}. Con ${grados(gl)}, t es ${num(d / e)}. Supone dos grupos independientes y muestra aleatoria simple.` };
+  } },
+  "dos-proporciones": { campos: [["x", "Grupo 1, sí", "60"], ["n", "Grupo 1, total", "200"], ["y", "Grupo 2, sí", "40"], ["m", "Grupo 2, total", "200"]], hace: ({ x, n, y, m }) => {
+    if (!(n > 0 && m > 0 && x >= 0 && y >= 0 && x <= n && y <= m)) return "Los síes de cada grupo van de 0 hasta el total del grupo.";
+    const p = x / n, q = y / m, d = 100 * (p - q), e = 100 * Z * Math.sqrt((p * (1 - p)) / n + (q * (1 - q)) / m), rr = p / q, r = Math.exp(Z * Math.sqrt((1 - p) / x + (1 - q) / y)), pocosCasos = Math.min(x, n - x, y, m - y) < 10;
+    return { valor: `${num(d)} puntos`, dice: `De ${num(100 * p)} % a ${num(100 * q)} %.${pocosCasos ? " Hay menos de 10 síes o noes en un grupo, y el intervalo no es confiable. Conviene la prueba exacta de Fisher." : ` El intervalo de la diferencia al 95 % va de ${num(d - e)} a ${num(d + e)} puntos.`}${x > 0 && y > 0 ? ` El riesgo relativo es ${num(rr)}${pocosCasos ? "" : `, de ${num(rr / r)} a ${num(rr * r)}`}.` : " Con un grupo sin síes, el riesgo relativo no tiene intervalo."}${x > 0 && y > 0 && x < n && y < m ? ` La razón de momios es ${num(p / (1 - p) / (q / (1 - q)))}.` : ""}` };
+  } },
+  wilson: { campos: [["x", "Respuestas sí", "2"], ["n", "Muestra", "20"]], hace: ({ x, n }) => {
+    if (!(n > 0 && x >= 0 && x <= n)) return "Los síes van de 0 hasta la muestra.";
+    const p = x / n, g = 1 + (Z * Z) / n, c = (p + (Z * Z) / (2 * n)) / g, r = (Z * Math.sqrt((p * (1 - p)) / n + (Z * Z) / (4 * n * n))) / g, a = 100 * Math.max(0, c - r), b = 100 * Math.min(1, c + r), u = 100 * Z * Math.sqrt((p * (1 - p)) / n);
+    return { valor: `${fijo(a, 1)} a ${fijo(b, 1)} %`, dice: `Es el intervalo al 95 % para un porcentaje observado de ${fijo(100 * p, 1)} %. El usual iría de ${fijo(100 * p - u, 1)} a ${fijo(100 * p + u, 1)} %. Con una muestra compleja, la muestra que se escribe es la efectiva.` };
+  } },
+  equivalencia: { campos: [["d", "Diferencia", "0.8"], ["e", "Error estándar", "0.9"], ["m", "Margen que no importaría", "3"]], hace: ({ d, e, m }) => {
+    if (!(e > 0 && m > 0)) return "El error y el margen son mayores que cero.";
+    const z = cuantil(0.95), a = d - z * e, b = d + z * e, p = Phi((Math.abs(d) - m) / e), dentro = a > -m && b < m, cero = Math.abs(d) <= Z * e;
+    return { valor: `${num(a)} a ${num(b)}`, dice: `Es el intervalo al 90 %. ${dentro ? `Cabe entre −${cant(m)} y ${cant(m)}: ${cero ? "se pueden dar por equivalentes" : "hay una diferencia, y es menor que la que importaría"}.` : `Sale de −${cant(m)} a ${cant(m)}: ${cero ? "no se puede decir que sean equivalentes ni que sean distintos" : "hay una diferencia, y puede ser de las que importan"}.`} El valor p de equivalencia es ${p < 0.001 ? "menor que 0.001" : fijo(p, 3)}.` };
+  } },
+  colinealidad: { campos: [["r", "Correlación entre las dos variables", "0.9"], ["e", "Error estándar actual", "0.103"]], opcionales: ["e"], hace: ({ r, e }) => {
+    if (!(Math.abs(r) < 1)) return "La correlación va entre −1 y 1. Con 1 o −1 una variable es copia de la otra y los coeficientes no se pueden separar.";
+    if (e < 0) return "El error estándar no puede ser negativo.";
+    const v = 1 / (1 - r * r);
+    return { valor: num(v), dice: `Es el VIF. El error estándar es ${num(Math.sqrt(v))} veces el que habría sin correlación.${Number.isFinite(e) ? ` Sin ella sería ${num(e / Math.sqrt(v))}.` : ""} Para compensarlo harían falta ${num(v)} veces los casos. Con más de dos variables, en lugar de la correlación va la raíz del R² de una contra las demás.` };
+  } },
+  prediccion: { campos: [["p", "Predicción", "64"], ["s", "Error típico de la regresión", "8"], ["n", "Casos", "100"], ["x", "Valor de X", "12"], ["m", "Promedio de X", "10"], ["d", "Desviación de X", "2.01"]], hace: ({ p, s, n, x, m, d }) => {
+    if (!(n >= 3)) return "Hacen falta al menos tres casos.";
+    if (!(s >= 0 && d > 0)) return "El error no puede ser negativo y la desviación de X debe ser mayor que cero.";
+    const h = 1 / n + (x - m) ** 2 / ((n - 1) * d * d), t = critico(n - 2), a = t * s * Math.sqrt(h), b = t * s * Math.sqrt(1 + h);
+    return { valor: `${num(p - b)} a ${num(p + b)}`, dice: `Es el intervalo al 95 % para una persona. Para el promedio de quienes tienen ese valor de X va de ${num(p - a)} a ${num(p + a)}.${Math.abs(x - m) > 3 * d ? " Ese valor de X está a más de 3 desviaciones del promedio. Puede quedar fuera del rango de los datos, y ahí la recta no está comprobada." : ""}` };
+  } },
+  "regresion-conteos": { campos: [["a", "Hechos con X = 1", "120"], ["s", "Personas o tiempo con X = 1", "60000"], ["b", "Hechos con X = 0", "180"], ["t", "Personas o tiempo con X = 0", "60000"], ["f", "Dispersión", "4"]], opcionales: ["f"], hace: ({ a, s, b, t, f }) => {
+    if (!(a > 0 && b > 0)) return "Hace falta al menos un hecho en cada grupo.";
+    if (!(s > 0 && t > 0)) return "La exposición de cada grupo debe ser mayor que cero.";
+    if (f <= 0) return "La dispersión debe ser mayor que cero. En una Poisson es 1.";
+    const r = a / s / (b / t), k = Number.isFinite(f) ? f : 1, e = Math.sqrt(k * (1 / a + 1 / b));
+    return { valor: num(r), dice: `Es la razón de tasas. El intervalo al 95 % va de ${num(r * Math.exp(-Z * e))} a ${num(r * Math.exp(Z * e))}, con un error de ${num(e)} en el logaritmo.${k === 1 ? " Supone que la varianza es igual a la media. Con distritos o personas casi nunca se cumple." : ""}${Math.min(a, b) < 10 ? " Con menos de 10 hechos en un grupo, el intervalo es poco confiable." : ""}` };
+  } },
+  "imputacion-multiple": { campos: [["q", "Resultado en cada base", "4.2 5.1 4.6 5.4 4.7"], ["e", "Error estándar en cada base", "1 1 1 1 1"]], listas: ["q", "e"], hace: (_, { q, e }) => {
+    if (q.length < 2 || q.length !== e.length) return "Escribe la misma cantidad de valores en las dos listas, al menos dos.";
+    if (e.some((v) => !(v > 0))) return "Cada error estándar debe ser mayor que cero.";
+    const m = q.length, U = media(e.map((v) => v * v)), B = S2(q), T = U + (1 + 1 / m) * B;
+    return { valor: num(media(q)), dice: `El error estándar es ${num(Math.sqrt(T))}. Sin contar los vacíos sería ${num(Math.sqrt(U))}. El ${num((100 * (T - U)) / T)} % de la varianza viene de los datos que faltan.` };
+  } },
+  clasificacion: { campos: [["a", "Sensibilidad", "0.80"], ["b", "Especificidad", "0.90"], ["p", "Proporción que cumple", "0.20"]], hace: ({ a, b, p }) => {
+    if ([a, b, p].some((v) => !(v >= 0 && v <= 1))) return "Las tres son proporciones: van de 0 a 1.";
+    const s = a * p + (1 - b) * (1 - p);
+    if (s === 0 || s === 1) return "Con esos valores todos quedan del mismo lado del corte y no hay nada que comparar.";
+    return { valor: num((a * p) / s), dice: `De los elegidos, esa parte cumple de verdad. De los no elegidos, no cumple el ${num((100 * b * (1 - p)) / (1 - s))} %. Se elige al ${num(100 * s)} % de la población.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),
