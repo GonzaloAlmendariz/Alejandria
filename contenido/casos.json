@@ -4438,5 +4438,65 @@
         "dice": "Sirve de anexo. No es lo que se pidió."
       }
     ]
+  },
+  {
+    "id": "tres-exhibidores",
+    "caps": [
+      98
+    ],
+    "caso": "Se comparan tres exhibidores en 12 tiendas. Unas venden diez veces más que otras, y [cada tienda puede usar los tres], uno por semana.",
+    "metodo": "Experimento en bloques, con la tienda como bloque",
+    "ficha": "bloques",
+    "porque": "Cada exhibidor se compara dentro de la misma tienda. Lo que vende una tienda más que otra sale de la cuenta.",
+    "otros": [
+      {
+        "metodo": "Cuatro tiendas para cada exhibidor",
+        "dice": "La diferencia entre tiendas taparía la de los exhibidores."
+      },
+      {
+        "metodo": "Una tienda por exhibidor durante tres meses",
+        "dice": "Hay una tienda por versión. Más semanas no agregan tiendas."
+      }
+    ]
+  },
+  {
+    "id": "siete-ideas",
+    "caps": [
+      98
+    ],
+    "caso": "Hay [siete ideas para mejorar una carta] y presupuesto para imprimir ocho versiones. Se cree que solo dos o tres sirven.",
+    "metodo": "Fracción de un experimento",
+    "ficha": "fraccion",
+    "porque": "Ocho versiones bien elegidas dan una primera señal de los siete cambios. Después se confirma con los que quedan.",
+    "otros": [
+      {
+        "metodo": "Las 128 combinaciones",
+        "dice": "No hay presupuesto, y casi todo ese detalle no hace falta."
+      },
+      {
+        "metodo": "Una carta con las siete ideas contra la actual",
+        "dice": "Diría si el conjunto sirve, sin saber cuál idea."
+      }
+    ]
+  },
+  {
+    "id": "monto-ideal",
+    "caps": [
+      98
+    ],
+    "caso": "Ya se sabe que un incentivo aumenta la respuesta. Ahora se quiere [el monto que más conviene], entre S/ 5 y S/ 40.",
+    "metodo": "Una curva con al menos tres montos",
+    "ficha": "mejor-punto",
+    "porque": "Con tres o más valores se ajusta la curva y se ve dónde deja de crecer.",
+    "otros": [
+      {
+        "metodo": "Comparar S/ 5 con S/ 40",
+        "dice": "Con dos valores no se ve si lo mejor está en el medio."
+      },
+      {
+        "metodo": "Preguntar cuánto quisieran recibir",
+        "dice": "La gente pide más de lo que la haría responder."
+      }
+    ]
   }
 ]

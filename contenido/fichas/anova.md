@@ -203,6 +203,7 @@ En R, `oneway.test` hace la versión de Welch si no se le pide otra cosa. Otra o
 - **Un $\eta^2$ chico no quita importancia,** y uno grande con pocos casos suele estar inflado.
 - **No responde cuánto se diferencian.** Eso lo dicen los promedios con su intervalo, que van siempre.
 - **Si los grupos varían distinto,** conviene la versión de Welch: [[varianzas-distintas]]. Para saber cuáles difieren, [[comparar-grupos]].
+- **Si la pregunta es una sola comparación,** como un grupo contra los demás, un contraste la detecta mejor: [[contrastes]].
 
 ## En R
 ```r
