@@ -2940,6 +2940,66 @@
     ]
   },
   {
+    "id": "mapa-serenazgo",
+    "caps": [
+      112
+    ],
+    "caso": "Un distrito tiene 1500 tramos de calle y 90 asaltos en el año. [Le dicen que \"todos ocurren en el 5 % de las calles\" y quiere saber si eso ya es una señal.]",
+    "metodo": "Comparar con 90 asaltos repartidos al azar en los mismos tramos",
+    "ficha": "concentracion-azar",
+    "porque": "Con más calles que asaltos, siempre caen en pocas. Importa lo que pasa del azar.",
+    "otros": [
+      {
+        "metodo": "Patrullar ese 5 % y ver si baja",
+        "dice": "Bajaría en parte solo, porque algunas calles están arriba por suerte."
+      },
+      {
+        "metodo": "Un índice de concentración, como el de un mercado",
+        "dice": "Con tantas calles en cero sale altísimo aunque no haya nada especial."
+      }
+    ]
+  },
+  {
+    "id": "trabajo-nocturno",
+    "caps": [
+      112
+    ],
+    "caso": "Un programa de tres años contra la violencia en el trabajo necesita un indicador de avance. [Ya hay una encuesta que pregunta si pasó alguna vez y si pasó en los últimos doce meses.]",
+    "metodo": "El porcentaje en los últimos doce meses",
+    "ficha": "alguna-vez",
+    "porque": "Puede bajar dentro del programa. \"Alguna vez\" solo sube en las mismas personas.",
+    "otros": [
+      {
+        "metodo": "El porcentaje de alguna vez en la vida",
+        "dice": "Seguiría casi igual aunque no hubiera un caso más."
+      },
+      {
+        "metodo": "El número de denuncias",
+        "dice": "Puede subir porque la gente se anima a contarlo."
+      }
+    ]
+  },
+  {
+    "id": "trato-posta",
+    "caps": [
+      112
+    ],
+    "caso": "Una defensoría quiere saber cuánta gente es maltratada en las postas y por qué. [Le interesan todos los motivos: lengua, sexo, edad, pobreza.]",
+    "metodo": "Preguntar primero por el trato y después por las razones, con varias a la vez",
+    "ficha": "discriminacion-percibida",
+    "porque": "Recoge todos los motivos y deja ver cuándo se juntan dos.",
+    "otros": [
+      {
+        "metodo": "Preguntar solo por el maltrato debido a la lengua",
+        "dice": "Da más casos de ese motivo y ninguno de los demás."
+      },
+      {
+        "metodo": "Currículos ficticios",
+        "dice": "Miden el trato en una contratación, no en una posta."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
