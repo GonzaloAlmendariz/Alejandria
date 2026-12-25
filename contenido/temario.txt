@@ -775,6 +775,19 @@ muchas-preguntas|96|B|Una función para muchas preguntas|porcentajes-grupo-r|muc
 grafico-r|96|B|Gráfico de barras en R|factores-r,grafico|textos-grafico
 llevar-excel|96|B|Tablas de R a Excel|leer-codigo,fechas-textos|tabla-informe
 informe-r|96|B|Informes en serie con Quarto|muchas-preguntas,analisis-reproducible|publicable
+unidad-experimento|98|B|Unidad del experimento|sorteo,conglomerados|multinivel,por-turnos
+bloques|98|C|Experimento en bloques|anova,pareadas,var-combinacion|sorteo-estratos
+cuadrado-latino|98|B|Cuadrado latino|bloques|diseno-cruzado
+bloques-incompletos|98|B|Bloques incompletos|bloques|mejor-peor
+uno-a-la-vez|98|B|Un cambio a la vez|sorteo|interaccion
+dos-niveles|98|C|Varios cambios en dos niveles|uno-a-la-vez,dos-proporciones,var-combinacion|diseno-factorial
+fraccion|98|B|Fracción de un experimento|dos-niveles|conjunto
+punto-central|98|B|Punto central y curvatura|dos-niveles,dos-medias|curvas
+mejor-punto|98|B|Búsqueda del mejor valor|punto-central,minimo|elasticidad-precio
+dos-unidades|98|B|Experimento con dos tamaños de unidad|unidad-experimento,bloques|derrames
+contrastes|98|C|Contrastes entre promedios|anova,var-combinacion|comparar-grupos
+repetir-reproducir|98|B|Error al repetir y entre medidores|error-total,var-combinacion|limites-acuerdo
+medir-a-ciegas|98|B|Medición a ciegas|sorteo|complacencia
 errores-r|96|B|Mensajes de error en R|leer-codigo|analisis-reproducible
 demostrar|95|C|Maneras de demostrar|si-entonces,sumatorias|jensen
 rango-casi-todos|94|B|Rango que contiene a casi todos|normal,prediccion|intervalo-conforme

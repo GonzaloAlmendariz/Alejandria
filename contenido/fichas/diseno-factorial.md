@@ -205,6 +205,7 @@ La primera. Además, la varianza de cada efecto solo baja de $8\sigma^2/N$ a $6\
 - **"No significativa" no es "cero".** Quitar la interacción después de ver que no salió significativa deja errores estándar demasiado chicos.
 - **Con muchos cambios, los grupos se multiplican.** Tres cambios dan ocho grupos y cuatro dan dieciséis, y cada uno tiene que ejecutarse bien.
 - **Si se sortean colegios o centros,** la gente que cuenta es la de [[icc|grupos]], no la de personas.
+- **Con tres cambios o más,** la tabla de signos calcula todos los efectos: [[dos-niveles]]. Si son demasiadas combinaciones, se prueba una [[fraccion]].
 
 ## En R
 ```r

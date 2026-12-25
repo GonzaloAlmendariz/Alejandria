@@ -192,6 +192,7 @@ La primera.
 - **Buscar el arrastre con una prueba y decidir según salga** no se recomienda. Esa prueba tiene poco poder, y elegir el análisis según su resultado sesga el efecto. Se evita con una pausa pensada antes.
 - **Quien abandona a la mitad** deja un solo dato. Si se fue por la versión que le tocó, lo que queda está sesgado.
 - **Analizarlo como si fueran dos grupos** ignora que son las mismas personas y da un error más grande de lo que es.
+- **Con tres versiones o más,** el orden de cada persona se arma con un [[cuadrado-latino]].
 
 ## En R
 ```r

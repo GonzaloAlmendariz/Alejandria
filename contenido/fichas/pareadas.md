@@ -113,6 +113,7 @@ Son dos muestras independientes, y el error de la diferencia suma las dos varian
 - **Si faltan segundas mediciones,** los cambios son solo de quienes siguieron. Pueden ser distintos de los que se fueron.
 - **Si no se guardó un código por persona,** no se puede restar, aunque sean las mismas. Hay que preverlo en el cuestionario.
 - **Con respuestas de sí o no,** la cuenta completa está en [[mcnemar]]. Con tres o más mediciones, en [[medidas-repetidas]].
+- **Con tres versiones o más** por persona o por lugar, la misma idea se llama diseño en [[bloques]].
 
 ## En R
 ```r

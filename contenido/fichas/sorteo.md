@@ -260,6 +260,7 @@ $$\frac{\n{1}{2.25}+\n{2}{0+0}+2.25}4=1.125$$
 - **Si un grupo se enteró y el otro se desanimó,** mides también ese desánimo.
 - **Un buen sorteo también puede dejar grupos distintos,** sobre todo si son pocos: ve [[balance|balance inicial]] y [[sorteo-estratos|sorteo por estratos]].
 - **No dice nada de otro lugar.** Ve [[otro-lugar|validez externa]].
+- **El sorteo no evita que se mida distinto a cada grupo.** Quien mide no debería saber a cuál pertenece: [[medir-a-ciegas]].
 
 ## En R
 ```r
