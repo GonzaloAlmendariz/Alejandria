@@ -1740,6 +1740,66 @@
     ]
   },
   {
+    "id": "treinta-propuestas",
+    "caps": [
+      82
+    ],
+    "caso": "Los vecinos enviaron [30 propuestas] y se quiere saber cuáles prefieren, con una encuesta desde el celular.",
+    "metodo": "Comparación por parejas",
+    "ficha": "comparacion-pares",
+    "porque": "Cada persona elige entre dos, unas ocho veces. Los votos de todos se juntan en una fuerza por propuesta.",
+    "otros": [
+      {
+        "metodo": "Ordenar las treinta",
+        "dice": "Nadie compara treinta cosas en un celular."
+      },
+      {
+        "metodo": "Calificar cada una de 1 a 5",
+        "dice": "Son treinta preguntas, y casi todas recibirían un 4 o un 5."
+      }
+    ]
+  },
+  {
+    "id": "gastos-con-detalle",
+    "caps": [
+      82
+    ],
+    "caso": "Una encuesta pregunta por diez gastos. [Cada sí abre cinco preguntas más], y al final de la lista casi nadie dice que sí.",
+    "metodo": "Preguntas filtro todas juntas",
+    "ficha": "preguntas-filtro",
+    "porque": "La gente descubre que hay más preguntas cuando ya contestó todos los sí o no.",
+    "otros": [
+      {
+        "metodo": "Poner al inicio los gastos del final",
+        "dice": "Mueve el problema a otros gastos."
+      },
+      {
+        "metodo": "Más encuestadores",
+        "dice": "Cada uno repetiría la misma lista."
+      }
+    ]
+  },
+  {
+    "id": "no-dan-el-ingreso",
+    "caps": [
+      82
+    ],
+    "caso": "En el piloto, [un tercio no quiso decir cuánto gana].",
+    "metodo": "Ingreso por tramos, después de pedir el monto",
+    "ficha": "ingreso-tramos",
+    "porque": "Quien no da el monto suele aceptar decir si gana más o menos que una cifra.",
+    "otros": [
+      {
+        "metodo": "Quitar la pregunta",
+        "dice": "Se pierde el dato de todos por un tercio."
+      },
+      {
+        "metodo": "Poner el promedio a los que faltan",
+        "dice": "Supone que quien calla gana lo mismo que quien contesta."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
