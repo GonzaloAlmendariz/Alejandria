@@ -400,6 +400,21 @@ sesgo-razon|55|B|Sesgo de un cociente|razon,covarianza|delta
 razon-estratos|55|B|Razón con estratos|razon,estratos,sesgo-razon|calibracion
 varianza-inversa|55|B|Combinación de dos encuestas|var-combinacion|metaanalisis,combinar
 conjuntos-ordenados|55|B|Conjuntos ordenados|varianzas,sorteado|dos-fases
+prevalencia-tamizaje|56|B|Prevalencia con un cuestionario corto|condicional,corregir-clasificacion|clasificacion
+diversidad-dieta|56|B|Diversidad de la dieta|recuerdo|hambre
+trabajo-infantil|56|B|Trabajo infantil|empleo|entrevista-menores
+empoderamiento|56|B|Empoderamiento de las mujeres|pobreza-multidimensional|persona-hogar
+victimizacion|56|B|Victimización y denuncias|recuerdo|violencia-encuesta,incidencia
+confianza-encuesta|56|B|Confianza en la gente y en las instituciones|fiabilidad,correlacion|vinetas
+educacion-financiera|56|B|Educación financiera|escalas|puntajes
+lista-directa|57|C|Lista o pregunta directa|sensible,sesgo-varianza,dos-medias|modelo-cruzado
+modelo-cruzado|57|B|Modelo cruzado|sensible|lista-directa
+respaldo-sorteado|57|B|Experimento de respaldo|sorteo,sensible|complacencia
+vinetas-factoriales|57|B|Viñetas con datos sorteados|sorteo,conjunto|diseno-factorial
+cambio-pregunta|57|B|Cambio de una pregunta en una serie|redaccion,rondas|separar-modo
+atencion-antes|57|B|Atención en un experimento|sorteo,malos|respuestas-apuradas
+medir-dos-veces|57|B|Medición antes y después en una encuesta|ancova|complacencia
+pesos-experimento|57|B|Pesos en un experimento|dos-sorteos,desiguales|otro-lugar
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas

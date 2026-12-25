@@ -1380,6 +1380,126 @@
     ]
   },
   {
+    "id": "depresion-en-docentes",
+    "caps": [
+      56
+    ],
+    "caso": "Una encuesta a docentes usó un cuestionario corto de depresión. [Salió positivo el 26 %], y el cliente quiere escribir que la cuarta parte tiene depresión.",
+    "metodo": "Lectura de un cuestionario corto",
+    "ficha": "prevalencia-tamizaje",
+    "porque": "Entre muchos sanos, un error chico da muchos positivos falsos. Se informa como síntomas, o se corrige con los errores de la prueba.",
+    "otros": [
+      {
+        "metodo": "Valor predictivo",
+        "dice": "Dice qué tan probable es que un docente positivo tenga depresión. No da el porcentaje de todos."
+      },
+      {
+        "metodo": "Intervalo del 26 %",
+        "dice": "Da el margen por muestreo. No corrige los falsos positivos."
+      }
+    ]
+  },
+  {
+    "id": "mas-denuncias",
+    "caps": [
+      56
+    ],
+    "caso": "Un municipio abrió una comisaría y [las denuncias subieron un tercio]. Quiere saber si aumentó el delito.",
+    "metodo": "Encuesta de victimización",
+    "ficha": "victimizacion",
+    "porque": "La encuesta mide cuántos fueron víctimas y cuántos denunciaron. Así se separa un aumento del delito de un cambio en la costumbre de denunciar.",
+    "otros": [
+      {
+        "metodo": "Serie de denuncias",
+        "dice": "Mezcla las dos cosas."
+      },
+      {
+        "metodo": "Percepción de inseguridad",
+        "dice": "Mide el temor. Puede subir aunque haya menos víctimas."
+      }
+    ]
+  },
+  {
+    "id": "ninos-en-la-cosecha",
+    "caps": [
+      56
+    ],
+    "caso": "Un estudio en una zona cafetalera necesita saber cuántos niños trabajan más de lo que corresponde. [Las familias dicen que solo ayudan].",
+    "metodo": "Indicador de trabajo infantil por edad y horas",
+    "ficha": "trabajo-infantil",
+    "porque": "Se pregunta por cada actividad y por las horas, y se compara con el límite de cada edad. Ayudar en la chacra cuenta.",
+    "otros": [
+      {
+        "metodo": "Una pregunta: si el niño trabaja",
+        "dice": "Se queda corta, porque la familia no lo llama trabajo."
+      },
+      {
+        "metodo": "Tasa de empleo",
+        "dice": "Se mide desde los 14 años y no pone límites de horas."
+      }
+    ]
+  },
+  {
+    "id": "pregunta-mejorada",
+    "caps": [
+      57
+    ],
+    "caso": "Un ministerio quiere [corregir una pregunta confusa que lleva ocho años haciendo], y también seguir comparando con los años anteriores.",
+    "metodo": "Dos versiones repartidas por sorteo",
+    "ficha": "cambio-pregunta",
+    "porque": "La vieja sigue la serie un año más y la nueva muestra cuánto cambia el resultado por la redacción.",
+    "otros": [
+      {
+        "metodo": "Usar la nueva con todos",
+        "dice": "El salto mezcla lo que cambió en el año con lo que cambió en la pregunta."
+      },
+      {
+        "metodo": "Entrevistas cognitivas",
+        "dice": "Dicen cuál se entiende mejor. No dicen cuántos puntos se mueve la serie."
+      }
+    ]
+  },
+  {
+    "id": "mensaje-en-panel",
+    "caps": [
+      57
+    ],
+    "caso": "Se prueba un mensaje en un panel de internet con el doble de jóvenes que en el país. [El mensaje funciona mucho más con ellos].",
+    "metodo": "Efecto ponderado por la población",
+    "ficha": "pesos-experimento",
+    "porque": "El efecto cambia con la edad y la edad está mal repartida. Sin pesos se exageraría el resultado para el país.",
+    "otros": [
+      {
+        "metodo": "Efecto sin pesos",
+        "dice": "Vale para quienes participaron. Para el país, sale alto."
+      },
+      {
+        "metodo": "Más entrevistas en el mismo panel",
+        "dice": "Baja el error estándar. La mezcla de edades sigue igual."
+      }
+    ]
+  },
+  {
+    "id": "coima-con-pocos-casos",
+    "caps": [
+      57
+    ],
+    "caso": "Con [600 entrevistas] se quiere saber cuánta gente pagó una coima. En un piloto, casi todos aceptaron contestarlo a solas en una pantalla.",
+    "metodo": "Pregunta directa contestada a solas",
+    "ficha": "lista-directa",
+    "porque": "Con 600 personas, el azar de una lista es de varios puntos. Contestar a solas protege la respuesta sin agregar ese azar.",
+    "otros": [
+      {
+        "metodo": "Experimento de lista",
+        "dice": "Quita el sesgo de callar. Con esta muestra, su error sería mayor que lo que se calla."
+      },
+      {
+        "metodo": "Modelo cruzado",
+        "dice": "También agrega azar, y cuenta de más si alguien contesta sin leer."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
