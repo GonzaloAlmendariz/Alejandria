@@ -2078,5 +2078,65 @@
         "dice": "Compara lugares de la fila, y en cada año puede haber familias distintas."
       }
     ]
+  },
+  {
+    "id": "diario-o-pregunta",
+    "caps": [
+      64
+    ],
+    "caso": "Cien hogares contestaron un diario de gasto y una pregunta corta. Se quiere saber si la pregunta [puede reemplazar al diario].",
+    "metodo": "Límites de acuerdo",
+    "ficha": "limites-acuerdo",
+    "porque": "Muestran cuánto se desvía la pregunta en promedio y en un hogar cualquiera.",
+    "otros": [
+      {
+        "metodo": "Correlación",
+        "dice": "Dice si suben juntas. Si la pregunta diera siempre la mitad, seguiría siendo 1."
+      },
+      {
+        "metodo": "Prueba de medias pareadas",
+        "dice": "Dice si el sesgo es distinto de cero. No dice cuánto se equivoca en cada hogar."
+      }
+    ]
+  },
+  {
+    "id": "tipos-de-usuarios",
+    "caps": [
+      64
+    ],
+    "caso": "Una encuesta tiene ocho preguntas de [sí o no] sobre lo que hace la gente en internet. Se piden tipos de usuarios.",
+    "metodo": "Clases latentes",
+    "ficha": "clases-latentes",
+    "porque": "Trabaja con respuestas de sí o no y da la probabilidad de ser de cada tipo.",
+    "otros": [
+      {
+        "metodo": "K medias",
+        "dice": "Usa promedios y distancias, pensados para números."
+      },
+      {
+        "metodo": "Análisis factorial",
+        "dice": "Busca escalas de más o menos, no tipos de personas."
+      }
+    ]
+  },
+  {
+    "id": "escala-en-dos-idiomas",
+    "caps": [
+      64
+    ],
+    "caso": "Una escala de confianza se aplicó en castellano y en quechua. Se quiere comparar [el promedio] de los dos grupos.",
+    "metodo": "Invarianza de medición",
+    "ficha": "invarianza",
+    "porque": "Comprueba que, con la misma confianza, los dos grupos marcarían lo mismo.",
+    "otros": [
+      {
+        "metodo": "Comparar los dos promedios con una prueba t",
+        "dice": "Supone justo lo que está en duda: que la escala funciona igual."
+      },
+      {
+        "metodo": "Alfa en cada idioma",
+        "dice": "Dice si las preguntas van juntas dentro de cada grupo. No compara los grupos."
+      }
+    ]
   }
 ]

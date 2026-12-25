@@ -459,6 +459,17 @@ curva-concentracion|63|B|Curva de concentración de un gasto|gini|cobertura
 matriz-transicion|63|B|Movilidad entre grupos de ingreso|condicional,tabla-cruzada|perdidas-panel
 ricos-encuesta|63|B|Ingresos altos en una encuesta|gini|atipicos,no-responde
 tamano-hogar|63|B|Ingreso y tamaño del hogar|pobreza|consumo-hogar
+indice-compuesto|64|B|Construcción de un índice|log|indice-riqueza,pobreza-multidimensional
+pesos-indice|64|B|Pesos de un índice|indice-compuesto,varianzas|componentes
+orden-indice|64|B|Firmeza de un orden de distritos|pesos-indice|sensibilidad-supuestos
+indice-escala|64|B|Escala o índice|fiabilidad|validez
+limites-acuerdo|64|C|Acuerdo entre dos medidas|normal,var-combinacion,correlacion|kappa
+cambio-detectable|64|B|Menor cambio que se puede creer|fiabilidad|limites-acuerdo
+punto-corte|64|B|Elección de un punto de corte|clasificacion,valor-esperado|focalizar-o-todos
+confirmatorio|64|B|Análisis factorial confirmatorio|factorial|indice-escala
+invarianza|64|B|Una escala en dos grupos|confirmatorio|item-sesgado,traduccion
+modelo-estructural|64|B|Ecuaciones estructurales|mediacion,correlacion|confirmatorio
+clases-latentes|64|C|Clases latentes|condicional,covarianza|k-medias
 concentracion-mercado|63|B|Concentración de un mercado|varianzas|gini
 acierto-pronosticos|62|B|Acierto de un pronóstico de probabilidad|valor-esperado|error-pronostico
 temas-automaticos|61|B|Modelo de temas|contar-palabras|clasificar-texto

@@ -71,6 +71,7 @@ $20-8=12$. El supuesto es fuerte: las personas bilingües pueden reaccionar dist
 - **Las personas bilingües no representan a quienes hablan solo una lengua.** El experimento da una pista y no una corrección exacta.
 - **Dentro de una misma lengua hay variantes.** El quechua de Áncash y el de Cusco necesitan versiones distintas, probadas cada una.
 - **Si el concepto no existe en la otra cultura,** traducir no alcanza. Hay que preguntar por algo equivalente y decirlo en el informe.
+- **Una buena traducción no garantiza que los promedios se puedan comparar.** Se comprueba con los datos: [[invarianza]].
 
 ## Para el informe
 :::anota

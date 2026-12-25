@@ -840,6 +840,22 @@ def _(s):
     return [h, 10000 / h, max(c)]
 
 
+@caso("limites-acuerdo", a="2 4 6 8", b="3 4 8 9")
+@caso("limites-acuerdo", a="120 150 90 210 175", b="110 149 95 180 170")
+def _(a, b):
+    # La varianza de la diferencia, desde las dos varianzas y la covarianza.
+    n, ma, mb = len(a), sum(a) / len(a), sum(b) / len(b)
+    v = (sum((x - ma) ** 2 for x in a) + sum((y - mb) ** 2 for y in b) - 2 * sum((x - ma) * (y - mb) for x, y in zip(a, b))) / (n - 1)
+    return [mb - ma - 1.96 * math.sqrt(v), mb - ma + 1.96 * math.sqrt(v), abs(mb - ma), math.sqrt(2.92 * v / n)]
+
+
+@caso("cambio-detectable", s=10, r=0.84, n=100)
+@caso("cambio-detectable", s=15, r=0.7, n=36)
+def _(s, r, n):
+    ruido = s * s * (1 - r)
+    return [1.96 * math.sqrt(2 * ruido), math.sqrt(ruido), n, 1.96 * math.sqrt(2 * ruido / n)]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

@@ -102,6 +102,7 @@ Se calcula el costo de cada error, o se acuerda con el programa cuántos no pobr
 - **La AUC no dice si las probabilidades son correctas,** solo si ordena bien. Un puntaje puede ordenar perfecto y predecir 5 % donde es 30 %.
 - **En una encuesta,** las cuatro casillas se calculan con los pesos.
 - **Para informar un porcentaje** no basta con que el puntaje acierte casi siempre. El error se corrige aparte: [[corregir-clasificacion]].
+- **No dice qué corte usar.** Depende de cuánto cuesta cada error: [[punto-corte]].
 
 ## En R
 ```r
