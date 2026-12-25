@@ -176,3 +176,17 @@ dice("cien-estudios", "0.403 a 0.197", "35 de esos 97", "41 %", "18 %")
 assert 2**16 == 65536
 cerca(100 * 704 / 3597, 19.6, 0.05)
 dice("filas-covid", "65 536", "15 841", "704", "3597")
+from datetime import date
+
+assert (date(1985, 7, 11) - date(1985, 4, 23)).days == 79
+dice("gaseosa", "79 días", "200 000", "1500")
+dice("hawthorne", "3 o 4 %", "lunes")
+dice("un-millon", "8.43 %", "107", "0.88")
+assert 14 < 102 / 7 < 15 and 35 / 7 == 5
+dice("opera-sidney", "7 millones", "35 millones", "102 millones", "más de catorce veces")
+dice("carrusel", "14 000", "63 %", "27 horas", "16.4 millones")
+dice("casas", "9680", "3032", "328 millones")
+cerca(7.2 - 6, 1.2, 1e-9)
+dice("bono-rikers", "7.2 millones", "perdió 1.2", "44 %")
+assert 1534280 > 1.5e6
+dice("cuentas-falsas", "5300", "1.5 millones")
