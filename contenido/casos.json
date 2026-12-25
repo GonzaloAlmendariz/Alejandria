@@ -2580,6 +2580,66 @@
     ]
   },
   {
+    "id": "persona-enferma",
+    "caps": [
+      106
+    ],
+    "caso": "Una encuesta de salud elige a una señora que está en cama y no puede hablar. [La pregunta es si puede caminar sola.]",
+    "metodo": "Aceptar a la hija que la cuida, y anotarlo",
+    "ficha": "respuesta-por-otro",
+    "porque": "Es algo que se ve desde fuera, y sin ella el resultado diría que la gente camina mejor.",
+    "otros": [
+      {
+        "metodo": "Reemplazar por otra persona de la casa",
+        "dice": "Las personas más enfermas desaparecerían de la encuesta."
+      },
+      {
+        "metodo": "Volver otro día",
+        "dice": "Sirve con quien está ausente. Ella no podrá contestar tampoco la próxima semana."
+      }
+    ]
+  },
+  {
+    "id": "gerentes-sector",
+    "caps": [
+      106
+    ],
+    "caso": "Un gremio tiene 180 empresas afiliadas. [Quiere la opinión de sus gerentes generales.]",
+    "metodo": "Invitar a todos, por medio de alguien del gremio, y usar la corrección",
+    "ficha": "encuesta-directivos",
+    "porque": "Son pocos, y uno de su círculo consigue más respuestas.",
+    "otros": [
+      {
+        "metodo": "Sortear 60 gerentes",
+        "dice": "Contestaría un tercio, unos veinte. Con tan pocos se invita a todos."
+      },
+      {
+        "metodo": "Encuesta a empresas por tamaño",
+        "dice": "Sirve para ventas o empleo. Aquí se busca una opinión por persona."
+      }
+    ]
+  },
+  {
+    "id": "especialidades-medicas",
+    "caps": [
+      106
+    ],
+    "caso": "Contestó el 45 % de los pediatras y el 15 % de los cirujanos. [Se tiene el padrón con la especialidad de cada uno.]",
+    "metodo": "Pesar cada especialidad por los que se invitó",
+    "ficha": "encuesta-profesionales",
+    "porque": "Sin pesos, el resultado hablaría sobre todo de los pediatras.",
+    "otros": [
+      {
+        "metodo": "Insistir solo con los pediatras",
+        "dice": "Son los que más contestaron. Se insiste con los cirujanos."
+      },
+      {
+        "metodo": "Informar el promedio simple",
+        "dice": "Se inclina hacia la especialidad que contestó más."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
