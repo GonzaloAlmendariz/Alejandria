@@ -45,8 +45,8 @@ const CONSULTAS: [string, string[]][] = [
   ["distribucion muestral", ["error-estandar"]], ["sampling distribution", ["error-estandar"]], ["estadistico muestral", ["poblacion"]], ["sampling frame", ["poblacion"]], ["unidad de muestreo", ["poblacion"]], ["sin reposicion", ["fpc"]], ["unidad secundaria de muestreo", ["dos-etapas"]], ["USM", ["dos-etapas"]], ["desgaste", ["perdidos"]], ["hipotesis nula", ["valor-p"]], ["muestra compleja", ["deff", "ultimo"]],
 ];
 it.each(CONSULTAS.filter(([, ok]) => ok.some((x) => escritas.has(x))))("%s", (q, ok) => { const r = busca(q).slice(0, 3); expect(r.some((x) => ok.includes(x)), `salió ${r.join(", ")}`).toBe(true); });
-// "Cadena" sí está en dos fichas: las muestras por referidos y la regla de la cadena.
-it.each([["cadenas de markov", 2], ["clima en lima", 1], ["zzzz", 0]] as const)("no inventa resultados para %s", (q, tope) => { expect(busca(q).slice(0, 3).length).toBeLessThanOrEqual(tope); });
+// "Markov" está en el teorema de Gauss y Markov; "cadena", en la regla de la cadena y en la cadena de resultados de un programa. Se cuentan todos los hallazgos, no solo los tres primeros.
+it.each([["cadenas de markov", 3], ["clima en lima", 1], ["zzzz", 0]] as const)("no inventa resultados para %s", (q, tope) => { expect(busca(q).length).toBeLessThanOrEqual(tope); });
 
 /** Con palabras de todos los días, sin el nombre del concepto. Salen de contenido/cotidianas.yml y de los títulos anteriores. */
 it.each([

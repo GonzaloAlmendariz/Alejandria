@@ -158,3 +158,17 @@ tabla-cruzada|25|B|Tabla cruzada|tipos-variable|condicional
 correlacion|25|C|Correlación|covarianza,recta|
 rangos|25|B|Correlación por rangos|correlacion|tipos-variable
 grafico|25|B|Elección del gráfico|tipos-variable|cuantiles,tabla-cruzada
+teoria-cambio|23|B|Teoría del cambio|contrafactual|
+marco-logico|23|B|Marco lógico|teoria-cambio|
+indicadores|23|B|Indicadores y metas|teoria-cambio|validez
+criterios-evaluacion|23|B|Criterios de evaluación|contrafactual,indicadores|did
+linea-base|23|B|Línea de base|contrafactual,indicadores|did,perdidos
+evaluabilidad|23|B|Evaluabilidad|teoria-cambio,linea-base,emd|
+terminos-referencia|23|B|Términos de referencia|criterios-evaluacion,evaluabilidad,cuanta-gente|deff
+sorteo-estratos|24|C|Sorteo por estratos|sorteo,entre-dentro,covarianza|estratos
+balance|24|B|Balance inicial|sorteo,muchas|ancova
+ancova|24|C|Ajuste por la medición inicial|sorteo,covarianza,linea-base|did,residuos
+varias-versiones|24|B|Varias versiones de un programa|sorteo,emd|muchas
+efectos-grupo|24|B|Efectos distintos por grupo|sorteo,valor-p,emd|interaccion
+cotas-lee|24|B|Cotas de Lee|perdidos|
+plan-analisis|24|B|Plan de análisis previo|muchas,emd|efectos-grupo
