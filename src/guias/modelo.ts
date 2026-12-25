@@ -10,7 +10,7 @@ export type Campo = {
   /** Un campo de texto puede quedar vacío: en el texto sale entre corchetes. Uno opcional vacío es NaN. */
   texto?: true; opcional?: true; nota?: string;
   /** Una tabla con una fila por elemento. Se guarda como texto: una línea por fila y "|" entre columnas. */
-  tabla?: { columnas: string[]; salidas: string[]; fila: string };
+  tabla?: { columnas: string[]; salidas: string[]; fila: string; /** Qué teclado abre el teléfono en las columnas de números: "text" si puede haber negativos. */ teclado?: "decimal" | "text" };
 };
 export type Intervalo = { valor: number; de: number; a: number; /** Hasta dónde llega el dibujo, y la línea con la que se compara. */ min: number; max: number; marca?: number; dice?: string };
 export type Resultado = { cifras: { r: string; v: string }[]; intervalo?: Intervalo; /** Lo que va entre [corchetes] falta y se ve marcado. */ texto?: string; avisos?: string[];
@@ -24,6 +24,8 @@ export const n = (x: number) => String(Number(x.toPrecision(6))).replace("-", "�
 /** Un margen lleva un decimal, salvo que se pierda. */
 export const puntos = (e: number) => (Math.abs(e) >= 0.05 || e === 0 ? n(Number(e.toFixed(1))) : fijo(e, 2));
 export const uno = (x: number) => fijo(Math.abs(x) < 0.05 ? 0 : x, 1).replace("-", "−");
+/** Con los decimales que se piden, sin "−0.0". */
+export const fijoDe = (x: number, d: number) => fijo(Math.abs(x) < 0.5 / 10 ** d ? 0 : x, d).replace("-", "−");
 export const valorP = (z: number) => { const p = 2 * (1 - Phi(Math.abs(z))); return p < 0.001 ? "Menor que 0.001" : fijo(p, 3); };
 export const filasDe = (x: string) => x.split("\n").map((f) => f.split("|"));
 export const miles = (x: number) => (x >= 10000 ? String(x).replace(/\B(?=(\d{3})+$)/g, "\u00a0") : String(x));
