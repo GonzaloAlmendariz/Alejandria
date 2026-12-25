@@ -105,7 +105,7 @@ async function mueve(p) {
       if (!formula?.querySelector(".con-numeros")) return ["la fórmula no muestra la cuenta"];
       for (const i of e.querySelectorAll(".regla[data-letra]>input")) { const antes = i.value; for (const v of [i.min, (Number(i.min) + 3 * Number(i.max)) / 4, i.max, antes]) {
         i.value = v; i.dispatchEvent(new Event("input", { bubbles: true }));
-        const letra = i.closest(".regla").dataset.letra, [, ex, res] = e.dataset.cuenta.replace(/<sup>2<\/sup>/g, "**2").replace(/<[^>]+>/g, "").replace(/(\d) (?=\d{3})/g, "$1").split(/[=≈]/), q = parseFloat(res) / (res.includes("%") ? 100 : 1);
+        const letra = i.closest(".regla").dataset.letra, [, ex, res] = e.dataset.cuenta.replace(/<sup>(.*?)<\/sup>/g, "**($1)").replace(/<[^>]+>/g, "").replace(/(\d) (?=\d{3})/g, "$1").split(/[=≈]/), q = parseFloat(res) / (res.includes("%") ? 100 : 1);
         const sale = Function(`return ${ex.replace(/×/g, "*").replace(/−/g, "-").replace(/√/g, "Math.sqrt")}`)(), dec = (res.match(/\.(\d+)/)?.[1].length ?? 0) + (res.includes("%") ? 2 : 0);
         if (Math.abs(sale - q) > Math.max(0.6 * 10 ** -dec, Math.abs(sale) * 0.004)) r.add(`la cuenta dice ${res} y da ${sale}: ${ex}`);
         if (!formula.querySelector(".katex-html .movido")) r.add(`la letra ${letra} no está en la fórmula`);
