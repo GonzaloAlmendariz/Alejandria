@@ -448,3 +448,11 @@ por-turnos|47|B|Sorteo por turnos|prueba-rapida,icc|diseno-cruzado
 a-quien-sirve|47|B|A quién le sirve más|efectos-grupo,sobreajuste|arboles
 resultado-sustituto|47|B|Resultado sustituto|mediacion,indicadores|valor-informacion
 barreras-conducta|47|B|Barreras de una conducta|teoria-cambio|prueba-rapida
+que-seguir|48|B|Datos que conviene seguir|indicadores,teoria-cambio|evaluabilidad
+fijar-meta|48|B|Fijación de una meta|indicadores,linea-base|intervalo
+tablero|48|B|Tablero de indicadores|indicadores,grafico|distritos-chicos
+grafico-control|48|C|Gráfico de control|normal,fijar-meta|autocorrelacion
+trampas-meta|48|B|Efectos de premiar una meta|fijar-meta|acumulacion
+verificar-registros|48|B|Verificación de registros|razon|dos-etapas,supervision
+focalizar-o-todos|48|C|Focalizar o dar a todos|cobertura,clasificacion|pobreza
+reunion-decidir|48|B|Reuniones para decidir|que-seguir,fidelidad|grafico-control

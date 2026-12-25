@@ -94,6 +94,7 @@ La primera. Por eso las dos cifras se informan juntas.
 :::
 
 ## Cuándo no vale
+- **Bajar un error puede subir el otro.** Cuánto conviene elegir y cuándo es mejor dar a todos está en [[focalizar-o-todos|focalizar o dar a todos]].
 - **No dice cuánto se equivocó.** Dejar fuera al hogar más pobre cuenta igual que dejar fuera a uno que está justo bajo el corte.
 - **No dice cuánto recibió cada uno.** Dos programas con la misma cobertura pueden entregar montos muy distintos.
 - **Depende de cómo se mida la pobreza.** Si la encuesta usa el gasto y el programa usa un puntaje, parte del error es de la medida y no del programa.

@@ -1858,5 +1858,45 @@
         "dice": "Busca una sola versión ganadora. Deja con poca gente a las demás, y aquí hacen falta los cuatro grupos."
       }
     ]
+  },
+  {
+    "id": "baja-del-mes",
+    "caps": [
+      48
+    ],
+    "caso": "Un indicador que se mide todos los meses bajó 4 puntos. Se quiere saber si [es lo de siempre o si algo cambió].",
+    "metodo": "Gráfico de control",
+    "ficha": "grafico-control",
+    "porque": "Compara el dato con lo que el indicador suele moverse cuando nada cambia.",
+    "otros": [
+      {
+        "metodo": "Prueba contra el mes anterior",
+        "dice": "Dice si dos meses difieren. Con doce comparaciones por año, alguna saldrá significativa por azar."
+      },
+      {
+        "metodo": "Serie interrumpida",
+        "dice": "Sirve cuando se conoce la fecha de un cambio y se quiere medir su efecto. Aquí no se sabe si hubo uno."
+      }
+    ]
+  },
+  {
+    "id": "registros-inflados",
+    "caps": [
+      48
+    ],
+    "caso": "Un programa paga a los centros por atención, con [las cifras que ellos mismos envían]. Hay que saber cuántas hubo de verdad.",
+    "metodo": "Verificación de registros",
+    "ficha": "verificar-registros",
+    "porque": "Se vuelve a contar en una muestra de centros y se corrige el total con el factor.",
+    "otros": [
+      {
+        "metodo": "Gráfico de control",
+        "dice": "Encuentra un mes raro. Si siempre se informa de más, la serie se ve estable."
+      },
+      {
+        "metodo": "Imputación",
+        "dice": "Completa datos que faltan. Aquí los datos están, y lo que se duda es si son ciertos."
+      }
+    ]
   }
 ]
