@@ -127,6 +127,18 @@ cerca(var, 1729, .5), cerca(sqrt(var), 42, .5), cerca(597.04 - 1.96 * sqrt(var),
 assert 240 * 200 / 80 == 600 and 300 / .25 == 1200 and 240 + 200 - 80 == 360
 cerca(1 / .9, 1.11, .002)
 
+# Estimador de regresión: las cuatro casas, muestra por muestra.
+gy, gx = [F(v) for v in (2, 4, 6, 8)], [F(v) for v in (1, 2, 2, 3)]
+Bp = Sxy(gx, gy) / S2(gx)
+assert Bp == 3 and Sxy(gx, gy) == 2 and S2(gx) == F(2, 3) and S2(gy) == F(20, 3) and Sxy(gx, gy) ** 2 / (S2(gx) * S2(gy)) == F(9, 10)
+assert [y - 5 - Bp * (x - 2) for x, y in zip(gx, gy)] == [0, -1, 1, 0] and [y - Bp * (x - 2) for x, y in zip(gx, gy)] == [5, 4, 6, 5]
+for k in (2, 3):
+    for b in (F(0), F(1), F(3), F(-2), F(7, 2)):
+        r = [media([gy[i] for i in s]) + b * (2 - media([gx[i] for i in s])) for s in muestras(4, k)]
+        assert E(r) == 5 and E((v - 5) ** 2 for v in r) == (1 - F(k, 4)) * (S2(gy) - 2 * b * 2 + b * b * F(2, 3)) / k
+assert (1 - F(2, 4)) * F(2, 3) / 2 == F(1, 6) and (1 - F(2, 4)) * F(20, 3) / 2 == F(5, 3)
+cerca(48 + .15 * 10, 49.5), cerca(1.2 * sqrt(1 - .64), .72), cerca(100 / .36, 278, .3), cerca(1 - sqrt(1 - .09), .05, .005)
+
 comprueba("marco", .1 * (40 - 70), 1000 / 100 / 2)
 comprueba("segmentos", 1 / (F(40 * 400, 80000) * F(1, 4) * F(10, 80)))
 comprueba("persona-hogar", 500 * 3, F(30 + 40 + 50, 8))
@@ -135,5 +147,6 @@ comprueba("marco-doble", 400 + 250 + 330, .6 * 40)
 comprueba("rondas", sqrt(4 + 6.25), 1000 * (1 - .5 * .8))
 comprueba("puntos", F(15 * 75 + 60 * 35, 75))
 comprueba("lotes", 100 * pasa(5, 4, .8))
+comprueba("estimador-regresion", 60 + 1.5 * (40 - 42), sqrt(.64), 300 / .75)
 comprueba("captura", 150 * 120 / 30, 20 * 15 / 5 - 1)
 print("Capítulo 22: listas, segmentos, dos fases, rondas, lotes y captura, sin diferencias.")
