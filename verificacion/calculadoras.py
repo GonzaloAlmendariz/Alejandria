@@ -856,6 +856,25 @@ def _(s, r, n):
     return [1.96 * math.sqrt(2 * ruido), math.sqrt(ruido), n, 1.96 * math.sqrt(2 * ruido / n)]
 
 
+@caso("momios-riesgo", r=4, p=40)
+@caso("momios-riesgo", r=0.5, p=78)
+def _(r, p):
+    # Los momios con programa, y de ahí la probabilidad.
+    o = r * p / (100 - p)
+    p1 = 100 * o / (1 + o)
+    return [p1 / p, p, p1, abs(p1 - p)]
+
+
+@caso("importancia-variables", a=0.6, b=0.5, c=0.5)
+@caso("importancia-variables", a=0.4, b=0.3, c=0.1)
+def _(a, b, c):
+    # Los coeficientes estandarizados, y el promedio de los dos órdenes.
+    ba, bb = (a - c * b) / (1 - c * c), (b - c * a) / (1 - c * c)
+    total = ba * a + bb * b
+    sa, sb = (a * a + total - b * b) / 2, (b * b + total - a * a) / 2
+    return [sa, sb, total, 100 * sa / total]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

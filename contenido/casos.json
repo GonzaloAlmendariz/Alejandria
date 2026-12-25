@@ -2138,5 +2138,65 @@
         "dice": "Dice si las preguntas van juntas dentro de cada grupo. No compara los grupos."
       }
     ]
+  },
+  {
+    "id": "gasto-con-ceros",
+    "caps": [
+      65
+    ],
+    "caso": "El 60 % de los hogares no gastó nada en medicinas. Se quiere saber si un seguro cambió [el gasto de todos].",
+    "metodo": "Modelo de dos partes",
+    "ficha": "muchos-ceros",
+    "porque": "Separa quién gasta de cuánto gasta, y junta los dos para el total.",
+    "otros": [
+      {
+        "metodo": "Quitar los ceros",
+        "dice": "Compara a los compradores, que ya no son grupos comparables."
+      },
+      {
+        "metodo": "Regresión del logaritmo del gasto",
+        "dice": "El logaritmo de cero no existe, y sumar 1 cambia el resultado según la unidad."
+      }
+    ]
+  },
+  {
+    "id": "escuela-o-alumno",
+    "caps": [
+      65
+    ],
+    "caso": "Las escuelas donde se estudia más sacan más nota. Se quiere saber si ocurre también [entre compañeros] de una misma escuela.",
+    "metodo": "Efecto dentro y entre grupos",
+    "ficha": "dentro-entre",
+    "porque": "Da un número para compañeros de escuela y otro para comparar escuelas.",
+    "otros": [
+      {
+        "metodo": "Regresión simple",
+        "dice": "Mezcla las dos comparaciones en un número que no contesta ninguna."
+      },
+      {
+        "metodo": "Regresión con los promedios de cada escuela",
+        "dice": "Solo compara escuelas. Usarla para alumnos es una falacia ecológica."
+      }
+    ]
+  },
+  {
+    "id": "logit-en-puntos",
+    "caps": [
+      65
+    ],
+    "caso": "Una logística sobre asistir a clases tiene edad, sexo y zona. Se pide el efecto del programa [en puntos].",
+    "metodo": "Efecto marginal promedio",
+    "ficha": "efecto-promedio",
+    "porque": "Predice a cada persona con y sin programa y promedia las restas.",
+    "otros": [
+      {
+        "metodo": "Razón de momios",
+        "dice": "No está en puntos, y se confunde con \"veces más probable\"."
+      },
+      {
+        "metodo": "Efecto en la persona promedio",
+        "dice": "Describe a alguien que quizá no existe, y da otro número."
+      }
+    ]
   }
 ]

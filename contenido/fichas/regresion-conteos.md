@@ -210,6 +210,7 @@ $\ln\mu=\ln T+\alpha+\beta x=\ln\dfrac T{1000}+(\alpha+\ln1000)+\beta x$. Solo c
 - **Si el conteo tiene un tope,** como días de la semana con dolor, va una binomial.
 - **En una encuesta con diseño,** se usa `svyglm` con `quasipoisson`.
 - **Con distritos muy chicos,** cada tasa por separado salta mucho aunque el modelo esté bien. Mira [[distritos-chicos|las tasas en distritos chicos]].
+- **Si casi todos son ceros,** conviene separar quién tiene alguno de cuántos tiene: [[muchos-ceros]].
 
 ## En R
 ```r

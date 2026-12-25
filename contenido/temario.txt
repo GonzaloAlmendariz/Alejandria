@@ -469,6 +469,17 @@ punto-corte|64|B|Elección de un punto de corte|clasificacion,valor-esperado|foc
 confirmatorio|64|B|Análisis factorial confirmatorio|factorial|indice-escala
 invarianza|64|B|Una escala en dos grupos|confirmatorio|item-sesgado,traduccion
 modelo-estructural|64|B|Ecuaciones estructurales|mediacion,correlacion|confirmatorio
+efecto-promedio|65|B|Efecto marginal promedio|si-no|coeficiente
+momios-riesgo|65|C|Momios y probabilidades|si-no|efecto-promedio
+interaccion-escala|65|B|Interacción en puntos y en veces|interaccion,momios-riesgo|heterogeneidad
+coeficientes-logit|65|B|Coeficientes entre modelos logísticos|momios-riesgo|omitida,mediacion
+coeficiente-estandarizado|65|B|Coeficientes estandarizados|recta,varianzas|tamano-efecto
+importancia-variables|65|C|Importancia de cada variable|r-cuadrado,correlacion|importancia-desempeno
+muchos-ceros|65|B|Resultados con muchos ceros|si-no,promedio-grupo|regresion-conteos
+volver-logaritmo|65|B|Vuelta del logaritmo a los soles|log|lognormal
+trayectorias|65|B|Trayectorias en el tiempo|multinivel|panel,regresion-media
+dentro-entre|65|C|Efecto dentro y entre grupos|recta,entre-dentro|panel,multinivel
+tabla-regresion|65|B|Tabla de una regresión|coeficiente|tabla-informe
 clases-latentes|64|C|Clases latentes|condicional,covarianza|k-medias
 concentracion-mercado|63|B|Concentración de un mercado|varianzas|gini
 acierto-pronosticos|62|B|Acierto de un pronóstico de probabilidad|valor-esperado|error-pronostico

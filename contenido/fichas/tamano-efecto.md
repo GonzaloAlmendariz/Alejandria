@@ -1,7 +1,7 @@
 ---
 en: effect size, Cohen's d
 simbolos: ["d", "g"]
-alias: [tamaño del efecto, d de Cohen, g de Hedges, diferencia estandarizada, diferencia de medias estandarizada, probabilidad de superioridad, efecto en desviaciones estándar]
+alias: [tamaño del efecto, d de Cohen, g de Hedges, diferencia estandarizada, diferencia de medias estandarizada, probabilidad de superioridad, efecto en desviaciones]
 preguntas: ["¿Un efecto de 0.3 desviaciones es grande?", "¿Cómo comparo efectos de dos pruebas distintas?"]
 respuesta: "El tamaño del efecto estandarizado mide una diferencia en desviaciones estándar. Permite comparar estudios con escalas distintas, y no dice por sí solo si la diferencia importa."
 formula: |
@@ -99,6 +99,7 @@ Una diferencia chica por persona, a muy bajo costo y en mucha gente, puede rendi
 - **Depende de quiénes están en la muestra.** Con alumnos parecidos entre sí, la desviación es menor y el mismo cambio en puntos da un $d$ mayor.
 - **Con mediciones antes y después,** hay un $d$ que divide entre la desviación de los cambios. Es mayor y no se compara con el de dos grupos.
 - **Una medición imprecisa lo achica,** porque agranda la desviación.
+- **El coeficiente estandarizado de una regresión** tiene el mismo problema de unidades: [[coeficiente-estandarizado]].
 
 ## En R
 ```r
