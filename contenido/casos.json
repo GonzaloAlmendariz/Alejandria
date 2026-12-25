@@ -3060,6 +3060,66 @@
     ]
   },
   {
+    "id": "cafe-hectareas",
+    "caps": [
+      114
+    ],
+    "caso": "Una cooperativa ve que sus socios con menos hectáreas producen más café por hectárea. [Las hectáreas son las que cada socio declaró, y quiere saber si conviene dividir las chacras grandes.]",
+    "metodo": "Medir con GPS una submuestra y repetir la comparación",
+    "ficha": "parcela-chica",
+    "porque": "Quien declara de menos aparece como chico y como muy productivo a la vez.",
+    "otros": [
+      {
+        "metodo": "Una regresión con más socios",
+        "dice": "Daría la misma relación falsa con más precisión."
+      },
+      {
+        "metodo": "Quitar los rendimientos más altos",
+        "dice": "Quita unos cuantos casos y deja el mismo error en los demás."
+      }
+    ]
+  },
+  {
+    "id": "quinua-mercado",
+    "caps": [
+      114
+    ],
+    "caso": "Se compara cuánta quinua venden dos provincias. [En una se vende por lata y en la otra por arroba, y la lata cambia de tamaño entre mercados.]",
+    "metodo": "Pesar las medidas en los mercados de cada zona y convertir con ese factor",
+    "ficha": "unidades-locales",
+    "porque": "Cada zona tiene su peso, y quien vende sabe cuántas latas fueron.",
+    "otros": [
+      {
+        "metodo": "Pedir la respuesta en kilos",
+        "dice": "Obliga a adivinar a quien no tiene balanza."
+      },
+      {
+        "metodo": "Usar un factor nacional",
+        "dice": "Deja una provincia entera por encima o por debajo."
+      }
+    ]
+  },
+  {
+    "id": "mango-inversion",
+    "caps": [
+      114
+    ],
+    "caso": "Un programa puede mejorar una sola etapa entre la chacra y el puerto. [Los productores dicen que casi no pierden, y al puerto llega bastante menos de lo que salió.]",
+    "metodo": "Seguir lotes sorteados y pesarlos al entrar y salir de cada etapa",
+    "ficha": "perdida-cosecha",
+    "porque": "Muestra en qué etapa se quedan más kilos, que es donde conviene invertir.",
+    "otros": [
+      {
+        "metodo": "Preguntar a más productores",
+        "dice": "Quien no ve la pérdida como pérdida seguirá sin contarla."
+      },
+      {
+        "metodo": "Sumar los porcentajes que declara cada etapa",
+        "dice": "Cada uno es sobre una cantidad distinta."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
