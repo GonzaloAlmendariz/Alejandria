@@ -1,7 +1,7 @@
 ---
 en: flaw of averages, Jensen's inequality
 simbolos: []
-alias: [flaw of averages, falacia del promedio, Jensen, demanda promedio, capacidad, plan con promedios, camino crítico optimista]
+alias: [flaw of averages, falacia del promedio, demanda promedio, capacidad, plan con promedios, camino crítico optimista]
 preguntas: ["Usé la demanda promedio, ¿por qué vendo menos?", "¿Por qué los planes con promedios se quedan cortos?"]
 respuesta: "Si hay un tope, una división o tareas que deben terminar juntas, calcular con el promedio da mal. Se calcula cada caso y se promedia al final."
 formula: |
@@ -84,6 +84,7 @@ Se simula la fecha del último, o se pide a cada uno la fecha que cumple 9 de ca
 - **Si el resultado sube en línea recta,** el promedio sí sirve: el costo promedio de 1000 formularios es 1000 por el costo promedio.
 - **Si dos datos van juntos,** multiplicar sus promedios también falla: [[simulacion-montecarlo]].
 - **Con poca variación** el error es chico y no vale la pena complicarse.
+- **La demostración,** y hacia qué lado sale el error, está en [[jensen]].
 
 ## En R
 ```r

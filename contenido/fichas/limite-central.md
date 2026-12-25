@@ -1,7 +1,7 @@
 ---
 en: law of large numbers and central limit theorem
 simbolos: [LGN, TLC, CLT, LLN]
-alias: [ley de los grandes números, teorema del límite central, teorema central del límite, normal, campana, distribución normal, gauss, chebyshev, tchebycheff, central limit theorem, puntaje z]
+alias: [teorema del límite central, teorema central del límite, normal, campana, distribución normal, gauss, central limit theorem, puntaje z]
 preguntas: ["¿Por qué aparece siempre la campana?", "¿Mis datos tienen que ser normales?", "¿Con 30 casos ya alcanza?"]
 respuesta: "Con más casos, el promedio se acerca al valor real, y sus errores toman forma de campana aunque los datos no la tengan."
 formula: |
@@ -105,6 +105,7 @@ La primera. Muchas veces se escucha que con 30 casos los datos se vuelven normal
 - **30 no es una regla general.** Con datos parejos alcanza con menos. Con ingresos o con sucesos raros pueden hacer falta cientos.
 - **Si los casos no son independientes,** como vecinos de una manzana, la varianza no es $\sigma^2/n$ y el promedio tarda más en acercarse.
 - **Más casos no corrigen un sesgo.** El promedio se acerca al valor de la gente que alcanzas, aunque no sea la que te interesa.
+- **Que el promedio llega al valor real** lo dice otro teorema: [[grandes-numeros]]. Para una garantía sin campana está [[chebyshev]].
 
 ## En R
 ```r

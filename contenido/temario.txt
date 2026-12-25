@@ -491,6 +491,22 @@ corte-cosecha|86|B|Cuadros de cosecha|medir-parcela|superficie-puntos,encuesta-a
 residuos-hogar|86|B|Residuos por habitante|razon|consumo-hogar
 auditoria-votos|86|B|Auditoría de votos|conteo-rapido|mirar-antes
 promedio-persona|86|B|Promedio por grupo y por persona|varianzas|estadia-visitantes,amigos-amigos
+cuantos-encuestadores|87|C|Número de encuestadores|deff,covarianza,optimo-manzana|modo
+reparto-encuestadores|87|B|Reparto cruzado de encuestadores|icc,cuantos-encuestadores|anova
+seleccion-encuestadores|87|B|Selección y práctica de encuestadores|presupuesto|evaluar-capacitacion
+repregunta-neutral|87|B|Aclaraciones y repreguntas|cognitiva|entrevista-profunda
+pago-encuestador|87|B|Pago a encuestadores|presupuesto,inventadas|trampas-meta
+sexo-encuestador|87|B|Sexo de quien entrevista|complacencia|kitagawa,violencia-encuesta
+listado-viviendas|87|B|Cobertura del listado de viviendas|marco,segmentos|captura,cobertura-registro
+paradatos|87|B|Paradatos|supervision|inventadas,respuestas-apuradas
+elasticidad-precio|88|C|Elasticidad del precio|log,reglas,minimo|disposicion-pagar,por-turnos
+kano|88|B|Modelo de Kano|escalas|importancia-desempeno,mejor-peor
+gasto-cliente|88|B|Parte del gasto de un cliente|nps|penetracion-marca
+presencia-tiendas|88|B|Presencia en tiendas|marco|penetracion-marca,tamano-mercado
+clientes-compartidos|88|B|Clientes compartidos entre marcas|penetracion-marca|presencia-tiendas
+presion-publicitaria|88|B|Alcance y frecuencia de una campaña|independencia|evaluar-campana,alcance-combinado
+brecha-servicio|88|B|Brecha entre lo esperado y lo recibido|fiabilidad|importancia-desempeno,nps
+prueba-conceptos|88|B|Prueba de conceptos|orden-preguntas|conjunto,intencion-compra
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -642,6 +658,23 @@ mapa-enganoso|91|B|Lectura de un mapa de t-SNE o UMAP|mapa-distancias|cuantos-gr
 discriminante|91|C|Análisis discriminante|mahalanobis,clasificacion|si-no
 cuantos-factores|91|B|Número de factores|factorial|componentes
 girar-factores|91|B|Rotación de factores|factorial|cuantos-factores
+chebyshev|92|C|Garantía sin conocer la forma|varianzas|normal
+grandes-numeros|92|C|Ley de los grandes números|chebyshev,error-estandar|limite-central
+jensen|92|C|Desigualdad de Jensen|derivada,taylor,varianzas|promedio-enganoso
+desde-uniforme|92|B|Simulación a partir de un puesto|altura-prob,cuantiles|simulacion-montecarlo
+minimo-maximo|92|B|El primero y el último de varios|independencia,altura-prob|promedio-enganoso
+intentos|92|B|Intentos hasta el primer éxito|independencia|exponencial
+coleccion|92|B|Uno de cada tipo|intentos|estratos
+suma-azar|92|C|Total de una cantidad incierta|promedio-grupo,entre-dentro|poisson
+gamma-esperas|92|B|Suma de esperas|exponencial,poisson|lognormal
+weibull|92|B|Riesgo que cambia con la edad|exponencial|supervivencia
+beta-porcentajes|92|B|Porcentajes que varían entre lugares|binomial,varianzas|conjugados
+cola-larga|92|B|Colas largas|lognormal,cuantiles|gini
+benford|92|B|Primer dígito|log,ji|duplicados
+normal-dos|92|C|Dos campanas relacionadas|normal,correlacion,var-combinacion|recta
+estado-estable|92|C|Nivel al que llegan entradas y salidas|condicional,intentos,matriz-transicion|incidencia
+suficiente|92|B|Resumen sin pérdida|verosimilitud,contar-muestras|buen-estimador
+reemplazar-estimacion|92|B|Uso de un valor estimado|error-estandar,grandes-numeros|t-no-z
 policorica|91|B|Correlación entre preguntas de pocas opciones|correlacion,normal|factorial
 probar-normalidad|90|B|Pruebas de normalidad|limite-central,ajuste-distribucion|dos-medias
 seleccion-por-pasos|69|B|Selección automática de variables|valor-p,coeficiente|muchas,contraccion

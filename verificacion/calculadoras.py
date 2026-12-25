@@ -1063,6 +1063,40 @@ def _(a, b, r):
     return [d, a - r * e / k, e / k, 50 * math.erfc(d / 2 / math.sqrt(2))]
 
 
+@caso("chebyshev", m=40, s=8, d=16)
+@caso("chebyshev", m=-3, s=5, d=4)
+def _(m, s, d):
+    return [max(0, 100 - 100 * s * s / d / d), m - d, m + d, d / s, 100 * math.erf(d / s / math.sqrt(2))]
+
+
+@caso("intentos", p=20, n=14)
+@caso("intentos", p=7.5, n=3)
+def _(p, n):
+    # Se suma la probabilidad de cada intento, uno por uno.
+    p, falla, si, k = p / 100, 1, 0, 0
+    while k < n:
+        si, falla, k = si + falla * p, falla * (1 - p), k + 1
+    f, h = 1, 0
+    while f > .05 + 1e-12:
+        f, h = f * (1 - p), h + 1
+    return [100 * si, 1 / p, h]
+
+
+@caso("suma-azar", n=20, v=20, m=50, s=30)
+@caso("suma-azar", n=10, v=4, m=100, s=20)
+def _(n, v, m, s):
+    d = math.hypot(math.sqrt(n) * s, math.sqrt(v) * m)
+    return [d, n * m, 100 * (1 - (math.sqrt(n) * s / d) ** 2), math.sqrt(n) * s]
+
+
+@caso("normal-dos", z=2, r=0.6, m=60, s=8)
+@caso("normal-dos", z=-1.5, r=-0.3, m=10, s=4)
+def _(z, r, m, s):
+    a = math.acos(r)
+    c, d = m + math.cos(a) * z * s, math.sin(a) * s
+    return [c, d, c - 1.96 * d, c + 1.96 * d]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

@@ -2040,6 +2040,126 @@
     ]
   },
   {
+    "id": "diferencia-o-encuestador",
+    "caps": [
+      87
+    ],
+    "caso": "En la prueba piloto, a un encuestador le salen respuestas muy distintas. Hace falta saber [si es él o son las casas que le tocaron].",
+    "metodo": "Reparto cruzado de encuestadores",
+    "ficha": "reparto-encuestadores",
+    "porque": "Si las casas se sortean dentro de la misma zona, todos reciben gente parecida.",
+    "otros": [
+      {
+        "metodo": "Comparar el promedio de cada uno, con el reparto de siempre",
+        "dice": "Cada quien trabajó en su barrio, y el barrio también cambia el resultado."
+      },
+      {
+        "metodo": "Hacer más entrevistas con el mismo reparto",
+        "dice": "La duda sigue igual, con más datos."
+      }
+    ]
+  },
+  {
+    "id": "lista-de-manzana",
+    "caps": [
+      87
+    ],
+    "caso": "Se van a sortear casas a partir de una lista hecha caminando. Preocupa [cuántas casas se quedaron fuera de la lista].",
+    "metodo": "Cobertura del listado de viviendas",
+    "ficha": "listado-viviendas",
+    "porque": "Otra persona lista de nuevo algunas manzanas, y se cuenta cuántas coinciden.",
+    "otros": [
+      {
+        "metodo": "Preguntar a quien hizo la lista",
+        "dice": "No sabe qué se le pasó."
+      },
+      {
+        "metodo": "Entrevistar a más casas de la lista",
+        "dice": "Las que faltan en la lista siguen sin poder salir."
+      }
+    ]
+  },
+  {
+    "id": "presupuesto-de-mas-gente",
+    "caps": [
+      87
+    ],
+    "caso": "Hay dinero para 500 entrevistas más o para contratar [más encuestadores y repartir las mismas].",
+    "metodo": "Número de encuestadores",
+    "ficha": "cuantos-encuestadores",
+    "porque": "Se comparan los dos planes por las entrevistas a las que equivalen, con la huella de cada persona.",
+    "otros": [
+      {
+        "metodo": "Escoger siempre más entrevistas",
+        "dice": "Con un equipo fijo hay un error que no baja."
+      },
+      {
+        "metodo": "Preguntar al equipo qué prefiere",
+        "dice": "Dice qué es cómodo, y no qué da más precisión."
+      }
+    ]
+  },
+  {
+    "id": "precio-de-un-curso",
+    "caps": [
+      88
+    ],
+    "caso": "Un instituto cobró dos precios en semanas sorteadas. Quiere saber [qué precio le deja más, después de sus costos].",
+    "metodo": "Elasticidad del precio",
+    "ficha": "elasticidad-precio",
+    "porque": "Con las ventas a dos precios se calcula cuánto reacciona la gente, y con el costo, el precio que deja más.",
+    "otros": [
+      {
+        "metodo": "Escoger el precio con más matrículas",
+        "dice": "Más matrículas pueden dejar menos dinero."
+      },
+      {
+        "metodo": "Preguntar si el precio les parece caro",
+        "dice": "Casi todos dicen que sí, y no dice cuántos se irían."
+      }
+    ]
+  },
+  {
+    "id": "mejoras-de-una-clinica",
+    "caps": [
+      88
+    ],
+    "caso": "Una clínica tiene diez mejoras posibles. Quiere separar [las que alegran de las que solo evitan quejas].",
+    "metodo": "Modelo de Kano",
+    "ficha": "kano",
+    "porque": "Pregunta qué se sentiría si la mejora está y qué si no está.",
+    "otros": [
+      {
+        "metodo": "Preguntar cuánto importa cada una",
+        "dice": "Casi todo sale importante, y no separa los dos casos."
+      },
+      {
+        "metodo": "Contar las quejas",
+        "dice": "Dice qué falla hoy, y no qué alegraría."
+      }
+    ]
+  },
+  {
+    "id": "rival-de-una-marca",
+    "caps": [
+      88
+    ],
+    "caso": "Una marca chica comparte muchos clientes con la líder y algunos con otra marca chica. Quiere saber [cuál es su rival cercana].",
+    "metodo": "Clientes compartidos entre marcas",
+    "ficha": "clientes-compartidos",
+    "porque": "Compara lo compartido con lo que toca por el tamaño de cada marca.",
+    "otros": [
+      {
+        "metodo": "Tomar la que comparte más clientes",
+        "dice": "Siempre saldría la más grande."
+      },
+      {
+        "metodo": "Preguntar qué marca se parece más",
+        "dice": "Dice cómo las ven, y no si las compra la misma gente."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -3616,6 +3736,66 @@
       {
         "metodo": "Rastreo del gasto",
         "dice": "Sigue el dinero hasta que llega. No dice cuánto mejora a la familia."
+      }
+    ]
+  },
+  {
+    "id": "viviendas-por-manzana",
+    "caps": [
+      92
+    ],
+    "caso": "Acepta la entrevista [una de cada cinco viviendas], y se quiere saber cuántas asignar para conseguir al menos una por manzana.",
+    "metodo": "Distribución geométrica",
+    "ficha": "intentos",
+    "porque": "Se repite un intento con la misma probabilidad hasta que resulte. Con 14 viviendas se consigue en 95 de cada 100 manzanas.",
+    "otros": [
+      {
+        "metodo": "Dividir 1 entre la tasa de aceptación",
+        "dice": "Da 5, que es el promedio. Una de cada tres manzanas quedaría vacía."
+      },
+      {
+        "metodo": "Distribución de Poisson",
+        "dice": "Cuenta hechos en un tiempo o un espacio, sin un número de intentos."
+      }
+    ]
+  },
+  {
+    "id": "gasto-diario-posta",
+    "caps": [
+      92
+    ],
+    "caso": "Una posta quiere saber cuánto varía su gasto del día, y [no sabe cuántos pacientes llegarán ni cuánto costará cada uno].",
+    "metodo": "Varianza de una suma con cantidad al azar",
+    "ficha": "suma-azar",
+    "porque": "El total varía por los montos y por la cantidad de pacientes. Las dos partes se suman.",
+    "otros": [
+      {
+        "metodo": "Error estándar de un promedio",
+        "dice": "Supone que la cantidad de pacientes se conoce."
+      },
+      {
+        "metodo": "Desviación de los costos por el número promedio",
+        "dice": "Deja fuera los días con muchos o con pocos pacientes."
+      }
+    ]
+  },
+  {
+    "id": "ventas-concentradas",
+    "caps": [
+      92
+    ],
+    "caso": "En una encuesta a empresas, [tres de ellas suman la mitad de las ventas] y el promedio cambia mucho si falta una.",
+    "metodo": "Análisis de una cola larga",
+    "ficha": "cola-larga",
+    "porque": "Unos pocos casos llevan buena parte del total. El error estándar común no es confiable.",
+    "otros": [
+      {
+        "metodo": "Quitar los valores atípicos",
+        "dice": "Son empresas reales. Sin ellas el total queda por la mitad."
+      },
+      {
+        "metodo": "Intervalo de confianza de siempre",
+        "dice": "Con una cola así acierta mucho menos que 95 %."
       }
     ]
   },

@@ -106,6 +106,7 @@ $e^{7}$ es la mediana. Si se usa como promedio y se multiplica por el número de
 - **En lo más alto de los ingresos.** Los muy ricos superan lo que dice la lognormal.
 - **La fórmula de la media depende de que el logaritmo sea normal.** Para la media de una encuesta, calcula la media ponderada común.
 - **Un histograma con cola a la derecha no prueba** que sea lognormal. Hay otras formas parecidas: revisa el logaritmo con un [[ajuste-distribucion|gráfico de cuantiles]].
+- **Con unos pocos valores enormes** la cola puede ser más larga: [[cola-larga]].
 
 ## En R
 ```r

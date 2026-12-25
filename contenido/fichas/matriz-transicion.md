@@ -99,6 +99,7 @@ Muestra movimiento de más. En un estudio de Estados Unidos con padres e hijos, 
 - **Un cambio de grupo puede ser de un sol.** Quien estaba justo bajo la línea y pasó justo encima cuenta como quien salió con holgura.
 - **Con grupos iguales, si alguien sube, otro baja.** Que haya movimiento no quiere decir que haya progreso. Con una línea fija, como la de pobreza, todos pueden subir.
 - **Cinco años no son una generación.** Comparar a padres e hijos es otra pregunta.
+- **Para ver adónde lleva la tabla si se repite muchos años** está [[estado-estable]].
 
 ## En R
 ```r
