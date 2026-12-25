@@ -1860,6 +1860,66 @@
     ]
   },
   {
+    "id": "apellido-y-llamadas",
+    "caps": [
+      84
+    ],
+    "caso": "Una defensoría quiere saber si las empresas [llaman menos a quien tiene apellido quechua]. Ninguna lo va a admitir.",
+    "metodo": "Currículos ficticios",
+    "ficha": "postulaciones-ficticias",
+    "porque": "Los dos currículos son iguales y el apellido se sortea, así que la diferencia en llamadas viene de él.",
+    "otros": [
+      {
+        "metodo": "Encuesta a las empresas",
+        "dice": "Dirán lo que queda bien decir."
+      },
+      {
+        "metodo": "Comparar sueldos por apellido",
+        "dice": "Mezcla estudios, experiencia y zona con el apellido."
+      }
+    ]
+  },
+  {
+    "id": "impuesto-al-licor",
+    "caps": [
+      84
+    ],
+    "caso": "Un ministerio quiere saber [cuánto alcohol se toma en total] y qué grupos toman más. Tiene una encuesta y los datos de impuestos.",
+    "metodo": "Ventas para el total y encuesta para los grupos",
+    "ficha": "consumo-ventas",
+    "porque": "La encuesta suele ver menos de la mitad. Las ventas dan el total y no dicen quién lo toma.",
+    "otros": [
+      {
+        "metodo": "Solo la encuesta",
+        "dice": "El total saldría muy bajo."
+      },
+      {
+        "metodo": "Solo las ventas",
+        "dice": "No distinguen a jóvenes de mayores."
+      }
+    ]
+  },
+  {
+    "id": "tramites-y-pagos",
+    "caps": [
+      84
+    ],
+    "caso": "Dos ciudades quieren comparar sus sobornos. En una, [casi todos hacen trámites; en la otra, muy pocos].",
+    "metodo": "Porcentaje entre quienes trataron con un funcionario",
+    "ficha": "soborno",
+    "porque": "A quien no hizo trámites nadie pudo pedirle nada.",
+    "otros": [
+      {
+        "metodo": "Porcentaje entre todos",
+        "dice": "Donde se hacen pocos trámites parecería más limpio."
+      },
+      {
+        "metodo": "Preguntar cuánta corrupción cree que hay",
+        "dice": "Mide la opinión, que se mueve con las noticias."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38

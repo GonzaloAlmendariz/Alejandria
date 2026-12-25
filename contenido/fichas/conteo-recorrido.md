@@ -1,6 +1,6 @@
 ---
 en: distance sampling, line transect
-simbolos: [n, w, L]
+simbolos: [w, L]
 alias: [transecto, muestreo por distancia, conteo desde un recorrido, line transect, distance sampling, ancho efectivo, densidad por kilómetro cuadrado]
 preguntas: ["¿Cómo cuento perros callejeros o ambulantes sin recorrer todo?", "¿Qué hago con los que no alcancé a ver?"]
 respuesta: "Se recorre una línea y se anota a qué distancia está lo que se ve. Las distancias dicen qué ancho se cubrió y cuántos hay por kilómetro cuadrado."
