@@ -105,6 +105,7 @@ La primera. A esa segunda serie se le llama **control**. Con ella el diseño se 
 :::
 
 ## Cuándo no vale
+- **Para el seguimiento de cada mes** alcanza con algo más simple, el [[grafico-control|gráfico de control]].
 - **Con pocos meses previos** la tendencia no se distingue del azar. No hay un número fijo que baste: depende de cuánto varía la serie y de si tiene estaciones.
 - **Si la medida se anunció antes,** la gente pudo adelantarse y la tendencia previa ya está contaminada.
 - **Si se aplicó de a pocos,** no hay una fecha clara. Se puede dejar fuera el periodo de transición, siempre que se diga.

@@ -74,6 +74,7 @@ La primera. La cuenta está en [[ancova|ajuste por la medición inicial]]: depen
 :::
 
 ## Cuándo no vale
+- **Una línea de base no es todavía una meta.** Falta decir cuánto se puede mejorar: ve [[fijar-meta|fijación de una meta]].
 - **Una línea de base tardía ya no es de base.** Si la gente sabe que entrará al programa, puede cambiar antes: deja de buscar trabajo, por ejemplo, porque espera un curso.
 - **Medir también puede cambiar a la gente.** Preguntar por el lavado de manos hace que algunos se las laven más. Si se mide igual a los dos grupos, ese cambio se cancela en la resta.
 - **Con otra pregunta u otra época del año** al final, la diferencia mezcla el cambio real con el de la medición.
