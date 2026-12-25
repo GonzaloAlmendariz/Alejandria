@@ -282,6 +282,7 @@ $b=\sum u_iy_i/\sum u_i^2$, y para esa persona $u_i=0$ arriba y abajo. Mover su 
 - **La cuenta siempre vale. La interpretación no.** Que $b=1.64$ no dice que estudiar un año más haga gastar 1.64.
 - **Si la relación es curva,** la recta es la mejor aproximación para los $x$ que tienes. Con otra mezcla de $x$, sale otra pendiente.
 - **Fuera de los datos** no hay promedio que seguir. No uses la recta para $x=25$ si nadie pasa de 18.
+- **Antes de informarla,** mira la [[diagnostico|forma de los residuos]] y si un solo [[influencia|caso influyente]] la decide.
 
 ## En R
 ```r

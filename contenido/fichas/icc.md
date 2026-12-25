@@ -256,6 +256,7 @@ $\text{SC}_{\text{total}}$ usa los datos y su promedio general, sin mirar en qu�
 ## Cuándo no vale
 - **Con grupos de distinto tamaño** hay varias versiones y no coinciden del todo. Los programas suelen estimarla con un [[multinivel|modelo multinivel]].
 - **Con pocos grupos se estima con mucho error.** Con 10 manzanas puede salir 0.02 o 0.20 por casualidad.
+- **Con mediciones repetidas,** los vecinos son los meses: [[autocorrelacion|datos en el tiempo]].
 - **Cambia de un país a otro,** y de una variable a otra.
 
 :::anota

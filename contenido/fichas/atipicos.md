@@ -113,7 +113,7 @@ Es un valor real. Se conserva. Un modo de mostrar su efecto es dar la media con 
 ## Cuándo no vale
 - **Con datos muy asimétricos, las reglas marcan de más.** En ingresos pueden señalar el 5 % o el 10 % de casos correctos. Aplícalas al logaritmo.
 - **Varios extremos juntos se tapan entre sí** cuando la regla usa la media y la desviación. Es otra razón para usar la mediana.
-- **Un dato puede ser normal en cada columna y raro en el conjunto:** una persona de 14 años con tres hijos. Las reglas de una sola variable no lo ven. En una regresión se revisa cuánto cambia la recta al quitarlo.
+- **Un dato puede ser normal en cada columna y raro en el conjunto:** una persona de 14 años con tres hijos. Las reglas de una sola variable no lo ven. En una regresión se revisa [[influencia|cuánto cambia la recta al quitarlo]].
 - **Si se decide excluir después de ver el resultado,** la exclusión deja de ser neutral. La regla se escribe antes.
 
 ## En R

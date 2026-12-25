@@ -141,6 +141,7 @@ El margen es $1.96\sqrt{0.25/400}=0.049$ en las dos ciudades. La corrección por
 - **Si sorteas manzanas o escuelas,** multiplica por el [[deff|efecto de diseño]]. Suele estar entre 1.5 y 3, y a veces más.
 - **Si vas a dar resultados por grupo,** cada grupo necesita su propia muestra. Un margen de 5 puntos para el total puede ser de 12 en una región.
 - **Si buscas detectar el efecto de un programa,** la pregunta es otra: [[poder|la potencia]].
+- **Es el número de entrevistas terminadas.** Para tenerlas hay que sortear más casas: [[tamano-campo|viviendas a visitar]].
 
 ## En R
 ```r

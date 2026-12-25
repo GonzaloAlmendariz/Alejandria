@@ -83,6 +83,7 @@ A es un resultado preciso cercano a cero. B es un estudio demasiado chico.
 
 ## Cuándo no vale
 - **Si eliges $\Delta$ después de ver el resultado,** siempre encontrarás uno que se ajuste.
+- **Para demostrar que dos cosas son parecidas** hace falta una [[equivalencia|prueba de equivalencia]].
 - **No dice que la diferencia sea cero.** Dice que es menor que $\Delta$.
 - **Con muy poca gente no se llega nunca** a la segunda conclusión, aunque sea cierta.
 

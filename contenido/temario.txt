@@ -232,6 +232,14 @@ faltantes|29|B|Datos faltantes|no-responde|perdidos
 imputacion-multiple|29|C|Imputación múltiple|faltantes,promedio-grupo|varias-aulas
 clasificacion|29|B|Aciertos y errores al clasificar|condicional|mann-whitney,validacion-cruzada
 autocorrelacion|29|B|Datos en el tiempo|error-estandar,correlacion|icc
+puntajes|30|B|Puntajes de escala y percentiles|normal,varianzas|fiabilidad
+analisis-items|30|B|Análisis de preguntas de una prueba|fiabilidad|prueba-piloto
+respuesta-item|30|C|Teoría de respuesta al ítem|si-no,verosimilitud,condicional|analisis-items
+item-sesgado|30|B|Preguntas que perjudican a un grupo|respuesta-item|traduccion
+factorial|30|C|Análisis factorial|componentes,fiabilidad|validez
+k-medias|30|C|K medias y perfiles|entre-dentro,perpendicular|componentes
+arboles|30|B|Árbol de decisión|sobreajuste,validacion-cruzada|clasificacion
+correspondencias|30|B|Análisis de correspondencias|ji,componentes|cramer
 regresion-media|31|C|Regresión a la media|promedio-grupo,covarianza,recta,linea-base|
 series-interrumpidas|31|B|Series de tiempo interrumpidas|recta,contrafactual|did,rd
 triple-diferencia|31|B|Triple diferencia|paralelas|efectos-grupo
@@ -285,3 +293,11 @@ prueba-rapida|37|B|Pruebas rápidas|sorteo,poder|muchas,varias-versiones
 ensayo-emulado|37|B|Ensayo emulado con registros|sesgo-seleccion,emparejar|perdidos
 acumulacion|37|B|Acumulación en un corte|rd|contrafactual
 did-sintetico|37|C|Doble resta sintética|paralelas,sintetico|prohibidas
+seleccion-casos|36|B|Selección de casos|inclusion,independencia|
+saturacion|36|C|Saturación|seleccion-casos,independencia,esperanza|
+entrevista-profunda|36|B|Entrevista en profundidad|respuesta-pasos|cognitiva
+grupos-focales|36|B|Grupos focales|entrevista-profunda|
+observacion|36|B|Observación de campo|fiabilidad|kappa
+codificacion-temas|36|B|Análisis temático|entrevista-profunda|kappa
+metodos-mixtos|36|B|Métodos mixtos|residuos,seleccion-casos|
+calidad-cualitativa|36|B|Calidad de un estudio cualitativo|codificacion-temas,contar-muestras|

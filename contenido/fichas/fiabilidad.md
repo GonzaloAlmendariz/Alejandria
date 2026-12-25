@@ -230,9 +230,10 @@ La pendiente se acerca a cero. Si el ruido está solo en $Y$, el numerador y el 
 :::
 
 ## Cuándo no vale
-- **Alfa alto no prueba que la escala mida una sola cosa.** Con muchas preguntas sube, aunque midan dos temas.
+- **Alfa alto no prueba que la escala mida una sola cosa.** Con muchas preguntas sube, aunque midan dos temas. Para eso está el [[factorial|análisis factorial]].
 - **Alfa alto no dice qué mide.** Eso es [[validez|validez]].
 - **Si el ruido se repite entre preguntas,** por ejemplo por contestar siempre "de acuerdo", alfa sale más alto de lo debido.
+- **Si quien pone el dato es una persona que clasifica respuestas,** se mide el [[kappa|acuerdo entre codificadores]].
 
 ## En R
 ```r

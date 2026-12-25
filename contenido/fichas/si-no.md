@@ -218,6 +218,7 @@ En $p_0=\tfrac12$, con $\beta/4$. De ahí una regla rápida: divide el coeficien
 ## Cuándo no vale
 - **Si una variable separa perfectamente** los sí de los no, el coeficiente crece sin límite. El programa no siempre avisa.
 - **Con muy pocos sí,** los coeficientes salen exagerados.
+- **Con tres opciones o más,** va la [[multinomial|regresión con varias categorías]].
 - **Independencia entre respuestas.** Con conglomerados hay que agrupar, igual que en una recta.
 
 ## En R
