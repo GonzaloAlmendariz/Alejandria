@@ -109,7 +109,7 @@ it("el filtro del Índice deja la ficha buscada, con pocas fichas de más", () =
 it("cada símbolo sale una vez, con sus significados", () => {
   const l = simbolos(fichas) as Simbolo[], de = (q: string) => filtraSimbolos(l, q);
   expect(new Set(l.map((x) => x.k)).size).toBe(l.length);
-  for (const q of ["λ", "lambda"]) expect(de(q)[0].usos.map((u) => u.ficha).sort()).toEqual(["calibracion", "combinar", "lagrange", "propios"]);
+  for (const q of ["λ", "lambda"]) expect(de(q)[0].usos.map((u) => u.ficha).sort()).toEqual(["calibracion", "combinar", "lagrange", "poisson", "propios"]);
   expect(de("s²").length).toBeGreaterThan(0); expect(de("multiplicador")[0].usos.some((u) => /multiplicador/i.test(u.llano))).toBe(true); expect(l.some((x) => ["DAG", "RCT"].includes(x.k))).toBe(false);
 });
 it("una página de Lohr cae en su sección", () => {

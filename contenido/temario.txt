@@ -172,3 +172,12 @@ tabla-cruzada|25|B|Tabla cruzada|tipos-variable|condicional
 correlacion|25|C|Correlación|covarianza,recta|
 rangos|25|B|Correlación por rangos|correlacion|tipos-variable
 grafico|25|B|Elección del gráfico|tipos-variable|cuantiles,tabla-cruzada
+binomial|26|C|Distribución binomial|varianzas,independencia,contar-muestras|
+hipergeometrica|26|B|Distribución hipergeométrica|binomial|fpc
+poisson|26|C|Distribución de Poisson|binomial|
+binomial-negativa|26|B|Distribución binomial negativa|poisson|entre-dentro
+normal|26|C|Distribución normal|varianzas|densidad
+lognormal|26|B|Distribución lognormal|normal|log,centro
+exponencial|26|B|Distribución exponencial|poisson|
+ji-t-f|26|B|Chi cuadrado, t y F|normal|t-no-z,ji
+ajuste-distribucion|26|B|Comparación con una distribución|normal,cuantiles|ji

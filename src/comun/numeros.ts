@@ -76,3 +76,5 @@ export const tFuera = (q: number, v: number) => {
   return 1 - area(0, a) / area(0, Math.PI / 2);
 };
 export const tCuantil = (p: number, v: number) => { let a = 0, b = 700; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (tFuera(m, v) > 2 * (1 - p)) a = m; else b = m; } return (a + b) / 2; };
+/** Logaritmo de la función gamma, con la aproximación de Lanczos. El factorial de n es gamma de n + 1. */
+export const lnGamma = (x: number): number => { const g = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5], t = x + 5.5; return (x + 0.5) * Math.log(t) - t + Math.log((2.5066282746310005 * (1.000000000190015 + g.reduce((s, c, i) => s + c / (x + 1 + i), 0))) / x); };

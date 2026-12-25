@@ -6,6 +6,7 @@ lo que muestra la app. El primero de cada lista es el resultado principal. Una c
 import json
 import math
 import re
+from fractions import Fraction
 from functools import lru_cache
 from statistics import NormalDist, mean, variance
 
@@ -505,6 +506,29 @@ def _(r, n):
     m = Z / math.sqrt(n - 3)
     a, b = (raiz(lambda x, q=q: z(x) - q, -0.999, 0.999) for q in (z(r) - m, z(r) + m))
     return [a, b, r * r]
+
+
+@caso("binomial", n=10, p=30, k=1)
+@caso("binomial", n=50, p=30, k=5)
+@caso("binomial", n=400, p=2.5, k=16)
+def _(n, p, k):
+    q = Fraction(str(p)) / 100
+    uno = [math.comb(int(n), j) * q**j * (1 - q) ** (int(n) - j) for j in range(int(n) + 1)]
+    return [float(x) for x in (uno[int(k)], sum(uno[: int(k) + 1]), sum(uno[int(k):]), n * q, math.sqrt(n * q * (1 - q)))]
+
+
+@caso("poisson", k=12, T=4000, u=1000)
+@caso("poisson", k=0, T=300, u=100)
+@caso("poisson", k=350, T=120000, u=10000)
+def _(k, T, u):
+    # Área de la gamma por Simpson: P(Poisson(l) >= k) es la acumulada de una gamma de forma k en l.
+    def gamma(l, forma):
+        n = 4000
+        f = lambda x: math.exp((forma - 1) * math.log(x) - x - math.lgamma(forma)) if x else float(forma == 1)
+        return l / n / 3 * sum(f(l * i / n) * (1 if i in (0, n) else 4 if i % 2 else 2) for i in range(n + 1))
+    a = raiz(lambda l: gamma(l, k) - 0.025, 1e-6, k) if k else 0
+    b = raiz(lambda l: gamma(l, k + 1) - 0.975, k + 0.1, k + 10 * math.sqrt(k + 1) + 10)
+    return [k / T * u, a / T * u, b / T * u, a, b]
 
 
 print(json.dumps(CASOS))
