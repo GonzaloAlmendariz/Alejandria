@@ -363,24 +363,6 @@ agua-saneamiento|50|B|Agua y saneamiento|persona-hogar|
 violencia-encuesta|50|B|Encuestas sobre violencia|persona-hogar,sensible|
 bienestar|50|B|Satisfacción con la vida|orden-preguntas,escalas|
 autoidentificacion|50|B|Autoidentificación étnica|redaccion|validez
-coordenadas|42|B|Coordenadas y distancias||anonimizar
-mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
-zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
-falacia-ecologica|42|B|Falacia ecológica|correlacion,zonas-trazadas|multinivel
-vecinos|42|B|Vecinos en un mapa|sumatorias|conglomerados
-moran|42|C|Autocorrelación espacial|vecinos,recta,valor-p|autocorrelacion
-zonas-calientes|42|B|Zonas calientes|moran,muchas|distritos-chicos
-interpolar|42|B|Estimación entre puntos medidos|coordenadas|vecinos
-regresion-espacial|42|B|Regresión con datos de zonas|moran,agrupados|omitida
-acceso-servicios|42|B|Distancia a un servicio|coordenadas|
-puntaje-propuesta|46|C|Puntaje de una propuesta|terminos-referencia,razon|costo-encargo
-costo-encargo|46|B|Costo de un encargo|presupuesto|puntaje-propuesta
-ruta-critica|46|B|Ruta crítica|presupuesto|terminos-referencia
-criterios-multiples|46|C|Elección con varios criterios|matriz-evaluacion|costo-efectividad,puntajes
-usuarios-estudio|46|B|Usuarios del estudio|terminos-referencia|matriz-evaluacion
-control-calidad|46|B|Control de calidad del análisis|independencia,revisar-evaluacion|supervision
-resumen-ejecutivo|46|B|Resumen ejecutivo|hallazgos,presentar-efecto|
-presion-resultados|46|B|Presión sobre los resultados|hallazgos,plan-analisis|etica-evaluacion
 separar-modo|51|C|Mezcla de modos|modo,contrafactual,sorteo|
 incentivos|51|B|Incentivos por contestar|tasas|presupuesto
 encuesta-mensajes|51|B|Encuestas por WhatsApp|encuesta-telefonica,tasas|encuesta-internet
@@ -404,3 +386,21 @@ grupos-encuesta|53|B|Diferencia entre dos grupos de una encuesta|subgrupos,covar
 cuestionario-dividido|53|B|Cuestionario por bloques|sorteado,faltantes|imputacion-multiple
 muestras-coordinadas|53|B|Números al azar permanentes|marco,sistematico|rondas
 diseno-modelo|53|B|Inferencia por diseño y por modelo|esperanza,recta|calibracion
+coordenadas|42|B|Coordenadas y distancias||anonimizar
+mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
+zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
+falacia-ecologica|42|B|Falacia ecológica|correlacion,zonas-trazadas|multinivel
+vecinos|42|B|Vecinos en un mapa|sumatorias|conglomerados
+moran|42|C|Autocorrelación espacial|vecinos,recta,valor-p|autocorrelacion
+zonas-calientes|42|B|Zonas calientes|moran,muchas|distritos-chicos
+interpolar|42|B|Estimación entre puntos medidos|coordenadas|vecinos
+regresion-espacial|42|B|Regresión con datos de zonas|moran,agrupados|omitida
+acceso-servicios|42|B|Distancia a un servicio|coordenadas|
+puntaje-propuesta|46|C|Puntaje de una propuesta|terminos-referencia,razon|costo-encargo
+costo-encargo|46|B|Costo de un encargo|presupuesto|puntaje-propuesta
+ruta-critica|46|B|Ruta crítica|presupuesto|terminos-referencia
+criterios-multiples|46|C|Elección con varios criterios|matriz-evaluacion|costo-efectividad,puntajes
+usuarios-estudio|46|B|Usuarios del estudio|terminos-referencia|matriz-evaluacion
+control-calidad|46|B|Control de calidad del análisis|independencia,revisar-evaluacion|supervision
+resumen-ejecutivo|46|B|Resumen ejecutivo|hallazgos,presentar-efecto|
+presion-resultados|46|B|Presión sobre los resultados|hallazgos,plan-analisis|etica-evaluacion
