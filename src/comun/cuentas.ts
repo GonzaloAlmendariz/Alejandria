@@ -485,6 +485,20 @@ export const CUENTAS: Record<string, Cuenta> = {
     const w = d.map((v) => (Math.min(...d) / v) ** p), T = w.reduce((s, v) => s + v, 0), k = w.indexOf(Math.max(...w));
     return { valor: num(w.reduce((s, v, i) => s + v * y[i], 0) / T), dice: `El punto más cercano pesa ${num((100 * w[k]) / T)} %. El promedio simple sería ${num(y.reduce((s, v) => s + v, 0) / y.length)}.` };
   } },
+  duplicados: { campos: [["n", "Personas en la base", "2000"], ["D", "Combinaciones posibles", "43800"]], hace: ({ n, D }) => {
+    if (!(n >= 2) || !Number.isInteger(n)) return "Escribe un número entero de personas, de 2 en adelante.";
+    if (!(D >= 1)) return "Debe haber al menos una combinación posible.";
+    const v = (n * (n - 1)) / 2 / D;
+    return { valor: num(v), dice: `Parejas que coinciden por azar, sin que nadie esté repetido. La probabilidad de que haya al menos una es de cerca de ${num(-100 * Math.expm1(-v))} %.` };
+  } },
+  "enlazar-registros": { campos: [["V", "Parejas verdaderas", "100"], ["N", "Parejas posibles", "100000"], ["m", "Coincide si es la misma persona", "0.95 0.96 0.99 0.90"], ["u", "Coincide si son distintas", "0.01 0.02 0.50 0.05"], ["c", "Coincide en esta pareja: 1 sí, 0 no", "1 1 1 0"]], listas: ["m", "u", "c"], hace: ({ V, N }, { m, u, c }) => {
+    if (!(V > 0 && N > V)) return "Las parejas verdaderas son más de cero y menos que las posibles.";
+    if (!m.length || m.length !== u.length || m.length !== c.length) return "Escribe los tres números de cada dato que se compara.";
+    if ([...m, ...u].some((v) => !(v > 0 && v < 1))) return "Las probabilidades van entre 0 y 1, sin llegar a los extremos.";
+    if (c.some((v) => v !== 0 && v !== 1)) return "Escribe 1 si coincide y 0 si no.";
+    const o = c.reduce((s, v, i) => s * (v ? m[i] / u[i] : (1 - m[i]) / (1 - u[i])), V / (N - V));
+    return { valor: `${num((100 * o) / (1 + o))} %`, dice: `Es la probabilidad de que sean la misma persona. La ventaja es de ${num(o)} a 1.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */

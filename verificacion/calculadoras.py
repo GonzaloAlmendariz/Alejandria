@@ -727,6 +727,24 @@ def _(y, d, p):
     return [sum(a * b for a, b in zip(w, y)) / sum(w), 100 * max(w) / sum(w), sum(y) / len(y)]
 
 
+@caso("duplicados", n=2000, D=43800)
+@caso("duplicados", n=23, D=365)
+def _(n, D):
+    # Cada persona nueva puede coincidir con las que ya estaban.
+    v = sum(i / D for i in range(n))
+    return [v, 100 * (1 - math.exp(-v))]
+
+
+@caso("enlazar-registros", V=100, N=100000, m="0.95 0.96 0.99 0.90", u="0.01 0.02 0.50 0.05", c="1 1 1 0")
+@caso("enlazar-registros", V=4, N=16, m="0.9", u="0.1", c="1")
+def _(V, N, m, u, c):
+    # Bayes con probabilidades en vez de ventajas.
+    a, b = V / N, 1 - V / N
+    for x, y, z in zip(m, u, c):
+        a, b = a * (x if z else 1 - x), b * (y if z else 1 - y)
+    return [100 * a / (a + b), a / b]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

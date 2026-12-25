@@ -365,3 +365,14 @@ zonas-calientes|42|B|Zonas calientes|moran,muchas|distritos-chicos
 interpolar|42|B|Estimación entre puntos medidos|coordenadas|vecinos
 regresion-espacial|42|B|Regresión con datos de zonas|moran,agrupados|omitida
 acceso-servicios|42|B|Distancia a un servicio|coordenadas|
+clave-base|43|B|Clave de una base||marco
+formato-largo|43|B|Formato ancho y formato largo|clave-base,centro|entre-dentro
+unir-bases|43|C|Unión de dos bases|clave-base,sumatorias|formato-largo
+duplicados|43|B|Casos duplicados|clave-base|contar-muestras
+enlazar-registros|43|C|Enlace de registros sin clave|condicional,independencia,esperanza,duplicados|captura
+fechas-textos|43|B|Fechas y textos mal leídos|clave-base|
+codigos-especiales|43|B|Códigos de no respuesta|centro|faltantes
+reglas-base|43|B|Reglas de consistencia|codigos-especiales|atipicos
+digitacion|43|B|Errores de digitación|independencia|reglas-base
+diccionario-base|43|B|Diccionario de una base|codigos-especiales|evaluar-base
+analisis-reproducible|43|B|Análisis reproducible|reglas-base|plan-analisis
