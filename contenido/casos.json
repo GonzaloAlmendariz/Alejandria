@@ -5400,6 +5400,166 @@
     ]
   },
   {
+    "id": "compras-44",
+    "caps": [
+      305
+    ],
+    "caso": "Una entidad hizo 300 compras en el año. Quiere saber si [se ajustan los montos para no convocar un concurso], que es obligatorio desde 44 mil soles.",
+    "metodo": "Compras justo debajo del límite",
+    "ficha": "bajo-umbral",
+    "porque": "Compara las compras que hay antes del límite con las que se esperarían ahí.",
+    "otros": [
+      {
+        "metodo": "Compras divididas en partes",
+        "dice": "Suma compras del mismo objeto. No mira el monto de cada una."
+      },
+      {
+        "metodo": "Procesos con un solo postor",
+        "dice": "Se aplica a los concursos, que son justo los que se evitaron."
+      }
+    ]
+  },
+  {
+    "id": "cinco-ofertas",
+    "caps": [
+      305
+    ],
+    "caso": "En los concursos de veredas siempre se presentan las mismas cinco empresas, se turnan para ganar y [sus precios casi no se separan].",
+    "metodo": "Señales de ofertas coordinadas",
+    "ficha": "ofertas-parejas",
+    "porque": "Mide cuánto se separan las ofertas de su promedio y lo compara con obras parecidas.",
+    "otros": [
+      {
+        "metodo": "Procesos con un solo postor",
+        "dice": "Aquí hay cinco ofertas, así que ese indicador sale bien."
+      },
+      {
+        "metodo": "Ahorro en una compra",
+        "dice": "Dice cuánto bajó el precio frente a lo previsto, no si hubo acuerdo."
+      }
+    ]
+  },
+  {
+    "id": "concursos-en-rojo",
+    "caps": [
+      305
+    ],
+    "caso": "Una consultora [gana muchos concursos y pierde dinero en casi todos], porque el campo dura más de lo que calculó.",
+    "metodo": "Maldición del ganador",
+    "ficha": "ganador-optimista",
+    "porque": "Entre varias que calculan lo mismo, gana la que calculó menos. Hay que sumar esa corrección al presupuesto.",
+    "otros": [
+      {
+        "metodo": "Número de postores y precio",
+        "dice": "Explica cuánto baja el precio con más empresas, no por qué la ganadora se queda corta."
+      },
+      {
+        "metodo": "Adicionales de un contrato",
+        "dice": "Mide cuánto creció el contrato, si el cliente acepta pagar más."
+      }
+    ]
+  },
+  {
+    "id": "hospital-guantes",
+    "caps": [
+      305
+    ],
+    "caso": "Un hospital quiere saber [cuánto dinero ahorraría si comprara como los que compran bien], con los mismos productos.",
+    "metodo": "Pago de más por el mismo producto",
+    "ficha": "gasto-evitable",
+    "porque": "Multiplica cada cantidad por la diferencia con el precio de referencia y muestra en qué producto está el dinero.",
+    "otros": [
+      {
+        "metodo": "Ahorro en una compra",
+        "dice": "Compara con lo que el propio hospital pensaba pagar."
+      },
+      {
+        "metodo": "Avance del presupuesto",
+        "dice": "Dice cuánto gastó, no si pagó caro."
+      }
+    ]
+  },
+  {
+    "id": "puesto-vacio",
+    "caps": [
+      306
+    ],
+    "caso": "En una provincia pocos niños completan sus vacunas. El puesto [abre y vienen pocos], y cada niño sale caro.",
+    "metodo": "Incentivos para vacunar",
+    "ficha": "politica-vacuna",
+    "porque": "Muestra que un regalo chico puede llenar el puesto y repartir el gasto fijo entre más niños.",
+    "otros": [
+      {
+        "metodo": "Charlas de prevención",
+        "dice": "Sirve cuando falta un dato. Aquí los padres saben y lo dejan para después."
+      },
+      {
+        "metodo": "Bonos a docentes",
+        "dice": "Paga a quien da el servicio, no a quien lo usa."
+      }
+    ]
+  },
+  {
+    "id": "esquina-choques",
+    "caps": [
+      306
+    ],
+    "caso": "La municipalidad puso cámaras en [las diez esquinas con más choques del año pasado] y anuncia que bajaron a la mitad.",
+    "metodo": "Cámaras de velocidad",
+    "ficha": "politica-radar",
+    "porque": "Divide entre el cambio en esquinas igual de peligrosas sin cámara, porque un año muy malo mejora solo.",
+    "otros": [
+      {
+        "metodo": "Impuesto al tabaco",
+        "dice": "Mide cómo responde una compra al precio."
+      },
+      {
+        "metodo": "Tutorías escolares",
+        "dice": "Junta experimentos con sorteo. Aquí las esquinas se eligieron por ser las peores."
+      }
+    ]
+  },
+  {
+    "id": "fondo-emprende",
+    "caps": [
+      306
+    ],
+    "caso": "Un ministerio dio capital a 200 negocios y quiere saber [cuánto costó cada puesto que no habría existido].",
+    "metodo": "Concursos de planes de negocio",
+    "ficha": "politica-concurso",
+    "porque": "Resta los puestos de los postulantes parecidos que no ganaron.",
+    "otros": [
+      {
+        "metodo": "Dinero por celular",
+        "dice": "Trata de enviar y recibir dinero, no de recibir capital."
+      },
+      {
+        "metodo": "Permisos para migrantes",
+        "dice": "Compara a los dos lados de una fecha."
+      }
+    ]
+  },
+  {
+    "id": "bono-colegio",
+    "caps": [
+      306
+    ],
+    "caso": "Se propone un bono para [todos los docentes de los colegios con mejores notas]. Se quiere saber si alguien tendría motivo para esforzarse más.",
+    "metodo": "Bonos a docentes",
+    "ficha": "politica-bono-docente",
+    "porque": "Calcula cuánto sube la probabilidad de ganar cuando un docente se esfuerza.",
+    "otros": [
+      {
+        "metodo": "Tutorías escolares",
+        "dice": "Trabaja con los alumnos, no con el sueldo del docente."
+      },
+      {
+        "metodo": "Mujeres en cargos de autoridad",
+        "dice": "Mide cómo cambia lo que se espera de las niñas."
+      }
+    ]
+  },
+  {
     "id": "espera-que-sube",
     "caps": [
       203
