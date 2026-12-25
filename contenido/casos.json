@@ -2520,6 +2520,66 @@
     ]
   },
   {
+    "id": "pagina-licencias",
+    "caps": [
+      105
+    ],
+    "caso": "Una municipalidad estrena en un mes su página de licencias. [Quiere saber qué confunde a la gente, a tiempo de arreglarlo.]",
+    "metodo": "Rondas de cinco personas usando la página",
+    "ficha": "usuarios-prueba",
+    "porque": "Se ve dónde tropiezan, se arregla y se prueba otra vez.",
+    "otros": [
+      {
+        "metodo": "Encuesta a 400 vecinos",
+        "dice": "Dice cuántos están contentos, y no qué botón no se ve."
+      },
+      {
+        "metodo": "Contar cuántos abandonan",
+        "dice": "Sirve cuando la página ya está en uso."
+      }
+    ]
+  },
+  {
+    "id": "menu-tramites",
+    "caps": [
+      105
+    ],
+    "caso": "Hay 80 trámites y dos propuestas de menú. [Todavía no hay diseño ni página.]",
+    "metodo": "Prueba de árbol",
+    "ficha": "prueba-arbol",
+    "porque": "Solo hacen falta las palabras del menú, y se cuenta quién llega.",
+    "otros": [
+      {
+        "metodo": "Escala de usabilidad",
+        "dice": "Pide opinar sobre algo que ya se usó."
+      },
+      {
+        "metodo": "Reunión con las gerencias",
+        "dice": "Conocen los trámites por dentro y no buscan como un vecino."
+      }
+    ]
+  },
+  {
+    "id": "satisfaccion-web",
+    "caps": [
+      105
+    ],
+    "caso": "La encuesta que sale al terminar un trámite da 88 % de satisfechos. [Cuatro de cada diez no terminan.]",
+    "metodo": "Preguntar también a quien se va y juntar los dos grupos",
+    "ficha": "encuesta-emergente",
+    "porque": "Los que abandonan no ven la encuesta del final.",
+    "otros": [
+      {
+        "metodo": "Esperar a tener más respuestas",
+        "dice": "Llegarán más de los mismos: los que terminaron."
+      },
+      {
+        "metodo": "Cambiar el promedio por las dos respuestas más altas",
+        "dice": "Sigue hablando solo de los que terminaron."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
