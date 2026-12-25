@@ -948,6 +948,57 @@ def _(n, N):
     return [100 * (1 - t / N**n), pares, pares / N]
 
 
+@caso("varianza-desigual", a=20, s=2, b=30, t=4)
+@caso("varianza-desigual", a=-1.5, s=0.5, b=2, t=0.7)
+def _(a, s, b, t):
+    # El peso que hace mínima la varianza, buscado por tramos cada vez más finos.
+    v = lambda w: w * w * s * s + (1 - w) ** 2 * t * t  # noqa: E731
+    lo, hi = 0.0, 1.0
+    for _ in range(200):
+        m1, m2 = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+        lo, hi = (lo, m2) if v(m1) < v(m2) else (m1, hi)
+    return [lo * a + (1 - lo) * b, 100 * lo, 100 * (1 - lo), math.sqrt(v(lo))]
+
+
+@caso("error-en-x", b=3, e=1, r=0.6)
+@caso("error-en-x", b=-2, e=0.8, r=0.75)
+def _(b, e, r):
+    # Varianza verdadera 1: la base tiene 1/r y la misma covarianza.
+    cov = b / r
+    return [cov, cov * e / b, b / e]
+
+
+@caso("correlacion-parcial", a=0.72, b=0.8, c=0.6)
+@caso("correlacion-parcial", a=0.1, b=-0.5, c=0.5)
+def _(a, b, c):
+    # Con la inversa de la matriz de correlaciones.
+    ii, jj, ij = 1 - c * c, 1 - b * b, -(a - b * c)
+    return [-ij / math.sqrt(ii * jj), b * c]
+
+
+@caso("heckman", y=2399, p=50, k=500)
+@caso("heckman", y=12, p=30, k=-2)
+def _(y, p, k):
+    # Promedio del tramo de arriba de la campana, por rectángulos.
+    from statistics import NormalDist
+    z, n = NormalDist(), 20000
+    corte = z.inv_cdf(1 - p / 100)
+    paso = (10 - corte) / n
+    xs = [corte + (i + .5) * paso for i in range(n)]
+    la = sum(x * z.pdf(x) for x in xs) * paso / (p / 100)
+    return [y - k * la, la, k * la]
+
+
+@caso("riesgos-competidores", h=10, k=30, t=5)
+@caso("riesgos-competidores", h=2, k=0, t=12)
+def _(h, k, t):
+    vivos, uno, otro, solo = 1, 0, 0, 1
+    for _ in range(int(t)):
+        uno, otro, vivos = uno + vivos * h / 100, otro + vivos * k / 100, vivos * (1 - (h + k) / 100)
+        solo *= 1 - h / 100
+    return [100 * uno, 100 * otro, 100 * (1 - solo)]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

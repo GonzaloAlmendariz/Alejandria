@@ -222,6 +222,7 @@ La chica: $60+0.357\cdot25=68.9$. La grande: $60+0.735\cdot13=69.6$. Sí, el ord
 - **Con pocos grupos,** menos de unos diez, $\tau^2$ se estima muy mal.
 - **Con modelos de varios niveles más complejos** no hay fórmula exacta. Se estiman con [[cadenas|cadenas de Markov]], y hay que revisar que se hayan mezclado.
 - **Con varias mediciones de la misma persona,** el mismo modelo describe su avance: [[trayectorias]].
+- **Para el porcentaje de la población** con respuestas de sí o no, el número es otro: [[efecto-poblacion]].
 
 ## En R
 ```r

@@ -2938,5 +2938,65 @@
         "dice": "No se comparan valores p."
       }
     ]
+  },
+  {
+    "id": "prueba-facil",
+    "caps": [
+      69
+    ],
+    "caso": "En la prueba final, [el 40 % obtuvo el puntaje máximo], y la diferencia entre los grupos salió pequeña.",
+    "metodo": "Resultados con un máximo",
+    "ficha": "valor-tope",
+    "porque": "La prueba no distingue entre quienes llegaron al máximo. La mejora de los mejores no se ve.",
+    "otros": [
+      {
+        "metodo": "Resultados con muchos ceros",
+        "dice": "Ahí el cero es verdadero. Aquí el máximo tapa un valor mayor."
+      },
+      {
+        "metodo": "Variable explicativa mal medida",
+        "dice": "El problema está en el resultado, y no es error al azar."
+      }
+    ]
+  },
+  {
+    "id": "sueldo-visto",
+    "caps": [
+      69
+    ],
+    "caso": "Se compara el sueldo de dos grupos, y [solo se conoce el de quienes trabajan], que en uno son muchos menos.",
+    "metodo": "Corrección de Heckman",
+    "ficha": "heckman",
+    "porque": "Quienes trabajan aceptaron una oferta. Donde trabajan pocos, son los de mejores ofertas.",
+    "otros": [
+      {
+        "metodo": "Regresión con todos los controles",
+        "dice": "Los controles no recogen lo que no se ve, como la oferta rechazada."
+      },
+      {
+        "metodo": "Resultados con un máximo",
+        "dice": "No hay un valor recortado. Falta el valor completo."
+      }
+    ]
+  },
+  {
+    "id": "baja-cliente",
+    "caps": [
+      69
+    ],
+    "caso": "Se estima qué porcentaje de clientes reclamará en tres años, y [muchos cierran su cuenta antes].",
+    "metodo": "Eventos que se excluyen",
+    "ficha": "riesgos-competidores",
+    "porque": "Quien cerró su cuenta ya no puede reclamar. No es alguien a quien se perdió de vista.",
+    "otros": [
+      {
+        "metodo": "Supervivencia con un solo evento",
+        "dice": "Trataría al que cerró como si pudiera reclamar después, y daría un porcentaje mayor."
+      },
+      {
+        "metodo": "Muestra cortada por el resultado",
+        "dice": "Nadie se eligió por haber reclamado."
+      }
+    ]
   }
 ]

@@ -562,6 +562,19 @@ paradoja-lord|68|B|Paradoja de Lord|did,ancova|cambio-inicial
 dos-tendencias|68|B|Correlación entre series que crecen|correlacion|autocorrelacion
 coincidencias|68|C|Coincidencias|condicional,independencia|muchas
 significativo-no|68|B|Efecto significativo en un solo grupo|valor-p,var-combinacion|heterogeneidad
+varianza-desigual|69|C|Puntos con distinta precisión|recta,varianzas|robusto,varianza-inversa
+error-en-x|69|C|Variable explicativa mal medida|recta,covarianza|fiabilidad
+control-mal-medido|69|B|Control mal medido|coeficiente,omitida|error-en-x
+correlacion-parcial|69|C|Correlación parcial|correlacion,recta|residuos
+recta-si-no|69|B|Recta para un resultado de sí o no|recta|si-no,robusto
+regresion-proporcion|69|B|Regresión de una proporción|si-no|recta-si-no
+valor-tope|69|B|Resultados con un máximo|recta,normal|muchos-ceros
+cortar-resultado|69|B|Muestra cortada por el resultado|recta|solo-quedan
+heckman|69|C|Corrección de Heckman|normal,recta|cotas-lee
+curva-suave|69|B|Curvas suaves|curvas|sobreajuste
+efecto-poblacion|69|B|Efecto en la persona y en la población|si-no|multinivel
+riesgos-competidores|69|C|Eventos que se excluyen|condicional,supervivencia|cox
+seleccion-por-pasos|69|B|Selección automática de variables|valor-p,coeficiente|muchas,contraccion
 probabilidad-al-reves|68|B|Probabilidad al revés|condicional|clasificacion
 prueba-red|67|B|Prueba con una red|permutacion,parecido-red|agrupados
 modelo-envejece|66|B|Vigilancia de un modelo|calibrar-modelo|grafico-control

@@ -99,6 +99,7 @@ Para el cliente se puede decir "a los 30, 1880 soles; a los 50, 2200". Los cálc
 - **Si la curva se eligió mirando los datos,** los valores p salen demasiado chicos.
 - **Un corte real sí se usa.** La edad de jubilación o el puntaje de un programa cambian algo de verdad en un punto: [[rd]].
 - **Un control mal formado** deja pasar parte de la confusión. Si la edad importa como control, conviene un spline.
+- **Si no se quiere elegir la forma,** hay curvas que la sacan de los datos: [[curva-suave]].
 
 ## En R
 ```r

@@ -232,6 +232,7 @@ Solo en un caso: cuando las dos probabilidades suman 1, como 0.3 y 0.7. En gener
 - **No corrige el coeficiente.** Si falta una variable, el sesgo sigue.
 - **Con pocos casos en un grupo** también se queda corto. Usa HC2 o HC3 y la t con los grados de libertad que da el programa.
 - **Donde no hay acuerdo.** Algunos autores leen una gran diferencia entre los dos errores como señal de un modelo mal planteado. Otros responden que en mínimos cuadrados nadie supuso dispersión pareja y que esa diferencia es normal. En los dos casos conviene dibujar los residuos.
+- **Si se sabe cuán preciso es cada punto,** se puede ganar precisión con pesos: [[varianza-desigual]].
 
 ## En R
 ```r
