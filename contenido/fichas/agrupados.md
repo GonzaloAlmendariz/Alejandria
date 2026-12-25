@@ -244,6 +244,7 @@ Por la ficha de la recta, bastan los promedios de cada valor de $x$, con peso ig
 - **Poner efectos fijos por aula no reemplaza agrupar,** si lo que comparan los compañeros no es solo un nivel común.
 - **Grupos de tamaños muy distintos** se comportan como si fueran menos.
 - **Si los grupos vecinos también se parecen,** agrupar por distrito no basta. Mira [[regresion-espacial|la regresión con datos de zonas]].
+- **Un solo lugar con programa.** El error sale demasiado chico, aunque haya cien de comparación: ve [[pocos-tratados|pocos lugares con programa]].
 
 ## En R
 ```r

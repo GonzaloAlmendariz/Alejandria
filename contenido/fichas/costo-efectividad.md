@@ -110,6 +110,7 @@ La primera. Se informan los dos: lo que gastó el proyecto y lo que costaría a 
 - **Si el efecto no se distingue de cero,** el costo por resultado puede ser cualquier número y no se interpreta. Se dice que no hay evidencia de efecto.
 - **Si un programa logra varios resultados,** cargarle todo el costo a uno lo hace parecer caro. Se aclara qué queda fuera de la cuenta.
 - **Entre países o años,** se convierte todo a la misma moneda y al mismo año, y se dice en qué orden: ajustar por inflación antes o después de cambiar de moneda da números distintos.
+- **Un efecto medido al terminar puede apagarse.** Cuánto dura cambia la cuenta: ve [[duracion-efecto|duración de un efecto]].
 
 ## En R
 ```r

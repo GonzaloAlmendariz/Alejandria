@@ -68,6 +68,7 @@ El curso, porque los cupos no alcanzan. Con el tratamiento probado se puede comp
 ## Cuándo no vale
 - **Si la espera cambia a la gente.** Quien sabe que le toca el año siguiente puede posponer decisiones, y deja de ser un buen control.
 - **Una firma no basta como consentimiento.** Si negarse le cuesta algo a la persona, no decidió libremente.
+- **El programa ya llega a todos.** Queda buscar en qué varió: ve [[programa-universal|programa que ya llega a todos]].
 
 ## Dónde leerlo
 La evaluación de impacto en la práctica, capítulo 13, sobre ética, y capítulo 4, sobre maneras de sortear.
