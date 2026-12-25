@@ -2340,6 +2340,126 @@
     ]
   },
   {
+    "id": "cita-aeropuerto",
+    "caps": [
+      102
+    ],
+    "caso": "Un hotel quiere decir a sus huéspedes con cuánto tiempo salir al aeropuerto [para no perder el vuelo]. Tiene los minutos de 200 viajes.",
+    "metodo": "Tiempo de viaje confiable",
+    "ficha": "tiempo-confiable",
+    "porque": "Se informa el percentil 95: solo uno de cada veinte viajes toma más.",
+    "otros": [
+      {
+        "metodo": "El promedio",
+        "dice": "Cerca de la mitad de los viajes toma más."
+      },
+      {
+        "metodo": "El viaje más largo",
+        "dice": "Lo decide un solo día raro."
+      }
+    ]
+  },
+  {
+    "id": "puente-encuesta",
+    "caps": [
+      102
+    ],
+    "caso": "Una encuesta a hogares dice que 80 mil viajes cruzan un río. Quieren saber [si la encuesta se quedó corta].",
+    "metodo": "Comprobación con un conteo en los puentes",
+    "ficha": "origen-destino",
+    "porque": "Se cuentan los cruces y se dividen entre los de la encuesta.",
+    "otros": [
+      {
+        "metodo": "Aumentar la muestra",
+        "dice": "Baja el azar, y los viajes olvidados siguen faltando."
+      },
+      {
+        "metodo": "Preguntar por un día normal",
+        "dice": "La gente olvida todavía más."
+      }
+    ]
+  },
+  {
+    "id": "moto-auto",
+    "caps": [
+      102
+    ],
+    "caso": "En una región mueren al año 120 personas en auto y 90 en moto. Se pregunta [en qué es más peligroso ir].",
+    "metodo": "Muertes por kilómetro recorrido",
+    "ficha": "muertes-transito",
+    "porque": "Se divide entre los kilómetros de cada medio. La moto recorre muchos menos.",
+    "otros": [
+      {
+        "metodo": "Comparar las muertes",
+        "dice": "No cuenta cuánto se usa cada uno."
+      },
+      {
+        "metodo": "Muertes por habitante",
+        "dice": "La gente es la misma para los dos medios."
+      }
+    ]
+  },
+  {
+    "id": "suelo-parque",
+    "caps": [
+      103
+    ],
+    "caso": "Se quiere el promedio de plomo de un parque. Tomar tierra es barato y [cada análisis cuesta 200 soles].",
+    "metodo": "Muestras compuestas",
+    "ficha": "muestras-compuestas",
+    "porque": "Se mezcla tierra de muchos sitios y se analizan pocas mezclas.",
+    "otros": [
+      {
+        "metodo": "Pocos sitios, uno por análisis",
+        "dice": "El suelo cambia mucho de un metro a otro, y el error sale grande."
+      },
+      {
+        "metodo": "Muchos análisis, uno por sitio",
+        "dice": "Mejora poco y cuesta varias veces más."
+      }
+    ]
+  },
+  {
+    "id": "tanque-enterrado",
+    "caps": [
+      103
+    ],
+    "caso": "En un terreno puede haber [un derrame de unos 10 metros], y nadie sabe dónde. Se quiere encontrarlo con 95 % de probabilidad.",
+    "metodo": "Malla con distancia según el foco",
+    "ficha": "foco-malla",
+    "porque": "La distancia entre puntos se calcula del tamaño que no se quiere dejar pasar.",
+    "otros": [
+      {
+        "metodo": "Muestras compuestas",
+        "dice": "Mezclar diluye justo el punto que se busca."
+      },
+      {
+        "metodo": "Puntos sorteados al azar",
+        "dice": "Dejan huecos grandes y se amontonan en otros lados."
+      }
+    ]
+  },
+  {
+    "id": "ruido-obra",
+    "caps": [
+      103
+    ],
+    "caso": "Una obra mide el ruido cada minuto durante una hora. [La mayoría de los minutos son tranquilos y unos pocos, muy fuertes.] Se compara con la norma.",
+    "metodo": "Nivel equivalente",
+    "ficha": "promedio-decibeles",
+    "porque": "Se promedia la energía. Los minutos fuertes pesan lo que deben.",
+    "otros": [
+      {
+        "metodo": "Promedio simple de los decibeles",
+        "dice": "Siempre sale más bajo y puede aparentar que cumple."
+      },
+      {
+        "metodo": "El minuto más fuerte",
+        "dice": "La norma se escribe para todo el periodo, no para un minuto."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -4316,6 +4436,66 @@
       {
         "metodo": "Costo-efectividad",
         "dice": "Sirve si las bombas dan resultados distintos."
+      }
+    ]
+  },
+  {
+    "id": "filas-que-faltan",
+    "caps": [
+      96
+    ],
+    "caso": "Una base de 800 personas se divide en mujeres y no mujeres con dos filtros. Las dos partes suman 780 y hay que explicar [dónde están las otras 20].",
+    "metodo": "Revisar los datos vacíos",
+    "ficha": "vacios-r",
+    "porque": "La comparación con un vacío no es ni verdadera ni falsa. Los dos filtros dejan fuera a esas personas.",
+    "otros": [
+      {
+        "metodo": "Buscar duplicados",
+        "dice": "Un duplicado haría que las partes sumaran de más."
+      },
+      {
+        "metodo": "Volver a pedir la base",
+        "dice": "Las 20 filas están ahí. El filtro no las muestra."
+      }
+    ]
+  },
+  {
+    "id": "margen-en-r",
+    "caps": [
+      96
+    ],
+    "caso": "Con una muestra de 60 manzanas sorteadas por región, se pide en R [el porcentaje con internet y su margen].",
+    "metodo": "Diseño declarado con estratos, conglomerados y pesos",
+    "ficha": "declarar-diseno",
+    "porque": "Solo así el margen toma en cuenta que los vecinos de una manzana se parecen.",
+    "otros": [
+      {
+        "metodo": "Promedio y desviación de la columna",
+        "dice": "Trata a los vecinos como personas elegidas por separado. El margen sale muy angosto."
+      },
+      {
+        "metodo": "Promedio ponderado",
+        "dice": "El porcentaje queda bien. El margen sigue sin conocer las manzanas."
+      }
+    ]
+  },
+  {
+    "id": "veinticinco-informes",
+    "caps": [
+      96
+    ],
+    "caso": "El cliente pide el mismo informe breve [para cada una de las 25 regiones], y la base todavía puede cambiar.",
+    "metodo": "Un documento con parámetro",
+    "ficha": "informe-r",
+    "porque": "El texto y el código se escriben una vez. Si la base cambia, se generan de nuevo.",
+    "otros": [
+      {
+        "metodo": "Copiar el primero y cambiar las cifras",
+        "dice": "Basta olvidar una para que una región lleve el dato de otra."
+      },
+      {
+        "metodo": "Una sola tabla con las 25 regiones",
+        "dice": "Sirve de anexo. No es lo que se pidió."
       }
     ]
   },

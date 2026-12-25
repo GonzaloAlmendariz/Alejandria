@@ -72,6 +72,7 @@ Se comparan sedes, así que las barras van juntas y alineadas. El primer segment
 - **Una escala logarítmica no lleva barras desde cero,** porque el cero no existe en ella. Para cantidades usa puntos. Para cocientes, las barras salen de 1.
 - **El gráfico no reemplaza el error.** Dos barras de alturas distintas parecen siempre una diferencia.
 - **Con muchas líneas, dos medidas o miles de puntos** hace falta otra solución: [[graficos-repetidos]], [[doble-eje]] y [[puntos-encimados]].
+- **Cómo se escribe en R** un gráfico de barras con sus intervalos está en [[grafico-r]].
 
 ## En R
 ```r

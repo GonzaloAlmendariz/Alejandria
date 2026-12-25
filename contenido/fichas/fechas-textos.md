@@ -88,6 +88,7 @@ Se avisa al leer: coma para miles y punto para decimales. La mezcla de tamaños 
 - **El día cero de Excel** tiene esa fecha rara porque el programa cuenta un 29 de febrero de 1900 que no existió. Antes de marzo de 1900 la regla falla por un día. En archivos viejos de Mac se cuenta desde 1904.
 - **Una fecha sin zona horaria** puede caer en otro día. Las plataformas guardan a menudo la hora de Londres: las 9 de la noche en Lima ya son del día siguiente.
 - **Unificar textos a mano** se olvida. Se escribe en el código, para que valga también con la próxima entrega.
+- **Al entregar pasa lo mismo.** Cómo escribir un Excel sin perder ceros ni tildes está en [[llevar-excel]].
 
 ## En R
 ```r

@@ -86,6 +86,7 @@ La primera.
 - **Si el subgrupo es un estrato completo,** no hay problema: el diseño ya lo trata aparte.
 - **Con muy pocos casos** el cálculo es correcto, pero el error es demasiado grande: [[publicable|criterios para publicar un dato]].
 - **Antes de empezar,** calcula cuántos casos útiles te quedan: [[evaluar-base|evaluación de una base ajena]].
+- **La tabla completa por grupos,** con su intervalo, se pide como muestra [[tablas-diseno]].
 
 :::anota
 $$\bar y_{\text{sub}}=\frac{\n{1}{\sum w_id_iy_i}}{\n{2}{\sum w_id_i}}$$

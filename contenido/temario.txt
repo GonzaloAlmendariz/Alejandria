@@ -532,6 +532,22 @@ evaluacion-escolar|101|B|Evaluación nacional de aprendizajes|normal|valores-pla
 barometro-americas|101|B|Barómetro de las Américas|deff|ficha-tecnica,invarianza
 registro-municipal|101|B|Registro de municipalidades|persona-hogar|verificar-registros,encuesta-empresas
 poblacion-distrito|101|B|Población proyectada de un distrito|crecimiento|distritos-chicos,cobertura-registro
+velocidad-media|102|C|Velocidad media de los autos|promedio-grupo,varianzas,sumatorias|inspeccion
+trafico-diario|102|B|Tráfico diario de una carretera|promedio-grupo|conteo-peatones
+conteo-peatones|102|B|Conteo de peatones|sistematico|conteo-asistentes
+pasajeros-km|102|B|Pasajeros de un bus por tramo|razon|no-responde
+origen-destino|102|B|Viajes entre zonas|viajes-dia,factor-expansion|pasajeros-km
+rating-share|102|B|Rating y share|independencia|presion-publicitaria,rondas
+tiempo-confiable|102|B|Tiempo de viaje confiable|cuantiles|colas
+muertes-transito|102|B|Muertes en las pistas|incidencia|regresion-media,distritos-chicos
+promedio-decibeles|103|C|Promedio de ruido|log,sumatorias|jensen,volver-logaritmo
+no-detectados|103|B|Valores no detectados|centro|valor-tope,supervivencia
+muestras-compuestas|103|B|Muestras compuestas|varianzas,error-estandar|pruebas-grupo,foco-malla
+foco-malla|103|B|Búsqueda de un foco con malla|sistematico|ningun-caso
+dias-excedidos|103|B|Días sobre un límite|poblacion|periodo-retorno,no-responde
+concentracion-caudal|103|B|Concentración con caudal|promedio-grupo|did
+duplicados-blancos|103|B|Duplicados y blancos|varianzas|limites-acuerdo,supervision
+sensor-barato|103|B|Corrección de un sensor|recta|limites-acuerdo
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -739,6 +755,19 @@ suma-doble|95|B|Sumas dobles|sumatorias|promedio-grupo
 tiende-a|95|B|Significado de tender a un valor|desigualdades|limite-central
 cifras-redondeo|95|B|Redondeo y número de decimales|error-estandar|redondeo-total
 si-entonces|95|B|Condición necesaria y suficiente|condicional|probabilidad-al-reves
+leer-codigo|96|B|Lectura de un código de R|clave-base|leer-formula
+leer-sav|96|B|Archivos de SPSS en R|leer-codigo,codigos-especiales|diccionario-base
+factores-r|96|B|Orden de las categorías en R|leer-codigo|grafico
+vacios-r|96|B|Datos vacíos en R|leer-codigo,codigos-especiales|faltantes
+recodificar-r|96|B|Recodificación en R|vacios-r,factores-r|reglas-base
+porcentajes-grupo-r|96|B|Porcentajes por grupo en R|leer-codigo,tabla-cruzada|publicable
+declarar-diseno|96|B|Diseño de la muestra en R|leer-codigo,peso,ultimo|replicas,estrato-solo
+tablas-diseno|96|B|Tablas con intervalos en R|declarar-diseno,intervalo|rao-scott
+muchas-preguntas|96|B|Una función para muchas preguntas|porcentajes-grupo-r|muchas
+grafico-r|96|B|Gráfico de barras en R|factores-r,grafico|textos-grafico
+llevar-excel|96|B|Tablas de R a Excel|leer-codigo,fechas-textos|tabla-informe
+informe-r|96|B|Informes en serie con Quarto|muchas-preguntas,analisis-reproducible|publicable
+errores-r|96|B|Mensajes de error en R|leer-codigo|analisis-reproducible
 demostrar|95|C|Maneras de demostrar|si-entonces,sumatorias|jensen
 rango-casi-todos|94|B|Rango que contiene a casi todos|normal,prediccion|intervalo-conforme
 quiebre-serie|93|B|Búsqueda de un quiebre|muchas,dos-medias|series-interrumpidas
