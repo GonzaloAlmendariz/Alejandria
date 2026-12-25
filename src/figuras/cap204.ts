@@ -9,12 +9,12 @@ export const arrastre: Figura = (c) => {
   const s = svg(c.raiz, "Ventas de ocho trimestres y promedio de cada año"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), a = mando(g, { rotulo: "Cambio por trimestre, año 1", min: -4, max: 4, paso: 0.5, valor: 2, formato: (v) => signo(num(v, 1)), alMover: () => pinta() }), b = mando(g, { rotulo: "Cambio por trimestre, año 2", min: -4, max: 4, paso: 0.5, valor: 0, formato: (v) => signo(num(v, 1)), alMover: () => pinta() });
   casos([a, b], [["Subió y se detuvo", [2, 0]], ["Cayó y se recupera", [-4, 1.5]], ["Sigue igual", [2, 2]]]);
   const pinta = () => {
-    const u = serie(4).map((i) => 100 + i * a.valor()), v = serie(4).map((i) => u[3] + (i + 1) * b.valor()), x = [...u, ...v], m = [suma(u) / 4, suma(v) / 4], W = s.ancho(), H = 250, x0 = 38, an = (W - x0) / 8, X = (i: number) => x0 + (i + 0.5) * an, Y = (t: number) => 104 - (t - 100) * 3.4;
+    const u = serie(4).map((i) => 100 + i * a.valor()), v = serie(4).map((i) => u[3] + (i + 1) * b.valor()), x = [...u, ...v], m = [suma(u) / 4, suma(v) / 4], W = s.ancho(), H = 250, x0 = 38, an = (W - x0) / 8, X = (i: number) => x0 + (i + 0.5) * an, Y = (t: number) => 104 - (t - 100) * 2.8;
     const N = conNotas(W, H, rec(x0, 6, W - x0, 192, C.poblacion) + rec(x0, 6, 4 * an, 192, C.claro) + quebrada(x.map((t, i) => [X(i), Y(t)] as P2), C.muestra, 3) + x.map((t, i) => circ(X(i), Y(t), 6, C.muestra, BORDE)).join("") + lin([x0 + 6, Y(m[0])], [x0 + 4 * an - 6, Y(m[0])], C.estimacion, 5) + lin([x0 + 4 * an + 6, Y(m[1])], [W - 6, Y(m[1])], C.estimacion, 5) + [80, 100, 120].map((t) => txt(x0 - 6, Y(t) + 5, t, { a: "end", t: 14 })).join("") + txt(x0 + 2 * an, 217, "año 1", { a: "middle", t: 14, w: 600 }) + txt(x0 + 6 * an, 217, "año 2", { a: "middle", t: 14, w: 600 }) + txt(0, 243, "en azul, el promedio de cada año", { t: 14 }), {});
     s.pon(W, N.H, N.s);
     const crec = 100 * (m[1] / m[0] - 1), hereda = 100 * (u[3] / m[0] - 1);
     const p = (t: number) => signo(num(Math.abs(t) < 0.05 ? 0 : t, 1));
-    nota.textContent = `El año 2 crece ${p(crec)}\u00a0%. Heredó ${p(hereda)}\u00a0% del año 1 y ${Math.abs(crec - hereda) < 0.05 ? "no puso nada" : `puso ${p(crec - hereda)} puntos`}.`;
+    nota.textContent = `El año 2 ${crec < 0 ? "cae" : "crece"} ${num(Math.abs(crec), 1)}\u00a0%. Heredó ${p(hereda)}\u00a0% del año 1 y ${Math.abs(crec - hereda) < 0.05 ? "no puso nada" : `puso ${p(crec - hereda)} puntos`}.`;
   };
   c.dibuja(pinta);
 };
@@ -37,7 +37,7 @@ export const productividadSectores: Figura = (c) => {
 /** Las vueltas de una compra. */
 export const insumoProducto: Figura = (c) => {
   const s = svg(c.raiz, "Ventas y valor agregado de cada vuelta de compras"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), a = mando(g, { rotulo: "Compras a otras empresas", min: 0, max: 80, paso: 5, valor: 60, formato: (v) => `${v} %`, alMover: () => pinta() }), i = mando(g, { rotulo: "De eso, importado", min: 0, max: 100, paso: 10, valor: 0, formato: (v) => `${v} %`, alMover: () => pinta() });
-  casos([a, i], [["Sin importar", [60, 0]], ["Importa un tercio", [60, 30]], ["Región pequeña", [60, 80]]]);
+  casos([a, i], [["Sin importar", [60, 0]], ["Importa el 30 %", [60, 30]], ["Región pequeña", [60, 80]]]);
   const pinta = () => {
     const A = a.valor() / 100, q = A * (1 - i.valor() / 100), W = s.ancho(), H = 262, x0 = 40, an = (W - x0) / 8, Y = (v: number) => 196 - v * 1.8;
     const N = conNotas(W, H, rec(x0, 8, W - x0, 188, C.poblacion) + serie(8).map((k) => { const v = 100 * q ** k, va = v * (1 - A); return v < 0.3 ? "" : rec(x0 + k * an + 4, Y(v), an - 8, 196 - Y(v), C.claro, filete) + rec(x0 + k * an + 4, Y(va), an - 8, 196 - Y(va), C.estimacion); }).join("") + [0, 50, 100].map((v) => txt(x0 - 6, Y(v) + 5, v, { a: "end", t: 14 })).join("") + serie(8).map((k) => txt(x0 + (k + 0.5) * an, 215, k, { a: "middle", t: 14 })).join("") + txt(0, 236, "vuelta 0: los 100 soles que se gastan", { t: 14 }) + txt(0, 258, "celeste: ventas; azul: valor agregado", { t: 14 }), {});
