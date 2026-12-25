@@ -606,6 +606,43 @@ def _(a, b, p):
     return [va / (va + fa), 100 * (no - fa) / (no - fa + si - va), 100 * (va + fa) / 1e6]
 
 
+@caso("ajuste-edad", d="160 400", n="80000 20000", w="130000 70000")
+@caso("ajuste-edad", d="100 800", n="50000 50000", w="65 35")
+def _(d, n, w):
+    # Casos que habría en la población estándar, y la varianza de cada uno.
+    espera = [a * c / b for a, b, c in zip(d, n, w)]
+    v = sum(x * x / a for x, a in zip(espera, d))
+    return [1000 * sum(espera) / sum(w), 1000 * sum(d) / sum(n), 1000 * math.sqrt(v) / sum(w)]
+
+
+@caso("razon-estandarizada", o=136, e=160)
+@caso("razon-estandarizada", o=48, e=40)
+def _(o, e):
+    medio, margen = math.log(o) - math.log(e), Z * o ** -.5
+    return [math.exp(medio), math.exp(medio - margen), math.exp(medio + margen)]
+
+
+@caso("crecimiento", p=20000, q=26000, t=8)
+@caso("crecimiento", p=9000, q=8000, t=5)
+def _(p, q, t):
+    # La tasa se busca partiendo un intervalo a la mitad.
+    a, b = -1.0, 1.0
+    for _ in range(80):
+        r = (a + b) / 2
+        a, b = (r, b) if p * math.exp(r * t) < q else (a, r)
+    return [100 * r, abs(math.log(2) / r)]
+
+
+@caso("kitagawa", c="40 60", t="20 55", k="80 20", u="15 45")
+@caso("kitagawa", c="50 50", t="13 42", k="80 20", u="15 45")
+def _(c, t, k, u):
+    # Por mezcla: el promedio de cambiarla con las tasas de A y con las de B.
+    total = lambda x, y: sum(a * b for a, b in zip(x, y)) / 100
+    mezcla = (total(c, t) - total(k, t) + total(c, u) - total(k, u)) / 2
+    todo = total(c, t) - total(k, u)
+    return [todo, todo - mezcla, mezcla]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)
