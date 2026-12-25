@@ -4238,5 +4238,65 @@
         "dice": "Eso estima a quienes usan ambos, y solo si fueran independientes."
       }
     ]
+  },
+  {
+    "id": "filas-que-faltan",
+    "caps": [
+      96
+    ],
+    "caso": "Una base de 800 personas se divide en mujeres y no mujeres con dos filtros. Las dos partes suman 780 y hay que explicar [dónde están las otras 20].",
+    "metodo": "Revisar los datos vacíos",
+    "ficha": "vacios-r",
+    "porque": "La comparación con un vacío no es ni verdadera ni falsa. Los dos filtros dejan fuera a esas personas.",
+    "otros": [
+      {
+        "metodo": "Buscar duplicados",
+        "dice": "Un duplicado haría que las partes sumaran de más."
+      },
+      {
+        "metodo": "Volver a pedir la base",
+        "dice": "Las 20 filas están ahí. El filtro no las muestra."
+      }
+    ]
+  },
+  {
+    "id": "margen-en-r",
+    "caps": [
+      96
+    ],
+    "caso": "Con una muestra de 60 manzanas sorteadas por región, se pide en R [el porcentaje con internet y su margen].",
+    "metodo": "Diseño declarado con estratos, conglomerados y pesos",
+    "ficha": "declarar-diseno",
+    "porque": "Solo así el margen toma en cuenta que los vecinos de una manzana se parecen.",
+    "otros": [
+      {
+        "metodo": "Promedio y desviación de la columna",
+        "dice": "Trata a los vecinos como personas elegidas por separado. El margen sale muy angosto."
+      },
+      {
+        "metodo": "Promedio ponderado",
+        "dice": "El porcentaje queda bien. El margen sigue sin conocer las manzanas."
+      }
+    ]
+  },
+  {
+    "id": "veinticinco-informes",
+    "caps": [
+      96
+    ],
+    "caso": "El cliente pide el mismo informe breve [para cada una de las 25 regiones], y la base todavía puede cambiar.",
+    "metodo": "Un documento con parámetro",
+    "ficha": "informe-r",
+    "porque": "El texto y el código se escriben una vez. Si la base cambia, se generan de nuevo.",
+    "otros": [
+      {
+        "metodo": "Copiar el primero y cambiar las cifras",
+        "dice": "Basta olvidar una para que una región lleve el dato de otra."
+      },
+      {
+        "metodo": "Una sola tabla con las 25 regiones",
+        "dice": "Sirve de anexo. No es lo que se pidió."
+      }
+    ]
   }
 ]

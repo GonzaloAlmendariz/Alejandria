@@ -99,6 +99,7 @@ El porcentaje está sacado dentro de los accidentes. La frase compara a hombres 
 - **Una celda con pocos casos engaña.** Un 50 % puede ser 2 de 4. La base de cada grupo va en el cuadro, y hay [[publicable|criterios para no publicar]].
 - **Con pesos,** los porcentajes se calculan con los pesos y la base se informa sin ellos.
 - **Si los porcentajes suman 99 o 101,** no hay un error: [[redondeo-total]]. Cómo presentarla está en [[tabla-informe]].
+- **Para pedirla en R** sin confundir el total de la fila con el de la columna, ve [[porcentajes-grupo-r]].
 
 ## En R
 ```r

@@ -93,6 +93,7 @@ Se cuentan los vacíos entre quienes debían contestar. Ese es el porcentaje que
 - **Si el código es una respuesta posible.** 98 años existe. En ingreso, 999 también. Por eso se prefieren códigos negativos o fuera de todo rango.
 - **Si "No sabe" es la respuesta.** En una pregunta de conocimiento se cuenta como respuesta, igual que las demás.
 - **Quitar los códigos no arregla quién falta.** Si los más ricos no dicen su ingreso, el promedio limpio sigue siendo bajo: [[faltantes|datos faltantes]].
+- **Si la base viene de SPSS,** los códigos marcados como perdidos llegan vacíos salvo que se pida otra cosa: [[leer-sav]]. Qué hace R con los vacíos está en [[vacios-r]].
 
 ## En R
 ```r
