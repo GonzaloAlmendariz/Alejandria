@@ -284,3 +284,39 @@ for k, v in ((1, 5), (2, 8.3), (5, 14.2), (10, 19.3)):
     cerca(alarma(k), v, 0.4)
 dice("mirar-antes", "unos 19 de cada 100", "Con dos ya son 8", "casi cuatro veces")
 gemelo("mirar-antes", 100 * (1 - 0.95**2))
+
+
+# La oferta más baja: el menor de n cálculos parejos entre 170 y 230, con utilidad.
+def ganancia(n, u):
+    return (200 - 30 * (n - 1) / (n + 1)) * (1 + u) - 200
+
+
+cerca(ganancia(10, 0.1), -7, 0.05)
+cerca(ganancia(2, 0.1), 9, 0.05)
+cerca(30 * 9 / 11, 25, 0.5)
+dice("ganador", "pierde unos 7 mil soles", "quedó corta en unos 25 mil", "gana unos 9 mil")
+gemelo("ganador", 100 - 20 * 2 / 4)
+
+
+# Una fila: la probabilidad de encontrar j personas se calcula paso a paso, y la espera sale de ahí.
+def fila(o, v, tope=3000):
+    p = [1.0]
+    for j in range(1, tope):
+        p.append(p[-1] * o * v / min(j, v))
+    total = sum(p)
+    return 6 * sum(q * (j - v + 1) / v for j, q in enumerate(p) if j >= v) / total
+
+
+for o, v, m in ((0.9, 1, 54), (0.8, 1, 24), (0.5, 1, 6), (0.9, 2, 25.6)):
+    cerca(fila(o, v), m, 0.05)
+assert 54 / 6 == 9 and 24 < 54 / 2
+dice("fila", "es de 54 minutos, nueve veces", "baja a 24 minutos, y con 50 % a 6", "de 54 a unos 26 minutos")
+gemelo("fila", 0.75 / 0.25 * 15)
+
+# Tareas para la misma fecha.
+cerca(100 * 0.8**5, 33, 0.3)
+cerca(100 * 0.8**10, 11, 0.3)
+cerca(100 * 0.8**2, 64)
+assert 0.95**5 < 0.8 < 0.957**5
+dice("a-tiempo", "Solo 33 de cada 100", "quedan 11 de cada 100", "más de 95")
+gemelo("a-tiempo", 100 * 0.9**3)

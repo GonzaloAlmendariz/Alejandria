@@ -3,6 +3,7 @@ import { ciudad3d, DISTRITOS, distrito, EE, GASTO, MANZANAS, MU, PARADAS, TODOS 
 import { boton, C, circ, dice, el, elige, fila, filete, lin, mando, real, rec, svg, txt, type Figura } from "../figuras/kit";
 import { banco, grupo, marcas, oculto, soles, type Juego } from "./banco";
 import { mirarAntes, peoresCentros, sinEncontrar, subgrupos, vecinos } from "./impacto";
+import { aTiempo, fila as filaDeEspera, ganador } from "./empresa";
 import { ojo } from "./parcelas";
 import { sinPrograma } from "./sinPrograma";
 import { audita, brecha, cercanos, COSTO, cuesta, dosEtapas, encuestaRegiones, errorCuatro, errorDeDos, errorDosEtapas, errorRegion, estudio, mejor, mide, NOMBRES, ordenaBien, PILOTOS, promedio, PUEBLOS, REGIONES, repite, reparte, REPARTOS, segunPiloto, tramoDibujado, visita, VISITAS, type Barrio, type Medida, type Reparto, type Visita } from "./cuentas";
@@ -342,7 +343,7 @@ export const regiones: Juego = (m) => {
   return { alApostar() { f.hidden = false; } };
 };
 
-export const JUEGOS: Record<string, Juego> = { montana, inventa, filtro, "a-quien": aQuien, publica, "sube-baja": subeBaja, encargo, auditoria, segunda, multa, piloto, regiones, ojo, "sin-programa": sinPrograma, peores: peoresCentros, vecinos, "sin-encontrar": sinEncontrar, subgrupos, "mirar-antes": mirarAntes };
+export const JUEGOS: Record<string, Juego> = { montana, inventa, filtro, "a-quien": aQuien, publica, "sube-baja": subeBaja, encargo, auditoria, segunda, multa, piloto, regiones, ojo, "sin-programa": sinPrograma, peores: peoresCentros, vecinos, "sin-encontrar": sinEncontrar, subgrupos, "mirar-antes": mirarAntes, ganador, fila: filaDeEspera, "a-tiempo": aTiempo };
 
 /** La Ciudad para recorrer, sin preguntas. */
 export const laCiudad: Figura = (c) => {
