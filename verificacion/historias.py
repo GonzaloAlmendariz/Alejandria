@@ -136,3 +136,43 @@ dice("muertes-irak", "601 027", "426 369 a 793 663", "104 000 a 223 000", "92 %"
 assert 31237385 - 29381884 == 1855501
 cerca(100 * 1855501 / 31237385, 5.9, 0.05)
 dice("censo-peru-2017", "29 381 884", "31 237 385", "5.9 %", "más de 1.8 millones")
+
+# Aciertos y errores famosos de la estadística.
+cerca(100 * 22182 / 97864, 22.7, 0.05), cerca(100 * 606 / 27384, 2.2, 0.05), cerca(100 * 21191 / 106634, 19.9, 0.05)
+assert 2755 + 19427 == 22182 and 21191 / 106634 > 10934 / 89885
+dice("nightingale", "97 864", "22 182", "2755", "606 de 27 384", "21 191 de 106 634")
+assert 750 * 4 == 3000
+dice("student", "3000", "750 muestras")
+# Wald: q es la probabilidad de aguantar un impacto. Los que volvieron con i impactos, divididos entre q^i, suman los que recibieron alguno.
+vuelven = {1: 32, 2: 20, 3: 4, 4: 2, 5: 2}
+assert 320 + sum(vuelven.values()) == 380 and sum(v for k, v in vuelven.items() if k > 2) == 8
+q0, q1 = 0.5, 1.0
+for _ in range(60):
+    q = (q0 + q1) / 2
+    q0, q1 = (q, q1) if sum(v / q**i for i, v in vuelven.items()) > 400 - 320 else (q0, q)
+cerca(q0, 0.85, 0.005)
+dice("bombarderos", "320 sin impactos, 32 con uno, 20 con dos y 8 con tres o más", "0.85")
+dice("tabaco", "709", "nueve veces")
+assert [round((f - 32) / 1.8) for f in (31, 53, 63, 66)] == [-1, 12, 17, 19] and 20 + 4 == 24
+cerca(1 / (1 + math.exp(-(5.085 - 0.1156 * 31))), 0.82, 0.005)
+dice("transbordador", "3 de 20", "12 °C", "0.96", "0.82", "24 vuelos")
+# Tres puertas: la que se elige y la del auto, todas las combinaciones.
+juegos = [(e, a) for e in range(3) for a in range(3)]
+assert F(sum(e == a for e, a in juegos), 9) == F(1, 3) and F(sum(e != a for e, a in juegos), 9) == F(2, 3)
+# Si abre al azar entre las otras dos y sale cabra, cambiar da lo mismo.
+azar = [(e, a, x) for e, a in juegos for x in range(3) if x != e and x != a]
+assert F(sum(e == a for e, a, _ in azar), len(azar)) == F(1, 2)
+cerca(4.448, 4.45, 0.005)
+dice("orbitador", "4.45", "226", "57", "80")
+assert 72.5e6 < 8543**2 < 73.5e6
+dice("sally-clark", "8543", "73 millones", "4.5 y 9")
+assert 49 - 44 == 5 and round(19 * 2.4) == 46
+dice("deuda-excel", "30 a 44", "-0.1 a 2.2 %", "-7.6 %")
+assert 100 / 108 > 0.92 and 0.232 < 0.311 < 0.486
+dice("gripe-buscador", "100 de 108", "1152", "0.311", "0.486", "0.232")
+assert round(100 * 35 / 97) == 36
+cerca(0.197 / 0.403, 0.5, 0.02)
+dice("cien-estudios", "0.403 a 0.197", "35 de esos 97", "41 %", "18 %")
+assert 2**16 == 65536
+cerca(100 * 704 / 3597, 19.6, 0.05)
+dice("filas-covid", "65 536", "15 841", "704", "3597")
