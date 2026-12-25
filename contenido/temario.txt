@@ -484,6 +484,13 @@ grupos-en-linea|85|B|Grupos y entrevistas a distancia|grupos-focales|encuesta-in
 fotovoz|85|B|Fotos de los participantes|entrevista-profunda|calidad-cualitativa
 revision-documentos|85|B|Revisión de documentos|estratos|semana-construida,codificacion-automatica
 mapa-comunidad|85|B|Mapa con la comunidad|observacion|segmentos,satelite
+numeros-serie|86|C|Números de serie|contar-muestras,esperanza,varianzas|captura
+temas-no-vistos|86|B|Temas que faltan|saturacion|captura,listado-libre
+segunda-revision|86|B|Segunda revisión|captura|cobertura-registro
+corte-cosecha|86|B|Cuadros de cosecha|medir-parcela|superficie-puntos,encuesta-agropecuaria
+residuos-hogar|86|B|Residuos por habitante|razon|consumo-hogar
+auditoria-votos|86|B|Auditoría de votos|conteo-rapido|mirar-antes
+promedio-persona|86|B|Promedio por grupo y por persona|varianzas|estadia-visitantes,amigos-amigos
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas

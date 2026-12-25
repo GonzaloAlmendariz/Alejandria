@@ -2,15 +2,15 @@
 titulo: "Los números de serie de los tanques"
 anio: 1943
 lugar: Londres, Reino Unido
-capitulos: [83]
-fichas: [sorteado]
+capitulos: [86]
+fichas: [numeros-serie, sorteado]
 linea: 'Los números grabados en unos pocos tanques capturados dijeron cuántos se fabricaban.'
 ---
 Durante la Segunda Guerra Mundial, los Aliados necesitaban saber cuántos tanques fabricaba Alemania. Los informes de espionaje daban cifras muy altas.
 
 A comienzos de 1943, un grupo de la embajada de Estados Unidos en Londres empezó por otro lado. Las llantas, los camiones y los tanques capturados traían marcas: el fabricante, la fecha y un número de serie. Si una fábrica numera lo que produce en orden, unos cuantos números bastan para estimar hasta dónde llegó.
 
-La idea se entiende con cuatro piezas inventadas. Si llevan los números 14, 29, 41 y 60, se fabricaron al menos 60. Pero sería raro haber capturado justo la última. Entre una y otra quedan, en promedio, unos 14 números sin ver. Se suma ese espacio y la estimación es 74.
+La idea se entiende con cuatro piezas inventadas. Si llevan los números 14, 29, 41 y 60, se fabricaron al menos 60. Pero sería raro haber capturado justo la última. Entre una y otra quedan, en promedio, unos 14 números sin ver. Se suma ese espacio y [[numeros-serie|la estimación es 74]].
 
 Después de la guerra se encontraron los registros alemanes. Para junio de 1940, los informes hablaban de 1000 tanques al mes. Los números de serie daban 169, y el registro, 122. Para junio de 1941, los informes daban más de 1500, los números de serie 244 y el registro 271.
 
