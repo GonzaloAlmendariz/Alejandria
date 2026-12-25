@@ -143,7 +143,7 @@ Una universidad dice que sus clases tienen 25 alumnos en promedio. Se pregunta a
 ¿Cuántas veces aparece una clase de 200 en las respuestas?
 :::
 :::solución
-Una cifra promedia clases y la otra promedia alumnos. Una clase de 200 cuenta una vez en el primer promedio y 200 en el segundo.
+La universidad promedia clases y la encuesta promedia alumnos. Una clase de 200 pesa igual que una de 5 para la universidad, y cuarenta veces más en las respuestas.
 :::
 ### Todas las personas por igual
 Ahora cada persona promedia los contactos de sus propios contactos, y luego se promedian esas cifras. Demuestra que tampoco sale menos que $\bar d$, si todas tienen al menos un contacto.
