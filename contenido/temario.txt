@@ -600,6 +600,18 @@ consulta-previa|109|B|Consulta previa|autoidentificacion|varias-lenguas
 tarjeta-comunitaria|109|B|Tarjeta de puntaje comunitaria|grupos-focales|brecha-servicio
 metodo-q|109|B|Metodología Q|correlacion|componentes
 quejas-dato|109|B|Quejas y reclamos como dato|condicional|captura-esfuerzo
+puntaje-corregido|110|C|Puntaje corregido por adivinar|esperanza,binomial|analisis-items,respuesta-item
+autoeficacia|110|B|Autoeficacia|escalas|intencion-compra
+escala-guttman|110|B|Escala de Guttman|analisis-items|respuesta-item,fiabilidad
+distancia-social|110|B|Escala de distancia social|escala-guttman|postulaciones-ficticias
+diferencial-semantico|110|B|Diferencial semántico|escalas|termometro-sentimientos
+termometro-sentimientos|110|B|Termómetro de sentimientos|escalas|estilos-respuesta
+izquierda-derecha|110|B|Escala de izquierda a derecha|escalas|termometro-sentimientos
+escalas-ninos|110|B|Escalas para niños|entrevista-menores|escalas
+estilos-respuesta|110|B|Estilos de respuesta|aquiescencia|vinetas
+escala-deseabilidad|110|B|Escala de deseabilidad social|sensible,correlacion|modo
+asociacion-implicita|110|B|Prueba de asociación implícita|correlacion,regresion-media|escala-deseabilidad
+normas-sociales|110|B|Normas sociales|sensible|escalas
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
