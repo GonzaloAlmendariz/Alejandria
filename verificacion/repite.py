@@ -6,6 +6,7 @@ from comun import RAIZ
 
 # Por ficha: cuántas filas son datos y, para cada paso, su cuenta. f(d, p): d son los datos y p, los pasos anteriores sin redondear.
 CUENTAS = {
+    "centro": (4, [lambda d, p: d[1] / d[0], lambda d, p: d[1] - d[2] + d[3], lambda d, p: p[1] / d[0]]),
     "esperanza": (5, [lambda d, p: d[1] * d[2] / d[0], lambda d, p: d[3] * d[4] / d[0], lambda d, p: p[0] + p[1]]),
     "varianzas": (2, [lambda d, p: d[0] - 1, lambda d, p: d[1] / p[0], lambda d, p: sqrt(p[1]), lambda d, p: p[2] / sqrt(d[0])]),
     "covarianza": (4, [lambda d, p: d[1] / (d[0] - 1), lambda d, p: p[0] / sqrt(d[2] * d[3]), lambda d, p: d[2] + d[3] - 2 * p[0]]),
@@ -27,6 +28,7 @@ CUENTAS = {
 }
 # Los errores previstos: (ficha, paso contado desde 0) y la cuenta equivocada de cada línea "si" de ese paso, en su orden.
 ERRORES = {
+    ("centro", 2): [lambda d, p: (d[1] - d[2]) / (d[0] - 1)],
     ("esperanza", 0): [lambda d, p: d[1] * d[2]], ("esperanza", 1): [lambda d, p: d[3] * d[4]], ("esperanza", 2): [lambda d, p: (p[0] + p[1]) / 2],
     ("varianzas", 1): [lambda d, p: d[1] / d[0]], ("varianzas", 3): [lambda d, p: p[2] / d[0]],
     ("covarianza", 0): [lambda d, p: d[1] / d[0]], ("covarianza", 1): [lambda d, p: p[0] / (d[2] * d[3])], ("covarianza", 2): [lambda d, p: d[2] + d[3], lambda d, p: d[2] + d[3] + 2 * p[0]],

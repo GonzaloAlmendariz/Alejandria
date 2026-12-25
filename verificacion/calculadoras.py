@@ -497,4 +497,14 @@ def _(a, b, c, d):
     return [x, 2 * (1 - NORMAL.cdf(math.sqrt(x))), 100 * a / (a + b), 100 * c / (c + d)]
 
 
+@caso("correlacion", r=0.6, n=50)
+@caso("correlacion", r=-0.25, n=400)
+def _(r, n):
+    # Los extremos son las correlaciones cuya z de Fisher queda a un margen de la observada.
+    z = lambda x: math.log((1 + x) / (1 - x)) / 2
+    m = Z / math.sqrt(n - 3)
+    a, b = (raiz(lambda x, q=q: z(x) - q, -0.999, 0.999) for q in (z(r) - m, z(r) + m))
+    return [a, b, r * r]
+
+
 print(json.dumps(CASOS))

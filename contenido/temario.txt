@@ -149,3 +149,12 @@ tres-pruebas|20|B|Tres pruebas con la verosimilitud|curvatura,valor-p|
 np|20|B|Lema de Neyman y Pearson|maximo-curva,poder|
 tcl-demo|20|B|Demostración del límite central|limite-central,taylor,esperanza-cont|
 conjugados|20|B|Distribuciones conjugadas|verosimilitud,densidad|
+tipos-variable|25|B|Tipos de variable||
+centro|25|C|Media y mediana|varianzas|tipos-variable
+cuantiles|25|B|Cuantiles y diagrama de caja|centro|
+forma-datos|25|B|Forma de una distribución|centro|cuantiles
+atipicos|25|B|Valores atípicos|cuantiles,varianzas|forma-datos
+tabla-cruzada|25|B|Tabla cruzada|tipos-variable|condicional
+correlacion|25|C|Correlación|covarianza,recta|
+rangos|25|B|Correlación por rangos|correlacion|tipos-variable
+grafico|25|B|Elección del gráfico|tipos-variable|cuantiles,tabla-cruzada
