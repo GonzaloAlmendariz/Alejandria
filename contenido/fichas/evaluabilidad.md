@@ -90,6 +90,7 @@ La primera.
 - **La cuenta de la cobertura supone que no hay [[derrames|derrames]].** Si los vecinos también ganan algo, el promedio sube más.
 - **Un puntaje de evaluabilidad no decide solo.** Dice qué tan difícil será. Una evaluación difícil puede valer la pena si la decisión es grande.
 - **La revisión no es la evaluación.** Si empieza a diseñar la muestra y los cuestionarios, se le va el tiempo que debía ahorrar.
+- **Que se pueda evaluar no quiere decir que convenga.** Si ningún resultado cambiaría la decisión, el estudio no vale lo que cuesta: ve [[valor-informacion|valor de una evaluación]].
 
 ## Para el informe
 :::anota

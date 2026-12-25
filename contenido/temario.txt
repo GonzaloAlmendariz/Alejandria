@@ -328,3 +328,11 @@ mapa-celdas|44|B|Muestras con mapas de población|marco,dos-etapas|segmentos
 muestra-adaptativa|44|C|Muestreo adaptativo|error-estandar,entre-dentro|captura
 cliente-incognito|44|B|Cliente incógnito|dos-etapas|kappa
 importancia-desempeno|44|B|Importancia y desempeño|escalas,correlacion|mejor-peor
+valor-informacion|45|C|Valor de una evaluación|condicional,poder,evaluabilidad|costo-beneficio
+varias-mediciones|45|C|Varias mediciones por persona|ancova,covarianza|icc,tamano
+efecto-inflado|45|B|Efecto inflado por poco poder|poder,emd|sesgo-publicacion
+complacencia|45|B|Respuestas para agradar|sorteo,redaccion|sensible
+evaluacion-realista|45|B|Evaluación realista|teoria-cambio,efectos-grupo|contribucion
+cambio-significativo|45|B|Cambio más significativo|entrevista-profunda|cosecha-alcances
+comparacion-cualitativa|45|B|Comparación cualitativa de casos|seleccion-casos,condicional|rastreo-procesos
+revision-estudios|45|B|Revisión de estudios|metaanalisis|sesgo-publicacion,heterogeneidad
