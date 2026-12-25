@@ -878,6 +878,19 @@ ewma|203|B|Promedio con olvido|suavizamiento|grafico-control
 recalcular-limites|203|B|Cambio de los límites|grafico-corrida|grafico-control,regresion-media
 meta-limites|203|B|Meta y límites del servicio|normal|grafico-control,fijar-meta
 ajustar-de-mas|203|B|Corrección innecesaria|var-combinacion|grafico-control,regresion-media
+producto-interno|204|B|Producto bruto interno|deflactar,porcentajes-cadena|pobreza
+aporte-crecimiento|204|B|Aporte al crecimiento|sumatorias,producto-interno|kitagawa
+arrastre|204|B|Arrastre de un año al siguiente|variaciones|promedio-enganoso
+revision-cifras|204|B|Revisión de las cifras|producto-interno,normal|error-pronostico
+paridad-compra|204|B|Paridad de poder de compra|deflactar|pobreza
+tipo-cambio-real|204|B|Tipo de cambio real|paridad-compra,porcentajes-cadena|
+productividad-sectores|204|B|Productividad dentro y entre sectores|promedio-grupo,producto-interno|kitagawa
+fuentes-crecimiento|204|B|Fuentes del crecimiento|producto-interno|aporte-crecimiento
+insumo-producto|204|C|Insumo-producto|inversa,producto-interno|costo-beneficio
+rezagos|204|B|Efecto que dura varios meses|autocorrelacion,recta|suavizamiento
+paseo-azar|204|C|Paseo al azar|var-combinacion,autocorrelacion|dos-tendencias,arima
+cointegracion|204|B|Series que no se separan|paseo-azar,recta|dos-tendencias
+precede-granger|204|B|Serie que anticipa a otra|autocorrelacion,contrafactual|rezagos
 capacidad-proceso|203|B|Capacidad de un proceso|normal|grafico-control
 potencia-meta|202|B|Número de estudios|poder,heterogeneidad|cuantos-grupos
 copia-examen|201|B|Copia en un examen|binomial,muchas|inventadas

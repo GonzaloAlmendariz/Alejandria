@@ -5458,5 +5458,65 @@
         "dice": "Agrega variación a un servicio estable."
       }
     ]
+  },
+  {
+    "id": "multiplicador-estadio",
+    "caps": [
+      204
+    ],
+    "caso": "Un municipio quiere saber [cuántas ventas de otras empresas] moverá una obra de 20 millones, y hay una tabla de compras entre sectores.",
+    "metodo": "Modelo insumo-producto",
+    "ficha": "insumo-producto",
+    "porque": "Suma las compras de todas las vueltas. Hay que descontar lo importado y no presentarlo como beneficio.",
+    "otros": [
+      {
+        "metodo": "Costo-beneficio",
+        "dice": "Contesta si la obra conviene, que es otra pregunta."
+      },
+      {
+        "metodo": "Aporte de la construcción al crecimiento",
+        "dice": "Mira solo un sector y no las compras que genera."
+      }
+    ]
+  },
+  {
+    "id": "dolar-y-desempleo",
+    "caps": [
+      204
+    ],
+    "caso": "El dólar y el precio del cobre [vagan sin un nivel fijo]. En diez años de datos mensuales, la relación entre los dos sale muy significativa.",
+    "metodo": "Comparar los cambios de cada mes",
+    "ficha": "paseo-azar",
+    "porque": "Dos paseos al azar sin relación salen significativos casi siempre. Los cambios sí son independientes.",
+    "otros": [
+      {
+        "metodo": "Una recta entre los dos niveles",
+        "dice": "La prueba cree que hay 120 datos independientes."
+      },
+      {
+        "metodo": "Agregar más años de niveles",
+        "dice": "Empeora: con series más largas hay más falsas alarmas."
+      }
+    ]
+  },
+  {
+    "id": "sueldos-dos-paises",
+    "caps": [
+      204
+    ],
+    "caso": "Una organización compara [lo que puede comprar] una enfermera en dos países, cada una con su sueldo en moneda local.",
+    "metodo": "Paridad de poder de compra",
+    "ficha": "paridad-compra",
+    "porque": "Usa lo que cuesta la misma canasta en cada lugar.",
+    "otros": [
+      {
+        "metodo": "Tipo de cambio del mercado",
+        "dice": "Dice cuántos dólares recibiría en el banco, no cuánto compra donde vive."
+      },
+      {
+        "metodo": "Quitar la inflación de cada país",
+        "dice": "Sirve para comparar años dentro de un país."
+      }
+    ]
   }
 ]

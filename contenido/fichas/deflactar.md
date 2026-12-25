@@ -98,6 +98,7 @@ Un porcentaje, una razón o un conteo no tienen precio adentro.
 - **Si el gasto no se parece a la canasta.** Una obra compra cemento, no pan. Se busca un índice de su sector.
 - **Dos veces.** Algunas series ya vienen en soles constantes. Hay que leer el pie del cuadro.
 - **Con meses de por medio.** Una encuesta de todo el año se deflacta con el índice de cada mes de entrevista.
+- **Para comparar con otro país** no basta quitar la inflación: [[paridad-compra]].
 
 ## En R
 ```r

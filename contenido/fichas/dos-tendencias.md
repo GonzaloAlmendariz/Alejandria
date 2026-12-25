@@ -96,6 +96,7 @@ Primero se divide entre la población. Después se mira si los años con más po
 - **Los cambios tienen más ruido,** sobre todo si las cifras vienen de encuestas. Una correlación baja entre cambios no prueba que no haya relación.
 - **También pasa entre lugares:** dos cosas que crecen con el tamaño de la ciudad se correlacionan entre ciudades.
 - **Con pocas series largas** hay pruebas especiales, llamadas de cointegración.
+- **Dos series sin tendencia también pueden parecer relacionadas,** y empeora con más años: [[paseo-azar]].
 
 ## En R
 ```r

@@ -189,6 +189,7 @@ Hace falta que $\sum\bar t_k\Delta c_k$ sea mayor que lo que bajan las tasas. An
 - **Las partes de cada categoría no se leen sueltas,** solo el total de la composición.
 - **Con una encuesta, cada parte tiene error.** Se calcula con réplicas o con remuestreo. Una parte de 2 puntos puede ser azar.
 - **En una planilla,** la misma cuenta separa la brecha de sueldos: [[caso-brecha]].
+- **La misma cuenta separa si un promedio subió porque cada sector mejoró o porque la gente cambió de sector:** [[productividad-sectores]].
 
 ## En R
 ```r
