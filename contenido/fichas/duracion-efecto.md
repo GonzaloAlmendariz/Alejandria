@@ -14,6 +14,7 @@ figura: duracion-efecto
 confunde:
   - [resultado-sustituto, "Allí se mide algo rápido para adivinar lo que tarda. Aquí ya se midió el resultado y se pregunta cuánto dura."]
   - [valor-presente, "**\"Si el efecto se apaga, el programa no valió la pena.\"** Es falso. Lo que se ganó mientras duró ya se ganó. La otra ficha dice cómo se suman pagos de años distintos."]
+  - [despues-proyecto, "Esa cuenta qué sigue en pie de lo que el proyecto dejó, como comités o pozos. Esta sigue a las personas."]
 ---
 ## La idea
 En Uganda se dio dinero a grupos de jóvenes para empezar un oficio. A los cuatro años ganaban 38 % más que quienes no lo recibieron. A los nueve ya no se distinguían. Un informe hecho a los cuatro años y otro hecho a los nueve contarían historias opuestas, y los dos tendrían razón.

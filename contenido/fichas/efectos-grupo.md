@@ -13,6 +13,7 @@ figura: efectos-grupo
 confunde:
   - [interaccion, "**\"Funcionó en las mujeres y no en los hombres, porque solo en ellas es significativo.\"** Es falso. Hay que probar la diferencia entre los dos efectos. La otra ficha muestra cómo se escribe en una regresión. Aquí, cómo se decide si hay diferencia."]
   - [subgrupos, "Esa ficha estima un dato dentro de un grupo. Aquí se comparan dos efectos."]
+  - [enfoque-genero, "Esa dice qué preguntar para no pasar por alto a mujeres ni a hombres. Esta, cómo probar que dos grupos responden distinto."]
 ---
 ## La idea
 El efecto promedio puede esconder que a unos les sirvió mucho y a otros nada. Interesa saberlo, porque dice a quién dirigir el programa. También es la parte de un informe donde más se encuentran cosas que no existen.

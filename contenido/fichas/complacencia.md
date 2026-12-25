@@ -7,6 +7,7 @@ figura: complacencia
 confunde:
   - [aquiescencia, "**\"Si los dos grupos responden la misma encuesta, este problema se cancela.\"** Es falso. Se cancela solo si agradan por igual. El grupo con programa tiene más motivos: sabe qué se le enseñó y a quién agradecer."]
   - [sensible, "Las preguntas sensibles se responden mal por vergüenza o miedo, en cualquier encuesta. Aquí el motivo es el propio programa."]
+  - [antes-recordado, "Esa trata de otra causa: al aprender, la gente se juzga con más exigencia."]
 ---
 ## La idea
 Un programa enseña a lavarse las manos. Al final pregunta: "¿Se lava las manos antes de comer?". Quien asistió a seis charlas sabe qué respuesta se espera.

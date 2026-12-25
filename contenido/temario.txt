@@ -449,6 +449,15 @@ propension-respuesta|81|B|Propensión a responder|no-responde|pesos-participacio
 respuestas-tardias|81|B|Respuestas tardías|no-responde|segunda-visita
 opcion-no-sabe|81|B|Opción "No sabe"|redaccion|cambio-pregunta
 duracion-cuestionario|81|B|Duración de un cuestionario|prueba-piloto|cuestionario-dividido
+comparacion-pares|82|C|Comparación por parejas|si-no,verosimilitud,derivada|mejor-peor
+ordenar-opciones|82|B|Preguntas de ordenar|orden-preguntas|comparacion-pares
+matriz-preguntas|82|B|Preguntas en cuadro|escalas|respuestas-apuradas
+preguntas-filtro|82|B|Preguntas filtro|respuesta-pasos|duracion-cuestionario
+lista-si-no|82|B|Lista con sí o no en cada opción|redaccion|varias-menciones
+deslizador|82|B|Barra para contestar|escalas|modo
+rangos-respuesta|82|B|Rangos de una pregunta de frecuencia|respuesta-pasos|recuerdo
+ingreso-tramos|82|B|Ingreso por tramos|rangos-respuesta|faltantes,ricos-encuesta
+pregunta-control|82|B|Pregunta de control|condicional|respuestas-apuradas
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -647,3 +656,14 @@ rastreo-gasto|72|B|Rastreo del gasto|indicadores|verificar-registros
 costo-tramite|72|B|Costo de un trámite|camino-usuario|impacto-regulatorio
 impacto-regulatorio|72|B|Impacto de una norma|costo-beneficio|costo-tramite
 pago-resultados|72|C|Pago por resultados|poder,normal|trampas-meta
+adicionalidad|73|C|Adicionalidad|contrafactual|sroi,sorteo-dos-niveles
+evaluar-capacitacion|73|B|Evaluación de una capacitación|correlacion|barreras-conducta
+antes-recordado|73|B|El antes recordado|linea-base|complacencia
+evaluar-campana|73|B|Evaluación de una campaña|contrafactual,mal-elegidos|series-interrumpidas
+incidencia-politica|73|B|Incidencia en una política|contribucion|mapa-actores
+red-organizaciones|73|B|Trabajo conjunto entre organizaciones|densidad-red|centralidad,mapa-actores
+despues-proyecto|73|B|Lo que queda después de un proyecto|criterios-evaluacion|duracion-efecto
+enfoque-genero|73|B|Enfoque de género en una evaluación|efectos-grupo|empoderamiento
+evaluacion-participativa|73|B|Evaluación participativa|etica-evaluacion|cambio-significativo
+matriz-riesgos|73|B|Riesgos de un proyecto|valor-esperado|simulacion-montecarlo
+dinero-especie|73|B|Ayuda en dinero o en alimentos|costo-efectividad|funciona-transferencias

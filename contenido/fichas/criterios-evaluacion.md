@@ -7,6 +7,7 @@ respuesta: "Son seis preguntas para juzgar un programa: si hacía falta, si enca
 figura: criterios-evaluacion
 confunde:
   - [contrafactual, "**\"Toda evaluación mide impacto.\"** Es falso. Medir impacto es responder una de las seis preguntas, y necesita un contrafactual. Saber si el servicio se entregó bien o cuánto costó se responde con otros datos."]
+  - [despues-proyecto, "Esa desarrolla uno de los criterios, la sostenibilidad: qué mirar y cuándo volver."]
 ---
 ## La idea
 Un cliente pide "una evaluación". Puede querer saber si el programa se ejecutó como estaba previsto, si valió lo que costó o si cambió la vida de la gente. Cada pregunta lleva a otro diseño, otro plazo y otro presupuesto. Los seis **criterios de la OCDE** (*OECD DAC criteria*) ayudan a decidir cuál es.

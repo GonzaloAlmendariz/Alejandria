@@ -166,7 +166,7 @@ export const curvaSuave: Figura = (c) => {
     const la = 10 ** (m.valor() * 0.75 - 1.5), [f, ...h] = resuelve(la, [y, ...base]), g = suma(h.map((q, i) => q[i])) - 1, W = s.ancho(), H = 262, X = (v: number) => 30 + v * (W - 40), Y = (v: number) => 212 - ((v - 2) / 12) * 186;
     const N = conNotas(W, H, rec(22, 20, W - 22, 196, C.poblacion) + txt(0, 12, "Satisfacción", { t: 14 }) + t.map((v, i) => circ(X(v), Y(y[i]), 5, C.muestra, BORDE)).join("") + quebrada(f.map((v, i): P2 => [X(t[i]), Y(v)]), C.estimacion, 5) + [20, 40, 60, 80].map((k) => txt(X((k - 18) / 62), 236, k, { a: "middle", t: 14 })).join("") + txt(W, 258, "edad", { a: "end", t: 14 }), {});
     s.pon(W, N.H, N.s);
-    nota.textContent = `Forma usada: ${num(g, 1)} grados. ${g > 12 ? "La curva persigue el azar de cada punto." : g < 1.6 ? "Doblarse es tan caro que sale casi una recta, y se pierde la subida del final." : "Sigue la bajada y la subida sin perseguir cada punto."}`;
+    nota.textContent = `Forma usada: ${num(g, 1)} ${num(g, 1) === "1" ? "grado" : "grados"}. ${g > 12 ? "La curva persigue el azar de cada punto." : g < 1.6 ? "Doblarse es tan caro que sale casi una recta, y se pierde la subida del final." : "Sigue la bajada y la subida sin perseguir cada punto."}`;
   };
   c.dibuja(pinta);
 };
