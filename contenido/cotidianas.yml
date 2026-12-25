@@ -13,7 +13,6 @@ error-estandar: [otra encuesta daría un número distinto, suerte de la muestra,
 intervalo: [rango, desde hasta, más menos, entre tanto y tanto]
 cuanta-gente: [cuánta gente para un margen, número de encuestas, cuántos entrevistar, puntos de error, más o menos puntos, alcanza con, proporción, porcentaje]
 peso-idea: ["el peso, la idea", cada persona vale distinto, una persona cuenta por varias, expandir, unos pesan más]
-peso-idea: ["el peso, la idea", cada persona vale distinto, una persona cuenta por varias, cuenta por varias personas, expandir, unos pesan más]
 condicional: [condicional y Bayes, de los que, entre los que, prueba positiva, falsa alarma, al revés]
 independencia: [no tiene nada que ver, no influye]
 promedio-grupo: [promedio dentro de un grupo, promedio por distrito, promedio de cada salón, juntar promedios]
