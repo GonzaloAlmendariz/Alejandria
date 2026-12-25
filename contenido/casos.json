@@ -2100,6 +2100,66 @@
     ]
   },
   {
+    "id": "precio-de-un-curso",
+    "caps": [
+      88
+    ],
+    "caso": "Un instituto cobró dos precios en semanas sorteadas. Quiere saber [qué precio le deja más, después de sus costos].",
+    "metodo": "Elasticidad del precio",
+    "ficha": "elasticidad-precio",
+    "porque": "Con las ventas a dos precios se calcula cuánto reacciona la gente, y con el costo, el precio que deja más.",
+    "otros": [
+      {
+        "metodo": "Escoger el precio con más matrículas",
+        "dice": "Más matrículas pueden dejar menos dinero."
+      },
+      {
+        "metodo": "Preguntar si el precio les parece caro",
+        "dice": "Casi todos dicen que sí, y no dice cuántos se irían."
+      }
+    ]
+  },
+  {
+    "id": "mejoras-de-una-clinica",
+    "caps": [
+      88
+    ],
+    "caso": "Una clínica tiene diez mejoras posibles. Quiere separar [las que alegran de las que solo evitan quejas].",
+    "metodo": "Modelo de Kano",
+    "ficha": "kano",
+    "porque": "Pregunta qué se sentiría si la mejora está y qué si no está.",
+    "otros": [
+      {
+        "metodo": "Preguntar cuánto importa cada una",
+        "dice": "Casi todo sale importante, y no separa los dos casos."
+      },
+      {
+        "metodo": "Contar las quejas",
+        "dice": "Dice qué falla hoy, y no qué alegraría."
+      }
+    ]
+  },
+  {
+    "id": "rival-de-una-marca",
+    "caps": [
+      88
+    ],
+    "caso": "Una marca chica comparte muchos clientes con la líder y algunos con otra marca chica. Quiere saber [cuál es su rival cercana].",
+    "metodo": "Clientes compartidos entre marcas",
+    "ficha": "clientes-compartidos",
+    "porque": "Compara lo compartido con lo que toca por el tamaño de cada marca.",
+    "otros": [
+      {
+        "metodo": "Tomar la que comparte más clientes",
+        "dice": "Siempre saldría la más grande."
+      },
+      {
+        "metodo": "Preguntar qué marca se parece más",
+        "dice": "Dice cómo las ven, y no si las compra la misma gente."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
