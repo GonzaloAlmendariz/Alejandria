@@ -87,6 +87,7 @@ Si el equipo no usa Git, sirve la fecha más una nota de cambios en `LEEME.md`. 
 - **Los paquetes cambian.** El código de hoy puede dar otra cosa en tres años. Se anota la versión de cada uno, o se congelan con `renv`.
 - **Git no es para bases con datos personales.** Ahí va el código. La base se guarda en un lugar con permisos: [[anonimizar]].
 - **Para mirar algo una vez,** una hoja de cálculo está bien. Si el número va al informe, pasa al código.
+- **El último paso,** que las cifras lleguen solas al documento, está en [[informe-r]].
 
 ## En R
 ```r

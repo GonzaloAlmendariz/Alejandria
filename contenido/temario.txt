@@ -739,6 +739,19 @@ suma-doble|95|B|Sumas dobles|sumatorias|promedio-grupo
 tiende-a|95|B|Significado de tender a un valor|desigualdades|limite-central
 cifras-redondeo|95|B|Redondeo y número de decimales|error-estandar|redondeo-total
 si-entonces|95|B|Condición necesaria y suficiente|condicional|probabilidad-al-reves
+leer-codigo|96|B|Lectura de un código de R|clave-base|leer-formula
+leer-sav|96|B|Archivos de SPSS en R|leer-codigo,codigos-especiales|diccionario-base
+factores-r|96|B|Orden de las categorías en R|leer-codigo|grafico
+vacios-r|96|B|Datos vacíos en R|leer-codigo,codigos-especiales|faltantes
+recodificar-r|96|B|Recodificación en R|vacios-r,factores-r|reglas-base
+porcentajes-grupo-r|96|B|Porcentajes por grupo en R|leer-codigo,tabla-cruzada|publicable
+declarar-diseno|96|B|Diseño de la muestra en R|leer-codigo,peso,ultimo|replicas,estrato-solo
+tablas-diseno|96|B|Tablas con intervalos en R|declarar-diseno,intervalo|rao-scott
+muchas-preguntas|96|B|Una función para muchas preguntas|porcentajes-grupo-r|muchas
+grafico-r|96|B|Gráfico de barras en R|factores-r,grafico|textos-grafico
+llevar-excel|96|B|Tablas de R a Excel|leer-codigo,fechas-textos|tabla-informe
+informe-r|96|B|Informes en serie con Quarto|muchas-preguntas,analisis-reproducible|publicable
+errores-r|96|B|Mensajes de error en R|leer-codigo|analisis-reproducible
 demostrar|95|C|Maneras de demostrar|si-entonces,sumatorias|jensen
 rango-casi-todos|94|B|Rango que contiene a casi todos|normal,prediccion|intervalo-conforme
 quiebre-serie|93|B|Búsqueda de un quiebre|muchas,dos-medias|series-interrumpidas

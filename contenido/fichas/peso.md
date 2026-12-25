@@ -278,6 +278,7 @@ El error está en el porcentaje de la región. Contar las encuestas juntas le da
 - **No basta para calcular el error.** También hacen falta los estratos y los conglomerados.
 - **Los pesos muy desiguales restan precisión:** ve [[desiguales|efecto de los pesos desiguales]].
 - **El peso final de una encuesta tiene más pasos:** ve [[factor-expansion|factor de expansión paso a paso]].
+- **En R,** los pesos se declaran junto con los estratos y los conglomerados: [[declarar-diseno]].
 
 :::anota
 $$\pi_i=0\;\Rightarrow\;w_i=\n{1}{\frac10}$$
