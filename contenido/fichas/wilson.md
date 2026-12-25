@@ -95,6 +95,7 @@ La muestra efectiva es $800/2=400$. Con ella, Wilson va de 0.7 % a 3.2 %. En R, 
 - **Con muchos casos y un porcentaje entre 20 y 80,** las dos fórmulas dan casi lo mismo. La usual es más fácil de explicar.
 - **En una muestra compleja,** la $n$ de la fórmula es la efectiva.
 - **No sirve para comparar dos porcentajes** mirando si se tocan. Se calcula el intervalo de la diferencia: [[dos-proporciones|dos proporciones]].
+- **Si no apareció ningún caso** basta una regla más simple: [[ningun-caso]].
 
 ## En R
 ```r

@@ -515,6 +515,14 @@ acceso-internet|89|B|Acceso y uso de internet|persona-hogar|tamano-hogar,encuest
 niveles-electricidad|89|B|Niveles de acceso a la electricidad|agua-saneamiento|deficit-vivienda
 estrategias-comida|89|B|Estrategias ante la falta de comida|hambre|diversidad-dieta
 ingreso-minimo|89|B|Ingreso mínimo declarado|pobreza,log|ricos-encuesta,bienestar
+grupos-azar|100|C|Sorteo por tamaño en grupos al azar|horvitz,varianzas,con-reemplazo,entre-dentro|varianza-parejas,unidades-seguras
+unidades-seguras|100|B|Unidades que entran seguro|inclusion,horvitz|estratos
+primera-tamano|100|B|Primera unidad por tamaño|sesgo-razon|contar-muestras
+muestra-mapa|100|B|Muestra repartida en un mapa|sistematico|cubo,conglomerados
+seleccion-controlada|100|B|Selección controlada|estratos,varianza-parejas|cubo
+posestratos|100|B|Estratos aplicados después del campo|estratos,calibracion|no-responde
+vecinos-sistematico|100|B|Error del muestreo sistemático|sistematico,n-1|replicas
+partes-diseno|100|B|Partes del efecto de diseño|deff,desiguales|cuantos-manzana
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -695,6 +703,18 @@ combinar-pronosticos|93|C|Promedio de varios pronósticos|varianzas,var-combinac
 pronosticos-suman|93|B|Pronósticos que deben sumar|pronostico-simple,varianza-inversa|combinar-pronosticos
 demanda-intermitente|93|B|Pedidos con muchos ceros|suavizamiento,error-pronostico|muchos-ceros
 efecto-repartido|93|B|Efecto repartido en varios meses|recta|series-interrumpidas
+muestra-correlacion|94|B|Muestra para una correlación|correlacion,poder|muestra-regresion
+muestra-regresion|94|C|Muestra para una regresión|tamano,colinealidad|omitida
+muestra-modelo|94|B|Muestra para un modelo de predicción|sobreajuste,si-no|contraccion
+muestra-interaccion|94|C|Muestra para comparar efectos|interaccion,tamano|tamano-comparar
+reparto-grupos|94|C|Reparto entre programa y comparación|tamano-comparar,minimo|lagrange
+poder-simulacion|94|B|Poder por simulación|poder,icc|simulacion-montecarlo
+poder-observado|94|B|Poder calculado después|poder,no-es-no|efecto-inflado
+ningun-caso|94|B|Ningún caso encontrado|independencia,intervalo|wilson,prueba-piloto
+desviacion-piloto|94|B|Desviación tomada de un piloto|tamano,prueba-piloto|ji-t-f
+una-cola|94|B|Pruebas de una cola|valor-p,poder|equivalencia
+muestra-precision|94|B|Muestra según la precisión|tamano-comparar,emd|cuanta-gente
+rango-casi-todos|94|B|Rango que contiene a casi todos|normal,prediccion|intervalo-conforme
 quiebre-serie|93|B|Búsqueda de un quiebre|muchas,dos-medias|series-interrumpidas
 reemplazar-estimacion|92|B|Uso de un valor estimado|error-estandar,grandes-numeros|t-no-z
 policorica|91|B|Correlación entre preguntas de pocas opciones|correlacion,normal|factorial

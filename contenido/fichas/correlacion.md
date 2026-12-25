@@ -229,6 +229,7 @@ Se usa al comparar dos mediciones: el promedio y la diferencia dan información 
 - **Entre dos series de años** sale alta casi siempre: [[dos-tendencias]].
 - **Para quitar lo que explica una tercera variable** está la [[correlacion-parcial]].
 - **Con preguntas de pocas opciones** sale más baja que la relación entre las opiniones: [[policorica]].
+- **Con pocos casos el intervalo es muy ancho.** Cuántos hacen falta está en [[muestra-correlacion]].
 
 ## En R
 ```r

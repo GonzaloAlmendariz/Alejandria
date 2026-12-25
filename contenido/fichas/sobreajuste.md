@@ -97,6 +97,7 @@ $40\cdot0.05=2$. Además, los coeficientes de las elegidas suelen salir más gra
 - **Los métodos automáticos** (bosques, redes) no siguen esta cuenta de $p$. El control sigue siendo el mismo: datos que no vieron.
 - **Ganarle a un modelo muy simple** es la prueba que falta: [[comparar-simple]].
 - **Dejar que el programa elija las variables** es una manera segura de sobreajustar: [[seleccion-por-pasos]].
+- **Cuántos casos hacen falta** para que el sobreajuste sea chico se calcula antes: [[muestra-modelo]].
 
 ## En R
 ```r

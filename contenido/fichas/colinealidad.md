@@ -199,6 +199,7 @@ Con $r$ cerca de 1 crece sin límite. Los datos dicen bien cuánto suman los dos
 - **La edad y su cuadrado** siempre tienen un VIF alto. No importa: se leen juntas.
 - **Una categórica** da un VIF por columna, que cambia con la referencia. Hay una versión para la variable entera.
 - **Para predecir** en datos parecidos no estorba. Falla si en los datos nuevos las variables dejan de moverse juntas.
+- **Al planear un estudio** el mismo número dice cuánta muestra agrega un control parecido: [[muestra-regresion]].
 
 ## En R
 ```r

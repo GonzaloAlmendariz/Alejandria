@@ -2220,6 +2220,66 @@
     ]
   },
   {
+    "id": "hospital-enorme",
+    "caps": [
+      100
+    ],
+    "caso": "Se eligen 4 hospitales según sus camas. Uno solo tiene el 40 % de las camas de la región, y [su probabilidad de salir da más de 1].",
+    "metodo": "Unidades que entran seguro",
+    "ficha": "unidades-seguras",
+    "porque": "Entra sin sorteo y con peso 1. Con los demás se rehace la cuenta.",
+    "otros": [
+      {
+        "metodo": "Escribir 1 y dejar igual a los demás",
+        "dice": "Las otras probabilidades ya no suman los lugares que quedan."
+      },
+      {
+        "metodo": "Dejarlo fuera del estudio",
+        "dice": "El resultado no incluiría el 40 % de las camas."
+      }
+    ]
+  },
+  {
+    "id": "telefono-sin-grupos",
+    "caps": [
+      100
+    ],
+    "caso": "Una encuesta por teléfono no sabía si contestaba alguien de ciudad o de campo. El censo dice cuánta gente hay en cada uno. [El campo ya terminó] y se quiere bajar el error.",
+    "metodo": "Estratos aplicados después del campo",
+    "ficha": "posestratos",
+    "porque": "Cada grupo pesa lo que dice el censo. Se recupera casi toda la ganancia de estratificar.",
+    "otros": [
+      {
+        "metodo": "Estratificar la muestra",
+        "dice": "Había que saber el grupo antes de sortear."
+      },
+      {
+        "metodo": "Repetir la encuesta por grupos",
+        "dice": "Cuesta otra encuesta para ganar casi lo mismo."
+      }
+    ]
+  },
+  {
+    "id": "nueve-casillas",
+    "caps": [
+      100
+    ],
+    "caso": "Alcanza para visitar tres mercados. Tienen que estar [las tres zonas y los tres tamaños], y el cliente exige que haya sorteo.",
+    "metodo": "Selección controlada",
+    "ficha": "seleccion-controlada",
+    "porque": "Se arman las combinaciones que cumplen las dos cosas y se sortea una de ellas.",
+    "otros": [
+      {
+        "metodo": "Un sorteo aparte en cada zona",
+        "dice": "Puede salir el mismo tamaño en las tres."
+      },
+      {
+        "metodo": "Elegir a mano los tres",
+        "dice": "Cubre todo, pero no hay sorteo."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -3996,6 +4056,66 @@
       {
         "metodo": "Índice de Theil",
         "dice": "Mide desigualdad entre personas, no el motivo del cambio."
+      }
+    ]
+  },
+  {
+    "id": "sirve-mas-mujeres",
+    "caps": [
+      94
+    ],
+    "caso": "Un programa de crédito sube el ingreso. El donante quiere saber [si el efecto es mayor en mujeres que en hombres].",
+    "metodo": "Muestra para comparar efectos",
+    "ficha": "muestra-interaccion",
+    "porque": "La pregunta es sobre la diferencia entre dos efectos, que tiene el doble de error y suele ser más chica que el efecto.",
+    "otros": [
+      {
+        "metodo": "Muestra para el efecto general",
+        "dice": "Alcanza para decir que el programa funciona, no en quién funciona más."
+      },
+      {
+        "metodo": "Calcular la muestra de cada sexo por separado",
+        "dice": "Sirve para ver el efecto en cada grupo. Que uno sea significativo y el otro no, no los compara."
+      }
+    ]
+  },
+  {
+    "id": "expedientes-sin-error",
+    "caps": [
+      94
+    ],
+    "caso": "Se revisaron 80 contratos elegidos al azar y [ninguno tuvo irregularidades]. La jefatura quiere saber qué se puede asegurar del archivo completo.",
+    "metodo": "Regla para ningún caso",
+    "ficha": "ningun-caso",
+    "porque": "Con cero casos el margen habitual da cero. La regla dice hasta qué porcentaje sigue siendo creíble: cerca de 4 %.",
+    "otros": [
+      {
+        "metodo": "Intervalo usual para un porcentaje",
+        "dice": "Da 0 más o menos 0, como si se hubiera revisado todo."
+      },
+      {
+        "metodo": "Decir que no hay irregularidades",
+        "dice": "La muestra no permite afirmarlo. Pueden quedar varias entre los contratos sin revisar."
+      }
+    ]
+  },
+  {
+    "id": "tiempo-atencion",
+    "caps": [
+      94
+    ],
+    "caso": "Una municipalidad quiere anunciar [en cuánto tiempo se atiende a casi todos los vecinos], con 100 atenciones medidas.",
+    "metodo": "Rango que contiene a casi todos",
+    "ficha": "rango-casi-todos",
+    "porque": "El anuncio es sobre las personas, no sobre el promedio. Este rango promete cubrir a 95 de cada 100.",
+    "otros": [
+      {
+        "metodo": "Intervalo de confianza del promedio",
+        "dice": "Dice dónde está el promedio. Casi la mitad de los vecinos esperará más."
+      },
+      {
+        "metodo": "El tiempo promedio",
+        "dice": "La gente que tarda más quedaría fuera del anuncio."
       }
     ]
   },

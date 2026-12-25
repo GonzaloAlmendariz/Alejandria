@@ -143,6 +143,7 @@ El error está en el error estándar de la diferencia. Las varianzas de los dos 
 - **Que se pueda detectar no lo hace probable.** Se compara con lo que lograron programas parecidos: ve [[efecto-esperable|efecto que se puede esperar]].
 - **No se calcula con el efecto observado.** Usa la varianza y el diseño.
 - **El 2.8 supone muchos grupos sorteados.** Con pocos, el número es mayor.
+- **Detectar no es medir bien.** Si importa de cuánto es el efecto, la muestra se calcula por [[muestra-precision|precisión]].
 
 ## En R
 ```r
