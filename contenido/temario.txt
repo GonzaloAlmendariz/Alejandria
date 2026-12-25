@@ -454,3 +454,11 @@ usuarios-estudio|46|B|Usuarios del estudio|terminos-referencia|matriz-evaluacion
 control-calidad|46|B|Control de calidad del análisis|independencia,revisar-evaluacion|supervision
 resumen-ejecutivo|46|B|Resumen ejecutivo|hallazgos,presentar-efecto|
 presion-resultados|46|B|Presión sobre los resultados|hallazgos,plan-analisis|etica-evaluacion
+diseno-factorial|47|C|Diseño factorial|varias-versiones,interaccion|efecto-inflado
+diseno-cruzado|47|C|Diseño cruzado|pareadas,correlacion|icc
+mirar-antes|47|C|Mirar los datos antes de tiempo|prueba-rapida,muchas|valor-p
+asignacion-adaptativa|47|B|Asignación adaptativa|varias-versiones,conjugados|mirar-antes
+por-turnos|47|B|Sorteo por turnos|prueba-rapida,icc|diseno-cruzado
+a-quien-sirve|47|B|A quién le sirve más|efectos-grupo,sobreajuste|arboles
+resultado-sustituto|47|B|Resultado sustituto|mediacion,indicadores|valor-informacion
+barreras-conducta|47|B|Barreras de una conducta|teoria-cambio|prueba-rapida
