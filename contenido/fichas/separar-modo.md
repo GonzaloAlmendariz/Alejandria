@@ -1,6 +1,6 @@
 ---
 en: mixed-mode surveys, selection and measurement effects
-simbolos: [D, S, M, w]
+simbolos: [D, M, w]
 alias: [mezcla de modos, modos mixtos, encuesta mixta, efecto de medición, efecto de selección, mixed mode, mixed-mode, cambio de modo]
 preguntas: ["¿Puedo juntar entrevistas telefónicas y por internet?", "¿El cambio es real o es porque cambié de modo?", "¿Cómo separo quién contesta de cómo contesta?"]
 respuesta: "Es partir en dos la diferencia entre modos: quiénes eligieron cada uno, y cuánto cambia la respuesta de una misma persona según el medio."

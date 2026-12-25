@@ -1,6 +1,6 @@
 ---
 en: area frame agricultural survey, weighted segment estimator
-simbolos: [w, y, s, S]
+simbolos: [w, y, s]
 alias: [encuesta agropecuaria, marco de áreas, segmento de terreno, ENA, chacras, productores, parcelas, area frame, weighted segment]
 preguntas: ["¿Cómo sorteo productores si no hay lista?", "¿Qué hago si una chacra se sale del segmento?", "¿Qué es la ENA?"]
 respuesta: "Es una encuesta que sortea pedazos de terreno en un mapa y entrevista a quienes los trabajan. A cada productor se lo cuenta según la tierra que cayó adentro."
