@@ -225,6 +225,7 @@ Se usa al comparar dos mediciones: el promedio y la diferencia dan información 
 - **La medición imprecisa la reduce.** Si las dos variables se miden con error, la correlación observada es menor que la real: [[fiabilidad|fiabilidad]].
 - **En una muestra por conglomerados,** el intervalo de Fisher sale demasiado angosto.
 - **Con promedios de distritos o países,** la correlación habla de lugares y no de personas: [[falacia-ecologica|falacia ecológica]].
+- **Una correlación alta no dice que dos medidas den lo mismo.** Para eso se miran las diferencias: [[limites-acuerdo]].
 
 ## En R
 ```r

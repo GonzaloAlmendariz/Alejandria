@@ -116,6 +116,7 @@ A los 40 años el efecto es $50+2\cdot40=130$ soles. Si se resta 40 a la edad an
 - **Deja siempre $x$ y $z$ sueltas** en el modelo, además del producto.
 - **La recta en $z$ es un supuesto.** Con edad, prueba también por tramos.
 - **Depende de la escala.** Puede haber interacción en puntos y no en porcentajes, o al revés.
+- **Con un resultado de sí o no,** la interacción depende de si se mide en puntos o en veces: [[interaccion-escala]].
 
 ## En R
 ```r
