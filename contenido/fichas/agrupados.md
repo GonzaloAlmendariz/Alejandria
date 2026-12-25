@@ -243,6 +243,7 @@ Por la ficha de la recta, bastan los promedios de cada valor de $x$, con peso ig
 - **Donde no hay acuerdo.** Unos aconsejan agrupar por lo más grande, por prudencia. Otros responden que decide cómo se sorteó, y que agrupar de más agranda el error sin motivo. En encuestas por conglomerados las dos posturas llevan a lo mismo: la unidad que se sorteó primero.
 - **Poner efectos fijos por aula no reemplaza agrupar,** si lo que comparan los compañeros no es solo un nivel común.
 - **Grupos de tamaños muy distintos** se comportan como si fueran menos.
+- **Si los grupos vecinos también se parecen,** agrupar por distrito no basta. Mira [[regresion-espacial|la regresión con datos de zonas]].
 
 ## En R
 ```r

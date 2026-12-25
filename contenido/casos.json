@@ -1260,6 +1260,66 @@
     ]
   },
   {
+    "id": "voto-por-mesa",
+    "caps": [
+      42
+    ],
+    "caso": "Un medio tiene los resultados [por distrito] y quiere decir cómo votaron los jóvenes.",
+    "metodo": "Límites con los totales, o una encuesta",
+    "ficha": "falacia-ecologica",
+    "porque": "Con datos de distritos solo se sabe entre qué valores puede estar el voto joven. Para saberlo hay que preguntar a personas.",
+    "otros": [
+      {
+        "metodo": "Correlación entre porcentaje de jóvenes y de votos",
+        "dice": "Habla de distritos. En uno con más jóvenes, los que cambian el voto pueden ser los demás."
+      },
+      {
+        "metodo": "Regresión entre distritos",
+        "dice": "Supone que los jóvenes votan igual en todas partes."
+      }
+    ]
+  },
+  {
+    "id": "mancha-en-el-sur",
+    "caps": [
+      42
+    ],
+    "caso": "Un mapa de anemia por provincia [parece tener una mancha] en el sur. Se pregunta si puede ser casualidad.",
+    "metodo": "Índice de Moran con repartos al azar",
+    "ficha": "moran",
+    "porque": "Compara cada provincia con sus vecinas y mira cuántos mapas barajados llegan a tanto parecido.",
+    "otros": [
+      {
+        "metodo": "Mirar el mapa con otros colores",
+        "dice": "El ojo encuentra manchas hasta en mapas al azar."
+      },
+      {
+        "metodo": "Prueba de diferencia entre sur y norte",
+        "dice": "La división se eligió después de ver la mancha."
+      }
+    ]
+  },
+  {
+    "id": "segunda-posta",
+    "caps": [
+      42
+    ],
+    "caso": "Hay presupuesto para una posta más y se tienen [las coordenadas y la población de cada caserío].",
+    "metodo": "Tiempo de viaje y cobertura",
+    "ficha": "acceso-servicios",
+    "porque": "Se calcula cuánta gente quedaría a menos de una hora con cada ubicación, y cuánto caminaría quien está peor.",
+    "otros": [
+      {
+        "metodo": "Contar postas por distrito",
+        "dice": "No dice quién llega. Mucha gente se atiende en el distrito vecino."
+      },
+      {
+        "metodo": "Poner la posta en el centro del mapa",
+        "dice": "El centro del mapa puede no tener a nadie."
+      }
+    ]
+  },
+  {
     "id": "ganancia-mensual",
     "caps": [
       45

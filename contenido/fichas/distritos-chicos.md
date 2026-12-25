@@ -103,6 +103,7 @@ El promedio de una escuela con 20 alumnos cambia mucho por dos alumnos muy bueno
 - **Suavizar esconde un problema real** en un distrito chico. Para vigilar brotes se miran los casos y no la tasa suavizada.
 - **El valor de $m$ no se elige al gusto.** Se estima con lo que varían los distritos entre sí, como en un [[multinivel|modelo multinivel]].
 - **Con 1900 distritos,** cerca de 95 quedan fuera del 95 % solo por azar. Se suele agregar un segundo límite, de 99.8 %.
+- **En un mapa de colores** el problema no se ve, y además depende de los cortes: [[mapas-coropletas|mapa de colores por zona]]. Para buscar focos hacen falta los vecinos: [[zonas-calientes]].
 
 ## En R
 ```r
