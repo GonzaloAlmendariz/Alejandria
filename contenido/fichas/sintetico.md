@@ -222,7 +222,7 @@ Supón que la política fue en la mitad del período previo. Busca los pesos con
 ## Cuándo no vale
 - **Si el pasado no se copia bien,** la comparación posterior no es válida.
 - **Si a un donante le pasó algo grande** en los mismos años, la brecha también lo recoge.
-- **Hay un solo caso.** Si en tu región pasó otra cosa el mismo año, el método no puede separarla.
+- **Hay un solo caso.** Si en tu región pasó otra cosa el mismo año, el método no puede separarla. Con muchos meses de datos se puede comparar con [[series-interrumpidas|series de tiempo interrumpidas]].
 
 ## En R
 ```r

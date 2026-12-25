@@ -258,6 +258,7 @@ $$\frac{\n{1}{2.25}+\n{2}{0+0}+2.25}4=1.125$$
 - **Si se sortearon escuelas o distritos,** $n$ es el número de escuelas, no el de alumnos: [[sortear-manzanas|asignación por manzanas]].
 - **Si se analizan solo los que cumplieron,** se rompe el sorteo.
 - **Si un grupo se enteró y el otro se desanimó,** mides también ese desánimo.
+- **Un buen sorteo también puede dejar grupos distintos,** sobre todo si son pocos: ve [[balance|balance inicial]] y [[sorteo-estratos|sorteo por estratos]].
 - **No dice nada de otro lugar.** Ve [[otro-lugar|validez externa]].
 
 ## En R
