@@ -118,6 +118,7 @@ $100(e^{0.05}-1)=5.1$ y $100(e^{0.70}-1)=101.4$.
 - **No hay logaritmo de cero.** Si sumas 1 antes de tomarlo, el coeficiente pasa a depender de si mides en soles o en miles.
 - **Resume el centro con la media geométrica.** El promedio de los logaritmos lleva a esa media, que es menor que la aritmética. Dos grupos pueden tener el mismo ingreso medio y distinto promedio de logaritmos.
 - **"Puntos" y "por ciento" siguen siendo distintos.** Si $y$ ya es un porcentaje, no hace falta logaritmo para hablar de puntos.
+- **Deshacer el logaritmo de una predicción no da el promedio.** Falta un factor: [[volver-logaritmo]].
 
 ## En R
 ```r

@@ -92,6 +92,7 @@ La primera.
 - **El error de medida pesa más.** Al restar queda poca variación real y todo el error de medida.
 - **Desgaste.** Un panel pierde gente, y no al azar.
 - **Con programas que empiezan en fechas distintas,** las dos constantes juntas hacen [[prohibidas|comparaciones prohibidas]].
+- **Solo da el efecto dentro de cada persona.** Para ver también el de entre personas, está [[dentro-entre]].
 
 ## En R
 ```r

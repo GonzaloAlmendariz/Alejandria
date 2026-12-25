@@ -100,6 +100,7 @@ El intervalo va de 14 a 46 soles y no incluye el cero. El $R^2$ responde otra pr
 - **No se compara entre resultados distintos.** El de un modelo del gasto y el del logaritmo del gasto miden variaciones diferentes.
 - **Tampoco dice que haya causa,** por alto que sea.
 - **En una regresión logística** hay varias versiones que imitan al $R^2$ y no coinciden entre sí. No se leen como "parte explicada".
+- **Repartirlo entre las variables** tiene sus reglas y sus trampas: [[importancia-variables]].
 
 ## En R
 ```r

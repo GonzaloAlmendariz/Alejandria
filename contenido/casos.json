@@ -2078,5 +2078,125 @@
         "dice": "Compara lugares de la fila, y en cada año puede haber familias distintas."
       }
     ]
+  },
+  {
+    "id": "diario-o-pregunta",
+    "caps": [
+      64
+    ],
+    "caso": "Cien hogares contestaron un diario de gasto y una pregunta corta. Se quiere saber si la pregunta [puede reemplazar al diario].",
+    "metodo": "Límites de acuerdo",
+    "ficha": "limites-acuerdo",
+    "porque": "Muestran cuánto se desvía la pregunta en promedio y en un hogar cualquiera.",
+    "otros": [
+      {
+        "metodo": "Correlación",
+        "dice": "Dice si suben juntas. Si la pregunta diera siempre la mitad, seguiría siendo 1."
+      },
+      {
+        "metodo": "Prueba de medias pareadas",
+        "dice": "Dice si el sesgo es distinto de cero. No dice cuánto se equivoca en cada hogar."
+      }
+    ]
+  },
+  {
+    "id": "tipos-de-usuarios",
+    "caps": [
+      64
+    ],
+    "caso": "Una encuesta tiene ocho preguntas de [sí o no] sobre lo que hace la gente en internet. Se piden tipos de usuarios.",
+    "metodo": "Clases latentes",
+    "ficha": "clases-latentes",
+    "porque": "Trabaja con respuestas de sí o no y da la probabilidad de ser de cada tipo.",
+    "otros": [
+      {
+        "metodo": "K medias",
+        "dice": "Usa promedios y distancias, pensados para números."
+      },
+      {
+        "metodo": "Análisis factorial",
+        "dice": "Busca escalas de más o menos, no tipos de personas."
+      }
+    ]
+  },
+  {
+    "id": "escala-en-dos-idiomas",
+    "caps": [
+      64
+    ],
+    "caso": "Una escala de confianza se aplicó en castellano y en quechua. Se quiere comparar [el promedio] de los dos grupos.",
+    "metodo": "Invarianza de medición",
+    "ficha": "invarianza",
+    "porque": "Comprueba que, con la misma confianza, los dos grupos marcarían lo mismo.",
+    "otros": [
+      {
+        "metodo": "Comparar los dos promedios con una prueba t",
+        "dice": "Supone justo lo que está en duda: que la escala funciona igual."
+      },
+      {
+        "metodo": "Alfa en cada idioma",
+        "dice": "Dice si las preguntas van juntas dentro de cada grupo. No compara los grupos."
+      }
+    ]
+  },
+  {
+    "id": "gasto-con-ceros",
+    "caps": [
+      65
+    ],
+    "caso": "El 60 % de los hogares no gastó nada en medicinas. Se quiere saber si un seguro cambió [el gasto de todos].",
+    "metodo": "Modelo de dos partes",
+    "ficha": "muchos-ceros",
+    "porque": "Separa quién gasta de cuánto gasta, y junta los dos para el total.",
+    "otros": [
+      {
+        "metodo": "Quitar los ceros",
+        "dice": "Compara a los compradores, que ya no son grupos comparables."
+      },
+      {
+        "metodo": "Regresión del logaritmo del gasto",
+        "dice": "El logaritmo de cero no existe, y sumar 1 cambia el resultado según la unidad."
+      }
+    ]
+  },
+  {
+    "id": "escuela-o-alumno",
+    "caps": [
+      65
+    ],
+    "caso": "Las escuelas donde se estudia más sacan más nota. Se quiere saber si ocurre también [entre compañeros] de una misma escuela.",
+    "metodo": "Efecto dentro y entre grupos",
+    "ficha": "dentro-entre",
+    "porque": "Da un número para compañeros de escuela y otro para comparar escuelas.",
+    "otros": [
+      {
+        "metodo": "Regresión simple",
+        "dice": "Mezcla las dos comparaciones en un número que no contesta ninguna."
+      },
+      {
+        "metodo": "Regresión con los promedios de cada escuela",
+        "dice": "Solo compara escuelas. Usarla para alumnos es una falacia ecológica."
+      }
+    ]
+  },
+  {
+    "id": "logit-en-puntos",
+    "caps": [
+      65
+    ],
+    "caso": "Una logística sobre asistir a clases tiene edad, sexo y zona. Se pide el efecto del programa [en puntos].",
+    "metodo": "Efecto marginal promedio",
+    "ficha": "efecto-promedio",
+    "porque": "Predice a cada persona con y sin programa y promedia las restas.",
+    "otros": [
+      {
+        "metodo": "Razón de momios",
+        "dice": "No está en puntos, y se confunde con \"veces más probable\"."
+      },
+      {
+        "metodo": "Efecto en la persona promedio",
+        "dice": "Describe a alguien que quizá no existe, y da otro número."
+      }
+    ]
   }
 ]

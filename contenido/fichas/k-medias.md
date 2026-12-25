@@ -194,6 +194,7 @@ Un informe podría decir que "tres perfiles explican el 89 % de la variación" e
 - **Con variables de sí o no,** el promedio no es un caso posible. Hay otros métodos, como las clases latentes.
 - **Con casos muy extremos,** uno solo puede formar un grupo.
 - **Para una encuesta con pesos,** los tamaños de los grupos se informan con pesos.
+- **Para preguntas de categorías** se usan las [[clases-latentes]].
 
 ## En R
 ```r

@@ -555,6 +555,29 @@ export const CUENTAS: Record<string, Cuenta> = {
     const h = s.reduce((a, v) => a + ((100 * v) / T) ** 2, 0);
     return { valor: num(h), dice: `Equivale a ${num(10000 / h)} empresas iguales. La mayor tiene ${num((100 * Math.max(...s)) / T)} %.` };
   } },
+  "limites-acuerdo": { campos: [["a", "Primer método", "2 4 6 8"], ["b", "Segundo método, en el mismo orden", "3 4 8 9"]], listas: ["a", "b"], hace: (_, { a, b }) => {
+    if (a.length < 3 || a.length !== b.length) return "Escribe tres casos o más, con las dos medidas en el mismo orden.";
+    const n = a.length, d = b.map((v, i) => v - a[i]), m = d.reduce((s, v) => s + v, 0) / n, s = Math.sqrt(d.reduce((q, v) => q + (v - m) ** 2, 0) / (n - 1));
+    return { valor: `${num(m - 1.96 * s)} y ${num(m + 1.96 * s)}`, dice: `El segundo da en promedio ${num(Math.abs(m))} ${m < 0 ? "menos" : "más"}. El error de cada límite es ${num(s * Math.sqrt(2.92 / n))}.` };
+  } },
+  "cambio-detectable": { campos: [["s", "Desviación de los puntajes", "10"], ["r", "Fiabilidad, de 0 a 1", "0.84"], ["n", "Personas en el grupo", "100"]], hace: ({ s, r, n }) => {
+    if (!(s > 0 && r >= 0 && r <= 1 && n >= 1)) return "La desviación es mayor que cero, y la fiabilidad va de 0 a 1.";
+    const e = s * Math.sqrt(1 - r), c = 1.96 * Math.SQRT2 * e;
+    return { valor: `${num(c)} puntos`, dice: `El error de una medición es ${num(e)}. En el promedio de ${num(n)} personas, el error de medición deja ver cambios desde ${num(c / Math.sqrt(n))}, sin contar el de la muestra.` };
+  } },
+  "momios-riesgo": { campos: [["r", "Razón de momios", "4"], ["p", "Probabilidad en la comparación, en %", "40"]], hace: ({ r, p }) => {
+    if (!(r > 0 && p > 0 && p < 100)) return "La razón es mayor que cero, y la probabilidad va entre 0 y 100.";
+    const q = p / 100, p1 = (r * q) / (1 - q + q * r);
+    return { valor: `${num(p1 / q)} veces`, dice: `La probabilidad pasa de ${num(p)} % a ${num(100 * p1)} %: ${num(100 * Math.abs(p1 - q))} puntos ${p1 < q ? "menos" : "más"}.` };
+  } },
+  "importancia-variables": { campos: [["a", "Correlación de la primera", "0.6"], ["b", "Correlación de la segunda", "0.5"], ["c", "Correlación entre ellas", "0.5"]], hace: ({ a, b, c }) => {
+    if ([a, b, c].some((v) => Math.abs(v) >= 1)) return "Las correlaciones van entre -1 y 1, sin llegar.";
+    const R = (a * a + b * b - 2 * a * b * c) / (1 - c * c);
+    if (R > 1) return "Esas tres correlaciones no pueden darse a la vez.";
+    if (R === 0) return "Las dos correlaciones son cero: no hay nada que repartir.";
+    const s = (R + a * a - b * b) / 2;
+    return { valor: `${num(s)} y ${num(R - s)}`, dice: `Juntas explican ${num(R)}. A la primera le toca ${num((100 * s) / R)} % de esa parte.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */

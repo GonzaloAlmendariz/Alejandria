@@ -91,6 +91,7 @@ El modelo se eligió para interpretar los años de estudio. La educación de los
 ## Cuándo no vale
 - **Si solo quieres describir o predecir,** puedes mostrar todos. Di "se asocia con", y para todos igual.
 - **Si cada variable se sorteó por separado,** como en un experimento con varios factores, todas tienen lectura causal.
+- **Cómo se muestra** en el texto y en el anexo está en [[tabla-regresion]].
 
 ## En R
 ```r
