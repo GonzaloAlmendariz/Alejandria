@@ -284,3 +284,14 @@ observacion|36|B|Observación de campo|fiabilidad|kappa
 codificacion-temas|36|B|Análisis temático|entrevista-profunda|kappa
 metodos-mixtos|36|B|Métodos mixtos|residuos,seleccion-casos|
 calidad-cualitativa|36|B|Calidad de un estudio cualitativo|codificacion-temas,contar-muestras|
+incidencia|38|B|Incidencia y prevalencia|condicional,poisson|empleo
+ajuste-edad|38|C|Estandarización por edad|promedio-grupo,var-combinacion,poisson|incidencia
+razon-estandarizada|38|B|Razón estandarizada|ajuste-edad|regresion-conteos
+distritos-chicos|38|B|Tasas de poblaciones pequeñas|poisson,conjugados|razon-estandarizada
+tabla-vida|38|C|Tabla de vida y esperanza de vida|condicional,esperanza|supervivencia
+fecundidad|38|B|Tasa global de fecundidad|tabla-vida|endes
+crecimiento|38|B|Tasa de crecimiento|log|
+dependencia|38|B|Razón de dependencia|empleo|crecimiento
+kitagawa|38|C|Descomposición de una diferencia|ajuste-edad,sumatorias|
+oaxaca|38|B|Descomposición de una brecha con regresión|kitagawa,recta|omitida
+edad-cohorte|38|B|Edad, periodo y generación|recta,colinealidad|

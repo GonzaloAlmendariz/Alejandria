@@ -410,6 +410,29 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (s === 0 || s === 1) return "Con esos valores todos quedan del mismo lado del corte y no hay nada que comparar.";
     return { valor: num((a * p) / s), dice: `De los elegidos, esa parte cumple de verdad. De los no elegidos, no cumple el ${num((100 * b * (1 - p)) / (1 - s))} %. Se elige al ${num(100 * s)} % de la población.` };
   } },
+  "ajuste-edad": { campos: [["d", "Hechos en cada edad", "160 400"], ["n", "Habitantes de cada edad", "80000 20000"], ["w", "Población estándar en cada edad", "130000 70000"]], listas: ["d", "n", "w"], hace: (_, { d, n, w }) => {
+    if (d.length !== n.length || d.length !== w.length) return "Escribe la misma cantidad de edades en las tres listas.";
+    if (d.some((v, i) => v < 0 || !(n[i] > 0) || v > n[i]) || w.some((v) => v < 0) || !w.some((v) => v > 0)) return "En cada edad, los hechos van de cero hasta los habitantes. La población estándar no puede ser negativa.";
+    const W = w.reduce((a, v) => a + v, 0), D = d.reduce((a, v) => a + v, 0), t = d.reduce((a, v, i) => a + ((w[i] / W) * v) / n[i], 0), e = Math.sqrt(d.reduce((a, v, i) => a + ((w[i] / W) ** 2 * v) / n[i] ** 2, 0));
+    return { valor: num(1000 * t), dice: `Es la tasa ajustada, por mil. Sin ajustar es ${num((1000 * D) / n.reduce((a, v) => a + v, 0))}. El error estándar es ${num(1000 * e)}.${D < 25 ? " Con menos de 25 hechos en total, es poco confiable." : ""}` };
+  } },
+  "razon-estandarizada": { campos: [["o", "Observados", "136"], ["e", "Esperados", "160"]], hace: ({ o, e }) => {
+    if (!(e > 0) || o < 0) return "Los esperados deben ser más de cero y los observados no pueden ser negativos.";
+    if (o === 0) return "Con cero observados la razón es 0 y este intervalo no se puede calcular. Se usa uno exacto de Poisson.";
+    const r = o / e, k = Math.exp(Z / Math.sqrt(o));
+    return { valor: num(r), dice: `El intervalo al 95 % va de ${num(r / k)} a ${num(r * k)}. ${r / k > 1 ? "Hay más de lo esperado." : r * k < 1 ? "Hay menos de lo esperado." : "Incluye el 1: la diferencia puede ser azar."}` };
+  } },
+  crecimiento: { campos: [["p", "Población inicial", "20000"], ["q", "Población final", "26000"], ["t", "Años entre las dos", "8"]], hace: ({ p, q, t }) => {
+    if (!(p > 0 && q > 0 && t > 0)) return "Las dos poblaciones y los años deben ser mayores que cero.";
+    const r = Math.log(q / p) / t;
+    return { valor: `${num(100 * r)} %`, dice: Math.abs(r) < 1e-12 ? "La población no cambió." : `Es el ${r > 0 ? "crecimiento" : "cambio"} por año. A ese ritmo, la población ${r > 0 ? "se duplica" : "baja a la mitad"} en ${num(Math.LN2 / Math.abs(r))} años.` };
+  } },
+  kitagawa: { campos: [["c", "Lugar A: % de cada grupo", "40 60"], ["t", "Lugar A: tasa de cada grupo", "20 55"], ["k", "Lugar B: % de cada grupo", "80 20"], ["u", "Lugar B: tasa de cada grupo", "15 45"]], listas: ["c", "t", "k", "u"], hace: (_, { c, t, k, u }) => {
+    if ([t, k, u].some((l) => l.length !== c.length)) return "Escribe la misma cantidad de grupos en las cuatro listas.";
+    if ([c, k].some((l) => l.some((v) => v < 0) || Math.abs(l.reduce((a, v) => a + v, 0) - 100) > 0.5)) return "Los porcentajes de cada lugar deben sumar 100.";
+    const a = c.reduce((s, v, i) => s + ((v + k[i]) / 200) * (t[i] - u[i]), 0), b = c.reduce((s, v, i) => s + ((t[i] + u[i]) / 2) * ((v - k[i]) / 100), 0);
+    return { valor: num(a + b), dice: `Es la diferencia entre los dos lugares. ${num(a)} por tasas distintas dentro de los grupos y ${num(b)} por tener otra mezcla de gente.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
