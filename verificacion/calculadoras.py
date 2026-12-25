@@ -791,6 +791,16 @@ def _(q, n, a, x, b, y):
     return [100 * f(*v), 100 * 1.959964 * w ** .5, v[1], 1 - v[2]]
 
 
+@caso("codificacion-automatica", q=24, n=400, a=36, b=12)
+@caso("codificacion-automatica", q=40, n=200, a=4, b=16)
+def _(q, n, a, b):
+    # Respuesta por respuesta: 1 si faltaba, -1 si sobraba, 0 si coinciden.
+    d = [1] * int(a) + [-1] * int(b) + [0] * int(n - a - b)
+    m = sum(d) / n
+    e = (sum((x - m) ** 2 for x in d) / n / n) ** .5
+    return [q + 100 * m, 100 * m, 100 * 1.959964 * e, 100 * d.count(0) / n]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

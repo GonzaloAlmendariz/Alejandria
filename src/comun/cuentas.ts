@@ -525,6 +525,11 @@ export const CUENTAS: Record<string, Cuenta> = {
     const p = (Q - f) / J, e = (Z * Math.sqrt((Q * (1 - Q)) / n + (p * p * se * (1 - se)) / a + ((1 - p) ** 2 * f * (1 - f)) / b)) / J;
     return { valor: `${num(100 * p)} %`, dice: p < 0 || p > 1 ? "Es un porcentaje imposible: las respuestas leídas no se parecen a las demás, o son muy pocas." : `El margen es de ${num(100 * e)} puntos. La sensibilidad es ${num(se)} y la especificidad, ${num(1 - f)}.` };
   } },
+  "codificacion-automatica": { campos: [["q", "Dice el modelo en todas, en %", "24"], ["n", "Respuestas revisadas al azar", "400"], ["a", "El modelo no la marcó y era", "36"], ["b", "El modelo la marcó y no era", "12"]], hace: ({ q, n, a, b }) => {
+    if (!(q >= 0 && q <= 100 && n > 1 && a >= 0 && b >= 0 && a + b <= n)) return "El porcentaje va de 0 a 100, y los errores no pasan de las respuestas revisadas.";
+    const d = (a - b) / n, p = q + 100 * d, e = 100 * Z * Math.sqrt(((a + b) / n - d * d) / n);
+    return { valor: `${num(p)} %`, dice: p < 0 || p > 100 ? "Es un porcentaje imposible: se revisaron muy pocas respuestas." : `La corrección es de ${num(100 * d)} puntos y el margen, de ${num(e)}. Coinciden en el ${num(100 * (1 - (a + b) / n))} % de las revisadas.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
