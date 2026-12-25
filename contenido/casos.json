@@ -5920,6 +5920,86 @@
     ]
   },
   {
+    "id": "comedor-raciones",
+    "caps": [
+      307
+    ],
+    "caso": "Un comedor sirve 120 raciones y a la una y media ya no queda ninguna. Quiere saber [cuántas personas habrían comido].",
+    "metodo": "Demanda cuando se agotó",
+    "ficha": "demanda-oculta",
+    "porque": "Divide lo servido entre la parte del horario en que todavía hubo comida.",
+    "otros": [
+      {
+        "metodo": "Entradas, salidas y pendientes",
+        "dice": "Sigue lo que se acumula de un mes a otro. Quien no comió no queda en una lista."
+      },
+      {
+        "metodo": "Pedidos que varían más que las ventas",
+        "dice": "Explica saltos en los pedidos al proveedor, no la gente que se fue."
+      }
+    ]
+  },
+  {
+    "id": "obra-parada",
+    "caps": [
+      307
+    ],
+    "caso": "Una región gastó 20 millones en un mercado a medio construir. Debe decidir [si pone los 12 que faltan].",
+    "metodo": "Dinero ya gastado",
+    "ficha": "dinero-gastado",
+    "porque": "Compara los 12 que faltan con lo que valdrá el mercado, y deja fuera los 20.",
+    "otros": [
+      {
+        "metodo": "Valor de poder ampliar después",
+        "dice": "Sirve antes de empezar, para elegir un diseño que pueda crecer."
+      },
+      {
+        "metodo": "Reserva común para varios proyectos",
+        "dice": "Dice cuánto guardar para imprevistos de muchas obras."
+      }
+    ]
+  },
+  {
+    "id": "beca-nueva",
+    "caps": [
+      307
+    ],
+    "caso": "Una beca necesita ley, presupuesto, convenio, contratación y banco. Todos dicen que su parte es muy probable. Se quiere saber [qué tan probable es que la beca salga].",
+    "metodo": "Plan con muchas condiciones",
+    "ficha": "cadena-condiciones",
+    "porque": "Multiplica la probabilidad de cada paso y muestra cuál conviene quitar o asegurar.",
+    "otros": [
+      {
+        "metodo": "Fracaso imaginado de antemano",
+        "dice": "Ayuda a encontrar qué puede fallar. No junta las probabilidades."
+      },
+      {
+        "metodo": "Adopción de un producto nuevo",
+        "dice": "Trata de cuánta gente se suma cada año cuando la beca ya existe."
+      }
+    ]
+  },
+  {
+    "id": "posta-crecer",
+    "caps": [
+      307
+    ],
+    "caso": "Un distrito no sabe si su población se duplicará. Compara [una posta grande hoy con una pequeña que se pueda ampliar].",
+    "metodo": "Valor de poder ampliar después",
+    "ficha": "opcion-ampliar",
+    "porque": "Cuenta el costo de ampliar solo en los casos en que la población crece.",
+    "otros": [
+      {
+        "metodo": "Dinero ya gastado",
+        "dice": "Sirve cuando la obra ya empezó y falta decidir si se sigue."
+      },
+      {
+        "metodo": "Zona de acuerdo en una negociación",
+        "dice": "Busca un precio que convenga a dos partes."
+      }
+    ]
+  },
+  {
     "id": "clima-gerencias",
     "caps": [
       206

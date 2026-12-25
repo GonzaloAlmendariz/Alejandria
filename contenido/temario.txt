@@ -1175,3 +1175,14 @@ politica-concurso|306|B|Concursos de planes de negocio|contrafactual|funciona-fo
 politica-alcaldesa|306|B|Mujeres en cargos de autoridad|contrafactual|factores-decision
 politica-permiso|306|B|Permisos para migrantes|rd|peru-migracion
 politica-riesgo|306|B|Charlas de prevención|contrafactual|factores-decision
+adopcion-producto|307|B|Adopción de un producto nuevo|porcentajes-cadena|crecimiento
+entradas-salidas|307|B|Entradas, salidas y pendientes||estado-estable
+demanda-oculta|307|B|Demanda cuando se agotó||cuanto-pedir
+efecto-latigo|307|B|Pedidos que varían más que las ventas|varianzas|nivel-reposicion
+opcion-ampliar|307|B|Valor de poder ampliar después|valor-esperado|arbol-etapas
+plan-robusto|307|B|Plan probado en muchos futuros||arrepentimiento
+reserva-conjunta|307|B|Reserva común para varios proyectos|var-combinacion|casos-parecidos
+cadena-condiciones|307|B|Plan con muchas condiciones|independencia|ruta-critica
+fracaso-imaginado|307|B|Fracaso imaginado de antemano|captura|matriz-riesgos
+dinero-gastado|307|B|Dinero ya gastado|con-sin|costo-final
+zona-acuerdo|307|B|Zona de acuerdo en una negociación||costo-encargo
