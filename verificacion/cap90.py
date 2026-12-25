@@ -1,7 +1,7 @@
 """Capítulo 90: más pruebas estadísticas."""
 from fractions import Fraction as F
 from itertools import combinations, permutations
-from math import comb, erfc, sqrt
+from math import comb, erfc, exp, log, pi, sqrt
 
 from comun import *  # noqa: F403
 
