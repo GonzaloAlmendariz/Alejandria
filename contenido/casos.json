@@ -2640,6 +2640,66 @@
     ]
   },
   {
+    "id": "mochilas-colegio",
+    "caps": [
+      107
+    ],
+    "caso": "Un programa recibe 4000 mochilas en un lote. [Tiene que decidir hoy si lo paga o lo devuelve.]",
+    "metodo": "Revisar 80 sorteadas y aceptar con dos fallas o menos",
+    "ficha": "plan-aceptacion",
+    "porque": "Es una decisión de sí o no, con una regla fijada antes y una probabilidad conocida de fallar.",
+    "otros": [
+      {
+        "metodo": "Revisar el 10 %",
+        "dice": "Serían 400 mochilas. La protección viene de la cantidad, y con 80 bien sacadas alcanza."
+      },
+      {
+        "metodo": "Estimar el porcentaje de fallas con un margen de 3 puntos",
+        "dice": "Pide unas mil mochilas, y la decisión no necesita esa cifra."
+      }
+    ]
+  },
+  {
+    "id": "paltas-exportacion",
+    "caps": [
+      107
+    ],
+    "caso": "Un envío de paltas sale mañana. [Hay que asegurar que no lleva una larva que a simple vista se escapa la mitad de las veces.]",
+    "metodo": "Muestra de detección que cuente lo que la inspección no ve",
+    "ficha": "muestra-deteccion",
+    "porque": "Si se reconoce la mitad de los casos, hace falta el doble de frutos.",
+    "otros": [
+      {
+        "metodo": "Regla del tres con lo que se halle",
+        "dice": "Supone que la inspección ve todos los casos."
+      },
+      {
+        "metodo": "Plan que tolera dos defectos",
+        "dice": "Una larva ya es motivo para detener el envío."
+      }
+    ]
+  },
+  {
+    "id": "almacen-region",
+    "caps": [
+      107
+    ],
+    "caso": "Un almacén regional tiene 6000 productos y dos personas para contarlos en tres días. [Se necesita su valor en soles, con un margen.]",
+    "metodo": "Contar los más caros y una muestra del resto, y corregir con la diferencia",
+    "ficha": "valor-inventario",
+    "porque": "El sistema ya da casi todo el valor. La muestra solo estima cuánto se equivoca.",
+    "otros": [
+      {
+        "metodo": "Promedio de los contados por 6000",
+        "dice": "Los precios varían mucho y el margen saldría enorme."
+      },
+      {
+        "metodo": "Contar los primeros estantes",
+        "dice": "Los productos de un mismo estante se parecen y los demás quedan sin revisar."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
