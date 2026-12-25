@@ -83,6 +83,7 @@ La primera.
 - **Si los de la segunda vuelta tampoco contestan,** vuelves a tener que suponer.
 - **Si el encuestador elige a quiénes volver a buscar,** ya no es un sorteo, y tenderá a los más fáciles.
 - **Contestar tarde puede cambiar la respuesta,** si la pregunta depende de la fecha.
+- **Cambiar la casa por otra no es insistir.** Mira qué ocurre con los [[reemplazos|reemplazos]].
 
 ## En R
 ```r

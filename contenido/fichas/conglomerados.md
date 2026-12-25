@@ -96,6 +96,7 @@ La primera. Cuesta más pasajes, y ese equilibrio está en [[cuantos-manzana|ent
 - **Si los grupos tienen tamaños distintos,** el promedio es una [[razon|razón]].
 - **Si no encuestas a todos los del grupo,** se agrega el error de la segunda etapa: [[dos-etapas|dos etapas]].
 - **La fórmula simple con tus cien hogares** da un error mucho menor que el real. En la Ciudad, el intervalo "del 95 %" hecho así contiene el valor real unas 31 de cada 100 veces.
+- **Si no hay lista de las viviendas de cada manzana,** se hace primero: [[segmentos|listado y segmentos]].
 
 :::anota
 $$\frac{s^2}{\n{1}{100}}\quad\text{en vez de}\quad\frac{s_b^2}{\n{2}{4}}$$

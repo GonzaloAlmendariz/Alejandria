@@ -358,5 +358,185 @@
         "dice": "Trata igual a un estudio grande y a uno chico, y confunde no significativo con sin efecto."
       }
     ]
+  },
+  {
+    "id": "prueba-cara",
+    "caps": [
+      22
+    ],
+    "caso": "Una prueba de laboratorio cuesta 80 soles y una pregunta, 5. La pregunta [se relaciona bastante con la prueba]. Hay dinero para pocas pruebas.",
+    "metodo": "Muestreo en dos fases",
+    "ficha": "dos-fases",
+    "porque": "Se hace la pregunta a muchos y la prueba a una parte de ellos. La relación entre las dos completa lo que falta.",
+    "otros": [
+      {
+        "metodo": "Marcos superpuestos",
+        "dice": "Sirve cuando hay dos listas que se cruzan. Aquí hay una sola población y dos mediciones."
+      },
+      {
+        "metodo": "Captura y recaptura",
+        "dice": "Sirve para saber cuántos hay. Aquí se quiere un promedio."
+      }
+    ]
+  },
+  {
+    "id": "celular-y-fijo",
+    "caps": [
+      22
+    ],
+    "caso": "Se sorteó una muestra de celulares y otra de teléfonos fijos. [Mucha gente tiene los dos.] Se quiere un solo resultado.",
+    "metodo": "Marcos superpuestos",
+    "ficha": "marco-doble",
+    "porque": "Quien está en las dos listas podía salir por dos caminos. Su peso se reparte para que no cuente doble.",
+    "otros": [
+      {
+        "metodo": "Estratos",
+        "dice": "En los estratos cada persona está en uno solo. Aquí hay personas en las dos listas."
+      },
+      {
+        "metodo": "Muestreo en dos fases",
+        "dice": "Ahí la segunda muestra sale de la primera. Aquí son dos sorteos separados."
+      }
+    ]
+  },
+  {
+    "id": "cuantos-son",
+    "caps": [
+      22
+    ],
+    "caso": "Se quiere saber cuántas personas viven en la calle. Se registró a las que había una noche y, dos semanas después, [se contó cuántas de otra noche ya estaban registradas].",
+    "metodo": "Captura y recaptura",
+    "ficha": "captura",
+    "porque": "La parte de registradas en la segunda noche dice qué parte del total alcanzó la primera.",
+    "otros": [
+      {
+        "metodo": "Encuestas en lugares",
+        "dice": "Describe cómo son las personas que van a esos lugares. No dice cuántas hay."
+      },
+      {
+        "metodo": "Muestreo por referidos",
+        "dice": "Llega a personas sin lista por medio de sus conocidos. Tampoco dice cuántas hay."
+      }
+    ]
+  },
+  {
+    "id": "ingreso-en-blanco",
+    "caps": [
+      33
+    ],
+    "caso": "De 1000 personas entrevistadas, 150 [contestaron todo menos su ingreso]. Se quiere usar la base completa.",
+    "metodo": "Imputación por donante",
+    "ficha": "imputar-donante",
+    "porque": "La persona está en la muestra y falta un solo dato. Se toma el de alguien parecido y el margen se ajusta.",
+    "otros": [
+      {
+        "metodo": "Ajuste de pesos por falta de respuesta",
+        "dice": "Es para quienes no dieron ninguna respuesta. Aquí se perdería todo lo demás que sí contestaron."
+      },
+      {
+        "metodo": "Reemplazo de la vivienda",
+        "dice": "Se entrevistaría a otra persona, y ya hay una entrevista casi completa."
+      }
+    ]
+  },
+  {
+    "id": "casa-cerrada",
+    "caps": [
+      33
+    ],
+    "caso": "El 30 % de las viviendas sorteadas [nunca abrió la puerta]. El campo ya terminó y se conoce la zona de cada una.",
+    "metodo": "Ajuste de pesos por falta de respuesta",
+    "ficha": "no-responde",
+    "porque": "No hay ningún dato de esas personas. Quienes contestaron en su misma zona pesan más, y se supone que se parecen.",
+    "otros": [
+      {
+        "metodo": "Imputación por donante",
+        "dice": "Completa una pregunta en blanco. Aquí falta la entrevista entera."
+      },
+      {
+        "metodo": "Unión de varias rondas",
+        "dice": "Suma casos de otros años. No corrige quién faltó en este."
+      }
+    ]
+  },
+  {
+    "id": "grupo-chico",
+    "caps": [
+      33
+    ],
+    "caso": "Una encuesta anual tiene 70 personas de una comunidad en cada año. [Las preguntas no cambiaron en tres años] y su situación tampoco.",
+    "metodo": "Unión de varias rondas",
+    "ficha": "juntar-rondas",
+    "porque": "Con tres años hay 210 casos. Cada peso se divide entre 3 y el resultado describe el período.",
+    "otros": [
+      {
+        "metodo": "Imputación por donante",
+        "dice": "Copia respuestas que ya estaban. No agrega casos del grupo."
+      },
+      {
+        "metodo": "Recorte de pesos",
+        "dice": "Baja la influencia de unos pocos casos. El grupo sigue teniendo 70."
+      }
+    ]
+  },
+  {
+    "id": "cuanto-falta",
+    "caps": [
+      34
+    ],
+    "caso": "Dos regiones tienen la misma incidencia de pobreza. Se quiere saber en cuál [a los pobres les falta más para llegar a la línea].",
+    "metodo": "Brecha de pobreza",
+    "ficha": "pobreza",
+    "porque": "La brecha promedia cuánto falta, como parte de la línea. La incidencia solo cuenta personas.",
+    "otros": [
+      {
+        "metodo": "Índice de Gini",
+        "dice": "Mira cómo se reparte el ingreso entre todos, también entre los ricos."
+      },
+      {
+        "metodo": "Quintiles de riqueza",
+        "dice": "Ordenan los hogares por sus bienes. En cada quintil hay siempre un 20 %."
+      }
+    ]
+  },
+  {
+    "id": "carencias-juntas",
+    "caps": [
+      34
+    ],
+    "caso": "Se quiere saber qué parte de los hogares [junta a la vez varias carencias] de salud, educación y vivienda.",
+    "metodo": "Pobreza multidimensional",
+    "ficha": "pobreza-multidimensional",
+    "porque": "Suma las carencias de cada hogar y cuenta a quienes pasan un corte.",
+    "otros": [
+      {
+        "metodo": "Brecha de pobreza",
+        "dice": "Usa el gasto. Un hogar puede tener dinero y no tener agua."
+      },
+      {
+        "metodo": "Quintiles de riqueza",
+        "dice": "Dan un orden, sin decir a partir de dónde hay una carencia."
+      }
+    ]
+  },
+  {
+    "id": "sin-ingreso",
+    "caps": [
+      34
+    ],
+    "caso": "La encuesta [no preguntó ingreso ni gasto], y sí 15 bienes y servicios de la vivienda. Se quiere comparar la vacunación entre hogares con más y con menos.",
+    "metodo": "Quintiles de riqueza",
+    "ficha": "indice-riqueza",
+    "porque": "Los bienes dan un puntaje que ordena los hogares. No hace falta una línea.",
+    "otros": [
+      {
+        "metodo": "Brecha de pobreza",
+        "dice": "Necesita el gasto o el ingreso de cada hogar."
+      },
+      {
+        "metodo": "Pobreza multidimensional",
+        "dice": "Dice quién es pobre según un corte. Aquí se quiere un orden de todos."
+      }
+    ]
   }
 ]
