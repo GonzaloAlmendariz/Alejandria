@@ -203,6 +203,17 @@ tamano-efecto|27|B|Tamaño del efecto|dos-medias|normal
 mann-whitney|27|B|Prueba de Mann-Whitney|dos-medias|rangos
 permutacion|27|B|Prueba de permutación|valor-p,contar-muestras|
 equivalencia|27|B|Prueba de equivalencia|intervalo,no-es-no|emd
+r-cuadrado|28|B|Coeficiente de determinación|recta|correlacion
+diagnostico|28|B|Diagnóstico de una regresión|recta,robusto|ajuste-distribucion
+influencia|28|B|Casos influyentes|diagnostico|atipicos
+colinealidad|28|C|Colinealidad|residuos,omitida|correlacion
+categoricas|28|B|Variables categóricas en una regresión|recta|anova
+curvas|28|B|Relaciones curvas|recta|log
+prediccion|28|C|Intervalo de predicción|recta,intervalo|robusto
+sobreajuste|28|B|Sobreajuste|r-cuadrado|muchas
+validacion-cruzada|28|B|Validación cruzada|sobreajuste|influencia
+criterios|28|B|AIC y BIC|verosimilitud,sobreajuste|validacion-cruzada
+contraccion|28|C|Ridge y lasso|sobreajuste,minimo|colinealidad,validacion-cruzada
 regresion-media|31|C|Regresión a la media|promedio-grupo,covarianza,recta,linea-base|
 series-interrumpidas|31|B|Series de tiempo interrumpidas|recta,contrafactual|did,rd
 triple-diferencia|31|B|Triple diferencia|paralelas|efectos-grupo

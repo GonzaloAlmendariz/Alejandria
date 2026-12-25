@@ -556,6 +556,26 @@ def _(d, e, m):
     return [d - k * e, d + k * e, max(1 - NORMAL.cdf((d + m) / e), NORMAL.cdf((d - m) / e))]
 
 
+@caso("colinealidad", r=0.9, e=0.103)
+@caso("colinealidad", r=-0.5, e=2)
+def _(r, e):
+    # Varianza del coeficiente con la matriz inversa de (X'X), y con las variables sin relación.
+    con = 1 / (1 - r * r) if abs(r) < 1 else None
+    a, b = ols([[1, r], [r, 1]], [1, 0])
+    assert abs(a - con) < 1e-9 and abs(b + r * con) < 1e-9
+    return [a, math.sqrt(a), e / math.sqrt(a)]
+
+
+@caso("prediccion", p=64, s=8, n=100, x=12, m=10, d=2.01)
+@caso("prediccion", p=-3, s=1.5, n=12, x=1, m=4, d=2)
+def _(p, s, n, x, m, d):
+    # Varianza de la altura en el centro, más la de la pendiente por la distancia.
+    altura, pendiente = s * s / n, s * s / ((n - 1) * d * d)
+    v = altura + pendiente * (x - m) ** 2
+    t = t975(n - 2)
+    return [p - t * math.sqrt(s * s + v), p + t * math.sqrt(s * s + v), p - t * math.sqrt(v), p + t * math.sqrt(v)]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

@@ -379,10 +379,22 @@ export const CUENTAS: Record<string, Cuenta> = {
     const z = cuantil(0.95), a = d - z * e, b = d + z * e, p = Phi((Math.abs(d) - m) / e), dentro = a > -m && b < m, cero = Math.abs(d) <= Z * e;
     return { valor: `${num(a)} a ${num(b)}`, dice: `Es el intervalo al 90 %. ${dentro ? `Cabe entre −${cant(m)} y ${cant(m)}: ${cero ? "se pueden dar por equivalentes" : "hay una diferencia, y es menor que la que importaría"}.` : `Sale de −${cant(m)} a ${cant(m)}: ${cero ? "no se puede decir que sean equivalentes ni que sean distintos" : "hay una diferencia, y puede ser de las que importan"}.`} El valor p de equivalencia es ${p < 0.001 ? "menor que 0.001" : fijo(p, 3)}.` };
   } },
+  colinealidad: { campos: [["r", "Correlación entre las dos variables", "0.9"], ["e", "Error estándar actual", "0.103"]], opcionales: ["e"], hace: ({ r, e }) => {
+    if (!(Math.abs(r) < 1)) return "La correlación va entre −1 y 1. Con 1 o −1 una variable es copia de la otra y los coeficientes no se pueden separar.";
+    if (e < 0) return "El error estándar no puede ser negativo.";
+    const v = 1 / (1 - r * r);
+    return { valor: num(v), dice: `Es el VIF. El error estándar es ${num(Math.sqrt(v))} veces el que habría sin correlación.${Number.isFinite(e) ? ` Sin ella sería ${num(e / Math.sqrt(v))}.` : ""} Para compensarlo harían falta ${num(v)} veces los casos. Con más de dos variables, en lugar de la correlación va la raíz del R² de una contra las demás.` };
+  } },
+  prediccion: { campos: [["p", "Predicción", "64"], ["s", "Error típico de la regresión", "8"], ["n", "Casos", "100"], ["x", "Valor de X", "12"], ["m", "Promedio de X", "10"], ["d", "Desviación de X", "2.01"]], hace: ({ p, s, n, x, m, d }) => {
+    if (!(n >= 3)) return "Hacen falta al menos tres casos.";
+    if (!(s >= 0 && d > 0)) return "El error no puede ser negativo y la desviación de X debe ser mayor que cero.";
+    const h = 1 / n + (x - m) ** 2 / ((n - 1) * d * d), t = critico(n - 2), a = t * s * Math.sqrt(h), b = t * s * Math.sqrt(1 + h);
+    return { valor: `${num(p - b)} a ${num(p + b)}`, dice: `Es el intervalo al 95 % para una persona. Para el promedio de quienes tienen ese valor de X va de ${num(p - a)} a ${num(p + a)}.${Math.abs(x - m) > 3 * d ? " Ese valor de X está a más de 3 desviaciones del promedio. Puede quedar fuera del rango de los datos, y ahí la recta no está comprobada." : ""}` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),
