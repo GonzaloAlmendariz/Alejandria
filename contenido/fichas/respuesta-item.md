@@ -204,6 +204,7 @@ Dos personas con el mismo total pueden tener habilidades distintas. Es más prec
 - **Si la prueba mide varias cosas,** se separa antes con un [[factorial|análisis factorial]].
 - **Si una pregunta funciona distinto en un grupo,** la escala no es la misma para todos: [[item-sesgado|funcionamiento diferencial]].
 - **Para diez preguntas de una encuesta corta,** el total de aciertos dice casi lo mismo.
+- **Si la prueba se toma en computadora,** el modelo permite elegir cada pregunta según la persona: [[prueba-adaptativa]].
 
 ## En R
 ```r

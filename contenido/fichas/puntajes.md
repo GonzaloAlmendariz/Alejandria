@@ -93,6 +93,7 @@ Con una curva normal, del 50 al 55 hay 0.13 desviaciones. Del 94 al 99, 0.77: se
 - **Para decir si un grupo aprendió.** Todos pueden aprender y el promedio seguir en 500 si la escala se vuelve a calcular cada año. Hace falta fijarla en el primero.
 - **Para comparar dos pruebas** que no miden lo mismo o que tomaron alumnos distintos.
 - **Para clasificar a alguien** cerca de un corte: el error de medición puede cambiarlo de grupo.
+- **Dos pruebas distintas no quedan en la misma escala** solo por usar 500 y 100. Hace falta equipararlas: [[equiparar]].
 
 ## En R
 ```r
