@@ -149,3 +149,15 @@ tres-pruebas|20|B|Tres pruebas con la verosimilitud|curvatura,valor-p|
 np|20|B|Lema de Neyman y Pearson|maximo-curva,poder|
 tcl-demo|20|B|Demostración del límite central|limite-central,taylor,esperanza-cont|
 conjugados|20|B|Distribuciones conjugadas|verosimilitud,densidad|
+respuesta-pasos|21|B|Proceso de respuesta|error-total|
+redaccion|21|B|Redacción de preguntas|respuesta-pasos|
+escalas|21|B|Escala de respuesta|varianzas,respuesta-pasos|likert
+aquiescencia|21|B|Aquiescencia|escalas|sensible
+orden-preguntas|21|B|Orden de las preguntas|sorteo,respuesta-pasos|dos-sorteos
+recuerdo|21|C|Período de recuerdo|sesgo-varianza,respuesta-pasos|pedacitos
+cognitiva|21|B|Entrevista cognitiva|respuesta-pasos,independencia|
+prueba-piloto|21|B|Prueba piloto|cognitiva,intervalo|
+traduccion|21|B|Traducción de un cuestionario|cognitiva,sorteo|validez
+conjunto|21|B|Análisis conjunto|sorteo,agrupados|
+kappa|21|C|Acuerdo entre codificadores|covarianza,independencia,fiabilidad|
+nps|21|C|Índice de recomendación (NPS)|covarianza,cuanta-gente|var-combinacion
