@@ -397,3 +397,10 @@ encuesta-agropecuaria|52|B|Encuestas agropecuarias|segmentos,peso|varias-aulas
 medir-parcela|52|B|Superficie y rendimiento de cultivos|error-total|
 estadia-visitantes|52|B|Estadía y gasto de visitantes|puntos|
 clima-laboral|52|B|Encuestas al personal|no-responde|anonimizar
+limites-estratos|53|C|Cortes entre estratos|estratos,varianzas,esperanza-cont|reparto
+estrato-solo|53|B|Estratos con un solo conglomerado|ultimo,estratos|replicas
+mediana-pesos|53|B|Mediana de una encuesta|centro,peso|replicas
+grupos-encuesta|53|B|Diferencia entre dos grupos de una encuesta|subgrupos,covarianza|rondas
+cuestionario-dividido|53|B|Cuestionario por bloques|sorteado,faltantes|imputacion-multiple
+muestras-coordinadas|53|B|Números al azar permanentes|marco,sistematico|rondas
+diseno-modelo|53|B|Inferencia por diseño y por modelo|esperanza,recta|calibracion
