@@ -2700,6 +2700,66 @@
     ]
   },
   {
+    "id": "aves-dos-lagunas",
+    "caps": [
+      108
+    ],
+    "caso": "En una laguna se identificaron 900 aves de 32 especies y en otra, 150 de 21. [Se quiere saber cuál es más variada.]",
+    "metodo": "Calcular las especies esperadas en 150 aves de la primera",
+    "ficha": "especies-comparables",
+    "porque": "Quien mira más encuentra más. Se comparan a igual número de aves.",
+    "otros": [
+      {
+        "metodo": "Comparar 32 con 21",
+        "dice": "La primera se miró seis veces más."
+      },
+      {
+        "metodo": "Dividir especies entre aves",
+        "dice": "Las especies no crecen en proporción, y la laguna menos vista saldría favorecida."
+      }
+    ]
+  },
+  {
+    "id": "operativos-frontera",
+    "caps": [
+      108
+    ],
+    "caso": "Las incautaciones subieron 40 % en un año. [El área quiere saber si el contrabando creció o si hubo más operativos.]",
+    "metodo": "Incautaciones por operativo, con los mismos puntos de control",
+    "ficha": "captura-esfuerzo",
+    "porque": "Lo hallado depende de cuánto se busca. Se divide y se revisa si cambió la manera de buscar.",
+    "otros": [
+      {
+        "metodo": "Comparar los totales de los dos años",
+        "dice": "Mezcla el contrabando con el número de operativos."
+      },
+      {
+        "metodo": "Captura y recaptura",
+        "dice": "Pide reconocer los mismos casos en dos conteos separados, y aquí no se repiten."
+      }
+    ]
+  },
+  {
+    "id": "errores-quedan",
+    "caps": [
+      108
+    ],
+    "caso": "Una persona corrigió 90 errores en una base y, al revisarla otra vez igual, 30. [Hay que decir cuántos quedan antes de entregarla.]",
+    "metodo": "Remoción con dos pasadas",
+    "ficha": "remocion",
+    "porque": "La baja de 90 a 30 dice qué parte se encuentra en cada pasada, y con eso se estima el total.",
+    "otros": [
+      {
+        "metodo": "Decir que quedan cero, porque ya se revisó dos veces",
+        "dice": "La segunda pasada todavía halló 30. Algunos se le escaparon también."
+      },
+      {
+        "metodo": "Muestra del 10 % de la base",
+        "dice": "Sirve para una base sin revisar. Aquí ya se tienen dos pasadas completas y dicen más."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
