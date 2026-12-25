@@ -86,6 +86,7 @@ La primera.
 - **El rendimiento no es igual en todas partes.** Un centro poblado a cuatro horas de camino puede dar una entrevista por día. Se calcula por zona.
 - **El primer y el último día rinden menos.** Al final quedan las casas más difíciles.
 - **Pagar solo por entrevista** acelera el campo y anima a elegir a los fáciles o a [[inventadas|inventar]]. Un pago por día con metas razonables cuida más la calidad.
+- **El campo es solo una parte.** El plazo de todo el estudio sale de la [[ruta-critica|ruta crítica]], y el precio incluye también los [[costo-encargo|días de analistas y la oficina]].
 - **El equipo se mueve junto.** Si la manzana pide 12 entrevistas y el equipo hace 16 al día, parte del día se pierde o se pasa a otra manzana.
 
 ## En R

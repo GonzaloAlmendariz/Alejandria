@@ -1358,5 +1358,45 @@
         "dice": "Recoge historias y muestra qué valora la gente. No compara condiciones entre municipios."
       }
     ]
+  },
+  {
+    "id": "tres-programas",
+    "caps": [
+      46
+    ],
+    "caso": "Una municipalidad compara tres programas. Le importan [varios resultados que no se pueden sumar en soles], y las áreas no coinciden en cuál pesa más.",
+    "metodo": "Elección con varios criterios",
+    "ficha": "criterios-multiples",
+    "porque": "Pone cada criterio en la misma escala y deja a la vista los pesos. Se prueba si el orden cambia cuando cambian.",
+    "otros": [
+      {
+        "metodo": "Costo-efectividad",
+        "dice": "Compara programas que buscan un mismo resultado. Aquí hay varios y no hay acuerdo sobre cuál importa más."
+      },
+      {
+        "metodo": "Costo-beneficio",
+        "dice": "Pide pasar todos los resultados a soles, y el caso dice que no se puede."
+      }
+    ]
+  },
+  {
+    "id": "entrega-adelantada",
+    "caps": [
+      46
+    ],
+    "caso": "El cliente adelanta la entrega una semana. Se busca [qué actividad acortar] para que el estudio termine antes.",
+    "metodo": "Ruta crítica",
+    "ficha": "ruta-critica",
+    "porque": "Solo adelanta la entrega acortar una actividad de la cadena más larga. Las demás tienen días de sobra.",
+    "otros": [
+      {
+        "metodo": "Días de campo",
+        "dice": "Dice cuánto dura el campo con cierto equipo. No dice si acortarlo adelanta el informe."
+      },
+      {
+        "metodo": "Costo de un encargo",
+        "dice": "Dice cuánto costaría sumar gente. Antes hay que saber en qué actividad sirve."
+      }
+    ]
   }
 ]
