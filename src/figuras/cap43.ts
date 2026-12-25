@@ -1,5 +1,5 @@
 import { azar, normal, num, suma } from "../comun/numeros";
-import { C, casos, circ, dice, elige, el, filete, lin, mando, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
+import { C, casos, circ, boton, dice, elige, el, fila, filete, lin, mando, quebrada, real, rec, svg, txt, type Figura, type P2 } from "./kit";
 import { conNotas } from "./notas";
 import { plano } from "./plano";
 
@@ -11,13 +11,13 @@ export const formatoLargo: Figura = (c) => {
   let que = "ancho";
   const s = svg(c.raiz, "Tabla de cuatro hogares y su tamaño promedio"), nota = dice(c.raiz);
   elige(c.raiz, [["ancho", "Una fila por hogar"], ["largo", "Una fila por persona"]] as const, que, (v) => { que = v; pinta(); }, "Formato");
-  const m = mando(c.raiz, { rotulo: "Personas en el hogar más grande", min: 4, max: 12, paso: 1, valor: 8, alMover: () => pinta() });
+  const m = mando(c.raiz, { rotulo: "Personas en el hogar D", min: 4, max: 12, paso: 1, valor: 8, alMover: () => pinta() });
   const pinta = () => {
     const T = [1, 3, 4, m.valor()], W = s.ancho(), filas = que === "ancho" ? T.map((_, i) => i) : T.flatMap((t, i) => Array(t).fill(i) as number[]), a = Math.min(17, 300 / filas.length), alto = que === "ancho" ? 30 : a, x0 = 74, w = W - x0 - 8, prom = suma(filas.map((i) => T[i])) / filas.length, H = 26 + filas.length * alto + 62, X = (v: number) => x0 + (v / 12) * w, y1 = 26 + filas.length * alto;
     const N = conNotas(W, H, txt(0, 14, "Fila", { t: 14 }) + txt(x0, 14, "Tamaño del hogar", { t: 14 }) + filas.map((i, k) => { const y = 24 + k * alto, primera = k === 0 || filas[k - 1] !== i; return (primera ? txt(0, y + Math.min(alto, 18) - 3, `hogar ${"ABCD"[i]}`, { t: 14 }) : "") + rec(x0, y, X(T[i]) - x0, Math.max(3, alto - 3), TINTAS[i], `stroke="${C.tinta}" stroke-width="1"`); }).join("") + lin([X(prom), 20], [X(prom), y1 + 10], "#fff", 7) + lin([X(prom), 20], [X(prom), y1 + 10], C.estimacion, 4) + txt(Math.max(x0 + 40, Math.min(W - 70, X(prom))), y1 + 30, `promedio ${num(prom, 2)}`, { a: "middle", t: 16, w: 600 }), {});
     s.pon(W, N.H, N.s);
     const h = suma(T) / 4, p = suma(T.map((t) => t * t)) / suma(T);
-    nota.textContent = que === "ancho" ? `Son 4 filas. El hogar promedio tiene ${num(h, 2)} personas.` : `Son ${filas.length} filas. El hogar más grande cuenta ${T[3]} veces, y el promedio sube de ${num(h, 2)} a ${num(p, 2)}: es el tamaño visto desde las personas.`;
+    nota.textContent = que === "ancho" ? `Son 4 filas. El hogar promedio tiene ${num(h, 2)} personas.` : `Son ${filas.length} filas. El hogar D cuenta ${T[3]} veces, y el promedio sube de ${num(h, 2)} a ${num(p, 2)}: es el tamaño visto desde las personas.`;
   };
   c.dibuja(pinta);
 };
@@ -33,9 +33,9 @@ export const unirBases: Figura = (c) => {
     const B: Record<string, number> = { Ate: ma.valor(), Lince: ml.valor(), Surco: 1 }, D = Object.entries(B).flatMap(([k, n]) => Array(n).fill(k) as string[]);
     const S = E.flatMap(([k, v]) => B[k] ? (Array(B[k]).fill([k, v, true]) as [string, number, boolean][]) : que === "todas" ? [[k, v, false] as [string, number, boolean]] : []), W = s.ancho(), h = 27, col = Math.min(128, (W - 60) / 2), x2 = W - col - 2, y0 = 26, alto = Math.max(E.length, D.length) * h, H = y0 + alto + 40 + Math.max(4, Math.ceil(S.length / 2)) * h + 8, tinta = (k: string) => ({ Ate: "#fff", Lince: C.claro, Surco: C.estimacion })[k]!, letra = (k: string) => (k === "Surco" ? "#fff" : C.tinta);
     const y3 = y0 + alto + 38, w3 = (W - 12) / 2;
-    const fila = (x: number, y: number, w: number, k: string, b: string) => rec(x, y, w, h - 4, tinta(k), `stroke="${C.tinta}" stroke-width="1"`) + txt(x + 8, y + 17, k, { t: 14, color: letra(k) }) + (b ? txt(x + w - 8, y + 17, b, { a: "end", t: 14, color: letra(k) }) : "");
+    const celda = (x: number, y: number, w: number, k: string, b: string, mas = "") => rec(x, y, w, h - 4, tinta(k), `stroke="${C.tinta}" stroke-width="1"`) + txt(x + 8, y + 17, k + mas, { t: 14, color: letra(k) }) + (b ? txt(x + w - 8, y + 17, b, { a: "end", t: 14, color: letra(k) }) : "");
     const nd: Record<string, number> = {};
-    const N = conNotas(W, H, txt(0, 15, "Encuestas y gasto", { t: 14 }) + txt(x2, 15, "Distritos", { t: 14 }) + E.flatMap(([k], i) => D.map((q, j) => (q === k ? lin([col + 2, y0 + i * h + 11], [x2 - 2, y0 + j * h + 11], C.tinta, 2) : ""))).join("") + E.map(([k, v], i) => fila(1, y0 + i * h, col, k, String(v))).join("") + D.map((k, j) => fila(x2, y0 + j * h, col, k, "")).join("") + txt(0, y3 - 10, "Resultado", { t: 14, w: 600 }) + S.map(([k, v, hay], i) => { const id = `${k}${v}`; nd[id] = (nd[id] ?? 0) + 1; return fila(1 + (i % 2) * (w3 + 10), y3 + Math.floor(i / 2) * h, w3, k + (hay ? (nd[id] > 1 ? " (repetida)" : "") : " (sin datos)"), String(v)); }).join(""), {});
+    const N = conNotas(W, H, txt(0, 15, "Encuestas y gasto", { t: 14 }) + txt(x2, 15, "Distritos", { t: 14 }) + E.flatMap(([k], i) => D.map((q, j) => (q === k ? lin([col + 2, y0 + i * h + 11], [x2 - 2, y0 + j * h + 11], C.tinta, 2) : ""))).join("") + E.map(([k, v], i) => celda(1, y0 + i * h, col, k, String(v))).join("") + D.map((k, j) => celda(x2, y0 + j * h, col, k, "")).join("") + txt(0, y3 - 10, "Resultado", { t: 14, w: 600 }) + S.map(([k, v, hay], i) => { const id = `${k}${v}`; nd[id] = (nd[id] ?? 0) + 1; return celda(1 + (i % 2) * (w3 + 10), y3 + Math.floor(i / 2) * h, w3, k, String(v), hay ? (nd[id] > 1 ? " (repetida)" : "") : " (sin datos)"); }).join(""), {});
     s.pon(W, N.H, N.s);
     const t = suma(S.map((q) => q[1])), dist = new Set(S.map((q) => q[1])).size, falta = E.filter(([k]) => !B[k]).length;
     nota.textContent = `Había 4 encuestas y ahora ${S.length === 1 ? "queda 1 fila" : `hay ${S.length} filas`}. El gasto total era 100 y ahora suma ${t}. ${S.length === 4 && dist < 4 ? "El número de filas es el mismo, y no las mismas: dos encuestas se perdieron y otra se repitió." : S.length > 4 && dist < 4 ? "Unas se repiten y otras se perdieron." : S.length > 4 ? "Las encuestas se repiten porque su distrito está más de una vez." : falta && que === "todas" ? `${falta === 1 ? "Una quedó" : `${falta} quedaron`} sin datos del distrito.` : S.length < 4 ? "Las que no encontraron su distrito desaparecieron." : "Cada encuesta encontró un solo distrito."}`;
@@ -62,12 +62,12 @@ export const duplicados: Figura = (c) => {
 /** Peso de cada dato en el enlace de dos registros. */
 export const enlazarRegistros: Figura = (c) => {
   const D = [["Apellido", 0.95, 0.01], ["Año de nacimiento", 0.96, 0.02], ["Sexo", 0.99, 0.5], ["Distrito", 0.9, 0.05]] as const, si = [true, true, true, false];
-  const s = svg(c.raiz, "Pesos a favor y en contra de que dos registros sean la misma persona"), nota = dice(c.raiz), g = el("div", "fila", "", c.raiz);
+  const s = svg(c.raiz, "Pesos a favor y en contra de que dos registros sean la misma persona"), nota = dice(c.raiz), g = fila(c.raiz);
   g.setAttribute("role", "group"); g.setAttribute("aria-label", "Datos que coinciden");
-  D.forEach(([n], i) => { const b = el("button", "boton", n, g); b.type = "button"; const pon = () => b.setAttribute("aria-pressed", String(si[i])); pon(); b.addEventListener("click", () => { si[i] = !si[i]; pon(); pinta(); }); });
-  const m = mando(c.raiz, { rotulo: "Personas en el padrón", min: 0, max: 4, paso: 1, valor: 1, formato: (v) => String([100, 1000, 10000, 100000, 1000000][v]).replace(/(\d)(?=(\d{3})+$)/g, "$1 "), alMover: () => pinta() });
+  D.forEach(([n], i) => { const b = boton(g, n, () => { si[i] = !si[i]; b.setAttribute("aria-pressed", String(si[i])); pinta(); }); b.setAttribute("aria-pressed", String(si[i])); });
+  const m = mando(c.raiz, { rotulo: "Personas en el padrón", min: 0, max: 4, paso: 1, valor: 1, formato: (v) => ["100", "1000", "10 000", "100 000", "1 000 000"][v], alMover: () => pinta() });
   const pinta = () => {
-    const R = 100 * 10 ** m.valor(), pesos = [-Math.log2(R - 1), ...D.map(([, a, b], i) => Math.log2(si[i] ? a / b : (1 - a) / (1 - b)))], total = suma(pesos), p = 1 / (1 + 2 ** -total), W = s.ancho(), y0 = 34, h = 46, H = y0 + 5 * h + 84, X = (v: number) => W / 2 + (v / 34) * (W / 2 - 8);
+    const R = 100 * 10 ** m.valor(), pesos = [-Math.log2(R - 1), ...D.map(([, a, b], i) => Math.log2(si[i] ? a / b : (1 - a) / (1 - b)))], total = suma(pesos), p = 1 / (1 + 2 ** -total), W = s.ancho(), y0 = 34, h = 46, H = y0 + 5 * h + 84, X = (v: number) => ((v + 38) / 50) * (W - 4) + 2;
     let x = 0;
     const barras = pesos.map((v, i) => { const a = x; x += v; const y = y0 + i * h + 18; return txt(0, y - 4, i ? `${D[i - 1][0]}: ${si[i - 1] ? "coincide" : "no coincide"}` : "Antes de comparar", { t: 14 }) + rec(X(Math.min(a, x)), y + 2, Math.max(2, Math.abs(X(x) - X(a))), 17, v > 0 ? C.estimacion : C.tinta); }).join("");
     const yb = y0 + 5 * h + 30;
@@ -84,7 +84,7 @@ export const codigosEspeciales: Figura = (c) => {
   let K = 99;
   const s = svg(c.raiz, "Edades de una encuesta y el promedio con un código mezclado"), nota = dice(c.raiz);
   elige(c.raiz, [["99", "Código 99"], ["999", "Código 999"], ["-1", "Código −1"]] as const, "99", (v) => { K = +v; pinta(); }, "Código de no sabe");
-  const m = mando(c.raiz, { rotulo: "Personas que no dicen su edad", min: 0, max: 10, paso: 1, valor: 5, formato: (v) => `${v} %`, alMover: () => pinta() });
+  const m = mando(c.raiz, { rotulo: "No dicen su edad", min: 0, max: 10, paso: 1, valor: 5, formato: (v) => `${v} %`, alMover: () => pinta() });
   const pinta = () => {
     const q = m.valor() / 100, mal = (1 - q) * bien + q * K, W = s.ancho(), H = 280, B = 5, h = Array(21).fill(0) as number[], P = plano(W, H, { x: [-5, 140], y: [0, 48], xs: [0, 50, 100], izq: 10, der: 10, arr: 54, aba: 46, rx: "edad en la base" });
     X.forEach((v) => { h[Math.floor(v / B)]++; });
@@ -92,7 +92,7 @@ export const codigosEspeciales: Figura = (c) => {
     const N = conNotas(W, H, txt(0, 14, "Rojo: promedio real. Azul: el que calcula el programa", { t: 14 }) + suelo(P.marco) + h.map((n, i) => (n ? rec(P.X(i * B), P.Y(n), ancho, P.Y(0) - P.Y(n), C.poblacion, `stroke="${C.tinta}" stroke-width="1"`) : "")).join("") + (q ? rec(P.X(xk) - 5, P.Y(200 * q), 10, P.Y(0) - P.Y(200 * q), C.muestra) + txt(P.X(xk), P.Y(200 * q) - 7, K === -1 ? "−1" : K, { a: K === -1 ? "start" : "middle", t: 14, w: 600 }) : "") + real([P.X(bien), P.Y(0)], [P.X(bien), 34]) + (q ? lin([P.X(mal), P.Y(0)], [P.X(mal), 34], "#fff", 7) + lin([P.X(mal), P.Y(0)], [P.X(mal), 34], C.estimacion, 4) : ""), {});
     s.pon(W, N.H, N.s);
     const d = Math.abs(mal - bien);
-    nota.textContent = !q ? `El promedio es ${num(bien, 1)} años y no hay nada que limpiar.` : `El promedio real es ${num(bien, 1)} y el programa calcula ${num(mal, 1)}. ${d > 12 ? "Un número tan raro se descubre enseguida." : "La diferencia es pequeña y nadie la va a notar en el informe."}`;
+    nota.textContent = !q ? `El promedio es ${num(bien, 1)} años y no hay nada que limpiar.` : `El promedio real es ${num(bien, 1)} y el programa calcula ${num(mal, 1)}. ${d > 12 ? "Un número tan raro se descubre enseguida." : "Parece una edad posible, y puede llegar al informe sin que nadie lo note."}`;
   };
   c.dibuja(pinta);
 };

@@ -1318,5 +1318,65 @@
         "dice": "El centro del mapa puede no tener a nadie."
       }
     ]
+  },
+  {
+    "id": "lista-sin-dni",
+    "caps": [
+      43
+    ],
+    "caso": "Un programa quiere saber cuántos de sus beneficiarios están en el padrón. [Las dos listas solo tienen nombre, fecha de nacimiento y distrito].",
+    "metodo": "Enlace por probabilidad",
+    "ficha": "enlazar-registros",
+    "porque": "Cada dato suma o resta a favor de que sea la misma persona, y las parejas dudosas se revisan a mano.",
+    "otros": [
+      {
+        "metodo": "Unir las bases por nombre",
+        "dice": "Pierde a quien está escrito de otra forma y junta a quienes se llaman igual."
+      },
+      {
+        "metodo": "Estimar el total con captura y recaptura",
+        "dice": "Responde cuánta gente hay en total, y también necesita el cruce hecho."
+      }
+    ]
+  },
+  {
+    "id": "filas-de-mas",
+    "caps": [
+      43
+    ],
+    "caso": "Tienes 900 encuestas y les pegas los datos de su colegio. [Salen 948 filas].",
+    "metodo": "Revisar la clave en la segunda tabla",
+    "ficha": "unir-bases",
+    "porque": "Algún colegio está repetido. Sus encuestas se copiaron, una vez por cada repetición.",
+    "otros": [
+      {
+        "metodo": "Borrar las filas de más",
+        "dice": "Puede funcionar por casualidad. No se sabe con cuál de los dos datos del colegio se queda cada una."
+      },
+      {
+        "metodo": "Buscar encuestas duplicadas",
+        "dice": "Antes de unir había 900 y ninguna estaba repetida."
+      }
+    ]
+  },
+  {
+    "id": "edad-de-59",
+    "caps": [
+      43
+    ],
+    "caso": "En una encuesta a jóvenes de 18 a 29 años, [la edad promedio sale 41]. Nadie revisó los códigos.",
+    "metodo": "Convertir los códigos de no respuesta en faltantes",
+    "ficha": "codigos-especiales",
+    "porque": "Un 99 o un 999 entró como si fuera una edad. Mirar el máximo de la columna lo confirma.",
+    "otros": [
+      {
+        "metodo": "Quitar los valores atípicos con una regla",
+        "dice": "Saca los 999 y quizá también a personas reales. No arregla el sentido del código."
+      },
+      {
+        "metodo": "Usar la mediana en vez del promedio",
+        "dice": "Esconde el problema, que sigue en las tablas y en los cruces."
+      }
+    ]
   }
 ]

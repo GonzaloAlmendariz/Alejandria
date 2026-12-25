@@ -92,6 +92,7 @@ La primera.
 - **Tener muchos casos no arregla una mala pregunta.** Si el cuestionario mide otra cosa, 10 000 respuestas miden otra cosa.
 - **El efecto de diseño cambia con la variable.** El del agua potable es alto, porque se comparte en la manzana. El de una opinión suele ser bajo.
 - **Una base muy limpia también se revisa:** alguien decidió qué valores borrar y cuáles completar.
+- **Si la base sirve, falta prepararla:** revisar la clave, los códigos y las reglas. Se empieza por [[clave-base|la clave]].
 
 ## En R
 ```r

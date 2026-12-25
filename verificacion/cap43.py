@@ -72,4 +72,6 @@ comprueba("reglas-base", F(1000, 200))
 assert 500 * 80 == 40000
 cerca(40000 * .0029, 116, 1e-6), cerca(40000 * .0014, 56, 1e-6), cerca(1 - .9971 ** 80, .207, .0006)
 comprueba("digitacion", 300 * 50 * F(20, 10000), 100 * (1 - .99 ** 100))
+comprueba("diccionario-base")
+comprueba("analisis-reproducible")
 print("Capítulo 43: claves, uniones, enlaces y digitación, sin diferencias.")

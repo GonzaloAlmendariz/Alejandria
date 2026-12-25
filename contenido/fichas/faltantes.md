@@ -105,6 +105,7 @@ Se informa el resultado principal y uno con otro supuesto: por ejemplo, que quie
 - **Si el vacío es una respuesta.** "No aplica" no es un dato que falta: a quien no tiene hijos no se le pregunta la edad de sus hijos.
 - **Si se crea una categoría "sin dato"** y se la usa como control. Parece inofensivo y sesga los demás coeficientes, salvo en un experimento con datos del inicio.
 - **Con muy pocos vacíos,** menos de 5 % en total, borrar suele cambiar poco. Se dice cuántas filas fueron.
+- **Si los códigos 99 siguen en la base,** el programa no sabe que faltan. Primero, [[codigos-especiales]].
 
 ## En R
 ```r

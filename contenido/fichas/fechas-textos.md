@@ -5,9 +5,9 @@ alias: [formato de fecha, fechas mal leídas, día y mes cambiados, ISO 8601, ce
 preguntas: ["¿Por qué mis fechas salen como 45000?", "¿Por qué el ubigeo perdió el cero?"]
 respuesta: "Al abrir un archivo, el programa adivina qué es cada columna. A veces cambia fechas o borra ceros, y no avisa. Se le dice el tipo de cada una."
 formula: |
-  $$\text{fecha}=\n{1}{\text{30 de diciembre de 1899}}+\n{2}{\text{número}}\text{ días}$$
+  $$\text{fecha}=\n{1}{\text{1899-12-30}}+\n{2}{\text{días}}$$
   1 arriba | el día cero de Excel
-  2 abajo | lo que aparece en la celda
+  2 abajo | el número que aparece en la celda
   lee | en Excel una fecha es el número de días desde el 30 de diciembre de 1899.
 confunde:
   - [codigos-especiales, "Ahí el número está bien leído y significa otra cosa. Aquí el programa cambió el dato al abrir el archivo."]

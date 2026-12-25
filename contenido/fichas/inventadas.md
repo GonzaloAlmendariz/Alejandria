@@ -82,6 +82,7 @@ La primera. Si se confirma, se revisan **todas** sus entrevistas del estudio y n
 - **Inventar a medias** es más difícil de ver: se hace la primera parte y se completa el resto. La duración por módulo lo muestra mejor que la total.
 - **Avisar que se revisa** previene más de lo que cualquier regla detecta.
 - **Las grabaciones** necesitan el permiso de quien contesta.
+- **Dos filas iguales pueden ser solo una carga repetida.** Se descarta primero: [[duplicados]].
 
 ## Para el informe
 :::anota
