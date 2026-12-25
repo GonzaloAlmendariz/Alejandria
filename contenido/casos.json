@@ -1458,5 +1458,65 @@
         "dice": "Los nuevos no tienen primera ronda, y ya no es un panel."
       }
     ]
+  },
+  {
+    "id": "chacra-partida",
+    "caps": [
+      52
+    ],
+    "caso": "En el pedazo de terreno sorteado trabaja un productor con [2 de sus 10 hectáreas adentro]. Quieres el total de vacas de la región.",
+    "metodo": "Contar según la parte de su tierra",
+    "ficha": "encuesta-agropecuaria",
+    "porque": "Ese productor podía salir por cualquiera de los terrenos que trabaja. Contar la quinta parte evita sumarlo varias veces.",
+    "otros": [
+      {
+        "metodo": "Contar todas sus vacas",
+        "dice": "Quienes tienen tierra en muchos lugares se contarían de más."
+      },
+      {
+        "metodo": "Contar solo si vive adentro",
+        "dice": "Quedarían fuera los que viven lejos de su chacra."
+      }
+    ]
+  },
+  {
+    "id": "turistas-en-la-plaza",
+    "caps": [
+      52
+    ],
+    "caso": "Encuestas a turistas [en la plaza, un día cualquiera], y quieres saber cuántos días se queda quien llega a la ciudad.",
+    "metodo": "Peso de uno entre los días de estadía",
+    "ficha": "estadia-visitantes",
+    "porque": "Quien se queda nueve días tenía nueve oportunidades de salir. Al dividir entre sus días, cada llegada cuenta una vez.",
+    "otros": [
+      {
+        "metodo": "Promedio directo de los encuestados",
+        "dice": "Describe a los que están hoy. Sale más largo que la estadía de quienes llegan."
+      },
+      {
+        "metodo": "Más encuestas en la misma plaza",
+        "dice": "Repite el mismo desvío con menos azar."
+      }
+    ]
+  },
+  {
+    "id": "mas-aulas-o-colegios",
+    "caps": [
+      52
+    ],
+    "caso": "Una prueba en 100 colegios, un aula en cada uno, quedó con [un margen muy ancho, y los alumnos de un colegio se parecen mucho]. Hay dinero para 40 aulas más.",
+    "metodo": "Más colegios, con un aula cada uno",
+    "ficha": "muestra-colegios",
+    "porque": "Lo que falta es ver colegios distintos. La muestra efectiva no pasa del número de colegios entre la correlación.",
+    "otros": [
+      {
+        "metodo": "Segunda aula en los mismos colegios",
+        "dice": "Repite mucho de lo que ya se sabía de esos colegios."
+      },
+      {
+        "metodo": "Más alumnos por aula",
+        "dice": "El aula ya se evalúa completa."
+      }
+    ]
   }
 ]
