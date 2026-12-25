@@ -254,6 +254,7 @@ Por aulas: promedio 41, cuadrados $121+81+81+121=404$, y $\sqrt{404/12}=5.8$. Po
 - **Con una sola UPM en un estrato** no hay cómo medir la variación. Se junta con un estrato parecido, y se declara.
 - **Con pocas UPM la propia estimación es inestable.** Usa la $t$ con los grados de libertad del diseño: [[t-no-z|distribución t]].
 - **Para razones, medianas o regresiones** antes hay que convertir el estimador en una suma, o usar [[replicas|réplicas]].
+- **Un caso completo,** con una meta que no se sabe si se cumplió, está en [[caso-satisfaccion]].
 
 :::anota
 $$\widehat V=\frac1{\n{1}{1\cdot0}}(z_1-\bar z)^2$$

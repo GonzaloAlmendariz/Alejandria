@@ -183,6 +183,7 @@ La primera.
 - **Se sale del tramo observado.** Con datos de 20 y 25 soles no se sabe qué pasa a 50.
 - **La competencia responde.** Si todos bajan, las ventas suben mucho menos.
 - **Es un derecho o una medicina.** Que alguien siga comprando con el precio alto no quiere decir que pueda pagarlo.
+- **Una prueba de cuatro precios,** del sorteo a la recomendación, está en [[caso-precio]].
 
 ## En R
 ```r

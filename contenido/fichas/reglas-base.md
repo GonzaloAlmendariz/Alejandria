@@ -97,6 +97,7 @@ Una lista de avisos ya revisados evita volver a preguntar por el mismo caso en c
 - **El menor cambio supone errores sueltos.** Si alguien corrió una columna completa, hay muchos errores con una sola causa.
 - **Demasiadas reglas** llenan la lista de avisos y nadie la lee. Se empieza por las variables del informe.
 - **Lo mejor es que no ocurra.** La misma regla puesta en el cuestionario digital avisa cuando la persona todavía está ahí.
+- **Un recorrido completo,** con el conteo de cada paso, está en [[caso-base]].
 
 ## En R
 ```r
