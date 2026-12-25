@@ -540,6 +540,14 @@ origen-destino|102|B|Viajes entre zonas|viajes-dia,factor-expansion|pasajeros-km
 rating-share|102|B|Rating y share|independencia|presion-publicitaria,rondas
 tiempo-confiable|102|B|Tiempo de viaje confiable|cuantiles|colas
 muertes-transito|102|B|Muertes en las pistas|incidencia|regresion-media,distritos-chicos
+promedio-decibeles|103|C|Promedio de ruido|log,sumatorias|jensen,volver-logaritmo
+no-detectados|103|B|Valores no detectados|centro|valor-tope,supervivencia
+muestras-compuestas|103|B|Muestras compuestas|varianzas,error-estandar|pruebas-grupo,foco-malla
+foco-malla|103|B|Búsqueda de un foco con malla|sistematico|ningun-caso
+dias-excedidos|103|B|Días sobre un límite|poblacion|periodo-retorno,no-responde
+concentracion-caudal|103|B|Concentración con caudal|promedio-grupo|did
+duplicados-blancos|103|B|Duplicados y blancos|varianzas|limites-acuerdo,supervision
+sensor-barato|103|B|Corrección de un sensor|recta|limites-acuerdo
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
