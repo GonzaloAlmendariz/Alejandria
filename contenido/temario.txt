@@ -523,6 +523,15 @@ seleccion-controlada|100|B|Selección controlada|estratos,varianza-parejas|cubo
 posestratos|100|B|Estratos aplicados después del campo|estratos,calibracion|no-responde
 vecinos-sistematico|100|B|Error del muestreo sistemático|sistematico,n-1|replicas
 partes-diseno|100|B|Partes del efecto de diseño|deff,desiguales|cuantos-manzana
+exceso-muertes|101|C|Exceso de muertes|esperanza,varianzas,var-combinacion,sumatorias|ajuste-edad,series-interrumpidas
+enapres|101|B|ENAPRES|enaho,factor-expansion|victimizacion,endes
+epen|101|B|EPEN|enaho,empleo|trimestre-movil,deff
+sisfoh|101|B|SISFOH|pobreza|cobertura,cobertura-registro
+censo-educativo|101|B|Censo educativo|marco|asistencia-escolar,codigos-especiales
+evaluacion-escolar|101|B|Evaluación nacional de aprendizajes|normal|valores-plausibles,comparar-centros
+barometro-americas|101|B|Barómetro de las Américas|deff|ficha-tecnica,invarianza
+registro-municipal|101|B|Registro de municipalidades|persona-hogar|verificar-registros,encuesta-empresas
+poblacion-distrito|101|B|Población proyectada de un distrito|crecimiento|distritos-chicos,cobertura-registro
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas

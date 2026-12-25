@@ -2280,6 +2280,66 @@
     ]
   },
   {
+    "id": "empleo-ciudad",
+    "caps": [
+      101
+    ],
+    "caso": "Un cliente quiere la tasa de desempleo [de Trujillo], cada trimestre. No le interesa la pobreza.",
+    "metodo": "EPEN",
+    "ficha": "epen",
+    "porque": "Solo pregunta por empleo y tiene muestra para dar resultados por ciudad.",
+    "otros": [
+      {
+        "metodo": "ENAHO",
+        "dice": "Llega a departamento y su muestra es más chica."
+      },
+      {
+        "metodo": "ENAPRES",
+        "dice": "Mide programas del Estado, como agua y seguridad."
+      }
+    ]
+  },
+  {
+    "id": "robos-departamento",
+    "caps": [
+      101
+    ],
+    "caso": "Se necesita [qué parte de la población urbana sufrió un robo] en cada departamento durante el último año.",
+    "metodo": "ENAPRES",
+    "ficha": "enapres",
+    "porque": "Pregunta por la victimización y da resultados por departamento.",
+    "otros": [
+      {
+        "metodo": "Denuncias de la policía",
+        "dice": "Solo una parte de las víctimas denuncia."
+      },
+      {
+        "metodo": "ENDES",
+        "dice": "Mide salud, fecundidad y violencia en el hogar."
+      }
+    ]
+  },
+  {
+    "id": "muertes-sin-prueba",
+    "caps": [
+      101
+    ],
+    "caso": "Durante una epidemia murió mucha gente [sin que le hicieran la prueba]. Se quiere saber el tamaño real del golpe.",
+    "metodo": "Exceso de muertes",
+    "ficha": "exceso-muertes",
+    "porque": "Compara todas las muertes con las esperadas. No depende de que se registre la causa.",
+    "otros": [
+      {
+        "metodo": "Muertes confirmadas por laboratorio",
+        "dice": "Deja fuera a quienes no tuvieron prueba."
+      },
+      {
+        "metodo": "Encuesta a hogares",
+        "dice": "Haría falta una muestra enorme para captar pocas muertes."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
