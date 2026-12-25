@@ -210,6 +210,8 @@ Al multiplicar por $\hat S^2$ queda $\hat S(1-\hat S)/n$.
 - **Si las personas entran tarde,** quienes tuvieron el hecho antes no aparecen. Se corrige contando a cada una desde que entró.
 - **Para comparar grupos con controles,** la curva no alcanza: [[cox|modelo de Cox]].
 - **Si solo hay tasas por edad de un año,** y no un seguimiento de personas, se arma una [[tabla-vida|tabla de vida]].
+- **Contar mal el tiempo de espera** hace que un tratamiento inútil parezca bueno: [[tiempo-regalado]].
+- **Si otro evento hace imposible el que se estudia,** esta cuenta exagera: [[riesgos-competidores]].
 
 ## En R
 ```r

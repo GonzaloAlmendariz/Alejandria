@@ -604,10 +604,50 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (!(r > 0 && r <= 100 && d >= 0)) return "La respuesta va de 0 a 100 %, y hace falta alguna.";
     return { valor: num((100 * d) / r), dice: `Son los contactos reales por persona, si falta gente al azar. Entre quienes respondieron se ve el ${num((r * r) / 100)} % de los vínculos. Con que lo diga uno, el ${num(100 - (100 - r) ** 2 / 100)} %.` };
   } },
+  "cuentas-imposibles": { campos: [["m", "Promedio publicado", "3.27"], ["n", "Personas", "25"], ["d", "Decimales publicados", "2"]], hace: ({ m, n, d }) => {
+    if (!(n >= 1 && Number.isInteger(n) && Number.isInteger(d) && d >= 0 && d <= 4 && m >= 0)) return "Las personas y los decimales son enteros, y los decimales no pasan de 4.";
+    const a = Math.floor(Number((n * m).toFixed(8))), k = m - a / n <= (a + 1) / n - m ? a : a + 1, hay = Math.abs(k / n - m) <= 0.5 / 10 ** d + 1e-9;
+    return { valor: fijo(k / n, d), dice: `${hay ? "El promedio publicado es posible" : "El promedio publicado no puede salir. Este es el más cercano que sí"}. Con respuestas enteras, los vecinos son ${fijo(a / n, d)} y ${fijo((a + 1) / n, d)}, con sumas de ${num(a)} y ${num(a + 1)}.` };
+  } },
+  "cambio-inicial": { campos: [["r", "Correlación entre las dos mediciones", "0.5"], ["a", "Desviación estándar inicial", "10"], ["b", "Desviación estándar final", "10"]], hace: ({ r, a, b }) => {
+    if (!(r > -1 && r < 1 && a > 0 && b > 0)) return "La correlación va entre -1 y 1, y las desviaciones son mayores que cero.";
+    const v = Math.sqrt(a * a + b * b - 2 * r * a * b), o = (b * b - a * a) / Math.sqrt((a * a + b * b) ** 2 - (2 * r * a * b) ** 2);
+    return { valor: num((r * b - a) / v), dice: `Es la correlación entre el inicio y el cambio que sale sola de esas cifras. Contra el promedio de las dos mediciones es ${num(o)}${Math.abs(o) < 1e-9 ? ": no hay señal de que los de abajo avanzaran más" : ""}.` };
+  } },
+  "coincidencias": { campos: [["n", "Personas", "23"], ["N", "Valores posibles", "365"]], hace: ({ n, N }) => {
+    if (!(Number.isInteger(n) && Number.isInteger(N) && n >= 2 && n <= 100000 && N >= 1)) return "Hacen falta dos personas o más, y números enteros.";
+    let l = 0; for (let i = 1; i < n && l > -Infinity; i++) l += i < N ? Math.log1p(-i / N) : -Infinity;
+    return { valor: `${num(100 * -Math.expm1(l))} %`, dice: `Es la probabilidad de que al menos dos coincidan. Hay ${num((n * (n - 1)) / 2)} parejas, y se espera que coincidan ${num((n * (n - 1)) / 2 / N)}.` };
+  } },
+  "varianza-desigual": { campos: [["a", "Primer dato", "20"], ["s", "Error estándar del primero", "2"], ["b", "Segundo dato", "30"], ["t", "Error estándar del segundo", "4"]], hace: ({ a, s, b, t }) => {
+    if (!(s > 0 && t > 0)) return "Los errores estándar son mayores que cero.";
+    const w = t * t / (s * s + t * t);
+    return { valor: num(w * a + (1 - w) * b), dice: `Es el promedio con pesos. El primero pesa ${num(100 * w)} % y el segundo ${num(100 * (1 - w))} %. El error estándar del resultado es ${num((s * t) / Math.hypot(s, t))}.` };
+  } },
+  "error-en-x": { campos: [["b", "Pendiente que salió", "3"], ["e", "Su error estándar", "1"], ["r", "Fiabilidad de la variable explicativa", "0.6"]], hace: ({ b, e, r }) => {
+    if (!(r > 0 && r <= 1 && e > 0)) return "La fiabilidad va de 0 a 1, sin ser 0, y el error estándar es mayor que cero.";
+    return { valor: num(b / r), dice: `Es la pendiente corregida, con error estándar de ${num(e / r)}. Sigue a ${num(b / e)} errores estándar de cero. Vale con una sola variable explicativa y con error al azar.` };
+  } },
+  "correlacion-parcial": { campos: [["a", "Correlación entre las dos", "0.72"], ["b", "De la primera con la tercera", "0.8"], ["c", "De la segunda con la tercera", "0.6"]], hace: ({ a, b, c }) => {
+    if (!(Math.abs(b) < 1 && Math.abs(c) < 1 && Math.abs(a) <= 1)) return "Las correlaciones van de -1 a 1. Las de la tercera no pueden ser -1 ni 1.";
+    const p = (a - b * c) / Math.sqrt((1 - b * b) * (1 - c * c));
+    if (Math.abs(p) > 1 + 1e-9) return "Esas tres correlaciones no pueden ocurrir juntas.";
+    return { valor: num(p), dice: `Es la correlación que queda al quitar la tercera. Por sí sola, la tercera crearía una de ${num(b * c)}.` };
+  } },
+  "heckman": { campos: [["y", "Promedio de los que se ven", "2399"], ["p", "Porcentaje que se ve", "50"], ["k", "Peso de la selección (coeficiente de lambda)", "500"]], hace: ({ y, p, k }) => {
+    if (!(p > 0 && p < 100)) return "El porcentaje va entre 0 y 100, sin llegar a ninguno.";
+    const c = cuantil(p / 100), l = Math.exp((-c * c) / 2) / Math.sqrt(2 * Math.PI) / (p / 100);
+    return { valor: num(y - k * l), dice: `Es el promedio que se esperaría si se viera a todos. Lambda vale ${num(l)} y la selección agrega ${num(k * l)}. Supone una campana.` };
+  } },
+  "riesgos-competidores": { campos: [["h", "Riesgo del evento, por periodo (%)", "10"], ["k", "Riesgo del otro evento, por periodo (%)", "30"], ["t", "Periodos", "5"]], hace: ({ h, k, t }) => {
+    if (!(h > 0 && k >= 0 && h + k <= 100 && Number.isInteger(t) && t >= 1 && t <= 1000)) return "Los dos riesgos suman 100 % como máximo, y los periodos son un número entero.";
+    const a = h / 100, q = k / 100, s = (1 - a - q) ** t, i = (a / (a + q)) * (1 - s);
+    return { valor: `${num(100 * i)} %`, dice: `Es la parte que tendrá el evento, si los riesgos no cambian. El otro ocurre en el ${num((100 * (1 - s) * q) / (a + q))} %. Tratar al otro como un dato que falta daría ${num(100 * (1 - (1 - a) ** t))} %.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico|coordenadas|interpolar)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico|coordenadas|interpolar|varianza-desigual|error-en-x|correlacion-parcial|heckman)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),

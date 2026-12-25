@@ -226,6 +226,8 @@ Se usa al comparar dos mediciones: el promedio y la diferencia dan información 
 - **En una muestra por conglomerados,** el intervalo de Fisher sale demasiado angosto.
 - **Con promedios de distritos o países,** la correlación habla de lugares y no de personas: [[falacia-ecologica|falacia ecológica]].
 - **Una correlación alta no dice que dos medidas den lo mismo.** Para eso se miran las diferencias: [[limites-acuerdo]].
+- **Entre dos series de años** sale alta casi siempre: [[dos-tendencias]].
+- **Para quitar lo que explica una tercera variable** está la [[correlacion-parcial]].
 
 ## En R
 ```r

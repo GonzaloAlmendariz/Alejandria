@@ -1800,6 +1800,66 @@
     ]
   },
   {
+    "id": "rendicion-de-gastos",
+    "caps": [
+      83
+    ],
+    "caso": "Un proyecto rinde [3000 pagos y veinte de ellos suman la mitad del dinero]. Hay tiempo para revisar 80.",
+    "metodo": "Sorteo de pagos por monto",
+    "ficha": "unidad-monetaria",
+    "porque": "Los grandes salen casi seguro, y el error se lleva al total del dinero.",
+    "otros": [
+      {
+        "metodo": "Ochenta pagos con la misma probabilidad",
+        "dice": "Casi todos serían chicos y la mitad del dinero quedaría sin revisar."
+      },
+      {
+        "metodo": "Los 80 más grandes",
+        "dice": "No se sabe nada de los demás."
+      }
+    ]
+  },
+  {
+    "id": "inspeccion-de-talleres",
+    "caps": [
+      83
+    ],
+    "caso": "Un ministerio visitó una vez 300 talleres y en el 20 % vio menores trabajando. [Sospecha que en otros los escondieron].",
+    "metodo": "Volver a una parte de los talleres",
+    "ficha": "deteccion-visitas",
+    "porque": "Con visitas repetidas se sabe qué tan seguido se los ve donde sí hay, y se corrige.",
+    "otros": [
+      {
+        "metodo": "Visitar 300 talleres más, una vez",
+        "dice": "Repite el mismo problema con más talleres."
+      },
+      {
+        "metodo": "Preguntar al dueño",
+        "dice": "Es quien los esconde."
+      }
+    ]
+  },
+  {
+    "id": "feria-sin-entradas",
+    "caps": [
+      83
+    ],
+    "caso": "Una feria gratuita duró diez horas. [A las tres se contaron 2400 personas]. Se quiere saber cuántas fueron.",
+    "metodo": "Conteo y encuesta a la salida",
+    "ficha": "conteo-asistentes",
+    "porque": "La encuesta dice qué parte estaba a las tres, y con eso se pasa de los presentes al total.",
+    "otros": [
+      {
+        "metodo": "Multiplicar por diez horas",
+        "dice": "Cuenta varias veces a quien se quedó más de una hora."
+      },
+      {
+        "metodo": "Informar 2400",
+        "dice": "Son los que había en un momento."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -2996,6 +3056,126 @@
       {
         "metodo": "Sistematización de experiencias",
         "dice": "Reconstruye cómo se hizo. No cuenta qué sigue en pie."
+      }
+    ]
+  },
+  {
+    "id": "rezagados-avanzan",
+    "caps": [
+      68
+    ],
+    "caso": "Un programa sin grupo de comparación informa que [los alumnos con menor nota inicial avanzaron más], con correlación de -0.45.",
+    "metodo": "Cambio y valor inicial",
+    "ficha": "cambio-inicial",
+    "porque": "La nota inicial está restando dentro del cambio. Esa correlación sale aunque nadie reciba clases.",
+    "otros": [
+      {
+        "metodo": "Efecto distinto por grupo",
+        "dice": "Haría falta comparar con alumnos sin programa."
+      },
+      {
+        "metodo": "Paradoja de Lord",
+        "dice": "Trata de dos grupos que empiezan distinto. Aquí hay uno solo."
+      }
+    ]
+  },
+  {
+    "id": "definicion-nueva",
+    "caps": [
+      68
+    ],
+    "caso": "Tras cambiar la línea que separa a pobres de pobres extremos, [sube el ingreso promedio de los dos grupos].",
+    "metodo": "Cambio de grupo",
+    "ficha": "cambio-de-grupo",
+    "porque": "Los hogares que pasaron eran los mejores de un grupo y son los peores del otro.",
+    "otros": [
+      {
+        "metodo": "Los hogares mejoraron",
+        "dice": "Se vería en el promedio de todos juntos."
+      },
+      {
+        "metodo": "Regresión a la media",
+        "dice": "Explica cambios en las mediciones de las mismas personas. Aquí cambió la regla."
+      }
+    ]
+  },
+  {
+    "id": "taller-tres-meses",
+    "caps": [
+      68
+    ],
+    "caso": "Quienes [terminaron un taller de seis meses] siguen en la empresa más tiempo que quienes no lo terminaron.",
+    "metodo": "Tiempo de espera mal contado",
+    "ficha": "tiempo-regalado",
+    "porque": "Para terminarlo había que quedarse seis meses. Ese tiempo no lo causó el taller.",
+    "otros": [
+      {
+        "metodo": "Resultados de los que quedan",
+        "dice": "Ahí faltan personas en la base. Aquí están todas, mal agrupadas."
+      },
+      {
+        "metodo": "Efecto significativo en un solo grupo",
+        "dice": "No se comparan valores p."
+      }
+    ]
+  },
+  {
+    "id": "prueba-facil",
+    "caps": [
+      69
+    ],
+    "caso": "En la prueba final, [el 40 % obtuvo el puntaje máximo], y la diferencia entre los grupos salió pequeña.",
+    "metodo": "Resultados con un máximo",
+    "ficha": "valor-tope",
+    "porque": "La prueba no distingue entre quienes llegaron al máximo. La mejora de los mejores no se ve.",
+    "otros": [
+      {
+        "metodo": "Resultados con muchos ceros",
+        "dice": "Ahí el cero es verdadero. Aquí el máximo tapa un valor mayor."
+      },
+      {
+        "metodo": "Variable explicativa mal medida",
+        "dice": "El problema está en el resultado, y no es error al azar."
+      }
+    ]
+  },
+  {
+    "id": "sueldo-visto",
+    "caps": [
+      69
+    ],
+    "caso": "Se compara el sueldo de dos grupos, y [solo se conoce el de quienes trabajan], que en uno son muchos menos.",
+    "metodo": "Corrección de Heckman",
+    "ficha": "heckman",
+    "porque": "Quienes trabajan aceptaron una oferta. Donde trabajan pocos, son los de mejores ofertas.",
+    "otros": [
+      {
+        "metodo": "Regresión con todos los controles",
+        "dice": "Los controles no recogen lo que no se ve, como la oferta rechazada."
+      },
+      {
+        "metodo": "Resultados con un máximo",
+        "dice": "No hay un valor recortado. Falta el valor completo."
+      }
+    ]
+  },
+  {
+    "id": "baja-cliente",
+    "caps": [
+      69
+    ],
+    "caso": "Se estima qué porcentaje de clientes reclamará en tres años, y [muchos cierran su cuenta antes].",
+    "metodo": "Eventos que se excluyen",
+    "ficha": "riesgos-competidores",
+    "porque": "Quien cerró su cuenta ya no puede reclamar. No es alguien a quien se perdió de vista.",
+    "otros": [
+      {
+        "metodo": "Supervivencia con un solo evento",
+        "dice": "Trataría al que cerró como si pudiera reclamar después, y daría un porcentaje mayor."
+      },
+      {
+        "metodo": "Muestra cortada por el resultado",
+        "dice": "Nadie se eligió por haber reclamado."
       }
     ]
   },

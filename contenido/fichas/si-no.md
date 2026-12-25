@@ -221,6 +221,7 @@ En $p_0=\tfrac12$, con $\beta/4$. De ahí una regla rápida: divide el coeficien
 - **Con tres opciones o más,** va la [[multinomial|regresión con varias categorías]].
 - **Independencia entre respuestas.** Con conglomerados hay que agrupar, igual que en una recta.
 - **La razón de momios no es "veces más probable".** Cómo pasar de una a la otra está en [[momios-riesgo]], y cómo reportar puntos, en [[efecto-promedio]].
+- **Una recta también sirve,** y se lee en puntos: [[recta-si-no]]. Si el resultado es una parte y no un sí o no, está [[regresion-proporcion]].
 
 ## En R
 ```r
