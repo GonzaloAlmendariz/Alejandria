@@ -94,6 +94,7 @@ La primera.
 - **Cerca del tope se avanza más lento.** Pasar de 90 a 95 % suele ser más difícil que de 50 a 55 %.
 - **La misma meta para todos** castiga a quien parte de más abajo. Se fija el avance, o una meta por lugar.
 - **Una meta con premio cambia la conducta:** ve [[trampas-meta|efectos de premiar una meta]].
+- **Una meta puede quedar dentro de lo que el servicio varía por azar.** Entonces se cumple unos meses sí y otros no: [[meta-limites]].
 
 ## Para el informe
 :::anota

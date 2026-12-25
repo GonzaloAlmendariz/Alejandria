@@ -5618,5 +5618,125 @@
         "dice": "Mide cómo cambia lo que se espera de las niñas."
       }
     ]
+  },
+  {
+    "id": "espera-que-sube",
+    "caps": [
+      203
+    ],
+    "caso": "La espera semanal de una oficina parece subir desde hace dos meses. [Ninguna semana] sale de los límites del gráfico de control.",
+    "metodo": "Suma acumulada",
+    "ficha": "suma-acumulada",
+    "porque": "Guarda lo poco que aporta cada semana, detecta cambios pequeños que duran y señala cuándo empezaron.",
+    "otros": [
+      {
+        "metodo": "Acercar los límites a una desviación",
+        "dice": "Sonaría casi una de cada tres semanas sin que nada cambie."
+      },
+      {
+        "metodo": "Comparar esta semana con la anterior",
+        "dice": "Son dos puntos, y siempre difieren."
+      }
+    ]
+  },
+  {
+    "id": "caidas-graves",
+    "caps": [
+      203
+    ],
+    "caso": "Un hospital tiene [tres o cuatro caídas graves al año]. El tablero mensual muestra casi siempre cero.",
+    "metodo": "Días entre un caso y el siguiente",
+    "ficha": "dias-entre-casos",
+    "porque": "Cada caso da un dato y se ve si las esperas se alargan. El conteo mensual casi no informa.",
+    "otros": [
+      {
+        "metodo": "Porcentaje de meses sin caídas",
+        "dice": "Descarta cuándo ocurrieron y tarda años en moverse."
+      },
+      {
+        "metodo": "Límites de un conteo",
+        "dice": "Con menos de uno por mes, los límites simétricos no sirven."
+      }
+    ]
+  },
+  {
+    "id": "meta-intermitente",
+    "caps": [
+      203
+    ],
+    "caso": "Un centro cumple su meta [unos meses sí y otros no] desde hace dos años. La dirección pide explicar cada mes que falla.",
+    "metodo": "Comparar la meta con los límites del servicio",
+    "ficha": "meta-limites",
+    "porque": "Si la meta está entre los límites, fallar y cumplir son azar. Hace falta cambiar el servicio, no explicar meses.",
+    "otros": [
+      {
+        "metodo": "Buscar la causa de cada mes en rojo",
+        "dice": "No hay una causa distinta para cada uno."
+      },
+      {
+        "metodo": "Ajustar el reparto de personal después de cada falla",
+        "dice": "Agrega variación a un servicio estable."
+      }
+    ]
+  },
+  {
+    "id": "multiplicador-estadio",
+    "caps": [
+      204
+    ],
+    "caso": "Un municipio quiere saber [cuántas ventas de otras empresas] moverá una obra de 20 millones, y hay una tabla de compras entre sectores.",
+    "metodo": "Modelo insumo-producto",
+    "ficha": "insumo-producto",
+    "porque": "Suma las compras de todas las vueltas. Hay que descontar lo importado y no presentarlo como beneficio.",
+    "otros": [
+      {
+        "metodo": "Costo-beneficio",
+        "dice": "Contesta si la obra conviene, que es otra pregunta."
+      },
+      {
+        "metodo": "Aporte de la construcción al crecimiento",
+        "dice": "Mira solo un sector y no las compras que genera."
+      }
+    ]
+  },
+  {
+    "id": "dolar-y-desempleo",
+    "caps": [
+      204
+    ],
+    "caso": "El dólar y el precio del cobre [vagan sin un nivel fijo]. En diez años de datos mensuales, la relación entre los dos sale muy significativa.",
+    "metodo": "Comparar los cambios de cada mes",
+    "ficha": "paseo-azar",
+    "porque": "Dos paseos al azar sin relación salen significativos casi siempre. Los cambios sí son independientes.",
+    "otros": [
+      {
+        "metodo": "Una recta entre los dos niveles",
+        "dice": "La prueba cree que hay 120 datos independientes."
+      },
+      {
+        "metodo": "Agregar más años de niveles",
+        "dice": "Empeora: con series más largas hay más falsas alarmas."
+      }
+    ]
+  },
+  {
+    "id": "sueldos-dos-paises",
+    "caps": [
+      204
+    ],
+    "caso": "Una organización compara [lo que puede comprar] una enfermera en dos países, cada una con su sueldo en moneda local.",
+    "metodo": "Paridad de poder de compra",
+    "ficha": "paridad-compra",
+    "porque": "Usa lo que cuesta la misma canasta en cada lugar.",
+    "otros": [
+      {
+        "metodo": "Tipo de cambio del mercado",
+        "dice": "Dice cuántos dólares recibiría en el banco, no cuánto compra donde vive."
+      },
+      {
+        "metodo": "Quitar la inflación de cada país",
+        "dice": "Sirve para comparar años dentro de un país."
+      }
+    ]
   }
 ]

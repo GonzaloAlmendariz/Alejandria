@@ -219,6 +219,7 @@ Falla que los hechos sean sueltos o que la tasa sea igual en todas partes. La va
 - **Si las personas estuvieron tiempos distintos,** se divide entre el tiempo de cada una: [[incidencia|tasa de incidencia]].
 - **Las llegadas al azar forman cola** aunque el personal alcance en promedio: ve [[colas|espera y ocupación]].
 - **Cuándo llega cada uno,** y qué pasa si se separan por tipo, está en [[llegadas]].
+- **Para vigilar un conteo mes a mes,** los límites salen de esta distribución: [[grafico-conteos]].
 
 ## En R
 ```r

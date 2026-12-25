@@ -93,6 +93,7 @@ La primera.
 - **Durante una evaluación de impacto,** cada cambio modifica lo que se evalúa. Se anota la fecha, y los cambios grandes esperan o se hacen igual en todos los lugares.
 - **Un dato malo no pide siempre un cambio.** Primero se mira si está [[grafico-control|dentro de lo usual]].
 - **Cambiar cada mes** no deja ver si el cambio anterior sirvió.
+- **Si se corrige algo en cada reunión aunque nada haya cambiado,** el servicio varía más: [[ajustar-de-mas]].
 
 ## Para el informe
 :::anota
