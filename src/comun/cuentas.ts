@@ -332,10 +332,16 @@ export const CUENTAS: Record<string, Cuenta> = {
     const n = a + b + c + d, x = (n * (a * d - b * c) ** 2) / ((a + b) * (c + d) * (a + c) * (b + d)), p = 2 * Phi(-Math.sqrt(x)), m = (Math.min(a + b, c + d) * Math.min(a + c, b + d)) / n;
     return { valor: fijo(x, 2), dice: `Con un grado de libertad, p ${p < 0.001 ? "es menor que 0.001" : `= ${fijo(p, 3)}`}. Respondieron que sí ${fijo((100 * a) / (a + b), 1)} % y ${fijo((100 * c) / (c + d), 1)} %.${m < 5 ? " Alguna casilla tiene menos de 5 casos esperados, y este valor p no es confiable." : ""}` };
   } },
+  correlacion: { campos: [["r", "Correlación", "0.6"], ["n", "Casos", "50"]], hace: ({ r, n }) => {
+    if (!(Math.abs(r) < 1)) return "La correlación va entre −1 y 1, sin llegar a ellos.";
+    if (!(n > 3)) return "Hacen falta más de tres casos.";
+    const e = Z / Math.sqrt(n - 3), a = Math.tanh(Math.atanh(r) - e), b = Math.tanh(Math.atanh(r) + e);
+    return { valor: `${fijo(a, 2)} a ${fijo(b, 2)}`, dice: `Es el intervalo al 95 %, con muestra aleatoria simple. La correlación al cuadrado es ${fijo(r * r, 2)}: esa parte de la variación de una variable va con la otra.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),
