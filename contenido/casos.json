@@ -1378,5 +1378,65 @@
         "dice": "Esconde el problema, que sigue en las tablas y en los cruces."
       }
     ]
+  },
+  {
+    "id": "margenes-que-se-tocan",
+    "caps": [
+      60
+    ],
+    "caso": "En un gráfico, los intervalos de hombres y mujeres [se cruzan un poco]. El cliente concluye que no hay diferencia.",
+    "metodo": "Intervalo de la diferencia",
+    "ficha": "intervalos-cruzados",
+    "porque": "El margen de la diferencia es menor que la suma de los márgenes. Puede haber diferencia aunque se crucen.",
+    "otros": [
+      {
+        "metodo": "Mirar si se cruzan",
+        "dice": "Solo sirve en un sentido: si no se cruzan, hay diferencia."
+      },
+      {
+        "metodo": "Hacer más angostos los intervalos hasta que se separen",
+        "dice": "Cambia el dibujo para que diga lo que se quiere."
+      }
+    ]
+  },
+  {
+    "id": "quince-lineas",
+    "caps": [
+      60
+    ],
+    "caso": "El informe tiene un gráfico con [quince líneas, una por región], y nadie encuentra la suya.",
+    "metodo": "Gráficos pequeños con el mismo eje",
+    "ficha": "graficos-repetidos",
+    "porque": "Cada región tiene su gráfico y se comparan porque la escala es la misma.",
+    "otros": [
+      {
+        "metodo": "Quince colores más distintos",
+        "dice": "No hay quince colores que se distingan bien."
+      },
+      {
+        "metodo": "Promediar las regiones",
+        "dice": "Pierde justo lo que se quería mostrar."
+      }
+    ]
+  },
+  {
+    "id": "gasto-y-notas",
+    "caps": [
+      60
+    ],
+    "caso": "Quieren un gráfico que muestre [el gasto en soles y el puntaje de los alumnos] en los mismos diez años.",
+    "metodo": "Dos paneles con los años alineados",
+    "ficha": "doble-eje",
+    "porque": "Cada serie se lee en su propio eje y nadie decide dónde se cruzan.",
+    "otros": [
+      {
+        "metodo": "Un gráfico con dos ejes",
+        "dice": "Moviendo uno de los ejes se hace que coincidan o que se separen."
+      },
+      {
+        "metodo": "Una nube de puntos",
+        "dice": "Serviría si la pregunta es si van juntos. Pierde el orden de los años."
+      }
+    ]
   }
 ]

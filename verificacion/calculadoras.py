@@ -745,6 +745,27 @@ def _(V, N, m, u, c):
     return [100 * a / (a + b), a / b]
 
 
+@caso("color-grafico", a="255 255 255", b="29 74 148")
+@caso("color-grafico", a="0 0 0", b="255 255 255")
+def _(a, b):
+    luz = lambda c: sum(k * (v / 3294.6 if v < 10.32 else math.exp(2.4 * math.log((v / 255 + .055) / 1.055))) for k, v in zip((.2126, .7152, .0722), c))
+    return [(max(luz(a), luz(b)) + .05) / (min(luz(a), luz(b)) + .05)]
+
+
+@caso("redondeo-total", x="3 2 2")
+@caso("redondeo-total", x="144 274 354 228")
+def _(x):
+    # Los puntos que faltan se dan de uno en uno.
+    x = [int(v) for v in x]
+    T = sum(x)
+    r = [(200 * v + T) // (2 * T) for v in x]
+    e, q = [100 * v // T for v in x], [100 * v % T for v in x]
+    while sum(e) < 100:
+        i = q.index(max(q))
+        e[i], q[i] = e[i] + 1, -1
+    return [sum(r), *r, *e]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

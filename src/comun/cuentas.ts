@@ -499,6 +499,18 @@ export const CUENTAS: Record<string, Cuenta> = {
     const o = c.reduce((s, v, i) => s * (v ? m[i] / u[i] : (1 - m[i]) / (1 - u[i])), V / (N - V));
     return { valor: `${num((100 * o) / (1 + o))} %`, dice: `Es la probabilidad de que sean la misma persona. La ventaja es de ${num(o)} a 1.` };
   } },
+  "color-grafico": { campos: [["a", "Un color, en rojo, verde y azul", "255 255 255"], ["b", "El otro color", "29 74 148"]], listas: ["a", "b"], hace: (_, { a, b }) => {
+    if (a.length !== 3 || b.length !== 3 || [...a, ...b].some((v) => !(v >= 0 && v <= 255))) return "Escribe tres números de 0 a 255 por color: rojo, verde y azul.";
+    const luz = (c: number[]) => c.reduce((s, v, i) => { const x = v / 255; return s + [0.2126, 0.7152, 0.0722][i] * (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); }, 0), [q, p] = [luz(a), luz(b)].sort((x, y) => x - y), v = (p + 0.05) / (q + 0.05);
+    return { valor: num(v), dice: v >= 4.5 ? "Sirve para texto y para líneas o barras." : v >= 3 ? "Sirve para líneas, barras y letra grande. Para texto normal no alcanza." : "No alcanza para texto ni para líneas." };
+  } },
+  "redondeo-total": { campos: [["x", "Cantidad de cada respuesta", "3 2 2"]], listas: ["x"], hace: (_, { x }) => {
+    const t = x.reduce((s, v) => s + v, 0);
+    if (x.length < 2 || x.some((v) => v < 0) || !(t > 0)) return "Escribe al menos dos cantidades, sin negativos.";
+    const p = x.map((v) => (100 * v) / t), r = p.map((v) => Math.round(v + 1e-9)), e = p.map((v) => Math.floor(v + 1e-9)), falta = Math.round(100 - e.reduce((s, v) => s + v, 0));
+    p.map((v, i) => [v - e[i], i] as const).sort((a, b) => (Math.abs(b[0] - a[0]) > 1e-9 ? b[0] - a[0] : a[1] - b[1])).slice(0, falta).forEach(([, i]) => { e[i]++; });
+    return { valor: `${r.reduce((s, v) => s + v, 0)}`, dice: `Es lo que suman ${r.join(", ")}, redondeados uno por uno. Con el resto mayor quedan ${e.join(", ")}, que suman 100.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
