@@ -70,7 +70,7 @@ it("dice por qué salió cada resultado", () => {
   const propio = creaBuscador(resumidas, { deff: "El caso del zapallo que vimos en la reunión con el cliente de siempre en Lima" }, { icc: ["cosa rara de aulas"] });
   expect(motivo("zapallo", "deff", propio)).toBe('En tus notas: "El caso del zapallo que vimos en la reunión con…"'); expect(propio("cosa rara de aulas").hallazgos[0].id).toBe("icc");
 });
-it.each(["machine learning", "redes neuronales", "blockchain ethereum"])("avisa que %s no tiene ficha", (q) => expect(completo(q).firme).toBe(false));
+it.each(["fisica nuclear", "redes neuronales", "blockchain ethereum"])("avisa que %s no tiene ficha", (q) => expect(completo(q).firme).toBe(false));
 it.each(["error estandar", "varianza", "s²", "svymean", "nadie abrio"])("no avisa de más con %s", (q) => expect(completo(q).firme).toBe(true));
 it("los significados son de dos a cuatro, de fichas que existen, y se piden por palabra o por símbolo", () => {
   for (const { palabras, sentidos } of SENTIDOS as Sentidos[]) { expect(sentidos.length, palabras[0]).toBeGreaterThan(1); expect(sentidos.length, palabras[0]).toBeLessThan(5); for (const x of sentidos) expect(escritas.has(x.ficha), x.ficha).toBe(true); }

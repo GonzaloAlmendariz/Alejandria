@@ -519,6 +519,31 @@ muchos-ceros|65|B|Resultados con muchos ceros|si-no,promedio-grupo|regresion-con
 volver-logaritmo|65|B|Vuelta del logaritmo a los soles|log|lognormal
 trayectorias|65|B|Trayectorias en el tiempo|multinivel|panel,regresion-media
 dentro-entre|65|C|Efecto dentro y entre grupos|recta,entre-dentro|panel,multinivel
+comparar-simple|66|B|Comparación con un modelo simple|validacion-cruzada|r-cuadrado
+bosque|66|C|Bosque de árboles|arboles,var-combinacion|sobreajuste
+impulso|66|B|Árboles en secuencia|arboles,residuos|bosque
+fuga-datos|66|B|Fuga de información|validacion-cruzada|sobreajuste
+resultado-raro|66|B|Resultados poco frecuentes|clasificacion,punto-corte|momios-riesgo
+calibrar-modelo|66|B|Calibración de un modelo|si-no,clasificacion|acierto-pronosticos
+importancia-desordenar|66|B|Importancia al desordenar|validacion-cruzada|importancia-variables
+efecto-en-modelo|66|B|Forma de un efecto en un modelo|bosque|efecto-promedio
+explicar-caso|66|B|Explicación de una predicción|importancia-variables|efecto-en-modelo
+intervalo-conforme|66|C|Margen para cualquier modelo|poblacion,validacion-cruzada|prediccion
+equidad-modelo|66|C|Errores en dos grupos|clasificacion,condicional|focalizar-o-todos
+densidad-red|67|B|Densidad y contactos de una red|sumatorias|
+amigos-amigos|67|C|Contactos de los contactos|varianzas,densidad-red|referidos
+centralidad|67|B|Centralidad en una red|densidad-red|
+intermediacion|67|C|Intermediación|centralidad|
+contactos-comun|67|B|Contactos en común|densidad-red|
+parecido-red|67|C|Vínculos entre grupos distintos|densidad-red,condicional|
+preguntar-red|67|B|Preguntas para medir una red|redaccion,densidad-red|conocidos-nombres
+red-incompleta|67|C|Red con respuestas incompletas|preguntar-red,contactos-comun|no-responde
+contagio-parecido|67|B|Contagio o parecido|parecido-red,omitida|derrames
+umbral-red|67|C|Adopción por umbral|densidad-red|contagio-parecido
+por-quien-empezar|67|B|Selección de los primeros|centralidad,sorteo|umbral-red
+grupos-red|67|B|Grupos en una red|parecido-red|k-medias
+prueba-red|67|B|Prueba con una red|permutacion,parecido-red|agrupados
+modelo-envejece|66|B|Vigilancia de un modelo|calibrar-modelo|grafico-control
 tabla-regresion|65|B|Tabla de una regresión|coeficiente|tabla-informe
 clases-latentes|64|C|Clases latentes|condicional,covarianza|k-medias
 concentracion-mercado|63|B|Concentración de un mercado|varianzas|gini

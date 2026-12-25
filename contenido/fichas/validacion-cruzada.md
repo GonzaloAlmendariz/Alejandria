@@ -103,6 +103,7 @@ Lo apartado tiene que parecerse a lo que se va a predecir. Si se usará en aulas
 - **Si se prueban cientos de modelos,** el mejor de la validación también tuvo suerte. Se guarda un último conjunto que nadie tocó.
 - **No dice si un efecto es causal.** Dice si predice.
 - **Con datos en el tiempo,** no se reparten los casos al azar. Se corta la serie y se prueba con lo que vino después: [[error-pronostico|error de un pronóstico]].
+- **Si los datos se prepararon antes de separarlos,** el resultado sale demasiado bueno: [[fuga-datos]].
 
 ## En R
 ```r

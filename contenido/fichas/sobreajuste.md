@@ -95,6 +95,7 @@ $40\cdot0.05=2$. Además, los coeficientes de las elegidas suelen salir más gra
 - **Las fórmulas** suponen que las $X$ de los datos nuevos son como las de la muestra. Si cambian más, el error real es mayor.
 - **Un modelo demasiado simple** también falla: no aprende la regularidad. Se nota porque se equivoca igual en los dos conjuntos de datos.
 - **Los métodos automáticos** (bosques, redes) no siguen esta cuenta de $p$. El control sigue siendo el mismo: datos que no vieron.
+- **Ganarle a un modelo muy simple** es la prueba que falta: [[comparar-simple]].
 
 ## En R
 ```r
