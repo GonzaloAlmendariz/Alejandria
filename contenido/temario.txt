@@ -373,3 +373,11 @@ zonas-calientes|42|B|Zonas calientes|moran,muchas|distritos-chicos
 interpolar|42|B|Estimación entre puntos medidos|coordenadas|vecinos
 regresion-espacial|42|B|Regresión con datos de zonas|moran,agrupados|omitida
 acceso-servicios|42|B|Distancia a un servicio|coordenadas|
+puntaje-propuesta|46|C|Puntaje de una propuesta|terminos-referencia,razon|costo-encargo
+costo-encargo|46|B|Costo de un encargo|presupuesto|puntaje-propuesta
+ruta-critica|46|B|Ruta crítica|presupuesto|terminos-referencia
+criterios-multiples|46|C|Elección con varios criterios|matriz-evaluacion|costo-efectividad,puntajes
+usuarios-estudio|46|B|Usuarios del estudio|terminos-referencia|matriz-evaluacion
+control-calidad|46|B|Control de calidad del análisis|independencia,revisar-evaluacion|supervision
+resumen-ejecutivo|46|B|Resumen ejecutivo|hallazgos,presentar-efecto|
+presion-resultados|46|B|Presión sobre los resultados|hallazgos,plan-analisis|etica-evaluacion
