@@ -3218,5 +3218,85 @@
         "dice": "Cuenta lo que gasta el vecino, no lo que recauda el distrito."
       }
     ]
+  },
+  {
+    "id": "jurado-por-turno",
+    "caps": [
+      75
+    ],
+    "caso": "Un fondo reparte las propuestas por turno, y [un evaluador aprueba el doble que otro]. Nadie sorteó los subsidios.",
+    "metodo": "Evaluadores asignados al azar",
+    "ficha": "evaluador-azar",
+    "porque": "El turno funciona como un sorteo, y la diferencia entre evaluadores muestra qué hace el subsidio.",
+    "otros": [
+      {
+        "metodo": "Regresión discontinua",
+        "dice": "Hace falta un puntaje con un corte. Aquí decide una persona."
+      },
+      {
+        "metodo": "Emparejamiento",
+        "dice": "Compara aprobados con rechazados parecidos en lo que se midió. El evaluador vio más cosas."
+      }
+    ]
+  },
+  {
+    "id": "obligatorio-para-todos",
+    "caps": [
+      75
+    ],
+    "caso": "Una oferta sorteada subió el ingreso de quienes la aceptaron. El ministerio quiere [saber cómo es esa gente] antes de hacerla obligatoria.",
+    "metodo": "Perfil de quienes aceptan la oferta",
+    "ficha": "quienes-cumplen",
+    "porque": "El efecto es de quienes entraron por la oferta, y su perfil se calcula por resta.",
+    "otros": [
+      {
+        "metodo": "Efecto distinto por grupo",
+        "dice": "Dice si el efecto cambia entre grupos conocidos. Aquí falta saber de quién es."
+      },
+      {
+        "metodo": "Balance de los grupos",
+        "dice": "Compara a los sorteados con los demás, no a quienes aceptaron."
+      }
+    ]
+  },
+  {
+    "id": "impacto-cero",
+    "caps": [
+      76
+    ],
+    "caso": "El efecto entre todos los alumnos es casi cero, y [solo uno de cada cuatro recibió las sesiones].",
+    "metodo": "Programas sin efecto",
+    "ficha": "resultado-nulo",
+    "porque": "Antes de decir que la idea falla hay que ver si el programa llegó.",
+    "otros": [
+      {
+        "metodo": "Prueba de equivalencia",
+        "dice": "Sirve para afirmar que no hay diferencia. No explica por qué."
+      },
+      {
+        "metodo": "Efectos en puntos y en porcentaje",
+        "dice": "Cambia cómo se dice, no lo que pasó."
+      }
+    ]
+  },
+  {
+    "id": "informe-de-otros",
+    "caps": [
+      76
+    ],
+    "caso": "Un cliente duda del informe de otra consultora, que sí entregó sus datos, y quiere [saber si el resultado depende de cómo se analizó].",
+    "metodo": "Revisión de un estudio ajeno",
+    "ficha": "reanalisis",
+    "porque": "Se rehace con los mismos datos y se repite con otras decisiones razonables.",
+    "otros": [
+      {
+        "metodo": "Metaanálisis",
+        "dice": "Junta estudios distintos. Aquí hay uno solo."
+      },
+      {
+        "metodo": "Análisis reproducible",
+        "dice": "Ordena el trabajo propio para que otro lo repita."
+      }
+    ]
   }
 ]

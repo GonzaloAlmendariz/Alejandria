@@ -685,3 +685,15 @@ funciona-impuestos|74|B|Cartas para cobrar impuestos|contrafactual|prueba-rapida
 funciona-seguridad|74|B|Patrullaje y alumbrado|derrames|sorteo-dos-niveles
 funciona-desayuno|74|B|Alimentación escolar|fidelidad|resultado-sustituto
 funciona-formalizar|74|B|Formalización de negocios|contrafactual|costo-tramite
+evaluador-azar|75|B|Evaluadores asignados al azar|iv|rd
+cambios-en-cambios|75|B|Cambios en cambios|did,cuantiles|efecto-cuantiles
+dosis-doble-resta|75|B|Doble resta con distinta intensidad|paralelas|curvas
+quienes-cumplen|75|C|Perfil de quienes aceptan la oferta|ofrecido|iv,a-quien-sirve
+cotas-sin-supuestos|75|B|Límites del efecto sin supuestos|contrafactual|cotas-lee,limites-respuesta
+prueba-previas|75|B|Alcance de la prueba de tendencias|paralelas,poder|aguanta
+resultado-nulo|76|B|Programas sin efecto|no-es-no,fidelidad|equivalencia,reunion-decidir
+opinion-decisores|76|B|Opinión de quien decide|promedio-grupo|conjugados,reunion-decidir
+factores-decision|76|B|Efectos en puntos y en porcentaje|presentar-efecto|momios-riesgo
+taller-evidencia|76|B|Sesiones con autoridades|ofrecido|usuarios-estudio
+seguimiento-recomendaciones|76|B|Seguimiento de recomendaciones|hallazgos|tablero
+reanalisis|76|B|Revisión de un estudio ajeno|plan-analisis|analisis-reproducible
