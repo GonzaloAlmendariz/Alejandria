@@ -1320,6 +1320,66 @@
     ]
   },
   {
+    "id": "visitas-de-una-pagina",
+    "caps": [
+      55
+    ],
+    "caso": "Un municipio quiere encuestar a quienes entran a su página de trámites. [No hay lista: las visitas llegan de a una] durante todo el mes.",
+    "metodo": "Sorteo por separado",
+    "ficha": "muestreo-poisson",
+    "porque": "Cada visita se sortea al llegar, con la misma probabilidad. El tamaño varía, y el total se corrige con el número real de visitas.",
+    "otros": [
+      {
+        "metodo": "Muestra simple",
+        "dice": "Pide la lista completa antes de sortear."
+      },
+      {
+        "metodo": "Encuesta abierta a quien quiera",
+        "dice": "Contestan los más molestos o los más contentos. No hay probabilidad conocida."
+      }
+    ]
+  },
+  {
+    "id": "dos-encuestas-de-gas",
+    "caps": [
+      55
+    ],
+    "caso": "Dos encuestas del mismo mes estiman cuántos hogares tienen gas natural. [Una tiene el doble de error que la otra], y el informe necesita una sola cifra.",
+    "metodo": "Combinación por varianza inversa",
+    "ficha": "varianza-inversa",
+    "porque": "La más precisa pesa cuatro veces más. Como el gas se concentra en pocos barrios, se revisa que el promedio no salga bajo.",
+    "otros": [
+      {
+        "metodo": "Promedio simple",
+        "dice": "Le da a la encuesta menos precisa tanto peso como a la otra."
+      },
+      {
+        "metodo": "Usar solo la más precisa",
+        "dice": "Descarta información. La combinación tiene menos error que cualquiera de las dos."
+      }
+    ]
+  },
+  {
+    "id": "pesar-la-cosecha",
+    "caps": [
+      55
+    ],
+    "caso": "Pesar la cosecha de una parcela toma medio día. [Un técnico distingue a simple vista cuál de tres rinde más], y las parcelas están juntas.",
+    "metodo": "Conjuntos ordenados",
+    "ficha": "conjuntos-ordenados",
+    "porque": "Se sortean grupos de tres, se ordenan a ojo y se pesa una de cada grupo, de un puesto fijado antes. Baja el error con las mismas mediciones.",
+    "otros": [
+      {
+        "metodo": "Muestra simple del mismo tamaño",
+        "dice": "Es válida, pero no aprovecha lo que el técnico ve."
+      },
+      {
+        "metodo": "Pesar las que se ven típicas",
+        "dice": "Es una muestra a criterio, y no se puede calcular su error."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
