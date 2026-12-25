@@ -2760,6 +2760,66 @@
     ]
   },
   {
+    "id": "prioridades-distrito",
+    "caps": [
+      109
+    ],
+    "caso": "Un taller con 24 dirigentes tiene que salir con una lista ordenada de cinco problemas. [En el anterior hablaron solo tres personas.]",
+    "metodo": "Tres grupos nominales de ocho personas",
+    "ficha": "grupo-nominal",
+    "porque": "Se escribe en silencio y se vota en privado, así que todos pesan lo mismo.",
+    "otros": [
+      {
+        "metodo": "Un grupo focal",
+        "dice": "Sirve para entender por qué. No da una lista ordenada, y pueden volver a hablar los tres de siempre."
+      },
+      {
+        "metodo": "Una encuesta a la población",
+        "dice": "Diría qué piensa el distrito. Aquí se necesita el acuerdo de estos dirigentes, hoy."
+      }
+    ]
+  },
+  {
+    "id": "conflicto-puerto",
+    "caps": [
+      109
+    ],
+    "caso": "Un puerto está dividido por una planta nueva. [Se quiere saber qué maneras distintas hay de ver el proyecto, y no cuánta gente está a favor.]",
+    "metodo": "Metodología Q con unas 40 personas variadas",
+    "ficha": "metodo-q",
+    "porque": "Agrupa a las personas por cómo ordenan las mismas frases y muestra las razones de cada lado.",
+    "otros": [
+      {
+        "metodo": "Encuesta con una escala de acuerdo",
+        "dice": "Da el porcentaje a favor y junta a quienes se oponen por razones distintas."
+      },
+      {
+        "metodo": "Asamblea por sorteo",
+        "dice": "Da una recomendación. No describe los puntos de vista que hay."
+      }
+    ]
+  },
+  {
+    "id": "reclamos-agua",
+    "caps": [
+      109
+    ],
+    "caso": "Una empresa quiere mandar cuadrillas a los distritos con más problemas. [Solo tiene el registro de reclamos.]",
+    "metodo": "Encuesta corta sobre cortes y sobre quién reclamó, junto con el registro",
+    "ficha": "quejas-dato",
+    "porque": "El registro mezcla los problemas con las ganas de reclamar. La encuesta separa las dos cosas.",
+    "otros": [
+      {
+        "metodo": "Ordenar los distritos por reclamos",
+        "dice": "Manda las cuadrillas a donde la gente reclama más."
+      },
+      {
+        "metodo": "Reclamos por cada 1000 conexiones",
+        "dice": "Corrige el tamaño del distrito, y sigue sin decir qué parte de los afectados reclama."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
