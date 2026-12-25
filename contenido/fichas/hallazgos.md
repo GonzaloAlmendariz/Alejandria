@@ -69,6 +69,7 @@ La primera. A las otras dos les falta el responsable, la acción y la fecha.
 - **Una cadena bien escrita no corrige un mal dato.** Si el hallazgo sale de una muestra mal elegida, todo lo que sigue hereda el problema.
 - **Una lección no sale de un solo caso sin advertirlo.** Se dice en qué condiciones ocurrió, para que el lector juzgue si se parece al suyo.
 - **Recomendar es una decisión con costos.** Si no se analizaron, se dice.
+- **Un cliente puede pedir otro hallazgo.** Se corrigen los hechos y se conversa la forma, pero [[presion-resultados|el contenido no se negocia]].
 
 ## Para el informe
 :::anota
