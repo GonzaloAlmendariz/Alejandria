@@ -3378,5 +3378,65 @@
         "dice": "Es para las mismas personas medidas dos veces."
       }
     ]
+  },
+  {
+    "id": "tipos-hogar",
+    "caps": [
+      91
+    ],
+    "caso": "Se quiere agrupar hogares por [ingreso en soles, zona, tipo de techo y si tienen internet], todo a la vez.",
+    "metodo": "Distancia de Gower y medoides",
+    "ficha": "mezcla-distancia",
+    "porque": "Hay números y categorías mezclados. Gower los lleva a una escala de 0 a 1 y los medoides no necesitan promedios.",
+    "otros": [
+      {
+        "metodo": "K medias",
+        "dice": "Necesita promediar, y no hay promedio entre techo de calamina y de concreto."
+      },
+      {
+        "metodo": "Correlación entre los hogares",
+        "dice": "Mide si dos preguntas van juntas, no si dos hogares se parecen."
+      }
+    ]
+  },
+  {
+    "id": "mapa-marcas",
+    "caps": [
+      91
+    ],
+    "caso": "Se pidió a la gente decir [qué tan parecidas son ocho marcas entre sí, de a dos], y se quiere dibujar un mapa.",
+    "metodo": "Escalamiento multidimensional",
+    "ficha": "mapa-distancias",
+    "porque": "Solo se tienen parecidos entre pares. Ese método arma el mapa sin necesitar variables.",
+    "otros": [
+      {
+        "metodo": "Componentes principales",
+        "dice": "Necesitan variables medidas en cada marca."
+      },
+      {
+        "metodo": "Análisis factorial",
+        "dice": "Agrupa preguntas que comparten una causa. Aquí no hay preguntas por marca."
+      }
+    ]
+  },
+  {
+    "id": "escala-factores",
+    "caps": [
+      91
+    ],
+    "caso": "Una escala nueva tiene doce preguntas y [no se sabe cuántos temas mide]. Hay 400 respuestas.",
+    "metodo": "Análisis paralelo",
+    "ficha": "cuantos-factores",
+    "porque": "Compara los factores de la escala con los que saldrían de respuestas al azar.",
+    "otros": [
+      {
+        "metodo": "Dejar los factores mayores que 1",
+        "dice": "Con datos al azar varios pasan de 1, así que sobran factores."
+      },
+      {
+        "metodo": "Análisis factorial confirmatorio",
+        "dice": "Pide fijar antes cuántos factores hay y qué pregunta va en cada uno."
+      }
+    ]
   }
 ]

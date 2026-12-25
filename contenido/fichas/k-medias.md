@@ -195,6 +195,7 @@ Un informe podría decir que "tres perfiles explican el 89 % de la variación" e
 - **Con casos muy extremos,** uno solo puede formar un grupo.
 - **Para una encuesta con pesos,** los tamaños de los grupos se informan con pesos.
 - **Para preguntas de categorías** se usan las [[clases-latentes]].
+- **Antes de informar los grupos** se revisa cuántos conviene ([[cuantos-grupos]]), si se repiten ([[grupos-estables]]) y cómo contarlos ([[describir-grupos]]).
 
 ## En R
 ```r

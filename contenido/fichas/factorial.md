@@ -198,6 +198,7 @@ Sirve para comprobar el modelo sin estimarlo: si en los datos los dos productos 
 - **Si las preguntas forman el concepto,** en lugar de reflejarlo. Los bienes de un hogar construyen su riqueza, y ahí van los [[componentes|componentes principales]].
 - **Para confirmar una teoría** se fija antes qué pregunta va con qué factor: es el análisis factorial confirmatorio.
 - **Para comprobar una estructura escrita antes** se usa el [[confirmatorio]].
+- **El número de factores y el giro** son decisiones aparte: [[cuantos-factores]] y [[girar-factores]]. Con pocas opciones de respuesta, [[policorica]].
 
 ## En R
 ```r
