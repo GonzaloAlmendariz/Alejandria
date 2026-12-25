@@ -1177,6 +1177,28 @@ def _(n, m):
     return [100 * raiz(lambda x: 0.05 - (1 - x) ** n, 0, 1), m, k]
 
 
+@caso("crece-porcentaje", v=100000, r=5, t=14)
+@caso("crece-porcentaje", v=80, r=-10, t=3)
+def _(v, r, t):
+    # Se multiplica periodo por periodo, y la duplicación se busca por partes.
+    x = v
+    for _k in range(int(t)):
+        x += x * r / 100
+    meta = 2 if r > 0 else 0.5
+    a, b = 0.0, 1000.0
+    for _k in range(200):
+        c = (a + b) / 2
+        a, b = (c, b) if ((1 + r / 100) ** c < meta) == (r > 0) else (a, c)
+    return [x, 100 * (x / v - 1), a]
+
+
+@caso("tres-medias", a=40, b=60)
+@caso("tres-medias", a=1.5, b=0.6)
+def _(a, b):
+    # Velocidad de un viaje de ida y vuelta, y el lado del cuadrado con la misma área.
+    return [2 / (1 / a + 1 / b), raiz(lambda x: x * x - a * b, 0, a + b), a - (a - b) / 2]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

@@ -98,6 +98,7 @@ En el anexo, para quien vaya a calcular, sí puede ir un decimal.
 - **En respuesta múltiple** los porcentajes no tienen por qué sumar 100. Ahí la nota dice otra cosa: "Podían dar más de una respuesta".
 - **El resto mayor cambia un dato.** Un 28.57 escrito como 28 está mal redondeado a propósito. No se usa en tablas que otros van a citar.
 - **Con montos,** los centavos sí importan. Un presupuesto tiene que cuadrar exacto.
+- **Cuántos decimales mostrar** en cada tipo de cifra está en [[cifras-redondeo]].
 
 ## En R
 ```r
