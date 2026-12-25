@@ -766,6 +766,31 @@ def _(x):
     return [sum(r), *r, *e]
 
 
+@caso("acuerdo-varios", a="3 2 0 0 3", b="0 1 3 2 0")
+@caso("acuerdo-varios", a="2 1 0 1", b="0 1 2 0")
+def _(a, b):
+    # Se arman todas las parejas de marcas, una por una.
+    u = [[1] * int(x) + [0] * int(y) for x, y in zip(a, b) if x + y > 1]
+    t = [v for r in u for v in r]
+    o = sum(sum(r[i] != r[j] for i in range(len(r)) for j in range(len(r)) if i != j) / (len(r) - 1) for r in u) / len(t)
+    e = sum(t[i] != t[j] for i in range(len(t)) for j in range(len(t)) if i != j) / (len(t) * (len(t) - 1))
+    return [1 - o / e, o, e]
+
+
+@caso("corregir-clasificacion", q=20, n=2000, a=100, x=80, b=300, y=30)
+@caso("corregir-clasificacion", q=35, n=500, a=60, x=54, b=140, y=28)
+def _(q, n, a, x, b, y):
+    # El margen, con derivadas numéricas.
+    f = lambda q, s, k: (q - k) / (s - k)
+    v = [q / 100, x / a, y / b]
+    m, w, h = [n, a, b], 0, 1e-6
+    for i in range(3):
+        c, d = v[:], v[:]
+        c[i], d[i] = c[i] + h, d[i] - h
+        w += ((f(*c) - f(*d)) / (2 * h)) ** 2 * v[i] * (1 - v[i]) / m[i]
+    return [100 * f(*v), 100 * 1.959964 * w ** .5, v[1], 1 - v[2]]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

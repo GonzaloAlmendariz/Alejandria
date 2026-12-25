@@ -97,6 +97,7 @@ Al pasar a largo no se gana información. La persona queda como conglomerado: [[
 - **Para una tabla que se va a leer,** el ancho es mejor. Nadie compara tres rondas saltando entre filas.
 - **Las preguntas de respuesta múltiple** se alargan con cuidado: la base del porcentaje siguen siendo las personas, no las menciones.
 - **Al volver a ancho,** si una clave se repite, el programa se queda con uno de los valores o los junta en una lista. Se revisa antes: [[clave-base|la clave]].
+- **Al calcular porcentajes** con varias filas por persona, se divide entre personas: [[varias-menciones]].
 
 ## En R
 ```r

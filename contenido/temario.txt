@@ -394,4 +394,14 @@ escala-log|60|B|Escala logarítmica en un gráfico|grafico|log
 graficos-repetidos|60|B|Gráficos pequeños repetidos|grafico|doble-eje
 puntos-encimados|60|B|Nubes con puntos encimados|correlacion|graficos-repetidos
 acuerdo-grafico|60|B|Gráfico de una escala de acuerdo|grafico,si-no|likert
+abierta-cerrada|61|B|Pregunta abierta o cerrada|redaccion|entrevista-profunda
+varias-menciones|61|B|Respuesta múltiple|cuanta-gente|formato-largo
+acuerdo-varios|61|B|Acuerdo entre varios codificadores|kappa|
+contar-palabras|61|B|Palabras frecuentes|codificacion-temas|
+tf-idf|61|B|Palabras propias de un texto|contar-palabras,log|
+palabras-grupos|61|B|Palabras que distinguen a dos grupos|contar-palabras,dos-proporciones|muchas
+diccionario-tono|61|B|Tono con un diccionario de palabras|contar-palabras|clasificacion
+clasificar-texto|61|B|Clasificación automática de respuestas|clasificacion,codificacion-temas|codificacion-automatica
+corregir-clasificacion|61|C|Porcentaje corregido por errores de clasificación|clasificacion,condicional|delta
+temas-automaticos|61|B|Modelo de temas|contar-palabras|clasificar-texto
 color-grafico|60|B|Color y contraste|grafico|mapas-coropletas

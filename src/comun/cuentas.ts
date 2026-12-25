@@ -511,6 +511,20 @@ export const CUENTAS: Record<string, Cuenta> = {
     p.map((v, i) => [v - e[i], i] as const).sort((a, b) => (Math.abs(b[0] - a[0]) > 1e-9 ? b[0] - a[0] : a[1] - b[1])).slice(0, falta).forEach(([, i]) => { e[i]++; });
     return { valor: `${r.reduce((s, v) => s + v, 0)}`, dice: `Es lo que suman ${r.join(", ")}, redondeados uno por uno. Con el resto mayor quedan ${e.join(", ")}, que suman 100.` };
   } },
+  "acuerdo-varios": { campos: [["a", "Marcaron sí, por respuesta", "3 2 0 0 3"], ["b", "Marcaron no, por respuesta", "0 1 3 2 0"]], listas: ["a", "b"], hace: (_, { a, b }) => {
+    if (a.length < 2 || a.length !== b.length || [...a, ...b].some((v) => !(v >= 0 && Number.isInteger(v)))) return "Escribe, para cada respuesta, cuántas personas marcaron sí y cuántas no.";
+    const u = a.map((v, i) => [v, b[i]]).filter(([x, y]) => x + y > 1), s = u.reduce((t, [x]) => t + x, 0), n = u.reduce((t, [x, y]) => t + x + y, 0);
+    if (!(s > 0 && s < n)) return "Hace falta que haya síes y noes en respuestas que marcaron al menos dos personas.";
+    const o = u.reduce((t, [x, y]) => t + (2 * x * y) / (x + y - 1), 0) / n, e = (2 * s * (n - s)) / (n * (n - 1)), v = 1 - o / e;
+    return { valor: num(v), dice: `El desacuerdo que hubo es ${num(o)} y el que saldría al azar, ${num(e)}. ${v >= 0.8 ? "Alcanza el 0.80 que se suele pedir." : v >= 0.667 ? "Sirve solo para conclusiones tentativas." : "Es bajo: conviene aclarar el código y volver a marcar."}` };
+  } },
+  "corregir-clasificacion": { campos: [["q", "Marcó el programa, en %", "20"], ["n", "Respuestas que clasificó", "2000"], ["a", "Leídas que eran sí", "100"], ["x", "De esas, las que marcó", "80"], ["b", "Leídas que eran no", "300"], ["y", "De esas, las que marcó por error", "30"]], hace: ({ q, n, a, x, b, y }) => {
+    if (!(q >= 0 && q <= 100 && n > 0 && a > 0 && b > 0 && x >= 0 && x <= a && y >= 0 && y <= b)) return "El porcentaje va de 0 a 100, y las marcadas no pasan de las leídas.";
+    const Q = q / 100, se = x / a, f = y / b, J = se - f;
+    if (!(J > 0)) return "El programa no distingue: marca igual o más entre las que eran no.";
+    const p = (Q - f) / J, e = (Z * Math.sqrt((Q * (1 - Q)) / n + (p * p * se * (1 - se)) / a + ((1 - p) ** 2 * f * (1 - f)) / b)) / J;
+    return { valor: `${num(100 * p)} %`, dice: p < 0 || p > 1 ? "Es un porcentaje imposible: las respuestas leídas no se parecen a las demás, o son muy pocas." : `El margen es de ${num(100 * e)} puntos. La sensibilidad es ${num(se)} y la especificidad, ${num(1 - f)}.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */

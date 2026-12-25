@@ -91,6 +91,7 @@ La primera.
 - **El acuerdo entre dos codificadores** tiene sentido con un libro de códigos cerrado. Se revisa entre 10 y 25 % del material. Hay enfoques, como el análisis temático reflexivo, donde codifica una sola persona y ese número no corresponde.
 - **Un programa no analiza.** Guarda, busca y cuenta etiquetas. Lo mismo vale para una IA: hay que comprobar cada cita en la transcripción, y antes, si puedes subir esos datos.
 - **Una cita corta puede cambiar de sentido.** Antes de usarla, lee lo que venía antes y después.
+- **Con miles de respuestas cortas,** el equipo codifica una parte y un programa aprende de ella: [[clasificar-texto]].
 
 ## En R
 ```r

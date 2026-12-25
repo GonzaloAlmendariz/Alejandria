@@ -1478,5 +1478,65 @@
         "dice": "Serviría si la pregunta es si van juntos. Pierde el orden de los años."
       }
     ]
+  },
+  {
+    "id": "programa-tema-raro",
+    "caps": [
+      61
+    ],
+    "caso": "Un programa que [acierta en 90 de cada 100] dice que el 12 % de los reclamos habla de maltrato. A mano se leyeron 400.",
+    "metodo": "Porcentaje corregido con la sensibilidad y la especificidad",
+    "ficha": "corregir-clasificacion",
+    "porque": "Con un tema raro, los marcados por error pueden ser más que los verdaderos. Las 400 leídas dicen cuánto quitar.",
+    "otros": [
+      {
+        "metodo": "Informar 12 % con su margen",
+        "dice": "El margen mide el azar de la muestra y no los errores del programa."
+      },
+      {
+        "metodo": "Clasificar el doble de reclamos",
+        "dice": "El programa repite el mismo error con más casos."
+      }
+    ]
+  },
+  {
+    "id": "sumar-dos-problemas",
+    "caps": [
+      61
+    ],
+    "caso": "Podían elegir varias opciones. El 45 % eligió agua y el 20 %, limpieza. Quieren saber cuántos [eligieron al menos una].",
+    "metodo": "Conteo de personas con al menos una de las dos",
+    "ficha": "varias-menciones",
+    "porque": "Quien eligió las dos cuenta una sola vez. El resultado está entre 45 y 65 %.",
+    "otros": [
+      {
+        "metodo": "Suma de los dos porcentajes",
+        "dice": "Cuenta dos veces a quien eligió las dos."
+      },
+      {
+        "metodo": "Promedio de los dos porcentajes",
+        "dice": "No responde cuántas personas eligieron alguna."
+      }
+    ]
+  },
+  {
+    "id": "palabras-de-una-region",
+    "caps": [
+      61
+    ],
+    "caso": "Hay [diez grupos focales] y las palabras más repetidas son las mismas en todos. Quieren saber qué tiene de propio cada uno.",
+    "metodo": "tf-idf",
+    "ficha": "tf-idf",
+    "porque": "Baja a cero lo que está en todos los grupos y sube lo que solo se dice en uno.",
+    "otros": [
+      {
+        "metodo": "Una nube de palabras por grupo",
+        "dice": "Mostraría las mismas palabras grandes en las diez."
+      },
+      {
+        "metodo": "Quitar más palabras vacías",
+        "dice": "\"Agua\" no es una palabra vacía. Solo es común a todos."
+      }
+    ]
   }
 ]
