@@ -186,6 +186,7 @@ Si son iguales, $r_1=r_2$ y la segunda no agrega nada, así que $R^2=r_1^2$. Que
 - **Depende de qué variables se pusieron.** Agregar una parecida le quita parte a la que ya estaba.
 - **Con pocas personas, los porcentajes bailan mucho.** Se acompañan de un intervalo, repitiendo la muestra con [[boot-no]].
 - **Si $R^2$ es chico,** se reparte muy poco. Un 60 % de 0.05 no sirve para decidir.
+- **Con un modelo que no es una regresión** se usa [[importancia-desordenar]], y para una sola persona, [[explicar-caso]].
 
 ## En R
 ```r

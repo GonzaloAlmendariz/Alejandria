@@ -578,6 +578,17 @@ export const CUENTAS: Record<string, Cuenta> = {
     const s = (R + a * a - b * b) / 2;
     return { valor: `${num(s)} y ${num(R - s)}`, dice: `Juntas explican ${num(R)}. A la primera le toca ${num((100 * s) / R)} % de esa parte.` };
   } },
+  "bosque": { campos: [["v", "Varianza de un árbol", "40"], ["r", "Correlación entre árboles, de 0 a 1", "0.2"], ["b", "Árboles", "500"]], hace: ({ v, r, b }) => {
+    if (!(v > 0 && r >= 0 && r <= 1 && b >= 1)) return "La varianza es mayor que cero, y la correlación va de 0 a 1.";
+    const t = r * v + ((1 - r) * v) / b;
+    return { valor: num(t), dice: `Con infinitos árboles bajaría hasta ${num(r * v)}. Ya se quitó el ${num(100 * (1 - t / v))} % de la varianza de un árbol.` };
+  } },
+  "intervalo-conforme": { campos: [["c", "Confianza, en %", "80"], ["e", "Errores en los casos apartados", "1 2 3 6"]], listas: ["e"], hace: ({ c }, { e }) => {
+    if (!(c > 0 && c < 100) || e.length < 1) return "La confianza va entre 0 y 100, y hace falta algún error.";
+    const n = e.length, k = Math.ceil(Number(((c / 100) * (n + 1)).toFixed(8))), falta = Math.ceil(Number((c / (100 - c)).toFixed(8)));
+    if (k > n) return `Faltan casos: con esa confianza hacen falta ${num(falta)} o más.`;
+    return { valor: `±${num(e.map(Math.abs).sort((a, b) => a - b)[k - 1])}`, dice: `Es el error número ${num(k)} de ${num(n)}, de menor a mayor. Cubre al caso siguiente el ${num((100 * k) / (n + 1))} % de las veces.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */

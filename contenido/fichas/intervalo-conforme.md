@@ -1,8 +1,8 @@
 ---
 en: conformal prediction
 simbolos: ["k", "\\alpha"]
-alias: [predicción conforme, conformal prediction, conformal inference, intervalo para cualquier modelo, margen de una predicción, incertidumbre de un modelo de machine learning, split conformal]
-preguntas: ["Mi modelo predice 64. ¿Con qué margen?", "¿Cómo pongo un intervalo a un bosque de árboles?"]
+alias: [predicción conforme, conformal prediction, conformal inference, margen de una predicción, incertidumbre de un modelo de machine learning, split conformal]
+preguntas: ["Mi modelo predice 64. ¿Con qué margen?", "¿Cómo pongo un margen a lo que dice un bosque de árboles?"]
 respuesta: "Se apartan casos y se ordenan los errores del modelo en ellos. El error que deja debajo al 90 % sirve de margen para el caso siguiente, con cualquier modelo."
 formula: |
   $$\n{1}{0.90}\cdot(\n{2}{99}+1)=\n{3}{90}$$

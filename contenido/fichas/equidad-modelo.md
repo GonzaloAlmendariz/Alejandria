@@ -34,7 +34,7 @@ Dos barrios con 100 casas cada uno. Un puntaje elige a quién se visita.
 - $v$ | **Qué parte de los elegidos es pobre.** | $0.82$ y $0.43$
 
 ### Símbolos de fichas anteriores
-- $s$ y $v$ son la sensibilidad y el valor predictivo. $f$ es uno menos la especificidad.
+- $s,\;v$ | **La sensibilidad y el valor predictivo** de la ficha de clasificación. $f$ es uno menos la especificidad. |
 
 ## Definición y supuestos
 Tres maneras de tratar igual a los dos barrios:
@@ -155,7 +155,7 @@ Se elige al 30 % en cada distrito. En uno es pobre el 60 % y en otro, el 10 %. �
 ¿Cuántos pobres hay por cada cupo en cada distrito?
 :::
 :::solución
-En el primero, la mitad de los pobres queda fuera. En el segundo, dos de cada tres elegidos no son pobres.
+Donde es pobre el 60 %, la mitad de ellos queda fuera. Donde es pobre el 10 %, dos de cada tres elegidos no lo son.
 :::
 ### Quitar la variable
 Para que el modelo no discrimine, un equipo quita la variable "región". ¿Qué asegura eso?

@@ -875,6 +875,23 @@ def _(a, b, c):
     return [sa, sb, total, 100 * sa / total]
 
 
+@caso("bosque", v=40, r=0.2, b=500)
+@caso("bosque", v=36, r=0.25, b=2)
+def _(v, r, b):
+    # Todas las varianzas y covarianzas de la suma, entre el cuadrado de los árboles.
+    t = (b * v + b * (b - 1) * r * v) / b**2
+    return [t, r * v, 100 * (v - t) / v]
+
+
+@caso("intervalo-conforme", c=80, e="1 2 3 6")
+@caso("intervalo-conforme", c=60, e="5 1 -4 2 7 3 9")
+def _(c, e):
+    # El primer puesto que junta suficientes de los n + 1 puestos posibles.
+    o, n = sorted(abs(v) for v in e), len(e)
+    k = next(j for j in range(1, n + 1) if j * 100 >= c * (n + 1))
+    return [o[k - 1], k, n, 100 * k / (n + 1)]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

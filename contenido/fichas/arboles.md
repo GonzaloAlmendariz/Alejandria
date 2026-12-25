@@ -103,6 +103,7 @@ Sirve para otra cosa: saber a quién llamar primero. Para decidir si dar celular
 - **Con pocos casos.** Cada división parte la muestra. Con 200 casos, en dos o tres pasos quedan grupos de 20.
 - **Si la relación es una recta,** el árbol la imita con escalones y necesita muchos.
 - **Una variable con muchas categorías,** como el distrito, tiene más formas de dividir y sale elegida por azar.
+- **Si importa predecir y no leer,** muchos árboles juntos aciertan más: [[bosque]] e [[impulso]].
 
 ## En R
 ```r

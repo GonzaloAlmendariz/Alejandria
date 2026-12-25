@@ -133,7 +133,7 @@ $0.4\cdot50+0.6\cdot50/20$.
 $20+1.5=21.5$.
 :::
 ### El mínimo posible
-Con esos mismos árboles, varianza 50 y correlación 0.4, ¿qué porcentaje de la varianza de un árbol se puede quitar como máximo?
+Cada árbol tiene varianza 50 y la correlación es 0.4. ¿Qué porcentaje de la varianza de un árbol se puede quitar como máximo?
 :::respuesta 60 %
 Correcto.
 :::

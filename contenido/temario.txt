@@ -479,6 +479,18 @@ muchos-ceros|65|B|Resultados con muchos ceros|si-no,promedio-grupo|regresion-con
 volver-logaritmo|65|B|Vuelta del logaritmo a los soles|log|lognormal
 trayectorias|65|B|Trayectorias en el tiempo|multinivel|panel,regresion-media
 dentro-entre|65|C|Efecto dentro y entre grupos|recta,entre-dentro|panel,multinivel
+comparar-simple|66|B|Comparación con un modelo simple|validacion-cruzada|r-cuadrado
+bosque|66|C|Bosque de árboles|arboles,var-combinacion|sobreajuste
+impulso|66|B|Árboles en secuencia|arboles,residuos|bosque
+fuga-datos|66|B|Fuga de información|validacion-cruzada|sobreajuste
+resultado-raro|66|B|Resultados poco frecuentes|clasificacion,punto-corte|momios-riesgo
+calibrar-modelo|66|B|Calibración de un modelo|si-no,clasificacion|acierto-pronosticos
+importancia-desordenar|66|B|Importancia al desordenar|validacion-cruzada|importancia-variables
+efecto-en-modelo|66|B|Forma de un efecto en un modelo|bosque|efecto-promedio
+explicar-caso|66|B|Explicación de una predicción|importancia-variables|efecto-en-modelo
+intervalo-conforme|66|C|Margen para cualquier modelo|poblacion,validacion-cruzada|prediccion
+equidad-modelo|66|C|Errores en dos grupos|clasificacion,condicional|focalizar-o-todos
+modelo-envejece|66|B|Vigilancia de un modelo|calibrar-modelo|grafico-control
 tabla-regresion|65|B|Tabla de una regresión|coeficiente|tabla-informe
 clases-latentes|64|C|Clases latentes|condicional,covarianza|k-medias
 concentracion-mercado|63|B|Concentración de un mercado|varianzas|gini
