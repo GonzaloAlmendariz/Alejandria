@@ -166,6 +166,7 @@ $\hat p_2-\hat p_1=(b-c)/n=0$. Pueden haber cambiado 10 o 1000: si los que entra
 - **Con tres o más mediciones** está la prueba Q de Cochran, o un modelo [[multinivel]].
 - **Si mucha gente faltó la segunda vez,** los que quedan pueden ser los más interesados: [[perdidos]].
 - **En una encuesta por manzanas,** las personas de una manzana se parecen. Se usa la diferencia $d_i$ con el diseño: [[promedio-grupo]].
+- **Si el par es un caso con su control,** los pares distintos dan también la razón de momios: [[pares-casos]].
 
 ## En R
 ```r

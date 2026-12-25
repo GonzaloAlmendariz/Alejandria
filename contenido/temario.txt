@@ -564,6 +564,23 @@ prueba-arbol|105|B|Prueba de un menú|tarjetas-grupos|exito-tarea
 embudo-pasos|105|B|Embudo de un trámite en línea|condicional|cuello-botella,camino-usuario
 encuesta-emergente|105|B|Encuesta dentro de una página|puntos,promedio-grupo|embudo-pasos
 satisfaccion-caja|105|B|Porcentaje de satisfechos|likert|nps
+respuesta-por-otro|106|C|Respuesta de otra persona|error-total,promedio-grupo|persona-hogar,informantes-clave
+encuesta-mayores|106|B|Encuestas a personas mayores|orden-preguntas,sorteo|respuesta-por-otro
+varias-lenguas|106|B|Encuestas en varias lenguas|traduccion,independencia|autoidentificacion
+encuesta-accesible|106|B|Encuestas accesibles|discapacidad,marco|respuesta-por-otro
+encuesta-migrantes|106|B|Encuestas a migrantes|busqueda-grupo|puntos,emigracion-hogar
+encuesta-carceles|106|B|Encuestas en cárceles|tasas,limites-respuesta|politica-carcel
+encuesta-directivos|106|B|Encuestas a directivos|fpc,tasas|encuesta-empresas,informantes-clave
+encuesta-profesionales|106|B|Encuestas a médicos y otros profesionales|no-responde,peso|incentivos
+plan-aceptacion|107|C|Plan de aceptación de un lote|binomial|lotes,hipergeometrica
+riesgos-plan|107|B|Riesgos de quien vende y de quien compra|plan-aceptacion,poder|
+muestra-porcentaje|107|B|Muestra del 10 %|independencia|cuanta-gente,fpc
+doble-muestra|107|B|Plan con segunda muestra|plan-aceptacion|dos-fases
+muestra-secuencial|107|B|Revisión de uno en uno|riesgos-plan|mirar-antes
+contenido-neto|107|B|Peso neto de un producto|t-no-z,fpc|plan-aceptacion
+muestra-deteccion|107|B|Muestra para detectar una plaga|log,independencia|ningun-caso
+exactitud-inventario|107|B|Exactitud de un inventario|cuanta-gente|verificar-registros
+valor-inventario|107|B|Valor de un inventario|estimador-regresion,estratos|unidad-monetaria
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -804,6 +821,19 @@ caso-factores|97|B|Caso resuelto: qué mejorar primero|colinealidad,coeficiente-
 caso-escala|97|B|Caso resuelto: puntaje de confianza|fiabilidad,analisis-items|indice-escala
 caso-abandono|97|B|Caso resuelto: clientes que se van|si-no,calibrar-modelo|a-quien-sirve
 caso-mensual|97|B|Caso resuelto: reclamos por trimestre|descomposicion-serie,contrafactual|series-interrumpidas
+tasa-ataque|200|B|Tasa de ataque en un brote|dos-proporciones|condicional
+curva-brote|200|B|Curva epidémica|tasa-ataque|exceso-muertes
+casos-controles|200|C|Casos y controles|momios-riesgo,sesgo-seleccion|dos-proporciones
+pares-casos|200|B|Casos y controles en pares|casos-controles|mcnemar
+controles-hospital|200|B|Sesgo de admisión|casos-controles,condicional|malos
+error-exposicion|200|B|Errores al recordar la exposición|casos-controles,clasificacion|recuerdo
+mantel-haenszel|200|C|Razón común entre estratos|momios-riesgo,promedio-grupo|ajuste-edad
+fraccion-atribuible|200|C|Fracción atribuible|dos-proporciones,promedio-grupo|presentar-efecto
+senales-causa|200|B|Indicios de una causa|causas,omitida|no-medido
+letalidad|200|B|Letalidad|incidencia,crecimiento|exceso-muertes
+reproduccion|200|C|Número de reproducción|esperanza,crecimiento|independencia
+efectividad-vacuna|200|B|Efectividad de una vacuna|dos-proporciones,condicional|fraccion-atribuible
+notificacion|200|B|Casos registrados y casos reales|condicional|captura,victimizacion
 caso-brecha|97|B|Caso resuelto: brecha de sueldos|kitagawa,promedio-grupo|oaxaca
 errores-r|96|B|Mensajes de error en R|leer-codigo|analisis-reproducible
 demostrar|95|C|Maneras de demostrar|si-entonces,sumatorias|jensen

@@ -2580,6 +2580,126 @@
     ]
   },
   {
+    "id": "persona-enferma",
+    "caps": [
+      106
+    ],
+    "caso": "Una encuesta de salud elige a una señora que está en cama y no puede hablar. [La pregunta es si puede caminar sola.]",
+    "metodo": "Aceptar a la hija que la cuida, y anotarlo",
+    "ficha": "respuesta-por-otro",
+    "porque": "Es algo que se ve desde fuera, y sin ella el resultado diría que la gente camina mejor.",
+    "otros": [
+      {
+        "metodo": "Reemplazar por otra persona de la casa",
+        "dice": "Las personas más enfermas desaparecerían de la encuesta."
+      },
+      {
+        "metodo": "Volver otro día",
+        "dice": "Sirve con quien está ausente. Ella no podrá contestar tampoco la próxima semana."
+      }
+    ]
+  },
+  {
+    "id": "gerentes-sector",
+    "caps": [
+      106
+    ],
+    "caso": "Un gremio tiene 180 empresas afiliadas. [Quiere la opinión de sus gerentes generales.]",
+    "metodo": "Invitar a todos, por medio de alguien del gremio, y usar la corrección",
+    "ficha": "encuesta-directivos",
+    "porque": "Son pocos, y uno de su círculo consigue más respuestas.",
+    "otros": [
+      {
+        "metodo": "Sortear 60 gerentes",
+        "dice": "Contestaría un tercio, unos veinte. Con tan pocos se invita a todos."
+      },
+      {
+        "metodo": "Encuesta a empresas por tamaño",
+        "dice": "Sirve para ventas o empleo. Aquí se busca una opinión por persona."
+      }
+    ]
+  },
+  {
+    "id": "especialidades-medicas",
+    "caps": [
+      106
+    ],
+    "caso": "Contestó el 45 % de los pediatras y el 15 % de los cirujanos. [Se tiene el padrón con la especialidad de cada uno.]",
+    "metodo": "Pesar cada especialidad por los que se invitó",
+    "ficha": "encuesta-profesionales",
+    "porque": "Sin pesos, el resultado hablaría sobre todo de los pediatras.",
+    "otros": [
+      {
+        "metodo": "Insistir solo con los pediatras",
+        "dice": "Son los que más contestaron. Se insiste con los cirujanos."
+      },
+      {
+        "metodo": "Informar el promedio simple",
+        "dice": "Se inclina hacia la especialidad que contestó más."
+      }
+    ]
+  },
+  {
+    "id": "mochilas-colegio",
+    "caps": [
+      107
+    ],
+    "caso": "Un programa recibe 4000 mochilas en un lote. [Tiene que decidir hoy si lo paga o lo devuelve.]",
+    "metodo": "Revisar 80 sorteadas y aceptar con dos fallas o menos",
+    "ficha": "plan-aceptacion",
+    "porque": "Es una decisión de sí o no, con una regla fijada antes y una probabilidad conocida de fallar.",
+    "otros": [
+      {
+        "metodo": "Revisar el 10 %",
+        "dice": "Serían 400 mochilas. La protección viene de la cantidad, y con 80 bien sacadas alcanza."
+      },
+      {
+        "metodo": "Estimar el porcentaje de fallas con un margen de 3 puntos",
+        "dice": "Pide unas mil mochilas, y la decisión no necesita esa cifra."
+      }
+    ]
+  },
+  {
+    "id": "paltas-exportacion",
+    "caps": [
+      107
+    ],
+    "caso": "Un envío de paltas sale mañana. [Hay que asegurar que no lleva una larva que a simple vista se escapa la mitad de las veces.]",
+    "metodo": "Muestra de detección que cuente lo que la inspección no ve",
+    "ficha": "muestra-deteccion",
+    "porque": "Si se reconoce la mitad de los casos, hace falta el doble de frutos.",
+    "otros": [
+      {
+        "metodo": "Regla del tres con lo que se halle",
+        "dice": "Supone que la inspección ve todos los casos."
+      },
+      {
+        "metodo": "Plan que tolera dos defectos",
+        "dice": "Una larva ya es motivo para detener el envío."
+      }
+    ]
+  },
+  {
+    "id": "almacen-region",
+    "caps": [
+      107
+    ],
+    "caso": "Un almacén regional tiene 6000 productos y dos personas para contarlos en tres días. [Se necesita su valor en soles, con un margen.]",
+    "metodo": "Contar los más caros y una muestra del resto, y corregir con la diferencia",
+    "ficha": "valor-inventario",
+    "porque": "El sistema ya da casi todo el valor. La muestra solo estima cuánto se equivoca.",
+    "otros": [
+      {
+        "metodo": "Promedio de los contados por 6000",
+        "dice": "Los precios varían mucho y el margen saldría enorme."
+      },
+      {
+        "metodo": "Contar los primeros estantes",
+        "dice": "Los productos de un mismo estante se parecen y los demás quedan sin revisar."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -4956,6 +5076,66 @@
       {
         "metodo": "Cantidad para una sola temporada",
         "dice": "Es para lo que se compra una sola vez."
+      }
+    ]
+  },
+  {
+    "id": "estafa-rara",
+    "caps": [
+      200
+    ],
+    "caso": "Un banco quiere saber qué hace más probable caer en una estafa. [Cae un cliente de cada mil], y ya tiene la lista de los 90 que cayeron este año.",
+    "metodo": "Casos y controles",
+    "ficha": "casos-controles",
+    "porque": "Se compara a los 90 con unos 300 clientes sorteados del mismo padrón. La razón de momios sale bien aunque se elija por el resultado.",
+    "otros": [
+      {
+        "metodo": "Encuesta a mil clientes al azar",
+        "dice": "Habría uno solo que cayó."
+      },
+      {
+        "metodo": "Entrevistar solo a los 90",
+        "dice": "Sin comparación no se sabe qué los distingue."
+      }
+    ]
+  },
+  {
+    "id": "donde-empezar",
+    "caps": [
+      200
+    ],
+    "caso": "Hay tres causas conocidas de abandono. Se sabe [cuánto aumenta el riesgo cada una y a cuántos alumnos toca], y solo alcanza para atender una.",
+    "metodo": "Fracción atribuible en la población",
+    "ficha": "fraccion-atribuible",
+    "porque": "Junta las dos cosas y dice cuántos abandonos se evitarían con cada una.",
+    "otros": [
+      {
+        "metodo": "La de mayor riesgo relativo",
+        "dice": "Puede tocar a muy pocos alumnos."
+      },
+      {
+        "metodo": "La que toca a más alumnos",
+        "dice": "Puede aumentar muy poco el riesgo."
+      }
+    ]
+  },
+  {
+    "id": "casos-suben",
+    "caps": [
+      200
+    ],
+    "caso": "En un mes los casos registrados de dengue subieron 60 %. [Ese mes llegaron pruebas rápidas a todas las postas].",
+    "metodo": "Revisión de los pasos hasta el registro",
+    "ficha": "notificacion",
+    "porque": "Hay que ver si cambió la parte de enfermos a los que se hace la prueba. Ayudan el porcentaje de positivas y las hospitalizaciones.",
+    "otros": [
+      {
+        "metodo": "Prueba de dos porcentajes entre los meses",
+        "dice": "Diría que el aumento no es azar, y eso no responde de dónde viene."
+      },
+      {
+        "metodo": "Número de reproducción",
+        "dice": "Se calcula con los casos registrados y arrastraría el mismo problema."
       }
     ]
   },
