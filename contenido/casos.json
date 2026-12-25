@@ -1620,6 +1620,66 @@
     ]
   },
   {
+    "id": "formulario-en-redes",
+    "caps": [
+      80
+    ],
+    "caso": "Una organización recibió 4000 respuestas de un formulario en redes. [Casi todas son de jóvenes de Lima] y una encuesta nacional preguntó edad, región y uso de internet.",
+    "metodo": "Pesos por probabilidad de participar",
+    "ficha": "pesos-participacion",
+    "porque": "Cada grupo toma el tamaño que tiene en la encuesta nacional. Se avisa que el sesgo de dentro del grupo queda.",
+    "otros": [
+      {
+        "metodo": "Promedio de las 4000",
+        "dice": "Describe a quienes vieron el formulario."
+      },
+      {
+        "metodo": "Margen de error de una muestra simple",
+        "dice": "Supone un sorteo que no hubo."
+      }
+    ]
+  },
+  {
+    "id": "vacunas-con-un-padron",
+    "caps": [
+      80
+    ],
+    "caso": "Una red de salud pedirá vacunas según su padrón de niños. [El total coincide con el censo], pero en algunas zonas faltan dosis.",
+    "metodo": "Revisión del padrón en las dos direcciones",
+    "ficha": "cobertura-registro",
+    "porque": "Los que se mudaron tapan a los recién nacidos que no figuran. Hay que medir los que sobran y los que faltan, por zona.",
+    "otros": [
+      {
+        "metodo": "Comparar los totales",
+        "dice": "Ya coinciden, y el problema sigue."
+      },
+      {
+        "metodo": "Pedir 10 % más a todas las zonas",
+        "dice": "Sobra en unas y falta en otras."
+      }
+    ]
+  },
+  {
+    "id": "bono-que-no-aparece",
+    "caps": [
+      80
+    ],
+    "caso": "La encuesta nacional estima que 500 000 hogares reciben un bono. [La planilla tiene 700 000 pagos]. Hay documento de identidad en las dos fuentes.",
+    "metodo": "Unión de la encuesta con la planilla",
+    "ficha": "respuesta-registro",
+    "porque": "Muestra, persona por persona, quién lo recibe y no lo dijo.",
+    "otros": [
+      {
+        "metodo": "Más entrevistas",
+        "dice": "La misma parte de la gente seguiría sin decirlo."
+      },
+      {
+        "metodo": "Usar solo la planilla",
+        "dice": "Dice cuántos son, pero no cómo viven."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
