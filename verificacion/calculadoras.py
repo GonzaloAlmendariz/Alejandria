@@ -1133,6 +1133,50 @@ def _(m, s, t):
     return [x, (x - m) / s, 100 / t]
 
 
+@caso("muestra-correlacion", r=0.3, n=200)
+@caso("muestra-correlacion", r=0.15, n=60)
+def _(r, n):
+    # Se agregan casos de uno en uno hasta llegar al poder, y el intervalo se deshace por partes.
+    k, z = 4, math.log((1 + r) / (1 - r)) / 2
+    while NORMAL.cdf(z * math.sqrt(k - 3) - Z) < 0.8:
+        k += 1
+    vuelve = lambda y: raiz(lambda x: math.log((1 + x) / (1 - x)) / 2 - y, -0.999999, 0.999999)  # noqa: E731
+    return [k, n, r, vuelve(z - Z / math.sqrt(n - 3)), vuelve(z + Z / math.sqrt(n - 3))]
+
+
+@caso("muestra-regresion", b=30, s=600, x=4, r=30)
+@caso("muestra-regresion", b=2, s=10, x=1.5, r=0)
+def _(b, s, x, r):
+    def hasta(libre):
+        k = 1
+        while NORMAL.cdf(b * math.sqrt(k * x * x * libre) / s - Z) < 0.8:
+            k += 1
+        return k
+    return [hasta(1 - r / 100), hasta(1)]
+
+
+@caso("reparto-grupos", a=400, b=100, p=100000, k=1)
+@caso("reparto-grupos", a=250, b=90, p=50000, k=1.5)
+def _(a, b, p, k):
+    # El mejor reparto se busca en la varianza, sin la fórmula de la raíz.
+    v = lambda q: (k * k + 1 / q) * (a + q * b) / p  # noqa: E731
+    x, y = 0.001, 100
+    for _k in range(300):
+        c, d = x + (y - x) / 3, y - (y - x) / 3
+        x, y = (x, d) if v(c) < v(d) else (c, y)
+    n = p / (a + x * b)
+    return [x, math.floor(n + 1e-6), math.floor(n * x + 1e-3), 100 * (1 - v(x) / v(1))]
+
+
+@caso("ningun-caso", n=60, m=1)
+@caso("ningun-caso", n=150, m=0.5)
+def _(n, m):
+    k, p = 0, 1.0
+    while p > 0.05:
+        k, p = k + 1, p * (1 - m / 100)
+    return [100 * raiz(lambda x: 0.05 - (1 - x) ** n, 0, 1), m, k]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

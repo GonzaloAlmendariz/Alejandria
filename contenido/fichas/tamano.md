@@ -284,6 +284,7 @@ El denominador es siempre mayor que 1, así que $n<n_0$. Cuando $N$ crece, $n_0/
 - **Dividir entre la tasa de respuesta solo repone la cantidad.** Si quienes no contestan son distintos, sigue habiendo sesgo: [[no-responde|sesgo por falta de respuesta]].
 - **$d$ no es lo que esperas encontrar.** Es lo más chico por lo que cambiarías una decisión.
 - **Si el tamaño depende del presupuesto,** decláralo. Calcula qué margen obtienes y si alcanza para decidir.
+- **Si la desviación sale de un piloto chico** se planea con un valor algo mayor: [[desviacion-piloto]].
 
 ## En R
 ```r

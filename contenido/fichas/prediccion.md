@@ -201,6 +201,7 @@ Por eso las bandas de una regresión son más angostas en el centro.
 - **En otra población u otro año,** la recta puede ser distinta y el intervalo no lo sabe.
 - **Con un modelo elegido entre muchos,** $s$ sale demasiado chico: [[sobreajuste]].
 - **Con un bosque u otro modelo sin fórmula,** el margen se saca de casos apartados: [[intervalo-conforme]].
+- **Para el rango que contiene a casi toda la gente,** y no a la próxima persona, está [[rango-casi-todos]].
 
 ## En R
 ```r

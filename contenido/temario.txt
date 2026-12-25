@@ -687,6 +687,18 @@ combinar-pronosticos|93|C|Promedio de varios pronósticos|varianzas,var-combinac
 pronosticos-suman|93|B|Pronósticos que deben sumar|pronostico-simple,varianza-inversa|combinar-pronosticos
 demanda-intermitente|93|B|Pedidos con muchos ceros|suavizamiento,error-pronostico|muchos-ceros
 efecto-repartido|93|B|Efecto repartido en varios meses|recta|series-interrumpidas
+muestra-correlacion|94|B|Muestra para una correlación|correlacion,poder|muestra-regresion
+muestra-regresion|94|C|Muestra para una regresión|tamano,colinealidad|omitida
+muestra-modelo|94|B|Muestra para un modelo de predicción|sobreajuste,si-no|contraccion
+muestra-interaccion|94|C|Muestra para comparar efectos|interaccion,tamano|tamano-comparar
+reparto-grupos|94|C|Reparto entre programa y comparación|tamano-comparar,minimo|lagrange
+poder-simulacion|94|B|Poder por simulación|poder,icc|simulacion-montecarlo
+poder-observado|94|B|Poder calculado después|poder,no-es-no|efecto-inflado
+ningun-caso|94|B|Ningún caso encontrado|independencia,intervalo|wilson,prueba-piloto
+desviacion-piloto|94|B|Desviación tomada de un piloto|tamano,prueba-piloto|ji-t-f
+una-cola|94|B|Pruebas de una cola|valor-p,poder|equivalencia
+muestra-precision|94|B|Muestra según la precisión|tamano-comparar,emd|cuanta-gente
+rango-casi-todos|94|B|Rango que contiene a casi todos|normal,prediccion|intervalo-conforme
 quiebre-serie|93|B|Búsqueda de un quiebre|muchas,dos-medias|series-interrumpidas
 reemplazar-estimacion|92|B|Uso de un valor estimado|error-estandar,grandes-numeros|t-no-z
 policorica|91|B|Correlación entre preguntas de pocas opciones|correlacion,normal|factorial

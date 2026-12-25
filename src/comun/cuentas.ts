@@ -715,6 +715,25 @@ export const CUENTAS: Record<string, Cuenta> = {
     const k = (-Math.sqrt(6) / Math.PI) * (0.5772156649 + Math.log(-Math.log(1 - 1 / t)));
     return { valor: num(m + k * s), dice: `Es el nivel que se pasa, en promedio, una vez en ese periodo. El factor es ${num(k)}. Cada año hay ${num(100 / t)} % de pasarlo.` };
   } },
+  "muestra-correlacion": { campos: [["r", "Correlación esperada, sin signo", "0.3"], ["n", "Casos disponibles", "200"]], hace: ({ r, n }) => {
+    if (!(r > 0 && r < 1 && n > 3)) return "La correlación va entre 0 y 1, sin signo, y hacen falta más de 3 casos.";
+    const z = Math.atanh(r), e = Z / Math.sqrt(n - 3);
+    return { valor: cant(Math.ceil(((Z + Z80) / z) ** 2 + 3)), dice: `Son los casos para detectarla con 80 % de poder. Con ${cant(n)}, si sale ${num(r)}, el intervalo de 95 % va de ${num(Math.tanh(z - e))} a ${num(Math.tanh(z + e))}.` };
+  } },
+  "muestra-regresion": { campos: [["b", "Efecto por unidad", "30"], ["s", "Desviación que no se explica", "600"], ["x", "Desviación de la variable", "4"], ["r", "Parte que anticipan las otras, en porcentaje", "30"]], hace: ({ b, s, x, r }) => {
+    if (!(b > 0 && s > 0 && x > 0 && r >= 0 && r < 100)) return "El efecto y las desviaciones son mayores que cero. La parte anticipada va de 0 a menos de 100.";
+    const n = ((Z + Z80) * s / (b * x)) ** 2;
+    return { valor: cant(Math.ceil(n / (1 - r / 100))), dice: `Son los casos para detectar ese efecto con 80 % de poder. Si las otras variables no se parecieran a esta, bastarían ${cant(Math.ceil(n))}.` };
+  } },
+  "reparto-grupos": { campos: [["a", "Costo por participante", "400"], ["b", "Costo por control", "100"], ["p", "Presupuesto", "100000"], ["k", "Desviación en el programa, veces la del control", "1"]], hace: ({ a, b, p, k }) => {
+    if (!(a > 0 && b > 0 && p > 0 && k > 0)) return "Los costos, el presupuesto y la desviación son mayores que cero.";
+    const q = Math.sqrt(a / b) / k, n = p / (a + q * b), g = 1 - (k * Math.sqrt(a) + Math.sqrt(b)) ** 2 / ((k * k + 1) * (a + b));
+    return { valor: num(q), dice: `Son los controles por cada participante. El presupuesto alcanza para ${cant(Math.floor(n))} participantes y ${cant(Math.floor(n * q))} controles. La varianza baja ${num(100 * g)} % frente a dos mitades que cuestan lo mismo.` };
+  } },
+  "ningun-caso": { campos: [["n", "Casos revisados, sin ninguno", "60"], ["m", "Porcentaje que se quiere descartar", "1"]], hace: ({ n, m }) => {
+    if (!(n >= 1 && m > 0 && m < 100)) return "Hace falta al menos un caso revisado y un porcentaje entre 0 y 100.";
+    return { valor: `${num(100 * (1 - 0.05 ** (1 / n)))} %`, dice: `Es el porcentaje más alto que todavía es creíble, con 95 % de confianza. Para descartar que sea ${num(m)} % o más hay que revisar ${cant(Math.ceil(Math.log(0.05) / Math.log(1 - m / 100)))} sin encontrar ninguno.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
