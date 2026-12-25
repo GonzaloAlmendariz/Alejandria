@@ -71,3 +71,22 @@ assert 2.2 / 4.4 == 0.5 and 77744 < 78000
 dice("encuestas-2016", "2.2 puntos", "la mitad de lo usual", "78 000", "59 a 30")
 dice("dewey", "6 puntos de ventaja, Crossley, 5, y Roper, 15", "4.4")
 assert (50 - 44, 50 - 45, 53 - 38) == (6, 5, 15)
+
+# Sorteo de 1969: promedio esperado de un mes de 31 días y su error estándar, sin reemplazo.
+e = sqrt(366 * 367 / 12 / 31 * (1 - 31 / 366))
+assert (1 + 366) / 2 == 183.5 and 183.5 - 121.5 == 62 and 3 < 62 / e < 3.5
+cerca(e, 18.2, 0.05)
+dice("sorteo-militar", "183.5", "121.5", "18.2", "62 por debajo")
+
+# Reading: pobreza en 622 hogares y su error estándar.
+p = 128 / 622
+cerca(100 * p, 20.6, 0.05)
+cerca(100 * sqrt(p * (1 - p) / 622), 1.6, 0.05)
+dice("reading", "En 128 de ellos", "20.6 %", "1.6 puntos")
+
+# Números de serie: el mayor más el espacio promedio, y lo que faltó en camiones.
+assert 60 + 60 // 4 - 1 == 74 and 62300 < 83439
+dice("tanques", "14, 29, 41 y 60", "la estimación es 74", "unos 14 números")
+
+assert 8500 / 110000 < 0.1 and round(60000 * 2.58999, -3) == 155000
+dice("yute", "menos de una décima parte", "8500 libras", "155 000")
