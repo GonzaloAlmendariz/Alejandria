@@ -46,7 +46,7 @@ describe("ficha siguiente", () => {
   });
   it("el capítulo abre por su primera ficha, sigue la misma regla que la ficha y nombra lo que falta de otros capítulos", () => {
     const suyas = (n: number) => fichas.filter((f) => f.cap === n), hoy = dia(cero), parte = (n: number, e: Evento[], d = hoy) => puntoDePartida(n, fichas, e, d);
-    for (let n = 1; n <= 20; n++) expect(parte(n, [])).toMatchObject({ ficha: { id: suyas(n)[0].id }, que: "estudiar" });
+    for (const n of new Set(fichas.map((f) => f.cap))) expect(parte(n, [])).toMatchObject({ ficha: { id: suyas(n)[0].id }, que: "estudiar" });
     const x = parte(8, [])!; expect(x.antes).toEqual(x.ficha.necesita.filter((y) => porId.get(y)!.cap !== 8));
     const uno = [responde(suyas(1)[0].id)]; expect(parte(1, uno)!.ficha.id).toBe(siguientes(fichas, uno, { desde: suyas(1)[0].id }).find((y) => porId.get(y.id)!.cap === 1)!.id);
     const todas = suyas(1).map((f) => responde(f.id)); expect(parte(1, todas)).toBeNull(); expect(parte(1, todas, hoy + 2)).toMatchObject({ que: "repasar" });

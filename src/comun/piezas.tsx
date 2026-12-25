@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import portadas from "../figuras/portadas.json";
-import { abiertas, CAPITULOS, porId, traeFicha } from "../catalogo";
+import { abiertas, capituloDe, porId, traeFicha } from "../catalogo";
 import type { Estado } from "../avance/eventos";
 
 export const Html = ({ html, clase = "leer", como: E = "div" }: { html: string; clase?: string; como?: "div" | "p" | "span" | "dd" | "dt" | "h3" | "h4" | "b" }) => <E className={clase || undefined} dangerouslySetInnerHTML={{ __html: html }} />;
 /** El texto de un título, con sus fórmulas en letras corrientes. */
 export const llano = (html: string) => { if (!html.includes("<")) return html; const b = new DOMParser().parseFromString(html, "text/html").body; b.querySelectorAll(".katex-html,annotation").forEach((x) => x.remove()); return b.textContent!.replace(/\s+/g, " ").trim(); };
-export const Portada = ({ n }: { n: number }) => <svg viewBox="0 0 400 283" aria-hidden="true" dangerouslySetInnerHTML={{ __html: portadas[n - 1] }} />;
+/** El dibujo de cada capítulo, sin su etiqueta `<svg>`: mide 400 por 283. */
+const PORTADAS = import.meta.glob<string>("../figuras/portadas/*.svg", { eager: true, query: "?raw", import: "default" });
+export const Portada = ({ n }: { n: number }) => <svg viewBox="0 0 400 283" aria-hidden="true" dangerouslySetInnerHTML={{ __html: PORTADAS[`../figuras/portadas/${String(n).padStart(2, "0")}.svg`] ?? "" }} />;
 export const Boton = ({ children, principal, ...r }: { children: ReactNode; principal?: boolean } & React.ButtonHTMLAttributes<HTMLButtonElement>) => <button type="button" {...r} className={`${principal ? "b" : "b dos"} ${r.className ?? ""}`}>{children}</button>;
 
 /** El avance de una ficha en un cuadro. Siempre va con su nombre escrito al lado o en la misma fila. */
@@ -31,7 +32,7 @@ export function VistaBreve() {
   useEffect(() => { if (f && !ref.current?.open) ref.current?.showModal(); }, [f]);
   return <dialog ref={ref} onClose={() => pon(null)} onClick={(e) => { if (e.target === ref.current) ref.current.close(); }} aria-label={f?.titulo}>
     {f && <div className="vista">
-      <p className="menor">Capítulo {f.cap}, {CAPITULOS[f.cap - 1].titulo}</p>
+      <p className="menor">Capítulo {f.cap}, {capituloDe(f.cap).titulo}</p>
       <h3>{f.titulo}</h3>
       {f.escrita ? <Html html={f.respuesta} /> : <p className="leer">Esta ficha todavía no está escrita.</p>}
       {formula && <Html html={formula} clase="ec" />}

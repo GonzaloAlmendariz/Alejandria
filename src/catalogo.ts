@@ -1,20 +1,17 @@
 import { capitulos, cargas, dinamicas, diseno, edicionLohr, fichas, guias, historias, lohr, sentidos } from "virtual:catalogo";
-import type { Ficha } from "./tipos";
+import type { ClaveParte, Ficha } from "./tipos";
 
 export { capitulos, cargas, dinamicas, diseno, edicionLohr, fichas, guias, historias, lohr, sentidos };
 /** Las fichas que ya se cargaron, para pintarlas sin espera. */
 export const abiertas = new Map<string, Ficha>();
 export const traeFicha = async (id: string) => { const f = (await cargas[id]?.())?.default ?? null; if (f) abiertas.set(id, f); return f; };
 export const porId = new Map(fichas.map((f) => [f.id, f]));
-export const CAPITULOS = ["La media de la muestra", "Probabilidad condicional y grupos", "Contrafactual y experimentos", "Pruebas, tamaño y poder", "Pesos y estratos", "Conglomerados y etapas", "Error en muestras complejas", "Falta de respuesta y calibración", "Error de medición", "Muestras sin sorteo", "Regresión: describir y controlar", "Regresión con encuestas", "Diferencias en diferencias y panel", "Evaluación sin sorteo", "Vectores y matrices", "Proyección y sistemas", "Derivadas, óptimos y aproximaciones", "Integrales y densidades", "Valores propios e índices", "Inferencia formal"]
-  .map((titulo, i) => ({ n: i + 1, titulo, estante: i + 1 > 17, fichas: fichas.filter((f) => f.cap === i + 1), pagina: capitulos.find((c) => c.n === i + 1) }));
-export type Parte = "estadistica" | "muestreo" | "impacto" | "matematica";
-export const PARTES: { clave: Parte; titulo: string; caps: number[] }[] = [
-  { clave: "estadistica", titulo: "Estadística", caps: [1, 2, 4, 11, 12, 20] },
-  { clave: "muestreo", titulo: "Encuestas", caps: [5, 6, 7, 8, 9, 10] },
-  { clave: "impacto", titulo: "Evaluación de impacto", caps: [3, 13, 14] },
-  { clave: "matematica", titulo: "Matemática", caps: [15, 16, 17, 18, 19] },
-];
+/** El título y la parte de cada capítulo están en su archivo. La numeración puede tener huecos: se busca con `capituloDe`, no por su lugar en la lista. */
+export const CAPITULOS = capitulos.map((c) => ({ n: c.n, titulo: c.titulo, fichas: fichas.filter((f) => f.cap === c.n), pagina: c })).sort((a, b) => a.n - b.n);
+const porNumero = new Map(CAPITULOS.map((c) => [c.n, c]));
+export const capituloDe = (n: number) => porNumero.get(n)!;
+const DE_PARTE = (clave: ClaveParte, titulo: string) => ({ clave, titulo, caps: CAPITULOS.filter((c) => c.pagina.parte === clave).map((c) => c.n) });
+export const PARTES = [DE_PARTE("estadistica", "Estadística"), DE_PARTE("muestreo", "Encuestas"), DE_PARTE("impacto", "Evaluación de impacto"), DE_PARTE("matematica", "Matemática")];
 export const parteDe = (cap: number) => PARTES.find((p) => p.caps.includes(cap))!;
 export const lista = (c: (typeof CAPITULOS)[number]) => c.fichas.length > 0 && c.fichas.every((f) => f.escrita && !f.borrador);
 /** Los capítulos de los que un capítulo usa fichas, y los que usan las suyas. */

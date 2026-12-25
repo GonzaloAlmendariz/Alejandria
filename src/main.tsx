@@ -39,7 +39,7 @@ import "./comun/anotada";
 import { inicia } from "./avance/almacen";
 import { preparaSinInternet } from "./avance/sinInternet";
 import { Buscador } from "./buscador/Buscador";
-import { CAPITULOS, dinamicas, traeFicha, guias, historias, porId } from "./catalogo";
+import { capituloDe, dinamicas, traeFicha, guias, historias, porId } from "./catalogo";
 import { Aviso } from "./comun/Aviso";
 import { abreBuscador, Boton, VistaBreve } from "./comun/piezas";
 import { esRecorrido, traeFiguras, traeRecorrido } from "./figuras";
@@ -102,7 +102,7 @@ function App() {
     return () => { removeEventListener("keydown", f); removeEventListener("buscar", abre); };
   }, []);
   const [p = "", x = "", y = ""] = r;
-  const titulo = p === "ficha" ? porId.get(x)?.titulo : p === "capitulo" ? CAPITULOS[Number(x) - 1]?.titulo : p === "guia" ? guias.find((g) => g.id === x)?.titulo : p === "historia" ? historias.find((h) => h.id === x)?.titulo : p === "laboratorio" && x ? dinamicas.find((d) => d.id === x)?.titulo : p === "formulario" ? "Formulario" : MENU.find(([k]) => k === p && k)?.[1];
+  const titulo = p === "ficha" ? porId.get(x)?.titulo : p === "capitulo" ? capituloDe(Number(x))?.titulo : p === "guia" ? guias.find((g) => g.id === x)?.titulo : p === "historia" ? historias.find((h) => h.id === x)?.titulo : p === "laboratorio" && x ? dinamicas.find((d) => d.id === x)?.titulo : p === "formulario" ? "Formulario" : MENU.find(([k]) => k === p && k)?.[1];
   useEffect(() => { document.title = titulo ? `${titulo}, Alejandría` : "Alejandría"; }, [titulo]);
   return <>
     <header className="cab"><div>
