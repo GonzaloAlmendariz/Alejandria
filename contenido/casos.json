@@ -2160,6 +2160,66 @@
     ]
   },
   {
+    "id": "lactancia-sin-fechas",
+    "caps": [
+      89
+    ],
+    "caso": "Una encuesta visita a madres con niños de 0 a 3 años. Quiere saber [cuántos meses dura la lactancia], y muchas no recuerdan fechas.",
+    "metodo": "Duración de la lactancia",
+    "ficha": "duracion-lactancia",
+    "porque": "Usa si el niño toma hoy y su edad. Suma la parte que sigue a cada edad.",
+    "otros": [
+      {
+        "metodo": "Preguntar cuántos meses dio de lactar",
+        "dice": "Las respuestas se amontonan en 6 y en 12."
+      },
+      {
+        "metodo": "Usar solo a los niños que ya dejaron",
+        "dice": "Deja fuera a los que toman por más tiempo."
+      }
+    ]
+  },
+  {
+    "id": "crisis-semana-a-semana",
+    "caps": [
+      89
+    ],
+    "caso": "Tras una inundación hay que saber cada semana [qué están haciendo los hogares para poder comer].",
+    "metodo": "Estrategias ante la falta de comida",
+    "ficha": "estrategias-comida",
+    "porque": "Cinco preguntas sobre los últimos siete días, con pesos fijos.",
+    "otros": [
+      {
+        "metodo": "Escala de hambre de los últimos doce meses",
+        "dice": "Junta la inundación con once meses anteriores."
+      },
+      {
+        "metodo": "Pesar y medir a los niños",
+        "dice": "Tarda semanas en mostrar un cambio, y mide otra cosa."
+      }
+    ]
+  },
+  {
+    "id": "luz-pocas-horas",
+    "caps": [
+      89
+    ],
+    "caso": "Casi todos los hogares de un distrito están conectados. El municipio quiere saber [para qué les alcanza la electricidad y qué la frena].",
+    "metodo": "Niveles de acceso a la electricidad",
+    "ficha": "niveles-electricidad",
+    "porque": "Mira horas, noche, capacidad y costo, y señala el aspecto más bajo.",
+    "otros": [
+      {
+        "metodo": "Porcentaje de hogares conectados",
+        "dice": "Ya se sabe que son casi todos."
+      },
+      {
+        "metodo": "Consumo promedio por hogar",
+        "dice": "No dice si consumen poco por falta de horas o de dinero."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -3856,6 +3916,86 @@
       {
         "metodo": "El máximo del registro",
         "dice": "Se pasará más o menos una vez cada 41 años, y depende de un solo dato."
+      }
+    ]
+  },
+  {
+    "id": "quejas-que-suben",
+    "caps": [
+      78
+    ],
+    "caso": "Desde que abrió un servicio contra la violencia, [las denuncias subieron 40 %], y el alcalde quiere cerrarlo por eso.",
+    "metodo": "Centros de Emergencia Mujer",
+    "ficha": "peru-centros-mujer",
+    "porque": "Las denuncias suben si hay más casos o si más gente se anima. Hace falta una encuesta para separarlas.",
+    "otros": [
+      {
+        "metodo": "Victimización y denuncias",
+        "dice": "Explica cómo se mide lo que no se denuncia, no qué hizo el servicio."
+      },
+      {
+        "metodo": "Gráfico de control",
+        "dice": "Dice si el cambio es más que la variación de siempre, no por qué subió."
+      }
+    ]
+  },
+  {
+    "id": "tablets-entregadas",
+    "caps": [
+      78
+    ],
+    "caso": "Una región reporta que entregó todas las tablets y pide saber [cuántas se usan de verdad en clase].",
+    "metodo": "Laptops para escolares",
+    "ficha": "peru-laptops",
+    "porque": "Se multiplica lo entregado por lo que funciona y por lo que se usa. Ahí se ve dónde se pierde.",
+    "otros": [
+      {
+        "metodo": "Costo-efectividad",
+        "dice": "Compara lo que cuesta cada mejora. Primero hay que saber si hubo uso."
+      },
+      {
+        "metodo": "Rastreo del gasto",
+        "dice": "Sigue el dinero hasta la escuela, no lo que pasa en la clase."
+      }
+    ]
+  },
+  {
+    "id": "viviendas-entregadas",
+    "caps": [
+      79
+    ],
+    "caso": "Un programa entregó 800 casas a una hora del centro y quiere saber [en cuántas sigue viviendo la familia que la recibió].",
+    "metodo": "Vivienda nueva lejos del centro",
+    "ficha": "politica-vivienda",
+    "porque": "Se restan las que nunca se ocuparon y las que se desocuparon. Entregar no es habitar.",
+    "otros": [
+      {
+        "metodo": "Títulos de propiedad",
+        "dice": "Trata de familias que ya viven en el lugar y reciben el papel."
+      },
+      {
+        "metodo": "Costo-beneficio",
+        "dice": "Viene después, cuando se sabe cuántas casas sirven."
+      }
+    ]
+  },
+  {
+    "id": "promedio-que-sube",
+    "caps": [
+      79
+    ],
+    "caso": "Cerca de una estación subió el ingreso promedio de las mujeres, y piden saber [si pagan mejor o si trabajan más mujeres].",
+    "metodo": "Transporte rápido y empleo",
+    "ficha": "politica-bus",
+    "porque": "El promedio es la parte que trabaja por lo que gana quien trabaja. Se mira cuál de las dos cambió.",
+    "otros": [
+      {
+        "metodo": "Diferencias en diferencias",
+        "dice": "Dice cuánto subió frente a las zonas lejanas, no de dónde viene la subida."
+      },
+      {
+        "metodo": "Índice de Theil",
+        "dice": "Mide desigualdad entre personas, no el motivo del cambio."
       }
     ]
   },
