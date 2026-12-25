@@ -106,6 +106,7 @@ La primera. Para medirlo se sortean ciudades enteras con distinta proporción de
 - **La corrección depende de la referencia.** Si los programas parecidos no lo son tanto, el resultado se acerca al número equivocado. Se dice qué programas se usaron.
 - **La lista no da un porcentaje de bajada.** No hay una regla del tipo "a escala rinde la mitad".
 - **Un piloto diseñado para crecer cambia la cuenta.** Con el personal real, precios reales y lugares elegidos por sorteo, varias razones desaparecen.
+- **El efecto del piloto puede venir exagerado** si tenía pocos casos: ve [[efecto-inflado|efecto inflado por poco poder]].
 
 ## En R
 ```r

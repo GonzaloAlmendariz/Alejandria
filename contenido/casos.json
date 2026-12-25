@@ -1318,5 +1318,45 @@
         "dice": "El centro del mapa puede no tener a nadie."
       }
     ]
+  },
+  {
+    "id": "ganancia-mensual",
+    "caps": [
+      45
+    ],
+    "caso": "Con sorteo, se mide la ganancia de bodegas, que [cambia mucho de un mes a otro]. Alcanza para dos encuestas por bodega.",
+    "metodo": "Dos seguimientos promediados",
+    "ficha": "varias-mediciones",
+    "porque": "Una medición inicial anticipa poco cuando las rondas se parecen poco. Promediar dos seguimientos quita más ruido.",
+    "otros": [
+      {
+        "metodo": "Resta de antes y después",
+        "dice": "Con una correlación baja, restar el inicio agrega más variación de la que quita."
+      },
+      {
+        "metodo": "Ajuste por la medición inicial",
+        "dice": "Gana con resultados estables, como un puntaje. Hace falta una correlación mayor de 0.5 para que supere a otro seguimiento."
+      }
+    ]
+  },
+  {
+    "id": "doce-municipios",
+    "caps": [
+      45
+    ],
+    "caso": "Un programa funcionó en 7 de [12 municipios]. Se quiere saber qué combinación de condiciones tenían los que lo lograron.",
+    "metodo": "Comparación cualitativa de casos",
+    "ficha": "comparacion-cualitativa",
+    "porque": "Hay pocos casos y varias condiciones que actúan juntas. Se compara qué combinaciones aparecen siempre que hay éxito.",
+    "otros": [
+      {
+        "metodo": "Regresión",
+        "dice": "Con doce casos y varias condiciones combinadas, casi cualquier resultado cabe dentro del margen."
+      },
+      {
+        "metodo": "Cambio más significativo",
+        "dice": "Recoge historias y muestra qué valora la gente. No compara condiciones entre municipios."
+      }
+    ]
   }
 ]
