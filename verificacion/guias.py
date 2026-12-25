@@ -91,3 +91,7 @@ assert 5000 * 4 * 50 == 1000000
 cerca(4500 * 4.2 * 56, 1058400), cerca(4500 * 4.2 * 56 / 1e6 - 1, 0.058, 0.0005)
 cerca(10 / (30 - 10), 0.5), cerca(1 - 1.25 * 20 / 30, 1 / 6)
 dice("numeros-empresa", "26 % más", "1 % menos", "1 058 400", "+5.8 %", "50 % más de ventas", "una sexta parte", "17 puntos")
+
+# Revisión de compras: los tramos suman todo y los expedientes suman 40.
+assert 12 + 88 + 800 == 900 and 61 + 28 + 11 == 100 and 12 + 18 + 10 == 40 and 8 * 5500 == 44000
+dice("revisar-compras", "Son 900", "unos 40 expedientes", "| De más de 500 mil | 12 | 61 % |", "Las 12 mayores", "18 con más señales", "10 al azar")

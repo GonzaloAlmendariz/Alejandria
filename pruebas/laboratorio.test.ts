@@ -7,6 +7,7 @@ import { todo } from "../scripts/contenido.mjs";
 import { JUEGOS } from "../src/laboratorio";
 import { apuestas, calibra, cerca, compara, explica, historial, porRevisar, sinResultado, type Apuesta } from "../src/laboratorio/apuestas";
 import { algunGrupo, diferencia, encuentra, errorDerrame, FALSOS, mira, peores, sesgoPerdida, subePeores } from "../src/laboratorio/impacto";
+import { ATENCION, atraso, concurso, espera, esperaMedia, ganancia, todasATiempo } from "../src/laboratorio/empresa";
 import { cincoAlAzar, CUADROS, PROMEDIO } from "../src/laboratorio/parcelas";
 import { CON, conRitmo, paralelo } from "../src/laboratorio/sinPrograma";
 import type { Dinamica, Ficha } from "../src/tipos";
@@ -34,6 +35,15 @@ describe("laboratorio", () => {
     expect([diferencia(6, false), diferencia(6, true)]).toEqual([4, 10]);
     expect(1.96 * errorDerrame(true)).toBeCloseTo(4.6, 1); expect(1.96 * errorDerrame(false)).toBeCloseTo(2.6, 1);
     expect([algunGrupo(10, false), algunGrupo(20, false), algunGrupo(10, true)].map(Math.round)).toEqual([40, 64, 5]);
+  });
+  it("la oferta más baja, la fila y las tareas juntas dan lo que dice la cuenta", () => {
+    for (const n of [2, 5, 10]) for (const u of [0.1, 0.2]) expect(Math.abs(media(repite(8000, 5, (r) => concurso(n, u, r).x)) - ganancia(n, u)), `${n} ${u}`).toBeLessThan(0.6);
+    for (const [k, p] of [[1, 0.8], [2, 0.8], [5, 0.8], [10, 0.8], [5, 0.9], [5, 0.95]]) expect(Math.abs(100 * media(repite(20000, 7, (r) => (atraso(k, p, r) <= 0 ? 1 : 0))) - todasATiempo(k, p)), `${k} ${p}`).toBeLessThan(1.2);
+    for (const o of [0.5, 0.8, 0.9]) for (const v of [1, 2] as const) expect(Math.abs(media(repite(60000, 9, (r) => espera(o, v, r))) / esperaMedia(o, v) - 1), `${o} ${v}`).toBeLessThan(0.03);
+  });
+  it("la espera de la cuenta sale también al atender a una persona tras otra", () => {
+    const [total] = repite(1, 11, (r) => { let libre = 0, llega = 0, suma = 0; const n = 400000; for (let i = 0; i < n; i++) { llega += (-ATENCION / 0.8) * Math.log(1 - r()); const empieza = Math.max(llega, libre); suma += empieza - llega; libre = empieza - ATENCION * Math.log(1 - r()); } return suma / n; });
+    expect(Math.abs(total / esperaMedia(0.8, 1) - 1)).toBeLessThan(0.05);
   });
   it("el ancho de una montaña dibujada", () => {
     expect(tramoDibujado([0, 0, 0], 2)).toBe(0);
@@ -135,7 +145,7 @@ it("explica un número reconocible solo con la decisión que le toca", () => {
 });
 it("la segunda apuesta trae otros datos y sus errores previsibles se explican", () => {
   const con = dinamicas.filter((d) => d.segunda.length);
-  expect(con.map((d) => d.id).sort()).toEqual(["a-quien", "auditoria", "encargo", "filtro", "mirar-antes", "montana", "peores", "publica", "segunda", "sin-encontrar", "subgrupos", "vecinos"]);
+  expect(con.map((d) => d.id).sort()).toEqual(["a-quien", "a-tiempo", "auditoria", "encargo", "fila", "filtro", "ganador", "mirar-antes", "montana", "peores", "publica", "segunda", "sin-encontrar", "subgrupos", "vecinos"]);
   for (const d of con) for (const s of d.segunda) { expect(s.dice.length, d.id).toBeGreaterThan(20); expect(s.mandos.some((x) => x !== null), d.id).toBe(true); }
   const r = (id: string) => dinamicas.find((d) => d.id === id)!.apuesta.rangos;
   expect(explica(r("montana"), 13.3, "n=25", false)).toMatch(/se duplica/);
@@ -149,6 +159,9 @@ it("la segunda apuesta trae otros datos y sus errores previsibles se explican", 
   expect(explica(r("vecinos"), 10, "pueblo 6", true)).toBeUndefined();
   expect(explica(r("subgrupos"), 50, "k=10 cinco", false)).toMatch(/Sumaste/);
   expect(explica(r("mirar-antes"), 5, "k=2", false)).toMatch(/una sola vez/);
+  expect(explica(r("ganador"), 20, "n=10 0.1", false)).toMatch(/calcular menos/);
+  expect(explica(r("fila"), 6, "o=0.9 v=1", false)).toMatch(/una sola persona/);
+  expect(explica(r("a-tiempo"), 80, "k=5 0.8", false)).toMatch(/las cinco/);
   expect(explica(r("encargo"), 2.5, "mezclados 20x4", false)).toMatch(/número de entrevistas/);
 });
 it("el historial cuenta la primera apuesta de cada pregunta y separa los signos contrarios", () => {
