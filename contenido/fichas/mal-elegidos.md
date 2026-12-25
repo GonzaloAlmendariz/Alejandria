@@ -20,6 +20,7 @@ apuesta:
 confunde:
   - [error-estandar, "**\"Con diez mil respuestas, el error es mínimo.\"** Es falso si no hubo sorteo. El error depende de cuánto se relaciona participar con lo que preguntas, y crece con el tamaño de la población. Con un sorteo, ese tamaño casi no importa."]
   - [no-responde, "Es la misma covarianza, contada desde otro lado. Aquí no hubo sorteo al comienzo."]
+  - [evaluar-campana, "En una campaña pasa lo mismo: quien la oyó es distinto de quien no. Esa ficha dice con quién comparar."]
 ---
 ## Notación
 En las cuatro casas, solo C y D contestan por su cuenta. Gastan 6 y 8.

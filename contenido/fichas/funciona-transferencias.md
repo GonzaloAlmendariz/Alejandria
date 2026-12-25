@@ -13,6 +13,7 @@ figura: funciona-transferencias
 confunde:
   - [focalizar-o-todos, "Allí se decide a quién dar. Aquí se ve qué cambia en quien recibe."]
   - [resultado-sustituto, "**\"Si más niños van al centro de salud, habrá menos desnutrición.\"** Es falso. La visita es un paso. En muchos estudios subieron los controles y no cambiaron el peso ni la talla."]
+  - [dinero-especie, "Esa compara el dinero con vales o alimentos. Esta reúne lo que logra el dinero."]
 ---
 ## La idea
 Un gobierno quiere entregar dinero cada mes y le piden una lista de lo que mejorará. Aquí la evidencia es abundante. Una revisión reunió 165 estudios de 56 programas y contó, en cada tema, **cuántos de los que hallaron un cambio lo hallaron en la dirección buena**:

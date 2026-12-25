@@ -13,6 +13,7 @@ formula: |
 confunde:
   - [esperanza, "Es la misma cuenta. Ahí se usa para saber si una encuesta apunta al valor real. Aquí, para elegir entre opciones."]
   - [valor-informacion, "Ahí se pregunta cuánto vale averiguar más antes de decidir. Aquí se decide con lo que ya se sabe."]
+  - [matriz-riesgos, "Esa usa la misma cuenta para ordenar lo que puede salir mal en un proyecto."]
 ---
 ## La idea
 Preparar una propuesta cuesta 8 mil soles. Si se gana, el estudio deja 60 mil. La consultora calcula que gana 1 de cada 4. ¿Se presenta?

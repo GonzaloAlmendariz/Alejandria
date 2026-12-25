@@ -18,6 +18,7 @@ apuesta:
 confunde:
   - [sesgo-seleccion, "**\"El contrafactual es cómo estaba la gente antes del programa.\"** Es falso. Es cómo estaría ahora sin él, y mientras tanto pudieron cambiar otras cosas. El sesgo de selección es el error de reemplazarlo con un grupo distinto."]
   - [esperanza, "Un efecto promedio es el promedio de muchos efectos. Puede ser cero aunque a unos los ayude y a otros los perjudique."]
+  - [adicionalidad, "Esa usa el contrafactual para corregir una cifra ya reportada, como 1000 empleos creados."]
 ---
 ## Notación
 Son las cuatro casas del capítulo 1. Ahora cada una tiene dos gastos posibles, y solo uno llega a ocurrir.
