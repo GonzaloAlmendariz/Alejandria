@@ -244,6 +244,7 @@ $\sum_{g}\sum_{i\in g}\tfrac1{M_g}y_i=\sum_g\bar y_g$, porque la suma de los $M_
 - **Si un grupo es enorme,** $cM_g/M$ puede pasar de 1. Ese grupo entra seguro y se sortea entre los demás.
 - **Si la medida de tamaño está desactualizada,** los pesos dejan de ser iguales y hay que calcularlos.
 - **Aunque todos pesen igual, el error es el de los conglomerados.** La fórmula de la muestra simple lo subestima.
+- **En el hogar suele haber una etapa más:** la [[persona-hogar|selección de una persona]].
 
 :::anota
 $$\frac{c\,M_g}M=\frac{10\cdot\n{1}{300}}{2000}=\n{2}{1.5}$$

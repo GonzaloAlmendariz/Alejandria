@@ -92,6 +92,7 @@ La primera.
 - **Si solo se buscó evidencia a favor.** Hay que preguntar también a quienes no tienen interés en que el proyecto salga bien.
 - **Si la teoría del cambio se escribió al final,** siempre va a coincidir con lo que pasó.
 - **Si hay grupo de comparación posible,** conviene usarlo.
+- **Si a las personas entrevistadas las propuso solo el proyecto.** Quiénes van se decide con una regla escrita: [[seleccion-casos|selección de casos]].
 
 ## Para el informe
 :::anota

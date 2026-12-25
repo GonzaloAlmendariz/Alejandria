@@ -276,3 +276,11 @@ pobreza-multidimensional|34|B|Pobreza multidimensional|pobreza|
 indice-riqueza|34|B|Quintiles de riqueza|enaho|componentes
 valores-plausibles|34|C|Valores plausibles|entre-dentro,var-combinacion,replicas|
 talla-edad|34|B|Talla para la edad|normal,var-combinacion|
+seleccion-casos|36|B|Selección de casos|inclusion,independencia|
+saturacion|36|C|Saturación|seleccion-casos,independencia,esperanza|
+entrevista-profunda|36|B|Entrevista en profundidad|respuesta-pasos|cognitiva
+grupos-focales|36|B|Grupos focales|entrevista-profunda|
+observacion|36|B|Observación de campo|fiabilidad|kappa
+codificacion-temas|36|B|Análisis temático|entrevista-profunda|kappa
+metodos-mixtos|36|B|Métodos mixtos|residuos,seleccion-casos|
+calidad-cualitativa|36|B|Calidad de un estudio cualitativo|codificacion-temas,contar-muestras|

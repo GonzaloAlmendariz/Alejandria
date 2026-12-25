@@ -254,6 +254,7 @@ Los dos errores se compensaban y corregiste uno. Es raro, y por eso conviene com
 - **Ninguna tasa de respuesta garantiza que no haya sesgo.** Una de 80 % solo limita cuánto puede ser.
 - **Si la persona respondió y dejó preguntas en blanco,** el problema es otro: [[faltantes|datos faltantes]].
 - **Un supuesto que no se puede comprobar.** "Dentro de la celda da igual quién contesta" se defiende con argumentos, no con una prueba.
+- **Primero se cuenta bien quién faltó:** [[tasas|tasa de respuesta]]. Si la persona contestó y dejó en blanco una pregunta, el ajuste es otro: [[imputar-donante|imputación por donante]].
 
 ## En R
 ```r

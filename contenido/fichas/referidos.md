@@ -101,6 +101,7 @@ $\dfrac{1/2}{1/10}=5$.
 - **Si las cadenas son cortas,** el resultado describe a los amigos de las semillas.
 - **Pagar por traer gente** puede atraer a quien no es de la población. Hace falta un filtro.
 - **Para describir experiencias** sirve sin tantos supuestos. Para dar porcentajes, hay que declararlos todos.
+- **Si el grupo se junta en sitios conocidos,** otra salida son las [[puntos|encuestas en lugares]]. Para saber cuántos son, [[captura|captura y recaptura]].
 
 ## En R
 ```r
