@@ -96,6 +96,7 @@ La primera. Después, en las celdas con muchos estudios, puede encargar una revi
 - **Lo que funcionó en otro lugar** puede no funcionar en el tuyo: ve [[otro-lugar|validez externa]].
 - **Antes de empezar una, mira si ya existe.** Hay resúmenes de [[funciona-aprendizaje|educación]], [[funciona-transferencias|transferencias]], [[funciona-empleo|empleo]] y otros temas.
 - **Envejece.** Se informa la fecha de la última búsqueda.
+- **Los estudios casi nunca dan el efecto en la misma unidad.** Cómo convertirlos: [[convertir-efectos]].
 
 ## Para el informe
 :::anota

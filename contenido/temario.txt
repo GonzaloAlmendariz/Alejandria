@@ -854,6 +854,19 @@ generalizabilidad|201|C|Fuentes de error de una nota|fiabilidad,anova|repetir-re
 correctores|201|B|Exigencia de los correctores|generalizabilidad|kappa
 subpuntajes|201|B|Puntajes por tema|fiabilidad|valores-plausibles
 equivalente-grado|201|B|Equivalente de grado|puntajes|presentar-efecto
+grafico-bosque|202|B|Gráfico de bosque|metaanalisis|heterogeneidad
+pesos-aleatorios|202|C|Efectos aleatorios|metaanalisis,heterogeneidad|multinivel
+convertir-efectos|202|B|Conversión de efectos|tamano-efecto,log|momios-riesgo
+sucesos-raros-meta|202|B|Estudios con muy pocos casos|metaanalisis,mantel-haenszel|ningun-caso
+metarregresion|202|B|Metarregresión|heterogeneidad,recta|falacia-ecologica
+efectos-repetidos|202|B|Varios resultados por estudio|metaanalisis,var-combinacion|agrupados
+comparacion-indirecta|202|C|Comparación indirecta|error-estandar,var-combinacion|significativo-no
+red-comparaciones|202|B|Red de comparaciones|comparacion-indirecta,metaanalisis|
+prueba-egger|202|B|Asimetría del embudo|sesgo-publicacion,recta|
+corregir-embudo|202|B|Ajustes por estudios que faltan|prueba-egger|no-responde
+curva-p|202|B|Curva p|valor-p,poder|sesgo-publicacion
+dejar-uno-fuera|202|B|Sensibilidad a cada estudio|metaanalisis|validacion-cruzada
+potencia-meta|202|B|Número de estudios|poder,heterogeneidad|cuantos-grupos
 copia-examen|201|B|Copia en un examen|binomial,muchas|inventadas
 notificacion|200|B|Casos registrados y casos reales|condicional|captura,victimizacion
 caso-brecha|97|B|Caso resuelto: brecha de sueldos|kitagawa,promedio-grupo|oaxaca

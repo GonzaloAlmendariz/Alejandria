@@ -101,6 +101,7 @@ La primera.
 - **Con menos de diez estudios** el embudo casi no se puede leer: cualquier forma sale por azar.
 - **Las correcciones automáticas,** como rellenar los estudios que faltarían, suponen cómo se eligió qué publicar. Se usan para ver cuánto cambia el resultado, no como resultado final.
 - **Dentro de un estudio pasa lo mismo.** Si se midieron diez resultados y se informan los dos que salieron bien, el sesgo está ahí. Por eso sirve un [[plan-analisis|plan de análisis previo]].
+- **Mirar el embudo a ojo engaña.** La asimetría se puede medir, si hay al menos diez estudios: [[prueba-egger]].
 
 ## En R
 ```r

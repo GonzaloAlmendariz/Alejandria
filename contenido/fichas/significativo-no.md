@@ -98,6 +98,7 @@ Se resta la mejora de un grupo menos la del otro, con su intervalo. Para eso se 
 - **Si los dos grupos comparten personas,** la fórmula del error estándar es otra: hay que contar la covarianza.
 - **Que la diferencia no sea significativa no prueba que sean iguales.** Con intervalo de $-7$ a 15, no se sabe.
 - **Si la diferencia entre grupos era la pregunta principal,** se calcula la muestra para ella. Hace falta unas cuatro veces más gente que para el efecto de todos.
+- **Si los dos grupos vienen de estudios distintos,** la resta vale solo cuando la comparación es la misma: [[comparacion-indirecta]].
 
 ## En R
 ```r
