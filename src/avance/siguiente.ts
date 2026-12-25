@@ -9,11 +9,17 @@ export type Sugerida = { id: string; motivos: string[] };
 /** Con esto ya no hace falta sugerirla: tiene alguna respuesta o se marcó como conocida. */
 export const sabidas = (eventos: Evento[]) => new Set([...eventos.flatMap((e) => (e.tipo === "respuesta" ? [e.ficha] : [])), ...conocidas(eventos).keys()]);
 
+/** Las previas que faltan de varias fichas juntas, recorridas una sola vez. */
+function previasDe(ids: string[], porId: ReadonlyMap<string, Nodo>, sabe: ReadonlySet<string>) {
+  const v = new Set<string>();
+  const entra = (x: string) => { for (const y of porId.get(x)?.necesita ?? []) if (!v.has(y) && !sabe.has(y)) { v.add(y); entra(y); } };
+  ids.forEach(entra);
+  return v;
+}
+
 /** Todo lo que hace falta antes de una ficha y todavía no se sabe, en el orden del temario, que siempre deja las previas antes. */
 export function pendientes<T extends Nodo>(id: string, temario: T[], sabe: ReadonlySet<string>) {
-  const porId = new Map(temario.map((f) => [f.id, f])), v = new Set<string>();
-  const entra = (x: string) => { for (const y of porId.get(x)?.necesita ?? []) if (!v.has(y) && !sabe.has(y)) { v.add(y); entra(y); } };
-  entra(id);
+  const v = previasDe([id], new Map(temario.map((f) => [f.id, f])), sabe);
   return temario.filter((f) => v.has(f.id));
 }
 
@@ -28,7 +34,7 @@ export function siguientes(temario: Nodo[], eventos: Evento[], { desde, prefiere
   const listas = temario.filter((f) => f.escrita && f.id !== base?.id && !sabe.has(f.id) && f.necesita.every((x) => sabe.has(x) || x === base?.id));
   const orden: { f: Nodo; motivo: string }[] = [], van = new Set<string>();
   const pone = (l: Nodo[], motivo: string) => l.forEach((f) => { if (!van.has(f.id)) { van.add(f.id); orden.push({ f, motivo }); } });
-  const faltan = (ids: string[]) => { const s = new Set(ids.flatMap((x) => pendientes(x, temario, sabe).map((f) => f.id))); return listas.filter((f) => s.has(f.id)); };
+  const faltan = (ids: string[]) => { const s = previasDe(ids, porId, sabe); return listas.filter((f) => s.has(f.id)); };
   if (base) {
     const suyo = listas.filter((f) => f.cap === base.cap), aqui = lugar.get(base.id)!;
     pone(suyo.filter((f) => lugar.get(f.id)! > aqui), `Sigue en el capítulo ${base.cap}.`);
@@ -41,8 +47,10 @@ export function siguientes(temario: Nodo[], eventos: Evento[], { desde, prefiere
   pone(faltan([...sabe]), "Es previa de fichas ya respondidas.");
   pone(listas, base ? "Es la primera pendiente del temario." : "Es el comienzo del temario.");
   if (prefiere) orden.sort((a, b) => Number(prefiere.has(b.f.id)) - Number(prefiere.has(a.f.id)));
+  const usos = new Map<string, number>();
+  for (const x of temario) for (const y of new Set(x.necesita)) usos.set(y, (usos.get(y) ?? 0) + 1);
   return orden.map(({ f, motivo }) => {
-    const usan = temario.filter((x) => x.necesita.includes(f.id)).length, m = [motivo];
+    const usan = usos.get(f.id) ?? 0, m = [motivo];
     if (prefiere?.has(f.id)) m.push("Forma parte del objetivo elegido.");
     const [previa, otra] = f.necesita;
     if (otra) m.push("Sus fichas previas ya están estudiadas."); else if (previa && motivo !== `Continúa ${porId.get(previa)!.titulo}.`) m.push(`Su ficha previa ya está estudiada: ${porId.get(previa)!.titulo}.`);

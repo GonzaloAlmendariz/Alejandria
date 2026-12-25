@@ -36,7 +36,7 @@ def encoge(r, n):
     return n * r / (1 + (n - 1) * r)
 
 
-AYUDAS = {**{k: getattr(math, k) for k in ("sqrt", "exp", "ceil", "comb")}, "sum": sum, "Phi": Phi, "varp": varp, "S2": S2, "pend": pend, "logis": logis, "encoge": encoge}
+AYUDAS = {**{k: getattr(math, k) for k in ("sqrt", "exp", "log", "ceil", "comb")}, "sum": sum, "Phi": Phi, "varp": varp, "S2": S2, "pend": pend, "logis": logis, "encoge": encoge}
 
 
 def previstos():

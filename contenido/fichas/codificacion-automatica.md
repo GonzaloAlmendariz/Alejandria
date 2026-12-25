@@ -11,8 +11,10 @@ formula: |
   3 abajo | porcentaje del modelo, en esa misma parte
   lee | lo que dice el modelo en todas, más lo que se equivoca en las que se revisaron.
 figura: codificacion-automatica
+calculadora: codificacion-automatica
 confunde:
   - [kappa, "**\"Coincide con las personas en 90 %, así que uso sus porcentajes.\"** Es falso. Si el 10 % restante se equivoca siempre hacia el mismo lado, el porcentaje se desvía. Kappa dice cuánto coinciden. Esta cuenta corrige el resultado."]
+  - [corregir-clasificacion, "Ahí se corrige con la sensibilidad y la especificidad, que pueden venir de otra muestra. Aquí se revisa una parte de las mismas respuestas."]
 ---
 ## La idea
 Clasificar 5000 respuestas abiertas a mano toma semanas. Un modelo de lenguaje lo hace en minutos, y se equivoca.
@@ -25,6 +27,8 @@ Clasificar 5000 respuestas abiertas a mano toma semanas. Un modelo de lenguaje l
 - Fallaban más en "sin motivo" y "no se entiende".
 
 **Importa más hacia dónde falla que cuánto falla.** Otro trabajo simuló un modelo que acierta el 90 % de las veces. Usando sus etiquetas como si fueran ciertas, el intervalo del 95 % contenía el valor real solo el 40 % de las veces.
+
+**La instrucción se fija antes.** Un trabajo de 2025 repitió miles de análisis con textos etiquetados por modelos. Con los mejores, cerca de 3 de cada 10 conclusiones cambiaban frente a las etiquetas humanas. Y probando instrucciones casi siempre aparecía una que daba el resultado buscado.
 
 **Qué se hace.** El modelo clasifica todo. Se **sortea** una parte, y dos personas la clasifican sin ver lo que dijo el modelo. La diferencia en esa parte se suma al total. Es la misma idea del [[estimador-regresion|estimador de regresión]]: un dato barato en todos y uno bueno en unos pocos.
 
@@ -84,6 +88,19 @@ El modelo dice qué tan seguro está de cada etiqueta. Alguien propone revisar a
 :::solución
 La primera. Se pueden revisar más las dudosas, si a cada una se le da su [[peso]].
 :::
+### Instrucción elegida
+El equipo probó ocho instrucciones. Se quedó con la que daba una diferencia significativa entre hombres y mujeres. ¿Qué problema hay?
+:::opciones
+- Se eligió por el resultado :: Correcto. Es como hacer ocho análisis y contar uno. Se elige por su acuerdo con las personas.
+- Ninguno, si la instrucción es clara :: Puede ser clara y estar elegida porque convenía.
+- Ocho son pocas :: Con más intentos es más fácil encontrar una diferencia que no existe.
+:::
+:::pista
+¿Con qué criterio se eligió?
+:::
+:::solución
+La primera. En el informe se dice cuántas se probaron y con qué criterio se eligió: [[plan-analisis]].
+:::
 
 ## Cuándo no vale
 - **El sorteo es la clave.** Revisar las primeras 200 o las más cortas no sirve.
@@ -112,3 +129,4 @@ round(100 * c(corregido = p, margen = 1.96 * error, solo_revisadas = 1.96 * sqrt
 ## Dónde leerlo
 - <a href="https://arxiv.org/pdf/2506.14634" target="_blank" rel="noreferrer">Modelos de lenguaje para respuestas abiertas en alemán (2025)</a>, abierto y en inglés. Compara modelos y maneras de pedírselo.
 - <a href="https://arxiv.org/html/2306.04746v3" target="_blank" rel="noreferrer">Egami y otros (2023)</a>, abierto y en inglés. La corrección, para porcentajes y para regresiones.
+- <a href="https://arxiv.org/pdf/2509.08825" target="_blank" rel="noreferrer">Riesgos de etiquetar textos con modelos (2025)</a>, abierto y en inglés. Cuánto cambian las conclusiones según el modelo y la instrucción.

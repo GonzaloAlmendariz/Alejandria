@@ -766,6 +766,80 @@ def _(x):
     return [sum(r), *r, *e]
 
 
+@caso("acuerdo-varios", a="3 2 0 0 3", b="0 1 3 2 0")
+@caso("acuerdo-varios", a="2 1 0 1", b="0 1 2 0")
+def _(a, b):
+    # Se arman todas las parejas de marcas, una por una.
+    u = [[1] * int(x) + [0] * int(y) for x, y in zip(a, b) if x + y > 1]
+    t = [v for r in u for v in r]
+    o = sum(sum(r[i] != r[j] for i in range(len(r)) for j in range(len(r)) if i != j) / (len(r) - 1) for r in u) / len(t)
+    e = sum(t[i] != t[j] for i in range(len(t)) for j in range(len(t)) if i != j) / (len(t) * (len(t) - 1))
+    return [1 - o / e, o, e]
+
+
+@caso("corregir-clasificacion", q=20, n=2000, a=100, x=80, b=300, y=30)
+@caso("corregir-clasificacion", q=35, n=500, a=60, x=54, b=140, y=28)
+def _(q, n, a, x, b, y):
+    # El margen, con derivadas numéricas.
+    f = lambda q, s, k: (q - k) / (s - k)
+    v = [q / 100, x / a, y / b]
+    m, w, h = [n, a, b], 0, 1e-6
+    for i in range(3):
+        c, d = v[:], v[:]
+        c[i], d[i] = c[i] + h, d[i] - h
+        w += ((f(*c) - f(*d)) / (2 * h)) ** 2 * v[i] * (1 - v[i]) / m[i]
+    return [100 * f(*v), 100 * 1.959964 * w ** .5, v[1], 1 - v[2]]
+
+
+@caso("codificacion-automatica", q=24, n=400, a=36, b=12)
+@caso("codificacion-automatica", q=40, n=200, a=4, b=16)
+def _(q, n, a, b):
+    # Respuesta por respuesta: 1 si faltaba, -1 si sobraba, 0 si coinciden.
+    d = [1] * int(a) + [-1] * int(b) + [0] * int(n - a - b)
+    m = sum(d) / n
+    e = (sum((x - m) ** 2 for x in d) / n / n) ** .5
+    return [q + 100 * m, 100 * m, 100 * 1.959964 * e, 100 * d.count(0) / n]
+
+
+@caso("punto-equilibrio", F=12000, p=250, v=50, n=90)
+@caso("punto-equilibrio", F=7600, p=180, v=30, n=40)
+def _(F, p, v, n):
+    # Se suma de una en una hasta cubrir los fijos.
+    k = 0
+    while k * (p - v) < F:
+        k += 1
+    return [k, p - v, n, abs(n * p - n * v - F)]
+
+
+@caso("acierto-pronosticos", p="0.9 0.7 0.6 0.2", y="1 1 0 0")
+@caso("acierto-pronosticos", p="0.8 0.4 0.3", y="1 0 0")
+def _(p, y):
+    n, m = len(p), sum(y) / len(y)
+    b = sum(a * a - 2 * a * o + o for a, o in zip(p, y)) / n
+    r = sum((m - o) ** 2 for o in y) / n
+    return [b, 100 * m, r, 100 * (r - b) / r]
+
+
+@caso("theil", x="2 4 6 8", g="1 1 2 2")
+@caso("theil", x="500 900 1500 700 3000", g="1 1 1 2 2")
+def _(x, g):
+    # Con ingresos relativos al promedio, y lo de dentro calculado aparte.
+    def t(v):
+        m = sum(v) / len(v)
+        return sum(a / m * math.log(a / m) for a in v) / len(v)
+    total, dentro = t(x), sum(sum(d) / sum(x) * t(d) for d in ([a for a, k in zip(x, g) if k == h] for h in set(g)))
+    return [total, total - dentro, 100 * (total - dentro) / total, dentro]
+
+
+@caso("concentracion-mercado", s="40 25 20 15")
+@caso("concentracion-mercado", s="900 300 300 120 60")
+def _(s):
+    # El cuadrado de la suma, menos los productos de cada pareja.
+    c = [100 * v / sum(s) for v in s]
+    h = 100 ** 2 - 2 * sum(c[i] * c[j] for i in range(len(c)) for j in range(i))
+    return [h, 10000 / h, max(c)]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

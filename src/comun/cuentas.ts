@@ -511,6 +511,50 @@ export const CUENTAS: Record<string, Cuenta> = {
     p.map((v, i) => [v - e[i], i] as const).sort((a, b) => (Math.abs(b[0] - a[0]) > 1e-9 ? b[0] - a[0] : a[1] - b[1])).slice(0, falta).forEach(([, i]) => { e[i]++; });
     return { valor: `${r.reduce((s, v) => s + v, 0)}`, dice: `Es lo que suman ${r.join(", ")}, redondeados uno por uno. Con el resto mayor quedan ${e.join(", ")}, que suman 100.` };
   } },
+  "acuerdo-varios": { campos: [["a", "Marcaron sí, por respuesta", "3 2 0 0 3"], ["b", "Marcaron no, por respuesta", "0 1 3 2 0"]], listas: ["a", "b"], hace: (_, { a, b }) => {
+    if (a.length < 2 || a.length !== b.length || [...a, ...b].some((v) => !(v >= 0 && Number.isInteger(v)))) return "Escribe, para cada respuesta, cuántas personas marcaron sí y cuántas no.";
+    const u = a.map((v, i) => [v, b[i]]).filter(([x, y]) => x + y > 1), s = u.reduce((t, [x]) => t + x, 0), n = u.reduce((t, [x, y]) => t + x + y, 0);
+    if (!(s > 0 && s < n)) return "Hace falta que haya síes y noes en respuestas que marcaron al menos dos personas.";
+    const o = u.reduce((t, [x, y]) => t + (2 * x * y) / (x + y - 1), 0) / n, e = (2 * s * (n - s)) / (n * (n - 1)), v = 1 - o / e;
+    return { valor: num(v), dice: `El desacuerdo que hubo es ${num(o)} y el que saldría al azar, ${num(e)}. ${v >= 0.8 ? "Alcanza el 0.80 que se suele pedir." : v >= 0.667 ? "Sirve solo para conclusiones tentativas." : "Es bajo: conviene aclarar el código y volver a marcar."}` };
+  } },
+  "corregir-clasificacion": { campos: [["q", "Marcó el programa, en %", "20"], ["n", "Respuestas que clasificó", "2000"], ["a", "Leídas que eran sí", "100"], ["x", "De esas, las que marcó", "80"], ["b", "Leídas que eran no", "300"], ["y", "De esas, las que marcó por error", "30"]], hace: ({ q, n, a, x, b, y }) => {
+    if (!(q >= 0 && q <= 100 && n > 0 && a > 0 && b > 0 && x >= 0 && x <= a && y >= 0 && y <= b)) return "El porcentaje va de 0 a 100, y las marcadas no pasan de las leídas.";
+    const Q = q / 100, se = x / a, f = y / b, J = se - f;
+    if (!(J > 0)) return "El programa no distingue: marca igual o más entre las que eran no.";
+    const p = (Q - f) / J, e = (Z * Math.sqrt((Q * (1 - Q)) / n + (p * p * se * (1 - se)) / a + ((1 - p) ** 2 * f * (1 - f)) / b)) / J;
+    return { valor: `${num(100 * p)} %`, dice: p < 0 || p > 1 ? "Es un porcentaje imposible: las respuestas leídas no se parecen a las demás, o son muy pocas." : `El margen es de ${num(100 * e)} puntos. La sensibilidad es ${num(se)} y la especificidad, ${num(1 - f)}.` };
+  } },
+  "codificacion-automatica": { campos: [["q", "Dice el modelo en todas, en %", "24"], ["n", "Respuestas revisadas al azar", "400"], ["a", "El modelo no la marcó y era", "36"], ["b", "El modelo la marcó y no era", "12"]], hace: ({ q, n, a, b }) => {
+    if (!(q >= 0 && q <= 100 && n > 1 && a >= 0 && b >= 0 && a + b <= n)) return "El porcentaje va de 0 a 100, y los errores no pasan de las respuestas revisadas.";
+    const d = (a - b) / n, p = q + 100 * d, e = 100 * Z * Math.sqrt(((a + b) / n - d * d) / n);
+    return { valor: `${num(p)} %`, dice: p < 0 || p > 100 ? "Es un porcentaje imposible: se revisaron muy pocas respuestas." : `La corrección es de ${num(100 * d)} puntos y el margen, de ${num(e)}. Coinciden en el ${num(100 * (1 - (a + b) / n))} % de las revisadas.` };
+  } },
+  "punto-equilibrio": { campos: [["F", "Costos fijos, en soles", "12000"], ["p", "Precio por persona", "250"], ["v", "Costo por persona", "50"], ["n", "Personas que se esperan", "90"]], hace: ({ F, p, v, n }) => {
+    if (!(F > 0 && v >= 0 && n >= 0)) return "Los costos y las personas no pueden ser negativos.";
+    if (!(p > v)) return "Cada persona cuesta lo mismo o más de lo que paga: no hay punto de equilibrio.";
+    const e = F / (p - v), g = n * (p - v) - F;
+    return { valor: `${num(Math.ceil(e - 1e-9))} personas`, dice: `Cada una deja ${num(p - v)} soles. Con ${num(n)} se ${g >= 0 ? "ganan" : "pierden"} ${num(Math.abs(g))} soles.` };
+  } },
+  "acierto-pronosticos": { campos: [["p", "Probabilidad que diste, de 0 a 1", "0.9 0.7 0.6 0.2"], ["y", "Ocurrió: 1 sí, 0 no", "1 1 0 0"]], listas: ["p", "y"], hace: (_, { p, y }) => {
+    if (!p.length || p.length !== y.length) return "Escribe una probabilidad y un resultado por pronóstico.";
+    if (p.some((v) => !(v >= 0 && v <= 1)) || y.some((v) => v !== 0 && v !== 1)) return "Las probabilidades van de 0 a 1, y el resultado es 1 o 0.";
+    const n = p.length, m = y.reduce((s, v) => s + v, 0) / n, b = p.reduce((s, v, i) => s + (v - y[i]) ** 2, 0) / n, r = m * (1 - m);
+    return { valor: num(b), dice: r > 0 ? `Decir siempre ${num(100 * m)} %, que es lo que ocurrió, daría ${num(r)}. ${b < r ? `Mejora ${num(100 * (1 - b / r))} %.` : "Tus pronósticos no mejoran eso."}` : "Siempre ocurrió lo mismo, así que no hay con qué compararlo." };
+  } },
+  theil: { campos: [["x", "Ingresos", "2 4 6 8"], ["g", "Grupo de cada uno, con números", "1 1 2 2"]], listas: ["x", "g"], hace: (_, { x, g }) => {
+    if (x.length < 2 || x.length !== g.length) return "Escribe dos ingresos o más, y un grupo para cada uno.";
+    if (x.some((v) => !(v > 0))) return "Los ingresos tienen que ser mayores que cero.";
+    const T = x.reduce((s, v) => s + v), n = x.length, t = x.reduce((s, v) => s + (v / T) * Math.log((n * v) / T), 0);
+    const e = [...new Set(g)].reduce((s, k) => { const d = x.filter((_v, i) => g[i] === k), a = d.reduce((q, v) => q + v) / T; return s + a * Math.log((a * n) / d.length); }, 0);
+    return t < 1e-12 ? { valor: "0", dice: "Todos ganan igual." } : { valor: num(t), dice: `Entre los grupos hay ${num(e)}, el ${num((100 * e) / t)} %. Dentro queda ${num(Math.abs(t - e))}.` };
+  } },
+  "concentracion-mercado": { campos: [["s", "Ventas o cuota de cada empresa", "40 25 20 15"]], listas: ["s"], hace: (_, { s }) => {
+    const T = s.reduce((a, v) => a + v, 0);
+    if (!s.length || !(T > 0) || s.some((v) => v < 0)) return "Escribe las ventas de cada empresa, sin negativos.";
+    const h = s.reduce((a, v) => a + ((100 * v) / T) ** 2, 0);
+    return { valor: num(h), dice: `Equivale a ${num(10000 / h)} empresas iguales. La mayor tiene ${num((100 * Math.max(...s)) / T)} %.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
