@@ -5338,5 +5338,65 @@
         "dice": "Infla el promedio. La regla para elegir se escribe antes."
       }
     ]
+  },
+  {
+    "id": "espera-que-sube",
+    "caps": [
+      203
+    ],
+    "caso": "La espera semanal de una oficina parece subir desde hace dos meses. [Ninguna semana] sale de los límites del gráfico de control.",
+    "metodo": "Suma acumulada",
+    "ficha": "suma-acumulada",
+    "porque": "Guarda lo poco que aporta cada semana, detecta cambios pequeños que duran y señala cuándo empezaron.",
+    "otros": [
+      {
+        "metodo": "Acercar los límites a una desviación",
+        "dice": "Sonaría casi una de cada tres semanas sin que nada cambie."
+      },
+      {
+        "metodo": "Comparar esta semana con la anterior",
+        "dice": "Son dos puntos, y siempre difieren."
+      }
+    ]
+  },
+  {
+    "id": "caidas-graves",
+    "caps": [
+      203
+    ],
+    "caso": "Un hospital tiene [tres o cuatro caídas graves al año]. El tablero mensual muestra casi siempre cero.",
+    "metodo": "Días entre un caso y el siguiente",
+    "ficha": "dias-entre-casos",
+    "porque": "Cada caso da un dato y se ve si las esperas se alargan. El conteo mensual casi no informa.",
+    "otros": [
+      {
+        "metodo": "Porcentaje de meses sin caídas",
+        "dice": "Descarta cuándo ocurrieron y tarda años en moverse."
+      },
+      {
+        "metodo": "Límites de un conteo",
+        "dice": "Con menos de uno por mes, los límites simétricos no sirven."
+      }
+    ]
+  },
+  {
+    "id": "meta-intermitente",
+    "caps": [
+      203
+    ],
+    "caso": "Un centro cumple su meta [unos meses sí y otros no] desde hace dos años. La dirección pide explicar cada mes que falla.",
+    "metodo": "Comparar la meta con los límites del servicio",
+    "ficha": "meta-limites",
+    "porque": "Si la meta está entre los límites, fallar y cumplir son azar. Hace falta cambiar el servicio, no explicar meses.",
+    "otros": [
+      {
+        "metodo": "Buscar la causa de cada mes en rojo",
+        "dice": "No hay una causa distinta para cada uno."
+      },
+      {
+        "metodo": "Ajustar el reparto de personal después de cada falla",
+        "dice": "Agrega variación a un servicio estable."
+      }
+    ]
   }
 ]

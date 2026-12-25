@@ -857,6 +857,19 @@ prueba-egger|202|B|Asimetría del embudo|sesgo-publicacion,recta|
 corregir-embudo|202|B|Ajustes por estudios que faltan|prueba-egger|no-responde
 curva-p|202|B|Curva p|valor-p,poder|sesgo-publicacion
 dejar-uno-fuera|202|B|Sensibilidad a cada estudio|metaanalisis|validacion-cruzada
+grafico-corrida|203|B|Gráfico de corrida|centro,independencia|grafico-control
+grafico-porcentaje|203|B|Límites de un porcentaje|grafico-corrida,binomial|distritos-chicos,grafico-control
+grafico-conteos|203|B|Límites de un conteo|grafico-porcentaje,poisson|grafico-control
+dias-entre-casos|203|B|Días entre casos|exponencial|ningun-caso
+promedio-variacion|203|B|Promedio y variación de cada semana|normal,entre-dentro|grafico-control,anova
+limites-muchos-casos|203|B|Límites con miles de casos|grafico-porcentaje|binomial-negativa
+espera-alarma|203|C|Espera hasta una alarma|normal,esperanza,independencia|grafico-control,muchas
+suma-acumulada|203|C|Suma acumulada|espera-alarma,verosimilitud|grafico-control,quiebre-serie
+ewma|203|B|Promedio con olvido|suavizamiento|grafico-control
+recalcular-limites|203|B|Cambio de los límites|grafico-corrida|grafico-control,regresion-media
+meta-limites|203|B|Meta y límites del servicio|normal|grafico-control,fijar-meta
+ajustar-de-mas|203|B|Corrección innecesaria|var-combinacion|grafico-control,regresion-media
+capacidad-proceso|203|B|Capacidad de un proceso|normal|grafico-control
 potencia-meta|202|B|Número de estudios|poder,heterogeneidad|cuantos-grupos
 copia-examen|201|B|Copia en un examen|binomial,muchas|inventadas
 notificacion|200|B|Casos registrados y casos reales|condicional|captura,victimizacion
