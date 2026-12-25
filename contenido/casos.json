@@ -1398,5 +1398,65 @@
         "dice": "Dice cuánto costaría sumar gente. Antes hay que saber en qué actividad sirve."
       }
     ]
+  },
+  {
+    "id": "subio-con-internet",
+    "caps": [
+      51
+    ],
+    "caso": "Una encuesta anual pasó de teléfono a [dejar que cada persona elija entre teléfono e internet], y un resultado subió 3 puntos.",
+    "metodo": "Prueba con el modo sorteado",
+    "ficha": "separar-modo",
+    "porque": "En una parte de la muestra se sortea el medio. Así se sabe cuánto sube la respuesta solo por usar internet, y se descuenta.",
+    "otros": [
+      {
+        "metodo": "Comparar a los de internet con los de teléfono",
+        "dice": "Mezcla el medio con quiénes lo eligieron."
+      },
+      {
+        "metodo": "Más entrevistas en los dos medios",
+        "dice": "Baja el azar y deja la misma mezcla."
+      }
+    ]
+  },
+  {
+    "id": "cinco-mil-comentarios",
+    "caps": [
+      51
+    ],
+    "caso": "Hay [5000 comentarios abiertos], tres días y dos personas que pueden leer 400.",
+    "metodo": "Modelo con una parte revisada al azar",
+    "ficha": "codificacion-automatica",
+    "porque": "El modelo clasifica todo, y las 400 sorteadas dicen cuánto se equivoca y hacia dónde. Con eso se corrige el porcentaje.",
+    "otros": [
+      {
+        "metodo": "Modelo solo",
+        "dice": "Si falla más hacia un lado, el porcentaje sale desviado y nadie se entera."
+      },
+      {
+        "metodo": "Revisar los 400 más dudosos",
+        "dice": "No dice nada de los errores en que el modelo estaba muy seguro."
+      }
+    ]
+  },
+  {
+    "id": "jovenes-que-no-siguieron",
+    "caps": [
+      51
+    ],
+    "caso": "En la segunda ronda de un panel [siguió la mitad de los jóvenes y casi todos los mayores]. Quieres el empleo de toda la población.",
+    "metodo": "Peso por la probabilidad de seguir",
+    "ficha": "perdidas-panel",
+    "porque": "Cada joven que siguió representa también a los que se fueron. La cifra vuelve a tener la mezcla de edades del inicio.",
+    "otros": [
+      {
+        "metodo": "Solo los que contestaron, sin pesos",
+        "dice": "Hay más mayores que en la población, y el empleo sale más alto."
+      },
+      {
+        "metodo": "Reemplazar a los que faltan por otros",
+        "dice": "Los nuevos no tienen primera ronda, y ya no es un panel."
+      }
+    ]
   }
 ]

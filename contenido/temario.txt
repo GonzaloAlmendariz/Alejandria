@@ -381,3 +381,12 @@ usuarios-estudio|46|B|Usuarios del estudio|terminos-referencia|matriz-evaluacion
 control-calidad|46|B|Control de calidad del análisis|independencia,revisar-evaluacion|supervision
 resumen-ejecutivo|46|B|Resumen ejecutivo|hallazgos,presentar-efecto|
 presion-resultados|46|B|Presión sobre los resultados|hallazgos,plan-analisis|etica-evaluacion
+separar-modo|51|C|Mezcla de modos|modo,contrafactual,sorteo|
+incentivos|51|B|Incentivos por contestar|tasas|presupuesto
+encuesta-mensajes|51|B|Encuestas por WhatsApp|encuesta-telefonica,tasas|encuesta-internet
+respuestas-apuradas|51|B|Respuestas apuradas|centro|aquiescencia
+perdidas-panel|51|B|Pérdidas en una encuesta de panel|no-responde,peso|rondas
+vinetas|51|B|Viñetas de anclaje|escalas|
+entrevista-menores|51|B|Entrevistas a menores de edad|tamano-campo|etica-evaluacion
+datos-personales|51|B|Consentimiento y datos personales|anonimizar|etica-evaluacion
+codificacion-automatica|51|B|Codificación de textos con IA|kappa,estimador-regresion|clasificacion
