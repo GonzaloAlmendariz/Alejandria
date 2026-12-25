@@ -86,6 +86,7 @@ A es un resultado preciso cercano a cero. B es un estudio demasiado chico.
 - **Para demostrar que dos cosas son parecidas** hace falta una [[equivalencia|prueba de equivalencia]].
 - **No dice que la diferencia sea cero.** Dice que es menor que $\Delta$.
 - **Con muy poca gente no se llega nunca** a la segunda conclusión, aunque sea cierta.
+- **Otra manera de medir el apoyo a "no hay diferencia"** es el [[factor-bayes|factor de Bayes]].
 
 ## En R
 ```r

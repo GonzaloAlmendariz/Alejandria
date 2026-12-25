@@ -95,6 +95,7 @@ Después se busca otro distrito parecido y sin programa: [[did|diferencias en di
 - **Con una tendencia,** $r_1$ sale alto solo por ella. Primero se quita.
 - **Con pocos meses,** menos de 30 o 40, $r_1$ se estima mal y suele salir más bajo que el real.
 - **En una regresión** se revisa la autocorrelación de los errores, no la de $y$, y se usan errores de Newey-West. Hay que decirles cuántos meses atrás mirar. Una guía es $0.75\,n^{1/3}$: con 60 meses, tres.
+- **Para pronosticar la serie,** esto es solo el comienzo: [[pronostico-simple|pronósticos de referencia]] y [[arima|modelos ARIMA]]. Cómo se quita la estación está en [[descomposicion-serie]].
 
 ## En R
 ```r

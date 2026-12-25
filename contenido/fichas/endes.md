@@ -92,6 +92,7 @@ La primera. El sorteo dentro del hogar está en [[persona-hogar|selección de un
 - **Quién cuenta como residente.** Muchos resultados usan a quienes durmieron ahí la noche anterior. Hay que aplicar el mismo filtro que la tabla que quieres repetir.
 - **Una parte de los conglomerados se repite de un año a otro.** Al comparar dos años, las muestras no son del todo independientes.
 - **Datos de 2026.** Cada año se revisa la ficha, porque cambian tamaños y módulos.
+- **La tasa global de fecundidad no es un promedio de hijos ya nacidos.** Se arma con las tasas de cada edad: [[fecundidad]].
 
 ## En R
 ```r

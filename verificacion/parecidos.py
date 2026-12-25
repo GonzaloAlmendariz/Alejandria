@@ -74,4 +74,9 @@ for i, extra in enumerate((0, 1)):
     m = [1.96 * 8 * sqrt(extra + 1 / n) for n in (25, 100, 400)]
     fila("prediccion", i, [(64 - x, 64 + x, [64 - x, 64 + x]) for x in m], .005)
 
-print("Conceptos parecidos: siete casos, sin diferencias.")
+# Tasa cruda y ajustada: 2 y 20 por mil, con 20, 40 y 60 % de mayores.
+cruda = [2 * (1 - q) + 20 * q for q in (.2, .4, .6)]
+fila("tasas", 0, [(0, x, [x]) for x in cruda], 1e-9)
+fila("tasas", 1, [(0, 2 * .7 + 20 * .3, [7.4])] * 3, 1e-9)
+
+print("Conceptos parecidos: ocho casos, sin diferencias.")

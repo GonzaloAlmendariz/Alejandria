@@ -210,6 +210,7 @@ Si el gasto por persona dependiera del tamaño del hogar, la cuenta ya no valdr�
 ## Cuándo no vale
 - **Comparar promedios de grupos no es medir un efecto.** Los grupos pueden ser distintos desde antes: [[sesgo-seleccion|sesgo de selección]].
 - **Un grupo sin entrevistas no tiene promedio que ponderar.** Hay que juntarlo con otro o decir que falta.
+- **Si los grupos de una y otra población pesan distinto,** el promedio general cambia sin que cambie nadie. [[kitagawa|La descomposición de Kitagawa]] separa las dos causas y [[ajuste-edad|el ajuste por edad]] quita una.
 
 ## En R
 ```r

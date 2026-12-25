@@ -211,6 +211,7 @@ Con 30 % y 20 %, el riesgo relativo del sí es 1.5. El del no es $70/80=0.875$, 
 - **Con encuestas de diseño complejo,** los errores salen del diseño: `svyglm` o `svychisq`.
 - **En estudios de casos y controles,** donde se elige cuántos enfermos hay, la diferencia y el riesgo relativo no se pueden calcular. La razón de momios sí.
 - **Si algún conteo es cero,** las razones no tienen intervalo. Se usa la prueba exacta o se informa la diferencia.
+- **Si la pregunta es cuál opción elegir,** la respuesta útil es [[comparar-bayes|la probabilidad de que una sea mejor]] y cuánto se pierde al equivocarse.
 
 ## En R
 ```r

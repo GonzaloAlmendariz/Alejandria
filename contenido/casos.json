@@ -920,6 +920,346 @@
     ]
   },
   {
+    "id": "quien-va-primero",
+    "caps": [
+      40
+    ],
+    "caso": "En 1200 entrevistas, una marca tiene 34 % y la otra 29 %. El cliente quiere saber [si la primera va adelante].",
+    "metodo": "Margen de la diferencia",
+    "ficha": "diferencia-opciones",
+    "porque": "Los dos porcentajes salen de las mismas personas: lo que sube uno suele bajar el otro. La ventaja tiene su propio margen, casi el doble del publicado.",
+    "otros": [
+      {
+        "metodo": "Ver si se cruzan los dos márgenes",
+        "dice": "Se puede declarar un empate donde no lo hay, o lo contrario. No responde la pregunta."
+      },
+      {
+        "metodo": "Muestra para comparar dos grupos",
+        "dice": "Es para dos muestras de personas distintas. Aquí es una sola."
+      }
+    ]
+  },
+  {
+    "id": "ocho-beneficios",
+    "caps": [
+      40
+    ],
+    "caso": "Una tienda quiere ordenar [ocho beneficios según cuánto importan], y en la prueba piloto todos salieron \"muy importantes\".",
+    "metodo": "Mejor y peor",
+    "ficha": "mejor-peor",
+    "porque": "Se muestran de a pocos y la persona elige el que más le importa y el que menos. Está obligada a comparar.",
+    "otros": [
+      {
+        "metodo": "Importancia y desempeño",
+        "dice": "Usa notas de importancia, y aquí las notas salieron todas iguales."
+      },
+      {
+        "metodo": "Disposición a pagar",
+        "dice": "Busca un precio, no un orden entre beneficios."
+      }
+    ]
+  },
+  {
+    "id": "pocas-grandes",
+    "caps": [
+      44
+    ],
+    "caso": "Quieres el total de ventas de 500 negocios. [Veinte venden casi todo] y los demás, muy poco.",
+    "metodo": "Todas las grandes y una muestra de las demás",
+    "ficha": "encuesta-empresas",
+    "porque": "Si una grande queda fuera o entra por suerte, el total cambia mucho. Al visitarlas todas, esa parte deja de depender del azar.",
+    "otros": [
+      {
+        "metodo": "Sorteo simple",
+        "dice": "A unos les tocarían tres grandes y a otros ninguna. El total saltaría de una muestra a otra."
+      },
+      {
+        "metodo": "Muestreo adaptativo",
+        "dice": "Sirve cuando no se sabe dónde están. Aquí hay una lista."
+      }
+    ]
+  },
+  {
+    "id": "talleres-juntos",
+    "caps": [
+      44
+    ],
+    "caso": "Buscas talleres informales de reciclaje. Son raros, y [donde hay uno suele haber más alrededor]. No existe una lista.",
+    "metodo": "Muestreo adaptativo",
+    "ficha": "muestra-adaptativa",
+    "porque": "Cuando una manzana sorteada tiene un taller, se revisan las vecinas. Cada red se promedia para no contar de más.",
+    "otros": [
+      {
+        "metodo": "Muestras con mapas de población",
+        "dice": "Reparte según cuánta gente vive, y los talleres no siguen a la gente."
+      },
+      {
+        "metodo": "Todas las grandes y una muestra de las demás",
+        "dice": "Pide una lista con el tamaño de cada una, y no la hay."
+      }
+    ]
+  },
+  {
+    "id": "sin-censo-reciente",
+    "caps": [
+      44
+    ],
+    "caso": "El último censo tiene ocho años y [la zona creció con barrios que no figuran en él].",
+    "metodo": "Muestras con mapas de población",
+    "ficha": "mapa-celdas",
+    "porque": "Se sortean celdas de un mapa hecho con imágenes, y en las elegidas se cuentan las viviendas que hay hoy.",
+    "otros": [
+      {
+        "metodo": "Sorteo con las manzanas del censo",
+        "dice": "Los barrios nuevos no tendrían ninguna probabilidad de salir."
+      },
+      {
+        "metodo": "Encuestas telefónicas",
+        "dice": "Cambia a quién se llega y no resuelve cuánta gente hay en cada zona."
+      }
+    ]
+  },
+  {
+    "id": "ingreso-por-cosecha",
+    "caps": [
+      50
+    ],
+    "caso": "Un proyecto quiere comparar el nivel de vida de familias que [ganan casi todo en dos meses del año y comen de su chacra].",
+    "metodo": "Consumo del hogar",
+    "ficha": "consumo-hogar",
+    "porque": "El consumo cambia menos de un mes a otro que el ingreso, y cuenta lo que producen y comen sin pagarlo.",
+    "otros": [
+      {
+        "metodo": "Ingreso del último mes",
+        "dice": "Según el mes, la misma familia parecería rica o sin nada."
+      },
+      {
+        "metodo": "Gasto pagado en el mes",
+        "dice": "Deja fuera lo de la chacra y el uso de la casa propia."
+      }
+    ]
+  },
+  {
+    "id": "horas-de-cuidado",
+    "caps": [
+      50
+    ],
+    "caso": "Un ministerio pregunta [cuántas horas al día cuidan las mujeres a otras personas]. Lo hacen por ratos y junto con otras tareas.",
+    "metodo": "Diario del día anterior",
+    "ficha": "uso-tiempo",
+    "porque": "Va tramo por tramo y permite anotar dos actividades a la vez. Un día por persona, sorteado, basta para el promedio del grupo.",
+    "otros": [
+      {
+        "metodo": "Pregunta por las horas de una semana normal",
+        "dice": "Obliga a sumar de memoria muchos ratos sueltos, y el cuidado simultáneo se olvida."
+      },
+      {
+        "metodo": "Observación de unas pocas casas",
+        "dice": "Muestra cómo ocurre y no da un promedio de la población."
+      }
+    ]
+  },
+  {
+    "id": "acceso-real",
+    "caps": [
+      50
+    ],
+    "caso": "El 80 % de los hogares tiene agua, y te piden [qué porcentaje de la población] la tiene.",
+    "metodo": "Hogares ponderados por sus miembros",
+    "ficha": "agua-saneamiento",
+    "porque": "Los hogares sin agua suelen ser más grandes. Cada uno se cuenta tantas veces como personas viven en él.",
+    "otros": [
+      {
+        "metodo": "El mismo 80 %",
+        "dice": "Solo coincide si todos los hogares tienen el mismo tamaño."
+      },
+      {
+        "metodo": "Una persona sorteada por hogar",
+        "dice": "Es para lo que solo puede contestar cada persona. El agua es igual para toda la casa."
+      }
+    ]
+  },
+  {
+    "id": "mortalidad-dos-regiones",
+    "caps": [
+      38
+    ],
+    "caso": "Una región tiene más muertes por cada mil habitantes que otra, y [también más adultos mayores]. Se quiere saber dónde es más alto el riesgo.",
+    "metodo": "Ajuste por edad",
+    "ficha": "ajuste-edad",
+    "porque": "Se calcula qué tasa tendría cada región con la misma estructura de edad. Así la diferencia ya no viene de tener más mayores.",
+    "otros": [
+      {
+        "metodo": "Comparar las tasas crudas",
+        "dice": "La región con más mayores sale peor aunque en cada edad muera la misma proporción."
+      },
+      {
+        "metodo": "Comparar el número de muertes",
+        "dice": "Depende sobre todo de cuánta gente vive en cada región."
+      }
+    ]
+  },
+  {
+    "id": "nota-que-baja",
+    "caps": [
+      38
+    ],
+    "caso": "El promedio nacional de una prueba bajó 3 puntos. [Cada tipo de escuela sacó casi lo mismo que antes], pero ahora hay más alumnos de escuelas rurales.",
+    "metodo": "Descomposición de Kitagawa",
+    "ficha": "kitagawa",
+    "porque": "Separa cuánto del cambio viene de las notas de cada grupo y cuánto de que cambió la proporción de alumnos.",
+    "otros": [
+      {
+        "metodo": "Comparación de dos promedios",
+        "dice": "Dice si la baja supera al azar, no de dónde viene."
+      },
+      {
+        "metodo": "Regresión de una nota sobre el año",
+        "dice": "Repite la baja de 3 puntos sin separarla."
+      }
+    ]
+  },
+  {
+    "id": "distrito-de-300",
+    "caps": [
+      38
+    ],
+    "caso": "El mapa muestra que la tasa más alta de una enfermedad rara está en [un distrito de 300 habitantes con un solo caso].",
+    "metodo": "Tasa suavizada",
+    "ficha": "distritos-chicos",
+    "porque": "Con tan poca gente, un caso más o menos cambia todo. La tasa se acerca al promedio según cuánta información tiene el distrito.",
+    "otros": [
+      {
+        "metodo": "Dejar la tasa como está",
+        "dice": "Los distritos más chicos saldrían siempre primeros y últimos."
+      },
+      {
+        "metodo": "Quitar los distritos chicos",
+        "dice": "Se perdería la información de miles de personas."
+      }
+    ]
+  },
+  {
+    "id": "dos-asuntos",
+    "caps": [
+      39
+    ],
+    "caso": "Se probaron dos asuntos de correo con 200 personas cada uno. El cliente pregunta: \"¿[qué probabilidad hay] de que el segundo sea mejor, y cuánto pierdo si me equivoco?\"",
+    "metodo": "Comparación bayesiana de dos proporciones",
+    "ficha": "comparar-bayes",
+    "porque": "Da directamente la probabilidad de que uno supere al otro y la pérdida promedio al elegirlo.",
+    "otros": [
+      {
+        "metodo": "Valor p de la diferencia",
+        "dice": "Dice qué tan raro sería el resultado si fueran iguales. No es la probabilidad de que uno sea mejor."
+      },
+      {
+        "metodo": "Intervalo de cada proporción por separado",
+        "dice": "Que se crucen no responde cuál elegir."
+      }
+    ]
+  },
+  {
+    "id": "encuesta-chica-con-historia",
+    "caps": [
+      39
+    ],
+    "caso": "Una encuesta de 80 hogares mide el gasto en transporte. [El año pasado se midió con 900 hogares] y nada hace pensar que cambió mucho.",
+    "metodo": "Estimación bayesiana de un promedio",
+    "ficha": "media-bayes",
+    "porque": "Junta las dos fuentes según su precisión. El año pasado entra como información previa, con más duda si pudo haber cambios.",
+    "otros": [
+      {
+        "metodo": "Usar solo los 80 hogares",
+        "dice": "Se desperdicia lo que ya se sabía y el margen queda muy ancho."
+      },
+      {
+        "metodo": "Juntar los 980 hogares en una sola base",
+        "dice": "Supone que nada cambió en un año."
+      }
+    ]
+  },
+  {
+    "id": "refrigerios",
+    "caps": [
+      39
+    ],
+    "caso": "El 37.5 % de 200 familias dijo que asistiría. [Se invitará a 100 familias] y hay que comprar refrigerios.",
+    "metodo": "Predicción con una distribución",
+    "ficha": "predecir-bayes",
+    "porque": "Suma dos dudas: cuál es la proporción real y qué hará cada una de esas 100 familias.",
+    "otros": [
+      {
+        "metodo": "Intervalo de la proporción",
+        "dice": "Dice dónde está la proporción de todas las familias. Un grupo de 100 varía más."
+      },
+      {
+        "metodo": "Comprar 38 refrigerios",
+        "dice": "Es el valor central: cerca de la mitad de las veces faltarían."
+      }
+    ]
+  },
+  {
+    "id": "sueldo-diez-anios",
+    "caps": [
+      41
+    ],
+    "caso": "Un informe compara el ingreso promedio [en soles de 2015 y en soles de 2025] y concluye que las familias están 40 % mejor.",
+    "metodo": "Montos en soles de un mismo año",
+    "ficha": "deflactar",
+    "porque": "Parte de ese aumento es solo alza de precios. Los dos montos se pasan a soles de una fecha y recién se comparan.",
+    "otros": [
+      {
+        "metodo": "Prueba de diferencia de promedios",
+        "dice": "Diría que la diferencia no es azar. No quita la inflación."
+      },
+      {
+        "metodo": "Logaritmo del ingreso",
+        "dice": "Cambia la escala, no los precios de cada año."
+      }
+    ]
+  },
+  {
+    "id": "ventas-de-enero",
+    "caps": [
+      41
+    ],
+    "caso": "Las ventas de enero son 25 % menores que las de diciembre. El negocio [siempre vende más en diciembre] y tiene cinco años de datos.",
+    "metodo": "Separación de la estación del año",
+    "ficha": "descomposicion-serie",
+    "porque": "Primero se calcula cuánto baja enero normalmente. Lo que quede después de quitar esa parte es lo que hay que explicar.",
+    "otros": [
+      {
+        "metodo": "Comparación de enero con diciembre",
+        "dice": "Mide la Navidad."
+      },
+      {
+        "metodo": "Serie interrumpida",
+        "dice": "Sirve cuando hubo un cambio en una fecha conocida, y aquí no hay ninguno."
+      }
+    ]
+  },
+  {
+    "id": "modelo-de-demanda",
+    "caps": [
+      41
+    ],
+    "caso": "Una empresa ofrece un modelo de demanda que [falla 9 % en promedio]. Repetir el dato del año pasado falla 8 %.",
+    "metodo": "Error comparado con la referencia",
+    "ficha": "error-pronostico",
+    "porque": "Un error se juzga frente al del método gratis, en los mismos meses. Aquí el modelo pierde.",
+    "otros": [
+      {
+        "metodo": "Que el error sea menor que 10 %",
+        "dice": "No hay un número bueno para todas las series. Unas son fáciles y otras no."
+      },
+      {
+        "metodo": "El ajuste a los datos usados",
+        "dice": "Un modelo puede calzar con el pasado y fallar en el futuro."
+      }
+    ]
+  },
+  {
     "id": "ganancia-mensual",
     "caps": [
       45

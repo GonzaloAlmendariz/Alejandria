@@ -210,6 +210,7 @@ Como $c$ es menor que 1, el error nunca es mayor que $v$. La ganancia es grande 
 - **Sin poner las variables en la misma escala,** el resultado depende de las unidades. `glmnet` lo hace solo.
 - **Con pocas variables y muchos casos** da casi lo mismo que la regresión usual.
 - **En una encuesta por conglomerados,** la validación cruzada separa conglomerados enteros, no personas.
+- **Si quieres un intervalo de cada coeficiente,** conviene achicarlos con una previa: [[regresion-bayes|regresión con previas]].
 
 ## En R
 ```r

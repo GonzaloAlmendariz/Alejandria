@@ -214,6 +214,7 @@ Nunca pudo pasar que dos hogares de la misma manzana quedaran en grupos distinto
 - **Si barajas otra cosa que lo que se sorteó.** Con un sorteo por manzanas se barajan manzanas.
 - **Un p chico puede venir de otro supuesto que no se cumple:** datos mal cargados, gente que se fue o una muestra mal sacada. La prueba depende de todos los supuestos a la vez.
 - **Si elegiste qué comparar después de mirar:** ve [[muchas|comparaciones múltiples]].
+- **Para apoyar que no hay diferencia.** El valor p solo mide lo raro del resultado si no la hubiera. El [[factor-bayes|factor de Bayes]] compara las dos hipótesis.
 
 ## En R
 ```r

@@ -234,6 +234,7 @@ $b_{\text{corta}}=\hat\beta+\hat\gamma_1\hat\delta_1+\hat\gamma_2\hat\delta_2$. 
 - **Larga no quiere decir causal.** Solo descuenta $z$. Puede faltar otra.
 - **Si $z$ se parece mucho a $x$,** agregarla quita el sesgo y vuelve impreciso el coeficiente: [[colinealidad]].
 - **No todo lo que se puede agregar conviene.** Mira [[malos|los malos controles]].
+- **Para explicar la brecha entre dos grupos** con varias variables a la vez, se usa [[oaxaca|la descomposición de Oaxaca y Blinder]].
 
 ## En R
 ```r

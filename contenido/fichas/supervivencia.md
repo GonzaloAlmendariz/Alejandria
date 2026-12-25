@@ -209,6 +209,7 @@ Al multiplicar por $\hat S^2$ queda $\hat S(1-\hat S)/n$.
 - **Si el inicio es distinto para cada persona** y no se registró, el tiempo no se puede medir.
 - **Si las personas entran tarde,** quienes tuvieron el hecho antes no aparecen. Se corrige contando a cada una desde que entró.
 - **Para comparar grupos con controles,** la curva no alcanza: [[cox|modelo de Cox]].
+- **Si solo hay tasas por edad de un año,** y no un seguimiento de personas, se arma una [[tabla-vida|tabla de vida]].
 
 ## En R
 ```r
