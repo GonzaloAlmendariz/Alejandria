@@ -89,6 +89,7 @@ La primera.
 - **Un dibujo de cajas y flechas no es una teoría.** Falta decir por qué un paso llevaría al siguiente y qué lo puede impedir.
 - **La multiplicación supone una sola cadena.** Si alguien puede mejorar por otro camino, por ejemplo con ayuda de otro programa, el resultado total es mayor que el producto.
 - **La teoría no se escribe una vez.** Si el programa se adapta en el camino, se actualiza y se guarda la versión anterior, con su fecha.
+- **Antes de la teoría va el problema.** Las causas que se decide atender salen del [[arbol-problemas|árbol de problemas]].
 
 ## En R
 ```r

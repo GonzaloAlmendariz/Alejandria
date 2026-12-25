@@ -196,6 +196,7 @@ Cada cupo mal dado deja a un pobre sin cupo. Hay tantos errores de un lado como 
 - **El dinero disponible puede cambiar.** Un programa que llega a todos suele tener más apoyo, y el presupuesto puede no ser el mismo.
 - **No cuenta lo que elegir provoca:** vergüenza de pedir, conflictos entre vecinos o gente que oculta ingresos.
 - **Llegar a los pobres no es sacarlos de la pobreza.** Eso depende del monto y del [[presentar-efecto|efecto]].
+- **El dinero no mejora todo.** Lo que suele cambiar y lo que no está en [[funciona-transferencias|transferencias de dinero]].
 
 ## En R
 ```r

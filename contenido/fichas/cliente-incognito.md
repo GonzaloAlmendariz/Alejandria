@@ -81,6 +81,7 @@ La primera. Además, si la gente siente que es una trampa, empieza a buscar al v
 - **Lo que pide la ficha puede cambiar todo.** Con unas mismas visitas por síntomas de tuberculosis, la atención correcta fue 17 % con una definición amplia y 0.9 % con una estricta. Se define antes de salir.
 - **Pocos visitantes hacen muchas visitas.** Si uno es más severo, eso pesa en decenas de notas. Se reparten y se comparan entre sí, como en [[kappa|acuerdo entre codificadores]].
 - **Solo cubre situaciones que se pueden actuar.** Un reclamo largo o un trámite con documentos propios no se puede simular.
+- **No mide cuánto se demora un trámite completo.** Para eso se sigue a usuarios reales: ve [[camino-usuario|recorrido de un usuario]].
 
 ## En R
 ```r

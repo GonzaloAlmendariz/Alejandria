@@ -75,6 +75,7 @@ $400\cdot0.3=120$ y $120\cdot0.8=96$. Es la cuenta de la [[teoria-cambio|teoría
 - **Una matriz ordenada no prueba que la idea sea buena.** Se puede llenar completa con pasos que no llevan a ningún lado.
 - **Con proyectos que cambian mientras se ejecutan,** una matriz fija obliga a medir lo que ya no se hace. Conviene acordar desde el inicio cuándo se revisa.
 - **Una fila con cinco propósitos** indica cinco proyectos, o uno que todavía no se decide.
+- **Si el problema está mal escrito,** toda la matriz sale torcida. Se arma antes el [[arbol-problemas|árbol de problemas]].
 
 ## Para el informe
 :::anota

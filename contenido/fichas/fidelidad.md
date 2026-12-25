@@ -93,6 +93,7 @@ La primera. Para poder distinguirlos hay que escribir antes qué partes son indi
 - **Cada parte se mide sobre la anterior.** Si el 60 % es de las 1000 familias y no de las 800, multiplicar cuenta dos veces lo mismo.
 - **Comparar a quienes completaron con quienes no** no mide el efecto. Completan los más motivados: ve [[sesgo-seleccion|sesgo de selección]].
 - **Un registro no prueba calidad.** La lista de asistencia no dice si se siguió la guía. Hace falta observar algunas sesiones, elegidas al azar.
+- **Dónde se pierde la gente** se busca siguiendo a algunas personas de punta a punta: ve [[camino-usuario|recorrido de un usuario]].
 
 ## Para el informe
 :::anota
