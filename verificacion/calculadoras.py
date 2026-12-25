@@ -892,6 +892,31 @@ def _(c, e):
     return [o[k - 1], k, n, 100 * k / (n + 1)]
 
 
+@caso("amigos-amigos", d="4 1 1 1 1")
+@caso("amigos-amigos", d="1 2 2 5")
+def _(d):
+    # Se escriben las listas: cada persona aparece tantas veces como contactos tiene.
+    listas = [v for v in d for _ in range(int(v))]
+    a, m = sum(listas) / len(listas), len(listas) / len(d)
+    return [a, m, a / m]
+
+
+@caso("parecido-red", p=80, c=30)
+@caso("parecido-red", p=35, c=20)
+def _(p, c):
+    # Los cuatro órdenes posibles de dos personas sorteadas.
+    m = sum(a * b for i, a in enumerate((p, 100 - p)) for j, b in enumerate((p, 100 - p)) if i != j) / 100
+    return [(c - (100 - c)) / 100, m, (m - (100 - m)) / 100, c / m]
+
+
+@caso("red-incompleta", r=70, d=7)
+@caso("red-incompleta", r=55, d=3.2)
+def _(r, d):
+    # Las cuatro combinaciones de dos personas que responden o no.
+    q = {(a, b): (r if a else 100 - r) * (r if b else 100 - r) / 100 for a in (0, 1) for b in (0, 1)}
+    return [d / (r / 100), q[1, 1], q[1, 1] + q[1, 0] + q[0, 1]]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

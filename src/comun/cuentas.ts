@@ -589,6 +589,21 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (k > n) return `Faltan casos: con esa confianza hacen falta ${num(falta)} o más.`;
     return { valor: `±${num(e.map(Math.abs).sort((a, b) => a - b)[k - 1])}`, dice: `Es el error número ${num(k)} de ${num(n)}, de menor a mayor. Cubre al caso siguiente el ${num((100 * k) / (n + 1))} % de las veces.` };
   } },
+  "amigos-amigos": { campos: [["d", "Contactos de cada persona", "4 1 1 1 1"]], listas: ["d"], hace: (_, { d }) => {
+    const t = d.reduce((a, v) => a + v, 0);
+    if (d.length < 2 || d.some((v) => v < 0) || !(t > 0)) return "Hacen falta dos personas o más, y algún contacto.";
+    const m = t / d.length, a = d.reduce((x, v) => x + v * v, 0) / t;
+    return { valor: num(a), dice: `La persona promedio tiene ${num(m)}. Entre todos los nombres de las listas, el promedio es ${num(a)}${a > m ? `, ${num(a / m)} veces esa cifra` : ": todos tienen los mismos"}.` };
+  } },
+  "parecido-red": { campos: [["p", "Parte del primer grupo, en %", "80"], ["c", "Vínculos entre los dos grupos, en %", "30"]], hace: ({ p, c }) => {
+    if (!(p > 0 && p < 100 && c >= 0 && c <= 100)) return "El grupo va entre 0 y 100 %, sin llegar a los extremos.";
+    const e = (2 * p * (100 - p)) / 100;
+    return { valor: num((2 * c) / 100 - 1), dice: `Es el índice EI. Al azar habría ${num(e)} % de vínculos mixtos y un índice de ${num((2 * e) / 100 - 1)}. Se observa ${num(c / e)} de lo esperado.` };
+  } },
+  "red-incompleta": { campos: [["r", "Personas que respondieron, en %", "70"], ["d", "Contactos por persona que se ven", "7"]], hace: ({ r, d }) => {
+    if (!(r > 0 && r <= 100 && d >= 0)) return "La respuesta va de 0 a 100 %, y hace falta alguna.";
+    return { valor: num((100 * d) / r), dice: `Son los contactos reales por persona, si falta gente al azar. Entre quienes respondieron se ve el ${num((r * r) / 100)} % de los vínculos. Con que lo diga uno, el ${num(100 - (100 - r) ** 2 / 100)} %.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
