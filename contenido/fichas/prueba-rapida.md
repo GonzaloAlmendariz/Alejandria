@@ -85,6 +85,7 @@ La primera. Se fija la cantidad de gente antes y se mira una vez, o se usa un m�
 :::
 
 ## Cuándo no vale
+- **Revisar cada día y parar al ver un ganador** aumenta las falsas alarmas. Si hace falta parar antes, [[mirar-antes|se planean las revisiones]].
 - **No reemplaza la evaluación de impacto.** Dice cuál versión entrega mejor, no si el programa cambia la vida de alguien.
 - **Los resultados rápidos pueden engañar.** Un mensaje alarmante puede llevar más gente hoy y menos la próxima vez.
 - **Si las personas se hablan entre sí,** las que recibieron A se enteran de B: ve [[derrames|derrames]].

@@ -80,6 +80,7 @@ La primera. Si los errores fueran independientes, el de la diferencia sería $\s
 ## Cuándo no vale
 - **Cada versión agregada le quita gente a las demás.** Con presupuesto fijo, dos versiones bien medidas informan más que cinco mal medidas.
 - **La regla de la raíz supone** que todas las versiones importan igual, cuestan igual y varían igual. Si una versión cuesta mucho más, lleva menos gente.
+- **Si alguien puede recibir las dos cosas a la vez,** conviene un [[diseno-factorial|diseño factorial]]. Si hay muchas versiones y la respuesta llega en días, una [[asignacion-adaptativa|asignación por rondas]].
 - **Si los grupos se hablan,** el que recibe menos puede desanimarse o copiar al otro: ve [[derrames|derrames]].
 
 ## En R

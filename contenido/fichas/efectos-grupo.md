@@ -80,6 +80,7 @@ La primera. Para saber cuántas sesiones convienen se sortea el número de sesio
 :::
 
 ## Cuándo no vale
+- **Con muchas características posibles,** un modelo puede proponer los grupos. Hay que [[a-quien-sirve|comprobarlos con otra gente]].
 - **Que no se vea una diferencia no prueba que el efecto sea igual.** Detectar una diferencia del tamaño de la mitad del efecto necesita [[emd|16 veces más muestra]].
 - **Los dos efectos tienen que venir de personas distintas.** Si los grupos comparten manzanas, la fórmula necesita la covarianza.
 - **Una diferencia entre grupos no dice por qué.** Si en la sierra sirve menos, puede ser por el clima, por el ejecutor o porque llegó tarde.
