@@ -581,6 +581,15 @@ contenido-neto|107|B|Peso neto de un producto|t-no-z,fpc|plan-aceptacion
 muestra-deteccion|107|B|Muestra para detectar una plaga|log,independencia|ningun-caso
 exactitud-inventario|107|B|Exactitud de un inventario|cuanta-gente|verificar-registros
 valor-inventario|107|B|Valor de un inventario|estimador-regresion,estratos|unidad-monetaria
+arboles-angulo|108|C|Conteo de árboles por ángulo|horvitz,altura-prob|superficie-puntos
+forma-parcela|108|B|Tamaño y forma de las parcelas|error-estandar,conglomerados|estratos,corte-cosecha
+carbono-bosque|108|B|Carbono de un bosque|error-total|arboles-angulo
+especies-comparables|108|B|Número de especies a igual esfuerzo|contar-muestras,independencia|temas-no-vistos
+diversidad-efectiva|108|B|Diversidad de especies|sumatorias,log|concentracion-mercado,especies-comparables
+captura-esfuerzo|108|B|Captura por esfuerzo|razon|captura
+remocion|108|B|Conteo por remoción|captura|verificar-registros
+camaras-trampa|108|B|Cámaras trampa|captura-esfuerzo|deteccion-visitas,conteo-recorrido
+importancia-especie|108|B|Índice de valor de importancia|forma-parcela,arboles-angulo|indice-compuesto
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
