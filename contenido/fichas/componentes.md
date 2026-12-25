@@ -217,6 +217,7 @@ El primer componente puede estar midiendo urbanización. Un hogar rural con tier
 - **Si se busca un concepto que causa las respuestas,** como la confianza, va el [[factorial|análisis factorial]].
 - **No compara años ni países** si calculas pesos nuevos en cada uno.
 - **En una encuesta con pesos,** las correlaciones se calculan con ellos.
+- **Si solo hay distancias entre casos,** sin variables, está [[mapa-distancias]].
 
 ## En R
 ```r

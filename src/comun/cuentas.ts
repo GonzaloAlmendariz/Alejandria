@@ -665,10 +665,26 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (!(Number.isInteger(g) && Number.isInteger(k) && g >= 2 && g <= 1000 && k >= 1 && k <= m)) return "Los grupos son dos o más, y el puesto no pasa del número de parejas.";
     return { valor: num(0.05 / (m - k + 1)), dice: `Es el corte de Holm para ese puesto, con 5 % para el conjunto. Hay ${num(m)} parejas. Bonferroni usaría ${num(0.05 / m)} en todas.` };
   } },
+  "arbol-grupos": { campos: [["a", "Casos del primer grupo", "3"], ["x", "Su promedio", "2.33"], ["b", "Casos del segundo grupo", "1"], ["y", "Su promedio", "9"]], hace: ({ a, x, b, y }) => {
+    if (!(a > 0 && b > 0)) return "Los dos grupos necesitan al menos un caso.";
+    const m = (a * x + b * y) / (a + b);
+    return { valor: num(((a * b) / (a + b)) * (x - y) ** 2), dice: `Es lo que sube la variación dentro al unirlos, con el método de Ward. El grupo unido tendría un promedio de ${num(m)}. El primero se mueve ${num(Math.abs(x - m))} y el segundo, ${num(Math.abs(y - m))}.` };
+  } },
+  "mahalanobis": { campos: [["x", "Primera variable, estandarizada", "1.5"], ["y", "Segunda variable, estandarizada", "-1.5"], ["r", "Correlación", "0.8"]], hace: ({ x, y, r }) => {
+    if (!(r > -1 && r < 1)) return "La correlación va entre -1 y 1, sin llegar a ninguno.";
+    const d = (x * x - 2 * r * x * y + y * y) / (1 - r * r);
+    return { valor: num(d), dice: `Es la distancia de Mahalanobis al cuadrado. Sin mirar la correlación sería ${num(x * x + y * y)}. Si las variables son normales, pasa de ese valor el ${num(100 * Math.exp(-d / 2))} % de la gente.` };
+  } },
+  "discriminante": { campos: [["a", "Diferencia en la primera variable", "1"], ["b", "Diferencia en la segunda", "0"], ["r", "Correlación entre las dos", "0.6"]], hace: ({ a, b, r }) => {
+    if (!(r > -1 && r < 1)) return "La correlación va entre -1 y 1, sin llegar a ninguno.";
+    if (a === 0 && b === 0) return "Si los promedios son iguales en las dos variables, ningún puntaje separa a los grupos.";
+    const u = (a - r * b) / (1 - r * r), v = (b - r * a) / (1 - r * r), d = Math.sqrt(u * a + v * b);
+    return { valor: num(d), dice: `Es la separación del mejor puntaje, en desviaciones. Sus pesos son ${num(u)} y ${num(v)}. Con grupos del mismo tamaño se equivoca en ${num(100 * Phi(-d / 2))} % de los casos.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico|coordenadas|interpolar|varianza-desigual|error-en-x|correlacion-parcial|heckman)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico|coordenadas|interpolar|varianza-desigual|error-en-x|correlacion-parcial|heckman|arbol-grupos|mahalanobis|discriminante)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),

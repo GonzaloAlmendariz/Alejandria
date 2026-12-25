@@ -1036,6 +1036,33 @@ def _(g, k):
     return [.05 / (m - k + 1), m, .05 / m]
 
 
+@caso("arbol-grupos", a=3, x=2.5, b=1, y=9)
+@caso("arbol-grupos", a=6, x=10, b=3, y=16)
+def _(a, x, b, y):
+    # Variación de todos los casos contra el promedio nuevo.
+    d = [x] * int(a) + [y] * int(b)
+    m = sum(d) / len(d)
+    return [sum((v - m) ** 2 for v in d), m, abs(x - m), abs(y - m)]
+
+
+@caso("mahalanobis", x=1.5, y=-1.5, r=0.8)
+@caso("mahalanobis", x=2, y=1, r=-0.3)
+def _(x, y, r):
+    # Suma y resta, que no van juntas.
+    d = (x + y) ** 2 / (2 + 2 * r) + (x - y) ** 2 / (2 - 2 * r)
+    return [d, x * x + y * y, 100 * math.exp(-d / 2)]
+
+
+@caso("discriminante", a=1, b=0, r=0.6)
+@caso("discriminante", a=0.5, b=0.9, r=-0.2)
+def _(a, b, r):
+    # Primero una variable; después, lo que agrega la otra sin lo que comparten.
+    k = math.sqrt(1 - r * r)
+    e = (b - r * a) / k
+    d = math.hypot(a, e)
+    return [d, a - r * e / k, e / k, 50 * math.erfc(d / 2 / math.sqrt(2))]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

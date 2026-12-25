@@ -101,6 +101,7 @@ Antes de escribir una conclusión se vuelve a la tabla de porcentajes. El mapa s
 - **Con una tabla chica,** de tres por tres, los porcentajes dicen lo mismo sin explicar un mapa.
 - **No prueba nada.** No tiene errores estándar a la vista. Antes va la [[ji|prueba]], con el diseño de la encuesta.
 - **Si las filas están en orden,** como la edad, los puntos suelen formar un arco. Es un efecto del método.
+- **Con más de dos preguntas** están las [[correspondencias-multiples]].
 
 ## En R
 ```r
