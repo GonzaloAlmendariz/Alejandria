@@ -80,6 +80,7 @@ La primera. Se fija de antemano cuántas veces y a qué horas se vuelve.
 - **Un margen de 10 puntos no distingue 85 de 90 %.** Si la pregunta es si se llegó a una meta, se calcula la muestra para eso.
 - **El promedio esconde zonas.** Un 90 % puede tener un barrio con 40 %. Con pocos niños por zona no se publica cada una. Ve [[lotes|clasificación por lotes]].
 - **Las zonas que no se visitaron** por lejanas o peligrosas suelen ser las menos vacunadas. Se dice cuáles son.
+- **Estar vacunado no es estar protegido.** Cuánto protege la vacuna se mide aparte: [[efectividad-vacuna]].
 
 ## En R
 ```r

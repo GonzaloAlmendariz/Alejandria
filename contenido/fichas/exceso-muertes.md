@@ -178,6 +178,7 @@ La primera. Se informan las dos cifras, con lo que mide cada una.
 - **La base incluye un año raro.** Una epidemia anterior infla lo esperado.
 - **El lugar es chico.** Con 20 muertes al año, un exceso de 5 es normal: [[distritos-chicos|tasas en distritos chicos]].
 - **La población cambió mucho.** Se compara con tasas por edad: [[ajuste-edad|ajuste por edad]].
+- **Dividir las muertes entre los casos** es otra cuenta, con sus propios errores: [[letalidad]].
 
 ## En R
 ```r
