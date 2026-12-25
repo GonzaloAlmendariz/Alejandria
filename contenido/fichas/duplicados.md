@@ -89,6 +89,7 @@ Las dos entrevistas juntas sirven además para otra cosa: ver qué preguntas se 
 - **En un hogar** es normal que se repitan apellido, dirección y teléfono. No son duplicados.
 - **Si los nombres están escritos de varias formas,** buscar iguales no alcanza: [[enlazar-registros|enlace de registros sin clave]].
 - **En una encuesta por internet con premio,** una persona puede contestar muchas veces con datos distintos. Ahí se mira el tiempo, el equipo y la conexión.
+- **Para montos inventados** ayuda mirar cómo empiezan los números: [[benford]].
 
 ## En R
 ```r

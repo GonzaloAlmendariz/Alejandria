@@ -681,10 +681,30 @@ export const CUENTAS: Record<string, Cuenta> = {
     const u = (a - r * b) / (1 - r * r), v = (b - r * a) / (1 - r * r), d = Math.sqrt(u * a + v * b);
     return { valor: num(d), dice: `Es la separación del mejor puntaje, en desviaciones. Sus pesos son ${num(u)} y ${num(v)}. Con grupos del mismo tamaño se equivoca en ${num(100 * Phi(-d / 2))} % de los casos.` };
   } },
+  "chebyshev": { campos: [["m", "Promedio", "40"], ["s", "Desviación", "8"], ["d", "Distancia al promedio", "16"]], hace: ({ m, s, d }) => {
+    if (!(s > 0 && d > 0)) return "La desviación y la distancia son mayores que cero.";
+    const k = d / s;
+    return { valor: `${num(100 * Math.max(0, 1 - 1 / (k * k)))} %`, dice: `Es lo que hay, por lo menos, entre ${num(m - d)} y ${num(m + d)}, con cualquier forma. Son ${num(k)} desviaciones. Si fuera una campana, habría ${num(100 * (2 * Phi(k) - 1))} %.` };
+  } },
+  "intentos": { campos: [["p", "Aceptan, en porcentaje", "20"], ["n", "Intentos", "14"]], hace: ({ p, n }) => {
+    if (!(p > 0 && p < 100 && n >= 1 && Number.isInteger(n))) return "El porcentaje va entre 0 y 100, y los intentos son un número entero.";
+    const q = 1 - p / 100;
+    return { valor: `${num(100 * (1 - q ** n))} %`, dice: `Es la probabilidad de conseguir al menos uno en esos intentos. En promedio hacen falta ${num(100 / p)}. Para llegar a 95 % se necesitan ${num(Math.ceil(Math.log(0.05) / Math.log(q) - 1e-9))}.` };
+  } },
+  "suma-azar": { campos: [["n", "Casos, en promedio", "20"], ["v", "Varianza de los casos", "20"], ["m", "Monto promedio", "50"], ["s", "Desviación del monto", "30"]], hace: ({ n, v, m, s }) => {
+    if (!(n > 0 && v >= 0 && s >= 0 && v + s > 0)) return "Los casos son más que cero, y las variaciones no pueden ser negativas ni las dos cero.";
+    const a = n * s * s, b = v * m * m;
+    return { valor: num(Math.sqrt(a + b)), dice: `Es la desviación del total, que en promedio vale ${num(n * m)}. Viene de la cantidad de casos el ${num((100 * b) / (a + b))} % de la varianza. Con la cantidad fija sería ${num(Math.sqrt(a))}.` };
+  } },
+  "normal-dos": { campos: [["z", "Puesto de la primera, en desviaciones", "2"], ["r", "Correlación", "0.6"], ["m", "Promedio de la segunda", "60"], ["s", "Desviación de la segunda", "8"]], hace: ({ z, r, m, s }) => {
+    if (!(r > -1 && r < 1 && s > 0)) return "La correlación va entre -1 y 1, y la desviación es mayor que cero.";
+    const c = m + r * s * z, d = s * Math.sqrt(1 - r * r);
+    return { valor: num(c), dice: `Es lo que se espera en la segunda. Alrededor queda una desviación de ${num(d)}. El 95 % estará entre ${num(c - 1.96 * d)} y ${num(c + 1.96 * d)}.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico|coordenadas|interpolar|varianza-desigual|error-en-x|correlacion-parcial|heckman|arbol-grupos|mahalanobis|discriminante)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico|coordenadas|interpolar|varianza-desigual|error-en-x|correlacion-parcial|heckman|arbol-grupos|mahalanobis|discriminante|chebyshev|normal-dos)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),

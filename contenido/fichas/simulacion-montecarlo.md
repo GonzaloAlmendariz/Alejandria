@@ -207,6 +207,7 @@ $P(1-P)=(\tfrac12+d)(\tfrac12-d)=\tfrac14-d^2$, que nunca pasa de $\tfrac14$ por
 - **Si se olvida que los supuestos van juntos,** los extremos salen demasiado cerca.
 - **No incluye lo que nadie pensó:** una elección adelantada, un paro o un cambio de contrato.
 - **Para una suma sencilla** no hace falta. Se suman los promedios y las varianzas.
+- **Cómo se obtiene cada número al azar** está en [[desde-uniforme]].
 
 ## En R
 ```r
