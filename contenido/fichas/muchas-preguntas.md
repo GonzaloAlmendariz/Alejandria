@@ -19,7 +19,7 @@ Copiar y pegar un bloque sesenta veces, cambiando el nombre de la pregunta, tien
 ```r
 resumen <- function(base, v) {
   stopifnot(is.data.frame(base), v %in% names(base))
-  x <- base[[v]]
+  x <- getElement(base, v)
   data.frame(pregunta = v, n = sum(!is.na(x)), p = 100 * mean(x, na.rm = TRUE))
 }
 ```
@@ -99,7 +99,7 @@ Se agrega además un freno: `stopifnot(all(x %in% c(0, 1, NA)))`. Así, una edad
 ```r
 resumen <- function(base, v) {
   stopifnot(is.data.frame(base), v %in% names(base))
-  x <- base[[v]]
+  x <- getElement(base, v)
   data.frame(pregunta = v, n = sum(!is.na(x)), p = round(100 * mean(x, na.rm = TRUE), 1))
 }
 base <- data.frame(agua = c(1, 1, 0, 1), luz = 1, internet = c(0, 1, NA, 0))
