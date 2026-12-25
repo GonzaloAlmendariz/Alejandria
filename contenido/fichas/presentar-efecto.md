@@ -36,7 +36,7 @@ $$\frac1{\n{1}{0.45}-\n{2}{0.36}}=\n{3}{11.1}$$
 - $p_1,\;p_0$ | **La proporción que logra el resultado** con programa y sin él. |
 
 ### Resultados sin una unidad conocida
-Los puntajes de una prueba o de una escala no significan nada para quien no la conoce. Se usa la desviación estándar, y después se traduce:
+Los puntajes de una prueba o de una escala no significan nada para quien no la conoce. Se usa el [[tamano-efecto|tamaño del efecto en desviaciones estándar]], y después se traduce:
 
 - **En posiciones.** Un efecto de 0.15 desviaciones lleva a un alumno del medio del puesto 50 al 56 de cada 100. Con 0.5 llegaría al 69.
 - **Con lo que se avanza sin programa.** Si en un año normal los alumnos avanzan 0.40, un efecto de 0.10 es la cuarta parte de un año. Úsalo con cuidado: ve los límites.
