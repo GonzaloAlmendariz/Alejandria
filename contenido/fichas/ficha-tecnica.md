@@ -91,6 +91,7 @@ La primera. Puede ser útil igual, con otros argumentos: [[mal-elegidos|muchos, 
 - **Una ficha completa no asegura preguntas neutrales.** Pide también el cuestionario.
 - **El margen general no sirve para un subgrupo.** Con 200 casos de los 1000, es más del doble.
 - **Un margen no incluye** a quienes no contestaron ni a quienes no estaban en la lista.
+- **"Se completó la muestra" no dice cuántos se negaron.** Busca la [[tasas|tasa de respuesta]].
 
 :::anota
 $$\frac{98}{\sqrt{1000}}=\n{1}{3.1}\qquad\frac{98}{\sqrt{200}}=\n{2}{6.9}$$

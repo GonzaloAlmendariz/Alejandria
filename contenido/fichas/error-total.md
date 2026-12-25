@@ -219,6 +219,7 @@ No hay una respuesta única. Una buena respuesta tiene signo ("sesga hacia arrib
 - **La suma con signo es exacta, pero los tamaños casi nunca se conocen.** El mapa sirve para decidir dónde mirar.
 - **Los errores no siempre son independientes.** Quien cuesta más conseguir suele contestar con menos cuidado.
 - **No dice nada de costo ni de tiempo,** que también son parte de la calidad.
+- **Cada error tiene su control:** la lista, en [[marco|marco muestral]]; las preguntas, en [[cognitiva|entrevista cognitiva]]; el campo, en [[supervision|supervisión y revisitas]].
 
 ## En R
 ```r

@@ -253,6 +253,7 @@ Los dos errores se compensaban y corregiste uno. Es raro, y por eso conviene com
 - **La fórmula es para muestras grandes.** Con pocas respuestas el promedio también cambia por azar.
 - **Ninguna tasa de respuesta garantiza que no haya sesgo.** Una de 80 % solo limita cuánto puede ser.
 - **Un supuesto que no se puede comprobar.** "Dentro de la celda da igual quién contesta" se defiende con argumentos, no con una prueba.
+- **Primero se cuenta bien quién faltó:** [[tasas|tasa de respuesta]]. Si la persona contestó y dejó en blanco una pregunta, el ajuste es otro: [[imputar-donante|imputación por donante]].
 
 ## En R
 ```r

@@ -277,6 +277,7 @@ El error está en el porcentaje de la región. Contar las encuestas juntas le da
 - **No recupera a quien no podía salir.** Si el distrito que más gasta no está en la lista, la Ciudad da 18.2 aunque ponderes.
 - **No basta para calcular el error.** También hacen falta los estratos y los conglomerados.
 - **Los pesos muy desiguales restan precisión:** ve [[desiguales|efecto de los pesos desiguales]].
+- **El peso final de una encuesta tiene más pasos:** ve [[factor-expansion|factor de expansión paso a paso]].
 
 :::anota
 $$\pi_i=0\;\Rightarrow\;w_i=\n{1}{\frac10}$$

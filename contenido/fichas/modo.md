@@ -77,6 +77,7 @@ La primera. Lo mejor es un año con los dos modos, asignados por sorteo.
 ## Cuándo no vale
 - **Si cada encuestador trabaja una sola zona,** no se puede separar su efecto del efecto del barrio.
 - **La correlación cambia con la pregunta.** Es mayor en las abiertas y en las que piden interpretar.
+- **Dentro de un mismo modo también cambia la respuesta** según el [[orden-preguntas|orden de las preguntas]] y las [[escalas|opciones que se ofrecen]].
 
 ## En R
 ```r

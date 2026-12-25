@@ -108,6 +108,7 @@ La primera.
 - **Las pistas pueden depender unas de otras.** Tres entrevistas a personas que conversaron entre sí no valen por tres.
 - **Si las probabilidades se asignan después de ver la pista,** cualquier cosa parece confirmar lo que ya se creía.
 - **Hay que poner a prueba también las otras explicaciones,** con el mismo cuidado.
+- **Una entrevista mal hecha da pistas débiles.** Preguntar por hechos y pedir ejemplos está en [[entrevista-profunda|entrevista en profundidad]].
 
 ## En R
 ```r
