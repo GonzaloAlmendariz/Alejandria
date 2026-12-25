@@ -190,6 +190,7 @@ La primera.
 - **Para comparar dos encuestas** la cuenta es otra: [[rondas|cambio entre rondas]].
 - **Para comparar hombres con mujeres** en la misma encuesta, las dos muestras son de personas distintas. Las varianzas se suman y no hay covarianza.
 - **Si hay pesos o manzanas,** se crea la variable 1, $-1$, 0 y se calcula su promedio con el diseño declarado.
+- **Si son dos grupos distintos de personas,** la covarianza es cero y la cuenta es más simple: [[intervalos-cruzados]].
 
 ## En R
 ```r

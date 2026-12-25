@@ -27,7 +27,7 @@ Antes de elegir, completa esta frase: "quiero que se vea que...". Lo que sigue d
 | Un cambio en el tiempo | línea | intervalos de tiempo iguales |
 | Estimaciones con su error | punto con su intervalo | di qué intervalo es |
 
-**Una barra se lee por su largo.** Si no empieza en cero, el largo miente. Un punto o una línea se leen por su posición, y ahí el eje puede empezar en otro valor, con los números a la vista.
+**Una barra se lee por su largo.** Si no empieza en cero, el largo miente. En cinco experimentos con 739 personas, más de ocho de cada diez exageraron la diferencia ante un eje cortado, y avisarles no lo evitó del todo. Un punto o una línea se leen por su posición, y ahí el eje puede empezar en otro valor, con los números a la vista.
 
 **El orden es información.** Las categorías sin orden propio van de mayor a menor. Las que tienen uno (edad, acuerdo) lo conservan.
 
@@ -71,6 +71,7 @@ Se comparan sedes, así que las barras van juntas y alineadas. El primer segment
 - **A veces un cuadro es mejor.** Si el lector necesita los valores exactos, o son tres números, el gráfico estorba.
 - **Una escala logarítmica no lleva barras desde cero,** porque el cero no existe en ella. Para cantidades usa puntos. Para cocientes, las barras salen de 1.
 - **El gráfico no reemplaza el error.** Dos barras de alturas distintas parecen siempre una diferencia.
+- **Con muchas líneas, dos medidas o miles de puntos** hace falta otra solución: [[graficos-repetidos]], [[doble-eje]] y [[puntos-encimados]].
 
 ## En R
 ```r

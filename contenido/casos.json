@@ -1578,5 +1578,125 @@
         "dice": "Dice cuánto costaría sumar gente. Antes hay que saber en qué actividad sirve."
       }
     ]
+  },
+  {
+    "id": "lista-sin-dni",
+    "caps": [
+      43
+    ],
+    "caso": "Un programa quiere saber cuántos de sus beneficiarios están en el padrón. [Las dos listas solo tienen nombre, fecha de nacimiento y distrito].",
+    "metodo": "Enlace por probabilidad",
+    "ficha": "enlazar-registros",
+    "porque": "Cada dato suma o resta a favor de que sea la misma persona, y las parejas dudosas se revisan a mano.",
+    "otros": [
+      {
+        "metodo": "Unir las bases por nombre",
+        "dice": "Pierde a quien está escrito de otra forma y junta a quienes se llaman igual."
+      },
+      {
+        "metodo": "Estimar el total con captura y recaptura",
+        "dice": "Responde cuánta gente hay en total, y también necesita el cruce hecho."
+      }
+    ]
+  },
+  {
+    "id": "filas-de-mas",
+    "caps": [
+      43
+    ],
+    "caso": "Tienes 900 encuestas y les pegas los datos de su colegio. [Salen 948 filas].",
+    "metodo": "Revisar la clave en la segunda tabla",
+    "ficha": "unir-bases",
+    "porque": "Algún colegio está repetido. Sus encuestas se copiaron, una vez por cada repetición.",
+    "otros": [
+      {
+        "metodo": "Borrar las filas de más",
+        "dice": "Puede funcionar por casualidad. No se sabe con cuál de los dos datos del colegio se queda cada una."
+      },
+      {
+        "metodo": "Buscar encuestas duplicadas",
+        "dice": "Antes de unir había 900 y ninguna estaba repetida."
+      }
+    ]
+  },
+  {
+    "id": "edad-de-59",
+    "caps": [
+      43
+    ],
+    "caso": "En una encuesta a jóvenes de 18 a 29 años, [la edad promedio sale 41]. Nadie revisó los códigos.",
+    "metodo": "Convertir los códigos de no respuesta en faltantes",
+    "ficha": "codigos-especiales",
+    "porque": "Un 99 o un 999 entró como si fuera una edad. Mirar el máximo de la columna lo confirma.",
+    "otros": [
+      {
+        "metodo": "Quitar los valores atípicos con una regla",
+        "dice": "Saca los 999 y quizá también a personas reales. No arregla el sentido del código."
+      },
+      {
+        "metodo": "Usar la mediana en vez del promedio",
+        "dice": "Esconde el problema, que sigue en las tablas y en los cruces."
+      }
+    ]
+  },
+  {
+    "id": "margenes-que-se-tocan",
+    "caps": [
+      60
+    ],
+    "caso": "En un gráfico, los intervalos de hombres y mujeres [se cruzan un poco]. El cliente concluye que no hay diferencia.",
+    "metodo": "Intervalo de la diferencia",
+    "ficha": "intervalos-cruzados",
+    "porque": "El margen de la diferencia es menor que la suma de los márgenes. Puede haber diferencia aunque se crucen.",
+    "otros": [
+      {
+        "metodo": "Mirar si se cruzan",
+        "dice": "Solo sirve en un sentido: si no se cruzan, hay diferencia."
+      },
+      {
+        "metodo": "Hacer más angostos los intervalos hasta que se separen",
+        "dice": "Cambia el dibujo para que diga lo que se quiere."
+      }
+    ]
+  },
+  {
+    "id": "quince-lineas",
+    "caps": [
+      60
+    ],
+    "caso": "El informe tiene un gráfico con [quince líneas, una por región], y nadie encuentra la suya.",
+    "metodo": "Gráficos pequeños con el mismo eje",
+    "ficha": "graficos-repetidos",
+    "porque": "Cada región tiene su gráfico y se comparan porque la escala es la misma.",
+    "otros": [
+      {
+        "metodo": "Quince colores más distintos",
+        "dice": "No hay quince colores que se distingan bien."
+      },
+      {
+        "metodo": "Promediar las regiones",
+        "dice": "Pierde justo lo que se quería mostrar."
+      }
+    ]
+  },
+  {
+    "id": "gasto-y-notas",
+    "caps": [
+      60
+    ],
+    "caso": "Quieren un gráfico que muestre [el gasto en soles y el puntaje de los alumnos] en los mismos diez años.",
+    "metodo": "Dos paneles con los años alineados",
+    "ficha": "doble-eje",
+    "porque": "Cada serie se lee en su propio eje y nadie decide dónde se cruzan.",
+    "otros": [
+      {
+        "metodo": "Un gráfico con dos ejes",
+        "dice": "Moviendo uno de los ejes se hace que coincidan o que se separen."
+      },
+      {
+        "metodo": "Una nube de puntos",
+        "dice": "Serviría si la pregunta es si van juntos. Pierde el orden de los años."
+      }
+    ]
   }
 ]

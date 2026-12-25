@@ -221,6 +221,7 @@ No con el promedio. Donde casi todos marcan 5, no hay adónde subir. Es un efect
 - **Donde no hay acuerdo.** Unos piden no promediar nunca una escala ordenada, porque puede inventar o invertir diferencias. Otros responden que el modelo ordinal también supone cosas que no se ven. Las dos posturas aceptan mostrar siempre la distribución.
 - **Los momios proporcionales pueden fallar.** Un programa puede mover a los que estaban en 1 y no tocar a los de 4. Compara los cortes uno por uno.
 - **Entre idiomas o culturas,** el supuesto 1 es el más frágil.
+- **Para un informe,** casi siempre basta con dibujar las respuestas: [[acuerdo-grafico|gráfico de una escala de acuerdo]].
 
 ## En R
 ```r
