@@ -564,6 +564,14 @@ prueba-arbol|105|B|Prueba de un menú|tarjetas-grupos|exito-tarea
 embudo-pasos|105|B|Embudo de un trámite en línea|condicional|cuello-botella,camino-usuario
 encuesta-emergente|105|B|Encuesta dentro de una página|puntos,promedio-grupo|embudo-pasos
 satisfaccion-caja|105|B|Porcentaje de satisfechos|likert|nps
+respuesta-por-otro|106|C|Respuesta de otra persona|error-total,promedio-grupo|persona-hogar,informantes-clave
+encuesta-mayores|106|B|Encuestas a personas mayores|orden-preguntas,sorteo|respuesta-por-otro
+varias-lenguas|106|B|Encuestas en varias lenguas|traduccion,independencia|autoidentificacion
+encuesta-accesible|106|B|Encuestas accesibles|discapacidad,marco|respuesta-por-otro
+encuesta-migrantes|106|B|Encuestas a migrantes|busqueda-grupo|puntos,emigracion-hogar
+encuesta-carceles|106|B|Encuestas en cárceles|tasas,limites-respuesta|politica-carcel
+encuesta-directivos|106|B|Encuestas a directivos|fpc,tasas|encuesta-empresas,informantes-clave
+encuesta-profesionales|106|B|Encuestas a médicos y otros profesionales|no-responde,peso|incentivos
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -996,3 +1004,15 @@ cobertura-lugares|302|B|Lugares para un servicio|cobertura|brecha-oferta
 comparador-publico|302|B|Obra pública o concesión|valor-presente,valor-esperado|casos-parecidos
 cobertura-costos|302|B|Dinero para operar y mantener|costo-anual|brecha-oferta
 largo-plazo|302|B|Tasa para plazos largos|valor-presente|precio-carbono
+margen-unidad|303|B|Margen de una venta|punto-equilibrio|descuento-volumen
+costos-indirectos|303|B|Gastos comunes de una organización|costo-encargo|costo-tiempo
+costo-tiempo|303|B|Costo por minuto de trabajo|costos-indirectos|costo-tramite
+precio-volumen|303|B|Precio, cantidad y mezcla|margen-unidad|kitagawa
+palanca-operativa|303|B|Ganancia cuando cambian las ventas|punto-equilibrio,margen-unidad|punto-equilibrio
+ganancia-caja|303|B|Ganancia y dinero en caja|margen-unidad|ciclo-caja
+ciclo-caja|303|B|Días de dinero inmovilizado|ganancia-caja|ley-little
+dias-reserva|303|B|Días de reserva de efectivo|ganancia-caja|ciclo-caja
+desarmar-rentabilidad|303|B|Partes de la rentabilidad|margen-unidad|palanca-operativa
+costo-capital|303|B|Costo del capital|valor-presente|largo-plazo
+curva-experiencia|303|B|Curva de experiencia|costo-escala|costo-escala
+nivel-reposicion|303|B|Nivel de reposición|pedido-optimo|cuanto-pedir
