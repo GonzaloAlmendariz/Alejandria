@@ -88,6 +88,7 @@ La primera. Para poder distinguirlos hay que escribir antes qué partes son indi
 :::
 
 ## Cuándo no vale
+- **Medirla no alcanza si nadie decide.** Conviene escribir antes [[reunion-decidir|qué se hará según salga]].
 - **El producto no es un efecto.** Dice cuántos recibieron lo previsto, no cuánto les sirvió. Alguien que fue a seis de ocho talleres pudo aprovecharlos.
 - **Cada parte se mide sobre la anterior.** Si el 60 % es de las 1000 familias y no de las 800, multiplicar cuenta dos veces lo mismo.
 - **Comparar a quienes completaron con quienes no** no mide el efecto. Completan los más motivados: ve [[sesgo-seleccion|sesgo de selección]].
