@@ -807,3 +807,25 @@ funciona-obras|77|B|Empleo temporal|contrafactual|adicionalidad
 funciona-becas|77|B|Becas de estudio|contrafactual,rd|duracion-efecto
 funciona-salud-mental|77|B|Salud mental y trabajo|emd|funciona-empleo
 funciona-emergencias|77|B|Ayuda antes de un desastre|contrafactual|funciona-transferencias
+peru-jornada|78|B|Jornada escolar completa|rd,costo-efectividad|filtraciones
+peru-laptops|78|B|Laptops para escolares|fidelidad|resultado-nulo
+peru-seguro|78|B|Seguro público de salud|contrafactual|filtraciones
+peru-electricidad|78|B|Electricidad rural|did|ofrecido
+peru-celulares|78|B|Señal de celular|did,derrames|
+peru-mina|78|B|Una mina y su zona|did|deflactar
+peru-centros-mujer|78|B|Centros de Emergencia Mujer|did|victimizacion
+peru-videos|78|B|Videos contra el abandono escolar|contrafactual|funciona-recordatorios
+peru-migracion|78|B|Migración y empleo local|contrafactual|exposicion-choque
+peru-riego|78|B|Proyectos de riego|did,perdidos|funciona-campo
+politica-salario|79|B|Salario mínimo|contrafactual|exposicion-choque
+politica-bebidas|79|B|Impuesto a bebidas azucaradas|metaanalisis|resultado-sustituto
+politica-octogonos|79|B|Octógonos en alimentos|contrafactual|series-interrumpidas
+politica-bus|79|B|Transporte rápido y empleo|did|cambio-composicion
+politica-piso|79|B|Pisos de cemento y salud|contrafactual|ofrecido
+politica-vivienda|79|B|Vivienda nueva lejos del centro|contrafactual|despues-proyecto
+politica-pistas|79|B|Calles asfaltadas|costo-beneficio|valor-presente
+politica-inicial|79|B|Aulas de educación inicial|did|duracion-efecto
+politica-aula|79|B|Alumnos por aula|rd|reanalisis
+politica-participativo|79|B|Presupuesto participativo|contrafactual|metaanalisis
+politica-carcel|79|B|Prisión y reincidencia|contrafactual|evaluador-azar
+politica-seguro-campo|79|B|Seguro para la cosecha|contrafactual|valor-esperado

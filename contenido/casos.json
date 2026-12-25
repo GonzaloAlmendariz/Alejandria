@@ -3858,5 +3858,85 @@
         "dice": "Se pasará más o menos una vez cada 41 años, y depende de un solo dato."
       }
     ]
+  },
+  {
+    "id": "quejas-que-suben",
+    "caps": [
+      78
+    ],
+    "caso": "Desde que abrió un servicio contra la violencia, [las denuncias subieron 40 %], y el alcalde quiere cerrarlo por eso.",
+    "metodo": "Centros de Emergencia Mujer",
+    "ficha": "peru-centros-mujer",
+    "porque": "Las denuncias suben si hay más casos o si más gente se anima. Hace falta una encuesta para separarlas.",
+    "otros": [
+      {
+        "metodo": "Victimización y denuncias",
+        "dice": "Explica cómo se mide lo que no se denuncia, no qué hizo el servicio."
+      },
+      {
+        "metodo": "Gráfico de control",
+        "dice": "Dice si el cambio es más que la variación de siempre, no por qué subió."
+      }
+    ]
+  },
+  {
+    "id": "tablets-entregadas",
+    "caps": [
+      78
+    ],
+    "caso": "Una región reporta que entregó todas las tablets y pide saber [cuántas se usan de verdad en clase].",
+    "metodo": "Laptops para escolares",
+    "ficha": "peru-laptops",
+    "porque": "Se multiplica lo entregado por lo que funciona y por lo que se usa. Ahí se ve dónde se pierde.",
+    "otros": [
+      {
+        "metodo": "Costo-efectividad",
+        "dice": "Compara lo que cuesta cada mejora. Primero hay que saber si hubo uso."
+      },
+      {
+        "metodo": "Rastreo del gasto",
+        "dice": "Sigue el dinero hasta la escuela, no lo que pasa en la clase."
+      }
+    ]
+  },
+  {
+    "id": "viviendas-entregadas",
+    "caps": [
+      79
+    ],
+    "caso": "Un programa entregó 800 casas a una hora del centro y quiere saber [en cuántas sigue viviendo la familia que la recibió].",
+    "metodo": "Vivienda nueva lejos del centro",
+    "ficha": "politica-vivienda",
+    "porque": "Se restan las que nunca se ocuparon y las que se desocuparon. Entregar no es habitar.",
+    "otros": [
+      {
+        "metodo": "Títulos de propiedad",
+        "dice": "Trata de familias que ya viven en el lugar y reciben el papel."
+      },
+      {
+        "metodo": "Costo-beneficio",
+        "dice": "Viene después, cuando se sabe cuántas casas sirven."
+      }
+    ]
+  },
+  {
+    "id": "promedio-que-sube",
+    "caps": [
+      79
+    ],
+    "caso": "Cerca de una estación subió el ingreso promedio de las mujeres, y piden saber [si pagan mejor o si trabajan más mujeres].",
+    "metodo": "Transporte rápido y empleo",
+    "ficha": "politica-bus",
+    "porque": "El promedio es la parte que trabaja por lo que gana quien trabaja. Se mira cuál de las dos cambió.",
+    "otros": [
+      {
+        "metodo": "Diferencias en diferencias",
+        "dice": "Dice cuánto subió frente a las zonas lejanas, no de dónde viene la subida."
+      },
+      {
+        "metodo": "Índice de Theil",
+        "dice": "Mide desigualdad entre personas, no el motivo del cambio."
+      }
+    ]
   }
 ]
