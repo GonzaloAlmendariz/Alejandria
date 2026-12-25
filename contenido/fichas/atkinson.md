@@ -1,6 +1,6 @@
 ---
 en: Atkinson index, equally distributed equivalent income
-simbolos: ["A", "\\varepsilon"]
+simbolos: ["A", "ε"]
 alias: [atkinson, índice de atkinson, aversión a la desigualdad, ingreso igualitario equivalente, equally distributed equivalent, pérdida por desigualdad]
 preguntas: ["¿Cuánto bienestar se pierde por la desigualdad?", "¿Cómo doy más importancia a los más pobres?"]
 respuesta: "Dice qué parte del ingreso total se podría perder sin que la sociedad esté peor, si lo que queda se repartiera por igual. Depende de cuánto importan los más pobres."

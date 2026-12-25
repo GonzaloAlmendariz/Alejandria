@@ -3338,5 +3338,45 @@
         "dice": "Cuenta lo que gasta el vecino, no lo que recauda el distrito."
       }
     ]
+  },
+  {
+    "id": "basura-dos-veces",
+    "caps": [
+      90
+    ],
+    "caso": "Se pregunta a 300 hogares si separan su basura, y [a los mismos hogares seis meses después].",
+    "metodo": "Prueba de McNemar",
+    "ficha": "mcnemar",
+    "porque": "La respuesta es sí o no y son los mismos hogares. Informan los que cambiaron.",
+    "otros": [
+      {
+        "metodo": "Chi cuadrado de una tabla",
+        "dice": "Trata las dos rondas como 600 hogares distintos."
+      },
+      {
+        "metodo": "Prueba t pareada",
+        "dice": "Es para un número con unidades. Aquí hay solo sí o no."
+      }
+    ]
+  },
+  {
+    "id": "apoyo-edad",
+    "caps": [
+      90
+    ],
+    "caso": "El apoyo a una ley [sube en cada uno de cuatro grupos de edad], y se quiere probar esa subida.",
+    "metodo": "Prueba de tendencia",
+    "ficha": "tendencia-proporcion",
+    "porque": "Los grupos tienen orden y la pregunta es si el porcentaje crece paso a paso.",
+    "otros": [
+      {
+        "metodo": "Chi cuadrado de una tabla",
+        "dice": "No usa el orden de los grupos y puede dejar pasar la subida."
+      },
+      {
+        "metodo": "Prueba de McNemar",
+        "dice": "Es para las mismas personas medidas dos veces."
+      }
+    ]
   }
 ]

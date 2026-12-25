@@ -108,6 +108,7 @@ Se esperan $20\cdot0.05=1$. Al informar, se indica que se hicieron 20 comparacio
 - **Si las pruebas no comparten una pregunta,** no hay por qué corregirlas juntas. Decide antes cuáles forman una familia y escríbelo en el [[plan-analisis|plan de análisis previo]].
 - **Corregir baja el poder.** Otra opción es estimar todos los grupos juntos y acercar los extremos al centro: [[multinivel|multinivel]].
 - **Revisar los datos antes de terminar también cuenta como varias pruebas.** Si revisas los datos cinco veces y paras cuando $p<0.05$, la falsa alarma sube de 5 a cerca de 14 %.
+- **Para comparar grupos de a dos** hay correcciones menos duras que Bonferroni: [[comparar-grupos]].
 
 ## En R
 ```r

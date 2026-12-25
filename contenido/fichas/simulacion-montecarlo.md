@@ -1,6 +1,6 @@
 ---
 en: Monte Carlo simulation
-simbolos: ["X", "\\theta", "\\sigma", "\\bar X_R", "\\hat P", "R"]
+simbolos: ["X", "θ", "σ", "X̄_R", "P̂", "R"]
 alias: [Monte Carlo, simulación, simular un presupuesto, probabilidad de pasarse, distribución triangular, corridas, risk analysis]
 preguntas: ["¿Qué probabilidad hay de pasarme del presupuesto?", "¿Cuántas corridas hacen falta?"]
 respuesta: "Se inventan miles de futuros posibles, con cada supuesto elegido al azar en su rango, y se cuenta qué pasa. Da una probabilidad, tan buena como los rangos."

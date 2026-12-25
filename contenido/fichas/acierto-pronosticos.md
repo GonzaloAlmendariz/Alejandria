@@ -1,6 +1,6 @@
 ---
 en: Brier score, calibration, forecast skill
-simbolos: ["p_i", "y_i", "\\text{BS}"]
+simbolos: ["p_i", "y_i", "BS"]
 alias: [puntaje de Brier, Brier, calibración, pronóstico de probabilidad, evaluar pronósticos, Brier score, skill score]
 preguntas: ["Dije 70 % y no ocurrió. ¿Me equivoqué?", "¿Cómo comparo a dos personas que hacen pronósticos?"]
 respuesta: "Un pronóstico de 70 % no se juzga con un caso. Con muchos se mira si ocurrió 7 de cada 10 veces y qué tan lejos estuvo cada uno."

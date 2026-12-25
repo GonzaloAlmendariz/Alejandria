@@ -1,6 +1,6 @@
 ---
 en: multiple imputation, Rubin's rules
-simbolos: ["T", "\\bar U", "B", "m"]
+simbolos: ["T", "Ū", "B", "m"]
 alias: [imputación múltiple, reglas de Rubin, MICE, imputación, ecuaciones encadenadas, imputar datos]
 preguntas: ["¿Cómo lleno los vacíos sin fingir que sé más de lo que sé?", "¿Cómo se juntan los resultados de varias bases imputadas?"]
 respuesta: "Se llenan los vacíos varias veces con valores posibles y se juntan los resultados. Lo que cambian de una base a otra mide lo que no se sabe."

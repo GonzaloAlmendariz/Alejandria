@@ -999,6 +999,43 @@ def _(h, k, t):
     return [100 * uno, 100 * otro, 100 * (1 - solo)]
 
 
+@caso("mcnemar", b=64, c=36, n=400)
+@caso("mcnemar", b=12, c=20, n=90)
+def _(b, c, n):
+    # Persona por persona: 1, -1 o 0.
+    d = [1] * int(b) + [-1] * int(c) + [0] * int(n - b - c)
+    m = sum(d) / n
+    e = math.sqrt(sum((x - m) ** 2 for x in d) / n / n)
+    z = abs(b - (b + c) / 2) / math.sqrt((b + c) / 4)
+    return [100 * m, 100 * (m - 1.96 * e), 100 * (m + 1.96 * e), z * z, math.erfc(z / math.sqrt(2))]
+
+
+@caso("residuos-ajustados", o=120, r=200, c=200, n=400)
+@caso("residuos-ajustados", o=8, r=60, c=90, n=300)
+def _(o, r, c, n):
+    # La fila contra todas las demás, con la proporción conjunta.
+    p1, p2, p = o / r, (c - o) / (n - r), c / n
+    z = (p1 - p2) / math.sqrt(p * (1 - p) * (1 / r + 1 / (n - r)))
+    return [z, r * p, (o - r * p) / z, (o - r * p) / math.sqrt(r * p)]
+
+
+@caso("tendencia-proporcion", a=30, b=39, c=45, n=100)
+@caso("tendencia-proporcion", a=50, b=20, c=35, n=80)
+def _(a, b, c, n):
+    # N por la correlación al cuadrado entre el puesto y la respuesta.
+    N, S = 3 * n, a + b + c
+    r = (c - a) / math.sqrt(2 * n * (S - S * S / N))
+    x = sum((k - S / 3) ** 2 / (S / 3) + (k - S / 3) ** 2 / (n - S / 3) for k in (a, b, c))
+    return [N * r * r, 100 * (c - a) / (2 * n), x]
+
+
+@caso("comparar-grupos", g=4, k=2)
+@caso("comparar-grupos", g=7, k=5)
+def _(g, k):
+    m = sum(range(int(g)))
+    return [.05 / (m - k + 1), m, .05 / m]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

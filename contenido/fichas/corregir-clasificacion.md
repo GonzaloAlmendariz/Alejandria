@@ -1,6 +1,6 @@
 ---
 en: misclassification bias, Rogan-Gladen estimator
-simbolos: ["p", "q", "\\hat p", "\\text{Se}", "\\text{Sp}", "J"]
+simbolos: ["p", "q", "p̂", "Se", "Sp", "J"]
 alias: [error de clasificación, corregir un porcentaje, Rogan-Gladen, prevalencia aparente, misclassification, apparent prevalence]
 preguntas: ["El programa se equivoca: ¿cómo corrijo el porcentaje?", "¿Un 90 % de acierto alcanza?", "¿Los errores se compensan solos?"]
 respuesta: "Un clasificador que se equivoca mueve el porcentaje, y con más casos no se arregla. Si se sabe cuánto falla con los sí y con los no, se puede corregir."

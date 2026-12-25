@@ -1,6 +1,6 @@
 ---
 en: partial correlation
-simbolos: ["r_{xy}", "r_{xz}", "r_{yz}", "r_{xy\\cdot z}"]
+simbolos: ["r_xy", "r_xz", "r_yz", "r_xy.z"]
 alias: [correlación parcial, partial correlation, correlación controlando por otra variable, correlación espuria, spurious correlation, relación aparente]
 preguntas: ["¿La relación entre dos cosas se debe a una tercera?", "¿Cómo le quito la edad a una correlación?"]
 respuesta: "Es la correlación entre dos variables después de quitarles a las dos lo que una tercera explica. Si baja a cero, la tercera basta para explicar la relación."
