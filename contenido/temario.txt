@@ -590,6 +590,16 @@ captura-esfuerzo|108|B|Captura por esfuerzo|razon|captura
 remocion|108|B|Conteo por remoción|captura|verificar-registros
 camaras-trampa|108|B|Cámaras trampa|captura-esfuerzo|deteccion-visitas,conteo-recorrido
 importancia-especie|108|B|Índice de valor de importancia|forma-parcela,arboles-angulo|indice-compuesto
+votante-mediano|109|C|Votante mediano|centro|ordenar-opciones
+reglas-votacion|109|B|Reglas de votación|votante-mediano|diferencia-opciones,ordenar-opciones
+puntos-intensidad|109|B|Reparto de créditos entre opciones|escalas|mejor-peor,reglas-votacion
+grupo-nominal|109|B|Grupo nominal|grupos-focales|delphi
+encuesta-deliberativa|109|B|Encuesta deliberativa|did|grupos-focales
+asamblea-sorteo|109|B|Asamblea por sorteo|estratos|encuesta-deliberativa
+consulta-previa|109|B|Consulta previa|autoidentificacion|varias-lenguas
+tarjeta-comunitaria|109|B|Tarjeta de puntaje comunitaria|grupos-focales|brecha-servicio
+metodo-q|109|B|Metodología Q|correlacion|componentes
+quejas-dato|109|B|Quejas y reclamos como dato|condicional|captura-esfuerzo
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
