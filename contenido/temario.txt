@@ -983,3 +983,15 @@ cobertura-lugares|302|B|Lugares para un servicio|cobertura|brecha-oferta
 comparador-publico|302|B|Obra pública o concesión|valor-presente,valor-esperado|casos-parecidos
 cobertura-costos|302|B|Dinero para operar y mantener|costo-anual|brecha-oferta
 largo-plazo|302|B|Tasa para plazos largos|valor-presente|precio-carbono
+margen-unidad|303|B|Margen de una venta|punto-equilibrio|descuento-volumen
+costos-indirectos|303|B|Gastos comunes de una organización|costo-encargo|costo-tiempo
+costo-tiempo|303|B|Costo por minuto de trabajo|costos-indirectos|costo-tramite
+precio-volumen|303|B|Precio, cantidad y mezcla|margen-unidad|kitagawa
+palanca-operativa|303|B|Ganancia cuando cambian las ventas|punto-equilibrio,margen-unidad|punto-equilibrio
+ganancia-caja|303|B|Ganancia y dinero en caja|margen-unidad|ciclo-caja
+ciclo-caja|303|B|Días de dinero inmovilizado|ganancia-caja|ley-little
+dias-reserva|303|B|Días de reserva de efectivo|ganancia-caja|ciclo-caja
+desarmar-rentabilidad|303|B|Partes de la rentabilidad|margen-unidad|palanca-operativa
+costo-capital|303|B|Costo del capital|valor-presente|largo-plazo
+curva-experiencia|303|B|Curva de experiencia|costo-escala|costo-escala
+nivel-reposicion|303|B|Nivel de reposición|pedido-optimo|cuanto-pedir

@@ -4878,5 +4878,85 @@
         "dice": "Una muestra grande de otra población no contesta la pregunta."
       }
     ]
+  },
+  {
+    "id": "ventas-bajan-mezcla",
+    "caps": [
+      303
+    ],
+    "caso": "Una cadena vendió más unidades que el año pasado y recibió menos dinero. Ningún precio bajó. El gerente pregunta [de dónde sale la diferencia].",
+    "metodo": "Precio, cantidad y mezcla",
+    "ficha": "precio-volumen",
+    "porque": "Separa cuánto se vendió, qué se vendió y a qué precio. Aquí pesa que se venda más del producto barato.",
+    "otros": [
+      {
+        "metodo": "Ventas en los mismos locales",
+        "dice": "Separa las tiendas nuevas. No explica un cambio de productos."
+      },
+      {
+        "metodo": "Punto de equilibrio",
+        "dice": "Dice cuánto hay que vender para no perder."
+      }
+    ]
+  },
+  {
+    "id": "consultora-sin-dinero",
+    "caps": [
+      303
+    ],
+    "caso": "Una consultora gana dinero cada mes según su contadora. Aun así [no le alcanza para pagar la planilla], y sus clientes pagan a los 90 días.",
+    "metodo": "Ganancia y dinero en caja",
+    "ficha": "ganancia-caja",
+    "porque": "La ganancia cuenta ventas que todavía no se cobran. La cuenta de caja muestra cuánto dinero falta y en qué mes.",
+    "otros": [
+      {
+        "metodo": "Margen de una venta",
+        "dice": "El margen está bien. El problema es cuándo entra el dinero."
+      },
+      {
+        "metodo": "Partes de la rentabilidad",
+        "dice": "Explica cuánto ganan los dueños en un año."
+      }
+    ]
+  },
+  {
+    "id": "ong-pierde-proyectos",
+    "caps": [
+      303
+    ],
+    "caso": "Una ONG gana cada vez más proyectos y termina el año sin dinero para la oficina. Quiere saber [qué parte de sus gastos debe pedir a cada donante].",
+    "metodo": "Gastos comunes de una organización",
+    "ficha": "costos-indirectos",
+    "porque": "Se divide lo común entre el gasto directo y esa tasa se agrega a cada presupuesto.",
+    "otros": [
+      {
+        "metodo": "Días de reserva de efectivo",
+        "dice": "Dice cuánto resistiría sin ingresos, no qué cobrar."
+      },
+      {
+        "metodo": "Costo por minuto de trabajo",
+        "dice": "Sirve si unos proyectos usan mucho más la oficina que otros."
+      }
+    ]
+  },
+  {
+    "id": "posta-sin-vacunas",
+    "caps": [
+      303
+    ],
+    "caso": "Una posta pide vacunas cuando se terminan y pasa nueve días sin ninguna. Quiere saber [con cuántas en el almacén debe hacer el pedido].",
+    "metodo": "Nivel de reposición",
+    "ficha": "nivel-reposicion",
+    "porque": "Suma lo que se usa mientras llega el pedido y una reserva por si se usa más.",
+    "otros": [
+      {
+        "metodo": "Tamaño de un pedido",
+        "dice": "Dice cuántas pedir cada vez, no cuándo."
+      },
+      {
+        "metodo": "Cantidad para una sola temporada",
+        "dice": "Es para lo que se compra una sola vez."
+      }
+    ]
   }
 ]
