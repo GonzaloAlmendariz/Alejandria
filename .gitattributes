@@ -2,3 +2,4 @@
 contenido/temario.txt merge=union
 contenido/cotidianas.yml merge=union
 verificacion/errores.txt merge=union
+contenido/formas.yml merge=union
