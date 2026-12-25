@@ -517,6 +517,45 @@ def _(n, p, k):
     return [float(x) for x in (uno[int(k)], sum(uno[: int(k) + 1]), sum(uno[int(k):]), n * q, math.sqrt(n * q * (1 - q)))]
 
 
+@caso("dos-medias", a=62, s=10, n=40, b=57, t=14, m=60)
+@caso("dos-medias", a=3.1, s=2, n=12, b=4.5, t=0.8, m=30)
+def _(a, s, n, b, t, m):
+    # Los grados de libertad son los de una chi cuadrado que varía igual que el error estimado.
+    va, vb = s * s / n, t * t / m
+    gl = 2 * (va + vb) ** 2 / (2 * va**2 / (n - 1) + 2 * vb**2 / (m - 1))
+    e, k = math.hypot(s / math.sqrt(n), t / math.sqrt(m)), t975(gl)
+    return [a - b, e, a - b - k * e, a - b + k * e, gl, (a - b) / e]
+
+
+@caso("dos-proporciones", x=60, n=200, y=40, m=200)
+@caso("dos-proporciones", x=30, n=400, y=55, m=350)
+def _(x, n, y, m):
+    p, q, h = x / n, y / m, 1e-6
+    vp, vq = p * (1 - p) / n, q * (1 - q) / m
+    pend = lambda r: (math.log(r + h) - math.log(r - h)) / (2 * h)  # método delta, con la pendiente medida
+    e, u = Z * math.sqrt(vp + vq), Z * math.sqrt(vp * pend(p) ** 2 + vq * pend(q) ** 2)
+    return [100 * (p - q), 100 * (p - q - e), 100 * (p - q + e), p / q, math.exp(math.log(p / q) - u), math.exp(math.log(p / q) + u), x * (m - y) / ((n - x) * y)]
+
+
+@caso("wilson", x=2, n=20)
+@caso("wilson", x=0, n=50)
+@caso("wilson", x=390, n=400)
+def _(x, n):
+    # Los valores reales que quedan a un margen del observado, buscados de a poco.
+    p = x / n
+    f = lambda r: (r - p) - Z * math.sqrt(r * (1 - r) / n)
+    g = lambda r: (r - p) + Z * math.sqrt(r * (1 - r) / n)
+    return [0 if x == 0 else 100 * raiz(g, 0, p), 100 * raiz(f, p, 1), 100 * p]
+
+
+@caso("equivalencia", d=0.8, e=0.9, m=3)
+@caso("equivalencia", d=-1.5, e=0.5, m=3)
+@caso("equivalencia", d=0.8, e=2, m=3)
+def _(d, e, m):
+    k = raiz(lambda z: NORMAL.cdf(z) - 0.95, 0, 5)
+    return [d - k * e, d + k * e, max(1 - NORMAL.cdf((d + m) / e), NORMAL.cdf((d - m) / e))]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

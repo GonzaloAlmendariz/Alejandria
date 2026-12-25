@@ -193,6 +193,16 @@ lognormal|26|B|Distribución lognormal|normal|log,centro
 exponencial|26|B|Distribución exponencial|poisson|
 ji-t-f|26|B|Chi cuadrado, t y F|normal|t-no-z,ji
 ajuste-distribucion|26|B|Comparación con una distribución|normal,cuantiles|ji
+dos-medias|27|C|Comparación de dos promedios|error-estandar,t-no-z|ji-t-f
+pareadas|27|B|Mediciones pareadas|dos-medias,covarianza|
+dos-proporciones|27|C|Comparación de dos porcentajes|dos-medias|delta,log
+wilson|27|B|Intervalo de Wilson|intervalo|binomial
+fisher|27|B|Prueba exacta de Fisher|hipergeometrica|ji
+anova|27|C|Análisis de varianza|dos-medias,entre-dentro|ji-t-f
+tamano-efecto|27|B|Tamaño del efecto|dos-medias|normal
+mann-whitney|27|B|Prueba de Mann-Whitney|dos-medias|rangos
+permutacion|27|B|Prueba de permutación|valor-p,contar-muestras|
+equivalencia|27|B|Prueba de equivalencia|intervalo,no-es-no|emd
 regresion-media|31|C|Regresión a la media|promedio-grupo,covarianza,recta,linea-base|
 series-interrumpidas|31|B|Series de tiempo interrumpidas|recta,contrafactual|did,rd
 triple-diferencia|31|B|Triple diferencia|paralelas|efectos-grupo
