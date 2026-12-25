@@ -104,6 +104,7 @@ Se calcula el costo de cada error, o se acuerda con el programa cuántos no pobr
 - **Para informar un porcentaje** no basta con que el puntaje acierte casi siempre. El error se corrige aparte: [[corregir-clasificacion]].
 - **No dice qué corte usar.** Depende de cuánto cuesta cada error: [[punto-corte]].
 - **Con muy pocos casos positivos** no hace falta balancear la base: [[resultado-raro]]. Para comparar grupos está [[equidad-modelo]].
+- **Encontrar más casos no es salvar más gente:** [[deteccion-temprana]].
 
 ## En R
 ```r

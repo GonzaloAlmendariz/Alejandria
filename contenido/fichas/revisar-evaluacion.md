@@ -92,6 +92,7 @@ La primera. Con el [[deff|efecto de diseño]] se puede calcular a mano cuánto d
 - **Una evaluación sin comparación puede servir** para otra cosa: saber si se ejecutó lo previsto, a quién llegó o qué opinan los participantes.
 - **Esta lista es para un estudio ajeno.** Antes de entregar uno propio, también hay que rehacer sus cuentas: de eso trata el [[control-calidad|control de calidad]].
 - **La lista no reemplaza conocer el tema.** Alguien del sector ve problemas que ninguna lista incluye.
+- **Antes de los métodos, las cifras:** [[orden-magnitud]] y [[cuentas-imposibles]] se aplican sin tener la base.
 
 ## Para el informe
 :::anota

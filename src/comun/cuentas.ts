@@ -604,6 +604,21 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (!(r > 0 && r <= 100 && d >= 0)) return "La respuesta va de 0 a 100 %, y hace falta alguna.";
     return { valor: num((100 * d) / r), dice: `Son los contactos reales por persona, si falta gente al azar. Entre quienes respondieron se ve el ${num((r * r) / 100)} % de los vínculos. Con que lo diga uno, el ${num(100 - (100 - r) ** 2 / 100)} %.` };
   } },
+  "cuentas-imposibles": { campos: [["m", "Promedio publicado", "3.27"], ["n", "Personas", "25"], ["d", "Decimales publicados", "2"]], hace: ({ m, n, d }) => {
+    if (!(n >= 1 && Number.isInteger(n) && Number.isInteger(d) && d >= 0 && d <= 4 && m >= 0)) return "Las personas y los decimales son enteros, y los decimales no pasan de 4.";
+    const a = Math.floor(Number((n * m).toFixed(8))), u = 0.5 / 10 ** d + 1e-9, hay = [a, a + 1].some((k) => Math.abs(k / n - m) <= u);
+    return { valor: hay ? "Es posible" : "No puede ser", dice: `Con respuestas enteras, los promedios vecinos son ${fijo(a / n, d)} y ${fijo((a + 1) / n, d)}, con sumas de ${num(a)} y ${num(a + 1)}.` };
+  } },
+  "cambio-inicial": { campos: [["r", "Correlación entre las dos mediciones", "0.5"], ["a", "Desviación estándar inicial", "10"], ["b", "Desviación estándar final", "10"]], hace: ({ r, a, b }) => {
+    if (!(r > -1 && r < 1 && a > 0 && b > 0)) return "La correlación va entre -1 y 1, y las desviaciones son mayores que cero.";
+    const v = Math.sqrt(a * a + b * b - 2 * r * a * b), o = (b * b - a * a) / Math.sqrt((a * a + b * b) ** 2 - (2 * r * a * b) ** 2);
+    return { valor: num((r * b - a) / v), dice: `Es la correlación entre el inicio y el cambio que sale sola de esas cifras. Contra el promedio de las dos mediciones es ${num(o)}${Math.abs(o) < 1e-9 ? ": no hay señal de que los de abajo avanzaran más" : ""}.` };
+  } },
+  "coincidencias": { campos: [["n", "Personas", "23"], ["N", "Valores posibles", "365"]], hace: ({ n, N }) => {
+    if (!(Number.isInteger(n) && Number.isInteger(N) && n >= 2 && n <= 100000 && N >= 1)) return "Hacen falta dos personas o más, y números enteros.";
+    let l = 0; for (let i = 1; i < n && l > -Infinity; i++) l += i < N ? Math.log1p(-i / N) : -Infinity;
+    return { valor: `${num(100 * -Math.expm1(l))} %`, dice: `Es la probabilidad de que al menos dos coincidan. Hay ${num((n * (n - 1)) / 2)} parejas, y se espera que coincidan ${num((n * (n - 1)) / 2 / N)}.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */

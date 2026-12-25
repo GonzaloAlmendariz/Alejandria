@@ -105,7 +105,7 @@ La muestra se armó con el resultado. Hace falta el camino inverso: tomar a los 
 c(30 / 75, 10 / 25)                                  # 0.40 y 0.40
 set.seed(3); inicio <- runif(1e5, 0, 25)             # empezaron a los 20, en los últimos 25 años
 muere <- pmax(20, rnorm(1e5, 75, 15))                # todos con la misma esperanza de vida
-mean(muere); mean(muere[muere - 20 < 25 - inicio])   # 75 y cerca de 36
+mean(muere); mean(muere[muere - 20 < 25 - inicio])   # 75 y cerca de 35
 ```
 
 ## Para el informe

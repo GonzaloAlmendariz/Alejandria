@@ -542,6 +542,18 @@ contagio-parecido|67|B|Contagio o parecido|parecido-red,omitida|derrames
 umbral-red|67|C|Adopción por umbral|densidad-red|contagio-parecido
 por-quien-empezar|67|B|Selección de los primeros|centralidad,sorteo|umbral-red
 grupos-red|67|B|Grupos en una red|parecido-red|k-medias
+orden-magnitud|68|B|Orden de magnitud de una cifra||
+cuentas-imposibles|68|C|Promedios y porcentajes imposibles|sumatorias|redondeo-total
+solo-quedan|68|B|Resultados de los que quedan|condicional|perdidos
+tiempo-regalado|68|B|Tiempo de espera mal contado|contrafactual|solo-quedan
+deteccion-temprana|68|B|Detección temprana y supervivencia|condicional|clasificacion
+cambio-de-grupo|68|C|Cambio de grupo y promedios|sumatorias|promedio-grupo
+cambio-inicial|68|C|Cambio y valor inicial|covarianza,var-combinacion|regresion-media
+paradoja-lord|68|B|Paradoja de Lord|did,ancova|cambio-inicial
+dos-tendencias|68|B|Correlación entre series que crecen|correlacion|autocorrelacion
+coincidencias|68|C|Coincidencias|condicional,independencia|muchas
+significativo-no|68|B|Efecto significativo en un solo grupo|valor-p,var-combinacion|heterogeneidad
+probabilidad-al-reves|68|B|Probabilidad al revés|condicional|clasificacion
 prueba-red|67|B|Prueba con una red|permutacion,parecido-red|agrupados
 modelo-envejece|66|B|Vigilancia de un modelo|calibrar-modelo|grafico-control
 tabla-regresion|65|B|Tabla de una regresión|coeficiente|tabla-informe

@@ -917,6 +917,36 @@ def _(r, d):
     return [d / (r / 100), q[1, 1], q[1, 1] + q[1, 0] + q[0, 1]]
 
 
+@caso("cuentas-imposibles", m=3.27, n=25, d=2)
+@caso("cuentas-imposibles", m=4.25, n=12, d=2)
+def _(m, n, d):
+    # Todas las sumas posibles, de menor a mayor: la última que no pasa y la siguiente.
+    k = max(j for j in range(20 * n) if j / n <= m + 1e-9)
+    return [round(k / n, d), round((k + 1) / n, d), k, k + 1]
+
+
+@caso("cambio-inicial", r=0.5, a=10, b=10)
+@caso("cambio-inicial", r=0.7, a=12, b=9)
+def _(r, a, b):
+    # Con dos causas independientes: X1 = a·u y X2 = b(r·u + s·v).
+    s = math.sqrt(1 - r * r)
+    x1, x2 = (a, 0), (b * r, b * s)
+    c, m = (x2[0] - x1[0], x2[1]), ((x1[0] + x2[0]) / 2, x2[1] / 2)
+    p = lambda f, g: f[0] * g[0] + f[1] * g[1]  # noqa: E731
+    return [p(x1, c) / math.sqrt(p(x1, x1) * p(c, c)), p(m, c) / math.sqrt(p(m, m) * p(c, c))]
+
+
+@caso("coincidencias", n=23, N=365)
+@caso("coincidencias", n=100, N=10000)
+def _(n, N):
+    # Maneras de repartir valores sin repetir, entre todas las maneras.
+    t = 1
+    for i in range(n):
+        t *= N - i
+    pares = sum(1 for i in range(n) for j in range(i))
+    return [100 * (1 - t / N**n), pares, pares / N]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)

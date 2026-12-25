@@ -2698,5 +2698,65 @@
         "dice": "Separa las áreas, y no señala a quien las une."
       }
     ]
+  },
+  {
+    "id": "rezagados-avanzan",
+    "caps": [
+      68
+    ],
+    "caso": "Un programa sin grupo de comparación informa que [los alumnos con menor nota inicial avanzaron más], con correlación de -0.45.",
+    "metodo": "Cambio y valor inicial",
+    "ficha": "cambio-inicial",
+    "porque": "La nota inicial está restando dentro del cambio. Esa correlación sale aunque nadie reciba clases.",
+    "otros": [
+      {
+        "metodo": "Efecto distinto por grupo",
+        "dice": "Haría falta comparar con alumnos sin programa."
+      },
+      {
+        "metodo": "Paradoja de Lord",
+        "dice": "Trata de dos grupos que empiezan distinto. Aquí hay uno solo."
+      }
+    ]
+  },
+  {
+    "id": "definicion-nueva",
+    "caps": [
+      68
+    ],
+    "caso": "Tras cambiar la línea que separa a pobres de pobres extremos, [sube el ingreso promedio de los dos grupos].",
+    "metodo": "Cambio de grupo",
+    "ficha": "cambio-de-grupo",
+    "porque": "Los hogares que pasaron eran los mejores de un grupo y son los peores del otro.",
+    "otros": [
+      {
+        "metodo": "Los hogares mejoraron",
+        "dice": "Se vería en el promedio de todos juntos."
+      },
+      {
+        "metodo": "Regresión a la media",
+        "dice": "Explica cambios en las mediciones de las mismas personas. Aquí cambió la regla."
+      }
+    ]
+  },
+  {
+    "id": "taller-tres-meses",
+    "caps": [
+      68
+    ],
+    "caso": "Quienes [terminaron un taller de seis meses] siguen en la empresa más tiempo que quienes no lo terminaron.",
+    "metodo": "Tiempo de espera mal contado",
+    "ficha": "tiempo-regalado",
+    "porque": "Para terminarlo había que quedarse seis meses. Ese tiempo no lo causó el taller.",
+    "otros": [
+      {
+        "metodo": "Resultados de los que quedan",
+        "dice": "Ahí faltan personas en la base. Aquí están todas, mal agrupadas."
+      },
+      {
+        "metodo": "Efecto significativo en un solo grupo",
+        "dice": "No se comparan valores p."
+      }
+    ]
   }
 ]
