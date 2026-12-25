@@ -5998,5 +5998,65 @@
         "dice": "Busca un precio que convenga a dos partes."
       }
     ]
+  },
+  {
+    "id": "clima-gerencias",
+    "caps": [
+      206
+    ],
+    "caso": "Una encuesta de clima se entrega por gerencia. Un tablero deja [combinar todos los filtros] y oculta los grupos con menos de 5 personas.",
+    "metodo": "Revisión de datos que salen por resta",
+    "ficha": "dato-restado",
+    "porque": "Dos filtros que se diferencian en una persona revelan su respuesta, aunque los dos grupos sean grandes.",
+    "otros": [
+      {
+        "metodo": "Subir el mínimo a 10 personas",
+        "dice": "La resta entre 30 y 29 sigue funcionando."
+      },
+      {
+        "metodo": "Quitar los nombres de la base",
+        "dice": "El tablero nunca los mostró."
+      }
+    ]
+  },
+  {
+    "id": "ventas-cemento",
+    "caps": [
+      206
+    ],
+    "caso": "Un informe quiere publicar las ventas de cada sector. En uno hay 30 empresas, pero [una vende casi todo].",
+    "metodo": "Regla del p por ciento",
+    "ficha": "total-dominado",
+    "porque": "Mide cuánto podría acertar la segunda empresa al restar sus propias ventas.",
+    "otros": [
+      {
+        "metodo": "Mínimo de casos por celda",
+        "dice": "Con 30 empresas se cumple, y el total delata igual a la mayor."
+      },
+      {
+        "metodo": "Redondear a millones",
+        "dice": "El redondeo es chico frente a la cifra de la mayor."
+      }
+    ]
+  },
+  {
+    "id": "tablas-tablero",
+    "caps": [
+      206
+    ],
+    "caso": "Un ministerio publicará cada mes cientos de tablas con registros de salud y necesita [una garantía que no dependa de qué otras bases existan].",
+    "metodo": "Privacidad diferencial",
+    "ficha": "privacidad-diferencial",
+    "porque": "Es la única de las tres que da un límite para cualquier cruce, a cambio de error en los conteos chicos.",
+    "otros": [
+      {
+        "metodo": "Cinco personas por grupo",
+        "dice": "Protege esa tabla. No dice nada de lo que pasa al cruzarla con otra."
+      },
+      {
+        "metodo": "Datos sintéticos",
+        "dice": "Por sí solos no dan una garantía."
+      }
+    ]
   }
 ]

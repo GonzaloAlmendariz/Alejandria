@@ -88,6 +88,7 @@ A veces las 40 filas son un gráfico de puntos ordenados. Ahí sí se ve la form
 - **En una base de datos** las reglas son otras: ahí van todos los decimales, un código y nada de formato.
 - **Si hay un orden propio,** como la edad o el nivel educativo, se respeta aunque el resultado quede desordenado.
 - **Para una sola cifra** no hace falta ni tabla ni gráfico. Va en la frase.
+- **Una celda tiene uno o dos casos.** Antes de darle formato, revisa si señala a alguien: [[celda-pequena]].
 
 ## En R
 ```r
