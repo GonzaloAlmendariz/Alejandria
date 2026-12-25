@@ -31,7 +31,7 @@ valor-p: ["valor p, barajando ocho hogares", casualidad, suerte, azar, estrellit
 lista-valores: [el intervalo como lista de valores, barras de error, se tocan, se cruzan, se traslapan]
 limite-central: [campana, forma normal, repetir la encuesta muchas veces, curva normal, histograma]
 poder: ["dos errores, poder y exageración", capaz de notar la diferencia, estudio muy chico, se me puede escapar un efecto, regla de decisión]
-tamano: [cuántos casos necesito, comparar dos grupos, número de participantes]
+tamano: [cuántas encuestas por región, cuántos casos necesito, comparar dos grupos, número de participantes]
 emd: [mejora mínima, cambio más pequeño que se nota, alcanza el presupuesto]
 no-es-no: ["no significativo no es \"no hay\"", son iguales, no hubo diferencia, no funcionó, falta de evidencia]
 muchas: [muchas comparaciones, probé varias cosas, crucé todo con todo, buscar hasta encontrar, una salió por suerte]
