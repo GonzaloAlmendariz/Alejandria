@@ -1,7 +1,7 @@
 ---
 en: reporting a Bayesian analysis
 simbolos: []
-alias: [informe bayesiano, reporte de un análisis bayesiano, intervalo creíble en un informe, BARG, Bayesian reporting]
+alias: [informe bayesiano, reporte de un análisis bayesiano, BARG, Bayesian reporting]
 preguntas: ["¿Cómo cuento un resultado bayesiano a un cliente?", "¿Qué no puede faltar en un informe bayesiano?"]
 respuesta: "Se dice qué se creía antes y por qué, cuánto pesó, cuál es el resultado con su intervalo y qué cambia con otra previa razonable."
 formula: |

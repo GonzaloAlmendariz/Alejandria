@@ -98,6 +98,7 @@ Se comparan media y varianza. Como el riesgo cambia mucho entre personas, convie
 - **Con pocos casos, $r$ se estima muy mal.** Un solo conteo alto lo cambia todo.
 - **Si el exceso viene de la muestra por conglomerados,** el problema es del diseño y se corrige con los errores del diseño.
 - **La dispersión extra puede ser una variable que falta.** Si falta incluir la edad, las tasas parecen variar sin razón. Primero se completa el modelo.
+- **Que ajuste mejor que la Poisson no prueba que ajuste bien.** Se compara con [[comprobar-modelo|datos simulados por el modelo]].
 
 ## En R
 ```r

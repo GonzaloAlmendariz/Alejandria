@@ -216,6 +216,7 @@ Falla que los hechos sean sueltos o que la tasa sea igual en todas partes. La va
 - **Si el conteo tiene un tope cercano.** Los hijos vacunados de una familia no pasan del número de hijos: ahí va la [[binomial]].
 - **Si los periodos o las poblaciones son distintos,** se comparan tasas, no conteos, con una [[regresion-conteos|regresión de Poisson]]. Un distrito con el doble de gente tiene el doble de casos con el mismo riesgo.
 - **Si hay muchos más ceros** de los que da $e^{-\lambda}$, puede haber dos grupos: quienes nunca podrían tener el hecho y los demás.
+- **Si las personas estuvieron tiempos distintos,** se divide entre el tiempo de cada una: [[incidencia|tasa de incidencia]].
 
 ## En R
 ```r

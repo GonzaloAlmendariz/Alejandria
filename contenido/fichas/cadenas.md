@@ -15,7 +15,7 @@ apuesta:
   o: ["Pegado a la cima más cercana", "Repartido según la altura de cada valor", "En cualquier parte, al azar"]
   x: "Sin bajar no puede recorrer la distribución. Tiene que aceptar bajadas algunas veces, y la regla dice cuántas."
 confunde:
-  - [remuestreo, "**\"Con más iteraciones tengo más datos.\"** Es falso. Las iteraciones describen mejor la distribución que ya fijaron tus datos y tu previa. No la angostan."]
+  - [boot-no, "**\"Con más iteraciones tengo más datos.\"** Es falso. Las iteraciones describen mejor la distribución que ya fijaron tus datos y tu previa. No la angostan."]
 ---
 ## Notación
 Las cuatro casas están en fila y tienen 1, 3, 4 y 8 personas. Se quiere un paseo que visite cada casa en proporción a su gente.

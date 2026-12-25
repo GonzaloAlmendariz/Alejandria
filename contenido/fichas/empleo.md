@@ -105,6 +105,7 @@ $$\frac{40+80}{600+40+80}=\frac{120}{720}=16.67\,\%$$
 - **Trabajo familiar sin pago:** en el Perú cuenta como ocupación desde 15 horas a la semana. Otros países usan otro corte.
 - **La norma internacional cambió en 2013.** El trabajo para el propio consumo dejó de contar como ocupación. Una serie que cruza ese cambio puede tener un salto que no ocurrió.
 - **El empleo informal es otra pregunta:** cruza a las personas ocupadas con sus derechos y con el registro de la empresa.
+- **Es una foto de una semana.** No dice cuántas personas pierden el empleo en un año. Para eso se cuenta por tiempo: [[incidencia|tasa de incidencia]].
 
 ## En R
 ```r

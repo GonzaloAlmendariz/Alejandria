@@ -878,5 +878,125 @@
         "dice": "Se entrevistaría a otra persona, y ya hay una entrevista casi completa."
       }
     ]
+  },
+  {
+    "id": "mortalidad-dos-regiones",
+    "caps": [
+      38
+    ],
+    "caso": "Una región tiene más muertes por cada mil habitantes que otra, y [también más adultos mayores]. Se quiere saber dónde es más alto el riesgo.",
+    "metodo": "Ajuste por edad",
+    "ficha": "ajuste-edad",
+    "porque": "Se calcula qué tasa tendría cada región con la misma estructura de edad. Así la diferencia ya no viene de tener más mayores.",
+    "otros": [
+      {
+        "metodo": "Comparar las tasas crudas",
+        "dice": "La región con más mayores sale peor aunque en cada edad muera la misma proporción."
+      },
+      {
+        "metodo": "Comparar el número de muertes",
+        "dice": "Depende sobre todo de cuánta gente vive en cada región."
+      }
+    ]
+  },
+  {
+    "id": "nota-que-baja",
+    "caps": [
+      38
+    ],
+    "caso": "El promedio nacional de una prueba bajó 3 puntos. [Cada tipo de escuela sacó casi lo mismo que antes], pero ahora hay más alumnos de escuelas rurales.",
+    "metodo": "Descomposición de Kitagawa",
+    "ficha": "kitagawa",
+    "porque": "Separa cuánto del cambio viene de las notas de cada grupo y cuánto de que cambió la proporción de alumnos.",
+    "otros": [
+      {
+        "metodo": "Comparación de dos promedios",
+        "dice": "Dice si la baja supera al azar, no de dónde viene."
+      },
+      {
+        "metodo": "Regresión de una nota sobre el año",
+        "dice": "Repite la baja de 3 puntos sin separarla."
+      }
+    ]
+  },
+  {
+    "id": "distrito-de-300",
+    "caps": [
+      38
+    ],
+    "caso": "El mapa muestra que la tasa más alta de una enfermedad rara está en [un distrito de 300 habitantes con un solo caso].",
+    "metodo": "Tasa suavizada",
+    "ficha": "distritos-chicos",
+    "porque": "Con tan poca gente, un caso más o menos cambia todo. La tasa se acerca al promedio según cuánta información tiene el distrito.",
+    "otros": [
+      {
+        "metodo": "Dejar la tasa como está",
+        "dice": "Los distritos más chicos saldrían siempre primeros y últimos."
+      },
+      {
+        "metodo": "Quitar los distritos chicos",
+        "dice": "Se perdería la información de miles de personas."
+      }
+    ]
+  },
+  {
+    "id": "dos-asuntos",
+    "caps": [
+      39
+    ],
+    "caso": "Se probaron dos asuntos de correo con 200 personas cada uno. El cliente pregunta: \"¿[qué probabilidad hay] de que el segundo sea mejor, y cuánto pierdo si me equivoco?\"",
+    "metodo": "Comparación bayesiana de dos proporciones",
+    "ficha": "comparar-bayes",
+    "porque": "Da directamente la probabilidad de que uno supere al otro y la pérdida promedio al elegirlo.",
+    "otros": [
+      {
+        "metodo": "Valor p de la diferencia",
+        "dice": "Dice qué tan raro sería el resultado si fueran iguales. No es la probabilidad de que uno sea mejor."
+      },
+      {
+        "metodo": "Intervalo de cada proporción por separado",
+        "dice": "Que se crucen no responde cuál elegir."
+      }
+    ]
+  },
+  {
+    "id": "encuesta-chica-con-historia",
+    "caps": [
+      39
+    ],
+    "caso": "Una encuesta de 80 hogares mide el gasto en transporte. [El año pasado se midió con 900 hogares] y nada hace pensar que cambió mucho.",
+    "metodo": "Estimación bayesiana de un promedio",
+    "ficha": "media-bayes",
+    "porque": "Junta las dos fuentes según su precisión. El año pasado entra como información previa, con más duda si pudo haber cambios.",
+    "otros": [
+      {
+        "metodo": "Usar solo los 80 hogares",
+        "dice": "Se desperdicia lo que ya se sabía y el margen queda muy ancho."
+      },
+      {
+        "metodo": "Juntar los 980 hogares en una sola base",
+        "dice": "Supone que nada cambió en un año."
+      }
+    ]
+  },
+  {
+    "id": "refrigerios",
+    "caps": [
+      39
+    ],
+    "caso": "El 37.5 % de 200 familias dijo que asistiría. [Se invitará a 100 familias] y hay que comprar refrigerios.",
+    "metodo": "Predicción con una distribución",
+    "ficha": "predecir-bayes",
+    "porque": "Suma dos dudas: cuál es la proporción real y qué hará cada una de esas 100 familias.",
+    "otros": [
+      {
+        "metodo": "Intervalo de la proporción",
+        "dice": "Dice dónde está la proporción de todas las familias. Un grupo de 100 varía más."
+      },
+      {
+        "metodo": "Comprar 38 refrigerios",
+        "dice": "Es el valor central: cerca de la mitad de las veces faltarían."
+      }
+    ]
   }
 ]

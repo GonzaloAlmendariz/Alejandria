@@ -87,3 +87,13 @@
   sentidos:
     - [prediccion, Rango para una persona]
     - [validacion-cruzada, Error de un modelo en datos nuevos]
+- palabras: [tasa]
+  sentidos:
+    - [incidencia, Casos nuevos por persona y año]
+    - [ajuste-edad, Tasa comparable entre poblaciones]
+    - [fecundidad, Hijos por mujer]
+- palabras: [previa]
+  sentidos:
+    - [elegir-previa, Elección y defensa de lo que se sabía]
+    - [conjugados, Previa y datos en una proporción]
+    - [media-bayes, Previa y datos en un promedio]
