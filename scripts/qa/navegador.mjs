@@ -10,7 +10,7 @@ import path from "node:path";
 import { todo } from "../contenido.mjs";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
-const raiz = path.resolve(import.meta.dirname, "../.."), port = 5390, url = `http://127.0.0.1:${port}/`, url2 = `http://127.0.0.1:${port + 1}/`;
+const raiz = path.resolve(import.meta.dirname, "../.."), port = Number(process.env.PORT) || 5390, url = `http://127.0.0.1:${port}/`, url2 = `http://127.0.0.1:${port + 1}/`;
 const solo = process.argv.find((a) => a.startsWith("--solo="))?.slice(7), fotos = process.argv.find((a) => a.startsWith("--fotos="))?.slice(8), letra = process.argv.find((a) => a.startsWith("--letra="))?.slice(8);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "alejandria-qa-"));
 // Cada aparato tiene su servidor y su carpeta de avance: si los comparten, lo que responde uno cambia lo que ve el otro.

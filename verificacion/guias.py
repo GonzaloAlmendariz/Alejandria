@@ -72,3 +72,22 @@ cerca(0.18 - z * error, 0.04, 0.001), cerca(error, simple * sqrt(0.5) / multiplo
 cerca(100 * 0.18 / 240, 0.075), cerca(100 * 0.04 / 240, 0.017, 0.0005)
 assert 80 * 25 == 2000
 dice("encargo-completo", "=0.30$$", "**0.21**", "de 0.04 a 0.32", "0.075 desviaciones por cada 100 soles", "rinde 0.017")
+
+# Justificación de una inversión: el caso completo, con los factores del Anexo 11 del MEF.
+inversion = 600000 * 0.42 + 2400000 / 1.18
+factor = (1 - 1.08 ** -10) / 0.08
+anual = 20000 * (18 + 3 * 0.3 * 4.56) - 60000
+cerca(factor, sum(1.08 ** -t for t in range(1, 11)), 1e-9)
+cerca(5000 * 1.03 ** 10 - 4800, 1920, 1), cerca(inversion, 2285898, 1), cerca(anual, 382080, 0.01)
+cerca(anual * factor, 2563788, 1), cerca(anual * factor - inversion, 277890, 1)
+minimo = (inversion / factor + 60000) / (18 + 3 * 0.3 * 4.56)
+cerca(minimo, 18126, 1), cerca(1 - minimo / 20000, 0.09, 0.005)
+assert anual * factor / inversion - 1 < 0.13
+dice("justificar-inversion", "=1920$$", "2 285 898", "382\\,080", "2 563 788", "277 890", "18 126", "13 % más")
+
+# Números de una empresa.
+cerca(12.6 / 10 - 1, 0.26), cerca(10.2 / 10 - 1, 0.02), cerca(1.02 / 1.03 - 1, -0.01, 0.0005)
+assert 5000 * 4 * 50 == 1000000
+cerca(4500 * 4.2 * 56, 1058400), cerca(4500 * 4.2 * 56 / 1e6 - 1, 0.058, 0.0005)
+cerca(10 / (30 - 10), 0.5), cerca(1 - 1.25 * 20 / 30, 1 / 6)
+dice("numeros-empresa", "26 % más", "1 % menos", "1 058 400", "+5.8 %", "50 % más de ventas", "una sexta parte", "17 puntos")

@@ -4698,5 +4698,85 @@
         "dice": "La gente pide más de lo que la haría responder."
       }
     ]
+  },
+  {
+    "id": "cartera-region",
+    "caps": [
+      302
+    ],
+    "caso": "Un gobierno regional tiene quince obras que convienen y dinero para seis. Pide [cuáles hacer con ese dinero].",
+    "metodo": "Proyectos cuando el dinero no alcanza",
+    "ficha": "presupuesto-limitado",
+    "porque": "Se ordenan por lo que gana cada sol invertido y se prueban combinaciones que llenen el presupuesto.",
+    "otros": [
+      {
+        "metodo": "Costo-beneficio",
+        "dice": "Ya se hizo: todas convienen. Falta elegir."
+      },
+      {
+        "metodo": "Trampas de la tasa interna",
+        "dice": "Explica por qué no conviene ordenar con ese porcentaje."
+      }
+    ]
+  },
+  {
+    "id": "obra-a-medias",
+    "caps": [
+      302
+    ],
+    "caso": "Una carretera gastó la mitad del presupuesto, y el supervisor quiere saber [cuánto terminará costando].",
+    "metodo": "Costo final de una obra en marcha",
+    "ficha": "valor-ganado",
+    "porque": "Compara lo gastado con lo que valía el trabajo hecho. Ese ritmo da el costo final.",
+    "otros": [
+      {
+        "metodo": "Con y sin proyecto",
+        "dice": "Ayuda a decidir si vale la pena terminarla, cuando ya se sabe cuánto falta."
+      },
+      {
+        "metodo": "Estimación con casos parecidos",
+        "dice": "Sirve antes de empezar, cuando no hay avance que medir."
+      }
+    ]
+  },
+  {
+    "id": "dos-oficinas",
+    "caps": [
+      302
+    ],
+    "caso": "Una entidad abrirá dos oficinas en una provincia y pregunta [dónde ponerlas para que a más gente le quede cerca].",
+    "metodo": "Lugares para un servicio",
+    "ficha": "cobertura-lugares",
+    "porque": "Se cuentan las personas que quedan cerca de al menos una, sin repetirlas, y se prueban las parejas de lugares.",
+    "otros": [
+      {
+        "metodo": "Brecha entre oferta y demanda",
+        "dice": "Dice cuánto servicio falta, no dónde."
+      },
+      {
+        "metodo": "Ley de Little",
+        "dice": "Dice cuánta gente habrá esperando adentro."
+      }
+    ]
+  },
+  {
+    "id": "sistema-agua",
+    "caps": [
+      302
+    ],
+    "caso": "Una obra de agua está lista para aprobarse y preguntan [si habrá con qué pagar la energía y los repuestos].",
+    "metodo": "Dinero para operar y mantener",
+    "ficha": "cobertura-costos",
+    "porque": "Divide lo que se cobrará de verdad entre lo que cuesta operar cada año. Lo que falta debe tener quién lo pague.",
+    "otros": [
+      {
+        "metodo": "Costo anual equivalente",
+        "dice": "Reparte el precio de un equipo entre los años que dura. Es una parte del gasto."
+      },
+      {
+        "metodo": "Obra pública o concesión",
+        "dice": "Compara quién ejecuta, no si alcanza para mantener."
+      }
+    ]
   }
 ]
