@@ -210,3 +210,31 @@ sesgo-publicacion|32|B|Sesgo de publicación|metaanalisis,poder|plan-analisis
 escala|32|B|Paso de un piloto a gran escala|heterogeneidad,otro-lugar,regresion-media|condicional
 presentar-efecto|32|B|Presentación de un efecto|contrafactual,intervalo|emd,costo-efectividad
 revisar-evaluacion|32|B|Revisión de una evaluación ajena|metodos,perdidos,balance,agrupados|plan-analisis
+marco|22|B|Marco muestral|inclusion,no-responde|
+segmentos|22|B|Listado y segmentos|dos-etapas,marco|sistematico
+persona-hogar|22|C|Selección de una persona por hogar|condicional,covarianza,desiguales|
+dos-fases|22|C|Muestreo en dos fases|estratos,fpc,segunda-visita|lagrange
+marco-doble|22|C|Marcos superpuestos|marco,horvitz|var-combinacion
+rondas|22|C|Cambio entre dos rondas|covarianza,deff|var-combinacion
+puntos|22|B|Encuestas en lugares|persona-hogar|
+lotes|22|B|Clasificación por lotes|poder,intervalo|
+captura|22|C|Captura y recaptura|contar-muestras,sorteado,marco|
+tamano-campo|33|B|Viviendas a visitar|cuanta-gente,deff,prueba-piloto|
+tasas|33|B|Tasa de respuesta|no-responde|
+reemplazos|33|B|Reemplazos|no-responde,tamano-campo|segunda-visita
+supervision|33|B|Supervisión y revisitas|fiabilidad,cognitiva|
+inventadas|33|B|Entrevistas inventadas|condicional,supervision|
+presupuesto|33|B|Presupuesto y cronograma de campo|optimo-manzana,prueba-piloto|
+factor-expansion|33|B|Factor de expansión paso a paso|calibracion,persona-hogar|recorte
+imputar-donante|33|C|Imputación por donante|no-responde,n-1,entre-dentro|replicas
+juntar-rondas|33|B|Unión de varias rondas|rondas,subgrupos|
+anonimizar|33|B|Anonimización de una base|peso,publicable|
+evaluar-base|34|B|Evaluación de una base ajena|deff,subgrupos|
+enaho|34|B|ENAHO|factor-expansion,persona-hogar|
+endes|34|B|ENDES|enaho|
+empleo|34|B|Tasas de empleo y desempleo|poblacion|
+pobreza|34|C|Pobreza monetaria|promedio-grupo,error-estandar|
+pobreza-multidimensional|34|B|Pobreza multidimensional|pobreza|
+indice-riqueza|34|B|Quintiles de riqueza|enaho|componentes
+valores-plausibles|34|C|Valores plausibles|entre-dentro,var-combinacion,replicas|
+talla-edad|34|B|Talla para la edad|normal,var-combinacion|
