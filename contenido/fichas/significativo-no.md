@@ -3,7 +3,7 @@ en: difference between significant and not significant
 simbolos: []
 alias: [diferencia entre significativo y no significativo, significativo en un grupo y en otro no, difference between significant and not significant, comparar valores p, interacción no probada]
 preguntas: ["Fue significativo en mujeres y no en hombres. ¿Sirve solo para mujeres?", "¿Puedo comparar dos valores p?"]
-respuesta: "Que un efecto sea significativo en un grupo y no en otro no prueba que sean distintos. Hay que restar los dos efectos y ver si la resta se distingue de cero."
+respuesta: "Un efecto significativo en un grupo y no en otro no prueba que sean distintos. Hay que restarlos y ver si la resta se distingue de cero."
 formula: |
   $$\frac{\n{1}{10-6}}{\n{2}{\sqrt{4^2+4^2}}}=\n{3}{0.7}$$
   1 arriba | diferencia entre los dos efectos

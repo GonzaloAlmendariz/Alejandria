@@ -542,7 +542,7 @@ contagio-parecido|67|B|Contagio o parecido|parecido-red,omitida|derrames
 umbral-red|67|C|Adopción por umbral|densidad-red|contagio-parecido
 por-quien-empezar|67|B|Selección de los primeros|centralidad,sorteo|umbral-red
 grupos-red|67|B|Grupos en una red|parecido-red|k-medias
-orden-magnitud|68|B|Orden de magnitud de una cifra||
+orden-magnitud|68|B|Orden de magnitud de una cifra|poblacion|cuentas-imposibles
 cuentas-imposibles|68|C|Promedios y porcentajes imposibles|sumatorias|redondeo-total
 solo-quedan|68|B|Resultados de los que quedan|condicional|perdidos
 tiempo-regalado|68|B|Tiempo de espera mal contado|contrafactual|solo-quedan

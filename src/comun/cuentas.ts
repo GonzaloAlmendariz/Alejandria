@@ -606,8 +606,8 @@ export const CUENTAS: Record<string, Cuenta> = {
   } },
   "cuentas-imposibles": { campos: [["m", "Promedio publicado", "3.27"], ["n", "Personas", "25"], ["d", "Decimales publicados", "2"]], hace: ({ m, n, d }) => {
     if (!(n >= 1 && Number.isInteger(n) && Number.isInteger(d) && d >= 0 && d <= 4 && m >= 0)) return "Las personas y los decimales son enteros, y los decimales no pasan de 4.";
-    const a = Math.floor(Number((n * m).toFixed(8))), u = 0.5 / 10 ** d + 1e-9, hay = [a, a + 1].some((k) => Math.abs(k / n - m) <= u);
-    return { valor: hay ? "Es posible" : "No puede ser", dice: `Con respuestas enteras, los promedios vecinos son ${fijo(a / n, d)} y ${fijo((a + 1) / n, d)}, con sumas de ${num(a)} y ${num(a + 1)}.` };
+    const a = Math.floor(Number((n * m).toFixed(8))), k = m - a / n <= (a + 1) / n - m ? a : a + 1, hay = Math.abs(k / n - m) <= 0.5 / 10 ** d + 1e-9;
+    return { valor: fijo(k / n, d), dice: `${hay ? "El promedio publicado es posible" : "El promedio publicado no puede salir. Este es el más cercano que sí"}. Con respuestas enteras, los vecinos son ${fijo(a / n, d)} y ${fijo((a + 1) / n, d)}, con sumas de ${num(a)} y ${num(a + 1)}.` };
   } },
   "cambio-inicial": { campos: [["r", "Correlación entre las dos mediciones", "0.5"], ["a", "Desviación estándar inicial", "10"], ["b", "Desviación estándar final", "10"]], hace: ({ r, a, b }) => {
     if (!(r > -1 && r < 1 && a > 0 && b > 0)) return "La correlación va entre -1 y 1, y las desviaciones son mayores que cero.";

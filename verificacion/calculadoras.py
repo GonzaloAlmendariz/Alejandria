@@ -922,13 +922,14 @@ def _(r, d):
 def _(m, n, d):
     # Todas las sumas posibles, de menor a mayor: la última que no pasa y la siguiente.
     k = max(j for j in range(20 * n) if j / n <= m + 1e-9)
-    return [round(k / n, d), round((k + 1) / n, d), k, k + 1]
+    cerca = min(range(20 * n), key=lambda j: abs(j / n - m))
+    return [round(cerca / n, d), round(k / n, d), round((k + 1) / n, d), k, k + 1]
 
 
 @caso("cambio-inicial", r=0.5, a=10, b=10)
 @caso("cambio-inicial", r=0.7, a=12, b=9)
 def _(r, a, b):
-    # Con dos causas independientes: X1 = a·u y X2 = b(r·u + s·v).
+    # Con dos causas independientes: X1 = a u y X2 = b (r u + s v).
     s = math.sqrt(1 - r * r)
     x1, x2 = (a, 0), (b * r, b * s)
     c, m = (x2[0] - x1[0], x2[1]), ((x1[0] + x2[0]) / 2, x2[1] / 2)
