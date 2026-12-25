@@ -1205,3 +1205,23 @@ cadena-condiciones|307|B|Plan con muchas condiciones|independencia|ruta-critica
 fracaso-imaginado|307|B|Fracaso imaginado de antemano|captura|matriz-riesgos
 dinero-gastado|307|B|Dinero ya gastado|con-sin|costo-final
 zona-acuerdo|307|B|Zona de acuerdo en una negociación||costo-encargo
+gasto-lugar|308|B|Gasto público en un lugar||avance-presupuesto
+muertes-registradas|308|B|Registro de muertes||exceso-muertes
+nacimientos-registrados|308|B|Registro de nacimientos|muertes-registradas|cobertura-registro
+compras-abiertas|308|B|Datos de contratos del Estado|unir-bases|un-postor
+obras-paradas|308|B|Obras paralizadas||costo-final
+planilla-puestos|308|B|Planilla Electrónica||epen
+luces-noche|308|B|Luces de noche|recta|satelite
+lluvia-lugar|308|B|Lluvia en un lugar|varianzas|exposicion-choque
+votos-distrito|308|B|Datos electorales||rd
+distritos-nuevos|308|B|Distritos que se dividen||unir-bases
+agua-perdida|309|B|Agua no facturada||agua-segura
+agua-segura|309|B|Agua con cloro suficiente||cobertura
+cortes-servicio|309|B|Horas sin servicio||promedio-enganoso
+basura-persona|309|B|Basura por persona|razon|
+reparto-precio|309|B|Reparto del precio final||margen-unidad
+mora-cartera|309|B|Morosidad de una cartera||trampas-meta
+impacto-evento|309|B|Dinero que deja un evento|contrafactual|adicionalidad
+reincidencia-medida|309|B|Medida de la reincidencia||politica-carcel
+camas-ocupadas|309|B|Ocupación de camas||estado-estable
+muertes-maternas|309|B|Mortalidad materna|poisson|distritos-chicos
