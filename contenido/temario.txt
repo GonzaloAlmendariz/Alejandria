@@ -612,6 +612,15 @@ estilos-respuesta|110|B|Estilos de respuesta|aquiescencia|vinetas
 escala-deseabilidad|110|B|Escala de deseabilidad social|sensible,correlacion|modo
 asociacion-implicita|110|B|Prueba de asociación implícita|correlacion,regresion-media|escala-deseabilidad
 normas-sociales|110|B|Normas sociales|sensible|escalas
+personas-distintas|111|C|Personas distintas detrás de las visitas|puntos,varianzas|estadia-visitantes,amigos-amigos
+visitante-turista|111|B|Visitante, turista y excursionista|persona-hogar|estadia-visitantes
+ocupacion-hotelera|111|B|Ocupación hotelera|visitante-turista|estadia-visitantes
+gasto-nuevo|111|B|Gasto nuevo de un evento|contrafactual,visitante-turista|conteo-asistentes,costo-viaje
+capacidad-carga|111|B|Capacidad de carga turística|observacion|uso-parque
+visita-museo|111|B|Seguimiento de visitantes en un museo|sistematico|conteo-peatones
+habito-lectura|111|B|Hábitos de lectura|cuantiles|promedio-persona
+participacion-cultural|111|B|Participación cultural|condicional|habito-lectura
+uso-parque|111|B|Uso de un parque|sistematico|conteo-asistentes,personas-distintas
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas

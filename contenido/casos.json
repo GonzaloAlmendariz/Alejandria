@@ -2880,6 +2880,66 @@
     ]
   },
   {
+    "id": "beneficiarios-centro",
+    "caps": [
+      111
+    ],
+    "caso": "Un centro juvenil tiene un contador en la puerta y ninguna lista. [Un donante quiere saber a cuántos jóvenes atendió en el año, y no cuántas veces se abrió la puerta.]",
+    "metodo": "Encuestar a una de cada tantas visitas y preguntar cuántas veces fue cada joven",
+    "ficha": "personas-distintas",
+    "porque": "El promedio de uno entre las veces convierte las visitas en personas.",
+    "otros": [
+      {
+        "metodo": "Dividir las visitas entre el promedio de veces de los encuestados",
+        "dice": "Los asiduos salen más en la puerta y ese promedio sale alto: daría muy pocos jóvenes."
+      },
+      {
+        "metodo": "Reportar las visitas como beneficiarios",
+        "dice": "Cuenta varias veces a quien volvió."
+      }
+    ]
+  },
+  {
+    "id": "fiesta-patronal",
+    "caps": [
+      111
+    ],
+    "caso": "Una municipalidad quiere saber cuánto dinero trajo la fiesta patronal. [Muchos asistentes son vecinos, y otros vienen cada año a ver a su familia en esas fechas.]",
+    "metodo": "Encuesta a la salida que separa a los de fuera que vinieron por la fiesta",
+    "ficha": "gasto-nuevo",
+    "porque": "Solo ese gasto no habría llegado sin la fiesta.",
+    "otros": [
+      {
+        "metodo": "Asistentes por gasto promedio",
+        "dice": "Suma a los vecinos, que habrían gastado en la misma ciudad."
+      },
+      {
+        "metodo": "Ocupación hotelera de la semana",
+        "dice": "No ve a quien duerme donde la familia, ni dice por qué vino."
+      }
+    ]
+  },
+  {
+    "id": "plaza-renovada",
+    "caps": [
+      111
+    ],
+    "caso": "Se renovó una plaza y se quiere saber si se usa más. [No tiene reja, y la gente entra por seis esquinas.]",
+    "metodo": "Conteos cortos en momentos sorteados, antes y después",
+    "ficha": "uso-parque",
+    "porque": "Unas pocas pasadas bien repartidas estiman las horas de uso y quiénes la usan.",
+    "otros": [
+      {
+        "metodo": "Un contador en cada esquina",
+        "dice": "Cuenta también a quien solo cruza, y cuesta seis equipos."
+      },
+      {
+        "metodo": "Preguntar en las casas si usan la plaza",
+        "dice": "La gente recuerda mal cuánto va. Sirve para saber por qué no va."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
