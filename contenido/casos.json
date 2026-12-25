@@ -2400,6 +2400,66 @@
     ]
   },
   {
+    "id": "suelo-parque",
+    "caps": [
+      103
+    ],
+    "caso": "Se quiere el promedio de plomo de un parque. Tomar tierra es barato y [cada análisis cuesta 200 soles].",
+    "metodo": "Muestras compuestas",
+    "ficha": "muestras-compuestas",
+    "porque": "Se mezcla tierra de muchos sitios y se analizan pocas mezclas.",
+    "otros": [
+      {
+        "metodo": "Pocos sitios, uno por análisis",
+        "dice": "El suelo cambia mucho de un metro a otro, y el error sale grande."
+      },
+      {
+        "metodo": "Muchos análisis, uno por sitio",
+        "dice": "Mejora poco y cuesta varias veces más."
+      }
+    ]
+  },
+  {
+    "id": "tanque-enterrado",
+    "caps": [
+      103
+    ],
+    "caso": "En un terreno puede haber [un derrame de unos 10 metros], y nadie sabe dónde. Se quiere encontrarlo con 95 % de probabilidad.",
+    "metodo": "Malla con distancia según el foco",
+    "ficha": "foco-malla",
+    "porque": "La distancia entre puntos se calcula del tamaño que no se quiere dejar pasar.",
+    "otros": [
+      {
+        "metodo": "Muestras compuestas",
+        "dice": "Mezclar diluye justo el punto que se busca."
+      },
+      {
+        "metodo": "Puntos sorteados al azar",
+        "dice": "Dejan huecos grandes y se amontonan en otros lados."
+      }
+    ]
+  },
+  {
+    "id": "ruido-obra",
+    "caps": [
+      103
+    ],
+    "caso": "Una obra mide el ruido cada minuto durante una hora. [La mayoría de los minutos son tranquilos y unos pocos, muy fuertes.] Se compara con la norma.",
+    "metodo": "Nivel equivalente",
+    "ficha": "promedio-decibeles",
+    "porque": "Se promedia la energía. Los minutos fuertes pesan lo que deben.",
+    "otros": [
+      {
+        "metodo": "Promedio simple de los decibeles",
+        "dice": "Siempre sale más bajo y puede aparentar que cumple."
+      },
+      {
+        "metodo": "El minuto más fuerte",
+        "dice": "La norma se escribe para todo el periodo, no para un minuto."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -4436,6 +4496,86 @@
       {
         "metodo": "Una sola tabla con las 25 regiones",
         "dice": "Sirve de anexo. No es lo que se pidió."
+      }
+    ]
+  },
+  {
+    "id": "anuncio-buscador",
+    "caps": [
+      301
+    ],
+    "caso": "Una tienda paga por aparecer primera cuando alguien escribe su nombre en el buscador, y pregunta [si esas ventas las trae el anuncio].",
+    "metodo": "Ventas que trae la publicidad",
+    "ficha": "publicidad-ventas",
+    "porque": "Se apaga el anuncio en unas zonas al azar y se compara. Quien escribe el nombre de la tienda ya la buscaba.",
+    "otros": [
+      {
+        "metodo": "Embudo de ventas",
+        "dice": "Dice en qué paso se va la gente, no si habría llegado sin el anuncio."
+      },
+      {
+        "metodo": "Evaluación de una campaña",
+        "dice": "Mide si la gente vio el mensaje y cambió de idea."
+      }
+    ]
+  },
+  {
+    "id": "cadena-crece",
+    "caps": [
+      301
+    ],
+    "caso": "Una cadena de farmacias vende 30 % más y abrió doce locales. El cliente pregunta [si a los locales de antes les va mejor].",
+    "metodo": "Ventas en los mismos locales",
+    "ficha": "locales-comparables",
+    "porque": "Se comparan solo los que estaban abiertos los dos años, y se quita la inflación.",
+    "otros": [
+      {
+        "metodo": "Canibalización",
+        "dice": "Mide cuánto le quita un local nuevo a otro. Es el paso siguiente si los de antes bajan."
+      },
+      {
+        "metodo": "Concentración del mercado",
+        "dice": "Compara a la cadena con sus rivales."
+      }
+    ]
+  },
+  {
+    "id": "oferta-aniversario",
+    "caps": [
+      301
+    ],
+    "caso": "Una zapatería que gana 35 de cada 100 soles quiere rebajar 15 % por su aniversario y pregunta [cuánto más tiene que vender].",
+    "metodo": "Ventas que pagan un descuento",
+    "ficha": "descuento-volumen",
+    "porque": "El descuento sale completo de la ganancia, que baja de 35 a 20 por cada 100. Con esos dos números sale el volumen.",
+    "otros": [
+      {
+        "metodo": "Elasticidad del precio",
+        "dice": "Predice cuánto subirán las ventas. Se compara con lo que hace falta."
+      },
+      {
+        "metodo": "Disposición a pagar",
+        "dice": "Pregunta el precio máximo de cada persona."
+      }
+    ]
+  },
+  {
+    "id": "raciones-comedor",
+    "caps": [
+      301
+    ],
+    "caso": "Un comedor popular no sabe cuántas personas vendrán y pregunta [cuántas raciones preparar cada día].",
+    "metodo": "Cantidad para una sola temporada",
+    "ficha": "cuanto-pedir",
+    "porque": "Pesa lo que cuesta que falte contra lo que cuesta que sobre, y de ahí sale con qué frecuencia debe alcanzar.",
+    "otros": [
+      {
+        "metodo": "Tamaño de un pedido",
+        "dice": "Sirve para lo que se guarda, como el arroz. La comida hecha no se guarda."
+      },
+      {
+        "metodo": "Punto de equilibrio",
+        "dice": "Dice desde cuántas ventas se cubre un costo fijo."
       }
     ]
   },
