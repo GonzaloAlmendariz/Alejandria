@@ -507,6 +507,14 @@ clientes-compartidos|88|B|Clientes compartidos entre marcas|penetracion-marca|pr
 presion-publicitaria|88|B|Alcance y frecuencia de una campaña|independencia|evaluar-campana,alcance-combinado
 brecha-servicio|88|B|Brecha entre lo esperado y lo recibido|fiabilidad|importancia-desempeno,nps
 prueba-conceptos|88|B|Prueba de conceptos|orden-preguntas|conjunto,intencion-compra
+duracion-lactancia|89|C|Duración de la lactancia|esperanza,var-combinacion|supervivencia,tabla-vida
+union-temprana|89|B|Unión antes de los 18 años|supervivencia|violencia-encuesta
+asistencia-escolar|89|B|Asistencia escolar|poblacion|cobertura-registro
+sin-estudio-empleo|89|B|Jóvenes que no estudian ni trabajan|empleo|uso-tiempo,empleo-informal
+acceso-internet|89|B|Acceso y uso de internet|persona-hogar|tamano-hogar,encuesta-internet
+niveles-electricidad|89|B|Niveles de acceso a la electricidad|agua-saneamiento|deficit-vivienda
+estrategias-comida|89|B|Estrategias ante la falta de comida|hambre|diversidad-dieta
+ingreso-minimo|89|B|Ingreso mínimo declarado|pobreza,log|ricos-encuesta,bienestar
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
