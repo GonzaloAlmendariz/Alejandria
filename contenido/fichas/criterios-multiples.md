@@ -192,6 +192,7 @@ Se calcula, para cada criterio, el peso que haría empatar a la primera con la s
 - **El costo va aparte.** Se compara el valor con lo que cuesta, y así se ve cuánto se paga por cada mejora.
 - **No quita la política.** Los pesos son una decisión de alguien. El método la hace visible.
 - **Contar dos veces lo mismo.** Si dos criterios miden casi lo mismo, ese tema pesa el doble sin que nadie lo decidiera.
+- **Quien decide no quiere fijar pesos.** Se le muestra qué cede con cada opción: [[varios-objetivos]].
 
 ## En R
 ```r

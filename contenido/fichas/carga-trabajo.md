@@ -99,6 +99,7 @@ La primera.
 - **Los centros muy chicos** necesitan un mínimo para abrir todos los días, aunque la cuenta dé 0.4 personas.
 - **Las guardias se calculan aparte.** Una persona de turno está ocupada aunque nadie llegue.
 - **A veces no falta gente:** sobra papeleo, o la [[cuello-botella|etapa lenta]] es otra. Bajar $a$ de 40 a 20 % rinde lo mismo que contratar un tercio más.
+- **Falta acomodar los descansos.** El número de personas se convierte en un horario en [[turnos-personal]].
 
 ## Para el informe
 :::anota
