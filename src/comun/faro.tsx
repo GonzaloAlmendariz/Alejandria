@@ -2,15 +2,17 @@ import { useMemo, useSyncExternalStore } from "react";
 import { capituloDe, PARTES } from "../catalogo";
 import { circ, lin, pol } from "../figuras/kit";
 
-type Vano = readonly [x: number, y: number, w: number, h: number];
-/** Dónde va cada ventana. La casa es Estadística; la torre, Encuestas; la cima, Evaluación de impacto; el muelle, Matemática.
- *  Un capítulo nuevo toma el lugar siguiente de su parte. Si una parte crece más que sus vanos, el último capítulo queda sin ventana y se abre desde el temario. */
+/** Lugar y tamaño de una ventana, y cuánto crece a cada lado lo que responde al ratón. Sin ese margen, la ventana no abre nada: donde hay muchas, no se acertaría. */
+type Vano = readonly [x: number, y: number, w: number, h: number, mx?: number, my?: number];
+/** La casa es Estadística; la torre, Encuestas; la cima, Evaluación de impacto; el muelle, Matemática.
+ *  Un capítulo nuevo toma el lugar siguiente de su parte. Si una parte crece más que sus lugares, el último capítulo queda sin ventana y se abre desde el temario. */
 function vanos(clave: string, n: number): Vano[] {
-  const pares = (xs: number[], ys: number[], w: number, h: number) => ys.flatMap((y) => xs.map((x): Vano => [x, y, w, h]));
-  if (clave === "matematica") return [300, 362, 470, 532, 594].map((x) => [x, 712, 26, 14]);
-  if (clave === "estadistica") return [...pares([396, 456], [606, 542, 478], 20, 32), ...[606, 542, 478].map((y): Vano => [426, y, 20, 32]), ...[606, 542, 478].map((y): Vano => [510, y, 14, 32])];
-  if (clave === "muestreo") return n <= 6 ? pares([432, 460], [382, 342, 302], 13, 24) : pares([432, 460], [390, 360, 330, 300], 13, 18);
-  return n <= 3 ? [248, 224, 200].map((y) => [438, y, 14, 16]) : pares([437, 460], [254, 236, 218, 200], 10, 11);
+  const por = (xs: number[], ys: number[], ...m: readonly [number, number, number?, number?]) => ys.flatMap((y) => xs.map((x): Vano => [x, y, ...m]));
+  const pisos = [606, 542, 478];
+  if (clave === "matematica") return por([300, 362, 470, 532, 594], [712], 26, 14, 12, 9);
+  if (clave === "estadistica") return n <= 6 ? por([396, 456], pisos, 20, 32, 12, 9) : [...por([396, 456], pisos, 20, 32, 5, 9), ...por([426], pisos, 20, 32, 5, 9), ...por([510], pisos, 14, 32, 8, 9)];
+  if (clave === "muestreo") return n <= 6 ? por([432, 460], [382, 342, 302], 13, 24, 12, 9) : por([432, 460], [390, 360, 330, 300], 13, 18, 7, 6);
+  return n <= 3 ? por([438], [248, 224, 200], 14, 16, 12, 9) : por([437, 459], [252, 235, 218, 201], 10, 11);
 }
 
 const T = "#15171b", A = "#f3be3e", R = "#cf3a26";
@@ -23,10 +25,10 @@ const oye = (f: () => void) => { conRaton.addEventListener("change", f); return 
 export function Faro({ luces, nuevas }: { luces: ReadonlyMap<number, number>; nuevas: ReadonlySet<number> }) {
   const abre = useSyncExternalStore(oye, () => conRaton.matches);
   const dibujo = useMemo(() => {
-    const ventana = (cap: number, [x, y, w, h]: Vano) => {
+    const ventana = (cap: number, [x, y, w, h, mx, my]: Vano) => {
       const l = luces.get(cap) ?? 0, alto = l === 2 ? h : h / 2;
-      const mx = w < 14 && h < 24 ? 5 : w === 20 ? 5 : 7, my = h < 14 ? 3 : 5, vidrio = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${T}"/>${l ? `<rect x="${x}" y="${y + h - alto}" width="${w}" height="${alto}" fill="${A}"${nuevas.has(cap) ? ' class="nueva"' : ""}/>` : ""}`;
-      return abre ? `<a href="#/capitulo/${cap}" tabindex="-1"><title>${cap}. ${capituloDe(cap).titulo}</title><rect x="${x - mx}" y="${y - my}" width="${w + 2 * mx}" height="${h + 2 * my}" fill="transparent"/>${vidrio}</a>` : vidrio;
+      const vidrio = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${T}"/>${l ? `<rect x="${x}" y="${y + h - alto}" width="${w}" height="${alto}" fill="${A}"${nuevas.has(cap) ? ' class="nueva"' : ""}/>` : ""}`;
+      return abre && mx && my ? `<a href="#/capitulo/${cap}" tabindex="-1"><title>${cap}. ${capituloDe(cap).titulo}</title><rect x="${x - mx}" y="${y - my}" width="${w + 2 * mx}" height="${h + 2 * my}" fill="transparent"/>${vidrio}</a>` : vidrio;
     };
     const ventanas = (clave: string) => { const caps = PARTES.find((p) => p.clave === clave)!.caps, v = vanos(clave, caps.length); return caps.slice(0, v.length).map((c, i) => ventana(c, v[i])).join(""); };
     let s = `<rect width="760" height="960" fill="var(--parte-estadistica)"/>`;
