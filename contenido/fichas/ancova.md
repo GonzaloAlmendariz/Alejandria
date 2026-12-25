@@ -219,6 +219,7 @@ Si $\rho$ es chica, $1-\rho^2$ es casi 1 y la medición inicial aporta poco. Con
 - **No se ajusta por algo medido después** de empezar el programa: puede ser parte del efecto. Ve [[malos|malos controles]].
 - **Con muchos ajustes y poca gente** se pierde lo ganado. Con 20 personas por grupo, uno o dos datos bastan.
 - **Quien falta en la medición inicial** no se descarta. Se le pone un valor fijo y se agrega una indicadora de que faltaba.
+- **Con dinero para dos encuestas y resultados que saltan de mes a mes,** puede ser mejor medir dos veces al final: ve [[varias-mediciones|varias mediciones por persona]].
 
 ## En R
 ```r

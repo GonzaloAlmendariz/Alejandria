@@ -93,6 +93,7 @@ La primera.
 - **Si la teoría del cambio se escribió al final,** siempre va a coincidir con lo que pasó.
 - **Si hay grupo de comparación posible,** conviene usarlo.
 - **Si a las personas entrevistadas las propuso solo el proyecto.** Quiénes van se decide con una regla escrita: [[seleccion-casos|selección de casos]].
+- **Para saber dónde y para quién funciona,** se completa con una [[evaluacion-realista|evaluación realista]].
 
 ## Para el informe
 :::anota
