@@ -8,6 +8,7 @@ import { intervalo } from "./intervalo";
 import type { Modelo } from "./modelo";
 import { programa } from "./programa";
 import { regiones } from "./regiones";
+import { resultado } from "./resultado";
 import { sinSorteo } from "./sinSorteo";
 import { sintesis } from "./sintesis";
 import { tamano } from "./tamano";
@@ -17,5 +18,5 @@ export const MODELOS: Record<string, Modelo> = {
   "cuanta-gente": tamano, "alumnos-aula": aulas, "entre-regiones": regiones, "escribir-ficha": fichaTecnica,
   "dos-grupos": dosGrupos, "dos-mediciones": dosMediciones, "explicar-intervalo": intervalo, funciono: programa,
   "revisar-base": revision, "sin-sorteo": sinSorteo,
-  "comparar-costos": costos, "juntar-estudios": sintesis, "revisar-informe": informe,
+  "comparar-costos": costos, "juntar-estudios": sintesis, "revisar-informe": informe, "resultado-esperado": resultado,
 };

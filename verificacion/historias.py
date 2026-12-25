@@ -90,3 +90,28 @@ dice("tanques", "14, 29, 41 y 60", "la estimación es 74", "unos 14 números")
 
 assert 8500 / 110000 < 0.1 and round(60000 * 2.58999, -3) == 155000
 dice("yute", "menos de una décima parte", "8500 libras", "155 000")
+
+# Evaluaciones famosas: porcentajes y diferencias que se cuentan en el texto.
+v, a, s = 57 / 200745, 142 / 201229, 157 / 338778
+assert [round(1e5 * x) for x in (v, a, s)] == [28, 71, 46]
+assert round(100 * (1 - v / a)) == 60 and round(100 * (1 - v / s)) == 39
+dice("polio", "| 57 | 28 |", "| 142 | 71 |", "| 157 | 46 |", "evita 60 %", "solo 39 %")
+
+assert [round(100 * x) for x in (4 / 55, 15 / 52, 12 / 55, 24 / 52)] == [7, 29, 22, 46]
+dice("estreptomicina", "7 % frente a 29 %", "22 % frente a 46 %", "murieron 8 más", "9 más")
+
+assert 506 == 2 * 253
+assert -1228 < 851 < 886 < 1466
+
+muertes1, partos1 = 237 + 518 + 274 + 260 + 241 + 459, 3036 + 3287 + 3060 + 3157 + 3492 + 4010
+muertes2, partos2 = 86 + 202 + 164 + 68 + 66 + 105, 2442 + 2659 + 2739 + 2956 + 3241 + 3754
+assert (muertes1, partos1, muertes2, partos2) == (1989, 20042, 691, 17791)
+cerca(100 * muertes1 / partos1, 9.9, 0.05), cerca(100 * muertes2 / partos2, 3.9, 0.05)
+cerca(100 * 57 / 312, 18.3, 0.05), cerca(100 * 6 / 312, 1.9, 0.05), cerca(100 * 45 / 3556, 1.3, 0.05)
+dice("semmelweis", "1989 de 20 042", "691 de 17 791", "45 de 3556", "18.3 %", "1.9 %")
+
+assert round(100 * 16 / 17) == 94 and round(100 * 40 / 648) == 6 and round(0.05 * 648) == 32 and 648 - 40 == 608
+dice("susto", "94 %"), dice("patrullas", "608", "unas 32")
+assert 320 + 186 == 506
+dice("progresa", "506 comunidades, 320", "186")
+assert 8506 + 8102 == 16608 and 164 > 122

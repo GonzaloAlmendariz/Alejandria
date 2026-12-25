@@ -247,6 +247,18 @@ for programas, P, s in ((PROGRAMAS, 60000, 25), (PROGRAMAS, 60000, 5), ([("A", 5
 assert CASOS["comparar-costos"][0]["cifras"] == ["S/ 15", 500, "4000", "S/ 90"]
 
 
+# Resultado esperado: se reparte a la población en grupos y se cuentan, con fracciones, los que cambian.
+for datos in ({}, dict(m=400), dict(m=""), dict(u=100, m=800), dict(y=75, e=10, m=""), dict(G=500, c=100, u=80, e=30, C=48000, m=390)):
+    d = dict(G=10000, c=70, u=50, y=40, e=12, C=630000, m=2000) | datos
+    usan = F(d["G"]) * F(d["c"], 100) * F(d["u"], 100)
+    con, sin = usan * F(d["y"] + d["e"], 100), usan * F(d["y"], 100)
+    por, meta = float(d["C"] / (con - sin)), d["m"]
+    corto = bool(meta) and con - sin < meta
+    caso("resultado-esperado", [round(usan), round(con - sin), f"S/ {round(por)}" if por >= 100 else f"S/ {por:.1f}", f"{float(100 * (con - sin) / d['G']):.1f} puntos"],
+         [f"{round(con)} tendrán el resultado", f"y {round(sin)} lo tendrían también"] + (["no tiene respaldo" if corto else "cabe en este"] if meta else []), [] if meta else ["meta"], avisos=int(corto) + int(d["y"] >= 70), **datos)
+assert CASOS["resultado-esperado"][0]["cifras"] == [3500, 420, "S/ 1500", "4.2 puntos"]
+
+
 # Síntesis: el promedio se busca como el punto con menor suma de cuadrados, y la variación, igualando Q a lo que se espera.
 def minimo(E, tau2):
     a, b = min(y for y, _ in E), max(y for y, _ in E)
