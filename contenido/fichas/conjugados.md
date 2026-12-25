@@ -1,7 +1,7 @@
 ---
 en: conjugate priors, beta-binomial model
 simbolos: ["Beta(a, b)"]
-alias: [bayes completo, estimación bayesiana, intervalo creíble, intervalo bayesiano, distribución a priori, a priori, previa, posterior, prior, beta binomial, distribución beta, credible interval, conjugadas]
+alias: [bayes completo, estimación bayesiana, intervalo creíble, intervalo bayesiano, distribución a priori, a priori, previa, posterior, distribución beta, prior, credible interval, conjugadas]
 preguntas: ["¿Cómo combino una encuesta anterior con una nueva?", "¿Qué es un intervalo creíble?"]
 respuesta: "Lo que creías antes se escribe como si fueran entrevistas ya hechas. Se suman a las nuevas, y el resultado es una distribución para el valor real."
 formula: |
@@ -136,6 +136,7 @@ $1/32=3.1\,\%$.
 - **Beta(0, 0) no es "no saber nada".** No es una densidad: su área no es finita.
 - **Con conglomerados,** $k$ de $n$ exagera la precisión. Una salida es usar el tamaño efectivo.
 - **La previa es una decisión y se defiende.** Cómo se elige está en [[elegir-previa]], y qué se escribe, en [[informe-bayes]].
+- **Para describir porcentajes que cambian de un lugar a otro** se usa la misma curva: [[beta-porcentajes]].
 
 ## En R
 ```r

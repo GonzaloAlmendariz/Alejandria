@@ -642,6 +642,23 @@ mapa-enganoso|91|B|Lectura de un mapa de t-SNE o UMAP|mapa-distancias|cuantos-gr
 discriminante|91|C|Análisis discriminante|mahalanobis,clasificacion|si-no
 cuantos-factores|91|B|Número de factores|factorial|componentes
 girar-factores|91|B|Rotación de factores|factorial|cuantos-factores
+chebyshev|92|C|Garantía sin conocer la forma|varianzas|normal
+grandes-numeros|92|C|Ley de los grandes números|chebyshev,error-estandar|limite-central
+jensen|92|C|Desigualdad de Jensen|derivada,taylor,varianzas|promedio-enganoso
+desde-uniforme|92|B|Simulación a partir de un puesto|altura-prob,cuantiles|simulacion-montecarlo
+minimo-maximo|92|B|El primero y el último de varios|independencia,altura-prob|promedio-enganoso
+intentos|92|B|Intentos hasta el primer éxito|independencia|exponencial
+coleccion|92|B|Uno de cada tipo|intentos|estratos
+suma-azar|92|C|Total de una cantidad incierta|promedio-grupo,entre-dentro|poisson
+gamma-esperas|92|B|Suma de esperas|exponencial,poisson|lognormal
+weibull|92|B|Riesgo que cambia con la edad|exponencial|supervivencia
+beta-porcentajes|92|B|Porcentajes que varían entre lugares|binomial,varianzas|conjugados
+cola-larga|92|B|Colas largas|lognormal,cuantiles|gini
+benford|92|B|Primer dígito|log,ji|duplicados
+normal-dos|92|C|Dos campanas relacionadas|normal,correlacion,var-combinacion|recta
+estado-estable|92|C|Nivel al que llegan entradas y salidas|condicional,intentos,matriz-transicion|incidencia
+suficiente|92|B|Resumen sin pérdida|verosimilitud,contar-muestras|buen-estimador
+reemplazar-estimacion|92|B|Uso de un valor estimado|error-estandar,grandes-numeros|t-no-z
 policorica|91|B|Correlación entre preguntas de pocas opciones|correlacion,normal|factorial
 probar-normalidad|90|B|Pruebas de normalidad|limite-central,ajuste-distribucion|dos-medias
 seleccion-por-pasos|69|B|Selección automática de variables|valor-p,coeficiente|muchas,contraccion

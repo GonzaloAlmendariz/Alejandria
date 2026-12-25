@@ -1,7 +1,7 @@
 ---
 en: consistency, efficiency, properties of estimators
 simbolos: ["ECM(θ̂)"]
-alias: [consistencia, consistente, eficiencia, eficiente, estimador consistente, estimador eficiente, propiedades de los estimadores, consistency, efficiency, media o mediana, desigualdad de chebyshev]
+alias: [consistencia, consistente, eficiencia, eficiente, estimador consistente, estimador eficiente, propiedades de los estimadores, consistency, efficiency, media o mediana]
 preguntas: ["¿Qué hace bueno a un estimador?", "¿Es mejor la media o la mediana?"]
 respuesta: "Un buen estimador no tiene sesgo, varía poco entre muestras y se acerca al valor real con más datos."
 formula: |

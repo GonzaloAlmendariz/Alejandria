@@ -3498,5 +3498,65 @@
         "dice": "Pide fijar antes cuántos factores hay y qué pregunta va en cada uno."
       }
     ]
+  },
+  {
+    "id": "viviendas-por-manzana",
+    "caps": [
+      92
+    ],
+    "caso": "Acepta la entrevista [una de cada cinco viviendas], y se quiere saber cuántas asignar para conseguir al menos una por manzana.",
+    "metodo": "Distribución geométrica",
+    "ficha": "intentos",
+    "porque": "Se repite un intento con la misma probabilidad hasta que resulte. Con 14 viviendas se consigue en 95 de cada 100 manzanas.",
+    "otros": [
+      {
+        "metodo": "Dividir 1 entre la tasa de aceptación",
+        "dice": "Da 5, que es el promedio. Una de cada tres manzanas quedaría vacía."
+      },
+      {
+        "metodo": "Distribución de Poisson",
+        "dice": "Cuenta hechos en un tiempo o un espacio, sin un número de intentos."
+      }
+    ]
+  },
+  {
+    "id": "gasto-diario-posta",
+    "caps": [
+      92
+    ],
+    "caso": "Una posta quiere saber cuánto varía su gasto del día, y [no sabe cuántos pacientes llegarán ni cuánto costará cada uno].",
+    "metodo": "Varianza de una suma con cantidad al azar",
+    "ficha": "suma-azar",
+    "porque": "El total varía por los montos y por la cantidad de pacientes. Las dos partes se suman.",
+    "otros": [
+      {
+        "metodo": "Error estándar de un promedio",
+        "dice": "Supone que la cantidad de pacientes se conoce."
+      },
+      {
+        "metodo": "Desviación de los costos por el número promedio",
+        "dice": "Deja fuera los días con muchos o con pocos pacientes."
+      }
+    ]
+  },
+  {
+    "id": "ventas-concentradas",
+    "caps": [
+      92
+    ],
+    "caso": "En una encuesta a empresas, [tres de ellas suman la mitad de las ventas] y el promedio cambia mucho si falta una.",
+    "metodo": "Análisis de una cola larga",
+    "ficha": "cola-larga",
+    "porque": "Unos pocos casos llevan buena parte del total. El error estándar común no es confiable.",
+    "otros": [
+      {
+        "metodo": "Quitar los valores atípicos",
+        "dice": "Son empresas reales. Sin ellas el total queda por la mitad."
+      },
+      {
+        "metodo": "Intervalo de confianza de siempre",
+        "dice": "Con una cola así acierta mucho menos que 95 %."
+      }
+    ]
   }
 ]
