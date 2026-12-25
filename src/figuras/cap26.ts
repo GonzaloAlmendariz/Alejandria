@@ -133,7 +133,7 @@ export const jiTF: Figura = (c) => {
     const v = m.valor(), f = (x: number) => densidad[que](x, v), W = s.ancho(), H = 260, r = que === "ji" ? [0, v < 7 ? 20 : v < 17 ? 40 : 70] : que === "t" ? [-5, 5] : [0, 6], n = 260; let area = 0, corte = r[1];
     // El 5 % más alejado, sumando la curva desde cero. Con x = u² la suma no se pierde junto al cero, donde la curva puede ser infinita. En la t van las dos colas.
     const paso = 0.004, meta = que === "t" ? 0.475 : 0.95;
-    for (let u = 0; u < 30; u += paso) { const w = u + paso / 2; mas = f(w * w) * 2 * w * paso; if (area + mas >= meta) { corte = (u + (paso * (meta - area)) / mas) ** 2; break; } area += mas; }
+    for (let u = 0; u < 30; u += paso) { const w = u + paso / 2, mas = f(w * w) * 2 * w * paso; if (area + mas >= meta) { corte = (u + (paso * (meta - area)) / mas) ** 2; break; } area += mas; }
     const tope = que === "t" ? 0.42 : que === "f" ? 0.8 : v <= 2 ? 0.55 : Math.max(...hasta(n).map((i) => f((r[1] * i) / n))) * 1.1, P = plano(W, H, { x: [r[0], r[1]], y: [0, tope], xs: que === "ji" ? hasta(r[1] / 10).map((i) => 10 * i) : que === "t" ? [-4, -2, 0, 2, 4] : [0, 1, 2, 3, 4, 5, 6], izq: 6, der: 8, arr: 8, aba: 30 }), g = (x: number) => Math.min(tope, f(x));
     const cola = (de: number, a: number) => { const p: P2[] = []; for (let i = 0; i <= 60; i++) { const x = de + ((a - de) * i) / 60; p.push([P.X(x), P.Y(g(x))]); } return de >= a ? "" : pol([[P.X(de), P.Y(0)], ...p, [P.X(a), P.Y(0)]], C.estimacion); };
     const centro = que === "ji" ? v : que === "f" ? 1 : 0;
