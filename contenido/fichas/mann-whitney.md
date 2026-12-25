@@ -95,6 +95,7 @@ La pregunta decide la prueba, no la forma de los datos. Con cientos de hogares, 
 - **Si las variaciones son muy distintas,** el valor p puede fallar aunque la probabilidad sea un medio.
 - **En una encuesta compleja,** se usa `svyranktest`, que toma en cuenta el diseño.
 - **Con tres o más grupos** está [[kruskal]].
+- **Hace falta decir de cuánto es la diferencia.** La medida que acompaña a esta prueba es la [[diferencia-tipica]].
 
 ## En R
 ```r

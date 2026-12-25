@@ -6338,5 +6338,65 @@
         "dice": "Calcula kilos de residuos."
       }
     ]
+  },
+  {
+    "id": "espera-mediana",
+    "caps": [
+      207
+    ],
+    "caso": "Se midió la espera de 40 pacientes elegidos al azar. Hay varias esperas larguísimas y se quiere [un margen para la espera mediana].",
+    "metodo": "Intervalo con datos ordenados",
+    "ficha": "intervalo-mediana",
+    "porque": "Usa dos esperas de la lista y no supone ninguna forma.",
+    "otros": [
+      {
+        "metodo": "Media más y menos 1.96 errores",
+        "dice": "Da el margen de otra medida, y las esperas largas lo ensanchan."
+      },
+      {
+        "metodo": "Rango entre el 5 y el 95 %",
+        "dice": "Dice dónde está la gente, no cuánto puede variar la mediana."
+      }
+    ]
+  },
+  {
+    "id": "precios-digitados",
+    "caps": [
+      207
+    ],
+    "caso": "Una base de 300 precios tiene cerca de 5 % con [la coma mal puesta], y ya no se puede volver a las fichas. Se pide el precio promedio del centro.",
+    "metodo": "Media recortada al 20 %",
+    "ficha": "media-recortada",
+    "porque": "Con 5 % de errores, ninguno entra en el promedio.",
+    "otros": [
+      {
+        "metodo": "Media común",
+        "dice": "Un precio cien veces mayor la arrastra."
+      },
+      {
+        "metodo": "Quitar solo los más altos",
+        "dice": "También hay precios divididos entre cien. Recortar un lado empuja el resultado."
+      }
+    ]
+  },
+  {
+    "id": "tendencia-pandemia",
+    "caps": [
+      207
+    ],
+    "caso": "Hay 12 años de visitas a un museo y [uno de ellos casi no abrió]. Se quiere la tendencia sin decidir a mano qué año borrar.",
+    "metodo": "Pendiente mediana",
+    "ficha": "recta-medianas",
+    "porque": "El año raro entra en 11 de las 66 parejas y casi no mueve la mediana.",
+    "otros": [
+      {
+        "metodo": "Mínimos cuadrados",
+        "dice": "Un año muy bajo cerca del final cambia la pendiente."
+      },
+      {
+        "metodo": "Resta entre el último y el primero",
+        "dice": "Usa dos años de los doce."
+      }
+    ]
   }
 ]

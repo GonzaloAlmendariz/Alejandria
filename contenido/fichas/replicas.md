@@ -269,6 +269,7 @@ $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$ y $(-1,-1,1)$. $\delta_1\delta_2$ vale $1,-1
 - **El jackknife falla con la mediana** y otros percentiles.
 - **Con pocas UPM,** las réplicas no agregan información. Los grados de libertad son los mismos.
 - **Las réplicas deben rehacer todo el proceso.** Si calibraste, cada réplica se vuelve a calibrar. Las bases oficiales suelen traerlo hecho.
+- **Con una muestra simple de personas,** se quita una persona cada vez: [[quitar-uno]].
 
 :::anota
 $$\text{mediana de }\{10,\,12,\,\n{1}{20},\,\n{2}{31},\,35\}$$
