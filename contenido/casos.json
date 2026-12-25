@@ -540,7 +540,7 @@
     ]
   },
   {
-    "id": "ingreso-en-blanco",
+    "id": "control-en-blanco",
     "caps": [
       29
     ],
@@ -856,6 +856,26 @@
       {
         "metodo": "Grupos focales",
         "dice": "Delante de sus colegas es todavía más difícil admitir que no lo usan."
+      }
+    ]
+  },
+  {
+    "id": "ingreso-en-blanco",
+    "caps": [
+      33
+    ],
+    "caso": "De 1000 personas entrevistadas, 150 [contestaron todo menos su ingreso]. Se quiere usar la base completa.",
+    "metodo": "Imputación por donante",
+    "ficha": "imputar-donante",
+    "porque": "La persona está en la muestra y falta un solo dato. Se toma el de alguien parecido y el margen se ajusta.",
+    "otros": [
+      {
+        "metodo": "Ajuste de pesos por falta de respuesta",
+        "dice": "Es para quienes no dieron ninguna respuesta. Aquí se perdería todo lo demás que sí contestaron."
+      },
+      {
+        "metodo": "Reemplazo de la vivienda",
+        "dice": "Se entrevistaría a otra persona, y ya hay una entrevista casi completa."
       }
     ]
   }
