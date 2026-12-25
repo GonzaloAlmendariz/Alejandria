@@ -149,6 +149,18 @@ tres-pruebas|20|B|Tres pruebas con la verosimilitud|curvatura,valor-p|
 np|20|B|Lema de Neyman y Pearson|maximo-curva,poder|
 tcl-demo|20|B|Demostración del límite central|limite-central,taylor,esperanza-cont|
 conjugados|20|B|Distribuciones conjugadas|verosimilitud,densidad|
+respuesta-pasos|21|B|Proceso de respuesta|error-total|
+redaccion|21|B|Redacción de preguntas|respuesta-pasos|
+escalas|21|B|Escala de respuesta|varianzas,respuesta-pasos|likert
+aquiescencia|21|B|Aquiescencia|escalas|sensible
+orden-preguntas|21|B|Orden de las preguntas|sorteo,respuesta-pasos|dos-sorteos
+recuerdo|21|C|Período de recuerdo|sesgo-varianza,respuesta-pasos|pedacitos
+cognitiva|21|B|Entrevista cognitiva|respuesta-pasos,independencia|
+prueba-piloto|21|B|Prueba piloto|cognitiva,intervalo|
+traduccion|21|B|Traducción de un cuestionario|cognitiva,sorteo|validez
+conjunto|21|B|Análisis conjunto|sorteo,agrupados|
+kappa|21|C|Acuerdo entre codificadores|covarianza,independencia,fiabilidad|
+nps|21|C|Índice de recomendación (NPS)|covarianza,cuanta-gente|var-combinacion
 teoria-cambio|23|B|Teoría del cambio|contrafactual|
 marco-logico|23|B|Marco lógico|teoria-cambio|
 indicadores|23|B|Indicadores y metas|teoria-cambio|validez
@@ -181,3 +193,11 @@ lognormal|26|B|Distribución lognormal|normal|log,centro
 exponencial|26|B|Distribución exponencial|poisson|
 ji-t-f|26|B|Chi cuadrado, t y F|normal|t-no-z,ji
 ajuste-distribucion|26|B|Comparación con una distribución|normal,cuantiles|ji
+regresion-media|31|C|Regresión a la media|promedio-grupo,covarianza,recta,linea-base|
+series-interrumpidas|31|B|Series de tiempo interrumpidas|recta,contrafactual|did,rd
+triple-diferencia|31|B|Triple diferencia|paralelas|efectos-grupo
+doble-robustez|31|C|Doble robustez|emparejar,promedio-grupo|recta
+no-medido|31|B|Sensibilidad a un factor no medido|omitida,emparejar|aguanta
+mediacion|31|B|Mediación|sorteo,malos,omitida|varias-versiones
+contribucion|31|B|Análisis de contribución|teoria-cambio,contrafactual|
+rastreo-procesos|31|B|Rastreo de procesos|condicional,contribucion|
