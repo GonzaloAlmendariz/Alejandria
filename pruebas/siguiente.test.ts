@@ -24,7 +24,8 @@ describe("ficha siguiente", () => {
       if (f.cap !== cap) { cambios++; cap = f.cap; }
       vistas.add(x.id); e.push(responde(x.id));
     }
-    expect(vistas.size).toBe(fichas.filter((f) => f.escrita).length); expect(cambios).toBeLessThan(45);
+    expect(vistas.size).toBe(fichas.filter((f) => f.escrita).length); // Lo mínimo es un cambio por capítulo: se admite volver a uno de cada cuatro.
+    expect(cambios).toBeLessThan(1.25 * new Set(fichas.map((f) => f.cap)).size);
   });
   it("después de una sola ficha, sea cual sea, propone algo relacionado con ella", () => {
     for (const f of fichas) {
