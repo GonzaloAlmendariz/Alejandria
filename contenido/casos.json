@@ -2160,6 +2160,66 @@
     ]
   },
   {
+    "id": "lactancia-sin-fechas",
+    "caps": [
+      89
+    ],
+    "caso": "Una encuesta visita a madres con niños de 0 a 3 años. Quiere saber [cuántos meses dura la lactancia], y muchas no recuerdan fechas.",
+    "metodo": "Duración de la lactancia",
+    "ficha": "duracion-lactancia",
+    "porque": "Usa si el niño toma hoy y su edad. Suma la parte que sigue a cada edad.",
+    "otros": [
+      {
+        "metodo": "Preguntar cuántos meses dio de lactar",
+        "dice": "Las respuestas se amontonan en 6 y en 12."
+      },
+      {
+        "metodo": "Usar solo a los niños que ya dejaron",
+        "dice": "Deja fuera a los que toman por más tiempo."
+      }
+    ]
+  },
+  {
+    "id": "crisis-semana-a-semana",
+    "caps": [
+      89
+    ],
+    "caso": "Tras una inundación hay que saber cada semana [qué están haciendo los hogares para poder comer].",
+    "metodo": "Estrategias ante la falta de comida",
+    "ficha": "estrategias-comida",
+    "porque": "Cinco preguntas sobre los últimos siete días, con pesos fijos.",
+    "otros": [
+      {
+        "metodo": "Escala de hambre de los últimos doce meses",
+        "dice": "Junta la inundación con once meses anteriores."
+      },
+      {
+        "metodo": "Pesar y medir a los niños",
+        "dice": "Tarda semanas en mostrar un cambio, y mide otra cosa."
+      }
+    ]
+  },
+  {
+    "id": "luz-pocas-horas",
+    "caps": [
+      89
+    ],
+    "caso": "Casi todos los hogares de un distrito están conectados. El municipio quiere saber [para qué les alcanza la electricidad y qué la frena].",
+    "metodo": "Niveles de acceso a la electricidad",
+    "ficha": "niveles-electricidad",
+    "porque": "Mira horas, noche, capacidad y costo, y señala el aspecto más bajo.",
+    "otros": [
+      {
+        "metodo": "Porcentaje de hogares conectados",
+        "dice": "Ya se sabe que son casi todos."
+      },
+      {
+        "metodo": "Consumo promedio por hogar",
+        "dice": "No dice si consumen poco por falta de horas o de dinero."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
