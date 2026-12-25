@@ -2460,6 +2460,66 @@
     ]
   },
   {
+    "id": "presion-region",
+    "caps": [
+      104
+    ],
+    "caso": "Una región quiere saber qué parte de sus adultos tiene presión elevada. [Se visitará cada casa una sola vez.]",
+    "metodo": "Tres tomas y promedio de las dos últimas",
+    "ficha": "presion-tomas",
+    "porque": "La presión de una persona varía entre tomas. Promediar evita contar de más.",
+    "otros": [
+      {
+        "metodo": "Una toma por persona, con más personas",
+        "dice": "Más gente achica el error, y el porcentaje sigue exagerado."
+      },
+      {
+        "metodo": "Preguntar si le dijeron que es hipertenso",
+        "dice": "Deja fuera a quienes nunca se midieron."
+      }
+    ]
+  },
+  {
+    "id": "obesidad-barata",
+    "caps": [
+      104
+    ],
+    "caso": "Hay dinero para llevar balanza a [la quinta parte de las casas]. En todas se puede preguntar el peso. Se quiere el porcentaje con obesidad.",
+    "metodo": "Preguntar a todos y medir a una parte sorteada",
+    "ficha": "peso-declarado",
+    "porque": "La parte medida dice cuánto se equivoca la pregunta, y con eso se corrige el total.",
+    "otros": [
+      {
+        "metodo": "Preguntar a todos y publicar eso",
+        "dice": "Sale de menos, porque la gente se quita kilos."
+      },
+      {
+        "metodo": "Medir solo a quienes digan que pesan mucho",
+        "dice": "Los que se quitaron kilos quedarían sin medir."
+      }
+    ]
+  },
+  {
+    "id": "dos-reglas-anemia",
+    "caps": [
+      104
+    ],
+    "caso": "Un gobierno regional compara la anemia de 2021 con la de 2025. [Entre las dos cambió la norma.]",
+    "metodo": "Recalcular las dos con la misma regla",
+    "ficha": "anemia-altitud",
+    "porque": "La hemoglobina medida está en la base. Se aplica el mismo ajuste y el mismo límite a los dos años.",
+    "otros": [
+      {
+        "metodo": "Restar las dos cifras publicadas",
+        "dice": "Mezcla el cambio de regla con el de los niños."
+      },
+      {
+        "metodo": "Corregir la segunda con el cambio promedio del país",
+        "dice": "El efecto de la regla depende de la altura de cada lugar."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38

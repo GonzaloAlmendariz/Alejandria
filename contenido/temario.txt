@@ -548,6 +548,14 @@ dias-excedidos|103|B|Días sobre un límite|poblacion|periodo-retorno,no-respond
 concentracion-caudal|103|B|Concentración con caudal|promedio-grupo|did
 duplicados-blancos|103|B|Duplicados y blancos|varianzas|limites-acuerdo,supervision
 sensor-barato|103|B|Corrección de un sensor|recta|limites-acuerdo
+presion-tomas|104|C|Varias tomas de presión|var-combinacion,normal,esperanza,sumatorias|regresion-media,fiabilidad
+anemia-altitud|104|B|Anemia y altitud|endes|cambio-pregunta,talla-edad
+peso-declarado|104|B|Peso y talla declarados|error-total,dos-fases|talla-edad
+bienestar-cinco|104|B|Índice de bienestar WHO-5|bienestar|prevalencia-tamizaje,aviso-riesgo
+actividad-fisica|104|B|Actividad física|uso-tiempo|centro
+consumo-alcohol|104|B|Consumo de alcohol|consumo-ventas|sensible
+salud-eq5d|104|B|Calidad de vida en salud|promedio-grupo|avad
+aviso-riesgo|104|B|Respuestas que piden ayuda|datos-personales|entrevista-menores,violencia-encuesta
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
