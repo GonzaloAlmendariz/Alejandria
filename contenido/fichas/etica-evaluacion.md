@@ -31,7 +31,7 @@ Una encuesta anónima a 400 docentes pregunta si vieron casos de acoso. La base 
 
 Con cuatro datos que cualquiera en el distrito conoce queda **una sola persona**. Quien abra la base sabe qué respondió el director.
 
-Se arregla antes de entregarla: se agrupan edades, se quita el cargo o se reemplaza el distrito por la región. Después se cuenta otra vez cuántas personas comparten cada combinación, y se fija un mínimo.
+Se arregla antes de entregarla: se agrupan edades, se quita el cargo o se reemplaza el distrito por la región. Después se cuenta otra vez cuántas personas comparten cada combinación, y se fija un mínimo. Los pasos están en [[anonimizar|anonimización de una base]].
 
 ## Problemas
 ### Personas que comparten los mismos datos
