@@ -1680,6 +1680,66 @@
     ]
   },
   {
+    "id": "censo-sin-cruce",
+    "caps": [
+      81
+    ],
+    "caso": "Una encuesta tiene pocos hombres y pocos mayores. [Se conocen los totales por sexo y los totales por edad, pero no el cruce].",
+    "metodo": "Ajuste de pesos por rondas",
+    "ficha": "raking",
+    "porque": "Usa cada total por separado y repite hasta que los dos coincidan.",
+    "otros": [
+      {
+        "metodo": "Un peso por cada grupo de sexo y edad",
+        "dice": "Necesita el cruce, y no lo hay."
+      },
+      {
+        "metodo": "Quitar entrevistas de mujeres jóvenes",
+        "dice": "Tira datos buenos."
+      }
+    ]
+  },
+  {
+    "id": "mayoria-con-ausentes",
+    "caps": [
+      81
+    ],
+    "caso": "Contestó el 85 % de los trabajadores de una empresa y el 62 % de ellos apoya el horario nuevo. [La gerencia dice que los que faltan están en contra].",
+    "metodo": "Límites por falta de respuesta",
+    "ficha": "limites-respuesta",
+    "porque": "Aun si todos los que faltan están en contra, el apoyo es 53 % de los invitados.",
+    "otros": [
+      {
+        "metodo": "Margen de error",
+        "dice": "No habla de los que no contestaron."
+      },
+      {
+        "metodo": "Volver a hacer la encuesta",
+        "dice": "Cuesta más y puede tener las mismas ausencias."
+      }
+    ]
+  },
+  {
+    "id": "ultima-semana-de-campo",
+    "caps": [
+      81
+    ],
+    "caso": "Queda una semana. [En un barrio contestó el 65 % y en otro, el 30 %]. El presupuesto alcanza para 300 visitas.",
+    "metodo": "Esfuerzo en el barrio con menos respuesta",
+    "ficha": "esfuerzo-dirigido",
+    "porque": "Deja los dos barrios más parejos, aunque la tasa total suba menos.",
+    "otros": [
+      {
+        "metodo": "Visitas donde contestan más",
+        "dice": "Sube la tasa con más gente de la que ya hay."
+      },
+      {
+        "metodo": "Reemplazos en el primer barrio",
+        "dice": "Agrega gente del barrio que ya está completo."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -2576,6 +2636,126 @@
       {
         "metodo": "Gráfico de control",
         "dice": "Dice si este mes es raro. Aquí la espera es la de siempre."
+      }
+    ]
+  },
+  {
+    "id": "modelo-98",
+    "caps": [
+      66
+    ],
+    "caso": "Un modelo predice en marzo quién dejará el colegio y acierta el 98 %. Una variable es [faltas en todo el año].",
+    "metodo": "Fuga de información",
+    "ficha": "fuga-datos",
+    "porque": "Ese dato no existe en marzo, y quien dejó el colegio tiene más faltas por haberlo dejado.",
+    "otros": [
+      {
+        "metodo": "Sobreajuste",
+        "dice": "Los datos apartados lo mostrarían. Aquí también están contaminados."
+      },
+      {
+        "metodo": "Resultado poco frecuente",
+        "dice": "Explicaría un acierto alto, pero no la variable del futuro."
+      }
+    ]
+  },
+  {
+    "id": "margen-de-bosque",
+    "caps": [
+      66
+    ],
+    "caso": "Un bosque predice el gasto de cada hogar. Se pide [un margen] para cada predicción, sin suponer errores normales.",
+    "metodo": "Margen con casos apartados",
+    "ficha": "intervalo-conforme",
+    "porque": "Usa los errores en casos que el modelo no vio, con cualquier forma.",
+    "otros": [
+      {
+        "metodo": "Intervalo de predicción de una recta",
+        "dice": "Supone una recta y errores normales. Un bosque no tiene esa fórmula."
+      },
+      {
+        "metodo": "Error estándar del promedio",
+        "dice": "Habla del promedio de los hogares, no de uno."
+      }
+    ]
+  },
+  {
+    "id": "dos-regiones-un-puntaje",
+    "caps": [
+      66
+    ],
+    "caso": "Un puntaje encuentra al 80 % de los pobres en dos regiones. En una, [un tercio de los elegidos no es pobre], y en la otra, uno de cada nueve.",
+    "metodo": "Errores en dos grupos",
+    "ficha": "equidad-modelo",
+    "porque": "El puntaje funciona igual. Cambia cuántos pobres hay en cada región.",
+    "otros": [
+      {
+        "metodo": "Calibración",
+        "dice": "Sirve para revisar las probabilidades, no para explicar esa diferencia."
+      },
+      {
+        "metodo": "Modelo desactualizado",
+        "dice": "No hay nada que diga que algo cambió con el tiempo."
+      }
+    ]
+  },
+  {
+    "id": "amigos-que-faltan",
+    "caps": [
+      67
+    ],
+    "caso": "Una encuesta encuentra que quienes tienen amigos que faltan a clase, faltan más. Se quiere [castigar a unos pocos para que los demás los imiten menos].",
+    "metodo": "Contagio o parecido",
+    "ficha": "contagio-parecido",
+    "porque": "Pueden haberse hecho amigos porque ya faltaban. Una sola encuesta no lo distingue.",
+    "otros": [
+      {
+        "metodo": "Adopción por umbral",
+        "dice": "Supone que hay influencia, y eso es lo que falta probar."
+      },
+      {
+        "metodo": "Intermediación",
+        "dice": "Dice quién une grupos, no por qué se parecen."
+      }
+    ]
+  },
+  {
+    "id": "mapa-con-pocas-respuestas",
+    "caps": [
+      67
+    ],
+    "caso": "En un mapa de 60 instituciones [respondieron 33]. El informe compara los contactos promedio con los de otra región, donde respondió el 90 %.",
+    "metodo": "Red con respuestas incompletas",
+    "ficha": "red-incompleta",
+    "porque": "Con menos respuestas se ven menos contactos, aunque existan los mismos.",
+    "otros": [
+      {
+        "metodo": "Densidad",
+        "dice": "Se vería parecida aunque falte la mitad. No corrige los contactos."
+      },
+      {
+        "metodo": "Error estándar de una diferencia",
+        "dice": "Trataría la falta de respuestas como azar. Aquí tuerce el promedio en una dirección conocida."
+      }
+    ]
+  },
+  {
+    "id": "quien-sostiene-la-red",
+    "caps": [
+      67
+    ],
+    "caso": "Una empresa quiere saber [qué personas dejarían incomunicadas a dos áreas] si se fueran.",
+    "metodo": "Intermediación",
+    "ficha": "intermediacion",
+    "porque": "Cuenta cuántas parejas dependen de cada persona para llegar una a la otra.",
+    "otros": [
+      {
+        "metodo": "Número de contactos",
+        "dice": "Alguien puede tener muchos, todos en su propia área."
+      },
+      {
+        "metodo": "Grupos en una red",
+        "dice": "Separa las áreas, y no señala a quien las une."
       }
     ]
   },

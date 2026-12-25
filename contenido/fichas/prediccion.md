@@ -200,6 +200,7 @@ Por eso las bandas de una regresión son más angostas en el centro.
 - **Si los residuos no son normales,** el 95 % no se cumple, ni con miles de casos.
 - **En otra población u otro año,** la recta puede ser distinta y el intervalo no lo sabe.
 - **Con un modelo elegido entre muchos,** $s$ sale demasiado chico: [[sobreajuste]].
+- **Con un bosque u otro modelo sin fórmula,** el margen se saca de casos apartados: [[intervalo-conforme]].
 
 ## En R
 ```r

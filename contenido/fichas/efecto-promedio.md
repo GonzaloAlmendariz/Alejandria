@@ -108,6 +108,7 @@ Conviene calcular el efecto en cada persona de la base y promediar. Si interesa 
 - **La base tiene que parecerse a la población.** Si no, se promedia con los pesos de la encuesta.
 - **Restar dos predicciones no lo vuelve causal.** Es causal solo si el modelo lo era: [[causas]].
 - **El error estándar no es el del coeficiente.** Lo calculan los programas con el [[delta|método delta]] o repitiendo la muestra.
+- **Si interesa la forma completa y no un número,** se dibuja: [[efecto-en-modelo]].
 
 ## En R
 ```r

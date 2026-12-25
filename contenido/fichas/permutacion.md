@@ -97,6 +97,7 @@ Se barajan las etiquetas entre las 20 aulas. Hay 184 756 repartos posibles. Es l
 - **No da el intervalo directamente.** Se puede obtener al probar muchos valores, con más trabajo.
 - **Con muy pocas unidades** hay pocos repartos, y ningún resultado puede ser concluyente.
 - **En una encuesta con pesos,** las etiquetas no se pueden intercambiar sin más.
+- **Con vínculos entre personas** se barajan las personas y no los vínculos: [[prueba-red]].
 
 ## En R
 ```r

@@ -101,6 +101,7 @@ La primera. Por eso conviene anotar los pronósticos con fecha y volver a mirarl
 - **Con pocos pronósticos** el puntaje varía mucho. Con eventos raros hacen falta cientos, y a veces más de mil.
 - **No se comparan puntajes de preguntas distintas.** Acertar si mañana sale el sol es más fácil que acertar una elección.
 - **Con eventos muy raros,** decir siempre 0 % saca un puntaje excelente y no avisa nunca.
+- **Para corregir un modelo que exagera,** está [[calibrar-modelo]].
 
 ## En R
 ```r
