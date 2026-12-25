@@ -788,6 +788,15 @@ dos-unidades|98|B|Experimento con dos tamaños de unidad|unidad-experimento,bloq
 contrastes|98|C|Contrastes entre promedios|anova,var-combinacion|comparar-grupos
 repetir-reproducir|98|B|Error al repetir y entre medidores|error-total,var-combinacion|limites-acuerdo
 medir-a-ciegas|98|B|Medición a ciegas|sorteo|complacencia
+caso-base|97|B|Caso resuelto: base recién llegada|reglas-base,duplicados|inventadas
+caso-satisfaccion|97|B|Caso resuelto: satisfacción y meta|ultimo,intervalo|distritos-chicos
+caso-dos-cifras|97|B|Caso resuelto: dos estudios que no coinciden|marco,dos-proporciones|ficha-tecnica
+caso-precio|97|B|Caso resuelto: precio de un curso|sorteo,valor-esperado|elasticidad-precio
+caso-factores|97|B|Caso resuelto: qué mejorar primero|colinealidad,coeficiente-estandarizado|importancia-desempeno
+caso-escala|97|B|Caso resuelto: puntaje de confianza|fiabilidad,analisis-items|indice-escala
+caso-abandono|97|B|Caso resuelto: clientes que se van|si-no,calibrar-modelo|a-quien-sirve
+caso-mensual|97|B|Caso resuelto: reclamos por trimestre|descomposicion-serie,contrafactual|series-interrumpidas
+caso-brecha|97|B|Caso resuelto: brecha de sueldos|kitagawa,promedio-grupo|oaxaca
 errores-r|96|B|Mensajes de error en R|leer-codigo|analisis-reproducible
 demostrar|95|C|Maneras de demostrar|si-entonces,sumatorias|jensen
 rango-casi-todos|94|B|Rango que contiene a casi todos|normal,prediccion|intervalo-conforme

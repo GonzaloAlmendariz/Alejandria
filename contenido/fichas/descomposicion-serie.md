@@ -96,6 +96,7 @@ La comparación anual es simple. La desestacionalizada avisa antes de un cambio,
 - **Fiestas que cambian de fecha,** como Semana Santa, no son estación. Se agregan aparte.
 - **Si la costumbre cambia,** como las compras por internet, la estación de hace diez años ya no sirve. El método STL la deja cambiar poco a poco.
 - **No se usa una serie desestacionalizada** para una regresión que ya incluye los meses. Se quitaría dos veces.
+- **Para juzgar un cambio con pocos periodos,** se compara con lo esperable en esa época: [[caso-mensual]].
 
 ## En R
 ```r
