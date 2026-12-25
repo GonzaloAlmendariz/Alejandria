@@ -701,10 +701,24 @@ export const CUENTAS: Record<string, Cuenta> = {
     const c = m + r * s * z, d = s * Math.sqrt(1 - r * r);
     return { valor: num(c), dice: `Es lo que se espera en la segunda. Alrededor queda una desviación de ${num(d)}. El 95 % estará entre ${num(c - 1.96 * d)} y ${num(c + 1.96 * d)}.` };
   } },
+  "inspeccion": { campos: [["m", "Duración promedio", "8"], ["s", "Desviación", "6"]], hace: ({ m, s }) => {
+    if (!(m > 0 && s >= 0)) return "El promedio es mayor que cero y la desviación no puede ser negativa.";
+    const v = m + (s * s) / m;
+    return { valor: num(v), dice: `Es lo que dura, en promedio, lo que se encuentra en una visita. Desde la visita hasta que termina faltan ${num(v / 2)}. Si todo durara lo mismo, faltarían ${num(m / 2)}.` };
+  } },
+  "periodo-retorno": { campos: [["t", "Periodo de retorno, en años", "100"], ["n", "Años de uso", "30"], ["r", "Riesgo que se acepta, en porcentaje", "10"]], hace: ({ t, n, r }) => {
+    if (!(t > 1 && n >= 1 && r > 0 && r < 100)) return "El periodo es mayor que 1 año, el uso es de 1 año o más y el riesgo va entre 0 y 100.";
+    return { valor: `${num(100 * (1 - (1 - 1 / t) ** n))} %`, dice: `Es la probabilidad de que ocurra al menos una vez en esos años. Para que sea de ${num(r)} % hay que diseñar para ${num(1 / (1 - (1 - r / 100) ** (1 / n)))} años.` };
+  } },
+  "maximos-anuales": { campos: [["m", "Promedio de los máximos", "80"], ["s", "Desviación de los máximos", "20"], ["t", "Periodo de retorno, en años", "50"]], hace: ({ m, s, t }) => {
+    if (!(s > 0 && t > 1)) return "La desviación es mayor que cero y el periodo, mayor que 1 año.";
+    const k = (-Math.sqrt(6) / Math.PI) * (0.5772156649 + Math.log(-Math.log(1 - 1 / t)));
+    return { valor: num(m + k * s), dice: `Es el nivel que se pasa, en promedio, una vez en ese periodo. El factor es ${num(k)}. Cada año hay ${num(100 / t)} % de pasarlo.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico|coordenadas|interpolar|varianza-desigual|error-en-x|correlacion-parcial|heckman|arbol-grupos|mahalanobis|discriminante|chebyshev|normal-dos)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico|coordenadas|interpolar|varianza-desigual|error-en-x|correlacion-parcial|heckman|arbol-grupos|mahalanobis|discriminante|chebyshev|normal-dos|maximos-anuales)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),

@@ -101,6 +101,7 @@ La misma trampa aparece al comparar "el peor caso" de una región con 20 postas 
 - **Si los equipos se atrasan juntos,** por lluvia o por falta de formularios, multiplicar exagera el riesgo. No son independientes.
 - **La regla de los espacios iguales** es solo para valores repartidos parejo. Con campanas o colas largas el máximo se calcula de otro modo.
 - **El máximo no se usa para estimar un tope** sin corregirlo: siempre queda corto o justo.
+- **Para el máximo de cada año,** con pocos años de datos, está [[maximos-anuales]].
 
 ## En R
 ```r

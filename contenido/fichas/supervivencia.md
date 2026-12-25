@@ -212,6 +212,7 @@ Al multiplicar por $\hat S^2$ queda $\hat S(1-\hat S)/n$.
 - **Si solo hay tasas por edad de un año,** y no un seguimiento de personas, se arma una [[tabla-vida|tabla de vida]].
 - **Contar mal el tiempo de espera** hace que un tratamiento inútil parezca bueno: [[tiempo-regalado]].
 - **Si otro evento hace imposible el que se estudia,** esta cuenta exagera: [[riesgos-competidores]].
+- **Para otras preguntas de duración:** comparar dos grupos, [[comparar-curvas]]. Meses ganados, [[tiempo-restringido]]. Hechos que vuelven, [[hecho-repetido]]. Un registro que empezó tarde, [[entrada-tardia]].
 
 ## En R
 ```r

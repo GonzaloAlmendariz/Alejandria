@@ -206,6 +206,7 @@ El promedio cumple $m=\alpha\cdot0+(1-\alpha)(1+m)$. Al despejar, $m\,\alpha=1-\
 - **Con estación,** Holt-Winters. Si el salto de cada diciembre crece con las ventas, en su forma multiplicativa.
 - **No explica nada.** Dice qué viene si todo sigue igual, no por qué.
 - **Con pocos datos,** el nivel inicial pesa mucho. Con 10 periodos y $\alpha=0.1$ todavía vale 35 %.
+- **Si casi todos los meses son cero** se usa otro método: [[demanda-intermitente]].
 
 ## En R
 ```r
