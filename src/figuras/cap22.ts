@@ -177,3 +177,27 @@ export const captura: Figura = (c) => {
   };
   c.dibuja(pinta);
 };
+
+/** Muchas muestras: el promedio simple y el corregido con un dato conocido. */
+export const estimadorRegresion: Figura = (c) => {
+  let ro = 0.8, n = 25, sem = 3;
+  const N = 200, MU = 48, s = svg(c.raiz, "Colegios de la población y de la muestra, y el promedio de ochenta muestras sin corregir y corregido"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz);
+  const m1 = mando(g, { rotulo: "Correlación con el dato conocido", min: 0, max: 0.95, paso: 0.05, valor: ro, formato: (v) => fijo(v, 2), alMover: (v) => { ro = v; pinta(); } });
+  const m2 = mando(g, { rotulo: "Colegios en la muestra", min: 10, max: 100, paso: 5, valor: n, alMover: (v) => { n = v; pinta(); } });
+  casos([m1, m2], [["Dato muy útil", [0.8, 25]], ["Dato casi inútil", [0.2, 25]], ["Más colegios", [0.2, 70]]]);
+  boton(fila(c.raiz), "Otra muestra", () => { sem++; pinta(); }, true);
+  const r0 = azar(221), nor = () => Math.sqrt(-2 * Math.log(1 - r0())) * Math.cos(2 * Math.PI * r0()), limpia = (v: number[]) => { const m = v.reduce((a, b) => a + b, 0) / N, d = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / N); return v.map((x) => (x - m) / d); };
+  const Z = limpia(Array.from({ length: N }, nor)), U0 = Array.from({ length: N }, nor), k0 = U0.reduce((a, b, i) => a + b * Z[i], 0) / N, U = limpia(U0.map((u, i) => u - k0 * Z[i]));
+  const pinta = () => {
+    const X0 = Z.map((z) => 300 + 60 * z), Y0 = Z.map((z, i) => MU + 12 * (ro * z + Math.sqrt(1 - ro * ro) * U[i])), B = (12 * ro) / 60, saca = (q: number) => { const r = azar(q * 97); return [...Array(N).keys()].map((i) => [r(), i]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]); }, med = (v: number[], S: number[]) => S.reduce((a, i) => a + v[i], 0) / S.length;
+    const mu = saca(sem), van = new Set(mu), xm = med(X0, mu), ym = med(Y0, mu), yr = ym + B * (300 - xm), T = Array.from({ length: 80 }, (_, i) => { const S = saca(1000 + i), a = med(Y0, S); return [a, a + B * (300 - med(X0, S))]; });
+    const W = s.ancho(), iz = 40, H = 190, X = (v: number) => iz + ((Math.max(140, Math.min(460, v)) - 140) / 320) * (W - iz - 6), Y = (v: number) => H - ((Math.max(12, Math.min(84, v)) - 12) / 72) * H, P = (v: number) => ((Math.max(40, Math.min(56, v)) - 40) / 16) * W, y1 = H + 82, y2 = y1 + 62;
+    const tira = (y: number, k: 0 | 1, t: string) => txt(0, y - 16, t, { w: 600 }) + T.map((v) => circ(P(v[k]), y, 5, C.estimacion, 'fill-opacity=".45"')).join("") + circ(P(k ? yr : ym), y, 8, C.muestra, 'stroke="#fff" stroke-width="2"');
+    const d = [20, 50, 80].map((v) => txt(iz - 6, Y(v) + 5, v, { a: "end", t: 14 })).join("") + lin([iz, 0], [iz, H], C.tinta, 1.5) + lin([iz, H], [W, H], C.tinta, 1.5) + [200, 300, 400].map((v) => txt(X(v), H + 20, v, { a: "middle", t: 14 })).join("") + txt(W, H + 40, "alumnos del colegio", { a: "end", t: 14 }) + lin([X(300), 0], [X(300), H], C.tinta, 1.6, CORTADA) + X0.map((x, i) => (van.has(i) ? "" : circ(X(x), Y(Y0[i]), 3.6, C.poblacion, `stroke="${C.tinta}" stroke-width="1"`))).join("") + mu.map((i) => circ(X(X0[i]), Y(Y0[i]), 5.5, C.muestra, 'stroke="#fff" stroke-width="1"')).join("") + lin([X(150), Y(MU + B * -150)], [X(450), Y(MU + B * 150)], C.estimacion, 4)
+      + tira(y1, 0, "Promedio simple, 80 muestras") + tira(y2, 1, "Promedio corregido, las mismas") + real([P(MU), y1 - 11], [P(MU), y1 + 14], 3) + real([P(MU), y2 - 11], [P(MU), y2 + 14], 3) + lin([0, y2 + 18], [W, y2 + 18], C.tinta, 1.5) + [40, 44, 48, 52, 56].map((v) => txt(P(v), y2 + 38, v, { a: v === 40 ? "start" : v === 56 ? "end" : "middle", t: 14 })).join("");
+    pon(s, W, y2 + 42, d, { ry: "gasto en agua", izq: iz, arriba: [{ q: [X(300), 0], t: "promedio real de alumnos" }] });
+    const dif = xm - 300, e = (1 - n / N) ** 0.5 * 12 / Math.sqrt(n);
+    nota.textContent = `Esta muestra tiene ${fijo(Math.abs(dif), 0)} alumnos ${dif > 0 ? "de más" : "de menos"} por colegio. El promedio pasa de ${fijo(ym, 1)} a ${fijo(yr, 1)}, y lo real es ${MU}. El error estándar baja de ${fijo(e, 2)} a ${fijo(e * Math.sqrt(1 - ro * ro), 2)}. ${ro < 0.3 ? "Con una correlación así, el dato casi no ayuda." : ""}`;
+  };
+  c.dibuja(pinta);
+};
