@@ -491,6 +491,14 @@ corte-cosecha|86|B|Cuadros de cosecha|medir-parcela|superficie-puntos,encuesta-a
 residuos-hogar|86|B|Residuos por habitante|razon|consumo-hogar
 auditoria-votos|86|B|Auditoría de votos|conteo-rapido|mirar-antes
 promedio-persona|86|B|Promedio por grupo y por persona|varianzas|estadia-visitantes,amigos-amigos
+cuantos-encuestadores|87|C|Número de encuestadores|deff,covarianza,optimo-manzana|modo
+reparto-encuestadores|87|B|Reparto cruzado de encuestadores|icc,cuantos-encuestadores|anova
+seleccion-encuestadores|87|B|Selección y práctica de encuestadores|presupuesto|evaluar-capacitacion
+repregunta-neutral|87|B|Aclaraciones y repreguntas|cognitiva|entrevista-profunda
+pago-encuestador|87|B|Pago a encuestadores|presupuesto,inventadas|trampas-meta
+sexo-encuestador|87|B|Sexo de quien entrevista|complacencia|kitagawa,violencia-encuesta
+listado-viviendas|87|B|Cobertura del listado de viviendas|marco,segmentos|captura,cobertura-registro
+paradatos|87|B|Paradatos|supervision|inventadas,respuestas-apuradas
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -754,3 +762,26 @@ funciona-impuestos|74|B|Cartas para cobrar impuestos|contrafactual|prueba-rapida
 funciona-seguridad|74|B|Patrullaje y alumbrado|derrames|sorteo-dos-niveles
 funciona-desayuno|74|B|Alimentación escolar|fidelidad|resultado-sustituto
 funciona-formalizar|74|B|Formalización de negocios|contrafactual|costo-tramite
+evaluador-azar|75|B|Evaluadores asignados al azar|iv|rd
+cambios-en-cambios|75|B|Cambios en cambios|did,cuantiles|efecto-cuantiles
+dosis-doble-resta|75|B|Doble resta con distinta intensidad|paralelas|curvas
+quienes-cumplen|75|C|Perfil de quienes aceptan la oferta|ofrecido|iv,a-quien-sirve
+cotas-sin-supuestos|75|B|Límites del efecto sin supuestos|contrafactual|cotas-lee,limites-respuesta
+prueba-previas|75|B|Alcance de la prueba de tendencias|paralelas,poder|aguanta
+resultado-nulo|76|B|Programas sin efecto|no-es-no,fidelidad|equivalencia,reunion-decidir
+opinion-decisores|76|B|Opinión de quien decide|promedio-grupo|conjugados,reunion-decidir
+factores-decision|76|B|Efectos en puntos y en porcentaje|presentar-efecto|momios-riesgo
+taller-evidencia|76|B|Sesiones con autoridades|ofrecido|usuarios-estudio
+seguimiento-recomendaciones|76|B|Seguimiento de recomendaciones|hallazgos|tablero
+reanalisis|76|B|Reanálisis de un estudio|plan-analisis|analisis-reproducible
+funciona-anemia|77|B|Anemia y micronutrientes|contrafactual|resultado-sustituto
+funciona-banos|77|B|Baños, jabón y crecimiento|contrafactual|agua-saneamiento
+funciona-cocinas|77|B|Cocinas mejoradas|fidelidad|resultado-sustituto
+funciona-titulos|77|B|Títulos de propiedad|contrafactual,did|funciona-credito
+funciona-pension|77|B|Pensiones para adultos mayores|rd|funciona-transferencias
+funciona-bosques|77|B|Pagos por conservar bosques|adicionalidad|derrames
+funciona-guarderias|77|B|Guarderías y trabajo|contrafactual|funciona-infancia
+funciona-obras|77|B|Empleo temporal|contrafactual|adicionalidad
+funciona-becas|77|B|Becas de estudio|contrafactual,rd|duracion-efecto
+funciona-salud-mental|77|B|Salud mental y trabajo|emd|funciona-empleo
+funciona-emergencias|77|B|Ayuda antes de un desastre|contrafactual|funciona-transferencias
