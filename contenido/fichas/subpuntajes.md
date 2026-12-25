@@ -3,7 +3,7 @@ en: added value of subscores
 simbolos: []
 alias: [subpuntajes, subscores, puntaje por tema, resultados por competencia, puntajes parciales, PRMSE, valor agregado de un subpuntaje, informe por áreas]
 preguntas: ["¿Informo también el puntaje de cada tema?", "El alumno salió bajo en fracciones. ¿Es verdad?"]
-respuesta: "Un puntaje por tema solo vale la pena si predice lo que se sabe de ese tema mejor que el puntaje total. Con pocas preguntas y temas parecidos, casi nunca lo hace."
+respuesta: "Un puntaje por tema solo sirve si predice lo que se sabe de ese tema mejor que el puntaje total. Con pocas preguntas y temas parecidos, casi nunca ocurre."
 figura: subpuntajes
 confunde:
   - [fiabilidad, "Un subpuntaje puede ser fiable y aun así repetir lo que dice el total."]
