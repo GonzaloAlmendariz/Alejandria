@@ -1,6 +1,6 @@
 ---
 en: supervised text classification, semi-automated coding
-simbolos: ["P", "S"]
+simbolos: []
 alias: [clasificación automática, codificación automática, codificar con un programa, aprendizaje supervisado de textos, semi-automated coding, F1, text classification]
 preguntas: ["¿Puede un programa codificar mis respuestas abiertas?", "¿Cuántas codifico a mano primero?", "¿Qué tan seguro tiene que estar el programa?"]
 respuesta: "El equipo codifica una parte, el programa aprende de ella y clasifica el resto. Las respuestas en que duda vuelven a una persona. El acierto se mide con respuestas apartadas."
