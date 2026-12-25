@@ -1225,3 +1225,23 @@ impacto-evento|309|B|Dinero que deja un evento|contrafactual|adicionalidad
 reincidencia-medida|309|B|Medida de la reincidencia||politica-carcel
 camas-ocupadas|309|B|Ocupación de camas||estado-estable
 muertes-maternas|309|B|Mortalidad materna|poisson|distritos-chicos
+especializacion-region|310|B|Especialización de una región||cocientes-ingreso
+cambio-participacion|310|B|Crecimiento propio de una región|contrafactual|productividad-sectores
+ventaja-revelada|310|B|Ventaja comparativa revelada|especializacion-region|concentracion-mercado
+empleo-arrastre|310|B|Empleos que trae una inversión|insumo-producto|adicionalidad
+vida-empresas|310|B|Supervivencia de empresas|condicional|supervivencia
+regiones-convergen|310|B|Convergencia entre regiones||regresion-media
+modelo-gravedad|310|B|Modelo de gravedad||origen-destino
+gasto-tributario|310|B|Costo de una exoneración||curva-concentracion
+quien-paga-impuesto|310|B|Reparto de un impuesto|elasticidad-precio|gasto-tributario
+incentivo-inversion|310|B|Incentivos para atraer empresas|contrafactual,adicionalidad|
+opcion-inicial|311|B|Opción inicial de un formulario||barreras-conducta
+perdida-pesa|311|B|Peso de las pérdidas|esperanza|valor-esperado
+preferir-hoy|311|B|Preferencia por el presente||funciona-informar
+compromiso-ahorro|311|B|Ahorro con candado||quienes-cumplen
+multa-precio|311|B|Multa que se vuelve precio|did|trampas-meta
+muchas-opciones|311|B|Número de opciones||reanalisis
+ayuda-llenar|311|B|Ayuda para postular|contrafactual|funciona-informar
+frase-mensaje|311|B|Texto de un mensaje|presentar-efecto|funciona-recordatorios
+etiqueta-dinero|311|B|Dinero con nombre o con condiciones|contrafactual|funciona-transferencias
+premio-sorteo|311|B|Premios por sorteo|contrafactual|adicionalidad
