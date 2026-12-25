@@ -3285,7 +3285,7 @@
       76
     ],
     "caso": "Un cliente duda del informe de otra consultora, que sí entregó sus datos, y quiere [saber si el resultado depende de cómo se analizó].",
-    "metodo": "Revisión de un estudio ajeno",
+    "metodo": "Reanálisis de un estudio",
     "ficha": "reanalisis",
     "porque": "Se rehace con los mismos datos y se repite con otras decisiones razonables.",
     "otros": [
@@ -3296,6 +3296,46 @@
       {
         "metodo": "Análisis reproducible",
         "dice": "Ordena el trabajo propio para que otro lo repita."
+      }
+    ]
+  },
+  {
+    "id": "meta-de-talla",
+    "caps": [
+      77
+    ],
+    "caso": "Un proyecto de letrinas promete [que los niños crecerán más] y pide que se mida en dos años.",
+    "metodo": "Baños, jabón y crecimiento",
+    "ficha": "funciona-banos",
+    "porque": "Tres ensayos grandes no hallaron cambios en el crecimiento. Se avisa antes de medir.",
+    "otros": [
+      {
+        "metodo": "Agua tratada y muerte infantil",
+        "dice": "Es otro resultado y otra medida: cloro en el agua."
+      },
+      {
+        "metodo": "Evaluación de la implementación",
+        "dice": "Dice si se usan los baños, no si los niños crecen."
+      }
+    ]
+  },
+  {
+    "id": "jornales-de-verano",
+    "caps": [
+      77
+    ],
+    "caso": "Se pagan 1000 soles al mes por limpiar canales, y piden saber [cuánto mejora el ingreso de quien dejó otros trabajos] para participar.",
+    "metodo": "Empleo temporal",
+    "ficha": "funciona-obras",
+    "porque": "Al pago se le quita lo que la persona dejó de ganar.",
+    "otros": [
+      {
+        "metodo": "Becas de estudio",
+        "dice": "Ahí se pregunta cuántos habrían estudiado igual."
+      },
+      {
+        "metodo": "Rastreo del gasto",
+        "dice": "Sigue el dinero hasta que llega. No dice cuánto mejora a la familia."
       }
     ]
   }

@@ -696,4 +696,15 @@ opinion-decisores|76|B|Opinión de quien decide|promedio-grupo|conjugados,reunio
 factores-decision|76|B|Efectos en puntos y en porcentaje|presentar-efecto|momios-riesgo
 taller-evidencia|76|B|Sesiones con autoridades|ofrecido|usuarios-estudio
 seguimiento-recomendaciones|76|B|Seguimiento de recomendaciones|hallazgos|tablero
-reanalisis|76|B|Revisión de un estudio ajeno|plan-analisis|analisis-reproducible
+reanalisis|76|B|Reanálisis de un estudio|plan-analisis|analisis-reproducible
+funciona-anemia|77|B|Anemia y micronutrientes|contrafactual|resultado-sustituto
+funciona-banos|77|B|Baños, jabón y crecimiento|contrafactual|agua-saneamiento
+funciona-cocinas|77|B|Cocinas mejoradas|fidelidad|resultado-sustituto
+funciona-titulos|77|B|Títulos de propiedad|contrafactual,did|funciona-credito
+funciona-pension|77|B|Pensiones para adultos mayores|rd|funciona-transferencias
+funciona-bosques|77|B|Pagos por conservar bosques|adicionalidad|derrames
+funciona-guarderias|77|B|Guarderías y trabajo|contrafactual|funciona-infancia
+funciona-obras|77|B|Empleo temporal|contrafactual|adicionalidad
+funciona-becas|77|B|Becas de estudio|contrafactual,rd|duracion-efecto
+funciona-salud-mental|77|B|Salud mental y trabajo|emd|funciona-empleo
+funciona-emergencias|77|B|Ayuda antes de un desastre|contrafactual|funciona-transferencias

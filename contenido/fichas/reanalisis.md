@@ -1,7 +1,7 @@
 ---
 en: reanalysis, robustness reproducibility, multiverse analysis
 simbolos: ["m", "K"]
-alias: [reanálisis, revisión de un estudio ajeno, análisis con todas las decisiones, multiverso, curva de especificaciones, robustness check, multiverse analysis, specification curve]
+alias: [reanálisis, análisis con todas las decisiones, multiverso, curva de especificaciones, robustness check, multiverse analysis, specification curve]
 preguntas: ["¿Cómo reviso un estudio que hizo otra consultora?", "¿El resultado cambia si se analiza de otra manera?"]
 respuesta: "Se rehace el estudio con sus datos y después se repite con otras decisiones razonables. Se informa en cuántas versiones se mantiene el resultado."
 formula: |
@@ -11,8 +11,9 @@ formula: |
   lee | la parte en que se mantiene son las versiones con la misma conclusión, divididas entre todas las razonables.
 figura: reanalisis
 confunde:
-  - [analisis-reproducible, "Esa ordena tu trabajo para que otro pueda repetirlo. Esta es lo que hace el otro."]
   - [plan-analisis, "**\"Probé varios análisis y elegí el más claro.\"** Es falso que eso confirme algo. Con muchas pruebas, alguna sale. El plan previo evita elegir. El reanálisis muestra todas."]
+  - [revisar-evaluacion, "Esa se hace leyendo el informe. Esta necesita sus datos y rehace las cuentas."]
+  - [analisis-reproducible, "Esa ordena tu trabajo para que otro pueda repetirlo. Esta es lo que hace el otro."]
 ---
 ## La idea
 Un cliente recibió un estudio de otra consultora y pide una segunda opinión. **Hay tres preguntas, en este orden:**

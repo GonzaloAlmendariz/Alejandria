@@ -12,8 +12,8 @@ formula: |
   lee | la opinión nueva es lo que se creía antes y lo que salió en el estudio, cada uno con su peso.
 figura: opinion-decisores
 confunde:
-  - [conjugados, "Allá se calcula cuánto debería moverse la opinión. Aquí se mira cuánto se mueve de verdad."]
   - [reunion-decidir, "**\"Si el informe está claro, van a cambiar de opinión.\"** Es falso muchas veces. La claridad ayuda, pero también cuenta lo que esperaban. La otra ficha organiza la reunión."]
+  - [conjugados, "Allá se calcula cuánto debería moverse la opinión. Aquí se mira cuánto se mueve de verdad."]
 ---
 ## La idea
 El director esperaba que el programa subiera la asistencia 8 puntos. El estudio dice 2. Un mes después habla de "un impacto importante, de 6 o 7 puntos". No miente: **mezcló lo que creía con lo que leyó.**

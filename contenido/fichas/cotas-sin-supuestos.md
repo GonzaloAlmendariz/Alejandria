@@ -11,8 +11,8 @@ formula: |
   lee | el ancho es el efecto más alto que admiten los datos, menos el más bajo.
 figura: cotas-sin-supuestos
 confunde:
-  - [limites-respuesta, "La misma idea para quien no contestó una encuesta. Aquí lo que falta es lo que habría pasado en la otra situación, y falta para todos."]
   - [cotas-lee, "**\"Si doy un rango en vez de un número, no supongo nada.\"** Es falso casi siempre. Las de Lee suponen un sorteo y que la pérdida va en una dirección. Hay que decir qué supone cada rango."]
+  - [limites-respuesta, "La misma idea para quien no contestó una encuesta. Aquí lo que falta es lo que habría pasado en la otra situación, y falta para todos."]
 ---
 ## La idea
 Al 30 % de los jóvenes de una zona le dieron un curso, y trabaja el 60 % de ellos. De los demás trabaja el 40 %. No hubo sorteo ni datos de antes. ¿Qué se puede decir?

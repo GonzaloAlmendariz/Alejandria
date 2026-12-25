@@ -12,8 +12,8 @@ formula: |
   lee | las adopciones de más son los invitados, por la parte que asiste, por lo que sube la adopción en quien asiste.
 figura: taller-evidencia
 confunde:
-  - [usuarios-estudio, "Esa ficha identifica quién va a usar un estudio propio. Esta trata de llevar lo que ya se sabe a quien podría aplicarlo."]
   - [funciona-impuestos, "**\"A las autoridades no les interesa la evidencia.\"** Es falso, al menos donde se probó. La otra ficha cuenta si las cartas sirven. Esta, qué pasó al contárselo a los alcaldes."]
+  - [usuarios-estudio, "Esa ficha identifica quién va a usar un estudio propio. Esta trata de llevar lo que ya se sabe a quien podría aplicarlo."]
 ---
 ## La idea
 Una consultora termina un estudio útil para cien municipalidades. ¿Vale la pena ir a contárselo, o decidirán igual que antes?

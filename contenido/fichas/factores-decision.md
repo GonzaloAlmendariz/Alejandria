@@ -11,8 +11,8 @@ formula: |
   lee | el cambio relativo son los puntos que cambió, divididos entre el nivel del que se partía.
 figura: factores-decision
 confunde:
-  - [presentar-efecto, "Esa explica cómo decir un efecto y su duda. Esta muestra qué mueve a quien lo escucha, y cómo no aprovecharse de eso."]
   - [momios-riesgo, "**\"Subió 50 %, es enorme.\"** Es falso si partía de casi nada. De 0.4 a 0.6 % también sube 50 %."]
+  - [presentar-efecto, "Esa explica cómo decir un efecto y su duda. Esta muestra qué mueve a quien lo escucha, y cómo no aprovecharse de eso."]
 ---
 ## La idea
 Un programa sube la matrícula de 20 a 24 %. Se puede decir "subió 4 puntos" o "subió 20 %". Las dos son ciertas. **La segunda suena cinco veces mayor.**
