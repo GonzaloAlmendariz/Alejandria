@@ -621,6 +621,15 @@ visita-museo|111|B|Seguimiento de visitantes en un museo|sistematico|conteo-peat
 habito-lectura|111|B|Hábitos de lectura|cuantiles|promedio-persona
 participacion-cultural|111|B|Participación cultural|condicional|habito-lectura
 uso-parque|111|B|Uso de un parque|sistematico|conteo-asistentes,personas-distintas
+concentracion-azar|112|C|Concentración por azar|independencia,esperanza|regresion-media,concentracion-mercado
+revictimizacion|112|B|Revictimización|victimizacion|concentracion-azar
+delitos-serie|112|B|Hechos que se repiten en serie|victimizacion,atipicos|revictimizacion
+alguna-vez|112|B|Alguna vez y último año|independencia,incidencia|violencia-encuesta
+temor-noche|112|B|Temor a caminar de noche|victimizacion|escalas
+periodo-frecuencia|112|B|Periodo de una pregunta de frecuencia|recuerdo|rangos-respuesta
+acoso-escolar|112|B|Acoso escolar|escalas|entrevista-menores,aviso-riesgo
+discriminacion-percibida|112|B|Discriminación percibida|condicional|postulaciones-ficticias,autoidentificacion
+acceso-justicia|112|B|Acceso a la justicia|condicional|soborno
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
