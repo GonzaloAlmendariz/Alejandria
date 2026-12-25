@@ -676,3 +676,12 @@ enfoque-genero|73|B|Enfoque de género en una evaluación|efectos-grupo|empodera
 evaluacion-participativa|73|B|Evaluación participativa|etica-evaluacion|cambio-significativo
 matriz-riesgos|73|B|Riesgos de un proyecto|valor-esperado|simulacion-montecarlo
 dinero-especie|73|B|Ayuda en dinero o en alimentos|costo-efectividad|funciona-transferencias
+funciona-caminos|74|B|Caminos rurales|contrafactual,rd|valor-presente
+funciona-agua|74|B|Agua tratada y muerte infantil|metaanalisis|funciona-prevencion
+funciona-asesoria|74|B|Asesoría a empresas|contrafactual|ciclo-mejora
+funciona-comentarios|74|B|Reportes de desempeño al personal|presentar-efecto|tablero
+funciona-recordatorios|74|B|Mensajes y recordatorios|sesgo-publicacion,poder|barreras-conducta
+funciona-impuestos|74|B|Cartas para cobrar impuestos|contrafactual|prueba-rapida
+funciona-seguridad|74|B|Patrullaje y alumbrado|derrames|sorteo-dos-niveles
+funciona-desayuno|74|B|Alimentación escolar|fidelidad|resultado-sustituto
+funciona-formalizar|74|B|Formalización de negocios|contrafactual|costo-tramite

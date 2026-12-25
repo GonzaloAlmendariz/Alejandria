@@ -61,7 +61,9 @@ export function* armaBuscador(fichas: Resumen[], notas: Record<string, string> =
     const s = signo(q), k = clave(q), palabras = k ? k.split(" ") : [], n = palabras.length, fo = formula(q), baja = fo.toLowerCase(), fn = q.replace(/\(.*$/, "").trim();
     const nombre = (id: string, vale: (c: string) => boolean) => { const f = por.get(id)!, h = nombres.find((x) => x.id === id)!.n.filter(([c]) => vale(c)); return h.some(([, x]) => x === f.titulo || x === f.en) || !h.length ? "" : `${h[0][0] === k ? "También se llama" : "Incluye"} ${h[0][1]}`; };
     if (k) pon(nombres.filter((x) => x.propio.includes(k)).map((x) => x.id), () => "Ficha que asignaste a esta búsqueda");
-    const exactos = pon(fichas.filter((f) => f.simbolos.some((x) => signo(x) === s)).map((f) => f.id), () => "Usa este símbolo");
+    // Muchas fichas usan "n": primero las que lo tienen como símbolo principal y, entre ellas, la del capítulo más temprano.
+    const lugar = (f: (typeof fichas)[number]) => f.simbolos.findIndex((x) => signo(x) === s);
+    const exactos = pon(fichas.filter((f) => lugar(f) >= 0).sort((a, b) => lugar(a) - lugar(b) || a.cap - b.cap).map((f) => f.id), () => "Usa este símbolo");
     if (k) pon(nombres.filter((x) => x.n.some(([c]) => c === k)).map((x) => x.id), (id) => nombre(id, (c) => c === k));
     // Primero la que coincide también en mayúsculas: N/n es el peso y n/N, la fracción de muestreo.
     const usa = (id: string) => (por.get(id)!.simbolos.some((x) => formula(x).toLowerCase() === baja) ? "Usa este símbolo" : "Usa esta fórmula");

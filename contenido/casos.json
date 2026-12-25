@@ -3178,5 +3178,45 @@
         "dice": "Nadie se eligió por haber reclamado."
       }
     ]
+  },
+  {
+    "id": "patrullas-en-el-centro",
+    "caps": [
+      74
+    ],
+    "caso": "Con más patrullas bajaron los robos en veinte esquinas, y el alcalde quiere saber [si bajaron en el distrito o se mudaron].",
+    "metodo": "Patrullaje y alumbrado",
+    "ficha": "funciona-seguridad",
+    "porque": "Se suma lo que cambió en las esquinas vigiladas y en las calles de alrededor.",
+    "otros": [
+      {
+        "metodo": "Regresión a la media",
+        "dice": "Explica por qué las peores esquinas mejoran solas. No dice adónde fue el robo."
+      },
+      {
+        "metodo": "Gráfico de control",
+        "dice": "Avisa si un número se salió de lo usual en un lugar."
+      }
+    ]
+  },
+  {
+    "id": "carta-del-predial",
+    "caps": [
+      74
+    ],
+    "caso": "La municipalidad enviará cartas a quienes deben el predial y pregunta [cuánto dinero dejarán, ya sin el costo].",
+    "metodo": "Cartas para cobrar impuestos",
+    "ficha": "funciona-impuestos",
+    "porque": "Se multiplica lo que sube el pago por la deuda y se resta el costo de cada carta.",
+    "otros": [
+      {
+        "metodo": "Punto de equilibrio",
+        "dice": "Dice desde qué mejora no se pierde. No dice cuánta mejora esperar."
+      },
+      {
+        "metodo": "Costo de un trámite",
+        "dice": "Cuenta lo que gasta el vecino, no lo que recauda el distrito."
+      }
+    ]
   }
 ]
