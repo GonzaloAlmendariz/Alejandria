@@ -237,6 +237,7 @@ La pendiente se acerca a cero. Si el ruido está solo en $Y$, el numerador y el 
 - **Para saber si una persona cambió,** la fiabilidad se convierte en puntos: [[cambio-detectable]]. Y en un índice de carencias el alfa no corresponde: [[indice-escala]].
 - **En una regresión** el error de la variable explicativa achica su pendiente: [[error-en-x]].
 - **Si el alfa sale muy bajo,** primero se busca una pregunta escrita al revés: [[caso-escala]].
+- **Un solo número junta todos los errores.** Para saber si vienen de quien corrige, de la tarea o del día, se separan: [[generalizabilidad]].
 
 ## En R
 ```r

@@ -816,6 +816,19 @@ senales-causa|200|B|Indicios de una causa|causas,omitida|no-medido
 letalidad|200|B|Letalidad|incidencia,crecimiento|exceso-muertes
 reproduccion|200|C|Número de reproducción|esperanza,crecimiento|independencia
 efectividad-vacuna|200|B|Efectividad de una vacuna|dos-proporciones,condicional|fraccion-atribuible
+redactar-preguntas|201|B|Redacción de preguntas de una prueba|redaccion|analisis-items
+corte-jueces|201|B|Corte fijado por especialistas|puntajes,error-estandar|punto-corte
+corte-grupos|201|B|Corte a partir de alumnos conocidos|corte-jueces,condicional|punto-corte
+error-corte|201|B|Errores cerca del corte|fiabilidad,normal|clasificacion
+equiparar|201|C|Equiparación de dos versiones|puntajes,recta|error-estandar
+preguntas-ancla|201|B|Preguntas repetidas entre años|equiparar|valores-plausibles
+ancla-cambia|201|B|Pregunta repetida que cambió|preguntas-ancla|item-sesgado
+prueba-adaptativa|201|B|Prueba adaptativa|respuesta-item|analisis-items
+generalizabilidad|201|C|Fuentes de error de una nota|fiabilidad,anova|repetir-reproducir
+correctores|201|B|Exigencia de los correctores|generalizabilidad|kappa
+subpuntajes|201|B|Puntajes por tema|fiabilidad|valores-plausibles
+equivalente-grado|201|B|Equivalente de grado|puntajes|presentar-efecto
+copia-examen|201|B|Copia en un examen|binomial,muchas|inventadas
 notificacion|200|B|Casos registrados y casos reales|condicional|captura,victimizacion
 caso-brecha|97|B|Caso resuelto: brecha de sueldos|kitagawa,promedio-grupo|oaxaca
 errores-r|96|B|Mensajes de error en R|leer-codigo|analisis-reproducible

@@ -229,6 +229,7 @@ La primera. Con $p=0.04$, $2p(1-p)=0.077$: cada punto de desacuerdo resta 13 pun
 - **Acuerdo no es acierto.** Dos personas mal capacitadas de la misma forma coinciden siempre.
 - **Con más de dos personas o datos faltantes** se usan otras medidas, como el kappa de Fleiss o el alfa de Krippendorff.
 - **Con tres personas o más,** o si alguna no marcó todo, se usa otra medida: [[acuerdo-varios]].
+- **Dos personas pueden coincidir en el orden y no en la exigencia.** Con notas, eso se mide aparte: [[correctores]].
 
 ## En R
 ```r
