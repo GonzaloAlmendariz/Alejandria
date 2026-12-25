@@ -1758,5 +1758,45 @@
         "dice": "Serviría si la pregunta es si van juntos. Pierde el orden de los años."
       }
     ]
+  },
+  {
+    "id": "una-oficina",
+    "caps": [
+      47
+    ],
+    "caso": "Una sola oficina quiere saber si la fila única reduce la espera. [Todos comparten la misma sala], y no hay otra oficina parecida.",
+    "metodo": "Sorteo por turnos",
+    "ficha": "por-turnos",
+    "porque": "No se puede separar a la gente, pero sí sortear qué días funciona cada forma de atender.",
+    "otros": [
+      {
+        "metodo": "Sorteo entre personas",
+        "dice": "Quienes esperan en la misma sala no pueden usar filas distintas sin afectarse."
+      },
+      {
+        "metodo": "Comparar antes y después",
+        "dice": "Hay un solo cambio. Cualquier otra cosa que pase en esa fecha se confunde con él."
+      }
+    ]
+  },
+  {
+    "id": "mensaje-y-pasaje",
+    "caps": [
+      47
+    ],
+    "caso": "Un servicio quiere probar un recordatorio y el pago del pasaje, y saber si [juntos rinden más] que cada uno.",
+    "metodo": "Diseño factorial",
+    "ficha": "diseno-factorial",
+    "porque": "Un solo sorteo con cuatro grupos responde por cada cambio y es el único que tiene un grupo con los dos.",
+    "otros": [
+      {
+        "metodo": "Varias versiones y un control",
+        "dice": "Mide cada cambio por separado. Nadie recibe los dos, así que no dice nada del efecto conjunto."
+      },
+      {
+        "metodo": "Asignación adaptativa",
+        "dice": "Busca una sola versión ganadora. Deja con poca gente a las demás, y aquí hacen falta los cuatro grupos."
+      }
+    ]
   }
 ]

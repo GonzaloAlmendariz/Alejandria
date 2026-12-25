@@ -89,6 +89,7 @@ La primera.
 :::
 
 ## Cuándo no vale
+- **Un indicador rápido no siempre reemplaza al final.** Solo sirve si todo el efecto pasa por él: ve [[resultado-sustituto|resultado sustituto]].
 - **Un indicador que se premia deja de medir bien.** Si se paga por alumno aprobado, se aprueba a más alumnos. Conviene vigilar otro que no se premie.
 - **Muchos indicadores se recogen mal.** Es preferible tener cinco que alguien usa para decidir.
 - **Un promedio esconde a quién no llega.** Se informa también por zona, sexo y nivel de pobreza, si la muestra [[publicable|alcanza para cada grupo]].
