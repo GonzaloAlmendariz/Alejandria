@@ -471,10 +471,24 @@ export const CUENTAS: Record<string, Cuenta> = {
     if (Number.isFinite(b) && !(b > 0)) return "El error medio de repetir el dato anterior debe ser mayor que cero.";
     return { valor: num(mae), dice: `Es el error medio sin signo. El RMSE es ${num(Math.sqrt(prom(e.map((v) => v * v))))}${y.every((v) => v > 0) ? ` y el MAPE, ${num(100 * prom(e.map((v, i) => Math.abs(v / y[i]))))} %` : ""}.${sesgo === 0 ? "" : ` En promedio, el pronóstico queda ${num(Math.abs(sesgo))} ${sesgo > 0 ? "por debajo" : "por encima"} del dato.`}${Number.isFinite(b) ? ` El MASE es ${num(mae / b)}: ${mae < b ? "falla menos" : mae > b ? "falla más" : "falla lo mismo"} que repetir el dato anterior.` : ""}` };
   } },
+  coordenadas: { campos: [["a", "Latitud del primer punto", "-12.05"], ["b", "Longitud del primer punto", "-77.04"], ["c", "Latitud del segundo punto", "-12.08"], ["d", "Longitud del segundo punto", "-77.08"], ["f", "Cuántas veces la línea recta es el camino", "1.4"]], opcionales: ["f"], hace: ({ a, b, c, d, f }) => {
+    if (Math.abs(a) > 90 || Math.abs(c) > 90) return "La latitud va de -90 a 90. Revisa si está cambiada con la longitud.";
+    if (Math.abs(b) > 180 || Math.abs(d) > 180) return "La longitud va de -180 a 180.";
+    const g = Math.PI / 180, h = Math.sin(((c - a) * g) / 2) ** 2 + Math.cos(a * g) * Math.cos(c * g) * Math.sin(((d - b) * g) / 2) ** 2, km = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+    if (Number.isFinite(f) && f < 1) return "El camino no puede ser más corto que la línea recta.";
+    return { valor: `${num(km)} km`, dice: `En línea recta.${Number.isFinite(f) ? ` Por el camino serían unos ${num(km * f)} km, y ${Math.round(km * f * 15)} minutos a pie a 4 km por hora.` : ""}` };
+  } },
+  interpolar: { campos: [["y", "Valores medidos", "10 20 40"], ["d", "Distancia a cada uno, en km", "1 2 4"], ["p", "Potencia", "2"]], listas: ["y", "d"], hace: ({ p }, { y, d }) => {
+    if (y.length !== d.length || !y.length) return "Escribe una distancia por cada valor.";
+    if (d.some((v) => !(v > 0))) return "Las distancias deben ser mayores que cero. Donde hay una medida, se usa esa medida.";
+    if (!(p >= 0)) return "La potencia es cero o más.";
+    const w = d.map((v) => (Math.min(...d) / v) ** p), T = w.reduce((s, v) => s + v, 0), k = w.indexOf(Math.max(...w));
+    return { valor: num(w.reduce((s, v, i) => s + v * y[i], 0) / T), dice: `El punto más cercano pesa ${num((100 * w[k]) / T)} %. El promedio simple sería ${num(y.reduce((s, v) => s + v, 0) / y.length)}.` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico|coordenadas|interpolar)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),
