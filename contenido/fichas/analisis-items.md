@@ -94,6 +94,7 @@ Si la clave está bien, se busca una ambigüedad que solo notan los que más sab
 - **Con pocos alumnos,** menos de 100, los tercios son muy chicos. Sirve para hallar errores graves.
 - **Si la prueba cubre temas distintos,** una pregunta buena de un tema raro discrimina poco. No se quita solo por el número.
 - **No dice si la prueba mide lo que importa.** Eso es [[validez]].
+- **Muchas fallas se evitan antes del piloto,** con unas pocas reglas de escritura: [[redactar-preguntas]].
 
 ## En R
 ```r

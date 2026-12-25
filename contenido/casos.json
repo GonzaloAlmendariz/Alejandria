@@ -5138,5 +5138,65 @@
         "dice": "Se calcula con los casos registrados y arrastraría el mismo problema."
       }
     ]
+  },
+  {
+    "id": "dos-examenes",
+    "caps": [
+      201
+    ],
+    "caso": "Se aplicaron dos versiones de un examen, [repartidas alternadas en cada aula]. Una salió más difícil y hay que dar un solo orden de mérito.",
+    "metodo": "Equiparación de las dos versiones",
+    "ficha": "equiparar",
+    "porque": "Los dos grupos son comparables, así que la diferencia es del examen. Se pasa cada puntaje a la escala de la otra versión.",
+    "otros": [
+      {
+        "metodo": "El porcentaje de aciertos de cada uno",
+        "dice": "Perjudica a quien le tocó la difícil."
+      },
+      {
+        "metodo": "Regresión de una versión sobre la otra",
+        "dice": "Nadie dio las dos, y además acercaría a todos al promedio."
+      }
+    ]
+  },
+  {
+    "id": "prueba-dos-anios",
+    "caps": [
+      201
+    ],
+    "caso": "La prueba de este año fue nueva y la dieron [otros alumnos]. El promedio subió 3 puntos. Se repitieron 15 preguntas del año pasado.",
+    "metodo": "Comparación con las preguntas repetidas",
+    "ficha": "preguntas-ancla",
+    "porque": "Lo que cambia en las preguntas idénticas es del grupo. El resto es dificultad de la prueba.",
+    "otros": [
+      {
+        "metodo": "Diferencia de los dos promedios",
+        "dice": "Mezcla cuánto saben los alumnos con lo fácil que fue la prueba."
+      },
+      {
+        "metodo": "Equiparar los dos grupos directamente",
+        "dice": "Supone que los alumnos de los dos años saben lo mismo."
+      }
+    ]
+  },
+  {
+    "id": "concurso-ensayos",
+    "caps": [
+      201
+    ],
+    "caso": "En un concurso, cada ensayo debe pasar de 14 para ganar una beca. Hay presupuesto para [dos o tres correctores por ensayo], y se nota que unos son más duros.",
+    "metodo": "Separar las fuentes de error de la nota",
+    "ficha": "generalizabilidad",
+    "porque": "Dice cuánto del error es exigencia y qué se gana con otro corrector. Con una nota mínima, la exigencia cuenta.",
+    "otros": [
+      {
+        "metodo": "Alfa de Cronbach entre correctores",
+        "dice": "Mide si ordenan igual y no ve que uno pone siempre menos."
+      },
+      {
+        "metodo": "Un kappa entre dos correctores",
+        "dice": "Trata las notas como categorías y no dice cuántos correctores hacen falta."
+      }
+    ]
   }
 ]
