@@ -515,6 +515,14 @@ acceso-internet|89|B|Acceso y uso de internet|persona-hogar|tamano-hogar,encuest
 niveles-electricidad|89|B|Niveles de acceso a la electricidad|agua-saneamiento|deficit-vivienda
 estrategias-comida|89|B|Estrategias ante la falta de comida|hambre|diversidad-dieta
 ingreso-minimo|89|B|Ingreso mínimo declarado|pobreza,log|ricos-encuesta,bienestar
+grupos-azar|100|C|Sorteo por tamaño en grupos al azar|horvitz,varianzas,con-reemplazo,entre-dentro|varianza-parejas,unidades-seguras
+unidades-seguras|100|B|Unidades que entran seguro|inclusion,horvitz|estratos
+primera-tamano|100|B|Primera unidad por tamaño|sesgo-razon|contar-muestras
+muestra-mapa|100|B|Muestra repartida en un mapa|sistematico|cubo,conglomerados
+seleccion-controlada|100|B|Selección controlada|estratos,varianza-parejas|cubo
+posestratos|100|B|Estratos aplicados después del campo|estratos,calibracion|no-responde
+vecinos-sistematico|100|B|Error del muestreo sistemático|sistematico,n-1|replicas
+partes-diseno|100|B|Partes del efecto de diseño|deff,desiguales|cuantos-manzana
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas

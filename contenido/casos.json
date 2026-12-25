@@ -2220,6 +2220,66 @@
     ]
   },
   {
+    "id": "hospital-enorme",
+    "caps": [
+      100
+    ],
+    "caso": "Se eligen 4 hospitales según sus camas. Uno solo tiene el 40 % de las camas de la región, y [su probabilidad de salir da más de 1].",
+    "metodo": "Unidades que entran seguro",
+    "ficha": "unidades-seguras",
+    "porque": "Entra sin sorteo y con peso 1. Con los demás se rehace la cuenta.",
+    "otros": [
+      {
+        "metodo": "Escribir 1 y dejar igual a los demás",
+        "dice": "Las otras probabilidades ya no suman los lugares que quedan."
+      },
+      {
+        "metodo": "Dejarlo fuera del estudio",
+        "dice": "El resultado no incluiría el 40 % de las camas."
+      }
+    ]
+  },
+  {
+    "id": "telefono-sin-grupos",
+    "caps": [
+      100
+    ],
+    "caso": "Una encuesta por teléfono no sabía si contestaba alguien de ciudad o de campo. El censo dice cuánta gente hay en cada uno. [El campo ya terminó] y se quiere bajar el error.",
+    "metodo": "Estratos aplicados después del campo",
+    "ficha": "posestratos",
+    "porque": "Cada grupo pesa lo que dice el censo. Se recupera casi toda la ganancia de estratificar.",
+    "otros": [
+      {
+        "metodo": "Estratificar la muestra",
+        "dice": "Había que saber el grupo antes de sortear."
+      },
+      {
+        "metodo": "Repetir la encuesta por grupos",
+        "dice": "Cuesta otra encuesta para ganar casi lo mismo."
+      }
+    ]
+  },
+  {
+    "id": "nueve-casillas",
+    "caps": [
+      100
+    ],
+    "caso": "Alcanza para visitar tres mercados. Tienen que estar [las tres zonas y los tres tamaños], y el cliente exige que haya sorteo.",
+    "metodo": "Selección controlada",
+    "ficha": "seleccion-controlada",
+    "porque": "Se arman las combinaciones que cumplen las dos cosas y se sortea una de ellas.",
+    "otros": [
+      {
+        "metodo": "Un sorteo aparte en cada zona",
+        "dice": "Puede salir el mismo tamaño en las tres."
+      },
+      {
+        "metodo": "Elegir a mano los tres",
+        "dice": "Cubre todo, pero no hay sorteo."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
