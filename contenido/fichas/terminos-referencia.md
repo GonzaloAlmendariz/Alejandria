@@ -74,6 +74,7 @@ La primera. La guía del gobierno británico sugiere quedarse con unas seis o si
 ## Cuándo no vale
 - **Un modelo de términos no reemplaza la conversación.** El documento suele escribirlo alguien distinto de quien usará el resultado.
 - **Fijar todo el método en los términos** impide que quien propone sugiera algo mejor. Se fija la pregunta y lo que no se negocia.
+- **Una buena propuesta técnica puede perder por precio.** Las bases dicen cuánto pesa cada parte: conviene calcular el [[puntaje-propuesta|puntaje]] y el [[costo-encargo|costo real]] antes de presentarse.
 - **Quien diseñó el programa no debería evaluarlo solo.** Si no hay alternativa, se declara.
 
 ## Para el informe

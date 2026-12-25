@@ -90,6 +90,7 @@ La primera. Con el [[deff|efecto de diseño]] se puede calcular a mano cuánto d
 - **Sumar puntos y sacar una nota** esconde lo importante. Un estudio sin grupo de comparación no se compensa con un buen cuestionario.
 - **Que algo no esté en el informe** no prueba que no se hizo. Se pregunta.
 - **Una evaluación sin comparación puede servir** para otra cosa: saber si se ejecutó lo previsto, a quién llegó o qué opinan los participantes.
+- **Esta lista es para un estudio ajeno.** Antes de entregar uno propio, también hay que rehacer sus cuentas: de eso trata el [[control-calidad|control de calidad]].
 - **La lista no reemplaza conocer el tema.** Alguien del sector ve problemas que ninguna lista incluye.
 
 ## Para el informe

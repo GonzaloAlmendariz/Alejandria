@@ -363,6 +363,29 @@ agua-saneamiento|50|B|Agua y saneamiento|persona-hogar|
 violencia-encuesta|50|B|Encuestas sobre violencia|persona-hogar,sensible|
 bienestar|50|B|Satisfacción con la vida|orden-preguntas,escalas|
 autoidentificacion|50|B|Autoidentificación étnica|redaccion|validez
+separar-modo|51|C|Mezcla de modos|modo,contrafactual,sorteo|
+incentivos|51|B|Incentivos por contestar|tasas|presupuesto
+encuesta-mensajes|51|B|Encuestas por WhatsApp|encuesta-telefonica,tasas|encuesta-internet
+respuestas-apuradas|51|B|Respuestas apuradas|centro|aquiescencia
+perdidas-panel|51|B|Pérdidas en una encuesta de panel|no-responde,peso|rondas
+vinetas|51|B|Viñetas de anclaje|escalas|
+entrevista-menores|51|B|Entrevistas a menores de edad|tamano-campo|etica-evaluacion
+datos-personales|51|B|Consentimiento y datos personales|anonimizar|etica-evaluacion
+codificacion-automatica|51|B|Codificación de textos con IA|kappa,estimador-regresion|clasificacion
+muestra-colegios|52|C|Muestra de colegios|deff,dos-etapas,condicional|varias-aulas
+cobertura-vacunas|52|B|Cobertura de vacunación|promedio-grupo|lotes
+establecimientos-salud|52|B|Encuestas a establecimientos de salud|peso,encuesta-empresas|
+encuesta-agropecuaria|52|B|Encuestas agropecuarias|segmentos,peso|varias-aulas
+medir-parcela|52|B|Superficie y rendimiento de cultivos|error-total|
+estadia-visitantes|52|B|Estadía y gasto de visitantes|puntos|
+clima-laboral|52|B|Encuestas al personal|no-responde|anonimizar
+limites-estratos|53|C|Cortes entre estratos|estratos,varianzas,esperanza-cont|reparto
+estrato-solo|53|B|Estratos con un solo conglomerado|ultimo,estratos|replicas
+mediana-pesos|53|B|Mediana de una encuesta|centro,peso|replicas
+grupos-encuesta|53|B|Diferencia entre dos grupos de una encuesta|subgrupos,covarianza|rondas
+cuestionario-dividido|53|B|Cuestionario por bloques|sorteado,faltantes|imputacion-multiple
+muestras-coordinadas|53|B|Números al azar permanentes|marco,sistematico|rondas
+diseno-modelo|53|B|Inferencia por diseño y por modelo|esperanza,recta|calibracion
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -395,3 +418,11 @@ graficos-repetidos|60|B|Gráficos pequeños repetidos|grafico|doble-eje
 puntos-encimados|60|B|Nubes con puntos encimados|correlacion|graficos-repetidos
 acuerdo-grafico|60|B|Gráfico de una escala de acuerdo|grafico,si-no|likert
 color-grafico|60|B|Color y contraste|grafico|mapas-coropletas
+puntaje-propuesta|46|C|Puntaje de una propuesta|terminos-referencia,razon|costo-encargo
+costo-encargo|46|B|Costo de un encargo|presupuesto|puntaje-propuesta
+ruta-critica|46|B|Ruta crítica|presupuesto|terminos-referencia
+criterios-multiples|46|C|Elección con varios criterios|matriz-evaluacion|costo-efectividad,puntajes
+usuarios-estudio|46|B|Usuarios del estudio|terminos-referencia|matriz-evaluacion
+control-calidad|46|B|Control de calidad del análisis|independencia,revisar-evaluacion|supervision
+resumen-ejecutivo|46|B|Resumen ejecutivo|hallazgos,presentar-efecto|
+presion-resultados|46|B|Presión sobre los resultados|hallazgos,plan-analisis|etica-evaluacion
