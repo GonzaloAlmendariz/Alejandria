@@ -451,10 +451,30 @@ export const CUENTAS: Record<string, Cuenta> = {
     const l = lnGamma(n + 1) - lnGamma(k + 1) - lnGamma(n - k + 1) - n * Math.LN2 + Math.log(n + 1), d = l > 0, f = Math.exp(Math.abs(l)), p = 1 / (1 + ((1 - q) / q) * Math.exp(l));
     return { valor: f >= 1e6 ? "más de un millón" : num(f), dice: `a favor de que ${d ? "da igual (50 %)" : "hay una diferencia"}, con previa plana para la alternativa. ${f < 3 ? "Está cerca de 1: los datos casi no distinguen. " : ""}La probabilidad de que haya diferencia pasa de ${num(q)} a ${num(p)}.` };
   } },
+  deflactar: { campos: [["m", "Monto", "1500"], ["a", "Índice de la fecha del monto", "95"], ["b", "Índice de la fecha de referencia", "114"], ["r", "Monto en la fecha de referencia", "1650"]], opcionales: ["r"], hace: ({ m, a, b, r }) => {
+    if (!(a > 0 && b > 0 && m > 0)) return "El monto y los dos índices deben ser mayores que cero.";
+    const x = (m * b) / a;
+    return { valor: num(x), dice: `Es el monto en soles de la fecha de referencia. Los precios cambiaron ${num(100 * (b / a - 1))} % entre las dos.${Number.isFinite(r) ? ` En esos soles, el cambio de un monto al otro es de ${num(100 * (r / x - 1))} %.` : ""}` };
+  } },
+  suavizamiento: { campos: [["y", "Datos, del más antiguo al más reciente", "50 47 55 52 60"], ["a", "Alfa", "0.3"], ["h", "Periodos adelante", "1"]], listas: ["y"], hace: ({ a, h }, { y }) => {
+    if (y.length < 3) return "Hacen falta al menos tres datos.";
+    if (!(a >= 0 && a <= 1)) return "Alfa va de 0 a 1.";
+    if (!Number.isInteger(h) || h < 1) return "Los periodos adelante son un número entero, desde 1.";
+    let l = y[0], e = 0;
+    y.slice(1).forEach((v) => { e += (v - l) ** 2; l += a * (v - l); });
+    const s = Math.sqrt(e / (y.length - 1)) * Math.sqrt(1 + (h - 1) * a * a);
+    return { valor: num(l), dice: `Parte del primer dato. La desviación del pronóstico es ${num(s)} y su margen al 95 %, ${num(Z * s)}.${y.length < 20 ? " Con tan pocos datos, el margen es solo una idea." : ""}` };
+  } },
+  "error-pronostico": { campos: [["y", "Datos reales, en orden", "100 110 90 120"], ["f", "Pronósticos, en el mismo orden", "104 105 98 110"], ["b", "Error medio de repetir el dato anterior", "9"]], listas: ["y", "f"], opcionales: ["b"], hace: ({ b }, { y, f }) => {
+    if (y.length !== f.length || !y.length) return "Escribe un pronóstico por cada dato.";
+    const e = y.map((v, i) => v - f[i]), n = e.length, prom = (d: number[]) => d.reduce((s, v) => s + v, 0) / n, mae = prom(e.map(Math.abs)), sesgo = prom(e);
+    if (Number.isFinite(b) && !(b > 0)) return "El error medio de repetir el dato anterior debe ser mayor que cero.";
+    return { valor: num(mae), dice: `Es el error medio sin signo. El RMSE es ${num(Math.sqrt(prom(e.map((v) => v * v))))}${y.every((v) => v > 0) ? ` y el MAPE, ${num(100 * prom(e.map((v, i) => Math.abs(v / y[i]))))} %` : ""}.${sesgo === 0 ? "" : ` En promedio, el pronóstico queda ${num(Math.abs(sesgo))} ${sesgo > 0 ? "por debajo" : "por encima"} del dato.`}${Number.isFinite(b) ? ` El MASE es ${num(mae / b)}: ${mae < b ? "falla menos" : mae > b ? "falla más" : "falla lo mismo"} que repetir el dato anterior.` : ""}` };
+  } },
 };
 
 /** Calculadoras que admiten valores negativos. El teclado decimal del iPhone no tiene el signo menos. */
-export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes)$/;
+export const NEGATIVOS = /^(error-estandar|intervalo|covarianza|omitida|log|pesos-regresion|si-no|did|prohibidas|aguanta|rd|filtraciones|iv|debil|emparejar|mal-elegidos|areas|multinivel|dos-maneras|combinacion|matriz|determinante|rango|sistemas|inversa|var-combinacion|altura|minimo|parcial|taylor|correlacion|dos-medias|equivalencia|colinealidad|prediccion|imputacion-multiple|kitagawa|media-bayes|suavizamiento|error-pronostico)$/;
 /** Un campo que ya pide porcentaje o puntos lee "40 %" como 40, uno de porcentaje lee 0.4 como 40, y uno que cuenta personas o casos lee "1.200" como 1200. */
 export const comoSeLee = (rotulo: string) => ({
   enPorcentaje: /%|^porcentaje|en puntos/i.test(rotulo),

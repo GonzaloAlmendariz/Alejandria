@@ -1038,5 +1038,65 @@
         "dice": "Es el valor central: cerca de la mitad de las veces faltarían."
       }
     ]
+  },
+  {
+    "id": "sueldo-diez-anios",
+    "caps": [
+      41
+    ],
+    "caso": "Un informe compara el ingreso promedio [en soles de 2015 y en soles de 2025] y concluye que las familias están 40 % mejor.",
+    "metodo": "Montos en soles de un mismo año",
+    "ficha": "deflactar",
+    "porque": "Parte de ese aumento es solo alza de precios. Los dos montos se pasan a soles de una fecha y recién se comparan.",
+    "otros": [
+      {
+        "metodo": "Prueba de diferencia de promedios",
+        "dice": "Diría que la diferencia no es azar. No quita la inflación."
+      },
+      {
+        "metodo": "Logaritmo del ingreso",
+        "dice": "Cambia la escala, no los precios de cada año."
+      }
+    ]
+  },
+  {
+    "id": "ventas-de-enero",
+    "caps": [
+      41
+    ],
+    "caso": "Las ventas de enero son 25 % menores que las de diciembre. El negocio [siempre vende más en diciembre] y tiene cinco años de datos.",
+    "metodo": "Separación de la estación del año",
+    "ficha": "descomposicion-serie",
+    "porque": "Primero se calcula cuánto baja enero normalmente. Lo que quede después de quitar esa parte es lo que hay que explicar.",
+    "otros": [
+      {
+        "metodo": "Comparación de enero con diciembre",
+        "dice": "Mide la Navidad."
+      },
+      {
+        "metodo": "Serie interrumpida",
+        "dice": "Sirve cuando hubo un cambio en una fecha conocida, y aquí no hay ninguno."
+      }
+    ]
+  },
+  {
+    "id": "modelo-de-demanda",
+    "caps": [
+      41
+    ],
+    "caso": "Una empresa ofrece un modelo de demanda que [falla 9 % en promedio]. Repetir el dato del año pasado falla 8 %.",
+    "metodo": "Error comparado con la referencia",
+    "ficha": "error-pronostico",
+    "porque": "Un error se juzga frente al del método gratis, en los mismos meses. Aquí el modelo pierde.",
+    "otros": [
+      {
+        "metodo": "Que el error sea menor que 10 %",
+        "dice": "No hay un número bueno para todas las series. Unas son fáciles y otras no."
+      },
+      {
+        "metodo": "El ajuste a los datos usados",
+        "dice": "Un modelo puede calzar con el pasado y fallar en el futuro."
+      }
+    ]
   }
 ]

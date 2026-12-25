@@ -202,6 +202,7 @@ La primera. Un indicador mal elegido empuja a dejar fuera a quien más lo necesi
 - **Al comparar años,** cada línea se ajusta por los precios de ese año. Si cambió la canasta o la pregunta, la serie se corta.
 - **El margen también cuenta.** Una baja de 1 punto con un margen de 1.2 puede ser solo la muestra.
 - **$P_2$ es difícil de explicar.** Sirve para ordenar regiones y no para un titular.
+- **Al comparar años,** los montos se pasan antes a soles de una misma fecha: [[deflactar|montos en soles de un mismo año]].
 
 ## En R
 ```r

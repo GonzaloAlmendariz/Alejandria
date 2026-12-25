@@ -321,3 +321,13 @@ factor-bayes|39|B|Factor de Bayes|condicional,valor-p|equivalencia
 cadenas|39|C|Cadenas de Markov para estimar|condicional,verosimilitud|autocorrelacion
 comprobar-modelo|39|B|Comprobación con datos simulados|binomial-negativa|diagnostico
 informe-bayes|39|B|Informe de un análisis bayesiano|elegir-previa,conjugados|comparar-bayes
+numeros-indice|41|C|Índices de precios|covarianza,promedio-grupo|
+deflactar|41|B|Montos en soles de un mismo año|numeros-indice|pobreza
+cambio-base|41|B|Cambio de base y empalme|numeros-indice|deflactar
+variaciones|41|B|Variación mensual, anual y acumulada|numeros-indice|log
+descomposicion-serie|41|B|Tendencia y estación del año|centro|autocorrelacion
+pronostico-simple|41|B|Pronósticos de referencia|descomposicion-serie,var-combinacion|prediccion
+suavizamiento|41|C|Suavizamiento exponencial|pronostico-simple,var-combinacion|
+arima|41|B|Modelos ARIMA|autocorrelacion,pronostico-simple|suavizamiento
+error-pronostico|41|B|Error de un pronóstico|pronostico-simple|validacion-cruzada
+abanico|41|B|Incertidumbre de un pronóstico|pronostico-simple,var-combinacion|arima

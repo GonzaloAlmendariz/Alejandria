@@ -683,6 +683,33 @@ def _(k, n, q):
     return [max(h0 / h1, h1 / h0), q, q * h1 / (q * h1 + (1 - q) * h0)]
 
 
+@caso("deflactar", m=1500, a=95, b=114, r=1650)
+@caso("deflactar", m=200, a=120, b=100, r=150)
+def _(m, a, b, r):
+    # Canastas: cuántas compraba el monto y cuánto cuestan en la otra fecha.
+    canastas = m / a
+    return [canastas * b, (b - a) / a * 100, (r / b - canastas) / canastas * 100]
+
+
+@caso("suavizamiento", y="50 47 55 52 60", a=0.3, h=1)
+@caso("suavizamiento", y="-3 4 1 8 2 7", a=0.5, h=6)
+def _(y, a, h):
+    # Con los pesos de cada dato, en lugar de corregir paso a paso.
+    nivel = lambda d: sum(a * (1 - a) ** k * v for k, v in enumerate(reversed(d[1:]))) + (1 - a) ** (len(d) - 1) * d[0]
+    e = [y[t] - nivel(y[:t]) for t in range(1, len(y))]
+    s2 = sum(v * v for v in e) / len(e)
+    s = math.sqrt(s2 + (h - 1) * a * a * s2)
+    return [nivel(y), s, Z * s]
+
+
+@caso("error-pronostico", y="100 110 90 120", f="104 105 98 110", b=9)
+@caso("error-pronostico", y="8 12 10", f="11 13 12", b=1.5)
+def _(y, f, b):
+    n, mae = len(y), sum(max(a, c) - min(a, c) for a, c in zip(y, f)) / len(y)
+    rmse = math.dist(y, f) / math.sqrt(n)
+    return [mae, rmse, 100 / n * sum(abs(1 - c / a) for a, c in zip(y, f)), abs(sum(y) - sum(f)) / n, mae / b]
+
+
 @caso("poisson", k=12, T=4000, u=1000)
 @caso("poisson", k=0, T=300, u=100)
 @caso("poisson", k=350, T=120000, u=10000)
