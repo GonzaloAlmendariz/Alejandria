@@ -69,6 +69,7 @@ Con programa, $56-50=6$ puntos. Sin programa, otros 6. La diferencia es cero. Es
 - **Los criterios no son una lista de verificación.** La propia OCDE pide usarlos con criterio y según el propósito, no en forma mecánica.
 - **No dicen qué método usar.** Dicen qué preguntar. El método depende de cómo entró la gente al programa: ve [[metodos|supuestos de cada método]].
 - **La palabra "impacto" cambia de sentido.** En estos criterios incluye efectos amplios y de largo plazo. En una evaluación de impacto es la diferencia frente al contrafactual, aunque sea a los seis meses. Conviene acordar cuál se usa.
+- **La eficiencia pide datos de costos.** Se calcula con [[costo-efectividad|costo-efectividad]] o [[costo-beneficio|costo-beneficio]], y esos datos se piden desde el inicio.
 
 ## Para el informe
 :::anota

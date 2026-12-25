@@ -219,6 +219,7 @@ No hace falta. En el experimento, a la gente se le dijo. En los otros dos, la le
 - **El método no corrige un mal dato.** Un sorteo mal cumplido puede ser peor que una buena doble resta.
 - **No hay un orden fijo de calidad.** El sorteo necesita menos supuestos. Entre los demás, depende del caso.
 - **Usar dos métodos con supuestos distintos** y llegar a lo mismo da más respaldo que uno solo muy elaborado.
+- **La tabla supone que hay alguien con quién comparar.** Si el programa llegó a todos a la vez, ve [[series-interrumpidas|series de tiempo interrumpidas]]. Si hay un solo caso, ve [[contribucion|análisis de contribución]].
 
 ## En R
 ```r

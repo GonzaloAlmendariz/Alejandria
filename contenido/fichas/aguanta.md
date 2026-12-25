@@ -92,7 +92,7 @@ La primera.
 ## Cuándo no vale
 - **Este cálculo es la versión simple.** Trata a $\delta$ como si se conociera, y también tiene error. El paquete HonestDiD lo toma en cuenta y deja que el desvío crezca con los años.
 - **Con muy pocos años previos,** $\delta$ sale chico porque hubo pocas ocasiones de ver un salto.
-- **La misma idea se usa en una regresión.** Ahí se calcula qué tan fuerte tendría que ser la variable omitida.
+- **La misma idea se usa en una regresión.** Ahí se calcula qué tan fuerte tendría que ser la variable omitida: [[no-medido|sensibilidad a un factor no medido]].
 
 ## En R
 ```r

@@ -69,6 +69,7 @@ Cambia el programa, uno de los cuatro motivos. Antes de extenderlo convendría u
 ## Cuándo no vale
 - **Volver a ponderar no corrige lo que no mediste.** Si el efecto depende de algo que no preguntaste, no sabes cómo cambiar los pesos.
 - **Si un grupo del lugar nuevo no estaba en el estudio,** no hay efecto que pesar.
+- **El programa también cambia al crecer.** Otro personal y otros costos pueden dar otro efecto: ve [[escala|paso de un piloto a gran escala]].
 
 ## Dónde leerlo
 - La evaluación de impacto en la práctica, capítulo 4, sobre validez externa.
