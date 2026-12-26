@@ -3180,6 +3180,66 @@
     ]
   },
   {
+    "id": "segunda-vuelta-actas",
+    "caps": [
+      116
+    ],
+    "caso": "Se quiere saber a quién apoyaron en la segunda vuelta los votantes de una lista que quedó tercera. [Solo hay actas por mesa, y no hay encuesta.]",
+    "metodo": "Mínimo y máximo por mesa, sumados",
+    "ficha": "traspaso-votos",
+    "porque": "Las mesas donde esa lista sacó mucho dejan un rango seguro, sin suponer cómo piensa la gente.",
+    "otros": [
+      {
+        "metodo": "Comparar en qué distritos ganó cada uno",
+        "dice": "Dice dónde, y no quién se pasó a quién."
+      },
+      {
+        "metodo": "Repartir sus votos en partes iguales",
+        "dice": "Es una suposición, no un dato de las actas."
+      }
+    ]
+  },
+  {
+    "id": "baja-por-cedula",
+    "caps": [
+      116
+    ],
+    "caso": "En la encuesta de mayo una lista tenía 22 %. En junio se pidió marcar una cédula y sacó 18 %. [Los votos en blanco y nulos pasaron de 18 a 34 %.]",
+    "metodo": "Comparar los dos resultados sobre votos válidos",
+    "ficha": "simulacro-voto",
+    "porque": "La base cambió: con más nulos, todas las listas bajan sobre el total.",
+    "otros": [
+      {
+        "metodo": "Decir que perdió cuatro puntos",
+        "dice": "Parte de la baja es de la forma de preguntar."
+      },
+      {
+        "metodo": "Hacer una encuesta más grande",
+        "dice": "La diferencia no viene del azar."
+      }
+    ]
+  },
+  {
+    "id": "sospecha-de-verguenza",
+    "caps": [
+      116
+    ],
+    "caso": "En una encuesta sobre un tema polémico, el apoyo sale más bajo de lo que todos esperaban. [Alguien dice que la gente lo oculta al encuestador.]",
+    "metodo": "Preguntar a la mitad de forma directa y a la mitad con respuesta protegida",
+    "ficha": "voto-oculto",
+    "porque": "Si se esconde, con protección tiene que salir más, por encima del azar.",
+    "otros": [
+      {
+        "metodo": "Subir la cifra unos puntos",
+        "dice": "No hay cómo saber cuántos."
+      },
+      {
+        "metodo": "Repetir la misma pregunta con más gente",
+        "dice": "Quien lo oculta lo volverá a ocultar."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
