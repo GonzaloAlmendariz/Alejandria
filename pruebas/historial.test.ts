@@ -34,9 +34,11 @@ describe("lista del historial", () => {
 });
 
 describe("cargar una copia y deshacer", () => {
-  beforeEach(() => { vi.resetModules(); vi.stubGlobal("location", { hostname: "ejemplo.invalid", protocol: "http:" }); vi.stubGlobal("window", {}); vi.stubGlobal("matchMedia", () => ({ matches: false })); vi.stubGlobal("indexedDB", undefined); });
+  let m: typeof import("../src/avance/almacen");
+  // Traer el módulo va aquí, con su propio plazo: la primera vez puede tardar y no debe contar como falla del avance.
+  beforeEach(async () => { vi.resetModules(); vi.stubGlobal("location", { hostname: "ejemplo.invalid", protocol: "http:" }); vi.stubGlobal("window", {}); vi.stubGlobal("matchMedia", () => ({ matches: false })); vi.stubGlobal("indexedDB", undefined); m = await import("../src/avance/almacen"); }, 60_000);
   it("deshacer deja la app como estaba sin borrar nada, y cargar de nuevo lo devuelve", async () => {
-    const m = await import("../src/avance/almacen"), mia = m.anota({ tipo: "nota", ficha: "varianzas", clase: "duda", texto: "mía" });
+    const mia = m.anota({ tipo: "nota", ficha: "varianzas", clase: "duda", texto: "mía" });
     const suya = nota("de la copia"), otra = nota("quitada en el otro equipo"), copia = [suya, otra, anula(otra.id), anula(mia.id)].map((e) => JSON.stringify(e)).join("\n");
     const textos = () => m.avanceActual().eventos.flatMap((e) => (e.tipo === "nota" ? [e.texto] : []));
     const una = await m.trae(copia);
