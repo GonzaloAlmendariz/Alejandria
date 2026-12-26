@@ -69,7 +69,7 @@ a.item:hover{background:var(--papel-2)}
 .escena{background:var(--escena);color:var(--escena-tinta)}
 .escena .menor{color:var(--escena-tinta)}
 .escena .leer{margin-top:12px;margin-bottom:24px}
-.migas{font:var(--t-nota);color:var(--tinta-2);display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:20px}
+.migas{font:var(--t-nota);color:var(--tinta-2);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:20px}
 .migas a{color:inherit;display:inline-block;padding:4px 0}
 .calc input,.resp input,.resp select{width:100%;height:52px;margin-top:4px;border:var(--filete) solid var(--linea-control);background:var(--papel);border-radius:var(--radio);padding:0 12px;font:500 20px/1 var(--lectura);font-variant-numeric:lining-nums}
 .aviso{font:400 18px/28px var(--lectura)}

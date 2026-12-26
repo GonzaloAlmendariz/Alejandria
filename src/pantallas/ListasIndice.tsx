@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Estado } from "../avance/eventos";
-import { CAPITULOS, edicionLohr, enLista, fichas, lohr, porId, usaDe } from "../catalogo";
+import { CAPITULOS, capituloDe, edicionLohr, enLista, fichas, lohr, PARTES, porId, usaDe } from "../catalogo";
 import { llano } from "../buscador/buscar";
 import { seccionDe, type Filtrada, type Simbolo } from "../buscador/filtro";
 import { Boton, Html, Marca, quieto } from "../comun/piezas";
@@ -20,13 +20,16 @@ export const FilaFicha = ({ f, estado, motivo, definicion, cap }: { f: Resumen; 
 
 const FILTROS: Estado[] = ["sin ver", "en marcha", "por afirmar", "dominada"];
 export function Capitulos({ hallo, estados }: Lista) {
-  const [solo, ponSolo] = useRecuerdo<Estado | "">("solo", ""), [def, ponDef] = useRecuerdo("definiciones", false);
+  const [solo, ponSolo] = useRecuerdo<Estado | "">("solo", ""), [def, ponDef] = useRecuerdo("definiciones", false), [conFichas, ponConFichas] = useRecuerdo("con-fichas", false, true);
+  // Sin filtros, los capítulos van con su nombre y por tema. Las fichas se ven al pedirlas, o cuando el filtro habla de ellas.
+  const nombres = !conFichas && !hallo && !solo && !def;
   const respondida = (f: Resumen) => !["sin ver", "vista"].includes(estados.get(f.id)!), van = CAPITULOS.map((c) => c.fichas.filter(respondida).length);
   const enCurso = CAPITULOS.findLast((c, i) => van[i] > 0 && van[i] < c.fichas.length)?.n ?? CAPITULOS.find((_, i) => !van[i])?.n;
   const l = CAPITULOS.map((c) => ({ c, f: c.fichas.filter((f) => (!hallo || hallo.has(f.id)) && (!solo || estados.get(f.id) === solo)) })).filter((x) => x.f.length);
-  return <><div className="fila" style={{ marginTop: 16 }}><Boton className="chico" aria-pressed={def} onClick={() => ponDef(!def)}>Definiciones</Boton>{FILTROS.map((e) => <Boton key={e} className="chico" aria-pressed={solo === e} onClick={() => ponSolo(solo === e ? "" : e)}>{DICE[e]}</Boton>)}</div>
-    {!hallo && !solo && <Tira rotulo="Capítulos" van={CAPITULOS.map((c) => ({ id: `cap-${c.n}`, dice: String(c.n), nombre: `Capítulo ${c.n}${c.n === enCurso ? ", en curso" : ""}`, aqui: c.n === enCurso }))} />}
-    {l.map(({ c, f }) => { const usa = usaDe(c.n), n = van[CAPITULOS.indexOf(c)]; return <section className="grupo" key={c.n} id={`cap-${c.n}`}><div className="cabeza"><h2><a href={`#/capitulo/${c.n}`}><span className="num">{c.n}</span>{c.titulo}</a></h2><p className="menor">{usa.length ? `Usa ${enLista(usa)}. ` : "No necesita otros capítulos. "}{n > 0 && `${n} de ${c.fichas.length} fichas con respuestas.`}</p></div><ul className="fils">{f.map((x) => <li key={x.id}><FilaFicha f={x} estado={estados.get(x.id)!} motivo={hallo?.get(x.id)} definicion={def} /></li>)}</ul></section>; })}
+  return <><div className="fila" style={{ marginTop: 16 }}>{!hallo && !solo && !def && <Boton className="chico" aria-pressed={conFichas} onClick={() => ponConFichas(!conFichas)}>Fichas de cada capítulo</Boton>}<Boton className="chico" aria-pressed={def} onClick={() => ponDef(!def)}>Definiciones</Boton>{FILTROS.map((e) => <Boton key={e} className="chico" aria-pressed={solo === e} onClick={() => ponSolo(solo === e ? "" : e)}>{DICE[e]}</Boton>)}</div>
+    {nombres && PARTES.map((p) => <section className="grupo" key={p.clave}><div className="cabeza"><h2>{p.titulo}</h2><p className="menor">{p.caps.length} capítulos</p></div><ol className="fils">{p.caps.map((n) => { const c = capituloDe(n), hechas = van[CAPITULOS.indexOf(c)]; return <li key={n}><a className="fil capitulo" href={`#/capitulo/${n}`} aria-current={n === enCurso ? "true" : undefined}><span className="num">{n}</span><span><b>{c.titulo}</b><span className="menor">{hechas ? `${hechas} de ${c.fichas.length} fichas con respuestas` : `${c.fichas.length} fichas`}</span></span>{n === enCurso && <span className="sigue-aqui">{hechas ? "Seguir" : "Empezar"}</span>}</a></li>; })}</ol></section>)}
+    {!nombres && !hallo && !solo && <Tira rotulo="Capítulos" van={CAPITULOS.map((c) => ({ id: `cap-${c.n}`, dice: String(c.n), nombre: `Capítulo ${c.n}${c.n === enCurso ? ", en curso" : ""}`, aqui: c.n === enCurso }))} />}
+    {!nombres && l.map(({ c, f }) => { const usa = usaDe(c.n), n = van[CAPITULOS.indexOf(c)]; return <section className="grupo" key={c.n} id={`cap-${c.n}`}><div className="cabeza"><h2><a href={`#/capitulo/${c.n}`}><span className="num">{c.n}</span>{c.titulo}</a></h2><p className="menor">{usa.length ? `Usa ${enLista(usa)}. ` : "No necesita otros capítulos. "}{n > 0 && `${n} de ${c.fichas.length} fichas con respuestas.`}</p></div><ul className="fils">{f.map((x) => <li key={x.id}><FilaFicha f={x} estado={estados.get(x.id)!} motivo={hallo?.get(x.id)} definicion={def} /></li>)}</ul></section>; })}
     {!l.length && solo && <p className="leer" style={{ marginTop: 24 }}>Ninguna ficha{hallo ? " de este filtro" : ""} tiene el estado "{DICE[solo].toLowerCase()}".</p>}</>;
 }
 
