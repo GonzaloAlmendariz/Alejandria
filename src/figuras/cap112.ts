@@ -162,7 +162,7 @@ export const algunaVez: Figura = (c) => {
     const W = s.ancho(), x0 = 40, H = 180, y0 = 28, b = y0 + H, L = (k: number) => 100 * (1 - (1 - p / 100) ** k), X = (k: number) => x0 + ((W - x0 - 10) * k) / 40, Y = (v: number) => b - (v / 100) * H, v = L(m);
     pon(s, W, 292, txt(0, 14, "Le pasó alguna vez, en %", { w: 600 }) + rec(x0, y0, W - x0, H, C.poblacion, filete) + [0, 50, 100].map((k) => txt(x0 - 6, Y(k) + (k === 100 ? 12 : k ? 5 : 0), k, { a: "end", t: 13 })).join("") + [0, 10, 20, 30, 40].map((k) => txt(X(k), b + 18, k, { a: "middle", t: 13 })).join("") + `<path d="M${Array.from({ length: 41 }, (_, k) => `${X(k)} ${Y(L(k))}`).join(" L")}" fill="none" stroke="${C.estimacion}" stroke-width="4"/>` + lin([X(0), Y(p)], [X(40), Y(p)], C.tinta, 3) + circ(X(m), Y(v), 9, C.estimacion, 'stroke="#fff" stroke-width="2"') + txt(X(m) + (m > 28 ? -14 : 14), Y(v) + (m > 28 ? -14 : 20), `${fijo(v, 1)} %`, { a: m > 28 ? "end" : "start", w: 600 }) + leyenda(0, b + 48, C.estimacion, "cada año, personas al azar") + leyenda(0, b + 72, C.tinta, "cada año, las mismas"));
     cuenta(c.raiz, `= 100 × (1 - ${fijo(1 - p / 100, 2)}<sup>${m}</sup>) = <b>${fijo(v, 1)}</b>`);
-    nota.textContent = m === 1 ? "En un año las dos cuentas son la misma." : `En ${m} años, "alguna vez" puede ir de ${p} a ${fijo(v, 0)} %. Lo real cae entre las dos líneas.`;
+    nota.textContent = m === 1 ? "En un año las dos cuentas son la misma." : `En ${m} años, son ${p} % si les pasa siempre a las mismas y ${fijo(v, 0)} % si cada año es al azar.`;
   };
   c.dibuja(pinta);
 };

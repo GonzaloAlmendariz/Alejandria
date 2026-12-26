@@ -34,11 +34,11 @@ export const reglasVotacion: Figura = (c) => {
   const m2 = mando(g, { rotulo: "Prefieren la posta", min: 5, max: 39, paso: 1, valor: p, alMover: (v) => { p = v; pinta(); } });
   casos([m1, m2], [["Tres ganadores", [40, 35]], ["Agua pasa a la segunda", [40, 25]], ["Losa con mayoría", [55, 25]]]);
   const pinta = () => {
-    const W = s.ancho(), a = 100 - l - p, N = ["Losa", "Posta", "Agua"], V = [l, p, a], Z = [C.muestra, C.claro, C.estimacion], B = [2 * l, 2 * p + a, 2 * a + l + p], fuera = p >= a ? 2 : 1, F = fuera === 2 ? [l, p + a, 0] : [l, 0, a + p], gana = (q: number[]) => { const m = Math.max(...q), k = q.map((v, i) => (v === m ? N[i] : "")).filter(Boolean); return k.length > 1 ? `empatan ${k.join(" y ").toLowerCase()}` : `gana ${k[0].toLowerCase()}`; }, fila = (y: number, t: string, q: number[], tot: number) => { let x = 0; return rotulo(W, y, t, gana(q)) + q.map((v, i) => { const w = (v / tot) * W, r = rec(x, y, w, 26, Z[i], TINTA); x += w; return r; }).join(""); };
-    pon(s, W, 220, fila(26, "Más votos", V, 100) + fila(90, "Segunda vuelta", F, 100) + fila(154, "Puntos", B, 300) + N.map((t, i) => leyenda((i * W) / 3, 208, Z[i], t)).join(""));
+    const W = s.ancho(), a = 100 - l - p, N = ["Losa", "Posta", "Agua"], V = [l, p, a], Z = [C.muestra, C.claro, C.estimacion], B = [2 * l, 2 * p + a, 2 * a + l + p], igual = p === a, fuera = p > a ? 2 : 1, F = igual ? V : fuera === 2 ? [l, p + a, 0] : [l, 0, a + p], gana = (q: number[]) => { const m = Math.max(...q), k = q.map((v, i) => (v === m ? N[i] : "")).filter(Boolean); return k.length > 1 ? `empatan ${k.join(" y ").toLowerCase()}` : `gana ${k[0].toLowerCase()}`; }, fila = (y: number, t: string, q: number[], tot: number, g = gana(q)) => { let x = 0; return rotulo(W, y, t, g) + q.map((v, i) => { const w = (v / tot) * W, r = rec(x, y, w, 26, Z[i], TINTA); x += w; return r; }).join(""); };
+    pon(s, W, 220, fila(26, "Más votos", V, 100) + fila(90, "Segunda vuelta", F, 100, igual ? "falta desempatar" : gana(F)) + fila(154, "Puntos", B, 300) + N.map((t, i) => leyenda((i * W) / 3, 208, Z[i], t)).join(""));
     cuenta(c.raiz, `= 2 × ${a} + ${l + p} = <b>${B[2]}</b>`);
     const G = new Set([gana(V), gana(F), gana(B)]).size;
-    nota.textContent = G === 3 ? "Tres reglas y tres ganadores, con las mismas papeletas." : G === 2 ? "La regla cambia el resultado." : "Las tres reglas coinciden.";
+    nota.textContent = igual ? "Posta y agua empatan en el segundo lugar. Sin una regla de desempate no se sabe cuál pasa a la segunda vuelta." : G === 3 ? "Tres reglas y tres ganadores, con las mismas papeletas." : G === 2 ? "La regla cambia el resultado." : "Las tres reglas coinciden.";
   };
   c.dibuja(pinta);
 };
@@ -173,7 +173,7 @@ export const quejasDato: Figura = (c) => {
   const m2 = mando(g, { rotulo: "Reclaman en el sur", min: 1, max: 40, paso: 1, valor: r, formato: (v) => `${v} %`, alMover: (v) => { r = v; pinta(); } });
   casos([m1, m2], [["El ejemplo", [40, 2]], ["Reclaman 3 %", [40, 3]], ["Reclaman como en el norte", [40, 30]]]);
   const pinta = () => {
-    const W = s.ancho(), P = (100 * q) / r, M = 4000, f = (v: number) => String(Math.round(v)).replace(/(\d)(?=(\d{3})+$)/g, (z) => (v < 9999.5 ? z : `${z} `)), par = (y: number, t: string, a: number, b: number) => rotulo(W, y, t, `${f(a)} quejas`) + rec(0, y, W, 30, C.poblacion, filete) + rec(0, y, Math.min(1, b / M) * W, 30, C.estimacion) + rec(0, y, Math.min(1, a / M) * W, 30, C.muestra) + txt(0, y + 50, `Problemas: ${f(b)}`, { t: 14 });
+    const W = s.ancho(), P = (100 * q) / r, M = Math.max(4000, P), f = (v: number) => String(Math.round(v)).replace(/(\d)(?=(\d{3})+$)/g, (z) => (v < 9999.5 ? z : `${z} `)), par = (y: number, t: string, a: number, b: number) => rotulo(W, y, t, `${f(a)} quejas`) + rec(0, y, W, 30, C.poblacion, filete) + rec(0, y, Math.min(1, b / M) * W, 30, C.estimacion) + rec(0, y, Math.min(1, a / M) * W, 30, C.muestra) + txt(0, y + 50, `Problemas: ${f(b)}`, { t: 14 });
     pon(s, W, 210, par(26, "Norte, reclama el 30 %", 300, 1000) + par(120, `Sur, reclama el ${r} %`, q, P) + leyenda(0, 200, C.muestra, "quejas") + leyenda(W / 2, 200, C.estimacion, "problemas"));
     cuenta(c.raiz, `= ${q} / ${fijo(r / 100, 2)} = <b>${fijo(P, 0)}</b>`);
     nota.textContent = P > 1050 ? "El sur se queja menos y tiene más problemas que el norte." : P < 950 ? "Con esa parte que reclama, el sur sí tiene menos problemas." : "Los dos distritos tienen casi los mismos problemas.";
