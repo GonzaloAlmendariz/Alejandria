@@ -22,7 +22,7 @@ export const puntajeCorregido: Figura = (c) => {
     const W = s.ancho(), m = Math.min(q, 20 - b), P = b - m / (k - 1), w = W / 10;
     pon(s, W, 250, txt(0, 14, "Las 20 respuestas", { w: 600 }) + Array.from({ length: 20 }, (_, i) => rec((i % 10) * w + 2, 26 + Math.floor(i / 10) * 32, w - 4, 26, i < b ? C.estimacion : i < b + m ? C.muestra : C.poblacion, TINTA)).join("") + leyenda(0, 112, C.estimacion, "buenas") + leyenda(W / 3, 112, C.muestra, "malas") + leyenda((2 * W) / 3, 112, C.poblacion, "en blanco") + barra(W, 158, b, 20, "Sin corregir", `${b}`, C.claro) + barra(W, 216, P, 20, "Corregido", fijo(P, 1), C.estimacion));
     cuenta(c.raiz, `= ${b} - ${m} / (${k} - 1) = <b>${fijo(P, 1)}</b>`);
-    nota.textContent = P < 0.05 ? "Eso se espera de alguien que contesta todo a ciegas: cero o cerca." : m === 0 ? "Sin errores no se descuenta nada." : `Los ${m} errores hacen pensar en ${fijo(m / (k - 1), 1)} aciertos por suerte, y se restan.`;
+    nota.textContent = P <= -0.05 ? "Queda debajo de cero: menos de lo que se espera de alguien que contesta todo a ciegas." : P < 0.05 ? "Eso se espera de alguien que contesta todo a ciegas: cero." : m === 0 ? "Sin errores no se descuenta nada." : `Los ${m} errores hacen pensar en ${fijo(m / (k - 1), 1)} aciertos por suerte, y se restan.`;
   };
   c.dibuja(pinta);
 };

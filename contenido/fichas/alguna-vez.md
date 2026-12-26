@@ -20,10 +20,10 @@ confunde:
 - **Último año:** qué está pasando ahora. Sirve para saber si un programa cambia algo.
 
 **De una cifra no sale la otra.** Si cada año le pasa a un 2 %, en treinta años pueden ser muchos o pocos:
-- Si cada año les toca a **personas distintas al azar,** son 45 de cada 100.
+- Si cada año les toca **al azar,** aunque ya les haya pasado, son 45 de cada 100.
 - Si siempre son **las mismas,** son 2 de cada 100.
 
-Lo real está en el medio, y dónde cae dice algo: si es un riesgo de todos o de unos pocos.
+Lo usual es que caiga en el medio, porque unas personas corren más riesgo que otras. Más cerca de 45, el riesgo es de todos. Más cerca de 2, de unos pocos.
 
 **"Alguna vez" debería subir con la edad,** porque hay más años para que pase. En una encuesta de Estados Unidos pasó al revés: el 6 % de las mayores de 55 años contó una agresión física en su vida, y el 13 % de las de 18 a 34. Puede ser olvido, vergüenza o que antes no se le llamaba así. No quiere decir que les pasó menos.
 
@@ -41,7 +41,7 @@ $$1-(\n{1}{0.96})^{\n{2}{25}}=64\,\%$$
 
 ## Problemas
 ### Sorteo nuevo cada año
-Cada año al 5 % de los hogares le roban, y cada año les toca a hogares distintos, al azar. ¿A qué porcentaje le habrá robado alguna vez en diez años?
+Cada año al 5 % de los hogares le roban, y cada año les toca al azar, aunque ya les hayan robado antes. ¿A qué porcentaje le habrá robado alguna vez en diez años?
 :::respuesta 40.1 0.2
 Correcto.
 :::
