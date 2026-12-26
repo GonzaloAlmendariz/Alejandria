@@ -104,6 +104,7 @@ El modelo del promedio sigue siendo válido para el promedio. Para entender qué
 - **Si las partes suman 100 % entre varias,** como la distribución del gasto en cinco rubros, se necesita un modelo para todas a la vez. Una por una pueden no sumar.
 - **Un cambio porcentual no es una parte.** Puede pasar de 100 % y ser negativo.
 - **El coeficiente se lee en momios.** En el informe van los promedios que predice.
+- **Hay tres partes o más.** Se modelan juntas para que sumen 100: [[reparto-resultado]].
 
 ## En R
 ```r

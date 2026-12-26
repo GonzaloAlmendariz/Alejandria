@@ -19,8 +19,8 @@ export const parcelaChica: Figura = (c) => {
   const m2 = mando(g, { rotulo: "Varianza de los tamaños", min: 0.25, max: 4, paso: 0.25, valor: v, formato: p, alMover: (z) => { v = z; pinta(); } });
   casos([m1, m2], [["El ejemplo", [1, 1]], ["Superficie con GPS", [0, 1]], ["Tamaños muy distintos", [1, 4]]]);
   const pinta = () => {
-    const W = s.ancho(), x0 = 8, y0 = 28, H = 190, b = y0 + H, X = (z: number) => x0 + ((z + 4.4) / 8.8) * (W - 2 * x0), Y = (z: number) => y0 + H / 2 - (z / 2.4) * (H / 2 - 8), m = e ? -e / (v + e) : 0, R = [-1, 1], S = Math.sqrt(v), D = Math.sqrt(e);
-    pon(s, W, 316, txt(0, 14, "Rendimiento calculado", { w: 600 }) + rec(0, y0, W, H, C.poblacion, filete) + lin([X(-4.2), Y(0)], [X(4.2), Y(0)], C.real, 3) + lin([X(-4.2), Y(-4.2 * m)], [X(4.2), Y(4.2 * m)], C.estimacion, 4) + R.flatMap((i) => R.map((j) => circ(X(i * S + j * D), Y(-j * D), 9, C.muestra, 'stroke="#fff" stroke-width="2"'))).join("") + txt(0, b + 18, "chica", { t: 13 }) + txt(W, b + 18, "grande", { a: "end", t: 13 }) + txt(W / 2, b + 18, "tamaño declarado", { a: "middle", t: 13 }) + leyenda(0, b + 44, C.muestra, "parcelas") + leyenda(W / 2, b + 44, C.estimacion, "lo que se ajusta") + leyenda(0, b + 68, C.real, "lo que rinden de verdad") + txt(0, b + 92, `Al duplicar el tamaño: ${m === 0 ? "igual" : `baja ${fijo(100 * (1 - 2 ** m), 0)} %`}`, { w: 600, t: 14 }));
+    const W = s.ancho(), x0 = 8, y0 = 28, H = 190, b = y0 + H, X = (z: number) => x0 + ((z + 4.4) / 8.8) * (W - 2 * x0), Y = (z: number) => y0 + H / 2 - (z / 2.4) * (H / 2 - 8), m = e ? -e / (v + e) : 0, R = [-1, 1], S = Math.sqrt(v), D = Math.sqrt(e), q = Math.min(4.2, 2.4 / Math.abs(m || 0.1));
+    pon(s, W, 316, txt(0, 14, "Rendimiento calculado", { w: 600 }) + rec(0, y0, W, H, C.poblacion, filete) + lin([X(-4.2), Y(0)], [X(4.2), Y(0)], C.real, 3) + lin([X(-q), Y(-q * m)], [X(q), Y(q * m)], C.estimacion, 4) + R.flatMap((i) => R.map((j) => circ(X(i * S + j * D), Y(-j * D), 9, C.muestra, 'stroke="#fff" stroke-width="2"'))).join("") + txt(0, b + 18, "chica", { t: 13 }) + txt(W, b + 18, "grande", { a: "end", t: 13 }) + txt(W / 2, b + 18, "tamaño declarado", { a: "middle", t: 13 }) + leyenda(0, b + 44, C.muestra, "parcelas") + leyenda(W / 2, b + 44, C.estimacion, "lo que se ajusta") + leyenda(0, b + 68, C.real, "lo que rinden de verdad") + txt(0, b + 92, `Al duplicar el tamaño: ${m === 0 ? "igual" : `baja ${fijo(100 * (1 - 2 ** m), 0)} %`}`, { w: 600, t: 14 }));
     cuenta(c.raiz, `= ${e ? "-" : ""}${fijo(e, 2)} / (${fijo(v, 2)} + ${fijo(e, 2)}) = <b>${fijo(m, 2)}</b>`);
     nota.textContent = e === 0 ? "Sin error, las parcelas quedan en la misma línea." : "Las que declaran de menos suben y van a la izquierda. Las que declaran de más, al revés.";
   };
@@ -90,7 +90,7 @@ export const desembarquePesca: Figura = (c) => {
   const pinta = () => {
     const W = s.ancho(), n = Math.round(1.2 * a), S = n * 26, T = S * k, V = T * (1 - v / 100), w = W / 24, o = Math.round((n * v) / 100), t = (z: number) => `${fijo(z / 1000, 1)} toneladas`;
     pon(s, W, 262, txt(0, 14, `120 botes, salen ${n} cada día`, { w: 600 }) + Array.from({ length: 120 }, (_, i) => rec((i % 24) * w + 1, 26 + Math.floor(i / 24) * 16, w - 2, 13, i < n - o ? C.estimacion : i < n ? C.claro : C.poblacion)).join("") + leyenda(0, 130, C.estimacion, "traen algo") + leyenda(W / 2, 130, C.claro, "vuelven vacíos") + barra(W, 176, T, 312000, "Sin anotar los vacíos", t(T), C.claro) + barra(W, 232, V, 312000, "Contándolos", t(V), C.estimacion));
-    cuenta(c.raiz, `= ${k} × ${n} × 26 = <b>${T}</b>`);
+    cuenta(c.raiz, v ? `= ${k} × ${n} × 26 × (1 - ${fijo(v / 100, 2)}) = <b>${fijo(V, 0)}</b>` : `= ${k} × ${n} × 26 = <b>${T}</b>`);
     nota.textContent = v === 0 ? `Son ${miles(S)} salidas en 26 días de pesca.` : `Sin los vacíos, el total sale ${fijo(100 * (1 / (1 - v / 100) - 1), 0)} % más alto.`;
   };
   c.dibuja(pinta);
