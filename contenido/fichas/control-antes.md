@@ -25,7 +25,7 @@ $$\frac{\n{1}{-c^4}}{\n{2}{1-c^4}}$$
 1 arriba | cuatro flechas seguidas
 2 abajo | por fijar $Z$
 :::
-Como hay que recorrer cuatro flechas, suele quedar poco.
+Como hay que recorrer cuatro flechas, suele quedar poco. Las flechas no pueden pasar de 0.71: con dos causas de ese tamaño, $Z$ ya queda explicada por completo.
 
 **Si $Z$ además causa $T$ o $Y$,** hay dos caminos: uno pide controlarla y el otro no. Casi siempre conviene controlarla, y decirlo.
 
@@ -36,7 +36,7 @@ Se estudia si una charla mejora el ahorro. Antes se midió si la persona tenía 
 |--:|--:|
 | 0.3 | $-0.01$ |
 | 0.5 | $-0.07$ |
-| 0.8 | $-0.69$ |
+| 0.65 | $-0.22$ |
 
 Con relaciones de 0.5, que ya son fuertes en ciencias sociales, el sesgo es 0.07. **Dejar fuera una causa común con las mismas flechas costaría** $0.5\cdot0.5=0.25$.
 
@@ -87,13 +87,13 @@ Si las dos formas dan parecido, la duda deja de importar.
 
 ## Cuándo no vale
 - **La muestra se eligió por $Z$.** Si solo se encuestó a personas con cuenta, el camino ya está abierto y no hay forma de no controlarla.
-- **Las flechas son muy fuertes.** El sesgo deja de ser chico, como en la última fila.
+- **Las flechas son muy fuertes.** El sesgo deja de ser chico: con 0.65 ya es más del triple que con 0.5.
 - **Hubo un sorteo.** Nada previo influye en quién recibió, y controlar $Z$ no tuerce el resultado.
 
 ## En R
 ```r
 m <- function(c) -c^4 / (1 - c^4)
-round(m(c(0.3, 0.5, 0.7, 0.8)), 3)       # -0.008, -0.067, -0.316 y -0.694
+round(m(c(0.3, 0.5, 0.65, 0.7)), 3)      # -0.008, -0.067, -0.217 y -0.316
 set.seed(2); n <- 1e6; a <- rnorm(n); b <- rnorm(n); e <- sqrt(1 - 0.25)
 z <- 0.5 * a + 0.5 * b + sqrt(0.5) * rnorm(n); x <- 0.5 * a + e * rnorm(n); y <- 0.5 * b + e * rnorm(n)
 round(c(coef(lm(y ~ x))[2], coef(lm(y ~ x + z))[2]), 2)   # 0 sin controlar y -0.07 al controlar

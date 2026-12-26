@@ -6547,7 +6547,7 @@
     "caso": "Una base de 300 precios tiene cerca de 5 % con [la coma mal puesta], y ya no se puede volver a las fichas. Se pide el precio promedio del centro.",
     "metodo": "Media recortada al 20 %",
     "ficha": "media-recortada",
-    "porque": "Con 5 % de errores, ninguno entra en el promedio.",
+    "porque": "Resiste ese 5 % de errores. Alguno puede quedar en el centro, pero ya no arrastra el promedio.",
     "otros": [
       {
         "metodo": "Media común",

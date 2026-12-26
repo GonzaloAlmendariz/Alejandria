@@ -48,8 +48,10 @@ def eme(c):
     return (0 - xz * zy) / (1 - xz * xz)
 
 
-for c, v in ((0.3, -0.01), (0.5, -0.07), (0.8, -0.69)):
+for c, v in ((0.3, -0.01), (0.5, -0.07), (0.65, -0.22), (0.7, -0.316)):
+    assert 2 * c * c <= 1  # Z no puede quedar explicada en más de 100 %
     cerca(eme(c), v, 0.005)
+assert eme(0.65) / eme(0.5) > 3 and 2 * 0.71**2 > 1 > 2 * 0.7**2
 comprueba("control-antes", eme(0.7), 0.25 / 0.0667)
 
 

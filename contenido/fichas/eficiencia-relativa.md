@@ -5,7 +5,7 @@ alias: [análisis envolvente de datos, data envelopment analysis, DEA, eficienci
 preguntas: ["¿Qué centros aprovechan mejor su personal?", "¿Cómo comparo centros que hacen cosas distintas?"]
 respuesta: "Compara cada centro con los mejores que hacen una mezcla parecida. Una nota de 80 % dice que los mejores lograrían eso con 80 % del personal."
 confunde:
-  - [comparar-centros, "Allí se ajusta por el tipo de paciente y por el azar. Aquí se compara lo que se produce con lo que se usa."]
+  - [comparar-centros, "Es el mismo cálculo con otro ejemplo. Ninguna de las dos fichas ajusta por el tipo de paciente ni trae margen de error."]
   - [costo-efectividad, "Mide un solo logro. Aquí hay varios y no se les pone precio."]
 ---
 ## La idea

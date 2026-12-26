@@ -163,6 +163,7 @@ assert sorted(winsoriza(G, 2)) == [50, 50, 50, 52, 55, 58, 60, 65, 65, 65]
 sw = stdev(winsoriza(G, 2))
 cerca(sw, 6.48, 0.005)
 cerca(sw / (0.6 * sqrt(10)), 3.42, 0.005)
+cerca(sqrt(9 * sw**2 / (6 * 5)), 3.55, 0.005)  # con la corrección de Yuen
 dif = float(recorta(B2, 2) - recorta(G, 2))
 cerca(dif, 13.5, 1e-9)
 assert prom(B2) - prom(G) == F(-37, 2)

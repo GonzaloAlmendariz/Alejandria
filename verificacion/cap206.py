@@ -60,7 +60,8 @@ comprueba("privacidad-diferencial", sqrt(2) / 0.2, 0.3 + 0.3 + 0.4, exp(0.7))
 
 # Respuestas iguales
 cerca(1 / 6, 0.17, 0.005)
-assert 8 + 6 + 5 == 19 and F(1 + 5, 14) == F(6, 14)
+assert (9 + 5, 1 + 5) == (14, 6)  # mujeres de 60 o más, distritos A y B
+cerca(1 / 9, 0.11, 0.005)
 cerca(6 / 14, 0.43, 0.005)
 comprueba("respuestas-iguales", F(900, 12), len([x for x in (4, 1, 0) if x]))
 

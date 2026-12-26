@@ -35,7 +35,9 @@ $$\n{1}{1-\tfrac{8}{20}}=60\,\%\qquad\n{2}{1-\tfrac{60}{80}}=25\,\%$$
 1 abajo | escuelas
 2 abajo | alumnos
 :::
-En total, 32 %. Ese es también el marginal. El condicional suma los 8 de la escuela: 40 %.
+En total, la varianza baja 32 %.
+
+**El marginal se calcula de otra forma:** lo que varían las predicciones, entre eso más las varianzas que quedaron. Aquí las predicciones varían 32, así que da $32/(32+8+60)=32\,\%$. El condicional suma arriba los 8 de la escuela: 40 %. En datos reales, la baja total y el marginal suelen parecerse sin ser iguales.
 
 **Un número por nivel cuenta mejor la historia.** Buena parte de lo que parecía mérito de las escuelas era el origen de sus alumnos.
 
@@ -94,7 +96,8 @@ Pasa con variables que cambian solo dentro del grupo.
 ```r
 sin <- c(escuela = 20, alumno = 80); con <- c(escuela = 8, alumno = 60)
 round(1 - con / sin, 2)                                 # 0.60 y 0.25
-fijo <- 32; round(c(fijo, fijo + 8) / (fijo + 68), 2)   # 0.32 marginal y 0.40 condicional
+fijo <- 32  # varianza de las predicciones
+round(c(fijo, fijo + 8) / (fijo + 68), 2)   # 0.32 marginal y 0.40 condicional
 15 - c(50, 40) / 5                                      # 5 y 7
 # performance::r2_nakagawa(m) da el marginal y el condicional de un modelo ajustado
 ```

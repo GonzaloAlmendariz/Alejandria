@@ -63,7 +63,7 @@ export const mezclarValores: Figura = (c) => {
 
 /** Qué tan bien adivina la segunda empresa. */
 export const totalDominado: Figura = (c) => {
-  const s = svg(c.raiz, "Ventas de un sector según empresa"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), a = mando(g, { rotulo: "Ventas de la primera", min: 40, max: 95, paso: 5, valor: 70, formato: (t) => `${t} %`, alMover: () => pinta() }), b = mando(g, { rotulo: "Del resto, la segunda", min: 10, max: 100, paso: 5, valor: 85, formato: (t) => `${t} %`, alMover: () => pinta() });
+  const s = svg(c.raiz, "Ventas de un sector según empresa"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), a = mando(g, { rotulo: "Ventas de la primera", min: 50, max: 95, paso: 5, valor: 70, formato: (t) => `${t} %`, alMover: () => pinta() }), b = mando(g, { rotulo: "Del resto, la segunda", min: 10, max: 100, paso: 5, valor: 85, formato: (t) => `${t} %`, alMover: () => pinta() });
   casos([a, b], [["Cemento", [70, 85]], ["Muebles", [60, 60]], ["Solo dos empresas", [50, 100]]]);
   const pinta = () => {
     const A = a.valor(), B = ((100 - A) * b.valor()) / 100, R = 100 - A - B, err = (100 * R) / A, W = s.ancho(), H = 210, X = (t: number) => (t / 100) * W, barra = (y: number, p: [number, string][]) => { let x = 0; return p.map(([v, col]) => { const o = rec(X(x), y, X(v), 46, col, 'stroke="#fff" stroke-width="2"'); x += v; return o; }).join(""); };
