@@ -230,6 +230,7 @@ Se usa al comparar dos mediciones: el promedio y la diferencia dan información 
 - **Para quitar lo que explica una tercera variable** está la [[correlacion-parcial]].
 - **Con preguntas de pocas opciones** sale más baja que la relación entre las opiniones: [[policorica]].
 - **Con pocos casos el intervalo es muy ancho.** Cuántos hacen falta está en [[muestra-correlacion]].
+- **Las dos variables son partes de un mismo total.** La correlación sale negativa por la suma: [[suma-fija]].
 
 ## En R
 ```r

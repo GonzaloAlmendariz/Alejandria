@@ -1018,6 +1018,17 @@ confusor-cambia|209|B|Programa que se decide por etapas|puerta-trasera,malos|pan
 trasladar-efecto|209|B|Efecto en otra población|otro-lugar,promedio-grupo|heterogeneidad
 probar-diagrama|209|B|Comprobación de un diagrama|camino-abierto|modelo-estructural
 dibujar-diagrama|209|B|Construcción de un diagrama causal|causas|teoria-cambio
+parte-cantidad|210|B|Parte y cantidad|porcentajes-cadena|aporte-crecimiento
+suma-fija|210|C|Correlación entre partes de un total|correlacion,covarianza|relacion-inventada
+razon-partes|210|C|Cuántas veces es una parte de otra|logaritmos,var-combinacion|momios-riesgo
+centro-partes|210|B|Promedio de varios repartos|tres-medias,razon-partes|razon
+cero-partes|210|B|Partes en cero|razon-partes|perdidos
+reparto-resultado|210|C|Regresión de un reparto|multinomial,regresion-proporcion|parte-cantidad
+partes-explican|210|B|Partes que explican un resultado|colinealidad,coeficiente|uso-tiempo
+mover-tiempo|210|B|Cambio de minutos entre actividades|partes-explican,razon-partes|uso-tiempo
+distancia-partes|210|B|Diferencia entre dos repartos|desigualdades,razon-partes|mezcla-distancia
+triangulo-partes|210|B|Gráfico de tres partes|grafico|correspondencias
+repartir-puntos|210|B|Reparto de 100 puntos|suma-fija,escalas|mejor-peor
 causa-de-un-caso|209|B|Causa de un caso|fraccion-atribuible,contrafactual|condicional
 pesos-niveles|208|B|Pesos en un modelo multinivel|multinivel,peso|pesos-regresion
 quitar-uno|207|B|Error al quitar un caso cada vez|error-estandar,razon|replicas
