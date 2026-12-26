@@ -196,3 +196,9 @@ it("una nota empieza por su parte para quien la escucha, y calla si no sabe deci
   expect(partes("\\n{1}{\\frac1{N-1}}\\n{2}{y_i}")).toEqual({ 1: "\\frac1{N-1}", 2: "y_i" });
   expect(fichas.find((f) => f.id === "varianzas")!.formula).toContain('<span class="oculto">V de X: </span>');
 });
+
+it("un enlace a otra ficha usa [[id|texto]] y no una dirección suelta, que saca de la app", () => {
+  const mal = fs.readdirSync(path.join(raiz, "contenido"), { recursive: true, encoding: "utf8" }).filter((r) => r.endsWith(".md"))
+    .flatMap((r) => [...fs.readFileSync(path.join(raiz, "contenido", r), "utf8").matchAll(/\]\(([\w-]+)\)/g)].filter((m) => ids.has(m[1])).map((m) => `${r}: ${m[1]}`));
+  expect(mal).toEqual([]);
+});

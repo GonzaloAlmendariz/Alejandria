@@ -8,6 +8,7 @@ import { JUEGOS } from "../src/laboratorio";
 import { apuestas, calibra, cerca, compara, explica, historial, porRevisar, sinResultado, type Apuesta } from "../src/laboratorio/apuestas";
 import { algunGrupo, diferencia, encuentra, errorDerrame, FALSOS, mira, peores, sesgoPerdida, subePeores } from "../src/laboratorio/impacto";
 import { ATENCION, atraso, concurso, espera, esperaMedia, ganancia, todasATiempo } from "../src/laboratorio/empresa";
+import { empresa, inscritos, mejora, prueba } from "../src/laboratorio/conducta";
 import { cincoAlAzar, CUADROS, PROMEDIO } from "../src/laboratorio/parcelas";
 import { CON, conRitmo, paralelo } from "../src/laboratorio/sinPrograma";
 import type { Dinamica, Ficha } from "../src/tipos";
@@ -124,6 +125,10 @@ it.each(dinamicas.map((d) => [d.id, d] as const))("dinámica %s", (id, d) => {
   expect(fichas.find((f) => f.id === d.fichas[0])!.cap, "la primera ficha es del capítulo").toBe(d.capitulo);
   expect(t).not.toMatch(/:::|·|—|“|”|\d,\d/);
 });
+it("la simulación de los programas confirma su cuenta exacta", () => {
+  for (const d of [true, false]) for (const a of [0.3, 0.6, 0.9]) expect(Math.abs(media(repite(4000, 3, (r) => empresa(d, a, r).x)) - inscritos(d, a)), `${d} ${a}`).toBeLessThan(0.4);
+  for (const [k, n] of [[1, 200], [3, 200], [7, 200], [7, 1000]]) expect(Math.abs(media(repite(3000, 4, (r) => prueba(k, n, r).x)) - mejora(k, n)), `${k} ${n}`).toBeLessThan(0.25);
+});
 it("compara la apuesta sin perder el signo", () => {
   expect(cerca(3.3, 3.29)).toBe(true);
   expect(cerca(3, -3)).toBe(false);
@@ -145,7 +150,7 @@ it("explica un número reconocible solo con la decisión que le toca", () => {
 });
 it("la segunda apuesta trae otros datos y sus errores previsibles se explican", () => {
   const con = dinamicas.filter((d) => d.segunda.length);
-  expect(con.map((d) => d.id).sort()).toEqual(["a-quien", "a-tiempo", "auditoria", "encargo", "fila", "filtro", "ganador", "mirar-antes", "montana", "peores", "publica", "segunda", "sin-encontrar", "subgrupos", "vecinos"]);
+  expect(con.map((d) => d.id).sort()).toEqual(["a-quien", "a-tiempo", "auditoria", "de-entrada", "encargo", "fila", "filtro", "ganador", "mirar-antes", "montana", "peores", "publica", "segunda", "siete-textos", "sin-encontrar", "subgrupos", "vecinos"]);
   for (const d of con) for (const s of d.segunda) { expect(s.dice.length, d.id).toBeGreaterThan(20); expect(s.mandos.some((x) => x !== null), d.id).toBe(true); }
   const r = (id: string) => dinamicas.find((d) => d.id === id)!.apuesta.rangos;
   expect(explica(r("montana"), 13.3, "n=25", false)).toMatch(/se duplica/);
@@ -162,6 +167,8 @@ it("la segunda apuesta trae otros datos y sus errores previsibles se explican", 
   expect(explica(r("ganador"), 20, "n=10 0.1", false)).toMatch(/calcular menos/);
   expect(explica(r("fila"), 6, "o=0.9 v=1", false)).toMatch(/una sola persona/);
   expect(explica(r("a-tiempo"), 80, "k=5 0.8", false)).toMatch(/las cinco/);
+  expect(explica(r("de-entrada"), 60, "d=1 a=0.3", false)).toMatch(/quieren el plan/);
+  expect(explica(r("siete-textos"), 0, "k=7 n=200", false)).toMatch(/mejor salió/);
   expect(explica(r("encargo"), 2.5, "mezclados 20x4", false)).toMatch(/número de entrevistas/);
 });
 it("el historial cuenta la primera apuesta de cada pregunta y separa los signos contrarios", () => {

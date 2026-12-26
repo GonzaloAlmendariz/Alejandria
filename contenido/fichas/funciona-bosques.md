@@ -26,6 +26,8 @@ En Uganda se hizo por sorteo en **121 pueblos**. En 60 se ofrecieron unos 28 dó
 
 **Ese "doble" depende de lo que pase después.** Si al terminar los pagos los dueños talan todo lo que habían guardado, no llega a cubrir el costo (0.7). Si siguen talando al ritmo de siempre, es 12 veces mayor. **Un programa así compra tiempo.** La pregunta es cuánto.
 
+Un estudio posterior volvió a mirar los mismos pueblos a fines de 2016, años después del último pago. Se taló otra vez, a un ritmo parecido al de los demás, **sin una carrera por recuperar lo guardado.** La diferencia de bosque seguía ahí: 9 puntos.
+
 En la cuenta, $p$ es el pago por hectárea inscrita y $d$ la parte del bosque que se salvó gracias a él.
 
 ## Un ejemplo resuelto
@@ -104,3 +106,4 @@ La primera.
 
 ## Dónde leerlo
 - Jayachandran y otros, 2016, <a href="https://www.povertyactionlab.org/sites/default/files/publications/465_Cash-for-Carbon_Seema_Oct2016.pdf" target="_blank" rel="noreferrer">Cash for Carbon</a>, en inglés.
+- Banco Mundial, <a href="https://documents1.worldbank.org/curated/en/867301589223292444/pdf/Evaluating-the-permanence-of-forest-conservation-following-the-end-of-payments-for-environmental-services-in-Uganda.pdf" target="_blank" rel="noreferrer">qué pasó al terminar los pagos</a>, en inglés.

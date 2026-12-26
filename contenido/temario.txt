@@ -1323,3 +1323,13 @@ ayuda-llenar|311|B|Ayuda para postular|contrafactual|funciona-informar
 frase-mensaje|311|B|Texto de un mensaje|presentar-efecto|funciona-recordatorios
 etiqueta-dinero|311|B|Dinero con nombre o con condiciones|contrafactual|funciona-transferencias
 premio-sorteo|311|B|Premios por sorteo|contrafactual|adicionalidad
+huella-carbono|312|B|Huella de carbono||indicadores
+huella-agua|312|B|Huella de agua||huella-carbono
+costo-reducir|312|B|Costo por tonelada evitada|costo-efectividad|precio-carbono
+bono-carbono|312|B|Créditos de carbono|contrafactual|funciona-bosques
+ahorro-energia|312|B|Ahorro real de energía|contrafactual|con-sin
+muertes-aire|312|B|Muertes por contaminación del aire|fraccion-atribuible|exceso-muertes
+riesgo-lugar|312|B|Riesgo de desastre de un lugar||matriz-riesgos
+perdida-anual|312|B|Pérdida anual esperada|riesgo-lugar,periodo-retorno|valor-esperado
+alerta-cuando|312|B|Umbral de una alerta|valor-esperado|clasificacion
+seguro-indice|312|B|Seguro por índice|perdida-anual|politica-seguro-campo

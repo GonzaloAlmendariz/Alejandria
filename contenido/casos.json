@@ -6918,5 +6918,85 @@
         "dice": "No dice de dónde sale la hora."
       }
     ]
+  },
+  {
+    "id": "muro-del-rio",
+    "caps": [
+      312
+    ],
+    "caso": "Un municipio quiere saber si se justifica un muro contra el río. Hay estimados del daño de [una crecida chica, una mediana y una grande].",
+    "metodo": "Pérdida anual esperada",
+    "ficha": "perdida-anual",
+    "porque": "Junta las tres crecidas en un promedio por año, con muro y sin él.",
+    "otros": [
+      {
+        "metodo": "Riesgo de desastre de un lugar",
+        "dice": "Compara lugares con un solo tipo de crecida."
+      },
+      {
+        "metodo": "Umbral de una alerta",
+        "dice": "Dice cuándo avisar, no cuánto vale una obra."
+      }
+    ]
+  },
+  {
+    "id": "empresa-neutral",
+    "caps": [
+      312
+    ],
+    "caso": "Una empresa compró créditos de un proyecto que cuida un bosque y [quiere saber si de verdad compensan].",
+    "metodo": "Créditos de carbono",
+    "ficha": "bono-carbono",
+    "porque": "Compara lo que perdió ese bosque con lo que perdieron bosques parecidos.",
+    "otros": [
+      {
+        "metodo": "Huella de carbono",
+        "dice": "Cuenta lo que emite la empresa, no lo que logró el proyecto."
+      },
+      {
+        "metodo": "Pagos por conservar bosques",
+        "dice": "Calcula cuánto cuesta salvar una hectárea pagando al dueño."
+      }
+    ]
+  },
+  {
+    "id": "evacuar-o-no",
+    "caps": [
+      312
+    ],
+    "caso": "El pronóstico da 8 % de probabilidad de huaico y la autoridad pregunta [si con eso basta para evacuar].",
+    "metodo": "Umbral de una alerta",
+    "ficha": "alerta-cuando",
+    "porque": "Compara la probabilidad con el costo de salir entre la pérdida que se evita.",
+    "otros": [
+      {
+        "metodo": "Pérdida anual esperada",
+        "dice": "Es un promedio de muchos años, no la decisión de esta noche."
+      },
+      {
+        "metodo": "Riesgo de desastre de un lugar",
+        "dice": "Dice qué lugar atender primero."
+      }
+    ]
+  },
+  {
+    "id": "aire-de-la-ciudad",
+    "caps": [
+      312
+    ],
+    "caso": "Una ciudad mide sus partículas finas y pide [cuántas muertes se evitarían] si el aire cumpliera lo recomendado.",
+    "metodo": "Muertes por contaminación del aire",
+    "ficha": "muertes-aire",
+    "porque": "Usa el riesgo por cada 10 microgramos y las muertes del año.",
+    "otros": [
+      {
+        "metodo": "Huella de carbono",
+        "dice": "Cuenta gases que calientan el planeta, no el daño a la salud."
+      },
+      {
+        "metodo": "Días sobre un límite",
+        "dice": "Cuenta días malos, no muertes."
+      }
+    ]
   }
 ]

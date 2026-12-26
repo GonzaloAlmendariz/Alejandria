@@ -10,14 +10,14 @@ const barras = (W: number, D: [string, number, string][], tope: number) => D.map
 /** Lo producido, partido en cobrado y no cobrado. */
 export const aguaPerdida: Figura = (c) => {
   let Q = 10, F = 6.2;
-  const s = svg(c.raiz, "Agua producida, dividida en cobrada y no cobrada"), nota = dice(c.raiz), G = el("div", "mandos", "", c.raiz);
-  const mF = mando(G, { rotulo: "Se cobra, en millones de m³", letra: "F", min: 1, max: 12, paso: 0.1, valor: F, formato: (v) => num(v, 1), alMover: (v) => { F = redondo(v, 1); pinta(); } });
+  const s = svg(c.raiz, "Agua producida, dividida en facturada y no facturada"), nota = dice(c.raiz), G = el("div", "mandos", "", c.raiz);
+  const mF = mando(G, { rotulo: "Se factura, en millones de m³", letra: "F", min: 1, max: 12, paso: 0.1, valor: F, formato: (v) => num(v, 1), alMover: (v) => { F = redondo(v, 1); pinta(); } });
   const mQ = mando(G, { rotulo: "Se produce, en millones de m³", letra: "Q", min: 4, max: 12, paso: 0.5, valor: Q, formato: (v) => num(v, 1), alMover: (v) => { Q = redondo(v, 1); pinta(); } });
   const pinta = () => {
     const W = s.ancho(), k = Math.min(F, Q), u = (W - 8) / 12, p = 1 - k / Q;
-    s.pon(W, 108, txt(4, 17, `Sin cobrar: ${num(100 * p, 1)} %`, { w: 600 }) + rec(4, 28, k * u, 42, C.estimacion, filete) + rec(4 + k * u, 28, (Q - k) * u, 42, C.poblacion, filete) + txt(4, 96, "en azul, lo que se cobra", { t: 14 }));
+    s.pon(W, 108, txt(4, 17, `Sin facturar: ${num(100 * p, 1)} %`, { w: 600 }) + rec(4, 28, k * u, 42, C.estimacion, filete) + rec(4 + k * u, 28, (Q - k) * u, 42, C.poblacion, filete) + txt(4, 96, "en azul, lo que se factura", { t: 14 }));
     cuenta(c.raiz, `= 1 − ${dato(mF, num(k, 1))} / ${dato(mQ, num(Q, 1))} = <b>${num(p, 3)}</b>`);
-    nota.textContent = p === 0 ? "Todo lo producido se cobra. En la práctica no ocurre." : `De cada 100 litros que salen de la planta, ${num(100 * p, 0)} no aparecen en ningún recibo. Unos se escapan y otros se usan.`;
+    nota.textContent = p === 0 ? "Todo lo producido se factura. En la práctica no ocurre." : `De cada 100 litros que salen de la planta, ${num(100 * p, 0)} no aparecen en ningún recibo. Unos se escapan y otros se usan.`;
   };
   casos([mF, mQ], [["Como el país", [6.2, 10]], ["Como Tumbes", [3, 10]], ["Una empresa ordenada", [8.5, 10]]]);
   c.dibuja(pinta);

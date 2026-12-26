@@ -166,10 +166,10 @@ export const incentivoInversion: Figura = (c) => {
   const s = svg(c.raiz, "Empleos de las empresas y los que se deben al incentivo"), nota = dice(c.raiz), G = el("div", "mandos", "", c.raiz);
   const mK = mando(G, { rotulo: "Costo, en millones", letra: "C", min: 1, max: 60, paso: 1, valor: K, alMover: (v) => { K = v; pinta(); } });
   const mn = mando(G, { rotulo: "Empleos de las empresas", letra: "n", min: 100, max: 3000, paso: 100, valor: n, alMover: (v) => { n = v; pinta(); } });
-  const mq = mando(G, { rotulo: "Vino por el incentivo", letra: "q", min: 0.02, max: 1, paso: 0.01, valor: q, formato: (v) => fijo(v), alMover: (v) => { q = redondo(v); pinta(); } });
+  const mq = mando(G, { rotulo: "Se debe al incentivo", letra: "q", min: 0.02, max: 1, paso: 0.01, valor: q, formato: (v) => fijo(v), alMover: (v) => { q = redondo(v); pinta(); } });
   const pinta = () => {
     const W = s.ancho(), r = (K * 1000) / (n * q), L = W - 8;
-    s.pon(W, 108, txt(4, 17, `Por el incentivo: ${miles(n * q)}`, { w: 600 }) + rec(4, 28, L, 42, C.poblacion, filete) + rec(4, 28, L * q, 42, C.estimacion, filete) + txt(4, 96, "en blanco, habrían venido igual", { t: 14 }));
+    s.pon(W, 108, txt(4, 17, `Por el incentivo: ${miles(n * q)}`, { w: 600 }) + rec(4, 28, L, 42, C.poblacion, filete) + rec(4, 28, L * q, 42, C.estimacion, filete) + txt(4, 96, "en blanco, existirían igual", { t: 14 }));
     cuenta(c.raiz, `= ${dato(mK, K)} × 1000 / (${dato(mn, n)} × ${dato(mq, fijo(q))}) = <b>${num(r, 1)}</b>`);
     nota.textContent = `En miles de soles por empleo. La nota de prensa diría ${num((K * 1000) / n, 1)}. ${q > 0.25 ? "La parte supuesta es mayor que la hallada en los estudios." : ""}`.trim();
   };
