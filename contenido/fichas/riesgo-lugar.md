@@ -90,7 +90,7 @@ La primera. El mapa de peligro sirve para que no se construya ahí.
 ## Cuándo no vale
 - **Solo en soles.** Un barrio pobre vale menos en dinero y sale con menos riesgo. Se cuenta también a las personas y sus vidas.
 - **Con notas en vez de cantidades.** Multiplicar un 4 de peligro por un 3 de vulnerabilidad ordena, pero 12 no es el doble de 6.
-- **Con una sola crecida.** Las chicas son frecuentes y las grandes, raras. Se juntan en la [pérdida anual](perdida-anual).
+- **Con una sola crecida.** Las chicas son frecuentes y las grandes, raras. Se juntan en la [[perdida-anual|pérdida anual]].
 
 ## Para el informe
 :::anota

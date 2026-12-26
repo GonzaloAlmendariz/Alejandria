@@ -37,7 +37,7 @@ Y un cuidado más: el sistema dice que se pagó. **No dice que la obra exista ni
 ## Un ejemplo resuelto
 Un distrito de 4000 personas, con cifras inventadas en millones de soles. El municipio gastó 6. La región pagó 9 en docentes y la posta. El gobierno nacional, 5 en una carretera y programas sociales.
 :::anota
-$$\frac{\n{1}{6+9+5}}{\n{2}{4000}}=\n{3}{5000}$$
+$$\frac{\n{1}{(6+9+5)\cdot1\,000\,000}}{\n{2}{4000}}=\n{3}{5000}$$
 1 arriba | 20 millones, no 6
 2 abajo | habitantes
 3 abajo | soles por persona

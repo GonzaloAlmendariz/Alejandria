@@ -94,7 +94,7 @@ La primera. Se calcula cada medida suponiendo hechas las anteriores.
 
 ## Cuándo no vale
 - **Sin lo que no es dinero.** Molestias, permisos, tiempo de la gente. Una medida que ahorra y nadie hace tiene un costo que no se anotó.
-- **Con ahorros prometidos.** Suelen salir menores: ver [ahorro real de energía](ahorro-energia).
+- **Con ahorros prometidos.** Suelen salir menores: ver [[ahorro-energia|ahorro real de energía]].
 - **Sin mirar el tiempo.** Lo más barato hoy puede cerrar el paso a lo que hará falta después.
 
 ## Para el informe

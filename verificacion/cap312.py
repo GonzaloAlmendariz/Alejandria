@@ -38,7 +38,9 @@ comprueba("riesgo-lugar", .05 * 40 * .2, 600 * .10 / .30)
 # Pérdida anual, con los tramos de la tabla.
 P, D = [.10, .05, .01], [0, 4, 20]
 cerca(sum((P[i] - P[i + 1]) * (D[i] + D[i + 1]) / 2 for i in range(2)) + P[-1] * D[-1], .78, 1e-9)
-cerca((.10 - .05) * (0 + 4) / 2, .1, 1e-9), cerca(.95 ** 5, .77, .005)
+cerca(.05 * 0 + .04 * 20 / 2 + .01 * 20, .60, 1e-9), cerca(.78 - .60, .18, 1e-9)
+assert .18 / .78 < .25
+cerca(.95 ** 5, .77, .005)
 comprueba("perdida-anual", (1 / 25 - 1 / 50) * (6 + 10) / 2, 900 - 350 - 400)
 
 # Alerta.

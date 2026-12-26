@@ -38,7 +38,7 @@ $$\n{1}{0.05\cdot2}+\n{2}{0.04\cdot12}+\n{3}{0.01\cdot20}=0.78$$
 2 abajo | entre cada 20 y cada 100
 3 arriba | las aún más raras, con daño 20
 :::
-**Son 780 mil soles al año.** Un muro que frene hasta la de cada 20 años ahorra casi solo el primer tramo, 100 mil. Lo caro está en las raras.
+**Son 780 mil soles al año.** Con un muro que quite el daño de la de cada 20 años quedan 600 mil. Ahorra 180 mil, menos de la cuarta parte: lo caro está en las raras.
 
 ## Problemas
 ### Un tramo

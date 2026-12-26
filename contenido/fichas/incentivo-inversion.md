@@ -8,8 +8,8 @@ formula: |
   $$\text{costo por empleo}=\frac{\n{1}{C}}{\n{2}{n}\cdot\n{3}{q}}$$
   1 arriba | lo que se dejó de cobrar
   2 abajo | empleos de esas empresas
-  3 abajo | parte que no habría ido sin el incentivo
-  lee | el costo por empleo es lo que costó el incentivo, entre los empleos de esas empresas por la parte que vino gracias a él.
+  3 abajo | parte de esos empleos que se debe al incentivo
+  lee | el costo por empleo es lo que costó el incentivo, entre los empleos de esas empresas por la parte de ellos que se debe a él.
 figura: incentivo-inversion
 confunde:
   - [adicionalidad, "**\"Las empresas de la zona dan 5000 empleos: el incentivo creó 5000.\"** Es falso. Muchas iban a instalarse ahí, y otras se mudaron desde la provincia de al lado."]
@@ -17,7 +17,7 @@ confunde:
 ## La idea
 Una región ofrece diez años sin impuestos a quien ponga una fábrica. Llegan veinte. **¿Cuántas llegaron por eso?** Una empresa mira puertos, trabajadores, luz y proveedores. El impuesto suele venir después.
 
-Una revisión reunió 34 estimaciones de 30 estudios. El incentivo inclinó la decisión de **entre 2 y 25 de cada 100 empresas** que lo recibieron. Las demás habrían hecho algo parecido. Y advierte que muchos estudios exageran.
+Una revisión reunió 34 estimaciones de 30 estudios. El incentivo inclinó la decisión de **entre 2 y 25 de cada 100 empresas** que lo recibieron. Las demás habrían hecho algo parecido. Y advierte que muchos estudios exageran. **Cuenta empresas, no empleos.** Si las que vinieron por el incentivo son más chicas, su parte de los empleos es menor.
 
 Con las **zonas especiales** los resultados son mixtos. De ocho estudios revisados por la Reserva Federal de San Francisco, cinco no hallaron más empleo y tres hallaron bastante. Tres efectos se repiten:
 
@@ -28,7 +28,7 @@ Con las **zonas especiales** los resultados son mixtos. De ocho estudios revisad
 La infraestructura y las universidades salen algo mejor en la misma revisión.
 
 ## Un ejemplo resuelto
-Un incentivo inventado cuesta 20 millones de soles. Las empresas que lo usan dan 1000 empleos. Una de cada diez no habría venido.
+Un incentivo inventado cuesta 20 millones de soles. Las empresas que lo usan dan 1000 empleos. De ellos, 100 son de empresas que no habrían venido.
 :::anota
 $$\frac{\n{1}{20\,000\,000}}{\n{2}{1000}\cdot\n{3}{0.10}}=200\,000$$
 1 arriba | impuestos que no se cobraron
@@ -39,12 +39,12 @@ La nota de prensa dirá 20 mil soles por empleo. **Son 200 mil.** Con ese dinero
 
 ## Problemas
 ### Costo verdadero
-Un beneficio costó 6 millones. Las empresas dan 400 empleos y 20 % de ellas vino por el beneficio. ¿Cuántos miles de soles costó cada empleo creado?
+Un beneficio costó 6 millones. Las empresas dan 400 empleos y 20 % de esos empleos es de las que vinieron por el beneficio. ¿Cuántos miles de soles costó cada empleo creado?
 :::respuesta 75
 Correcto.
 :::
 :::si 15
-Supone que todas vinieron por el beneficio.
+Supone que todos los empleos se deben al beneficio.
 :::
 :::pista
 ¿Cuántos empleos son por el beneficio?
@@ -87,7 +87,7 @@ La primera. Ayuda ver si ya habían comprado el terreno antes de pedir el benefi
 
 ## Para el informe
 :::anota
-"El incentivo costó 20 millones. {1:Si una de cada diez empresas vino por él, cada empleo creado costó 200 mil soles}. {2:Si fueron dos, 100 mil}."
+"El incentivo costó 20 millones. {1:Si uno de cada diez empleos se debe a él, cada empleo creado costó 200 mil soles}. {2:Si son dos, 100 mil}."
 1 arriba | el supuesto va en la misma frase
 2 abajo | otro valor, para ver cuánto cambia
 :::
