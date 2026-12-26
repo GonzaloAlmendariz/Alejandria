@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { anota, useAvance } from "../avance/almacen";
 import { apuestaGuardada, claveDeApuesta, claveDelPaso, escribePaso, pasoGuardado } from "../avance/estudio";
 import { DinamicaAntes } from "../comun/DinamicaAntes";
+import { ContinuacionDeFicha } from "../comun/Continuacion";
 import { SeccionSiguiente } from "../comun/FichaSiguiente";
 import { Boton, Html } from "../comun/piezas";
 import { useFoco, useRecuerdo } from "../comun/ritmo";
@@ -61,7 +62,7 @@ export function Estudiar({ f, modos, migas }: { f: F; modos: React.ReactNode; mi
       {p.k === "figura" && <div className="escena"><div className="banda"><div className="ancho"><Figura nombre={f.figura!} cap={f.cap} /></div></div></div>}
       {p.s.map((s, k) => (s.completa ? <DemostracionPorPasos key={k} s={s} f={f} /> : <UnaSeccion key={k} s={s} f={f} />))}
     </div>
-    {p.k === "cierre" && <SeccionSiguiente id={f.id} />}
+    {p.k === "cierre" && <><ContinuacionDeFicha f={f} /><SeccionSiguiente id={f.id} /></>}
     <div className="banda" style={{ paddingTop: 16 }}><div className="ancho fila">{i > 0 && <Boton onClick={() => pasa(i - 1)}>Paso anterior</Boton>}{i < pasos.length - 1 && <Boton principal disabled={p.k === "apuesta" && voto < 0} onClick={() => pasa(i + 1)}>{p.k === "apuesta" && voto < 0 ? "Elige una respuesta para seguir" : `Seguir: ${pasos[i + 1].t}`}</Boton>}</div></div>
   </article>;
 }

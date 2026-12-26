@@ -2,7 +2,7 @@ import { anota, useAvance } from "../avance/almacen";
 import { apuestaGuardada, claveDeError, comoVa, repetidos } from "../avance/estudio";
 import { avanceDe, dia } from "../avance/eventos";
 import { fichas, porId } from "../catalogo";
-import { Boton, Html, ve } from "../comun/piezas";
+import { Boton, Html } from "../comun/piezas";
 import { DEL_BANCO, FAMILIAS } from "../ejercicios/familias.mjs";
 import { plantilla, seMuestra } from "../ejercicios/variantes";
 import type { Ficha } from "../tipos";
@@ -32,9 +32,6 @@ export function Cierre({ f, voto, alProblema }: { f: Ficha; voto: number; alProb
     {errores.map((x) => <div className="dicho" key={x.clave}><b>Error repetido{x.familia && `: ${FAMILIAS[x.familia].nombre}`}</b>
       <div className="aviso">{x.familia && <p>{FAMILIAS[x.familia].dice}</p>}<Html html={x.familia ? `En ${enumera(x.ejercicios.map(tituloDe))}.` : `El mismo resultado equivocado, ${x.veces} veces en "${tituloDe(x.ejercicios[0])}".`} como="p" clase="" /></div>
       <Boton className="chico" style={{ marginTop: 8 }} onClick={() => anota({ tipo: "ajuste", clave: claveDeError(x.clave), valor: "si" })}>Quitar de la lista</Boton></div>)}
-    <div className="fila" style={{ marginTop: 32 }}>
-      {falta && <Boton onClick={() => alProblema(falta.n)}>Problema pendiente</Boton>}
-      <Boton onClick={() => ve(`/capitulo/${f.cap}`)}>Volver al capítulo</Boton>
-    </div>
+    {falta && <div className="fila" style={{ marginTop: 32 }}><Boton onClick={() => alProblema(falta.n)}>Problema pendiente</Boton></div>}
   </>;
 }

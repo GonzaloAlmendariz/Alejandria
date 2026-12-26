@@ -60,7 +60,7 @@ export function Partes({ f }: { f: Ficha }) {
 
   const boton = ([t, n]: readonly [string, string]) => <Boton key={t} className="chico" aria-current={t === aqui ? "location" : undefined} onClick={() => baja(`s-${t}`)}>{n}</Boton>;
   return <>
-    <nav className="salta" aria-label="Partes de la ficha" ref={barra}><div className="fila">{teoria.map(boton)}<span className="trabajo">{trabajo.length ? trabajo.map(boton) : <Boton className="chico" onClick={() => baja("s-uso")}>Uso</Boton>}</span></div></nav>
+    <nav className="salta" aria-label="Partes de la ficha" ref={barra}><div className="fila">{teoria.map(boton)}<span className="trabajo">{trabajo.length ? trabajo.map(boton) : <Boton className="chico" onClick={() => baja("s-uso")}>Uso</Boton>}{boton(["continuacion", "Continuación"])}</span></div></nav>
     {/* Fuera de la ficha: entre la barra y la primera sección cambiaría su espacio. */}
     {origen && createPortal(<div className="regreso"><Boton onClick={() => { const o = origen; tocada.current = ""; ponOrigen(null); vuelve(o); }}>{origen.nombre}</Boton></div>, document.body)}
   </>;

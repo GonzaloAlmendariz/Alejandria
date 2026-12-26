@@ -6,7 +6,12 @@
 .margen h4{margin-bottom:4px}.margen p+p{margin-top:12px}
 .partida{margin-top:24px}.partida .b{background:#fff;color:var(--p-tinta);border-color:#fff;text-decoration:none;text-align:left}
 .partida .boton{min-height:48px}.partida p{font:400 15px/24px var(--interfaz);margin-top:12px}.partida p+p{margin-top:4px}.partida p a{color:inherit;text-underline-offset:3px}
-.con-marca{display:flex;gap:12px}.con-marca .bloque{flex:none;width:16px;height:20px;margin-top:4px}.con-marca .bloque.en-marcha{box-shadow:inset 0 -8px 0 var(--tinta)}
+.con-num{display:flex;gap:12px}.con-num .num{flex:none;min-width:28px;color:var(--azul-texto);font-variant-numeric:tabular-nums}
+/* La ficha por la que toca seguir se distingue por su rótulo, igual que la primera fila de Continuación. */
+.sigue-aqui{display:inline-block;white-space:nowrap;padding:6px 12px;border-radius:2px;background:var(--tinta);color:var(--papel);font:var(--t-control)}
+.item .estado{display:block}#fichas .sigue-aqui{display:block;width:fit-content;margin-top:8px}@media screen and (min-width:861px){#fichas .sigue-aqui{margin-left:auto}}@media (max-width:860px){.continuacion .sigue-aqui{margin-top:8px}}
+#fichas .leer,#recorrido .leer{margin-top:12px}.continuacion .item b .menor{margin-bottom:4px}[data-ficha] .continuacion .lista{border-top:0}.item .estado .bloque{display:inline-block;width:11px;height:14px;margin-right:6px;vertical-align:-2px}.item .estado .bloque.en-marcha{box-shadow:inset 0 -5px 0 var(--tinta)}
+.de-la-ficha{margin-top:12px;font:var(--t-control)}.de-la-ficha a{display:inline-block;padding:8px 0;color:inherit;text-underline-offset:3px}
 [data-capitulo] :is(#fichas,#entrada,#recorrido,#mezcla,#sigue):focus{outline:none}
 /* En un teléfono horizontal la barra fija taparía media página. */
 @media (max-height:480px){[data-capitulo]>.salta{position:static}}

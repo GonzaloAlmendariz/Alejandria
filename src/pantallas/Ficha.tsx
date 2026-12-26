@@ -6,6 +6,7 @@ import { pasoGuardado } from "../avance/estudio";
 import { guardadas } from "../avance/eventos";
 import { Aviso, Espera, NoEncontrada } from "../comun/Aviso";
 import { ajustaFormulas } from "../comun/cabe";
+import { ContinuacionDeFicha, lugarEnCapitulo } from "../comun/Continuacion";
 import { VerCamino } from "../comun/VerCamino";
 import { SeccionSiguiente } from "../comun/FichaSiguiente";
 import { abreBuscador, Boton, Copiable, Html, ve } from "../comun/piezas";
@@ -51,8 +52,8 @@ export function Ficha({ id }: { id: string }) {
   usePorPartes(hoja, modo + Boolean(f));
   useEffect(() => (hoja.current ? ajustaFormulas(hoja.current) : undefined), [modo, f]);
   if (!base) return <NoEncontrada titulo="Ficha no encontrada" causa="Ninguna ficha tiene esta dirección. Es posible que haya cambiado de nombre." />;
-  const cap = capituloDe(base.cap), despues = fichas.filter((x) => x.necesita.includes(id));
-  const migas = <nav className="migas" aria-label="Ubicación"><a href={`#/capitulo/${cap.n}`}>Capítulo {cap.n}: {cap.titulo}</a></nav>;
+  const cap = capituloDe(base.cap), despues = fichas.filter((x) => x.necesita.includes(id)), lugar = lugarEnCapitulo(base);
+  const migas = <nav className="migas" aria-label="Ubicación"><a href={`#/capitulo/${cap.n}`}>Capítulo {cap.n}: {cap.titulo}</a><span>Ficha {lugar.va} de {lugar.de}</span></nav>;
   if (!base.escrita) return <div className="banda"><div className="ancho">{migas}<h1>{base.titulo}</h1><div className="borrador" style={{ marginTop: 24, maxWidth: 592 }}><b>Ficha sin escribir</b><p className="aviso">Está en el temario y todavía no tiene contenido.</p></div>{base.necesita.length > 0 && <><p className="rotulo" style={{ marginBottom: 8 }}>Fichas previas</p><div className="fila">{base.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div></>}</div></div>;
   if (!f && falla) return <Aviso pagina titulo={base.titulo} causa="No se pudo abrir la ficha."><Boton principal onClick={() => { ponFalla(false); ponVez(vez + 1); }}>Reintentar</Boton><Boton onClick={abreBuscador}>Buscar</Boton></Aviso>;
   if (!f) return <div className="banda"><div className="ancho">{migas}<h1>{base.titulo}</h1><Espera>Abriendo la ficha.</Espera></div></div>;
@@ -71,7 +72,7 @@ export function Ficha({ id }: { id: string }) {
         <Html html={f.respuesta} como="p" clase="entrada" />
         {f.formula && <Html html={f.formula} clase="ec formula" />}{f.formula && f.figura && <Cuenta />}
         <div className="fila acciones">{teoria.length > 0 && <Boton principal onClick={() => baja(`s-${teoria[0].tipo}`)}>Ver la teoría</Boton>}{s("problemas") && <Boton onClick={() => baja("s-problemas")}>Ir a los problemas</Boton>}<Boton aria-pressed={guardadas(eventos).includes(id)} onClick={() => anota({ tipo: "ajuste", clave: `guardada:${id}`, valor: guardadas(eventos).includes(id) ? "" : "si" })}>{guardadas(eventos).includes(id) ? "Guardada para estudiar" : "Guardar para estudiar"}</Boton><Boton onClick={() => print()}>Imprimir</Boton></div>
-        {(f.necesita.length > 0 || despues.length > 0) && <nav className="vecinas" aria-label="Fichas relacionadas"><Vecinas rotulo="Fichas previas" ids={f.necesita}><VerCamino id={id} rotulo="Camino hasta esta ficha" /></Vecinas><Vecinas rotulo="Fichas siguientes" ids={despues.map((x) => x.id)} /></nav>}
+        {(f.necesita.length > 0 || despues.length > 0) && <nav className="vecinas" aria-label="Fichas relacionadas"><Vecinas rotulo="Fichas previas" ids={f.necesita}><VerCamino id={id} rotulo="Camino hasta esta ficha" /></Vecinas><Vecinas rotulo="Fichas que la usan" ids={despues.map((x) => x.id)} /></nav>}
         {f.calculadora && CUENTAS[f.calculadora] && <Calculadora key={f.calculadora} cual={f.calculadora} />}
       </div>
     </Entrada>
@@ -81,19 +82,20 @@ export function Ficha({ id }: { id: string }) {
     {s("problemas") && <UnaSeccion s={s("problemas")!} f={f} />}
     {s("problemas") && <EnRepaso key={`repaso-${id}`} id={id} />}
     {grupo && <MismoCaso key={grupo.id} g={grupo} id={id} />}
-    {veces > 0 && <SeccionSiguiente key={id} id={id} />}
     <div className="banda" id="s-uso"><div className="ancho cuatro">
       {s("novale") && <Bloque s={s("novale")!} />}
       <Parecidos key={id} f={f} />
       {s("r") && <CodigoR key={id} s={s("r")!} cual={f.calculadora} />}
       {s("informe") && <Bloque s={s("informe")!} />}
-      <section><h2>Fichas relacionadas</h2>{f.necesita.length > 0 && <><p className="rotulo">Fichas previas</p><div className="fila" style={{ margin: "8px 0 16px" }}>{f.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div><p style={{ marginBottom: 16 }}><VerCamino id={id} rotulo="Camino hasta esta ficha" /></p></>}{despues.length > 0 && <><p className="rotulo">Fichas siguientes</p><div className="fila" style={{ marginTop: 8 }}>{despues.map((x) => <Boton key={x.id} onClick={() => ve(`/ficha/${x.id}`)}>{x.titulo}</Boton>)}</div></>}{guiasDe(id).length > 0 && <><p className="rotulo" style={{ marginTop: 16 }}>Guías de trabajo</p><div className="fila" style={{ marginTop: 8 }}>{guiasDe(id).map((g) => <Boton key={g.id} onClick={() => ve(`/guia/${g.id}${g.paso ? `/${g.paso}` : ""}`)}>{g.titulo}{g.paso ? `, paso ${g.paso}` : ""}</Boton>)}</div></>}</section>
+      <section><h2>Fichas relacionadas</h2>{f.necesita.length > 0 && <><p className="rotulo">Fichas previas</p><div className="fila" style={{ margin: "8px 0 16px" }}>{f.necesita.map((x) => <Boton key={x} onClick={() => ve(`/ficha/${x}`)}>{nombre(x)}</Boton>)}</div><p style={{ marginBottom: 16 }}><VerCamino id={id} rotulo="Camino hasta esta ficha" /></p></>}{despues.length > 0 && <><p className="rotulo">Fichas que la usan</p><div className="fila" style={{ marginTop: 8 }}>{despues.map((x) => <Boton key={x.id} onClick={() => ve(`/ficha/${x.id}`)}>{x.titulo}</Boton>)}</div></>}{guiasDe(id).length > 0 && <><p className="rotulo" style={{ marginTop: 16 }}>Guías de trabajo</p><div className="fila" style={{ marginTop: 8 }}>{guiasDe(id).map((g) => <Boton key={g.id} onClick={() => ve(`/guia/${g.id}${g.paso ? `/${g.paso}` : ""}`)}>{g.titulo}{g.paso ? `, paso ${g.paso}` : ""}</Boton>)}</div></>}</section>
       {s("lecturas") && <Bloque s={s("lecturas")!} />}
       {historias.filter((h) => h.fichas.includes(id)).map((h) => <section key={h.id}><h2>Historia, {h.cuando}</h2><p className="aviso">{h.linea}</p><Boton style={{ marginTop: 12 }} onClick={() => ve(`/historia/${h.id}`)}>{h.titulo}</Boton></section>)}
       {dinamicas.filter((d) => d.fichas.includes(id)).map((d) => <section key={d.id}><h2>Laboratorio</h2><p className="aviso">{d.linea}</p><Boton style={{ marginTop: 12 }} onClick={() => ve(`/laboratorio/${d.id}`)}>{d.titulo}</Boton></section>)}
       {s("explica") && <Bloque s={s("explica")!} />}
       <section><h2>Notas</h2>{veces > 0 && <p className="menor" style={{ marginBottom: 12 }}>Has respondido {veces} {veces === 1 ? "problema" : "problemas"} de esta ficha.</p>}<Notas ficha={id} /></section>
     </div></div>
+    <ContinuacionDeFicha f={f} />
+    {veces > 0 && <SeccionSiguiente key={id} id={id} />}
   </article><Significado f={f} modo={modo} /></>;
 }
 
