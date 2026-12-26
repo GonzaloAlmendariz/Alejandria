@@ -103,6 +103,7 @@ La primera.
 - **Si el mediador se midió después del resultado,** el orden de la flecha no se sostiene.
 - **Un indirecto que no se distingue de cero** no prueba que el camino no exista. Suele necesitar mucha más muestra que el efecto total.
 - **Con varias cosas en medio** se usan las [[modelo-estructural|ecuaciones estructurales]], con los mismos supuestos.
+- **No se conoce el efecto total.** A veces el paso intermedio sirve para calcularlo: [[puerta-delantera]].
 
 ## En R
 ```r

@@ -186,6 +186,7 @@ Antes el riesgo es $R_0(1+p(\text{RR}-1))$. Después, $R_0(1+p'(\text{RR}-1))$. 
 - **La fórmula de (b) pide un riesgo relativo sin confusión.** Con uno ajustado se usa la de (c), con la exposición de los casos.
 - **Quitar una exposición la reemplaza por otra.** Quien deja la leña puede pasar al carbón.
 - **Con una exposición que protege,** se calcula al revés: [[efectividad-vacuna]].
+- **La pregunta es por una persona.** Solo se conoce un mínimo: [[causa-de-un-caso]].
 
 ## En R
 ```r
