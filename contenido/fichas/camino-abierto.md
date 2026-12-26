@@ -39,7 +39,7 @@ $$\n{1}{X\to Z\to Y}\qquad\n{2}{X\leftarrow Z\to Y}\qquad\n{3}{X\to Z\leftarrow 
 3 abajo | choque de flechas
 :::
 
-**Un camino está cerrado** si tiene un choque que nadie fijó, o si se fijó alguna de sus otras variables. **Fijar** es comparar solo entre personas con el mismo valor: controlar, separar en grupos o elegir la muestra.
+**Un camino está cerrado** si tiene un choque que nadie fijó, o si se fijó alguna de sus otras variables. Fijar una consecuencia del choque también lo abre, aunque menos. **Fijar** es comparar solo entre personas con el mismo valor: controlar, separar en grupos o elegir la muestra.
 
 1. El diagrama tiene todas las causas comunes.
 1. No hay vueltas: ninguna variable se causa a sí misma.

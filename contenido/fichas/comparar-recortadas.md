@@ -17,7 +17,7 @@ $$\text{EE}(\bar y_\alpha)=\frac{\n{1}{s_w}}{\n{2}{(1-2\alpha)}\sqrt n}$$
 1 arriba | desviación con extremos acercados
 2 abajo | parte que quedó
 :::
-Para comparar dos grupos se restan las medias recortadas y se combinan los dos errores, como en Welch. Es la **prueba de Yuen.**
+Para comparar dos grupos se restan las medias recortadas y se combinan los dos errores, como en Welch. Es la **prueba de Yuen.** Ella usa una versión de este error que corrige por la cantidad de datos, y con pocos sale un poco mayor.
 
 ## Un ejemplo resuelto
 Gasto semanal de diez hogares en cada zona, en soles. Datos inventados.
@@ -32,6 +32,8 @@ $$\frac{\n{1}{6.48}}{\n{2}{0.6}\cdot\sqrt{10}}=3.42$$
 2 abajo | $1-2\cdot0.2$
 :::
 
+La corrección de Yuen lo lleva a $\sqrt{9\cdot6.48^2/(6\cdot5)}=3.55$: quedaron 6 datos de 10, y el 9 y el 5 son uno menos que cada cantidad. Con ese error se hizo la tabla.
+
 | | A | B | B menos A | Valor p |
 |:--|--:|--:|--:|--:|
 | Medias | 90 | 71.5 | $-18.5$ | 0.61 |
@@ -43,7 +45,7 @@ $$\frac{\n{1}{6.48}}{\n{2}{0.6}\cdot\sqrt{10}}=3.42$$
 
 ## Problemas
 ### Error de una media recortada
-En 25 datos con 20 % por lado, la desviación winsorizada es 12. ¿Cuál es el error estándar de la media recortada?
+En 25 datos con 20 % por lado, la desviación winsorizada es 12. ¿Cuál es el error estándar de la media recortada, sin la corrección de Yuen?
 :::respuesta 4 0.001
 Correcto.
 :::
@@ -102,6 +104,7 @@ partes <- function(x, r = 0.2) {
   c(media = mean(x, trim = r), d = (n - 1) * var(w) / (h * (h - 1)), h = h)
 }
 A <- partes(a); B <- partes(b)
+round(sqrt(unname(A["d"])), 2)                     # 3.55, el error de A
 dif <- unname(B["media"] - A["media"]); ee <- unname(sqrt(A["d"] + B["d"]))
 gl <- unname((A["d"] + B["d"])^2 / (A["d"]^2 / (A["h"] - 1) + B["d"]^2 / (B["h"] - 1)))
 round(c(dif, ee, 2 * pt(-abs(dif / ee), gl)), 3)   # 13.5, 5.516 y 0.035

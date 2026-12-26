@@ -28,11 +28,12 @@ Base inventada. En general, 25 % declara una deuda atrasada.
 |:--|--:|--:|--:|
 | Mujer, 30 a 39, distrito A | 8 | 2 | 25 % |
 | Hombre, 30 a 39, distrito A | 6 | 1 | 17 % |
+| Mujer, 60 o más, distrito A | 9 | 1 | 11 % |
 | **Mujer, 60 o más, distrito B** | 5 | 5 | **100 %** |
 
-Los tres tienen cinco o más personas. El tercero revela a todas.
+Los cuatro tienen cinco o más personas. El último revela a todas.
 
-**El arreglo** es juntar los distritos A y B en ese grupo de edad. Quedan 14 personas, 6 con deuda:
+**El arreglo** es juntar los distritos A y B para las mujeres de 60 o más. Quedan 14 personas, 6 con deuda:
 :::anota
 $$\frac{\n{1}{6}}{\n{2}{14}}=43\,\%$$
 1 arriba | con deuda
@@ -90,10 +91,11 @@ La misma idea vale para una empresa, una escuela o un área de trabajo donde tod
 
 ## En R
 ```r
-grupo <- rep(c("M30A", "H30A", "M60B"), c(8, 6, 5))
-debe <- c(rep(1:0, c(2, 6)), rep(1:0, c(1, 5)), rep(1, 5))
+grupo <- rep(c("M30A", "H30A", "M60A", "M60B"), c(8, 6, 9, 5))
+debe <- c(rep(1:0, c(2, 6)), rep(1:0, c(1, 5)), rep(1:0, c(1, 8)), rep(1, 5))
 tapply(debe, grupo, function(x) length(unique(x)))   # M60B tiene una sola respuesta
-round(tapply(debe, grupo, mean), 2)                  # 0.17, 0.25 y 1
+round(tapply(debe, grupo, mean), 2)                  # 0.17, 0.25, 0.11 y 1
+round(mean(debe[grupo %in% c("M60A", "M60B")]), 2)   # 0.43 al juntar
 ```
 
 ## Para el informe

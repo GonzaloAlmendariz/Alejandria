@@ -7,13 +7,13 @@ const BORDE = 'stroke="#fff" stroke-width="1.5"', CORTADA = 'stroke-dasharray="6
 const une = (p: P2, q: P2, color: string, r = 26) => { const L = Math.hypot(q[0] - p[0], q[1] - p[1]), u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L]; return flecha([p[0] + u[0] * r, p[1] + u[1] * r], [q[0] - u[0] * r, q[1] - u[1] * r], color, 4); };
 const signo = (x: number, d: number) => `${x > 0 ? "+" : ""}${num(x, d)}`;
 
-/** Las tres piezas, con la variable del medio libre o fija. */
+/** Las tres piezas, con la variable del medio libre o fija. En un choque p² + q² no pasa de 1: por eso el tope de 0.7. */
 export const caminoAbierto: Figura = (c) => {
   let pieza: "paso" | "causa" | "choque" = "causa", fija: "no" | "si" = "no";
   const s = svg(c.raiz, "Camino entre X e Y a través de Z"), nota = dice(c.raiz);
   elige(c.raiz, [["paso", "Paso"], ["causa", "Causa común"], ["choque", "Choque"]] as const, pieza, (v) => { pieza = v; pinta(); }, "Tipo de camino");
   elige(c.raiz, [["no", "Z libre"], ["si", "Z fija"]] as const, fija, (v) => { fija = v; pinta(); }, "Variable del medio");
-  const g = el("div", "mandos", "", c.raiz), a = mando(g, { rotulo: "Flecha entre X y Z", min: 0, max: 0.9, paso: 0.1, valor: 0.6, formato: (v) => num(v, 1), alMover: () => pinta() }), b = mando(g, { rotulo: "Flecha entre Y y Z", min: 0, max: 0.9, paso: 0.1, valor: 0.6, formato: (v) => num(v, 1), alMover: () => pinta() });
+  const g = el("div", "mandos", "", c.raiz), a = mando(g, { rotulo: "Flecha entre X y Z", min: 0, max: 0.7, paso: 0.1, valor: 0.6, formato: (v) => num(v, 1), alMover: () => pinta() }), b = mando(g, { rotulo: "Flecha entre Y y Z", min: 0, max: 0.7, paso: 0.1, valor: 0.6, formato: (v) => num(v, 1), alMover: () => pinta() });
   const pinta = () => {
     const p = a.valor(), q = b.valor(), choque = pieza === "choque", abierto = choque === (fija === "si"), r = !abierto ? 0 : choque ? (-p * q) / Math.sqrt((1 - p * p) * (1 - q * q)) : p * q;
     const W = s.ancho(), H = 262, m = W / 2, d = Math.min(150, W / 2 - 34), X: P2 = [m - d, 130], Y: P2 = [m + d, 130], Z: P2 = [m, 44], color = abierto ? C.estimacion : C.muestra, x = (v: number) => 12 + ((v + 1) / 2) * (W - 24);
@@ -54,12 +54,12 @@ export const puertaDelantera: Figura = (c) => {
 
 /** Dos líneas de error según el tamaño de las flechas. */
 export const controlAntes: Figura = (c) => {
-  const s = svg(c.raiz, "Error según el tamaño de las flechas"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), f = mando(g, { rotulo: "Tamaño de cada flecha", min: 0.1, max: 0.8, paso: 0.05, valor: 0.5, formato: (v) => num(v, 2), alMover: () => pinta() });
-  casos([f], [["Débiles", [0.3]], ["El ejemplo", [0.5]], ["Muy fuertes", [0.8]]]);
+  const s = svg(c.raiz, "Error según el tamaño de las flechas"), nota = dice(c.raiz), g = el("div", "mandos", "", c.raiz), f = mando(g, { rotulo: "Tamaño de cada flecha", min: 0.1, max: 0.7, paso: 0.05, valor: 0.5, formato: (v) => num(v, 2), alMover: () => pinta() });
+  casos([f], [["Débiles", [0.3]], ["El ejemplo", [0.5]], ["Muy fuertes", [0.7]]]);
   const eme = (k: number) => k ** 4 / (1 - k ** 4);
   const pinta = () => {
-    const k = f.valor(), W = s.ancho(), H = 284, x0 = 36, X = (v: number) => x0 + (v / 0.84) * (W - x0), Y = (v: number) => 190 - (v / 0.75) * 176, xs = serie(81).map((i) => i / 100);
-    const N = conNotas(W, H, rec(x0, 8, W - x0, 184, C.poblacion) + quebrada(xs.map((v) => [X(v), Y(v * v)] as P2), C.muestra, 3) + quebrada(xs.map((v) => [X(v), Y(eme(v))] as P2), C.estimacion, 4) + lin([X(k), 8], [X(k), 192], C.muestra, 1, CORTADA) + circ(X(k), Y(k * k), 6, C.muestra, BORDE) + circ(X(k), Y(eme(k)), 7, C.estimacion, BORDE) + [0, 0.25, 0.5, 0.75].map((v) => txt(x0 - 6, Math.max(18, Y(v) + 5), v, { a: "end", t: 14 })).join("") + [0.2, 0.4, 0.6, 0.8].map((v) => txt(X(v), 212, v, { a: "middle", t: 14 })).join("") + txt(0, 234, "tamaño de las flechas; a la izquierda, el error", { t: 14 }) + txt(0, 256, "negro: dejar fuera una causa común", { t: 14 }) + txt(0, 278, "azul: controlar el choque previo", { t: 14 }), {});
+    const k = f.valor(), W = s.ancho(), H = 284, x0 = 36, X = (v: number) => x0 + (v / 0.74) * (W - x0), Y = (v: number) => 190 - (v / 0.55) * 176, xs = serie(71).map((i) => i / 100);
+    const N = conNotas(W, H, rec(x0, 8, W - x0, 184, C.poblacion) + quebrada(xs.map((v) => [X(v), Y(v * v)] as P2), C.muestra, 3) + quebrada(xs.map((v) => [X(v), Y(eme(v))] as P2), C.estimacion, 4) + lin([X(k), 8], [X(k), 192], C.muestra, 1, CORTADA) + circ(X(k), Y(k * k), 6, C.muestra, BORDE) + circ(X(k), Y(eme(k)), 7, C.estimacion, BORDE) + [0, 0.25, 0.5].map((v) => txt(x0 - 6, Math.max(18, Y(v) + 5), v, { a: "end", t: 14 })).join("") + [0.2, 0.4, 0.6].map((v) => txt(X(v), 212, v, { a: "middle", t: 14 })).join("") + txt(0, 234, "tamaño de las flechas; a la izquierda, el error", { t: 14 }) + txt(0, 256, "negro: dejar fuera una causa común", { t: 14 }) + txt(0, 278, "azul: controlar el choque previo", { t: 14 }), {});
     s.pon(W, N.H, N.s);
     nota.textContent = `Controlar el choque tuerce el resultado en ${fijo(eme(k), 2)}. Dejar fuera una causa común, en ${fijo(k * k, 2)}.`;
   };

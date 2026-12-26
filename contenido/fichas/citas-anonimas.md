@@ -16,9 +16,9 @@ confunde:
 $$\n{1}{N}\cdot\n{2}{p_1}\cdot\n{3}{p_2}\cdots$$
 1 abajo | personas del lugar
 2 arriba | parte que cumple la primera pieza
-3 abajo | parte que cumple la siguiente
+3 abajo | de esas, parte que cumple la siguiente
 :::
-Si quedan menos de cinco, hay que cambiar algo.
+Cada parte se calcula entre quienes ya cumplen las anteriores. Si quedan menos de cinco, hay que cambiar algo.
 
 **Qué se hace con cada pieza:**
 
@@ -32,12 +32,12 @@ Si quedan menos de cinco, hay que cambiar algo.
 **Se generaliza en vez de borrar.** "[Nombre borrado] trabaja en [borrado]" no se puede analizar. Los cambios van entre corchetes, son los mismos en todo el estudio y se anotan en un registro aparte, bajo llave.
 
 ## Un ejemplo resuelto
-Un estudio inventado sobre postas de salud cita así: "Enfermero, 52 años, posta de Los Olivos Altos". En esa red trabajan 200 personas de enfermería. El 10 % son hombres y 15 % tiene más de 50 años:
+Un estudio inventado sobre postas de salud cita así: "Enfermero, 52 años, posta de Los Olivos Altos". En esa red trabajan 200 personas de enfermería. El 10 % son hombres y, de ellos, 15 % tiene más de 50 años:
 :::anota
 $$\n{1}{200}\cdot\n{2}{0.10}\cdot\n{3}{0.15}=3$$
 1 abajo | personal de enfermería
 2 arriba | hombres
-3 abajo | mayores de 50
+3 abajo | de los hombres, mayores de 50
 :::
 Quedan 3 en toda la red, y uno solo en esa posta. **Con "personal de enfermería, red del norte" quedan 200.** La edad y el sexo no aportaban nada a lo que la cita quería mostrar.
 

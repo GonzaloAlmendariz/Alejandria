@@ -146,7 +146,7 @@ Un colega prefiere "comida" como referencia y a ti te salió con "otros". Los co
 ¿Qué pasa al multiplicar todos los puntajes por el mismo número?
 :::
 :::solución
-Restar los mismos números a todos los puntajes no cambia ninguna división.
+Cambiar de referencia multiplica todos los puntajes por el mismo número. Al dividir entre la suma, ese número se cancela.
 :::
 ### Los cambios suman cero
 Al subir $x$, cada parte cambia $p_j(b_j-\bar b)$, donde $\bar b=\sum p_jb_j$. Demuestra que los cambios de todas las partes suman cero.
