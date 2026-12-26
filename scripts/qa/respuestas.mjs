@@ -351,7 +351,7 @@ try {
   });
   await paso("ninguna fórmula de un teorema se corta en la Mac ni en el iPad", async () => {
     const ids = fs.readFileSync("contenido/temario.txt", "utf8").split("\n").map((l) => l.split("|")).filter((x) => x[2] === "C").map((x) => x[0]), mal = [];
-    for (const id of ids) { await va(`/ficha/${id}`); await p.waitForSelector(".tres"); for (const w of [820, 1024, 1112, 1180, 1280, 1440]) { await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(120); if (await p.evaluate(() => [...document.querySelectorAll(".tres :is(.ec,.anota-ec)")].some((e) => e.clientWidth && /auto|hidden/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 4))) mal.push(`${id} a ${w}`); } }
+    for (const id of ids) { await va(`/ficha/${id}`); await p.waitForSelector("#s-teorema"); for (const w of [820, 1024, 1112, 1180, 1280, 1440]) { await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(120); if (await p.evaluate(() => [...document.querySelectorAll("#s-teorema :is(.ec,.anota-ec)")].some((e) => e.clientWidth && /auto|hidden/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 4))) mal.push(`${id} a ${w}`); } }
     await p.setViewportSize({ width: 1280, height: 900 }); assert.deepEqual(mal, []);
   });
   await paso("los títulos largos caben en el iPad horizontal", async () => {
