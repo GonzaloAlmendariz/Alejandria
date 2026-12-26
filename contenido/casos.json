@@ -3120,6 +3120,66 @@
     ]
   },
   {
+    "id": "panel-pagado-raro",
+    "caps": [
+      115
+    ],
+    "caso": "Un panel pagado muestra que quienes bucean también sufren más de gota. [Casi nadie bucea y casi nadie tiene gota, y hay gente que dice \"sí\" para cobrar.]",
+    "metodo": "Repetir el cruce sin quienes afirmaron algo casi imposible",
+    "ficha": "relacion-inventada",
+    "porque": "Un grupo chico que dice sí a todo domina cualquier cruce de dos cosas raras.",
+    "otros": [
+      {
+        "metodo": "Pedir más respuestas al mismo panel",
+        "dice": "Traería la misma parte de falsas y la relación saldría más firme."
+      },
+      {
+        "metodo": "Controlar por edad y sexo",
+        "dice": "Las respuestas falsas también inventan esos datos."
+      }
+    ]
+  },
+  {
+    "id": "formulario-municipal",
+    "caps": [
+      115
+    ],
+    "caso": "Un municipio quiere saber si los vecinos aprueban una ciclovía. [El formulario anterior se compartió por grupos y algunas personas contestaron muchas veces.]",
+    "metodo": "Enviar un código de un solo uso a viviendas sorteadas",
+    "ficha": "enlace-unico",
+    "porque": "Cada casa contesta una vez y se sabe cuántas de las invitadas respondieron.",
+    "otros": [
+      {
+        "metodo": "Bloquear dos respuestas desde la misma conexión",
+        "dice": "Deja fuera a familias y cabinas, y quien insiste cambia de conexión."
+      },
+      {
+        "metodo": "Contar solo la primera semana",
+        "dice": "Los más insistentes suelen llegar primero."
+      }
+    ]
+  },
+  {
+    "id": "formulario-largo-corte",
+    "caps": [
+      115
+    ],
+    "caso": "Empiezan 3000 personas y terminan 1400. [Hay presupuesto para arreglar una sola página del cuestionario.]",
+    "metodo": "Calcular en cada página qué parte de los que llegan se va",
+    "ficha": "abandono-cuestionario",
+    "porque": "Señala la página que más gente pierde entre quienes ya habían avanzado.",
+    "otros": [
+      {
+        "metodo": "Calcular la duración total",
+        "dice": "Dice cuánto tarda, y no en qué momento se van."
+      },
+      {
+        "metodo": "Subir el premio",
+        "dice": "Cuesta más y no corrige la página que los detiene."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
