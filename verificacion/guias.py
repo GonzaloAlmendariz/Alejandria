@@ -95,3 +95,15 @@ dice("numeros-empresa", "26 % más", "1 % menos", "1 058 400", "+5.8 %", "50 % m
 # Revisión de compras: los tramos suman todo y los expedientes suman 40.
 assert 12 + 88 + 800 == 900 and 61 + 28 + 11 == 100 and 12 + 18 + 10 == 40 and 8 * 5500 == 44000
 dice("revisar-compras", "Son 900", "unos 40 expedientes", "| De más de 500 mil | 12 | 61 % |", "Las 12 mayores", "18 con más señales", "10 al azar")
+
+# Más inscritos: el recorrido, la prueba y el costo por inscrito.
+assert 6000 / 10000 == .6 and 1500 / 6000 == .25 and 300 / 1500 == .2 and 1500 - 300 == 1200 and 6000 - 1500 == 4500
+cerca(220 / 300, .73, .004)
+cerca(1.96 * (.2 * .8 / 600 + .34 * .66 / 600) ** .5, .05, .001)
+assert .08 > 2.8 * (.2 * .8 / 600 + .28 * .72 / 600) ** .5
+cerca(12 / .14, 86, .5), cerca(12 / .14 / .73, 117, .6)
+dice("subir-inscripcion", "se llenan 220", "a 1200 personas", "14 puntos más, con un margen de 5", "\\approx86", "unos 117 soles")
+
+# Diagnóstico de una región: con 200 mil trabajadores, los pesos en el país que dan esos cocientes.
+cerca(24 / 200 / 2.4, .05, 1e-9), cerca(44 / 200 / 1.0, .22, 1e-9), cerca(6 / 200 / 1.5, .02, 1e-9)
+dice("diagnostico-region", "| Fruta | 24 | 2.4 | +3.1 |", "| Comercio | 44 | 1.0 |", "| Textil | 6 | 1.5 |")

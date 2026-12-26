@@ -1,7 +1,7 @@
 """Rehace los números que citan las dinámicas del laboratorio."""
 import json
 from itertools import combinations
-from math import erf, exp, pi, sqrt
+from math import erf, exp, lgamma, log, pi, sqrt
 from random import Random
 
 from comun import RAIZ, cerca
@@ -320,3 +320,25 @@ cerca(100 * 0.8**2, 64)
 assert 0.95**5 < 0.8 < 0.957**5
 dice("a-tiempo", "Solo 33 de cada 100", "quedan 11 de cada 100", "más de 95")
 gemelo("a-tiempo", 100 * 0.9**3)
+
+
+# Un plan de ahorro con la casilla marcada: 60 % quiere y solo parte hace trámites.
+cerca(100 * 0.6 * 0.3, 18), cerca(100 * (1 - 0.4 * 0.3), 88), cerca(100 * 0.4 * 0.7, 28), cerca(100 * (1 - 0.4 * 0.9), 64)
+dice("de-entrada", "Quedan inscritos 88 de cada 100", "los 28 que no hicieron", "quedan 64")
+gemelo("de-entrada", 100 - 30 * 0.5)
+
+
+# El mejor de siete mensajes iguales: esperanza del menor de k binomiales, sumada valor por valor.
+def mejora(k, n, q=0.11):
+    p = [exp(lgamma(n + 1) - lgamma(j + 1) - lgamma(n - j + 1) + j * log(q) + (n - j) * log(1 - q)) for j in range(n + 1)]
+    cola, menor = 1.0, 0.0
+    for j in range(n + 1):
+        nueva = max(0.0, cola - p[j])
+        menor += j * (cola**k - nueva**k)
+        cola = nueva
+    return 100 * (q - menor / n)
+
+
+cerca(mejora(7, 200), 3, 0.15), cerca(mejora(7, 2000), 1, 0.1), cerca(mejora(1, 200), 0, 1e-6)
+dice("siete-textos", "bajar las faltas en 3 puntos", "cerca de 1 punto", "falta el 11 %")
+gemelo("siete-textos", 10 * 0.05)
