@@ -69,7 +69,7 @@ Si se aceptan solo las parejas con probabilidad mayor que un corte $c$, la parte
 ### 1. Bayes para las dos posibilidades
 Sea $D$ lo que se vio al comparar. Se escribe Bayes para "es la misma" y para "son distintas":
 :::anota
-$$\begin{aligned}P(\text{misma}\mid D)&=\frac{P(D\mid\text{misma})\,P(\text{misma})}{\n{1}{P(D)}}\\[4pt]P(\text{distintas}\mid D)&=\frac{P(D\mid\text{distintas})\,P(\text{distintas})}{P(D)}\end{aligned}$$
+$$\begin{aligned}P(\text{misma}\mid D)&=\frac{P(D\mid\text{misma})\,P(\text{misma})}{P(D)}\\[4pt]P(\text{distintas}\mid D)&=\frac{P(D\mid\text{distintas})\,P(\text{distintas})}{\n{1}{P(D)}}\end{aligned}$$
 1 abajo | es igual en las dos
 :::
 
