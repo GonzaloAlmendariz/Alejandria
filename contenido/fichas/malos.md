@@ -214,6 +214,7 @@ Sea $z$ previa, consecuencia de $u_1$ y $u_2$. $u_1$ también mueve a $x$, y $u_
 - **Ni el valor p ni el $R^2$ detectan un mal control.** Suele mejorar los dos.
 - **Elegir entre muchas variables permitidas** se puede dejar a un algoritmo: ve [[aprendizaje-controles|controles con aprendizaje automático]].
 - **También pasa sin regresión,** cuando solo se estudia a pacientes o usuarios: [[controles-hospital]].
+- **La variable se midió antes de la causa.** Casi siempre se puede controlar, con dos excepciones: [[control-antes]] y [[control-instrumento]].
 
 ## En R
 ```r

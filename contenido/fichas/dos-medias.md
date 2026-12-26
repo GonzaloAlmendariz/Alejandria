@@ -209,6 +209,7 @@ La varianza es $\sigma^2N/(n_1n_2)$. Con $n_1=\tfrac N2+d$ y $n_2=\tfrac N2-d$, 
 - **Si las personas de los dos grupos están relacionadas** (parejas, hermanos, antes y después), van los datos [[pareadas|pareados]].
 - **Con pocos casos y datos muy asimétricos,** el promedio todavía no es normal. Compara también con una [[permutacion|prueba de permutación]] o en logaritmos.
 - **Si hay más de dos grupos,** hacer todas las comparaciones de a dos multiplica los falsos positivos: [[anova|análisis de varianza]].
+- **Un valor extremo ensancha todo el margen.** Compara también con [[comparar-recortadas|medias recortadas]].
 
 ## En R
 ```r

@@ -200,6 +200,7 @@ A $T$ solo le llega la flecha del sorteo, así que ninguna variable puede causar
 - **Si el diagrama está mal, la conclusión también.** Escribe qué flechas dejaste fuera y por qué.
 - **Una misma variable puede tener dos papeles.** Un ingreso medido a mitad del programa es a la vez causa y consecuencia.
 - **No sirve para ciclos.** Si $T$ causa $Y$ y después $Y$ causa $T$, hay que dibujar cada momento por separado.
+- **El diagrama tiene muchas variables.** Hay que seguir los caminos enteros, no de a tres: [[camino-abierto]]. Para armarlo con un equipo está [[dibujar-diagrama]].
 
 ## En R
 ```r

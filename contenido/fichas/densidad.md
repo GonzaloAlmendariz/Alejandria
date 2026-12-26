@@ -208,6 +208,7 @@ No. Mucha gente redondea a 1000, y la acumulada da un salto ahí. La fórmula su
 - **Con saltos,** la acumulada no tiene pendiente en ese punto y (b) y (d) fallan.
 - **(d) no incluye el diseño.** Con conglomerados, cambia el error de la proporción por el que ya considera el diseño.
 - **En las puntas,** con pocos casos, la aproximación es mala.
+- **La curva se dibuja con una muestra.** Ahí también se elige cuánto alisar: [[densidad-suave]].
 
 ## En R
 ```r

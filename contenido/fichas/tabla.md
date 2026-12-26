@@ -118,6 +118,7 @@ A: $0.2\pm1.96\cdot0.05$, de 0.1 a 0.3. B: $6\pm1.96\cdot3.5$, de −0.9 a 12.9.
 - **Sin asteriscos no quiere decir "no hay efecto".** Mira el intervalo: puede caber un efecto grande.
 - **Dos filas, una con asteriscos y otra sin,** no son por eso distintas entre sí.
 - **Si la tabla no dice unidades, $N$ ni cómo se calculó el error,** no se puede interpretar. Conviene pedir ese dato.
+- **Se quiere leer el coeficiente de un control.** Contesta otra pregunta: [[coeficientes-controles]].
 
 ## En R
 ```r

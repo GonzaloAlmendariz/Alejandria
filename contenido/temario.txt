@@ -640,6 +640,36 @@ bajo-peso-nacer|113|B|Bajo peso al nacer|recuerdo|peso-declarado
 desarrollo-infantil|113|B|Desarrollo infantil temprano|talla-edad|punto-corte
 crianza-violenta|113|B|Crianza violenta|condicional|violencia-encuesta,aviso-riesgo
 diarrea-semanas|113|B|Diarrea en las últimas semanas|incidencia,recuerdo|periodo-frecuencia
+parcela-chica|114|C|Rendimiento de las parcelas chicas|covarianza,recta,log,medir-parcela|error-en-x
+jornales-recuerdo|114|B|Trabajo familiar en la chacra|recuerdo|uso-tiempo,encuesta-agropecuaria
+variedad-sembrada|114|B|Variedad sembrada y semilla mejorada|dos-fases|prevalencia-tamizaje
+unidades-locales|114|B|Atados, costales y otras medidas|peso-idea|consumo-hogar
+unidades-ganaderas|114|B|Unidades ganaderas|sumatorias|encuesta-agropecuaria
+desembarque-pesca|114|B|Pesca desembarcada|razon|captura-esfuerzo
+perdida-cosecha|114|B|Pérdidas después de la cosecha|condicional|corte-cosecha
+tierra-mujeres|114|B|Tierra de las mujeres|condicional|empoderamiento
+combustible-cocina|114|B|Combustible para cocinar|condicional|niveles-electricidad,funciona-cocinas
+pobreza-energetica|114|B|Pobreza energética|centro,pobreza|niveles-electricidad
+relacion-inventada|115|C|Relaciones inventadas por respuestas falsas|covarianza,promedio-grupo,independencia|encuesta-internet,filtros-falsas
+filtros-falsas|115|B|Detección de respuestas falsas|condicional,encuesta-internet|prevalencia-tamizaje,respuestas-apuradas
+enlace-unico|115|B|Enlace personal y respuestas repetidas|promedio-grupo|duplicados
+respuestas-sinteticas|115|B|Respuestas generadas con inteligencia artificial|error-estandar|codificacion-automatica
+anuncios-redes|115|B|Reclutamiento por anuncios|peso-idea,cuotas|deff,pesos-participacion
+voz-automatica|115|B|Encuesta con voz grabada|encuesta-telefonica|encuesta-mensajes
+abandono-cuestionario|115|B|Abandono del cuestionario|condicional|embudo-pasos,duracion-cuestionario
+respuesta-acumulada|115|B|Respuesta acumulada de un panel|no-responde|perdidas-panel,costumbre-panel
+entrevista-video|115|B|Entrevista por videollamada|modo|complacencia
+recordatorios-correo|115|B|Recordatorios por correo|promedio-grupo,no-responde|respuestas-tardias,visitas-contacto
+traspaso-votos|116|C|Traspaso de votos entre vueltas|promedio-grupo|falacia-ecologica,limites-respuesta
+votante-probable|116|B|Votante probable|voto-valido|propension-respuesta
+reparto-indecisos|116|B|Reparto de indecisos|voto-valido|limites-respuesta,opcion-no-sabe
+simulacro-voto|116|B|Simulacro de votación|voto-valido|conteo-rapido,modo
+boca-urna|116|B|Boca de urna|sistematico|conteo-rapido,no-responde
+voto-recordado|116|B|Ajuste por voto anterior|raking|recuerdo
+voto-oculto|116|B|Voto oculto|sensible,error-estandar|lista-directa
+ventaja-probabilidad|116|B|Probabilidad de ir primero|diferencia-opciones|promedio-encuestas,acierto-pronosticos
+valla-electoral|116|B|Partidos cerca de la valla|voto-valido,error-estandar|wilson
+aprobacion-gestion|116|B|Aprobación de una gestión|diferencia-opciones|confianza-encuesta,cambio-pregunta
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
@@ -964,6 +994,43 @@ mezclar-valores|206|B|Valores cambiados para proteger|varianzas,anonimizar|imput
 datos-sinteticos|206|B|Datos sintéticos|riesgo-base|comprobar-modelo
 citas-anonimas|206|B|Citas sin identificar a la persona|anonimizar|entrevista-profunda
 utilidad-base|206|B|Utilidad de una base protegida|riesgo-base,intervalo|
+quiebre-estimador|207|C|Punto de quiebre|centro|atipicos
+media-recortada|207|B|Media recortada|centro,quiebre-estimador|atipicos
+dispersion-resistente|207|B|Medidas de variación que resisten errores|varianzas,atipicos|quiebre-estimador
+peso-huber|207|B|Pesos según la distancia al centro|quiebre-estimador,dispersion-resistente|influencia
+intervalo-mediana|207|C|Margen de una mediana|centro,binomial|mediana-pesos
+intervalo-cuantil|207|B|Margen de un percentil|cuantiles,intervalo-mediana|rango-casi-todos
+diferencia-tipica|207|B|Diferencia típica entre dos grupos|mann-whitney|comparar-recortadas
+recta-medianas|207|B|Recta de la pendiente mediana|recta,quiebre-estimador|influencia
+comparar-recortadas|207|B|Comparación de medias recortadas|media-recortada,dos-medias|diferencia-tipica
+densidad-suave|207|C|Curva de densidad estimada|densidad,binomial,taylor|curva-suave
+ancho-ventana|207|B|Ancho de la ventana|densidad-suave|validacion-cruzada
+reparto-niveles|208|C|Variación de cada nivel|entre-dentro,multinivel|icc
+pendientes-grupo|208|C|Un efecto distinto en cada grupo|multinivel,var-combinacion|interaccion
+centrar-variable|208|B|Centrado de una variable|dentro-entre|multinivel
+variable-del-grupo|208|B|Variables que son del grupo|reparto-niveles|unidad-experimento
+pocos-grupos|208|B|Modelo con pocos grupos|reparto-niveles,t-no-z|cuantos-manzana
+tabla-multinivel|208|B|Salida de un modelo multinivel|multinivel,tabla|reparto-niveles
+varianza-explicada|208|B|Variación explicada en cada nivel|reparto-niveles,r-cuadrado|
+momios-mediana|208|C|Razón de momios mediana|momios-riesgo,multinivel|icc
+nivel-omitido|208|B|Un nivel que falta en el modelo|reparto-niveles|niveles-cruzados
+niveles-cruzados|208|B|Grupos que se cruzan|reparto-niveles|modo
+puestos-inciertos|208|B|Ranking y sus márgenes|multinivel,intervalos-cruzados|
+varianza-cero|208|B|Prueba de una varianza entre grupos|reparto-niveles,tres-pruebas|una-cola
+camino-abierto|209|C|Caminos abiertos y cerrados|causas,correlacion-parcial|malos
+puerta-trasera|209|C|Criterio de la puerta trasera|camino-abierto,promedio-grupo|emparejar,ajuste-edad
+conjunto-control|209|B|Listas de controles que bastan|puerta-trasera|seleccion-por-pasos
+control-antes|209|B|Control previo que daña|camino-abierto,malos|omitida
+control-instrumento|209|B|Control que solo explica la participación|iv,omitida|emparejar
+coeficientes-controles|209|B|Coeficientes de los controles|puerta-trasera,tabla|mediacion
+puerta-delantera|209|C|Criterio de la puerta delantera|puerta-trasera|mediacion,iv
+confusor-cambia|209|B|Programa que se decide por etapas|puerta-trasera,malos|panel
+trasladar-efecto|209|B|Efecto en otra población|otro-lugar,promedio-grupo|heterogeneidad
+probar-diagrama|209|B|Comprobación de un diagrama|camino-abierto|modelo-estructural
+dibujar-diagrama|209|B|Construcción de un diagrama causal|causas|teoria-cambio
+causa-de-un-caso|209|B|Causa de un caso|fraccion-atribuible,contrafactual|condicional
+pesos-niveles|208|B|Pesos en un modelo multinivel|multinivel,peso|pesos-regresion
+quitar-uno|207|B|Error al quitar un caso cada vez|error-estandar,razon|replicas
 acceso-datos|206|B|Condiciones para compartir una base|datos-personales,anonimizar|utilidad-base
 reparto-justo|205|B|Equidad y mayor alcance|varios-objetivos|pesos-ingreso
 precede-granger|204|B|Serie que anticipa a otra|autocorrelacion,contrafactual|rezagos

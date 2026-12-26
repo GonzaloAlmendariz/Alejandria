@@ -3060,6 +3060,186 @@
     ]
   },
   {
+    "id": "cafe-hectareas",
+    "caps": [
+      114
+    ],
+    "caso": "Una cooperativa ve que sus socios con menos hectáreas producen más café por hectárea. [Las hectáreas son las que cada socio declaró, y quiere saber si conviene dividir las chacras grandes.]",
+    "metodo": "Medir con GPS una submuestra y repetir la comparación",
+    "ficha": "parcela-chica",
+    "porque": "Quien declara de menos aparece como chico y como muy productivo a la vez.",
+    "otros": [
+      {
+        "metodo": "Una regresión con más socios",
+        "dice": "Daría la misma relación falsa con más precisión."
+      },
+      {
+        "metodo": "Quitar los rendimientos más altos",
+        "dice": "Quita unos cuantos casos y deja el mismo error en los demás."
+      }
+    ]
+  },
+  {
+    "id": "quinua-mercado",
+    "caps": [
+      114
+    ],
+    "caso": "Se compara cuánta quinua venden dos provincias. [En una se vende por lata y en la otra por arroba, y la lata cambia de tamaño entre mercados.]",
+    "metodo": "Pesar las medidas en los mercados de cada zona y convertir con ese factor",
+    "ficha": "unidades-locales",
+    "porque": "Cada zona tiene su peso, y quien vende sabe cuántas latas fueron.",
+    "otros": [
+      {
+        "metodo": "Pedir la respuesta en kilos",
+        "dice": "Obliga a adivinar a quien no tiene balanza."
+      },
+      {
+        "metodo": "Usar un factor nacional",
+        "dice": "Deja una provincia entera por encima o por debajo."
+      }
+    ]
+  },
+  {
+    "id": "mango-inversion",
+    "caps": [
+      114
+    ],
+    "caso": "Un programa puede mejorar una sola etapa entre la chacra y el puerto. [Los productores dicen que casi no pierden, y al puerto llega bastante menos de lo que salió.]",
+    "metodo": "Seguir lotes sorteados y pesarlos al entrar y salir de cada etapa",
+    "ficha": "perdida-cosecha",
+    "porque": "Muestra en qué etapa se quedan más kilos, que es donde conviene invertir.",
+    "otros": [
+      {
+        "metodo": "Preguntar a más productores",
+        "dice": "Quien no ve la pérdida como pérdida seguirá sin contarla."
+      },
+      {
+        "metodo": "Sumar los porcentajes que declara cada etapa",
+        "dice": "Cada uno es sobre una cantidad distinta."
+      }
+    ]
+  },
+  {
+    "id": "panel-pagado-raro",
+    "caps": [
+      115
+    ],
+    "caso": "Un panel pagado muestra que quienes bucean también sufren más de gota. [Casi nadie bucea y casi nadie tiene gota, y hay gente que dice \"sí\" para cobrar.]",
+    "metodo": "Repetir el cruce sin quienes afirmaron algo casi imposible",
+    "ficha": "relacion-inventada",
+    "porque": "Un grupo chico que dice sí a todo domina cualquier cruce de dos cosas raras.",
+    "otros": [
+      {
+        "metodo": "Pedir más respuestas al mismo panel",
+        "dice": "Traería la misma parte de falsas y la relación saldría más firme."
+      },
+      {
+        "metodo": "Controlar por edad y sexo",
+        "dice": "Las respuestas falsas también inventan esos datos."
+      }
+    ]
+  },
+  {
+    "id": "formulario-municipal",
+    "caps": [
+      115
+    ],
+    "caso": "Un municipio quiere saber si los vecinos aprueban una ciclovía. [El formulario anterior se compartió por grupos y algunas personas contestaron muchas veces.]",
+    "metodo": "Enviar un código de un solo uso a viviendas sorteadas",
+    "ficha": "enlace-unico",
+    "porque": "Cada casa contesta una vez y se sabe cuántas de las invitadas respondieron.",
+    "otros": [
+      {
+        "metodo": "Bloquear dos respuestas desde la misma conexión",
+        "dice": "Deja fuera a familias y cabinas, y quien insiste cambia de conexión."
+      },
+      {
+        "metodo": "Contar solo la primera semana",
+        "dice": "Los más insistentes suelen llegar primero."
+      }
+    ]
+  },
+  {
+    "id": "formulario-largo-corte",
+    "caps": [
+      115
+    ],
+    "caso": "Empiezan 3000 personas y terminan 1400. [Hay presupuesto para arreglar una sola página del cuestionario.]",
+    "metodo": "Calcular en cada página qué parte de los que llegan se va",
+    "ficha": "abandono-cuestionario",
+    "porque": "Señala la página que más gente pierde entre quienes ya habían avanzado.",
+    "otros": [
+      {
+        "metodo": "Calcular la duración total",
+        "dice": "Dice cuánto tarda, y no en qué momento se van."
+      },
+      {
+        "metodo": "Subir el premio",
+        "dice": "Cuesta más y no corrige la página que los detiene."
+      }
+    ]
+  },
+  {
+    "id": "segunda-vuelta-actas",
+    "caps": [
+      116
+    ],
+    "caso": "Se quiere saber a quién apoyaron en la segunda vuelta los votantes de una lista que quedó tercera. [Solo hay actas por mesa, y no hay encuesta.]",
+    "metodo": "Mínimo y máximo por mesa, sumados",
+    "ficha": "traspaso-votos",
+    "porque": "Las mesas donde esa lista sacó mucho dejan un rango seguro, sin suponer cómo piensa la gente.",
+    "otros": [
+      {
+        "metodo": "Comparar en qué distritos ganó cada uno",
+        "dice": "Dice dónde, y no quién se pasó a quién."
+      },
+      {
+        "metodo": "Repartir sus votos en partes iguales",
+        "dice": "Es una suposición, no un dato de las actas."
+      }
+    ]
+  },
+  {
+    "id": "baja-por-cedula",
+    "caps": [
+      116
+    ],
+    "caso": "En la encuesta de mayo una lista tenía 22 %. En junio se pidió marcar una cédula y sacó 18 %. [Los votos en blanco y nulos pasaron de 18 a 34 %.]",
+    "metodo": "Comparar los dos resultados sobre votos válidos",
+    "ficha": "simulacro-voto",
+    "porque": "La base cambió: con más nulos, todas las listas bajan sobre el total.",
+    "otros": [
+      {
+        "metodo": "Decir que perdió cuatro puntos",
+        "dice": "Parte de la baja es de la forma de preguntar."
+      },
+      {
+        "metodo": "Hacer una encuesta más grande",
+        "dice": "La diferencia no viene del azar."
+      }
+    ]
+  },
+  {
+    "id": "sospecha-de-verguenza",
+    "caps": [
+      116
+    ],
+    "caso": "En una encuesta sobre un tema polémico, el apoyo sale más bajo de lo que todos esperaban. [Alguien dice que la gente lo oculta al encuestador.]",
+    "metodo": "Preguntar a la mitad de forma directa y a la mitad con respuesta protegida",
+    "ficha": "voto-oculto",
+    "porque": "Si se esconde, con protección tiene que salir más, por encima del azar.",
+    "otros": [
+      {
+        "metodo": "Subir la cifra unos puntos",
+        "dice": "No hay cómo saber cuántos."
+      },
+      {
+        "metodo": "Repetir la misma pregunta con más gente",
+        "dice": "Quien lo oculta lo volverá a ocultar."
+      }
+    ]
+  },
+  {
     "id": "mortalidad-dos-regiones",
     "caps": [
       38
@@ -6336,6 +6516,186 @@
       {
         "metodo": "Basura por persona",
         "dice": "Calcula kilos de residuos."
+      }
+    ]
+  },
+  {
+    "id": "espera-mediana",
+    "caps": [
+      207
+    ],
+    "caso": "Se midió la espera de 40 pacientes elegidos al azar. Hay varias esperas larguísimas y se quiere [un margen para la espera mediana].",
+    "metodo": "Intervalo con datos ordenados",
+    "ficha": "intervalo-mediana",
+    "porque": "Usa dos esperas de la lista y no supone ninguna forma.",
+    "otros": [
+      {
+        "metodo": "Media más y menos 1.96 errores",
+        "dice": "Da el margen de otra medida, y las esperas largas lo ensanchan."
+      },
+      {
+        "metodo": "Rango entre el 5 y el 95 %",
+        "dice": "Dice dónde está la gente, no cuánto puede variar la mediana."
+      }
+    ]
+  },
+  {
+    "id": "precios-digitados",
+    "caps": [
+      207
+    ],
+    "caso": "Una base de 300 precios tiene cerca de 5 % con [la coma mal puesta], y ya no se puede volver a las fichas. Se pide el precio promedio del centro.",
+    "metodo": "Media recortada al 20 %",
+    "ficha": "media-recortada",
+    "porque": "Con 5 % de errores, ninguno entra en el promedio.",
+    "otros": [
+      {
+        "metodo": "Media común",
+        "dice": "Un precio cien veces mayor la arrastra."
+      },
+      {
+        "metodo": "Quitar solo los más altos",
+        "dice": "También hay precios divididos entre cien. Recortar un lado empuja el resultado."
+      }
+    ]
+  },
+  {
+    "id": "tendencia-pandemia",
+    "caps": [
+      207
+    ],
+    "caso": "Hay 12 años de visitas a un museo y [uno de ellos casi no abrió]. Se quiere la tendencia sin decidir a mano qué año borrar.",
+    "metodo": "Pendiente mediana",
+    "ficha": "recta-medianas",
+    "porque": "El año raro entra en 11 de las 66 parejas y casi no mueve la mediana.",
+    "otros": [
+      {
+        "metodo": "Mínimos cuadrados",
+        "dice": "Un año muy bajo cerca del final cambia la pendiente."
+      },
+      {
+        "metodo": "Resta entre el último y el primero",
+        "dice": "Usa dos años de los doce."
+      }
+    ]
+  },
+  {
+    "id": "refuerzo-escuelas",
+    "caps": [
+      208
+    ],
+    "caso": "Un refuerzo funcionó en promedio en 60 escuelas. La jefa pregunta [en cuántas escuelas no sirvió].",
+    "metodo": "Pendientes por grupo",
+    "ficha": "pendientes-grupo",
+    "porque": "Estima cuánto se aparta el efecto de cada escuela y qué parte queda por debajo de cero.",
+    "otros": [
+      {
+        "metodo": "Regresión con errores agrupados",
+        "dice": "Da bien el efecto promedio y no dice cuánto cambia entre escuelas."
+      },
+      {
+        "metodo": "Una regresión por escuela",
+        "dice": "Con pocos alumnos, casi todas las diferencias serían azar."
+      }
+    ]
+  },
+  {
+    "id": "ranking-regiones",
+    "caps": [
+      208
+    ],
+    "caso": "Se piden los puestos de 24 hospitales según satisfacción, [con 60 encuestas en cada uno]. El informe será público.",
+    "metodo": "Puestos con su rango",
+    "ficha": "puestos-inciertos",
+    "porque": "Muestra entre qué puestos podría estar cada hospital y evita señalar a uno por azar.",
+    "otros": [
+      {
+        "metodo": "Lista ordenada por promedio",
+        "dice": "Presenta diferencias de medio punto como si fueran seguras."
+      },
+      {
+        "metodo": "Prueba de cada hospital contra el promedio",
+        "dice": "No dice qué pares se distinguen."
+      }
+    ]
+  },
+  {
+    "id": "encuestador-distrito",
+    "caps": [
+      208
+    ],
+    "caso": "En una encuesta, cada encuestador trabajó en varios distritos y [cada distrito tuvo varios encuestadores]. Se quiere saber cuánto depende la respuesta de quién preguntó.",
+    "metodo": "Grupos que se cruzan",
+    "ficha": "niveles-cruzados",
+    "porque": "Separa las dos fuentes porque hay cruces entre ellas.",
+    "otros": [
+      {
+        "metodo": "Distritos dentro de encuestadores",
+        "dice": "Supone que cada distrito tuvo un solo encuestador."
+      },
+      {
+        "metodo": "Promedio por encuestador",
+        "dice": "Mezcla a quien pregunta con los lugares que le tocaron."
+      }
+    ]
+  },
+  {
+    "id": "piloto-pais",
+    "caps": [
+      209
+    ],
+    "caso": "Un piloto en escuelas sobre todo urbanas tuvo buen resultado, [mayor en las rurales]. El ministerio pregunta cuánto esperar en todo el país.",
+    "metodo": "Promedio con los pesos del país",
+    "ficha": "trasladar-efecto",
+    "porque": "Combina el efecto de cada zona según cuántas escuelas hay de cada tipo en el país.",
+    "otros": [
+      {
+        "metodo": "El promedio del piloto",
+        "dice": "Describe la mezcla de escuelas del piloto."
+      },
+      {
+        "metodo": "Repetir el piloto con más escuelas urbanas",
+        "dice": "Mejora la precisión de la zona que menos falta hace."
+      }
+    ]
+  },
+  {
+    "id": "tutoria-etapas",
+    "caps": [
+      209
+    ],
+    "caso": "Un programa ofrece ayuda cada bimestre, y [la segunda ayuda se decide según cómo le fue al alumno con la primera].",
+    "metodo": "Cálculo por etapas",
+    "ficha": "confusor-cambia",
+    "porque": "La nota intermedia es efecto de la primera ayuda y causa de la segunda, y la cuenta respeta el orden.",
+    "otros": [
+      {
+        "metodo": "Regresión que controla la nota intermedia",
+        "dice": "Borra lo que la primera ayuda logró."
+      },
+      {
+        "metodo": "Comparar a quienes tuvieron las dos con quienes no tuvieron ninguna",
+        "dice": "El primer grupo está lleno de alumnos a los que les iba mal."
+      }
+    ]
+  },
+  {
+    "id": "lista-controles",
+    "caps": [
+      209
+    ],
+    "caso": "Hay 40 variables en la base y [todas se relacionan con el resultado]. Se quiere el efecto de una beca.",
+    "metodo": "Criterio de la puerta trasera",
+    "ficha": "puerta-trasera",
+    "porque": "Elige las que cierran caminos anteriores a la beca y deja fuera las que ella produce.",
+    "otros": [
+      {
+        "metodo": "Selección automática de variables",
+        "dice": "Elige lo que predice, aunque sea consecuencia de la beca."
+      },
+      {
+        "metodo": "Poner las 40",
+        "dice": "Puede borrar parte del efecto o crear relaciones falsas."
       }
     ]
   },

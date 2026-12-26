@@ -238,6 +238,7 @@ $b_{\text{corta}}=\hat\beta+\hat\gamma_1\hat\delta_1+\hat\gamma_2\hat\delta_2$. 
 - **En una logística, el coeficiente cambia al agregar controles aunque no haya sesgo:** [[coeficientes-logit]].
 - **Entre amigos o vecinos,** lo omitido suele ser aquello que los unió: [[contagio-parecido]].
 - **Un control mal medido** quita solo una parte del sesgo: [[control-mal-medido]].
+- **No se midió la causa común.** A veces otra variable del mismo camino la reemplaza: [[conjunto-control]].
 
 ## En R
 ```r

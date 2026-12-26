@@ -185,6 +185,7 @@ Por (b), ese coeficiente es $b_e-b_d$. Si es cero, $b_e=b_d$, y por (c) la regre
 - **El efecto dentro tampoco es causal por sí solo.** Borra lo que comparte la escuela, no lo que distingue a un alumno de otro.
 - **Con pocos grupos,** el efecto entre es muy impreciso. Con 8 regiones hay 8 datos, aunque haya miles de personas.
 - **El error estándar** necesita tener en cuenta los grupos: [[agrupados]].
+- **Falta decidir cómo escribir la variable en el modelo.** Las tres formas y lo que significa cada coeficiente están en [[centrar-variable]].
 
 ## En R
 ```r

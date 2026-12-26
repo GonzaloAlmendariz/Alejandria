@@ -101,6 +101,7 @@ Se presentan las dos pendientes. También conviene revisar la forma: con el loga
 - **Un dato mal digitado** se corrige o se quita. No es un problema de influencia.
 - **En una encuesta con pesos,** un caso con mucho peso puede influir aunque su $X$ sea común.
 - **Los cortes** de $h$ y de $D$ sirven para saber a quién mirar, no para borrar.
+- **Se busca una tendencia que no dependa de un punto.** La [[recta-medianas]] resiste hasta 29 % de puntos malos.
 
 ## En R
 ```r
