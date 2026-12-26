@@ -1,6 +1,7 @@
 import { bocetos } from "../figuras/bocetos";
 import { flechita } from "../figuras/kit";
 import { escala, sigue } from "./cabe";
+import { despeja, despejado, salidas, tira, type P2 } from "./flechas";
 
 /** <nota-formula>: una fórmula o una frase con notas a mano y flechas hacia sus partes.
  *  El compilador deja la fórmula con trozos marcados (data-n) y la lista de notas; aquí solo se colocan.
@@ -33,10 +34,21 @@ class Anotada extends HTMLElement {
     return c;
   }
 
-  private renglones(ec: HTMLElement): Caja[] {
+  private renglones(ec: HTMLElement, hueco = 0.3): Caja[] {
     const o = this.getBoundingClientRect(), w = document.createTreeWalker(ec, NodeFilter.SHOW_TEXT), r = document.createRange(), l: Caja[] = [];
-    while (w.nextNode()) { if (w.currentNode.parentElement!.closest(".katex-mathml")) continue; r.selectNodeContents(w.currentNode); for (const q of r.getClientRects()) if (q.width > 1) l.push({ x: q.left - o.left, r: q.right - o.left, y: q.top - o.top + q.height * 0.3, b: q.bottom - o.top - q.height * 0.3 }); }
+    while (w.nextNode()) { if (w.currentNode.parentElement!.closest(".katex-mathml,.oculto")) continue; r.selectNodeContents(w.currentNode); for (const q of r.getClientRects()) if (q.width > 1) l.push({ x: q.left - o.left, r: q.right - o.left, y: q.top - o.top + q.height * hueco, b: q.bottom - o.top - q.height * hueco }); }
     return l;
+  }
+
+  /** Una nota que señala el numerador va arriba y una que señala el denominador, abajo: así su flecha no cruza la otra mitad de la fracción. */
+  private alLadoLibre(notas: Nota[], W: number) {
+    const o = this.getBoundingClientRect(), letras = this.renglones(this.querySelector<HTMLElement>(".anota-ec")!);
+    for (const n of notas) {
+      if (n.lado === "derecha") continue;
+      const c = this.trozo(this.partes(n)[0], o), m = (c.x + c.r) / 2, otro = n.lado === "arriba" ? "abajo" : "arriba", fila = notas.filter((x) => x.lado === otro).length;
+      const tapa = (lado: string) => letras.some((l) => l.x < m + 5 && l.r > m - 5 && (lado === "arriba" ? l.b < c.y + 4 : l.y > c.b - 4));
+      if (tapa(n.lado) && !tapa(otro) && (W - CALLE * fila) / (fila + 1) >= 150) n.lado = otro;
+    }
   }
 
   coloca() {
@@ -47,11 +59,12 @@ class Anotada extends HTMLElement {
     ec.removeAttribute("style"); ec.classList.remove("larga", "hay-mas"); this.querySelectorAll(".anota-num").forEach((x) => x.remove());
     lis.forEach((l) => l.removeAttribute("style"));
     const notas: Nota[] = lis.map((li) => ({ li, lado: li.dataset.lado!, c: { x: 0, y: 0, r: 0, b: 0 }, t: [], x: 0, y: 0, w: 0, h: 0 }));
-    const de = (l: string) => notas.filter((n) => n.lado === l), der = de("derecha"), filas = [de("arriba"), de("abajo")], dentro = ec.firstElementChild as HTMLElement;
+    const de = (l: string) => notas.filter((n) => n.lado === l), der = de("derecha"), dentro = ec.firstElementChild as HTMLElement;
     let ancho = dentro.getBoundingClientRect().width;
     const letra = parseFloat(getComputedStyle(ec).fontSize), k = dentro.matches("p") ? 1 : escala(ancho, W, letra);
     if (k < 1) { ec.style.fontSize = `${k * letra}px`; ancho = dentro.getBoundingClientRect().width; }
-    const cabe = Math.min(...filas.map((f) => (f.length ? (W - CALLE * (f.length - 1)) / f.length : 999)), der.length ? W - ancho - 72 : 999);
+    if (k === 1 && !dentro.matches("p")) this.alLadoLibre(notas, W);
+    const filas = [de("arriba"), de("abajo")], cabe = Math.min(...filas.map((f) => (f.length ? (W - CALLE * (f.length - 1)) / f.length : 999)), der.length ? W - ancho - 72 : 999);
     if (ancho > W + 1 || cabe < 118) return this.lista(notas);
     if (!der.length) ec.style.marginLeft = `${Math.max(0, Math.min((W - ancho) / 2, 200))}px`;
     const tope = Math.min(der.length ? 300 : 216, cabe), mide = () => { const o = this.getBoundingClientRect(); for (const n of notas) {
@@ -84,18 +97,24 @@ class Anotada extends HTMLElement {
     const H = Math.max(base, ...notas.map((n) => n.y + n.h));
     ec.style.marginBottom = `${H - base}px`;
     let marca = "", flecha = "";
-    const letras = this.renglones(ec);
-    for (const n of notas) {
-      n.li.style.transform = `translate(${n.x}px,${n.y}px)`;
-      const c = n.c, mx = (c.x + c.r) / 2, cx = n.x + n.w / 2;
+    for (const n of notas) n.li.style.transform = `translate(${n.x}px,${n.y}px)`;
+    const letras = this.renglones(ec), escritas = notas.map((n) => this.renglones(n.li, 0.22)), todo = [...letras, ...escritas.flat()], marco = { x: 0, r: W, y: -16, b: H + 24 };
+    notas.forEach((n, i) => {
+      const c = n.c, mx = (c.x + c.r) / 2, my = (c.y + c.b) / 2, cx = n.x + n.w / 2;
       for (const q of n.t) marca += `<path class="marca" d="M${q.x - 4} ${q.y + 2}L${q.r + 5} ${q.y - 1}L${q.r + 3} ${q.b + 2}L${q.x - 5} ${q.b}Z"/>`;
+      const s = Math.max(n.x + 10, Math.min(n.x + n.w - 10, mx + (cx - mx) * 0.6));
+      let p: P2, q: P2, t: P2;
       if (n.lado === "derecha") {
         // Si después de la parte hay más fórmula, la flecha pasa por debajo del renglón.
-        const tapa = letras.some((q) => q.x > c.r + 3 && q.y < c.b && q.b > c.y);
-        flecha += tapa ? flechita([n.x - 8, Math.min(n.y + n.h - 4, c.b + 2)], [mx, c.b + 5], [mx + 14, c.b + 32]) : flechita([n.x - 8, n.y + Math.min(13, n.h / 2)], [c.r + 9, (c.y + c.b) / 2], -0.1);
+        const tapa = letras.some((l) => l.x > c.r + 3 && l.y < c.b && l.b > c.y);
+        p = [n.x - 8, tapa ? Math.min(n.y + n.h - 4, c.b + 2) : n.y + Math.min(13, n.h / 2)]; q = tapa ? [mx, c.b + 5] : [c.r + 9, my]; t = tapa ? [mx + 14, c.b + 32] : tira(p, q, -0.1);
       }
-      else { const s = Math.max(n.x + 10, Math.min(n.x + n.w - 10, mx + (cx - mx) * 0.6)); flecha += n.lado === "arriba" ? flechita([s, n.y + n.h + 3], [mx, c.y - 6], cx < mx ? -0.16 : 0.16) : flechita([s, n.y - 3], [mx, c.b + 7], cx < mx ? 0.16 : -0.16); }
-    }
+      else if (n.lado === "arriba") { p = [s, n.y + n.h + 3]; q = [mx, c.y - 6]; t = tira(p, q, cx < mx ? -0.16 : 0.16); }
+      else { p = [s, n.y - 3]; q = [mx, c.b + 7]; t = tira(p, q, cx < mx ? 0.16 : -0.16); }
+      // Si algo de la fórmula queda en medio, la flecha llega por otro lado de la parte, o da la vuelta por debajo o por encima.
+      const a = despejado({ p, q, c: t }, todo, { inicios: escritas[i].length ? salidas(escritas[i]) : [], finales: [[c.r + 9, my], [c.x - 9, my], [mx, c.b + 7], [mx, c.y - 6], [c.r + 14, my], [c.r + 7, c.b + 2], [c.x - 7, c.b + 2]], tiran: [20, 32, 46, 60].flatMap((k): P2[] => [[mx + 14, c.b + k], [mx + 14, c.y - k]]), marco, aire: 1.5 });
+      flecha += flechita(a.p, a.q, a.c);
+    });
     const s = document.createElementNS(SVG, "svg");
     s.setAttribute("aria-hidden", "true"); s.setAttribute("width", String(W)); s.setAttribute("height", String(H));
     s.innerHTML = marca + flecha;
@@ -124,7 +143,7 @@ class Boceto extends HTMLElement {
   private mira?: ResizeObserver;
   connectedCallback() {
     let w = 0;
-    const pinta = () => { w = this.clientWidth; if (w) this.innerHTML = bocetos[this.dataset.cual!](w, this.dataset.con!.split(" ").map(Number)); };
+    const pinta = () => { w = this.clientWidth; if (w) this.innerHTML = bocetos[this.dataset.cual!](w, this.dataset.con!.split(" ").map(Number)); const s = this.querySelector("svg"); if (s) despeja(s); };
     this.mira = new ResizeObserver(() => { if (Math.abs(this.clientWidth - w) > 1) pinta(); });
     this.mira.observe(this);
   }

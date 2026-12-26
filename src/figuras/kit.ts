@@ -1,3 +1,4 @@
+import { despeja, tira, trazo } from "../comun/flechas";
 import { CAMBIA, CAMBIO, curva, FIGURA } from "../comun/tiempos";
 
 export { CAMBIO, FIGURA } from "../comun/tiempos";
@@ -39,9 +40,7 @@ export function flecha(p: P2, q: P2, color: string, w = 6) {
 
 /** Flecha de cuaderno: un arco con la punta abierta. `curva` es cuánto se dobla y hacia qué lado, o el punto hacia el que tira. */
 export function flechita(p: P2, q: P2, curva: number | P2 = 0.18, color = "currentColor") {
-  const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, c: P2 = typeof curva !== "number" ? [curva[0], curva[1]] : [(p[0] + q[0]) / 2 - dy * curva, (p[1] + q[1]) / 2 + dx * curva], a = Math.atan2(q[1] - c[1], q[0] - c[0]), k = Math.min(11, L * 0.4);
-  const ala = (g: number) => `${r1(q[0] - k * Math.cos(a + g))} ${r1(q[1] - k * Math.sin(a + g))}`;
-  return `<path class="flechita" d="M${r1(p[0])} ${r1(p[1])}Q${r1(c[0])} ${r1(c[1])} ${r1(q[0])} ${r1(q[1])}M${ala(0.5)}L${r1(q[0])} ${r1(q[1])}L${ala(-0.42)}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<path class="flechita" d="${trazo({ p, q, c: typeof curva === "number" ? tira(p, q, curva) : curva })}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 /** Una nota a mano con su flecha. `p` es donde empieza el texto; `debajo`, si la flecha sale hacia arriba. */
 export function apunta(p: P2, q: P2, lineas: string[], o: { a?: "start" | "middle" | "end"; curva?: number; debajo?: boolean; color?: string; t?: number } = {}) {
@@ -67,7 +66,7 @@ export function svg(padre: HTMLElement, rotulo: string, clase = "") {
   padre.append(s);
   return {
     s, ancho: (min = 280) => Math.max(min, Math.round(padre.clientWidth || 600)),
-    pon(w: number, h: number, dentro: string) { s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.innerHTML = dentro; },
+    pon(w: number, h: number, dentro: string) { s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.innerHTML = dentro; if (dentro.includes("flechita")) despeja(s); },
     rotulo(t: string) { s.setAttribute("aria-label", t); },
   };
 }

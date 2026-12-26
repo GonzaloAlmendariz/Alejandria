@@ -174,13 +174,13 @@ export const regresionSombra: Figura = (c) => {
   const aj = (v: number[]) => { const b = (v[2] - v[0]) / 2, a = media(v) - 2 * b; return { a, b, f: PER.map((x) => a + b * x) }; };
   const pinta = () => {
     const { a, b, f } = aj(y), er = menos(y, f), d = y[cual] - antes[cual], h = [5 / 6, 1 / 3, 5 / 6][cual];
-    e.pon(({ P, W }) => {
-      const Y = piso(y), S: V3 = [Y[0], Y[1], 0], O = [0, 0, 0];
+    e.pon(({ P, W, H }) => {
+      const Y = piso(y), S: V3 = [Y[0], Y[1], 0], O = [0, 0, 0], bajo = P(Y)[0] > W - 150 && P(Y)[1] < 50; // si "gasto" llega a la esquina de arriba, la nota va abajo
       let s = pol([[-7, -7, 0], [9, -7, 0], [9, 8, 0], [-7, 8, 0]].map(P), "#fff", 'opacity=".55"');
       for (let i = -7; i <= 9; i += 2) s += lin(P([i, -7, 0]), P([i, 8, 0]), C.tinta, 1, 'opacity=".25"');
       for (let i = -7; i <= 8; i += 3) s += lin(P([-7, i, 0]), P([9, i, 0]), C.tinta, 1, 'opacity=".25"');
       for (const [dx, dy] of [[-1.2, 0], [1.2, 0], [0, 0]]) s += lin(P([Y[0] + dx, Y[1] + dy, 6.2]), P([Y[0] + dx, Y[1] + dy, Math.max(Y[2], 0) + 0.4]), "#fff", 2, 'stroke-dasharray="3 5"');
-      return s + flecha(P(O), P(S), AZUL, 6) + (Math.abs(Y[2]) > 0.05 ? lin(P(S), P(Y), C.tinta, 3, 'stroke-dasharray="7 5"') + recto(P, S, menos(O, S), [0, 0, Y[2]], 0.7) : "") + flecha(P(O), P(Y), C.muestra, 6) + circ(...P(O), 5, C.tinta) + txt(P(Y)[0] + 10, P(Y)[1] - 8, "gasto", { w: 600, ...halo }) + txt(P(S)[0] + 10, P(S)[1] + 18, "sombra", { w: 600, color: AZUL, halo: "#fff" }) + (Math.abs(Y[2]) > 1 ? apunta([W - 6, 20], [(P(S)[0] + P(Y)[0]) / 2 + 7, (P(S)[1] + P(Y)[1]) / 2], ["lo que falta"], { a: "end" }) : "") + apunta([6, 20], P([-4, 5, 0]), W < 560 ? ["todas las rectas", "posibles"] : ["el piso: todas las rectas posibles"], { a: "start" });
+      return s + flecha(P(O), P(S), AZUL, 6) + (Math.abs(Y[2]) > 0.05 ? lin(P(S), P(Y), C.tinta, 3, 'stroke-dasharray="7 5"') + recto(P, S, menos(O, S), [0, 0, Y[2]], 0.7) : "") + flecha(P(O), P(Y), C.muestra, 6) + circ(...P(O), 5, C.tinta) + txt(P(Y)[0] + 10, P(Y)[1] - 8, "gasto", { w: 600, ...halo }) + txt(P(S)[0] + 10, P(S)[1] + 18, "sombra", { w: 600, color: AZUL, halo: "#fff" }) + (Math.abs(Y[2]) > 1 ? apunta([W - 6, bajo ? H - 8 : 20], [(P(S)[0] + P(Y)[0]) / 2 + 7, (P(S)[1] + P(Y)[1]) / 2], ["lo que falta"], { a: "end", debajo: bajo }) : "") + apunta([6, 20], P([-4, 5, 0]), W < 560 ? ["todas las rectas", "posibles"] : ["el piso: todas las rectas posibles"], { a: "start" });
     });
     nota.textContent = `La sombra es la recta ${num(a)} ${b < 0 ? "−" : "+"} ${num(Math.abs(b))} × personas. Altura al cuadrado: ${num(pun(er, er))}. ${d ? `Moviste ${num(d)} el gasto del hogar de ${cual + 1}, y su propia predicción se movió ${num(d * h)}: su palanca es ${fijo(h, 2)}.` : "Al mover un gasto se ve cuánto cambia su propia predicción."}`;
   };
