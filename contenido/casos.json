@@ -6698,5 +6698,165 @@
         "dice": "Puede borrar parte del efecto o crear relaciones falsas."
       }
     ]
+  },
+  {
+    "id": "region-que-crece",
+    "caps": [
+      310
+    ],
+    "caso": "Un gobernador destaca que el empleo de su región subió 6 % en su gestión. Se pide saber [qué parte se debe a la región] y qué parte a que creció todo el país.",
+    "metodo": "Crecimiento propio de una región",
+    "ficha": "cambio-participacion",
+    "porque": "Separa lo que creció el país, el sector y la región.",
+    "otros": [
+      {
+        "metodo": "Especialización de una región",
+        "dice": "Dice en qué sectores pesa más, no cuánto creció."
+      },
+      {
+        "metodo": "Convergencia entre regiones",
+        "dice": "Mira si las brechas entre regiones se achican."
+      }
+    ]
+  },
+  {
+    "id": "anuncio-de-planta",
+    "caps": [
+      310
+    ],
+    "caso": "Una empresa anuncia 400 puestos en su planta y [2400 más en la ciudad]. El alcalde quiere saber si es creíble.",
+    "metodo": "Empleos que trae una inversión",
+    "ficha": "empleo-arrastre",
+    "porque": "Pone a prueba cuántos puestos trae cada uno y cuántos se pierden en otros negocios.",
+    "otros": [
+      {
+        "metodo": "Supervivencia de empresas",
+        "dice": "Dice cuántos negocios siguen abiertos con los años."
+      },
+      {
+        "metodo": "Reparto de un impuesto",
+        "dice": "Dice si un impuesto lo asume quien compra o quien vende."
+      }
+    ]
+  },
+  {
+    "id": "igv-panales",
+    "caps": [
+      310
+    ],
+    "caso": "Se propone quitar el IGV a los pañales para que [cuesten menos]. Se pide anticipar si el ahorro llegará a las familias.",
+    "metodo": "Reparto de un impuesto",
+    "ficha": "quien-paga-impuesto",
+    "porque": "Compara cuánto reaccionan comprador y vendedor para ver quién se queda con la rebaja.",
+    "otros": [
+      {
+        "metodo": "Costo de una exoneración",
+        "dice": "Dice cuánto deja de cobrar el Estado, no quién se lo queda."
+      },
+      {
+        "metodo": "Modelo de gravedad",
+        "dice": "Anticipa viajes o comercio entre dos lugares."
+      }
+    ]
+  },
+  {
+    "id": "parque-sin-impuestos",
+    "caps": [
+      310
+    ],
+    "caso": "Un parque industrial sin impuestos cumple diez años y tiene 3000 trabajadores. Se pregunta [cuántos no estarían ahí sin el beneficio] y cuánto costó cada uno.",
+    "metodo": "Incentivos para atraer empresas",
+    "ficha": "incentivo-inversion",
+    "porque": "Divide el costo solo entre los empleos que se deben al beneficio.",
+    "otros": [
+      {
+        "metodo": "Empleos que trae una inversión",
+        "dice": "Cuenta los puestos que aparecen alrededor de una planta."
+      },
+      {
+        "metodo": "Ventaja comparativa revelada",
+        "dice": "Compara productos de exportación."
+      }
+    ]
+  },
+  {
+    "id": "beca-sin-postulantes",
+    "caps": [
+      311
+    ],
+    "caso": "Una beca tiene plazas libres. Los jóvenes saben que existe, y muchos [dejan el formulario a medias]. Se pide proponer un cambio.",
+    "metodo": "Ayuda para postular",
+    "ficha": "ayuda-llenar",
+    "porque": "El freno es el papel y no la información: se prueba llenarlo con ellos.",
+    "otros": [
+      {
+        "metodo": "Premios por sorteo",
+        "dice": "Anima a participar a quien ya puede hacerlo sin problema."
+      },
+      {
+        "metodo": "Texto de un mensaje",
+        "dice": "Cambia un recordatorio, no el formulario."
+      }
+    ]
+  },
+  {
+    "id": "canasta-por-bono",
+    "caps": [
+      311
+    ],
+    "caso": "Se cambiará una canasta de alimentos por dinero. Ganan 8 de cada 10 familias y se teme [la protesta de las otras dos].",
+    "metodo": "Peso de las pérdidas",
+    "ficha": "perdida-pesa",
+    "porque": "Quien pierde lo siente cerca del doble que quien gana lo mismo.",
+    "otros": [
+      {
+        "metodo": "Preferencia por el presente",
+        "dice": "Explica por qué se deja para después algo que conviene."
+      },
+      {
+        "metodo": "Número de opciones",
+        "dice": "Trata de cuánto elegir, no de perder algo."
+      }
+    ]
+  },
+  {
+    "id": "semilla-en-abril",
+    "caps": [
+      311
+    ],
+    "caso": "Los agricultores quieren la semilla mejorada. Se vende en abril, cuando [ya gastaron lo de la cosecha], y pocos la compran.",
+    "metodo": "Preferencia por el presente",
+    "ficha": "preferir-hoy",
+    "porque": "Ofrecerla cuando hay dinero puede lograr tanto como rebajarla después.",
+    "otros": [
+      {
+        "metodo": "Ahorro con candado",
+        "dice": "Bloquea el dinero de quien lo pide, y exige que ya ahorre en una cuenta."
+      },
+      {
+        "metodo": "Multa que se vuelve precio",
+        "dice": "Trata de sanciones pequeñas."
+      }
+    ]
+  },
+  {
+    "id": "seguro-de-entrada",
+    "caps": [
+      311
+    ],
+    "caso": "Se propone inscribir a todos los trabajadores en un seguro y [dejar que salgan si quieren]. Preguntan cuántos quedarán y cuántos no querrían estar.",
+    "metodo": "Opción inicial de un formulario",
+    "ficha": "opcion-inicial",
+    "porque": "Separa a quienes quieren estar de quienes no hicieron el trámite de salir.",
+    "otros": [
+      {
+        "metodo": "Dinero con nombre o con condiciones",
+        "dice": "Compara exigir algo a cambio de un bono con no exigirlo."
+      },
+      {
+        "metodo": "Ayuda para postular",
+        "dice": "Ayuda a entrar a quien debe pedirlo."
+      }
+    ]
   }
 ]
