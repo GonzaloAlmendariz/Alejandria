@@ -200,6 +200,7 @@ Con $r$ cerca de 1 crece sin límite. Los datos dicen bien cuánto suman los dos
 - **Una categórica** da un VIF por columna, que cambia con la referencia. Hay una versión para la variable entera.
 - **Para predecir** en datos parecidos no estorba. Falla si en los datos nuevos las variables dejan de moverse juntas.
 - **Al planear un estudio** el mismo número dice cuánta muestra agrega un control parecido: [[muestra-regresion]].
+- **Las variables suman siempre lo mismo.** No es parecido, es una cuenta exacta: [[partes-explican]].
 
 ## En R
 ```r

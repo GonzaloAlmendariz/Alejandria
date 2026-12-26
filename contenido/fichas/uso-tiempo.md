@@ -187,6 +187,7 @@ La primera. Antes de comparar dos encuestas se revisa que usen la misma regla.
 - **La distribución de un día no es la de las personas.** Los porcentajes de "más de 60 horas a la semana" sacados de un solo día están inflados, por el resultado (c).
 - **El cuidado se cuenta de menos** cuando es estar pendiente y no hacer algo. Se pregunta aparte.
 - **Un cuestionario con lista de actividades y un diario** dan cifras distintas. No se comparan entre sí.
+- **Se quiere saber qué pasa al cambiar una actividad por otra.** El día no crece, y hay que decir de dónde sale la hora: [[partes-explican]].
 
 ## En R
 ```r

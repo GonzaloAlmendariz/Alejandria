@@ -6858,5 +6858,65 @@
         "dice": "Ayuda a entrar a quien debe pedirlo."
       }
     ]
+  },
+  {
+    "id": "gasto-tres-rubros",
+    "caps": [
+      210
+    ],
+    "caso": "Una encuesta registra [qué parte del gasto va a comida, vivienda y otros]. Se quiere saber cómo cambia ese reparto con el ingreso.",
+    "metodo": "Regresión de un reparto",
+    "ficha": "reparto-resultado",
+    "porque": "Predice las tres partes a la vez y siempre suman 100.",
+    "otros": [
+      {
+        "metodo": "Regresión logística",
+        "dice": "Necesita un sí o un no, o una sola parte."
+      },
+      {
+        "metodo": "Correlación de cada parte con el ingreso",
+        "dice": "Da un signo por rubro y no dice cuánto cambia el reparto."
+      }
+    ]
+  },
+  {
+    "id": "oferta-demanda-cursos",
+    "caps": [
+      210
+    ],
+    "caso": "Un instituto quiere saber [cuántas vacantes tendría que mover] para que su oferta por área se parezca a lo que piden las empresas.",
+    "metodo": "Índice de disimilitud",
+    "ficha": "distancia-partes",
+    "porque": "La mitad de la suma de las diferencias es la parte de las vacantes que cambiaría de área.",
+    "otros": [
+      {
+        "metodo": "Prueba ji cuadrado",
+        "dice": "Dice si la diferencia puede ser azar, no cuántas vacantes mover."
+      },
+      {
+        "metodo": "Correlación entre los dos repartos",
+        "dice": "Puede ser alta aunque falten muchas vacantes."
+      }
+    ]
+  },
+  {
+    "id": "horas-estudio-nota",
+    "caps": [
+      210
+    ],
+    "caso": "Se registran las 24 horas de cada alumno en cinco actividades. Preguntan [qué pasa con la nota si una hora de pantalla pasa a estudio].",
+    "metodo": "Regresión con una parte fuera",
+    "ficha": "partes-explican",
+    "porque": "El coeficiente de cada actividad es el cambio por una hora que sale de la que se dejó fuera.",
+    "otros": [
+      {
+        "metodo": "Regresión con las cinco actividades",
+        "dice": "No se puede calcular: la quinta es lo que falta para 24."
+      },
+      {
+        "metodo": "Correlación entre estudio y nota",
+        "dice": "No dice de dónde sale la hora."
+      }
+    ]
   }
 ]
