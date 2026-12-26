@@ -1007,6 +1007,18 @@ nivel-omitido|208|B|Un nivel que falta en el modelo|reparto-niveles|niveles-cruz
 niveles-cruzados|208|B|Grupos que se cruzan|reparto-niveles|modo
 puestos-inciertos|208|B|Ranking y sus márgenes|multinivel,intervalos-cruzados|
 varianza-cero|208|B|Prueba de una varianza entre grupos|reparto-niveles,tres-pruebas|una-cola
+camino-abierto|209|C|Caminos abiertos y cerrados|causas,correlacion-parcial|malos
+puerta-trasera|209|C|Criterio de la puerta trasera|camino-abierto,promedio-grupo|emparejar,ajuste-edad
+conjunto-control|209|B|Listas de controles que bastan|puerta-trasera|seleccion-por-pasos
+control-antes|209|B|Control previo que daña|camino-abierto,malos|omitida
+control-instrumento|209|B|Control que solo explica la participación|iv,omitida|emparejar
+coeficientes-controles|209|B|Coeficientes de los controles|puerta-trasera,tabla|mediacion
+puerta-delantera|209|C|Criterio de la puerta delantera|puerta-trasera|mediacion,iv
+confusor-cambia|209|B|Programa que se decide por etapas|puerta-trasera,malos|panel
+trasladar-efecto|209|B|Efecto en otra población|otro-lugar,promedio-grupo|heterogeneidad
+probar-diagrama|209|B|Comprobación de un diagrama|camino-abierto|modelo-estructural
+dibujar-diagrama|209|B|Construcción de un diagrama causal|causas|teoria-cambio
+causa-de-un-caso|209|B|Causa de un caso|fraccion-atribuible,contrafactual|condicional
 pesos-niveles|208|B|Pesos en un modelo multinivel|multinivel,peso|pesos-regresion
 quitar-uno|207|B|Error al quitar un caso cada vez|error-estandar,razon|replicas
 acceso-datos|206|B|Condiciones para compartir una base|datos-personales,anonimizar|utilidad-base

@@ -6578,5 +6578,65 @@
         "dice": "Mezcla a quien pregunta con los lugares que le tocaron."
       }
     ]
+  },
+  {
+    "id": "piloto-pais",
+    "caps": [
+      209
+    ],
+    "caso": "Un piloto en escuelas sobre todo urbanas tuvo buen resultado, [mayor en las rurales]. El ministerio pregunta cuánto esperar en todo el país.",
+    "metodo": "Promedio con los pesos del país",
+    "ficha": "trasladar-efecto",
+    "porque": "Combina el efecto de cada zona según cuántas escuelas hay de cada tipo en el país.",
+    "otros": [
+      {
+        "metodo": "El promedio del piloto",
+        "dice": "Describe la mezcla de escuelas del piloto."
+      },
+      {
+        "metodo": "Repetir el piloto con más escuelas urbanas",
+        "dice": "Mejora la precisión de la zona que menos falta hace."
+      }
+    ]
+  },
+  {
+    "id": "tutoria-etapas",
+    "caps": [
+      209
+    ],
+    "caso": "Un programa ofrece ayuda cada bimestre, y [la segunda ayuda se decide según cómo le fue al alumno con la primera].",
+    "metodo": "Cálculo por etapas",
+    "ficha": "confusor-cambia",
+    "porque": "La nota intermedia es efecto de la primera ayuda y causa de la segunda, y la cuenta respeta el orden.",
+    "otros": [
+      {
+        "metodo": "Regresión que controla la nota intermedia",
+        "dice": "Borra lo que la primera ayuda logró."
+      },
+      {
+        "metodo": "Comparar a quienes tuvieron las dos con quienes no tuvieron ninguna",
+        "dice": "El primer grupo está lleno de alumnos a los que les iba mal."
+      }
+    ]
+  },
+  {
+    "id": "lista-controles",
+    "caps": [
+      209
+    ],
+    "caso": "Hay 40 variables en la base y [todas se relacionan con el resultado]. Se quiere el efecto de una beca.",
+    "metodo": "Criterio de la puerta trasera",
+    "ficha": "puerta-trasera",
+    "porque": "Elige las que cierran caminos anteriores a la beca y deja fuera las que ella produce.",
+    "otros": [
+      {
+        "metodo": "Selección automática de variables",
+        "dice": "Elige lo que predice, aunque sea consecuencia de la beca."
+      },
+      {
+        "metodo": "Poner las 40",
+        "dice": "Puede borrar parte del efecto o crear relaciones falsas."
+      }
+    ]
   }
 ]
