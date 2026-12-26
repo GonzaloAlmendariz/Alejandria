@@ -650,6 +650,16 @@ perdida-cosecha|114|B|Pérdidas después de la cosecha|condicional|corte-cosecha
 tierra-mujeres|114|B|Tierra de las mujeres|condicional|empoderamiento
 combustible-cocina|114|B|Combustible para cocinar|condicional|niveles-electricidad,funciona-cocinas
 pobreza-energetica|114|B|Pobreza energética|centro,pobreza|niveles-electricidad
+relacion-inventada|115|C|Relaciones inventadas por respuestas falsas|covarianza,promedio-grupo,independencia|encuesta-internet,filtros-falsas
+filtros-falsas|115|B|Detección de respuestas falsas|condicional,encuesta-internet|prevalencia-tamizaje,respuestas-apuradas
+enlace-unico|115|B|Enlace personal y respuestas repetidas|promedio-grupo|duplicados
+respuestas-sinteticas|115|B|Respuestas generadas con inteligencia artificial|error-estandar|codificacion-automatica
+anuncios-redes|115|B|Reclutamiento por anuncios|peso-idea,cuotas|deff,pesos-participacion
+voz-automatica|115|B|Encuesta con voz grabada|encuesta-telefonica|encuesta-mensajes
+abandono-cuestionario|115|B|Abandono del cuestionario|condicional|embudo-pasos,duracion-cuestionario
+respuesta-acumulada|115|B|Respuesta acumulada de un panel|no-responde|perdidas-panel,costumbre-panel
+entrevista-video|115|B|Entrevista por videollamada|modo|complacencia
+recordatorios-correo|115|B|Recordatorios por correo|promedio-grupo,no-responde|respuestas-tardias,visitas-contacto
 coordenadas|42|B|Coordenadas y distancias||anonimizar
 mapas-coropletas|42|B|Mapa de colores por zona|cuantiles|distritos-chicos
 zonas-trazadas|42|B|Efecto del trazado de las zonas|entre-dentro|mapas-coropletas
